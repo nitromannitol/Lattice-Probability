@@ -2,7 +2,8 @@
    source module MatedCRTHarmonic.GMCUpper.CircleCover at commit fdb5cad; only the module paths of local imports are changed, and the
    sample spaces of `circleAverage_square_tail`, `circleAverage_square_tail_neg`,
    `circleAverageSupBoundModel_holds` and a private lemma may lie in any universe (the source states
-   them for `Type`). -/
+   them for `Type`); as the Lean v4.35 linters ask, four `letI` are written `let` and an unused
+   hypothesis of the private lemma `square_tail_rate` is named `_hδ`. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.CircleBox
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L4Max
 
@@ -48,7 +49,7 @@ theorem circleAverage_square_tail {Ω : Type*} [MeasurableSpace Ω]
       Real.log ((⌈4 / r⌉₊ : ℕ) ^ 2 : ℕ)) + SupTail.ferniqueCF * Real.sqrt 2 + x ≤
       ⨆ z : unitSquare, H r z ω} ≤
       Real.exp (-x ^ 2 / (2 * (-Real.log r + 2 * Real.log 5 + 1))) := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   have hG := isGFFCircleAverage_of_version hX hH
   let Y : ℂ → Ω → ℝ := fun z ω => H r z ω
   have hYG : IsGaussianProcess Y P :=
@@ -88,7 +89,7 @@ theorem circleAverage_square_tail_neg {Ω : Type*} [MeasurableSpace Ω]
       Real.log ((⌈4 / r⌉₊ : ℕ) ^ 2 : ℕ)) + SupTail.ferniqueCF * Real.sqrt 2 + x ≤
       ⨆ z : unitSquare, -H r z ω} ≤
       Real.exp (-x ^ 2 / (2 * (-Real.log r + 2 * Real.log 5 + 1))) := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   have hG := isGFFCircleAverage_of_version hX hH
   let Y : ℂ → Ω → ℝ := fun z ω => -H r z ω
   have hYG : IsGaussianProcess Y P := by
@@ -192,7 +193,7 @@ private lemma square_threshold_le {r δ' : ℝ} (hr : 0 < r) (hr1 : r ≤ 1)
   linarith
 
 private lemma square_tail_rate {r δ' : ℝ} (hr : 0 < r) (hr1 : r ≤ 1)
-    (hδ : 0 < δ')
+    (_hδ : 0 < δ')
     (hc : 2 * Real.log 5 + 1 ≤ Real.log r⁻¹) :
     Real.exp (-((δ' / 2 * Real.log r⁻¹) ^ 2) /
       (2 * (-Real.log r + 2 * Real.log 5 + 1))) ≤
@@ -246,7 +247,7 @@ private lemma circleAverage_small_tail {Ω : Type*} [MeasurableSpace Ω]
     P {ω | ∃ z ∈ ball (0 : ℂ) ρ,
       (2 + δ') * Real.log r⁻¹ < |H r z ω|} ≤
       ENNReal.ofReal (2 * r ^ (δ' ^ 2 / 16)) := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   let T : ℝ := Real.sqrt (2 * (-Real.log r + 2 * Real.log 5 + 1) *
     Real.log ((⌈4 / r⌉₊ : ℕ) ^ 2 : ℕ)) +
       SupTail.ferniqueCF * Real.sqrt 2 + δ' / 2 * Real.log r⁻¹
@@ -298,7 +299,7 @@ theorem circleAverageSupBoundModel_holds {Ω : Type*} [MeasurableSpace Ω]
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H) :
     CircleAverageSupBoundModel P X H hX hH := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   intro δ' hδ
   let β : ℝ := δ' ^ 2 / 16
   have hβ : 0 < β := by dsimp [β]; positivity
