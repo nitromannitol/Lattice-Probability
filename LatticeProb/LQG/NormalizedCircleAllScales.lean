@@ -34,7 +34,7 @@ theorem exists_all_scales_circle_le_of_eventually
 /-- A selected continuous circle-average version of a normalized whole-plane
 GFF admits a common all-dyadic upper bound on a fixed smaller disk. -/
 theorem ae_exists_all_dyadic_circle_le_of_normalized_gff
-    {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → LQGMetric.DistC} (hX : LQGMetric.IsNormalizedWPGFF X P)
     {c : Ω → ℝ → ℂ → ℝ}
     (hc : ∀ ω, ContinuousOn (fun p : ℝ × ℂ => c ω p.1 p.2) (Ioi 0 ×ˢ univ))

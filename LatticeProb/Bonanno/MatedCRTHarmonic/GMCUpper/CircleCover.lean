@@ -1,5 +1,8 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.CircleCover at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMCUpper.CircleCover at commit fdb5cad; only the module paths of local imports are changed, and the
+   sample spaces of `circleAverage_square_tail`, `circleAverage_square_tail_neg`,
+   `circleAverageSupBoundModel_holds` and a private lemma may lie in any universe (the source states
+   them for `Type`). -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.CircleBox
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L4Max
 
@@ -36,7 +39,7 @@ private lemma norm_le_four_of_unitSquare {z : ℂ} (hz : z ∈ unitSquare) : ‖
 
 /-- The square-covering Gaussian estimate with the exact leading constant
 needed for the coefficient `2` in the final supremum bound. -/
-theorem circleAverage_square_tail {Ω : Type} [MeasurableSpace Ω]
+theorem circleAverage_square_tail {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H)
@@ -76,7 +79,7 @@ theorem circleAverage_square_tail {Ω : Type} [MeasurableSpace Ω]
       (by norm_num) hr (by norm_num) hs2 hYc hinc hvar hx)
 
 /-- The square-covering estimate for the negative circle-average field. -/
-theorem circleAverage_square_tail_neg {Ω : Type} [MeasurableSpace Ω]
+theorem circleAverage_square_tail_neg {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H)
@@ -231,7 +234,7 @@ private lemma le_square_iSup {f : ℂ → ℝ} (hf : ContinuousOn f unitSquare)
     exact ⟨M, by rintro _ ⟨w, rfl⟩; exact hM ⟨w, w.2, rfl⟩⟩
   exact le_ciSup hB ⟨z, hz⟩
 
-private lemma circleAverage_small_tail {Ω : Type} [MeasurableSpace Ω]
+private lemma circleAverage_small_tail {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H)
@@ -290,7 +293,7 @@ private lemma circleAverage_small_tail {Ω : Type} [MeasurableSpace Ω]
 
 /-- [MS16b] Proposition 2.4 with the sharp leading coefficient `2`, for
 the whole-plane circle-average process in the actual model. -/
-theorem circleAverageSupBoundModel_holds {Ω : Type} [MeasurableSpace Ω]
+theorem circleAverageSupBoundModel_holds {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H) :

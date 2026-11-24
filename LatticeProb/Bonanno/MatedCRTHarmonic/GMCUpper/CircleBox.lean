@@ -1,6 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.CircleBox at commit fdb5cad; only the module paths of local imports are changed.
-   Declarations, examples and checks that the copied results do not use are omitted. -/
+   source module MatedCRTHarmonic.GMCUpper.CircleBox at commit fdb5cad; only the module paths of local imports are changed, and the
+   sample space of `isGFFCircleAverage_of_version` may lie in any universe (the source states it for
+   `Type`). Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.Model
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.OuterMoment
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.CouplingTail
@@ -24,7 +25,7 @@ namespace MatedCRTHarmonic.GMCUpper
 
 /-- A jointly continuous circle-average version of a normalized whole-plane
 GFF has the same finite-dimensional Gaussian law as the canonical version. -/
-theorem isGFFCircleAverage_of_version {Ω : Type} [MeasurableSpace Ω]
+theorem isGFFCircleAverage_of_version {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hX : IsNormalizedWPGFF X P)
     (hH : DFGPS.IsCircleAvgVersion X P H) :
