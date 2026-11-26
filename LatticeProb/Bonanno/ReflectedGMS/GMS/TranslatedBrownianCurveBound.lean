@@ -43,8 +43,9 @@ open StatementIngredients
 
 noncomputable section
 
-local instance : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
-local instance : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
+local instance translatedCurveMeasurableSpace :
+    MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
+local instance translatedCurveBorelSpace : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
 attribute [local instance] dUnifMetricSpace
 
 /-- The curve law of a probability law on paths with unbounded range is the projected law of its
