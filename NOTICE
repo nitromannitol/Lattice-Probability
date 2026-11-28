@@ -238,18 +238,17 @@ repository:
   LatticeProb/Sandpile/Toppling.lean
   LatticeProb/Sandpile/Waves.lean
 
-The following files are adapted from https://github.com/nitromannitol/Harmonic-Balls-LQG,
-under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
-repository:
+The following files adapt code from the Lean formalization accompanying Bou-Rabee and Gwynne,
+*Harmonic balls in Liouville quantum gravity*, arXiv:2208.11795, which is
+https://github.com/nitromannitol/Harmonic-Balls-LQG, under the Apache License, Version 2.0
+(see LICENSE). The header of each file names that formalization:
 
-  LatticeProb/Analysis/PlanarGreen.lean
   LatticeProb/Gauss/CameronMartinDerived.lean
   LatticeProb/Gauss/CameronMartinDerived2.lean
   LatticeProb/Gauss/CircleAverageApprox.lean
   LatticeProb/Gauss/CircleAverageApprox2.lean
   LatticeProb/Gauss/GFF.lean
   LatticeProb/Gauss/GFFAffineInvariance.lean
-  LatticeProb/LQG/LQGMassInner.lean
   LatticeProb/LQG/LQGMeasure.lean
   LatticeProb/LQG/LQGMeasureDerived.lean
   LatticeProb/LQG/LQGMeasureFullSupport.lean
@@ -285,8 +284,6 @@ repository:
   LatticeProb/LQG/WeylOffOrigin.lean
   LatticeProb/Prob/WeylMassMeasurable.lean
   LatticeProb/Prob/WeylSupMeasurable.lean
-  LatticeProb/Topology/PlaneDomainConvexCompact.lean
-  LatticeProb/Topology/PlaneTopology.lean
 
 The following files are adapted from
 https://github.com/nitromannitol/Divisible-Sandpile-Percolation,
