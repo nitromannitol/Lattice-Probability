@@ -32,12 +32,13 @@ MIRRORS = ("https://github.com/leanprover/lean4/releases/download/{tag}/{asset}"
 # A toolchain bump edits lean-toolchain and this one entry.
 PINNED = {
     "leanprover/lean4:v4.32.0": {"linux-x86_64": ("lean-4.32.0-linux.tar.zst", 559392068, "fca846f3588724a38ad19ee40292c67cb7438d7555903372e3308eef795ba516")},
+    "leanprover/lean4:v4.35.0-rc2": {"linux-x86_64": ("lean-4.35.0-rc2-linux.tar.zst", 595391556, "b67d0e0ba959fc74e186f1b44aebca32d6ecb6a28f8e9a029fc4e9f73398a049")},
 }
 
 
 def parse_toolchain(text):
-    """Return the release tag, such as v4.32.0, named by a lean-toolchain line, or None."""
-    match = re.fullmatch(r"leanprover/lean4:(v\d+\.\d+\.\d+)", text.strip())
+    """Return the release tag, such as v4.32.0 or v4.35.0-rc2, named by a lean-toolchain line, or None."""
+    match = re.fullmatch(r"leanprover/lean4:(v\d+\.\d+\.\d+(?:-rc\d+)?)", text.strip())
     return match.group(1) if match else None
 
 
