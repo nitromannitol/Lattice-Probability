@@ -1,8 +1,8 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.OneSidedAlternation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.OneSidedAlternation at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced. -/
 import Mathlib.Order.Interval.Set.Monotone
 import Mathlib.Data.Nat.SuccPred
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! Recurrent low and high values immediately to the right of a point produce
 arbitrarily long finite increasing alternating samples. This is the deterministic

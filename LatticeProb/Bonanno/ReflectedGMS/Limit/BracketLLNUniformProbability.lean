@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.BracketLLNUniformProbability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.BracketLLNUniformProbability at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.MeasureTheory.Measure.Basic
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 
@@ -112,7 +112,7 @@ theorem exists_gt_grid_of_monotone
     ∃ i ∈ Finset.range (N + 1),
       ε / 2 < |W ((i : ℝ≥0) * δ₀) - v * (((i : ℝ≥0) * δ₀ : ℝ≥0) : ℝ)| := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hTR : (N : ℝ) * (δ₀ : ℝ) = (T : ℝ) := by
     rw [← hTδ]; push_cast; ring
   have hsR : ∀ i : ℕ, (((i : ℝ≥0) * δ₀ : ℝ≥0) : ℝ) = (i : ℝ) * (δ₀ : ℝ) := by

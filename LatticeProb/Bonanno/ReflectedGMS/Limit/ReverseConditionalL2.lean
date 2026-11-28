@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ReverseConditionalL2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ReverseConditionalL2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 
@@ -149,7 +149,7 @@ theorem tendsto_eLpNorm_condExp_iInf {m : ℕ → MeasurableSpace Ω} (hm : ∀ 
   have hfactInf : Fact ((⨅ k, m k) ≤ m0) := ⟨hmInf⟩
   have hKanti : Antitone fun n => lpMeas ℝ ℝ (m n) 2 μ := by
     intro a b hab
-    rw [SetLike.le_def]
+    rw [IsConcreteLE.le_iff]
     exact fun x hx => lpMeas_mono (hmono hab) x hx
   obtain ⟨G, hG⟩ :=
     cauchySeq_tendsto_of_complete

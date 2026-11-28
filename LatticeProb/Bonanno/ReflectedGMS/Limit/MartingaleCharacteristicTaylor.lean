@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.MartingaleCharacteristicTaylor at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.MartingaleCharacteristicTaylor at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Probability.Independence.CharacteristicFunction
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 
@@ -113,10 +113,7 @@ theorem norm_condExp_cexp_sub_quadratic_taylor_le
   have h3int : Integrable (fun ω => T3 (Z ω)) P := T3.integrable_comp hZ1
   have h4int : Integrable (fun ω => T4 (Z ω ^ 2)) P := T4.integrable_comp hZ2
   have hmabs : Measurable fun ω => |Z ω| := by
-    first
-      | fun_prop
-      | measurability
-      | exact (Measurable.abs hZm)
+    fun_prop
   have hindmeas : MeasurableSet {ω | δ < |Z ω|} := measurableSet_lt measurable_const hmabs
   have hindint :
       Integrable (fun ω => Set.indicator {ω | δ < |Z ω|} (fun ω => Z ω ^ 2) ω) P :=

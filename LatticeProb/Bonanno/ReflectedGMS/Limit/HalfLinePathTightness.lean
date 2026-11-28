@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.HalfLinePathTightness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.HalfLinePathTightness at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.ProperSpace
@@ -72,6 +72,7 @@ def halfLineGood (e₀ : E) (R : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) : Set C
 
 variable {e₀ : E} {R : ℕ → ℝ} {δ : ℕ → ℕ → ℝ}
 
+omit [ProperSpace E] in
 theorem mem_halfLineGoodProduct {g : ℝ≥0 → E}
     (h1 : ∀ m : ℕ, ∀ t ≤ (m : ℝ≥0), dist (g t) e₀ ≤ R m)
     (h2 : ∀ m k : ℕ, ∀ s ≤ (m : ℝ≥0), ∀ t ≤ (m : ℝ≥0), dist s t < δ m k →
@@ -83,12 +84,14 @@ theorem mem_halfLineGoodProduct {g : ℝ≥0 → E}
   · simp only [Set.mem_iInter]
     exact fun m k s hs t ht hst => h2 m k s hs t ht hst
 
+omit [ProperSpace E] in
 theorem halfLineGoodProduct_size {g : ℝ≥0 → E} (hg : g ∈ halfLineGoodProduct e₀ R δ)
     (m : ℕ) {t : ℝ≥0} (ht : t ≤ (m : ℝ≥0)) : dist (g t) e₀ ≤ R m := by
   have h := hg.1
   simp only [Set.mem_iInter] at h
   exact h m t ht
 
+omit [ProperSpace E] in
 theorem halfLineGoodProduct_modulus {g : ℝ≥0 → E} (hg : g ∈ halfLineGoodProduct e₀ R δ)
     (m k : ℕ) {s t : ℝ≥0} (hs : s ≤ (m : ℝ≥0)) (ht : t ≤ (m : ℝ≥0))
     (hst : dist s t < δ m k) : dist (g s) (g t) ≤ 1 / (k + 1) := by
@@ -96,6 +99,7 @@ theorem halfLineGoodProduct_modulus {g : ℝ≥0 → E} (hg : g ∈ halfLineGood
   simp only [Set.mem_iInter] at h
   exact h m k s hs t ht hst
 
+omit [ProperSpace E] in
 theorem isClosed_halfLineGoodProduct (e₀ : E) (R : ℕ → ℝ) (δ : ℕ → ℕ → ℝ) :
     IsClosed (halfLineGoodProduct e₀ R δ) := by
   refine IsClosed.inter ?_ ?_
@@ -106,6 +110,7 @@ theorem isClosed_halfLineGoodProduct (e₀ : E) (R : ℕ → ℝ) (δ : ℕ → 
       isClosed_iInter fun _ => ?_
     exact isClosed_le ((continuous_apply s).dist (continuous_apply t)) continuous_const
 
+omit [ProperSpace E] in
 /-- A window modulus on every window forces continuity of a raw function. -/
 theorem continuous_of_mem_halfLineGoodProduct (hδ : ∀ m k, 0 < δ m k)
     {g : ℝ≥0 → E} (hg : g ∈ halfLineGoodProduct e₀ R δ) : Continuous g := by
@@ -129,6 +134,7 @@ theorem continuous_of_mem_halfLineGoodProduct (hδ : ∀ m k, 0 < δ m k)
     (halfLineGoodProduct_modulus hg (⌈(x : ℝ)⌉₊ + 1) k hym hxm
       (lt_of_lt_of_le hy (min_le_left _ _))) hk
 
+omit [ProperSpace E] in
 theorem halfLineGoodProduct_subset_pi :
     halfLineGoodProduct e₀ R δ ⊆
       Set.univ.pi (fun t : ℝ≥0 => Metric.closedBall e₀ (R ⌈(t : ℝ)⌉₊)) := by
@@ -145,6 +151,7 @@ theorem isCompact_halfLineGoodProduct :
     (isCompact_univ_pi fun t : ℝ≥0 => isCompact_closedBall e₀ (R ⌈(t : ℝ)⌉₊))
     (isClosed_halfLineGoodProduct e₀ R δ) halfLineGoodProduct_subset_pi
 
+omit [ProperSpace E] in
 theorem image_toFun_halfLineGood (hδ : ∀ m k, 0 < δ m k) :
     ContinuousMap.toFun '' halfLineGood e₀ R δ = halfLineGoodProduct e₀ R δ := by
   apply Set.Subset.antisymm
@@ -153,6 +160,7 @@ theorem image_toFun_halfLineGood (hδ : ∀ m k, 0 < δ m k) :
   · intro g hg
     exact ⟨⟨g, continuous_of_mem_halfLineGoodProduct hδ hg⟩, hg, rfl⟩
 
+omit [ProperSpace E] in
 theorem equicontinuous_halfLineGood (hδ : ∀ m k, 0 < δ m k) :
     Equicontinuous ((↑) : halfLineGood e₀ R δ → ℝ≥0 → E) := by
   rw [Equicontinuous]
@@ -188,6 +196,7 @@ theorem isCompact_halfLineGood (hδ : ∀ m k, 0 < δ m k) :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- **Per-window size and modulus tails give tightness of path laws on the
 non-compact half-line.**  No measurability of the failure sets is required:
 only countable subadditivity of the measures is used. -/
