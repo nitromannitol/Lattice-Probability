@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussDensity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussDensity at commit fdb5cad; only the module paths of local imports are changed; unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GaussLinAlg
 
  
@@ -32,6 +32,7 @@ theorem withDensity_map_measurableEquiv {α β : Type*} [MeasurableSpace α] [Me
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
  
+omit [DecidableEq V] in
 theorem pi_gaussianReal_eq_withDensity :
     Measure.pi (fun _ : V => gaussianReal 0 1) =
       volume.withDensity (fun x : V → ℝ => ENNReal.ofReal (∏ v, gaussianPDFReal 0 1 (x v))) := by
@@ -71,6 +72,7 @@ theorem pi_gaussianReal_eq_withDensity :
   rfl
 
  
+omit [DecidableEq V] in
 theorem stdGaussian_eq_withDensity :
     stdGaussian (EuclideanSpace ℝ V) =
       volume.withDensity (fun y : EuclideanSpace ℝ V =>
@@ -83,6 +85,7 @@ theorem stdGaussian_eq_withDensity :
   rfl
 
  
+omit [DecidableEq V] in
 theorem prod_gaussianPDFReal (y : V → ℝ) :
     ∏ v, gaussianPDFReal 0 1 (y v) =
       (Real.sqrt (2 * Real.pi))⁻¹ ^ Fintype.card V * Real.exp (-(1 / 2) * (y ⬝ᵥ y)) := by

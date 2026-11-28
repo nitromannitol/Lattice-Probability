@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.LineVariation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.LineVariation at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.AELineConnectivity
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.ExtendedEnergy
 import Mathlib.Analysis.MeanInequalities
@@ -133,11 +133,11 @@ theorem horizontalLineEdgeTerm_apply (F : IndexedCells V) (f : V → ℝ) (a b :
   by_cases hhit : y ∈ horizontalHitOffsets F a b p.1 ∩ horizontalHitOffsets F a b p.2
   · rw [horizontalLineEdgeTerm, Set.indicator_of_mem hhit, edgeGradAbs]
     by_cases hadj : F.graph.Adj p.1 p.2
-    · rw [if_pos hadj, if_pos ⟨hadj, hhit.1, hhit.2⟩]
-    · rw [if_neg hadj, if_neg]
+    · rw [ite_eq_left hadj, ite_eq_left ⟨hadj, hhit.1, hhit.2⟩]
+    · rw [ite_eq_right hadj, ite_eq_right]
       rintro ⟨hadj', -, -⟩
       exact hadj hadj'
-  · rw [horizontalLineEdgeTerm, Set.indicator_of_notMem hhit, if_neg]
+  · rw [horizontalLineEdgeTerm, Set.indicator_of_notMem hhit, ite_eq_right]
     rintro ⟨-, h1, h2⟩
     exact hhit ⟨h1, h2⟩
 
@@ -224,7 +224,7 @@ theorem horizontalEdgeOffsetLength_mul_edgeGradAbs_le (F : IndexedCells V) (f : 
         (horizontalEdgeOffsetLength F a b p * reciprocalConductance F.graph p ^ (2⁻¹ : ℝ)) *
             (edgeGradAbs F.graph f p * ENNReal.ofReal (F.graph.c p.1 p.2) ^ (2⁻¹ : ℝ))
           = horizontalEdgeOffsetLength F a b p * edgeGradAbs F.graph f p := by
-      rw [reciprocalConductance, if_pos hadj, mul_mul_mul_comm,
+      rw [reciprocalConductance, ite_eq_left hadj, mul_mul_mul_comm,
         ← ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2⁻¹),
         ENNReal.inv_mul_cancel h0 htop, ENNReal.one_rpow, mul_one]
     exact le_of_eq key.symm
@@ -274,12 +274,12 @@ theorem tsum_edgeGradAbs_sq_mul_conductance (G : ReflectedWalk.ConductanceGraph 
     rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2),
       ennreal_rpow_inv_two_rpow_two, ENNReal.rpow_two]
     by_cases hadj : G.Adj p.1 p.2
-    · rw [edgeGradAbs, if_pos hadj, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs,
+    · rw [edgeGradAbs, ite_eq_left hadj, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs,
         ← ENNReal.ofReal_mul (sq_nonneg _)]
       simp only [ReflectedWalk.ConductanceGraph.gradSq]
       rw [mul_comm]
     · have hc : G.c p.1 p.2 = 0 := le_antisymm (not_lt.1 hadj) (G.c_nonneg _ _)
-      rw [edgeGradAbs, if_neg hadj]
+      rw [edgeGradAbs, ite_eq_right hadj]
       simp only [ReflectedWalk.ConductanceGraph.gradSq, hc]
       simp
   rw [tsum_congr hterm, energyENN]

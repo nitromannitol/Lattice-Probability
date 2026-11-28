@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eConcat at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eConcat at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused instance arguments are omitted from some theorems and unused binder names in proofs are replaced by underscores. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.Internal
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -55,25 +55,25 @@ theorem p412eIdx_eq {t : ℝ} {k : ℕ} (h1 : p412eU k ≤ t) (h2 : t < p412eU (
   classical
   have ht : t < 1 := h2.trans (p412eU_lt_one _)
   unfold p412eIdx
-  rw [dif_pos ht, Nat.find_eq_iff]
+  rw [dite_eq_left ht, Nat.find_eq_iff]
   unfold p412eU at h1 h2
   refine ⟨by linarith, fun n hn => ?_⟩
   have := pow_le_pow_of_le_one (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num)
     (Nat.succ_le_of_lt hn)
   rw [Nat.succ_eq_add_one] at this
-  push_neg; linarith
+  push Not; linarith
 
 theorem p412eIdx_spec {t : ℝ} (h0 : 0 ≤ t) (ht : t < 1) :
     p412eU (p412eIdx t) ≤ t ∧ t < p412eU (p412eIdx t + 1) := by
   classical
-  have hk : p412eIdx t = Nat.find (p412e_exists_idx ht) := by unfold p412eIdx; rw [dif_pos ht]
+  have hk : p412eIdx t = Nat.find (p412e_exists_idx ht) := by unfold p412eIdx; rw [dite_eq_left ht]
   have hs := Nat.find_spec (p412e_exists_idx ht)
   rw [← hk] at hs
   refine ⟨?_, by unfold p412eU; linarith⟩
   rcases hk' : p412eIdx t with _ | j
   · simpa [p412eU_zero] using h0
   · have hmin := Nat.find_min (p412e_exists_idx ht) (m := j) (by omega)
-    push_neg at hmin
+    push Not at hmin
     unfold p412eU; linarith
 
 /-- the affine reparametrization `[u_k, u_{k+1}] → [0, 1]` -/
@@ -96,7 +96,7 @@ theorem p412ePhi_mono (k : ℕ) : Monotone (p412ePhi k) := fun s t h => by
   nlinarith
 
 theorem p412ePhi_mapsTo (k : ℕ) : MapsTo (p412ePhi k) (Icc (p412eU k) (p412eU (k + 1))) (Icc 0 1) :=
-  fun t ht => ⟨p412ePhi_lo k ▸ p412ePhi_mono k ht.1, p412ePhi_hi k ▸ p412ePhi_mono k ht.2⟩
+  fun _ ht => ⟨p412ePhi_lo k ▸ p412ePhi_mono k ht.1, p412ePhi_hi k ▸ p412ePhi_mono k ht.2⟩
 
 variable {X : Type*} [MetricSpace X]
 
@@ -104,6 +104,7 @@ variable {X : Type*} [MetricSpace X]
 def p412eCat (γ : ℕ → ℝ → X) (q : X) (t : ℝ) : X :=
   if t < 1 then γ (p412eIdx t) (p412ePhi (p412eIdx t) t) else q
 
+omit [MetricSpace X] in
 theorem p412eCat_eqOn {γ : ℕ → ℝ → X} {q : X} (hj : ∀ k, γ k 1 = γ (k + 1) 0) (k : ℕ) :
     EqOn (p412eCat γ q) (γ k ∘ p412ePhi k) (Icc (p412eU k) (p412eU (k + 1))) := by
   intro t ht
@@ -115,9 +116,9 @@ theorem p412eCat_eqOn {γ : ℕ → ℝ → X} {q : X} (hj : ∀ k, γ k 1 = γ 
         have := pow_right_injective₀ (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num) (by linarith :
           (1 / 2 : ℝ) ^ a = (1 / 2) ^ b)
         exact this) (Nat.lt_succ_self _))
-    simp only [p412eCat, if_pos (p412eU_lt_one _), hi, Function.comp_apply, p412ePhi_hi,
+    simp only [p412eCat, ite_eq_left (p412eU_lt_one _), hi, Function.comp_apply, p412ePhi_hi,
       p412ePhi_lo, hj]
-  · simp only [p412eCat, if_pos (h.trans (p412eU_lt_one _)), p412eIdx_eq ht.1 h,
+  · simp only [p412eCat, ite_eq_left (h.trans (p412eU_lt_one _)), p412eIdx_eq ht.1 h,
       Function.comp_apply]
 
 theorem p412eCat_contOn_piece {γ : ℕ → ℝ → X} {q : X} (hc : ∀ k, ContinuousOn (γ k) (Icc 0 1))
@@ -177,7 +178,7 @@ theorem p412e_concat {γ : ℕ → ℝ → X} {q : X} (hc : ∀ k, ContinuousOn 
     obtain ⟨hk1, hk2⟩ := p412eIdx_spec ht.1 h1
     set k := p412eIdx t
     have hkN : N ≤ k := by
-      by_contra hlt; push_neg at hlt
+      by_contra hlt; push Not at hlt
       have := p412eU_mono (Nat.succ_le_of_lt hlt)
       exact absurd (htN.trans hk2) (not_lt.2 this)
     have hmem := p412ePhi_mapsTo k ⟨hk1, hk2.le⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.CellSlotMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.CellSlotMeasurable at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Code
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
@@ -42,7 +42,7 @@ theorem isClosed_cellMem :
   have hset : {p : CompactCell × Plane | p.2 ∈ (p.1 : Set Plane)}
       = (fun p : CompactCell × Plane => Metric.infDist p.2 (p.1 : Set Plane)) ⁻¹' {0} := by
     ext p
-    simp only [mem_preimage, mem_singleton_iff, mem_setOf_eq]
+    simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq]
     exact p.1.isCompact.isClosed.mem_iff_infDist_zero p.1.nonempty
   rw [hset]
   exact isClosed_singleton.preimage hcont

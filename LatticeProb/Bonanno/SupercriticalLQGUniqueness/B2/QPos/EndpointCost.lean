@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.EndpointCost at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.EndpointCost at commit fdb5cad; only the module paths of local imports are changed; unused binder names in proofs are replaced by underscores. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBox
 
  
@@ -41,6 +41,6 @@ theorem dgff_inclusive_subpath_le {V : Type*} (ξ : ℝ) (h : V → ℝ)
     inclusivePathCost (fun v => Real.exp (ξ * h v)) middle ≤
       inclusivePathCost (fun v => Real.exp (ξ * h v))
         (before ++ middle ++ after) :=
-  inclusivePathCost_subpath_le _ (fun v => (Real.exp_pos _).le) _ _ _
+  inclusivePathCost_subpath_le _ (fun _ => (Real.exp_pos _).le) _ _ _
 
 end SupercriticalLQGUniqueness.B2.QPos

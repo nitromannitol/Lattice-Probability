@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareCK at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatKernelSquareCK at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquare
 import Mathlib.MeasureTheory.Integral.Prod
 
@@ -81,7 +81,7 @@ lemma measurable_tsum_gauss1 {α : Type*} [MeasurableSpace α] (s L : ℝ) {c : 
     rw [ENNReal.tsum_toReal_eq (fun _ => ENNReal.ofReal_ne_top)]
     simp [ENNReal.toReal_ofReal (gauss1_nonneg _ _)]
   rw [e]
-  refine (Measurable.ennreal_tsum fun n => ENNReal.measurable_ofReal.comp ?_).ennreal_toReal
+  refine (Measurable.tsum fun n => ENNReal.measurable_ofReal.comp ?_).ennreal_toReal
   exact (continuous_gauss1 s).measurable.comp (hc.add_const _)
 
 lemma intervalDirKernel_eq_sub {a L s : ℝ} (hs : 0 < s) (hL : 0 < L) (u v : ℝ) :

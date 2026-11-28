@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.UnstoppedContinuousLindeberg at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.UnstoppedContinuousLindeberg at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ConditionalGaussianIdentification
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -205,7 +205,7 @@ theorem gridCapSet_eq_biInter (M : ℝ≥0 → Ω → ℝ) (g : ℕ → ℝ≥0)
     gridCapSet M g K i
       = ⋂ k ∈ Finset.range (i + 1), {ω | |M (g k) ω - M (g 0) ω| ≤ K} := by
   ext ω
-  simp only [gridCapSet, Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range, Nat.lt_succ_iff]
+  simp only [gridCapSet, Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range, Nat.lt_succ_iff]
 
 theorem gridCapSet_subset (M : ℝ≥0 → Ω → ℝ) (g : ℕ → ℝ≥0) (K : ℝ) {i j : ℕ} (hij : i ≤ j) :
     gridCapSet M g K j ⊆ gridCapSet M g K i :=
@@ -214,7 +214,7 @@ theorem gridCapSet_subset (M : ℝ≥0 → Ω → ℝ) (g : ℕ → ℝ≥0) (K 
 theorem gridCapSet_zero (M : ℝ≥0 → Ω → ℝ) (g : ℕ → ℝ≥0) {K : ℝ} (hK : 0 ≤ K) :
     gridCapSet M g K 0 = (Set.univ : Set Ω) := by
   ext ω
-  simp only [gridCapSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+  simp only [gridCapSet, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
   intro k hk
   obtain rfl : k = 0 := Nat.le_zero.1 hk
   simpa using hK

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationCov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationCov at commit 31e7483; only the module paths of local imports are changed; unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGDimension.Gaussian.Concentration
 import LatticeProb.Bonanno.LQGDimension.Gaussian.SteinIBP
 import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -56,27 +56,33 @@ namespace SmoothBdd
 
 variable {f : E → ℝ} {f' : E → E} {C C' : ℝ}
 
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma hasFDerivAt (hf : SmoothBdd f f' C C') (x : E) :
     HasFDerivAt f (InnerProductSpace.toDual ℝ E (f' x)) x :=
   hasGradientAt_iff_hasFDerivAt.1 (hf.hasGrad x)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma continuous (hf : SmoothBdd f f' C C') : Continuous f :=
   continuous_iff_continuousAt.2 fun x => (hf.hasFDerivAt x).continuousAt
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Derivative along a `C¹` curve. -/
 lemma hasDerivAt_comp (hf : SmoothBdd f f' C C') {γ : ℝ → E} {γ' : E} {t : ℝ}
     (hγ : HasDerivAt γ γ' t) : HasDerivAt (fun s => f (γ s)) ⟪f' (γ t), γ'⟫ t := by
   have := (hf.hasFDerivAt (γ t)).comp_hasDerivAt t hγ
   simpa [Function.comp_def, InnerProductSpace.toDual_apply_apply] using this
 
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma C_nonneg (hf : SmoothBdd f f' C C') : 0 ≤ C := (abs_nonneg _).trans (hf.bdd 0)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma C'_nonneg (hf : SmoothBdd f f' C C') : 0 ≤ C' := (norm_nonneg _).trans (hf.bdd' 0)
 
 end SmoothBdd
 
 variable {f g : E → ℝ} {f' g' : E → E} {C C' D D' : ℝ}
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The rotation curve has derivative `cos θ x - sin θ y`. -/
 lemma hasDerivAt_rotCurve (x y : E) (θ : ℝ) :
     HasDerivAt (fun s => Real.sin s • x + Real.cos s • y)
@@ -85,6 +91,7 @@ lemma hasDerivAt_rotCurve (x y : E) (θ : ℝ) :
   rw [sub_eq_add_neg, ← neg_smul]
   exact h
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Pointwise fundamental theorem of calculus along the rotation. -/
 lemma sub_eq_integral_rot (hg : SmoothBdd g g' D D') (p : E × E) :
     g p.1 - g p.2 = ∫ θ in (0 : ℝ)..(π / 2), ⟪g' (rotPair θ p).1, (rotPair θ p).2⟫ := by
@@ -105,6 +112,7 @@ lemma rotPair_rotPair (θ : ℝ) (p : E × E) : rotPair θ (rotPair θ p) = p :=
   have h := Real.sin_sq_add_cos_sq θ
   ext <;> simp only [rotPair] <;> match_scalars <;> first | linear_combination h | ring
 
+omit [BorelSpace E] in
 /-- The integral of a function of the first coordinate under `μ.prod μ`. -/
 lemma integral_prod_fst_stdGaussian {h : E → ℝ} (hh : Integrable h (stdGaussian E)) :
     ∫ p, h p.1 ∂((stdGaussian E).prod (stdGaussian E)) = ∫ x, h x ∂(stdGaussian E) := by

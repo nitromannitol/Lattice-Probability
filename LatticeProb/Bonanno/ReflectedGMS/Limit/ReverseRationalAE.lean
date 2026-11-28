@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ReverseRationalAE at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ReverseRationalAE at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseRationalMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseConditionalL1
 
@@ -154,8 +154,8 @@ theorem tendsto_condExp_iInf_rat_ae (hle : ∀ q, ms q ≤ m0) (hanti : Antitone
     measure_iUnion_null fun j =>
       measure_forall_exists_rat_ge_lt_abs_condExp_sub_iInf_eq_zero hle hanti hf (by positivity)
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 hzero] with ω hω
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq] at hω
-  push_neg at hω
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq] at hω
+  push Not at hω
   rw [Metric.tendsto_atTop]
   intro ε hε
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt hε
