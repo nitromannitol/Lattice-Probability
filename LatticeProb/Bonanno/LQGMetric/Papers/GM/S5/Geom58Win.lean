@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58Win at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced and linter-suggested tactic edits are applied. -/
+   source module LQGMetric.Papers.GM.S5.Geom58Win at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced, linter-suggested tactic edits are applied and unused binder names are renamed. -/
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Order.IntermediateValue
@@ -98,7 +98,7 @@ lemma left_mem_stair {R : ℝ} (hR : 0 ≤ R) (z w : ℂ) : z + 2 * (R : ℂ) �
   · simp
   · simp; linarith
 
-lemma right_mem_stair {R : ℝ} (hR : 0 ≤ R) {z w : ℂ} (hzw : z.re + 7 * R ≤ w.re) :
+lemma right_mem_stair {R : ℝ} (_hR : 0 ≤ R) {z w : ℂ} (hzw : z.re + 7 * R ≤ w.re) :
     w - 2 * (R : ℂ) ∈ stair R z w := by
   refine Or.inr (mem_hSeg.2 ⟨?_, ?_, ?_⟩)
   · simp

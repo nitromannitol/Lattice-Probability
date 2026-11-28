@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L21A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L21A at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -52,7 +52,7 @@ lemma l321_M_le {ε β : ℝ} {M : ℕ} (hε : 0 < ε) (hδ : ε ^ β ≤ 2 * (2
   linarith
 
 /-- **`T_S ε ≤ ε_*`** (DG:1715–1716) -/
-theorem l321_x_le {γ β ε ζt Mx m εs : ℝ} {M k : ℕ} (hγ : 0 < γ) (hβ : 0 ≤ β)
+theorem l321_x_le {γ β ε ζt Mx m εs : ℝ} {M k : ℕ} (hγ : 0 < γ) (_hβ : 0 ≤ β)
     (hε : 0 < ε) (hεs : 0 < εs) (hδ : ε ^ β ≤ 2 * (2 : ℝ)⁻¹ ^ M)
     (hm : Mx - ζt * Real.log ε⁻¹ ≤ m) (hMx : |Mx| ≤ (2 + ζt) * β * Real.log ε⁻¹)
     (hs : -((1 - β * (2 + γ ^ 2 / 2) - γ * (2 + ζt) * β - γ * ζt) * Real.log ε⁻¹) +
@@ -73,7 +73,7 @@ theorem l321_x_le {γ β ε ζt Mx m εs : ℝ} {M k : ℕ} (hγ : 0 < γ) (hβ 
 
 /-- **the deterministic step of DG Lemma 3.21** (DG:1708–1719) -/
 theorem l321_tgt_le_thr {γ d ζ ζ₁ ζt β ε Mx m : ℝ} {M k : ℕ} (hγ : 0 < γ) (hd : 1 ≤ d)
-    (hζ₁ : 0 ≤ ζ₁) (hβ : 0 ≤ β) (hβξ : β * (2 + γ ^ 2 / 2) ≤ 1) (hε : 0 < ε) (hε1 : ε < 1)
+    (hζ₁ : 0 ≤ ζ₁) (hβ : 0 ≤ β) (_hβξ : β * (2 + γ ^ 2 / 2) ≤ 1) (hε : 0 < ε) (hε1 : ε < 1)
     (hδ : ε ^ β ≤ 2 * (2 : ℝ)⁻¹ ^ M)
     (hm : Mx - ζt * Real.log ε⁻¹ ≤ m) (hMx : |Mx| ≤ (2 + ζt) * β * Real.log ε⁻¹)
     (hpar : 1 / (d + ζ₁) * γ * ζt + ζ₁ / d ^ 2 * (1 + γ * (2 + ζt) * β) ≤ ζ / 2)

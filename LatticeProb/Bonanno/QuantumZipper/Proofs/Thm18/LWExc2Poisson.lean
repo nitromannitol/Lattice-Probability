@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.LWExc2Poisson at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm18.LWExc2Poisson at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import Mathlib.Analysis.Complex.Harmonic.Poisson
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 
@@ -59,7 +59,7 @@ lemma lwExc2_pk_cont {ρ : ℝ} {w : ℂ} (hw : w ∈ ball (0 : ℂ) ρ) :
 lemma lwExc2_abs_sphere {ρ : ℝ} (hρ : 0 < ρ) : sphere (0 : ℂ) |ρ| = sphere 0 ρ := by
   rw [abs_of_pos hρ]
 
-lemma lwExc2_pk_avg {ρ : ℝ} (hρ : 0 < ρ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) ρ) :
+lemma lwExc2_pk_avg {ρ : ℝ} (_hρ : 0 < ρ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) ρ) :
     Real.circleAverage (poissonKernel 0 w) 0 ρ = 1 := by
   have h := InnerProductSpace.HarmonicOnNhd.circleAverage_poissonKernel_smul
     (f := fun _ : ℂ => (1 : ℝ)) (c := 0) (R := ρ)
