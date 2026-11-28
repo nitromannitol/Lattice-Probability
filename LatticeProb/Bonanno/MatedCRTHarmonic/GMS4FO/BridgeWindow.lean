@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4FO.BridgeWindow at commit fdb5cad; only the module paths of local imports are changed, two unused hypothesis names are prefixed with an underscore.
+   source module MatedCRTHarmonic.GMS4FO.BridgeWindow at commit fdb5cad; only the module paths of local imports are changed, three unused hypothesis names are prefixed with an underscore and an unused section variable is omitted from one theorem.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.BridgeClock
 
@@ -168,6 +168,7 @@ theorem sweepStart_not_mem (hσ : c σ ∈ V) : c (σ + sweepStart (μ.restrict 
   rw [hst]
   exact H.sweepBot_le_sweep σ _
 
+omit H in
 theorem relTime_of_top_le {s : ℝ} (hs : sweepTop (μ.restrict V) c σ ≤ s) :
     relTime (μ.restrict V) c σ s = relTime (μ.restrict V) c σ (sweepTop (μ.restrict V) c σ) := by
   unfold relTime
@@ -207,7 +208,7 @@ theorem relTime_not_mem (hσ : c σ ∈ V) {u : ℝ} (hcu : c (σ + u) ∉ V) :
   · rw [H.relTime_of_le_bot σ hσ hb]
     exact H.sweepStart_not_mem σ hσ
   rcases le_or_gt (sweepTop (μ.restrict V) c σ) s with ht | ht
-  · rw [H.relTime_of_top_le σ ht]
+  · rw [relTime_of_top_le σ ht]
     exact (H.relTime_top_spec σ hσ).2
   obtain ⟨hst, -⟩ := H.sweepStart_spec σ hσ
   set A := {v | sweepStart (μ.restrict V) c σ ≤ v ∧ min s (sweepTop (μ.restrict V) c σ) ≤ S v}
