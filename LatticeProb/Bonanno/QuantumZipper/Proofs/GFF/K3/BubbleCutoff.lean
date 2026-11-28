@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.BubbleCutoff at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused tactics are removed. -/
+   source module QuantumZipper.Proofs.GFF.K3.BubbleCutoff at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused tactics are removed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.MixedPoincare
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -293,7 +293,7 @@ lemma bubbleCutoff_ratio_le (u v : ℝ) :
   exact mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le
 
 /-- `|s'|` in terms of `u = 1/x`, `v = 1/(1-x)` in the window `0 < x < 1`. -/
-lemma bubbleCutoff_abs_deriv_smoothTransition_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+lemma bubbleCutoff_abs_deriv_smoothTransition_eq {x : ℝ} (_hx0 : 0 < x) (_hx1 : x < 1) :
     |deriv Real.smoothTransition x| =
       ((x⁻¹) ^ 2 + ((1 - x)⁻¹) ^ 2) *
         (expNegInvGlue x * expNegInvGlue (1 - x) /

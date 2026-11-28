@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm11.ForwardClock at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm11.ForwardClock at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardFlow
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardHolo
 import LatticeProb.Bonanno.QuantumZipper.GFF.Kernels
@@ -176,7 +176,7 @@ lemma sol_contOn_two_div_sq (hu : IsForwardSol W z T u) :
 
 /-! ## FD-1: clock identities -/
 
-lemma sol_im_eq_clock (hW : Continuous W) (hz : 0 < z.im) (hu : IsForwardSol W z T u) {t : ℝ}
+lemma sol_im_eq_clock (_hW : Continuous W) (_hz : 0 < z.im) (hu : IsForwardSol W z T u) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) T) :
     (u t).im = z.im * Real.exp (-2 * ∫ s in (0 : ℝ)..t, 1 / ‖u s‖ ^ 2) := by
   set S : ℝ → ℝ := fun τ => ∫ s in (0 : ℝ)..τ, 1 / ‖u s‖ ^ 2 with hS_def

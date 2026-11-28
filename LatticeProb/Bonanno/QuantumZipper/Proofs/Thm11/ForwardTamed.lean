@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm11.ForwardTamed at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.Thm11.ForwardTamed at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardHolo
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardFlow
 
@@ -180,7 +180,7 @@ def tamedZ (W : ℝ → ℝ) (c : ℝ) (a : ℂ) (t : ℝ) : ℂ := tamedUnc W c
 def tamedA (W : ℝ → ℝ) (c : ℝ) (a : ℂ) (t : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..t, tamedAField c (tamedZ W c a s)
 
-theorem tamedUnc_eq_of_sol (hW : Continuous W) {c : ℝ} (hc : 0 < c) {T : ℝ} (hT : 0 ≤ T)
+theorem tamedUnc_eq_of_sol (hW : Continuous W) {c : ℝ} (hc : 0 < c) {T : ℝ} (_hT : 0 ≤ T)
     {V : ℝ → ℂ} {a : ℂ} (hV0 : V 0 = a)
     (hV : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt V (tf W c t (V t)) (Icc 0 T) t) :
     ∀ t ∈ Icc (0 : ℝ) T, tamedUnc W c a t = V t := by
@@ -539,7 +539,7 @@ lemma exists_pos_le_norm_fwdSol {z : ℂ} {T : ℝ} (hT : 0 ≤ T) {v : ℝ → 
   exact ⟨‖v t₀‖, norm_pos_iff.2 (hv.2 t₀ ht₀).1, fun t ht => hmin ht⟩
 
 /-- **FD-5.** A forward solution started at a real point stays real. -/
-theorem im_isForwardSol_real (hW : Continuous W) {x : ℝ} {T : ℝ} (hT : 0 ≤ T) {v : ℝ → ℂ}
+theorem im_isForwardSol_real (_hW : Continuous W) {x : ℝ} {T : ℝ} (hT : 0 ≤ T) {v : ℝ → ℂ}
     (hv : IsForwardSol W (x : ℂ) T v) : ∀ t ∈ Icc (0 : ℝ) T, (v t).im = 0 := by
   obtain ⟨m, hm0, hm⟩ := exists_pos_le_norm_fwdSol hT hv
   set f : ℝ → ℝ := fun s => (v s + (W s : ℂ)).im with hf
