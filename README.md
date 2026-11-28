@@ -4,79 +4,78 @@
 [![Comparator audit](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml/badge.svg)](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml)
 
 A Lean 4 library of discrete probability and lattice potential theory, built on
-[mathlib](https://github.com/leanprover-community/mathlib4): random walks on `ℤᵈ` and on graphs,
-electrical networks and the Gaussian free field, the abelian sandpile, ergodic theorems,
-percolation, concentration inequalities and Brownian motion. It is the shared base of the Lean
-formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here
-once, and each formalization imports it. Its theorems are standard results, and each principal
-theorem cites its source in its docstring. The library has no `sorry` and uses only the standard
-axioms; a few theorems take a result of the literature as an explicit hypothesis, listed under
-[What is assumed](#what-is-assumed).
+[mathlib](https://github.com/leanprover-community/mathlib4). It covers random walks on `ℤᵈ` and on
+graphs, electrical networks, the Gaussian free field, the sandpile, ergodic theory, percolation,
+Brownian motion, plane topology and Liouville quantum gravity. It is the shared base of the Lean
+formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here once,
+and each formalization imports it.
+
+The library has 9987 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
+Its theorems are standard results, and each principal theorem cites its source in its docstring.
+The library states nineteen results of the literature as propositions. Sixteen of them are proved.
+The other three are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
 
 ## What the library contains
 
-- **Random walk on `ℤᵈ`** (`LatticeProb/Walk/`). Simple and lazy random walk: Gaussian bounds on the
-  transition probabilities, Green functions and their gradients, the potential kernel, local
-  central limit theorems, hitting probabilities, exit times and the range. For example,
-  `LatticeProb.LocalCLT.exists_abs_srwHeat_add_succ_sub_le` is the local central limit theorem on
-  `ℤᵈ` (Lawler–Limic, Theorem 2.1.3), and `LatticeProb.simpleRandomWalkRecurrent` is Pólya's
-  theorem in dimension two.
-- **Random walk on graphs** (`LatticeProb/Graph/`). The walk on a locally finite graph: the Nash
-  inequality and on-diagonal bounds, the Carne–Varopoulos bound
-  (`LatticeProb.Graph.walkLaw_eval_le_carneVaropoulos`), exit times, and the divisible sandpile
-  with the random-walk representation of its odometer.
-- **Electrical networks and the Gaussian free field** (`LatticeProb/Network/`). Energy, the
-  Dirichlet and Thomson principles, Rayleigh monotonicity, the Nash-Williams bound, the killed
-  Green function, escape probabilities, the maximum principle and a Caccioppoli inequality. The
-  discrete Gaussian free field with zero boundary values on a finite set is
-  `LatticeProb.Network.gff`; its covariance is the killed Green function.
-- **The abelian sandpile** (`LatticeProb/Sandpile/`). The integer sandpile on `ℤᵈ` under parallel
-  toppling, the Diaconis–Fulton wave decomposition, recurrence, and the least action principle of
-  Fey, Meester and Redig (`LatticeProb.Sandpile.le_of_isLegalToppling`).
-- **Ergodic theory** (`LatticeProb/Prob/`). The maximal and Birkhoff ergodic theorems, Kingman's
-  subadditive ergodic theorem (`LatticeProb.ae_tendsto_div`), the mean multiparameter subadditive
-  theorem of Akcoglu and Krengel along cubes, the ergodic decomposition, and the Hewitt–Savage and
-  other zero-one laws.
-- **Correlation inequalities and percolation** (`LatticeProb/Prob/`, `LatticeProb/Prob/Percolation/`).
-  The Harris, FKG and van den Berg–Kesten inequalities, Russo's formula
-  (`LatticeProb.Percolation.fpr_piv`), and Bernoulli bond percolation on `ℤ²`.
-- **Concentration and normal approximation** (`LatticeProb/Prob/`). The Bernstein, McDiarmid,
-  Freedman, Fuk–Nagaev, von Bahr–Esseen, Efron–Stein, Paley–Zygmund, Ottaviani, Doob and Pinsker
-  inequalities, and Gaussian concentration for Lipschitz functions. The one-dimensional
-  Berry–Esseen theorem for independent summands is `LatticeProb.berryEsseen_oneDim`; McLeish's
-  martingale central limit theorem, a normal comparison inequality and convex order are also
-  here.
-- **Gaussian processes and Brownian motion** (`LatticeProb/Gauss/`, `LatticeProb/Prob/`). The
-  Kolmogorov–Chentsov theorem, Brownian motion on `ℝᵈ` (`LatticeProb.exists_isBrownian`) and its
-  strong Markov property, exit times and exit positions, the isonormal process and white noise.
-- **Scaling limits and couplings** (`LatticeProb/Prob/Scaling/`, `LatticeProb/Prob/`). The
-  model-independent steps of a discrete-to-continuum limit: running maxima, the Cramér–Wold device,
-  Slutsky's lemma, the Skorokhod representation, and couplings that bound the Lévy–Prokhorov
-  distance.
-- **Analysis** (`LatticeProb/Analysis/`). Negative-order Sobolev norms and the Rellich–Kondrachov
-  compact embedding (`LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds`), dissipative-skew
-  generators and their resolvents, and smooth maxima. Regular variation, with Potter's bounds
-  (`LatticeProb.potter_bounds`) and Karamata's theorem, is in `LatticeProb/Prob/`.
-- **Plane topology** (`LatticeProb/Lattice/Planar/`, `LatticeProb/Topology/`). The Jordan
-  separation lemma on the square lattice (`LatticeProb.Lattice.Planar.separation`), polygonal
-  curves in the plane, curve spaces and curve length.
-- **Spanning forests and determinantal laws** (`LatticeProb/Graph/`, `LatticeProb/Combinatorics/`,
-  `LatticeProb/Prob/DPP/`, `LatticeProb/LinearAlgebra/`). An all-minors matrix-tree theorem, loop
-  erasure and cycle popping, and the monotone coupling of the determinantal laws of nested
-  projections (`LatticeProb.DPP.nested_projection_domination`).
-- **Continuum objects** (the top-level files of `LatticeProb/`). The particle-hole process on
-  `ℤᵈ`, and the white noise, heat kernels and optimal stopping values shared with Parking-Sharpness.
+- **Random walk on `ℤᵈ` and on graphs.** Simple and lazy random walk: Gaussian bounds on the
+  transition probabilities, Green functions and their gradients, the potential kernel, hitting
+  probabilities, exit times and the range. `LatticeProb.LocalCLT.exists_abs_srwHeat_add_succ_sub_le`
+  is the local central limit theorem on `ℤᵈ` (Lawler–Limic, Theorem 2.1.3), and
+  `LatticeProb.simpleRandomWalkRecurrent` is Pólya's theorem in dimension two. On a locally finite
+  graph the library proves the Nash inequality and the Carne–Varopoulos bound
+  (`LatticeProb.Graph.walkLaw_eval_le_carneVaropoulos`).
+- **Electrical networks and the Gaussian free field.** Energy, the Dirichlet and Thomson principles,
+  Rayleigh monotonicity, the Nash-Williams bound, the killed Green function, escape probabilities
+  and a Caccioppoli inequality. The discrete Gaussian free field with zero boundary values on a
+  finite set is `LatticeProb.Network.gff`; its covariance is the killed Green function.
+- **The sandpile.** The integer sandpile on `ℤᵈ` under parallel toppling, the Diaconis–Fulton wave
+  decomposition, recurrence, the least action principle of Fey, Meester and Redig
+  (`LatticeProb.Sandpile.le_of_isLegalToppling`), and the divisible sandpile with the random-walk
+  representation of its odometer.
+- **Ergodic theory.** The maximal and Birkhoff ergodic theorems, Kingman's subadditive ergodic
+  theorem (`LatticeProb.ae_tendsto_div`), the multiparameter subadditive theorem of Akcoglu and
+  Krengel, the ergodic decomposition, and the Hewitt–Savage and other zero-one laws.
+- **Percolation.** The Harris, FKG and van den Berg–Kesten inequalities, Russo's formula
+  (`LatticeProb.Percolation.fpr_piv`), Bernoulli percolation on `ℤᵈ` with Kesten's theorem and
+  sharpness of the phase transition, the Russo–Seymour–Welsh and Duminil-Copin arguments in the
+  plane, the Peierls argument, and critical percolation on `ℤ³`.
+- **Concentration and normal approximation.** The Bernstein, McDiarmid, Freedman, Fuk–Nagaev, von
+  Bahr–Esseen, Efron–Stein, Paley–Zygmund, Ottaviani, Doob and Pinsker inequalities, and Gaussian
+  concentration for Lipschitz functions. The one-dimensional Berry–Esseen theorem for independent
+  summands is `LatticeProb.berryEsseen_oneDim`. McLeish's martingale central limit theorem, a
+  normal comparison inequality and convex order are also here.
+- **Gaussian processes and Brownian motion.** The Kolmogorov–Chentsov theorem, Brownian motion on `ℝᵈ`
+  (`LatticeProb.exists_isBrownian`) and its strong Markov property, exit times and exit positions,
+  the isonormal process, white noise and the Cameron–Martin theorem.
+- **Scaling limits and couplings.** The model-independent steps of a discrete-to-continuum limit:
+  running maxima, the Cramér–Wold device, Slutsky's lemma, the Skorokhod representation, and
+  couplings that bound the Lévy–Prokhorov distance. Regular variation, with Potter's bounds
+  (`LatticeProb.potter_bounds`) and Karamata's theorem, is also here.
+- **Analysis.** Negative-order Sobolev norms and the Rellich–Kondrachov compact embedding
+  (`LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds`), Gilbarg–Trudinger estimates for the
+  Dirichlet problem, and dissipative-skew generators and their resolvents.
+- **Plane topology.** The Jordan separation lemma on the square lattice
+  (`LatticeProb.Lattice.Planar.separation`), the Jordan curve and Schoenflies theorems, polygonal
+  sets, unicoherence and Janiszewski's theorem, Cannon's planar topology, curve spaces and
+  curve length.
+- **Spanning forests and determinantal laws.** An all-minors matrix-tree theorem, loop erasure and
+  cycle popping, uniform spanning trees, and the monotone coupling of the determinantal laws of
+  nested projections (`LatticeProb.DPP.nested_projection_domination`).
+- **Liouville quantum gravity.** The Gaussian free field in the plane, Gaussian multiplicative
+  chaos and the area measure, quantum cones, mated-CRT maps and harmonic balls, the Liouville
+  first passage percolation metric, and Sheffield's quantum zipper.
+- **Reflected random walk in random environments.** The reflected walk on random planar cell
+  configurations and its invariance principle (Gwynne–Miller–Sheffield; Gwynne–Sung).
+- **Continuum objects.** The particle-hole process on `ℤᵈ`, and the white noise, heat kernels and
+  optimal stopping values shared with Parking-Sharpness.
 
-[`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal
-theorems and prints their axioms. The `alignment` section of [`formalization.yaml`](formalization.yaml)
-matches the theorems that formalize a cited result with their sources.
-
-The library contains about 187,000 lines of Lean in 957 modules (`LatticeProb.lean` and
-`LatticeProb/`), on top of mathlib.
+[`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems
+and prints their axioms. The `alignment` section of [`formalization.yaml`](formalization.yaml) matches
+the theorems that formalize a cited result with their sources.
 
 ## Which formalizations use it
 
-The following public formalization repositories require the library, each at a pinned commit:
+Twenty-six formalization repositories require the library, each at a pinned commit. The public ones are
 [`Centrally-Excited-Random-Walk`](https://github.com/nitromannitol/Centrally-Excited-Random-Walk),
 [`critical-long-range-conductance`](https://github.com/nitromannitol/critical-long-range-conductance),
 [`Divisible-Sandpile-Percolation`](https://github.com/nitromannitol/Divisible-Sandpile-Percolation),
@@ -100,69 +99,56 @@ The following public formalization repositories require the library, each at a p
 ## How to depend on it
 
 Require the library at a fixed commit in your `lakefile.lean`, and use the same Mathlib pin
-(`81a5d257c8e410db227a6665ed08f64fea08e997` on `main`):
+(`065356127b1dc0016f66b7283ce0ce2c4055aa55`):
 
 ```lean
 require «lattice-probability» from git
   "https://github.com/nitromannitol/Lattice-Probability.git" @ "<commit>"
 ```
 
-`import LatticeProb` pulls in the whole library; each module can also be imported alone. The
-comparator modules of `LatticeProbAudit/` are not a default target, so a dependent repository does
-not build them.
+Import the modules you need; each can be imported alone. The root module `LatticeProb` does not
+import every module. The comparator modules of `LatticeProbAudit/` are not a default target, so a
+dependent repository does not build them.
 
-The branch `main` is built with Lean `v4.32.0`. The formalizations built with Lean `v4.35.0-rc2`
-pin commits of the branch `idla/phase2`. Percolation-Cluster-Homogenization and Percolation-Rigidity
-pin the commit of the tag `percolation-rigidity-2026-11-03`.
+The library is built with Lean `v4.35.0-rc2`. The commits that the formalizations pin, on the earlier
+Lean `v4.32.0` line or on the branch `idla/phase2`, are ancestors of `main`, with one exception.
+Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of the tag
+`percolation-rigidity-2026-11-03`, which the tag keeps reachable.
 
-## What is assumed
+## Scope
 
-No result is assumed globally: the library adds no axiom. A theorem that rests on a result it does
-not prove takes that result as an explicit hypothesis, a `Prop` named in its statement. The cited
-results stated in [`LatticeProb/External/`](LatticeProb/External/) and not proved are:
-
-- **The Gaussian logarithmic Sobolev inequality** (Gross, 1975; Bakry and Émery, 1985),
-  `LatticeProb.GaussianLogSobolev n`. For the standard Gaussian law on `ℝⁿ` and a positive density
-  `h` whose logarithm is `C`-Lipschitz, the entropy `∫ h log h` is at most `C²/2`. Its Herbst
-  consequence is proved for every `n` (`LatticeProb.gaussianHerbstBound_all`). So Gaussian
-  concentration, `LatticeProb.gaussian_lipschitz_concentration_unconditional`, uses no cited input.
-- **Unicoherence for polygonal sets** (Newman, *Elements of the Topology of Plane Sets of Points*,
-  Chapter VI), `LatticeProb.PolygonalUnicoherence`. The frontier of a bounded component of the
-  complement of a compact connected finite union of segments in the plane is connected.
-- **Janiszewski's theorem for polygonal sets** (Newman, Chapter V, Theorem 9.3),
-  `LatticeProb.PolygonalJaniszewski`. If two compact finite unions of segments meet in at most one
-  point and neither separates a point `p` from infinity, their union does not separate `p` from
-  infinity. No theorem of the library uses this or the previous statement.
-- **Cubical toppling clusters** (Fey-den Boer and Redig, Theorem 4.1, lower-radius part,
-  [arXiv:math/0702450v2](https://arxiv.org/abs/math/0702450v2)),
-  `LatticeProb.External.FeyDenBoerRedigCubicalCluster`. For `d ≥ 2`, on the background `2d − 2`
-  with `N ≥ 2` extra chips at the origin, the toppled set is a cube of radius at least
-  `((N + 2d − 2)^{1/d} − 3)/2`.
-- **The radius bound of Fey, Levine and Peres** (Theorem 1.1,
-  [arXiv:0901.3805v2](https://arxiv.org/abs/0901.3805v2)), `LatticeProb.External.FeyLevinePeresRadius`.
-  For `d ≤ h ≤ 2d − 2` and `ε > 0`, the sites that topple from `h + n δ₀` eventually lie in the
-  cube of radius `((d + ε)/(2d − 1 − h)) (n/ω_d)^{1/d}`. The theorems of
-  [`LatticeProb/Sandpile/RadiusConsequences.lean`](LatticeProb/Sandpile/RadiusConsequences.lean)
-  take this and the previous statement as hypotheses.
-
-The other propositions of `LatticeProb/External/` are stated for the formalizations that cite
-them, and are proved:
+[`LatticeProb/External/`](LatticeProb/External/) states nineteen results of the literature as
+propositions, so that a formalization that cites one can carry it as a hypothesis. Sixteen are
+proved in the library with no hypothesis:
 
 | Proposition | Source | Proof |
 | --- | --- | --- |
-| `PotentialKernelAsymptotics` | Lawler–Limic, Theorems 4.3.1 and 4.4.4 | `LatticeProb.External.potentialKernelAsymptotics_holds` |
+| `GaussianLogSobolev` | Gross, 1975; Bakry–Émery, 1985 | `LatticeProb.gaussianLogSobolev_holds` |
+| `GaussianHerbstBound` | Herbst, 1975; Gross, 1975 | `LatticeProb.gaussianHerbstBound_all` |
+| `PolygonalUnicoherence` | Newman, *Elements of the Topology of Plane Sets of Points*, Chapter VI | `LatticeProb.polygonalUnicoherence` |
+| `PolygonalJaniszewski` | Newman, Chapter V, Theorem 9.3 | `LatticeProb.polygonalJaniszewski` |
+| `FeyDenBoerRedigCubicalCluster` | Fey–den Boer–Redig, Theorem 4.1, [arXiv:math/0702450v2](https://arxiv.org/abs/math/0702450v2) | `LatticeProb.External.feyDenBoerRedigCubicalCluster_holds` |
+| `FeyLevinePeresRadius` | Fey–Levine–Peres, Theorem 1.1, [arXiv:0901.3805v2](https://arxiv.org/abs/0901.3805v2) | `LatticeProb.External.feyLevinePeresRadius_holds` |
+| `LevinePeresShellBound` | Levine–Peres, Theorem 4.1, [arXiv:0704.0688](https://arxiv.org/abs/0704.0688) | `LatticeProb.External.levinePeresShellBound_holds` |
 | `FeyMeesterRedigLeastAction` | Fey–Meester–Redig, Theorem 2.8 | `LatticeProb.External.feyMeesterRedigLeastAction_holds` |
+| `PotentialKernelAsymptotics` | Lawler–Limic, Theorems 4.3.1 and 4.4.4 | `LatticeProb.External.potentialKernelAsymptotics_holds` |
 | `CarneVaropoulos` | Lyons–Peres, Theorem 13.4 | `LatticeProb.External.carneVaropoulos_holds` |
 | `GreenNorms` | Bou-Rabee–Panagiotis, Section 3.1 | `LatticeProb.External.greenNorms_holds` |
 | `BallGreenBounds` | the ball-killed Green estimates in dimension four | `LatticeProb.External.ballGreenBounds_holds` |
 | `RellichKondrachovNegSobolev` | the Rellich–Kondrachov embedding in negative Sobolev order | `LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds` |
+| `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
+| `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
+| `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
 
-Some modules also prove theorems whose hypotheses are intermediate statements that the library
-does not prove. Examples are in `LatticeProb/Prob/AkcogluKrengelAE/` (the pointwise
-multiparameter ergodic theorem), in the modules on the Gaussian log-Sobolev inequality in every
-dimension, and in those on Raič's multivariate Berry–Esseen theorem. Each such hypothesis is a
-named `Prop` in the statement, so a formalization that uses one of these theorems carries it as a
-hypothesis.
+Three are stated without proof: `GilbargTrudingerBoundaryRegularity` (Gilbarg–Trudinger,
+Theorem 6.19), `GilbargTrudingerSchauderEstimate` (Theorem 6.6) and
+`GilbargTrudingerZeroBoundaryApproximation` (Section 7.5). No theorem of the library uses them.
+[`critical-long-range-conductance`](https://github.com/nitromannitol/critical-long-range-conductance)
+takes them as hypotheses.
+
+Some theorems still state a proved proposition as a hypothesis. For example,
+`LatticeProb.gaussian_lipschitz_concentration` takes `GaussianHerbstBound n`, and
+`LatticeProb.gaussian_lipschitz_concentration_unconditional` does not.
 
 ## Checking the proofs
 
@@ -172,15 +158,17 @@ hypothesis.
 - **Standard axioms only.** `python3 tools/check_axioms.py` runs `#print axioms` on every
   declaration of the library, generated and private ones included. It fails on `sorryAx` and on any
   axiom other than `propext`, `Classical.choice` and `Quot.sound`.
-- **No warnings.** `python3 tools/check_warnings.py` requires that the build of `LatticeProb`
-  emits no error, no warning and no `sorry`.
+- **No warnings.** `python3 tools/check_warnings.py` builds every module of the library and requires
+  that the build emits no error, no warning and no `sorry`.
 - **Independent check of the statements.** Five principal theorems are restated in
   [`LatticeProbAudit/`](LatticeProbAudit/) using mathlib alone: Kingman's subadditive ergodic
   theorem, the discrete Gaussian free field, the binomial local central limit theorem, the
   one-dimensional Berry–Esseen theorem and the normal comparison inequality. None of them rests on
   a cited result. [leanprover/comparator](https://github.com/leanprover/comparator) checks each
   solution against its challenge with the Lean kernel and the independent nanoda kernel; see
-  [`LatticeProbAudit/README.md`](LatticeProbAudit/README.md).
+  [`LatticeProbAudit/README.md`](LatticeProbAudit/README.md). The recorded runs in
+  [`LatticeProbAudit/COMPARATOR_RUNS.md`](LatticeProbAudit/COMPARATOR_RUNS.md) cover three of the
+  five pairs.
 - **Continuous integration.** Both workflows are started manually. **CI** runs
   `python3 tools/verify.py`: the tests of the tools, the workflow and hygiene checks, the warning
   check and the axiom check. **Comparator audit** runs the same checks and the five comparator
@@ -191,12 +179,13 @@ No check can confirm that a docstring states its cited source faithfully; that n
 ## Building
 
 Install [elan](https://github.com/leanprover/elan). The toolchain is pinned in
-[`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.32.0`), and Lake fetches Mathlib at the
+[`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.35.0-rc2`), and Lake fetches Mathlib at the
 revision pinned in [`lake-manifest.json`](lake-manifest.json).
 
 ```bash
 lake exe cache get   # the first time: fetch the Mathlib build cache
-lake build           # compile the library
+lake build           # the default target LatticeProbV435: the Liouville quantum gravity part and the modules it imports
+lake build LatticeProb                       # every module of the library
 lake build LatticeProb.Meta.AxiomsAudit      # print the axioms of the principal theorems
 lake build LatticeProbAudit                  # the comparator challenges and solutions
 bash LatticeProbAudit/check_standalone.sh --vocabulary   # the definitions shared by a challenge and its solution agree
@@ -222,22 +211,13 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 ## Repository layout
 
 ```text
-LatticeProb.lean         the root module (imports the whole library)
-LatticeProb/
-  Walk/                  random walk on ℤ^d
-  Graph/                 random walk on locally finite graphs; spanning forests
-  Network/               electrical networks and the Gaussian free field
-  Sandpile/              the abelian sandpile on ℤ^d
-  Prob/                  ergodic theory, inequalities, Brownian motion, percolation, scaling limits
-  Gauss/                 Gaussian measures, the isonormal process, white noise
-  Analysis/              Sobolev norms, generators and semigroups, smooth maxima
-  Lattice/, Topology/    lattice geometry and plane topology
-  Combinatorics/, LinearAlgebra/, Euclidean/, Order/, Data/, Support/
-                         supporting results
+LatticeProb.lean         the root module
+LatticeProb/             the library, about 1.6 million lines of Lean in 9987 modules
   External/              the cited results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
 tools/                   the checkers described under Checking the proofs and Building
+.github/workflows/       the two manual workflows
 NOTICE, licenses/        the third-party notices and retained licenses
 ```
 
@@ -258,13 +238,30 @@ This library is built on [Lean 4](https://lean-lang.org) and
 of `LatticeProb/Prob/` are adapted from the percolation library of
 [`anthropics/formal-math`](https://github.com/anthropics/formal-math), the
 modules of `LatticeProb/Lattice/Planar/` from
-[`rotor-23`](https://github.com/nitromannitol/rotor-23), and sixteen continuum
+[`rotor-23`](https://github.com/nitromannitol/rotor-23), sixteen continuum
 modules from
-[`Parking-Sharpness`](https://github.com/nitromannitol/Parking-Sharpness);
-[`NOTICE`](NOTICE) lists the files and the commits.  113 modules, among them those on curve spaces and curve length, optional stopping,
-finite Dirichlet problems, couplings, Gaussian concentration and comparison, and Brownian
-motion, are adapted from Leonardo Bonanno's
-[`lean-formalizations`](https://github.com/leobon12/lean-formalizations); they are listed below.
+[`Parking-Sharpness`](https://github.com/nitromannitol/Parking-Sharpness), and
+`LatticeProb/Prob/AnalyticUniversalMeasurable.lean` from
+[`subdiffusive-process`](https://github.com/nitromannitol/subdiffusive-process);
+[`NOTICE`](NOTICE) lists the files and the commits.
+
+The directory `LatticeProb/Bonanno/` is copied from Leonardo Bonanno's
+[`lean-formalizations`](https://github.com/leobon12/lean-formalizations), at commit `31e7483` and, for
+the modules added later, at commit `fdb5cad` (same Lean sources). This code is copied source, not a
+dependency. Every copied file names its source module and commit in its header and lists any edit
+made for the port. [`NOTICE`](NOTICE) lists the modules of that directory that are original to this
+library, and the modules of `LatticeProb/Bonanno/MatedCRTHarmonic/Planar/Topology/Jordan/`, which are
+that repository's port of R. Kirov's [`jordan_pick`](https://github.com/rkirov/jordan_pick).
+
+The directory `LatticeProb/OpenAI/` is copied from the Lean library of OpenAI's
+[`math`](https://github.com/openai/math) repository, at commit `4eaee875`, under the Apache License 2.0
+(text in [`licenses/OpenAI-math-Apache-2.0.txt`](licenses/OpenAI-math-Apache-2.0.txt)). The module
+`OAI.<path>` becomes `LatticeProb.OpenAI.<path>`. Declaration names, statements and proofs are
+unchanged, and every copied file names its source file and commit in its header.
+
+113 modules outside that directory, among them those on curve spaces and curve length, optional
+stopping, finite Dirichlet problems, couplings, Gaussian concentration and comparison, and Brownian
+motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are listed below.
 
 <details>
 <summary>The modules adapted from Leonardo Bonanno's <code>lean-formalizations</code></summary>
@@ -388,7 +385,8 @@ motion, are adapted from Leonardo Bonanno's
 [`NOTICE`](NOTICE) also records the modules adapted from Ahmed Bou-Rabee's
 [`finite-avalanche`](https://github.com/nitromannitol/finite-avalanche), from Álvaro Begué's
 [`schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean) and from Scott Armstrong's
-finite-avalanches formalization, with their sources.
+finite-avalanches formalization, with their sources. One module adapts a proof of Mathlib, whose
+copyright attribution it keeps.
 
 The comparator audit in
 [`LatticeProbAudit/`](LatticeProbAudit/) is set up for

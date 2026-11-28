@@ -10,7 +10,8 @@ project:
     discrete Gaussian free field, the classical integer sandpile, ergodic
     theorems and zero-one laws, correlation, percolation, concentration and
     moment inequalities, Brownian motion, scaling-limit infrastructure, regular
-    variation and Jordan separation on the square lattice.  Five principal
+    variation, Gilbarg-Trudinger estimates, plane topology and Liouville
+    quantum gravity.  The library is built with Lean v4.35.0-rc2.  Five principal
     theorems (Kingman's subadditive ergodic theorem, the discrete Gaussian
     free field with zero boundary values, the binomial local central limit
     theorem, the one-dimensional Berry-Esseen theorem and the normal
@@ -23,8 +24,8 @@ project:
 # A library, not the formalization of one source.  Its theorems are standard
 # results of probability and potential theory, each cited in its docstring.
 # The sources listed are that of Kingman's theorem, one of the five
-# comparator-audited theorems, and three repositories from which modules were
-# adapted (see NOTICE).
+# comparator-audited theorems, and the repositories from which modules were
+# copied or adapted (see NOTICE).
 sources:
   - title: "The ergodic theory of subadditive stochastic processes"
     authors:
@@ -62,6 +63,69 @@ sources:
     note: "sixteen top-level continuum modules of LatticeProb/ are adapted from it"
     license: "Apache-2.0"
     author_endorsement: "n/a"     # the same author
+  - title: "lean-formalizations, commits 31e7483e and fdb5cad"
+    authors:
+      - "Leonardo Bonanno"
+    id: "https://github.com/leobon12/lean-formalizations"
+    type: "software"
+    relationship: "adapts"
+    note: "LatticeProb/Bonanno/ is copied from it; 113 modules outside that directory are adapted from it (see README.md and NOTICE)"
+    license: ""
+    author_endorsement: "not-contacted"
+  - title: "math (the Lean library lean/), openai/math, commit 4eaee875"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math"
+    type: "software"
+    relationship: "adapts"
+    note: "LatticeProb/OpenAI/ is copied from it; the module OAI.<path> becomes LatticeProb.OpenAI.<path>"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "jordan_pick, commit b3c9b7cf"
+    authors:
+      - "R. Kirov"
+    id: "https://github.com/rkirov/jordan_pick"
+    type: "software"
+    relationship: "adapts"
+    note: "the modules of LatticeProb/Bonanno/MatedCRTHarmonic/Planar/Topology/Jordan/ are the port of its Jordan curve files"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "subdiffusive-process, commit c14a982f"
+    authors:
+      - "Ahmed Bou-Rabee"
+    id: "https://github.com/nitromannitol/subdiffusive-process"
+    type: "software"
+    relationship: "adapts"
+    note: "LatticeProb/Prob/AnalyticUniversalMeasurable.lean adapts its capacitability argument"
+    license: "Apache-2.0"
+    author_endorsement: "n/a"     # the same author
+  - title: "finite-avalanche, commit 6696f7cd"
+    authors:
+      - "Ahmed Bou-Rabee"
+    id: "https://github.com/nitromannitol/finite-avalanche"
+    type: "software"
+    relationship: "adapts"
+    note: "the modules of LatticeProb/Graph/CopiedGraph/ adapt its copied-graph definitions and elementary proofs"
+    license: ""
+    author_endorsement: "n/a"     # the same author
+  - title: "schoenflies-lean, commit 05a43d29"
+    authors:
+      - "Álvaro Begué"
+    id: "https://github.com/alonamaloh/schoenflies-lean"
+    type: "software"
+    relationship: "adapts"
+    note: "LatticeProb/Topology/PolygonalChain.lean, PolygonalParityGeometry.lean and PolygonalParity.lean adapt its code"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "finite-avalanches formalization (loop erasure and local plane topology)"
+    authors:
+      - "Scott Armstrong"
+    id: "see LatticeProb/WILSON-PLANE-PROVENANCE.json"
+    type: "software"
+    relationship: "adapts"
+    note: "the finite-stack, loop-erasure, independent-cell and local-plane topology modules listed in LatticeProb/WILSON-PLANE-PROVENANCE.json; copying was authorized by the source author"
+    license: ""
+    author_endorsement: "copying and adaptation authorized by the source author"
 
 automation:
   methods:
@@ -76,8 +140,8 @@ automation:
         supervised the work and is responsible for the formalization.
       tool_setup: >-
         Lake builds under the pinned Lean toolchain and Mathlib revision. Every change is gated by
-        the axiom-closure and warning-free-build checks, and the public CI runs the Mathlib-only
-        comparator challenge/solution pairs against leanprover/comparator, lean4export and landrun
+        the axiom-closure and warning-free-build checks, and the comparator workflow runs the
+        Mathlib-only challenge/solution pairs against leanprover/comparator, lean4export and landrun
         at the revisions recorded in .github/workflows/.
       cost:
         spend_usd: "not separately tracked (subscription and API accounts)"
@@ -88,42 +152,49 @@ automation:
 status:
   scope: >-
     A Lean 4 / Mathlib library of discrete probability and lattice potential
-    theory, shared by the formalization repositories Centrally-Excited-Random-Walk,
+    theory, built with Lean v4.35.0-rc2 and Mathlib revision
+    065356127b1dc0016f66b7283ce0ce2c4055aa55, 9987 modules under LatticeProb/.  Twenty-six
+    formalization repositories pin it; the public ones are
+    Centrally-Excited-Random-Walk, critical-long-range-conductance,
     Divisible-Sandpile-Percolation, Divisible-Sandpile-RWRS, Dynamic-Dimensional-Reduction,
-    Exploding-Sandpiles, finite-avalanche, IDLA-Cylinder-GFF, Manhattan-Transience,
-    ORRW-Lower-Bound, Parking-Sharpness, rotor-23 and Unique-Continuation-Planar.  It covers simple random walk on Z^d and on
+    einstein-relation-lean, Exploding-Sandpiles, finite-avalanche, Harmonic-Balls-LQG,
+    IDLA-Cylinder-GFF, IDLA-Mated-CRT, Manhattan-Transience, ORRW-Lower-Bound,
+    Parking-Sharpness, Percolation-Cluster-Homogenization, Percolation-Rigidity,
+    Random-Abelian-Sandpile, rotor-23 and Unique-Continuation-Planar.  It covers simple random walk on Z^d and on
     locally finite graphs (Gaussian kernel bounds, Green functions and their
     gradients, hitting probabilities, the Markov property, exit times, the Nash
     inequality and on-diagonal heat kernel bounds), local central limit
     theorems, electrical networks and the killed Green function, the discrete
     Gaussian free field with zero boundary values, the maximal, pointwise and
     subadditive ergodic theorems and the ergodic decomposition, zero-one laws,
-    the Harris, FKG and van den Berg-Kesten inequalities, the Bernstein,
-    Freedman, Fuk-Nagaev, von Bahr-Esseen, Poisson-tail, Efron-Stein,
-    Paley-Zygmund, Ottaviani, Doob and Pinsker inequalities, the
+    the Harris, FKG and van den Berg-Kesten inequalities, Bernoulli and critical
+    percolation, the Bernstein, Freedman, Fuk-Nagaev, von Bahr-Esseen, Poisson-tail,
+    Efron-Stein, Paley-Zygmund, Ottaviani, Doob and Pinsker inequalities, the
     Kolmogorov-Chentsov theorem, Brownian motion on R^d and its strong Markov
-    property, the isonormal process, regular variation, and Jordan separation
-    on the square lattice.  Five results from the literature are stated
-    as propositions in LatticeProb/External/ and not proved (the Gaussian
-    logarithmic Sobolev inequality, polygonal unicoherence, Janiszewski's
-    theorem for polygonal sets, the cubical toppling clusters of Fey-den Boer
-    and Redig, Theorem 4.1, and the radius bound of Fey, Levine and Peres,
-    Theorem 1.1); the theorems that use them take them as explicit hypotheses,
-    except the two polygonal topology propositions, which no theorem here
-    consumes.  The Herbst bound GaussianHerbstBound n, stated next to the
-    log-Sobolev inequality, is proved for every n
-    (LatticeProb.gaussianHerbstBound_all).  The other propositions there are
-    stated for the formalizations that cite them and proved:
+    property, the isonormal process, regular variation, Sobolev and
+    Gilbarg-Trudinger estimates, Jordan separation and plane topology, spanning
+    forests, and Liouville quantum gravity (the Gaussian free field in the plane,
+    Gaussian multiplicative chaos, quantum cones, mated-CRT maps, the LQG metric and
+    the quantum zipper).  Nineteen results from the literature are stated
+    as propositions in LatticeProb/External/.  Sixteen are proved with no hypothesis:
+    the Gaussian logarithmic Sobolev inequality and its Herbst bound
+    (LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianHerbstBound_all),
+    polygonal unicoherence and Janiszewski's theorem for polygonal sets
+    (LatticeProb.polygonalUnicoherence, LatticeProb.polygonalJaniszewski), the
+    cubical toppling clusters of Fey, den Boer and Redig, the radius bound of Fey, Levine and
+    Peres and the shell bound of Levine and Peres (LatticeProb/External/*Proved.lean),
     PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4),
     FeyMeesterRedigLeastAction (Fey-Meester-Redig, Theorem 2.8),
     CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
-    Panagiotis, Section 3.1) and BallGreenBounds in
-    LatticeProb/External/*Proved.lean, and RellichKondrachovNegSobolev, the
-    Rellich-Kondrachov embedding in negative Sobolev order, by
-    LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
-    (LatticeProb/Analysis/Sobolev/RellichConvolvedCompact.lean).  The principal
+    Panagiotis, Section 3.1) and BallGreenBounds in LatticeProb/External/*Proved.lean,
+    the Rellich-Kondrachov embedding in negative Sobolev order
+    (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and three Gilbarg-Trudinger
+    statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Three Gilbarg-Trudinger
+    propositions (GilbargTrudingerBoundaryRegularity, GilbargTrudingerSchauderEstimate and
+    GilbargTrudingerZeroBoundaryApproximation) are stated, are not proved and are used by no
+    theorem.  No theorem of the library rests on an unproved cited result.  The principal
     theorems are named, and their axioms printed, by
-    LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by area.  Five
+    LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by topic.  Five
     of them are additionally restated over a Mathlib-only vocabulary and
     checked by the Lean comparator (LatticeProbAudit/).
   sorry_count: 0
@@ -303,7 +374,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis; the Herbst exponential moment bound follows"
+        - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolev_holds; the Herbst exponential moment bound follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussian_lipschitz_concentration_of_logSobolev"
       file: "LatticeProb/Prob/HerbstFromLSI.lean"
@@ -311,7 +382,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis; the Tsirelson-Ibragimov-Sudakov tail bound follows"
+        - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolev_holds; the Tsirelson-Ibragimov-Sudakov tail bound follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.herbstBound_l2_of_logSobolevL2"
       file: "LatticeProb/Prob/HerbstFromLSI.lean"
@@ -319,7 +390,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis; the Herbst exponential moment bound with the exact constant follows"
+        - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Herbst exponential moment bound with the exact constant follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussian_lipschitz_concentration_l2_of_logSobolevL2"
       file: "LatticeProb/Prob/HerbstFromLSI.lean"
@@ -327,8 +398,68 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis; the Tsirelson-Ibragimov-Sudakov tail bound in the l2-Lipschitz form follows"
+        - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Tsirelson-Ibragimov-Sudakov tail bound in the l2-Lipschitz form follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
+    - declaration: "LatticeProb.gaussianLogSobolev_holds"
+      file: "LatticeProb/External/GaussianLogSobolevProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.gaussianHerbstBound_all"
+      file: "LatticeProb/Prob/GaussianHerbstDischarge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.polygonalUnicoherence"
+      file: "LatticeProb/Topology/PolygonalUnicoherenceProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.polygonalJaniszewski"
+      file: "LatticeProb/Topology/PolygonalJaniszewskiProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
+      file: "LatticeProb/External/FeyDenBoerRedigCubicalClusterProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.feyLevinePeresRadius_holds"
+      file: "LatticeProb/External/FeyLevinePeresRadiusProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.levinePeresShellBound_holds"
+      file: "LatticeProb/External/LevinePeresShellProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.gilbargTrudingerSupEstimate_holds"
+      file: "LatticeProb/Analysis/Elliptic/SupEstimateProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds"
+      file: "LatticeProb/Analysis/Elliptic/HolderExtensionProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds"
+      file: "LatticeProb/Analysis/Elliptic/WeakHomogeneousUniquenessProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
     - declaration: "LatticeProbAudit.kingman"
       file: "LatticeProbAudit/Kingman/Solution.lean"
       sorry_count: 0
@@ -593,8 +724,8 @@ fidelity:
     from.  Where a definition divides, truncates or takes a toReal, the
     theorems that use it carry the hypotheses under which it has its intended
     meaning (for example |j| <= m in the binomial local limit theorem, a vertex
-    outside C for the killed Green function).  The five cited results in
-    LatticeProb/External/ are hypotheses whose Lean statements render the
+    outside C for the killed Green function).  The nineteen cited results in
+    LatticeProb/External/ are propositions whose Lean statements render the
     cited theorems; that they do so faithfully is a reading, not a check.
 
 review:
@@ -672,15 +803,63 @@ alignment:
       module: "LatticeProb.Prob.GaussianHerbstDischarge"
       status: "proved"
       note: "Proves LatticeProb.GaussianHerbstBound n for every n; the Gaussian concentration inequality LatticeProb.gaussian_lipschitz_concentration_unconditional uses no cited input."
-    - source: "Cited results (Gaussian log-Sobolev inequality, polygonal unicoherence, Janiszewski, Fey-den Boer-Redig Theorem 4.1, Fey-Levine-Peres Theorem 1.1)"
-      lean: "LatticeProb.GaussianLogSobolev, LatticeProb.PolygonalUnicoherence, LatticeProb.PolygonalJaniszewski, LatticeProb.External.FeyDenBoerRedigCubicalCluster, LatticeProb.External.FeyLevinePeresRadius"
+    - source: "The Gaussian logarithmic Sobolev inequality (Gross 1975; Bakry-Emery 1985)"
+      lean: "LatticeProb.gaussianLogSobolev_holds"
+      module: "LatticeProb.External.GaussianLogSobolevProved"
+      status: "proved"
+      note: "Proves LatticeProb.GaussianLogSobolev n for every n."
+    - source: "Unicoherence for polygonal sets (Newman, Elements of the Topology of Plane Sets of Points, Chapter VI)"
+      lean: "LatticeProb.polygonalUnicoherence"
+      module: "LatticeProb.Topology.PolygonalUnicoherenceProved"
+      status: "proved"
+      note: "Proves LatticeProb.PolygonalUnicoherence."
+    - source: "Janiszewski's theorem for polygonal sets (Newman, Chapter V, Theorem 9.3)"
+      lean: "LatticeProb.polygonalJaniszewski"
+      module: "LatticeProb.Topology.PolygonalJaniszewskiProved"
+      status: "proved"
+      note: "Proves LatticeProb.PolygonalJaniszewski."
+    - source: "Fey and den Boer and Redig, Theorem 4.1, lower-radius part (arXiv:math/0702450v2): the cubical toppling cluster"
+      lean: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
+      module: "LatticeProb.External.FeyDenBoerRedigCubicalClusterProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.FeyDenBoerRedigCubicalCluster."
+    - source: "Fey, Levine and Peres, Theorem 1.1 (arXiv:0901.3805v2): the radius bound"
+      lean: "LatticeProb.External.feyLevinePeresRadius_holds"
+      module: "LatticeProb.External.FeyLevinePeresRadiusProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.FeyLevinePeresRadius."
+    - source: "Levine and Peres, Theorem 4.1 (arXiv:0704.0688): the shell bound for background height d - 1"
+      lean: "LatticeProb.External.levinePeresShellBound_holds"
+      module: "LatticeProb.External.LevinePeresShellProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.LevinePeresShellBound."
+    - source: "Gilbarg-Trudinger, Theorem 3.7: the supremum estimate for the constant coefficient Dirichlet problem"
+      lean: "LatticeProb.External.gilbargTrudingerSupEstimate_holds"
+      module: "LatticeProb.Analysis.Elliptic.SupEstimateProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerSupEstimate."
+    - source: "Gilbarg-Trudinger, Lemma 6.37: the Holder extension"
+      lean: "LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds"
+      module: "LatticeProb.Analysis.Elliptic.HolderExtensionProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerHolderExtension."
+    - source: "Gilbarg-Trudinger, Corollary 8.2: uniqueness of weak homogeneous solutions"
+      lean: "LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds"
+      module: "LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerWeakHomogeneousUniqueness."
+    - source: "Gilbarg-Trudinger, Theorems 6.19 and 6.6 and Section 7.5: boundary regularity, the Schauder estimate and the zero boundary approximation"
+      lean: "LatticeProb.External.GilbargTrudingerBoundaryRegularity, LatticeProb.External.GilbargTrudingerSchauderEstimate, LatticeProb.External.GilbargTrudingerZeroBoundaryApproximation"
       module: "LatticeProb.External"
-      status: "assumed"
-      note: "Explicit hypotheses of the theorems that use them; the two polygonal topology propositions are not currently consumed by any theorem here."
+      status: "cataloged"
+      note: "Stated as propositions, not proved, and used by no theorem; no theorem takes them as a hypothesis."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, Lake, and leanprover/comparator.  Modules are
-  adapted from the percolation library of anthropics/formal-math, from
-  rotor-23 and from Parking-Sharpness (see NOTICE), and from Leonardo
-  Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations;
-  see README.md).
+  copied or adapted from Leonardo Bonanno's lean-formalizations
+  (https://github.com/leobon12/lean-formalizations), from the Lean library of
+  OpenAI's math repository, from the percolation library of
+  anthropics/formal-math, from rotor-23, Parking-Sharpness, finite-avalanche
+  and subdiffusive-process, from R. Kirov's jordan_pick, from Alvaro Begue's
+  schoenflies-lean and from Scott Armstrong's finite-avalanches formalization
+  (see NOTICE and README.md).

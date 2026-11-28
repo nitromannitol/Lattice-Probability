@@ -13,11 +13,14 @@ abstract: >-
   Harris and van den Berg-Kesten inequalities, percolation and convex order,
   the Bernstein, Freedman, Fuk-Nagaev, von Bahr-Esseen and Efron-Stein
   inequalities, Brownian motion and its strong Markov property, scaling-limit
-  infrastructure, regular variation, and Jordan separation on the square
-  lattice.  Results cited from the literature and not proved are taken as
-  explicit hypotheses.  The library contains no sorry and no custom axiom; each
-  of the five Mathlib-only comparator challenges contains one intentional
-  statement-level sorry whose completed solution is checked separately.
+  infrastructure, regular variation, Sobolev and Gilbarg-Trudinger estimates,
+  Jordan separation and plane topology, and Liouville quantum gravity.  The
+  library is built with Lean v4.35.0-rc2.  Nineteen results of the literature
+  are stated as propositions; sixteen are proved with no hypothesis and three
+  are stated and used by no theorem.  The library contains no sorry and no
+  custom axiom; each of the five Mathlib-only comparator challenges contains
+  one intentional statement-level sorry whose completed solution is checked
+  separately.
 type: software
 authors:
   - family-names: Bou-Rabee
@@ -31,5 +34,6 @@ keywords:
   - potential theory
   - Gaussian free field
   - ergodic theory
+  - Liouville quantum gravity
 license: Apache-2.0
 repository-code: "https://github.com/nitromannitol/Lattice-Probability"
