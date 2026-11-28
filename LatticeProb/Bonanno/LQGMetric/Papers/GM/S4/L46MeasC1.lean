@@ -43,7 +43,7 @@ def gmTraceSigma (M : MeasurableSpace Ω) (E : Set Ω) (hE : MeasurableSet[M] E)
   measurableSet_compl := fun s ⟨t, ht, hst⟩ => by
     refine ⟨E \ t, hE.diff ht, ?_⟩
     have e : sᶜ ∩ E = E \ (s ∩ E) := by
-      ext x; simp only [mem_inter_iff, mem_compl_iff, mem_sdiff]; tauto
+      ext x; simp only [mem_inter_iff, mem_compl_iff, Set.mem_sdiff]; tauto
     rw [e]
     exact EventuallyEqSet.inter (EventuallyEq.refl _ E) (EventuallyEqSet.compl hst)
   measurableSet_iUnion := fun f hf => by

@@ -274,7 +274,7 @@ theorem isStoppingTime_absThresholdStop
     exact ae_iff.mp hnot
   have hset : S = (A \ (A \ S)) ∪ (S \ A) := by
     ext ω
-    simp only [mem_sdiff, mem_union]
+    simp only [Set.mem_sdiff, mem_union]
     tauto
   change MeasurableSet[F t] S
   rw [hset]
