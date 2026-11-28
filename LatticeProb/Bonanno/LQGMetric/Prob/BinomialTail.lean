@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Prob.BinomialTail at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Prob.BinomialTail at commit 31e7483; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import Mathlib.Probability.Distributions.Binomial
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -38,7 +38,7 @@ theorem bernoulli_hoeffding {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (l : ℝ) 
     rw [ae_iff]
     refine bernoulliMeasure_apply_of_notMem_of_notMem _
       ((measurableSet_Icc.preimage (measurable_id.sub_const q)).compl) ?_ ?_ <;>
-      simp [hq0, hq1]
+      simp
   have hc : ∫ x, (x - q) ∂(bernoulliMeasure (1 : ℝ) 0 qI) = 0 := by
     rw [integral_bernoulliMeasure]; simp [qI]; ring
   have H := (hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero (μ := bernoulliMeasure (1 : ℝ) 0 qI)

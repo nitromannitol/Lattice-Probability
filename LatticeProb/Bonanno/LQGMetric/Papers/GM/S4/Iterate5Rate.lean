@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate5Rate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate5Rate at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -59,7 +59,7 @@ theorem gm_T42_rate_abs {Λ c₁ c₄ ν ζ M₈ : ℝ} (hΛ : 0 < Λ) (hc₁ : 
   refine ⟨ε₂, hε₂, fun ε hε N g hN hNl hg hg4 => ?_⟩
   have hε0 := hε.1
   have hf := hε₂' hε
-  simp only [mem_setOf_eq] at hf
+  simp only [mem_ofPred_eq] at hf
   set X := N * (c₁ * ε ^ (-(2 * ν + 1 / M₈))) + 1 with hX
   have hX1 : 1 ≤ X := by
     have : 0 ≤ N * (c₁ * ε ^ (-(2 * ν + 1 / M₈))) :=

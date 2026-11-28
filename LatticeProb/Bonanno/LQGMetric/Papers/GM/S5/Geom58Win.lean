@@ -1,7 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58Win at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom58Win at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced and linter-suggested tactic edits are applied. -/
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.Compact
 
@@ -179,8 +179,8 @@ theorem stair_stub {R T : ℝ} (hR : 0 < R) {zs : ℕ → ℂ} (hre : ∀ j, (zs
     left
     refine ⟨rfl, ?_, hp2⟩
     rcases hp3 with ⟨-, h⟩ | ⟨h, -⟩ | ⟨h, -⟩
-    · exfalso; push_cast at hre'; linarith
-    · exfalso; push_cast at hre'; linarith
+    · exfalso; linarith
+    · exfalso; linarith
     · exact h
 
 end LQGMetric.GM

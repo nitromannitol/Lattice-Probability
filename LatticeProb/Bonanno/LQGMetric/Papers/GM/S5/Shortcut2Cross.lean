@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2Cross at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2Cross at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Complex.Basic
@@ -50,7 +50,7 @@ lemma exists_cross_m2m2 {P : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (hP : Cont
       have h5 : 2 * d ≤ F b := hb
       rw [h] at h4; linarith
   have hafter : ∀ γ ∈ Ioc α b, d < F γ := fun γ hγ => by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     exact absurd (le_csSup hAb ⟨⟨hαA.1.1.trans hγ.1.le, hγ.2⟩, h⟩) (not_le.2 hγ.1)
   -- `β`: the first time in `[α, b]` with `F ≥ 2d`
   set B := Icc α b ∩ {γ | 2 * d ≤ F γ}
@@ -62,7 +62,7 @@ lemma exists_cross_m2m2 {P : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) (hP : Cont
   set β := sInf B
   have hβB : β ∈ B := hBc.csInf_mem hBne hBb
   have hbefore : ∀ γ ∈ Ico α β, F γ < 2 * d := fun γ hγ => by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     exact absurd (csInf_le hBb ⟨⟨hγ.1, hγ.2.le.trans hβB.1.2⟩, h⟩) (not_le.2 hγ.2)
   have hαβ : α < β := by
     rcases hβB.1.1.lt_or_eq with h | h

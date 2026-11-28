@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.LFPP.Tight at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.LFPP.Tight at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Topology.UniformSpace.Ascoli
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.Topology.MetricSpace.Holder
@@ -119,7 +119,7 @@ theorem isClosed_modSet (δ ζ : ℕ → ℝ) : IsClosed (modSet (X := X) δ ζ)
   by_cases h : dist z w ≤ δ n
   · simp only [h, true_imp_iff]
     exact isClosed_le (f := fun g : X × X → ℝ => g (z, w)) (continuous_apply _) continuous_const
-  · simp only [h, false_imp_iff, setOf_true]
+  · simp only [h, false_imp_iff, ofPred_true]
     exact isClosed_univ
 
 /-- **Arzelà–Ascoli for metrics with given moduli.** -/

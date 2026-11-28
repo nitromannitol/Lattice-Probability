@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P4_3Cover at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.P4_3Cover at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
@@ -78,11 +78,11 @@ def chainSeq (S : Finset ℝ) (k : ℕ) : ℝ :=
   if h : k < S.card then S.orderEmbOfFin rfl ⟨k, h⟩ else 0
 
 lemma chainSeq_mem {S : Finset ℝ} {k : ℕ} (hk : k < S.card) : chainSeq S k ∈ S := by
-  rw [chainSeq, dif_pos hk]; exact S.orderEmbOfFin_mem rfl _
+  rw [chainSeq, dite_eq_left hk]; exact S.orderEmbOfFin_mem rfl _
 
 lemma chainSeq_lt {S : Finset ℝ} {j k : ℕ} (hjk : j < k) (hk : k < S.card) :
     chainSeq S j < chainSeq S k := by
-  rw [chainSeq, chainSeq, dif_pos (hjk.trans hk), dif_pos hk]
+  rw [chainSeq, chainSeq, dite_eq_left (hjk.trans hk), dite_eq_left hk]
   exact (S.orderEmbOfFin rfl).strictMono (Fin.mk_lt_mk.2 hjk)
 
 /-- consecutive elements of the sorted chain have images `≥ r` apart -/
@@ -93,7 +93,7 @@ lemma IsChain.seq_sep {f : ℝ → ℂ} {r : ℝ} {S : Finset ℝ} (hS : IsChain
   obtain ⟨j, hj⟩ : ∃ j : Fin S.card, S.orderEmbOfFin rfl j = c := by
     have : c ∈ Set.range (S.orderEmbOfFin rfl) := by rw [Finset.range_orderEmbOfFin]; exact hc
     exact this
-  have hjc : chainSeq S j = c := by rw [chainSeq, dif_pos j.2]; exact hj
+  have hjc : chainSeq S j = c := by rw [chainSeq, dite_eq_left j.2]; exact hj
   rw [← hjc] at h1 h2
   rcases lt_trichotomy (j : ℕ) k with h | h | h
   · exact absurd h1 (not_lt.2 (chainSeq_lt h (by omega)).le)
