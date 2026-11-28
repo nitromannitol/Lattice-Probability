@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryGridMartingale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedMarkovConditional
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinEnergy
@@ -92,7 +92,7 @@ theorem integrable_stationaryGridPotential
     (hmsum : Summable m) (U : hilbertDomain G m) (δ : ℝ≥0) (n : ℕ) :
     Integrable (stationaryGridPotential PF G m U δ n)
       (reflectedSpeedLaw PF m) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   exact (memLp_two_reflected_unweight_speedLaw h hG hm hmsum
     (valueInclusion G m U) (stationaryGridTime δ n)).integrable (by norm_num)
 
@@ -115,7 +115,7 @@ theorem condExp_stationaryGridPotential_succ
         stationaryGridFiltration PF δ n] =ᵐ[reflectedSpeedLaw PF m]
       fun ω => (PF.X (stationaryGridTime δ n) ω).elim 0
         (unweight m (fullFormSemigroup G m δ (valueInclusion G m U))) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let lhs := stationaryGridPotential PF G m U δ (n + 1)
   let rhs : PF.Ω → ℝ := fun ω =>
     (PF.X (stationaryGridTime δ n) ω).elim 0
@@ -196,7 +196,7 @@ theorem condExp_stationaryGridPotential_increment
           stationaryGridPotential PF G m U δ n |
         stationaryGridFiltration PF δ n] =ᵐ[reflectedSpeedLaw PF m]
       stationaryGridDrift PF G m U δ n := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hnext := condExp_stationaryGridPotential_succ
     h hG hm hmsum U δ C hbounded n
   have hYn : Integrable (stationaryGridPotential PF G m U δ n)
@@ -277,7 +277,7 @@ theorem stationaryGridMartingale_isMartingale
     (hmsum : Summable m) (U : hilbertDomain G m) (δ : ℝ≥0) :
     Martingale (stationaryGridMartingale PF G m U δ)
       (stationaryGridFiltration PF δ) (reflectedSpeedLaw PF m) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let Y := stationaryGridPotential PF G m U δ
   let F := stationaryGridFiltration PF δ
   let μ := reflectedSpeedLaw PF m

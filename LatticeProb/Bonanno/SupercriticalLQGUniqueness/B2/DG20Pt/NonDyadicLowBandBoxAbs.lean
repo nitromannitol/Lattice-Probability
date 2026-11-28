@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicLowBandBoxAbs at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicLowBandBoxAbs at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicLowBandBox
 
  
@@ -31,7 +31,7 @@ theorem dg20_low_band_box_abs_tail
   simp only [neg_one_mul] at hminus
   let B : Set ℂ := ferniqueBox x₀ b
   have hB : IsCompact B := isCompact_ferniqueBox x₀ b
-  letI : Nonempty B := ⟨⟨x₀, mem_ferniqueBox_self hb.le⟩⟩
+  let : Nonempty B := ⟨⟨x₀, mem_ferniqueBox_self hb.le⟩⟩
   have hsub :
       {ω | ferniqueCF * Real.sqrt ((8 * b) * b) + u ≤
         ⨆ v : B, |phiVer W P a 1 v ω|} ⊆

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Exp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5Exp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Sub
 import LatticeProb.Bonanno.LQGMetric.Dimension.LGDBasic
@@ -113,9 +113,9 @@ theorem dzzLem53Exp_of_subadd {P : Measure Ω} {μ : Ω → Measure ℂ} {θ M :
   set u₀ : ℂ := ⟨1 / 2, 1 / 2⟩
   set v₀ : ℂ := ⟨1 / 2 + 1 / 40, 1 / 2⟩
   have hu₀ : u₀ ∈ dzzVbar := by
-    simp only [dzzVbar, sqBox, mem_setOf_eq, u₀, sub_self, abs_zero]; norm_num
+    simp only [dzzVbar, sqBox, Set.mem_ofPred_eq, u₀, sub_self, abs_zero]; norm_num
   have hv₀ : v₀ ∈ dzzVbar := by
-    simp only [dzzVbar, sqBox, mem_setOf_eq, v₀]; norm_num
+    simp only [dzzVbar, sqBox, Set.mem_ofPred_eq, v₀]; norm_num
   have hne : u₀ ≠ v₀ := by
     intro h; have := congrArg Complex.re h; simp [u₀, v₀] at this
   obtain ⟨χ, hχ⟩ := dzz_lem53_pair_tendsto hθ hθ1 (hsub u₀ hu₀ v₀ hv₀ hne)

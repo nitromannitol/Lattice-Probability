@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CompactProcessFiltration at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CompactProcessFiltration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedCompactProcess
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import Mathlib.Probability.Process.Adapted
@@ -44,8 +44,8 @@ private theorem stronglyMeasurable_reflectedCompactSample_of_le
     StronglyMeasurable[PF.naturalFiltration t]
       (reflectedCompactSample G m hm PF default s) := by
   let E := ResolventCompactSpace.Space G m hm
-  letI : MeasurableSpace E := borel E
-  haveI : BorelSpace E := ⟨rfl⟩
+  let : MeasurableSpace E := borel E
+  have : BorelSpace E := ⟨rfl⟩
   have he : Measurable (fun q : Option V ↦
       (ResolventCompactSpace.vertex G m hm (q.getD default) : E)) :=
     measurable_of_countable _
@@ -57,15 +57,15 @@ private theorem stronglyMeasurable_reflectedCompactProcess_before
     StronglyMeasurable[PF.naturalFiltration u]
       (reflectedCompactProcess G m hm PF default t) := by
   let E := ResolventCompactSpace.Space G m hm
-  letI : MeasurableSpace E := borel E
-  haveI : BorelSpace E := ⟨rfl⟩
-  letI : Nonempty E := ⟨ResolventCompactSpace.vertex G m hm default⟩
+  let : MeasurableSpace E := borel E
+  have : BorelSpace E := ⟨rfl⟩
+  let : Nonempty E := ⟨ResolventCompactSpace.vertex G m hm default⟩
   let q : ℕ → ℝ≥0 := supportedRightSequence globalDyadicSupport
     globalDyadicSupport_nhdsWithin_Ioi_neBot t
   let g : ℕ → PF.Ω → E := fun n ↦
     if h : q n < u then reflectedCompactSample G m hm PF default (q n)
     else fun _ ↦ ResolventCompactSpace.vertex G m hm default
-  letI : MeasurableSpace PF.Ω := PF.naturalFiltration u
+  let : MeasurableSpace PF.Ω := PF.naturalFiltration u
   have hg : ∀ n, StronglyMeasurable (g n) := by
     intro n
     dsimp only [g]
@@ -104,8 +104,8 @@ theorem stronglyAdapted_reflectedCompactProcess_rightCont
       (reflectedCompactProcess G m hm PF default) := by
   intro t
   let E := ResolventCompactSpace.Space G m hm
-  letI : MeasurableSpace E := borel E
-  haveI : BorelSpace E := ⟨rfl⟩
+  let : MeasurableSpace E := borel E
+  have : BorelSpace E := ⟨rfl⟩
   apply Measurable.stronglyMeasurable
   intro A hA
   rw [Filtration.rightCont_eq, MeasurableSpace.measurableSet_iInf]

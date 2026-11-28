@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderIncrementEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedRemainderIncrementEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyCoreAgreement
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyStationaryIsometry
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPairIncrement
@@ -124,7 +124,7 @@ theorem remainderIncrement_memLp_two (W : hilbertDomain G m) (s t : ℝ≥0) :
 theorem remainderIncrement_sq_integral_le (W : hilbertDomain G m) {s t : ℝ≥0} (hst : s ≤ t) :
     (∫ ω, (remainderIncrement G m hm PF default W s t ω) ^ 2 ∂reflectedSpeedLaw PF m) ≤
       8 * ((t : ℝ) - s) * G.Energy (unweight m (valueInclusion G m W)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let P := reflectedSpeedLaw PF m
   let A : PF.Ω → ℝ := rawPathIncrement G m PF W s t
   let D : PF.Ω → ℝ := fun ω ↦ fullEnergyMartingaleLimit G m hm PF default W t ω -
@@ -232,7 +232,7 @@ theorem remainderIncrement_core_sq_integral_le (q : CountableResolventCoreIndex 
         ∂reflectedSpeedLaw PF m) ≤
       (((t : ℝ) - s) * (2 * countableResolventCoreBound q)) ^ 2 *
         (reflectedSpeedLaw PF m).real Set.univ := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let P := reflectedSpeedLaw PF m
   let C : ℝ := ((t : ℝ) - s) * (2 * countableResolventCoreBound q)
   let B : PF.Ω → ℝ := fun ω ↦ boundedStateOccupationVersion PF (resolventCoreDrift G m q) t ω -
@@ -304,7 +304,7 @@ theorem energy_sub_core_tendsto_zero (U : hilbertDomain G m) :
 increments of `U` on the uniform grids of `[0, t]` tend to `0`. -/
 theorem remainderPartitionSquareSum_tendsto_zero (U : hilbertDomain G m) (t : ℝ≥0) :
     Tendsto (remainderPartitionSquareSum G m hm PF default U t) atTop (𝓝 0) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let P := reflectedSpeedLaw PF m
   let mV : ℝ := P.real Set.univ
   let Q : ℕ → hilbertDomain G m := fun j ↦

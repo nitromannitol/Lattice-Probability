@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAprioriWindow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAprioriWindow at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSqrtAbsorb
 
  
@@ -39,7 +39,7 @@ theorem laneB_apriori_unit_quantile_window
     laneB_exp_sqrt_le_dyadic_power K (ζ / 2) (by linarith)
   refine ⟨c₀ / A, A * C₀, div_pos hc₀ hA, mul_pos hA hC₀, ?_⟩
   intro Ω _ P W hW m
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   obtain ⟨hql, hqu, hΛ⟩ := laneB_quantile_sandwich hW (ξ : ℝ) p hp0 hp m
   have hql' : Real.exp (-(K * Real.sqrt m)) * lambdaN (ξ : ℝ) W P m ≤
       ellN (ξ : ℝ) W P m (ENNReal.ofReal p) := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Adapt
 
 /-!
@@ -53,7 +53,7 @@ lemma exists_Icc_piece {lo h x : ℝ} {n : ℕ} (hn : 0 < n) (hh : 0 < h)
       rw [le_div_iff₀ hh] at this; linarith
     · have := Nat.lt_floor_add_one ((x - lo) / h)
       rw [div_lt_iff₀ hh] at this; linarith
-  · push_neg at hk
+  · push Not at hk
     have hnx : (n : ℝ) ≤ (x - lo) / h :=
       (Nat.cast_le.mpr hk).trans (Nat.floor_le hq)
     rw [le_div_iff₀ hh] at hnx

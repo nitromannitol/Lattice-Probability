@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Closure at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Closure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2Step
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2Induction
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.QuantileVariance
@@ -38,7 +38,7 @@ theorem j2_psi_ratio_facts {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     ellBarQ ξ P (psiMN Qψ W P 0 k) (rectAB 1 1) (ENNReal.ofReal q) /
         ellQ ξ P (psiMN Qψ W P 0 k) (rectAB 1 1) (ENNReal.ofReal q) ≤
       Real.exp (Real.sqrt 2 / q * Real.sqrt (Var[L24.logLenPsi ξ Qψ W P k; P])) := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hv := isPsiVersion_psiMN (Q := Qψ) hW (Nat.zero_le k)
   have hq1 : ENNReal.ofReal q < 1 := ENNReal.ofReal_lt_one.mpr (by linarith)
   have hpos := T20.ellQ_pos (P := P) (ξ := ξ) hv.cont hv.meas (ENNReal.ofReal_pos.mpr hq0) hq1
@@ -82,7 +82,7 @@ theorem j2_quantileRatioAllP_of_efronFactors
   intro ξ p' hp'0 hp'
   obtain ⟨Qψ, hQ, p, hp0, hp, hEF⟩ := hJ ξ
   obtain ⟨W₀, hW₀⟩ := exists_isWhiteNoise
-  haveI : IsProbabilityMeasure LQGDimension.ExistAsm.stdP := hW₀.isProbabilityMeasure
+  have : IsProbabilityMeasure LQGDimension.ExistAsm.stdP := hW₀.isProbabilityMeasure
   obtain ⟨M, hM⟩ := j2_variance_bounded_of_efronFactors LQGDimension.ExistAsm.stdP W₀ hW₀ ξ
     Qψ hQ hp0 hp hEF
   have hp'' : p' < 1 / 2 := by linarith

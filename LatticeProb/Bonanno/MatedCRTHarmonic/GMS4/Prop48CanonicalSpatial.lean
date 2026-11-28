@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalSpatial at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalSpatial at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalRegularity
 
@@ -41,7 +41,7 @@ theorem prop48_exists_measurable_good_spatial
     have heq : {p : Ω × ℂ | p.1 ∈ E → L p.1 p.2} =
         (M ×ˢ (Set.univ : Set ℂ)) ∪ {p : Ω × ℂ | L p.1 p.2} := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_prod, Set.mem_univ,
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_prod, Set.mem_univ,
         and_true, E, Set.mem_compl_iff]
       tauto
     rw [heq]

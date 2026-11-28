@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityProductAE at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityProductAE at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteDensityLimit
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteDensityMeasurable
 
@@ -61,7 +61,7 @@ theorem ae_tendsto_finiteCircleDensity_prod
   let pred : Ω → ℂ → Prop := fun ω z =>
     Tendsto (fun n => finiteCircleDensity (h := h) γ n z ε ω) atTop
       (𝓝 (target (ω, z)))
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have htarget : Measurable target := by
     dsimp [target]
     have hcir : Measurable fun p : Ω × ℂ => circleAvg (h p.1) ε p.2 :=

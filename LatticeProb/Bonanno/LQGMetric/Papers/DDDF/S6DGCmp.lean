@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DGCmp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DGCmp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DGLow
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DGOsc
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.L3_1C3
@@ -136,7 +136,7 @@ theorem wpPhiCompare_of_free (hD : FreeDGoCompare) : WPPhiCompare := by
         ∫ x, (Y1 x ω - Y2 x ω) ∂circleUnif z δ} := by
     intro ω hω
     by_contra hn
-    simp only [mem_union, mem_setOf_eq, not_or, not_not] at hn hω
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not] at hn hω
     obtain ⟨⟨⟨hA1, hA2⟩, hA3⟩, hA4⟩ := hn
     apply hω
     -- the comparison on `T`, then on `S` by continuity

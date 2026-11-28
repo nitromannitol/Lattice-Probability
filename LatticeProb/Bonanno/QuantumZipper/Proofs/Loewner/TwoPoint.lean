@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.TwoPoint at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.Loewner.TwoPoint at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseHolo
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseFlow
 import LatticeProb.Bonanno.QuantumZipper.Field.Sample
@@ -992,7 +992,7 @@ theorem integrable_of_log_bound {G : ℂ → ℝ} (hGm : Measurable G) {A R : �
   exact hGb x hxH (hx.trans hwR)
 
 /-- The truncation error `∫ |G − G ∘ clampIm τ| dσ` is `O(√τ · (1 + |log τ|))`, uniformly. -/
-theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (hGm : Measurable G) {A R : ℝ} (hA : 0 ≤ A)
+theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (_hGm : Measurable G) {A R : ℝ} (hA : 0 ≤ A)
     (hGb : ∀ u ∈ H, ‖u‖ ≤ 2 * R + 1 → |G u| ≤ A + |Real.log u.im|) (w : ℂ) {r τ : ℝ}
     (hr : 0 < r) (hτ : 0 < τ) (hτ1 : τ ≤ 1) (hwR : ‖w‖ + r ≤ R) :
     ∫ u, |G u - G (clampIm τ u)| ∂foldedCircle w r ≤
@@ -1058,7 +1058,7 @@ theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (hGm : Measurable G) {A R : 
   have := mul_le_mul_of_nonneg_right hSle hc0
   nlinarith [this, hhle]
 
-theorem exists_tail_small {K c ε : ℝ} (hK : 0 ≤ K) (hε : 0 < ε) :
+theorem exists_tail_small {K c ε : ℝ} (_hK : 0 ≤ K) (hε : 0 < ε) :
     ∃ τ, 0 < τ ∧ τ ≤ 1 ∧ K * Real.sqrt τ * (c + 2 * |Real.log τ|) < ε := by
   have h1 : Tendsto (fun τ : ℝ => Real.log τ * τ ^ (1 / 2 : ℝ)) (𝓝[>] 0) (𝓝 0) :=
     tendsto_log_mul_rpow_nhdsGT_zero (by norm_num)

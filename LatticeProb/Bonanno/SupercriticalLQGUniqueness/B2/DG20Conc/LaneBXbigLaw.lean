@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBXbigLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBXbigLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBJointLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBGaussianError
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20BXMom
@@ -82,7 +82,7 @@ theorem laneB_Xbig_tail_eq
         (fun n y => psiMN Q V P' 0 n (y + T20C.cBig) ω) 5 5} := by
   let S : Set ℂ := (rectAB 5 5).toSet
   obtain ⟨D, hDc, hD⟩ := TopologicalSpace.exists_countable_dense S
-  letI : Countable D := hDc.to_subtype
+  let : Countable D := hDc.to_subtype
   let F : (WNSpace → ℝ) → ℝ≥0∞ := fun w =>
     ⨆ n : ℕ, ⨆ d : D,
       ENNReal.ofReal |Real.sqrt Real.pi *

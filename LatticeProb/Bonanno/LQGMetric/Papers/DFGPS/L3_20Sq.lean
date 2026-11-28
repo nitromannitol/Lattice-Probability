@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L3_20Sq at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L3_20Sq at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_20Concat
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_20Ball
@@ -170,11 +170,11 @@ theorem sq_det (Dg : ContMetric) {σ s B : ℝ} (hσ : 0 < σ) (hs : 0 < s) (hB 
         rw [← hy1] at x1 x2; rw [← hy2] at x3 x4
         exact ⟨by linarith, by linarith, by linarith, by linarith⟩
       have hmem0 : centreJ σ c u j ∈ osq (σ * (1 / 2) ^ j) (cornerJ σ c u j) := by
-        simp only [osq, centreJ, cornerJ, re_aux, im_aux, mem_setOf_eq]
+        simp only [osq, centreJ, cornerJ, re_aux, im_aux, Set.mem_ofPred_eq]
         rw [← hy1, ← hy2]
         exact ⟨by linarith, by linarith, by linarith, by linarith⟩
       have hmem1 : centreJ σ c u (j + 1) ∈ osq (σ * (1 / 2) ^ j) (cornerJ σ c u j) := by
-        simp only [osq, centreJ, cornerJ, re_aux, im_aux, mem_setOf_eq]
+        simp only [osq, centreJ, cornerJ, re_aux, im_aux, Set.mem_ofPred_eq]
         rw [← hy1, ← hy2]
         exact ⟨by linarith, by linarith, by linarith, by linarith⟩
       calc Dg.internal (csq σ c) (centreJ σ c u j) (centreJ σ c u (j + 1))

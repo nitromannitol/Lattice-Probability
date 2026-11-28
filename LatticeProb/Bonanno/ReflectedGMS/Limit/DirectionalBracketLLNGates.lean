@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DirectionalBracketLLNGates at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.DirectionalBracketLLNGates at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalBracketLLNWeld
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CanonicalOccupationDischarge
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketRegularity
@@ -135,7 +135,7 @@ theorem ae_intervalIntegrable_bracketDensity (ν : Measure Env) [IsProbabilityMe
                 volume 0 (t : ℝ) := by
   filter_upwards [ae_canonicalOccupationLocallyFinite ν hmt hFE Φ hΦ] with e hocc
   intro hnt D hG hdat start
-  letI := hnt
+  let := hnt
   exact LocalizedBracketRegularity.ae_intervalIntegrable_bracketDensity_of_canonicalOccupationLocallyFinite
     e D hG Φ start hdat (hocc hnt D hG hdat start)
 

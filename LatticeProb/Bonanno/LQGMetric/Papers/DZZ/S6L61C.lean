@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61C at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61C at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61B
 
 /-!
@@ -69,7 +69,7 @@ theorem conc_tendsto_of_eventually {P : Measure Ω} {μ : Ω → Measure ℂ} {�
   filter_upwards [Ioo_mem_nhdsGT (lt_min hδ₀ hδ₁)] with δ hδ
   have h1 : δ ∈ Ioo (0 : ℝ) δ₁ := ⟨hδ.1, hδ.2.trans_le (min_le_right _ _)⟩
   have := hP δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩
-  simp only [A', B', if_pos h1] at this
+  simp only [A', B', ite_eq_left h1] at this
   exact this
 
 lemma frontier_openBox_eq (c : ℂ) {l : ℝ} (hl : 0 < l) :

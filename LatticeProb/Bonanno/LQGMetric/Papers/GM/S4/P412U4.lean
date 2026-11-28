@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412U4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412U4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412U3
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412jAsm
 
@@ -227,7 +227,7 @@ theorem p412f_good_nearU
     (fun e he => (hxz' e he).2.1) (fun e he => ?_)
   have hD := HA _ ⟨hε0, hn.trans_le (min_le_right _ _)⟩ 18 m hm18 hm36 ω hω 𝕫 h𝕫 𝕨 h𝕫𝕨 hH0
     hH𝕫 hL hbd hsel k hk (xz e).1 (hZA _ (hxz' e he).1)
-  refine hD.mono_right (diff_subset_diff_left (ball_subset_ball' ?_))
+  refine hD.mono_right (Set.sdiff_subset_sdiff_left (ball_subset_ball' ?_))
   have := (hxz' e he).2.2
   linarith
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.FlowCodingDensity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.FlowCodingDensity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationFlowGrid
 import LatticeProb.Bonanno.ReflectedGMS.Environment.RootedBracketMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationKernel
@@ -128,12 +128,12 @@ theorem labelBracket_simLabel {Φ : CellField} (hΦ : GradientCovariant Φ) (ζ 
       have hv : (⟨simLabel s u hs e n, hn'⟩ : Vertex (similarityTargetEnv s u hs e).val)
           = LabelBijectionProducer.similarityRelabel s u hs e ⟨n, hn⟩ :=
         Subtype.ext (simLabel_of_isSome hn)
-      rw [dif_pos hn', dif_pos hn, hv, stateBracketDensity_some, stateBracketDensity_some,
+      rw [dite_eq_left hn', dite_eq_left hn, hv, stateBracketDensity_some, stateBracketDensity_some,
         bracketDensity_relabel hΦ
           (LabelBijectionProducer.isSimilarityRelabel_similarityRelabel s u hs e)]
     · have hn' : ¬ ((similarityTargetEnv s u hs e).val.1 (simLabel s u hs e n)).isSome :=
         inact_simLabel (s := s) (u := u) (hs := hs) hn
-      rw [dif_neg hn', dif_neg hn]
+      rw [dite_eq_right hn', dite_eq_right hn]
       rfl
 
 /-- The label form of the directional density, through the measurable label bracket. -/
@@ -144,14 +144,14 @@ theorem labelBracket_natCast_eq (Φ : CellField) (ζ : Fin 2 → ℝ) (e : Env) 
   unfold labelBracket
   rw [labelVertex_natCast]
   by_cases hn : (e.val.1 n).isSome
-  · rw [dif_pos hn, stateBracketDensity_some]
+  · rw [dite_eq_left hn, stateBracketDensity_some]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     exact congrArg (fun x => ζ i * x * ζ j)
       (RootedBracketMeasurability.labelBracketDensity_eq_bracketDensity Φ e ⟨n, hn⟩ i j).symm
-  · rw [dif_neg hn, stateBracketDensity_none]
+  · rw [dite_eq_right hn, stateBracketDensity_none]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [if_neg hn]
+    rw [ite_eq_right hn]
     rfl
 
 theorem measurable_labelBracket (Φ : CellField) (ζ : Fin 2 → ℝ) :

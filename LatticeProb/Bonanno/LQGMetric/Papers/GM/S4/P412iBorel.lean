@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412iBorel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412iBorel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iSig
 
 /-!
@@ -46,7 +46,7 @@ theorem p412i_measurableSet_Ee (R' m r : ℝ) (z : ℂ) :
   have e1 : {e : ℤ × ℤ × ℤ → Bool | p412iEe R' m e r z} = ⋃ i : ℤ × ℤ × ℤ,
       {_e : ℤ × ℤ × ℤ → Bool | r = (2 : ℝ) ^ i.1 * R' ∧ z = p412iGP m i.2.1 i.2.2} ∩
         (fun e : ℤ × ℤ × ℤ → Bool => e i) ⁻¹' {true} := by
-    ext e; simp only [p412iEe, mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_preimage,
+    ext e; simp only [p412iEe, Set.mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_preimage,
       mem_singleton_iff, and_assoc]
   rw [e1]
   exact MeasurableSet.iUnion fun i => (MeasurableSet.const _).inter
@@ -68,9 +68,9 @@ theorem p412i_measurable_rho (R' m : ℝ) (z : ℂ) (n : ℕ) :
       funext e
       by_cases h1 : 6 * p412iRho (p412iEe R' m e) R' z n ≤ ENNReal.ofReal ((2 : ℝ) ^ k * R')
       · by_cases h2 : p412iEe R' m e ((2 : ℝ) ^ k * R') z
-        · simp only [h1, h2, and_self, if_true, iInf_pos]
-        · simp only [h2, and_false, if_false, iInf_neg, not_false_eq_true, iInf_top]
-      · simp only [h1, false_and, if_false, iInf_neg, not_false_eq_true]
+        · simp only [h1, h2, and_self, ite_true, iInf_pos]
+        · simp only [h2, and_false, ite_false, iInf_neg, not_false_eq_true, iInf_top]
+      · simp only [h1, false_and, ite_false, iInf_neg, not_false_eq_true]
     rw [e1]
     exact Measurable.ite ((measurableSet_le (measurable_const.mul ih) measurable_const).inter
       (p412i_measurableSet_Ee R' m _ z)) measurable_const measurable_const
@@ -87,7 +87,7 @@ theorem p412i_measurableSet_hit {X : Type*} [MeasurableSpace X] {f : X → ContM
     MeasurableSet {x | (filledBall (f x) z₀ (t x) ∩ V).Nonempty} := by
   have e1 : {x | (filledBall (f x) z₀ (t x) ∩ V).Nonempty} =
       ⋃ i, {_x : X | denseSeq ℂ i ∈ V} ∩ {x | denseSeq ℂ i ∈ filledBall (f x) z₀ (t x)} := by
-    ext x; simp only [mem_setOf_eq, gm_filledBall_inter_open_iff _ _ _ hV, mem_iUnion,
+    ext x; simp only [Set.mem_ofPred_eq, gm_filledBall_inter_open_iff _ _ _ hV, mem_iUnion,
       mem_inter_iff]
   rw [e1]
   exact MeasurableSet.iUnion fun i => (MeasurableSet.const _).inter
@@ -102,7 +102,7 @@ theorem p412i_iSup_grid (m : ℝ) (A : Set ℂ) (f : ℂ → ℝ≥0∞) :
   · obtain ⟨⟨a, b, rfl⟩, hA⟩ := hz
     refine le_iSup_of_le a (le_iSup_of_le b ?_)
     have : p412iGP m a b ∈ A := hA
-    simp only [this, if_true]; exact le_rfl
+    simp only [this, ite_true]; exact le_rfl
   · split_ifs with hA
     · exact le_iSup₂_of_le (p412iGP m a b) ⟨⟨a, b, rfl⟩, hA⟩ le_rfl
     · exact bot_le
@@ -114,7 +114,7 @@ theorem p412i_measurableSet_thick {X : Type*} [MeasurableSpace X] {f : X → Con
   have e1 : {x | w ∈ thickening δ (filledBall (f x) z₀ (t x))} =
       {x | (filledBall (f x) z₀ (t x) ∩ ball w δ).Nonempty} := by
     ext x
-    simp only [mem_setOf_eq, mem_thickening_iff]
+    simp only [Set.mem_ofPred_eq, mem_thickening_iff]
     exact ⟨fun ⟨y, hy, hd⟩ => ⟨y, hy, mem_ball.2 (by rwa [dist_comm])⟩,
       fun ⟨y, hy, hd⟩ => ⟨y, hy, by rw [dist_comm]; exact mem_ball.1 hd⟩⟩
   rw [e1]
@@ -205,7 +205,7 @@ theorem p412i_infEDist_lt_iff (d : ContMetric) (t : ℝ) (y : ℂ) (c : ℝ≥0�
 
 theorem p412i_setOf_imp {X : Type*} (A B : X → Prop) :
     {x | A x → B x} = {x | A x}ᶜ ∪ {x | B x} := by
-  ext x; simp only [mem_setOf_eq, mem_union, mem_compl_iff]; tauto
+  ext x; simp only [Set.mem_ofPred_eq, mem_union, mem_compl_iff]; tauto
 
 include ht in
 /-- the admissibility of the radius `q` in `σ` is Borel -/
@@ -214,12 +214,12 @@ theorem p412i_measurableSet_adm (q : ℝ) :
       enbhd (p412iRKc z₀ (t := t) N R ε p) (filledBall p.1 z₀ (t p.1)) ⊆ filledBall p.1 z₀ q} := by
   have hRK := p412i_measurable_RK z₀ ht N R ε
   simp only [p412i_enbhd_subset_iff (gm_filledBall_isClosed _ _ _), p412i_infEDist_lt_iff,
-    setOf_forall]
+    Set.ofPred_forall]
   refine MeasurableSet.iInter fun i => ?_
   rw [p412i_setOf_imp]
   refine MeasurableSet.union (MeasurableSet.compl ?_) (p412i_measurableSet_mem measurable_fst
     measurable_const z₀ _)
-  rw [setOf_exists]
+  rw [Set.ofPred_exists]
   exact MeasurableSet.iUnion fun j => (measurableSet_lt measurable_const hRK).inter
     (p412i_measurableSet_mem measurable_fst (ht.comp measurable_fst) z₀ _)
 
@@ -235,7 +235,7 @@ theorem p412i_measurableSet_sigLe (ht0 : ∀ d, 0 ≤ t d) (hts : ∀ d, t d ≤
       enbhd (p412iRKc z₀ (t := t) N R ε p) (filledBall p.1 z₀ (t p.1)) ⊆
         filledBall p.1 z₀ q} := by
     ext p
-    simp only [mem_setOf_eq, mem_iInter]
+    simp only [Set.mem_ofPred_eq, mem_iInter]
     exact p412i_sig_le_iff z₀ N R ε (ht0 p.1) (hts p.1)
   rw [e1]
   refine MeasurableSet.iInter fun q => ?_
@@ -254,7 +254,7 @@ theorem p412i_measurable_sig : Measurable fun p : ContMetric × (ℤ × ℤ × �
         {_p | ENNReal.ofReal q < x}) ∩ {p | enbhd (p412iRKc z₀ (t := t) N R ε p)
           (filledBall p.1 z₀ (t p.1)) ⊆ filledBall p.1 z₀ q} := by
     ext p
-    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_inter_iff, mem_setOf_eq, and_assoc]
+    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_inter_iff, Set.mem_ofPred_eq, and_assoc]
     exact p412i_sig_lt_iff z₀ N R ε x
   rw [e1]
   exact MeasurableSet.iUnion fun q => ((measurableSet_lt (ht.comp measurable_fst)

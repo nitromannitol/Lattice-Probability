@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiUpper at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiUpper at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiLower
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBFineLongFiniteTail
 
@@ -78,7 +78,7 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
   refine ⟨CO + 9 * C₁ * Cpos + Cpa, a, Real.exp y₀, max K₁ 2, by positivity, ha,
     Real.exp_le_exp.mpr hy₀9, ?_⟩
   intro Ω _ P W hW K n hK hKn hH T hT
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   obtain ⟨m', rfl⟩ : ∃ m', n = m' + K := ⟨n - K, by omega⟩
   have hm' : 1 ≤ m' := by omega
   simp only [Nat.add_sub_cancel] at hH ⊢
@@ -184,7 +184,7 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
         T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P K (m' + K) x ω) K j.1 j.2 3 1 ≤ M := by
       intro b hb j hj
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       apply h2
       refine ⟨j, by rw [hJJ]; exact Finset.mem_biUnion.2 ⟨b, hb, hj⟩, ?_⟩
       simp only [Nat.add_sub_cancel]

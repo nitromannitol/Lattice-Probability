@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.AreaExactMass at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.AreaExactMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.NoAtom
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedArea
@@ -157,7 +157,7 @@ theorem lintegral_openBall_eq_of_test_expectations
   have hFae : ∀ n, ∀ᵐ ω ∂P, F n ω = ENNReal.ofReal (g n ω) := by
     intro n
     filter_upwards [hLoc] with ω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hi : Integrable (f n) (μ ω) :=
       (QuantumZipper.FinArea.continuous_ramp U n).integrable_of_hasCompactSupport (hcs n)
     exact (ofReal_integral_eq_lintegral_ofReal hi
@@ -311,7 +311,7 @@ theorem lintegral_areaMeasure_unitDisk_eq
     (hμ : MatedCRTHarmonic.GMSLemma27.IsLQGAreaOf γ H μ P) :
     AEMeasurable (fun ω => μ ω (ball (0 : ℂ) 1)) P ∧
       ∫⁻ ω, μ ω (ball (0 : ℂ) 1) ∂P = volume (ball (0 : ℂ) 1) := by
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hLoc : ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (μ ω) := by
     filter_upwards [hμ] with ω hω
     exact hω.1

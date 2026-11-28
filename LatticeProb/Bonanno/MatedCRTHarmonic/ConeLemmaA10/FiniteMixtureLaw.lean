@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FiniteMixtureLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.FiniteMixtureLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteDensityMeasurable
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgVar
 
@@ -116,7 +116,7 @@ theorem map_finiteCircleTiltMixture_restrict_eq_covShift
           (fun p => I.restrict (pair0 (h p.1))) =
       (P.prod ν).map (fun p => I.restrict fun ψ =>
         pair0 (h p.1) ψ + γ * logCov ψ.1 (finiteCircleIndex n p.2 ε).1) := by
-  letI := hh.1.gaussian.isProbabilityMeasure
+  let := hh.1.gaussian.isProbabilityMeasure
   apply map_prod_withDensity_of_section_maps
       (measurable_finiteCircleDensity hh γ n ε)
       ((Finset.measurable_restrict I).comp (GFFLaw.measurable_pairProc hh.1.measurable))

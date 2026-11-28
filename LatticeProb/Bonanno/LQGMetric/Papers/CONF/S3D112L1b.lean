@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112L1b at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D112L1b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112L1
 
 /-!
@@ -32,7 +32,7 @@ theorem isPreconnected_confSpine (ε : ℝ) (z : ℂ) (F : Set (ℤ × ℤ)) {k�
   set t : Set ((ℤ × ℤ) × (ℤ × ℤ)) := {e | e.1 ∈ C ∧ e.2 ∈ C ∧ (e.1 = e.2 ∨ SqAdj e.1 e.2)}
   set s : (ℤ × ℤ) × (ℤ × ℤ) → Set ℂ := fun e => segment ℝ (confCtr ε z e.1) (confCtr ε z e.2)
   have eq : confSpine ε z C = ⋃ e ∈ t, s e := by
-    ext x; simp only [confSpine, mem_iUnion, t, s, mem_setOf_eq]
+    ext x; simp only [confSpine, mem_iUnion, t, s, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨k, hk, k', hk', h, hx⟩; exact ⟨(k, k'), ⟨hk, hk', h⟩, hx⟩
     · rintro ⟨⟨k, k'⟩, ⟨hk, hk', h⟩, hx⟩; exact ⟨k, hk, k', hk', h, hx⟩
@@ -114,13 +114,13 @@ theorem finite_confSqIdx_annulus {ε : ℝ} (hε : 0 < ε) (z : ℂ) (a b : ℝ)
   have hc : |b| / ε ≤ (⌈|b| / ε⌉ : ℝ) := Int.le_ceil _
   have hc' : |b| ≤ (⌈|b| / ε⌉ : ℝ) * ε := by rwa [div_le_iff₀ hε] at hc
   have k1u : (k.1 : ℝ) < N := by
-    simp only [N]; push_cast; by_contra hh; push_neg at hh; nlinarith
+    simp only [N]; push_cast; by_contra hh; push Not at hh; nlinarith
   have k1l : (-N : ℝ) ≤ k.1 := by
-    simp only [N]; push_cast; by_contra hh; push_neg at hh; nlinarith
+    simp only [N]; push_cast; by_contra hh; push Not at hh; nlinarith
   have k2u : (k.2 : ℝ) < N := by
-    simp only [N]; push_cast; by_contra hh; push_neg at hh; nlinarith
+    simp only [N]; push_cast; by_contra hh; push Not at hh; nlinarith
   have k2l : (-N : ℝ) ≤ k.2 := by
-    simp only [N]; push_cast; by_contra hh; push_neg at hh; nlinarith
+    simp only [N]; push_cast; by_contra hh; push Not at hh; nlinarith
   simp only [Finset.coe_product, Finset.coe_Icc, mem_prod, mem_Icc]
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   · exact_mod_cast k1l

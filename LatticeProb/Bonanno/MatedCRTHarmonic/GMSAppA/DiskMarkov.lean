@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.DiskMarkov at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.DiskMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA4
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4N6
@@ -151,7 +151,7 @@ theorem center [IsProbabilityMeasure P] (M : DiskMarkov P h) (hh : IsWholePlaneG
       have key : ∀ n, Zn n ω = mollAvg (h ω) (n + N) 0 ρ - mollAvg (M.G ω) (n + N) 0 ρ := by
         intro n
         simp only [Zn, LM.restrictTo_testOn1]
-        rw [mollAvg_eq, mollAvg_eq, hdec, ContinuousLinearMap.add_apply]
+        rw [mollAvg_eq, mollAvg_eq, hdec, add_apply]
         ring
       have hT := (ha.comp (tendsto_add_atTop_nat N)).sub (hG1.comp (tendsto_add_atTop_nat N))
       have he : a - g 0 = Δ ω := by

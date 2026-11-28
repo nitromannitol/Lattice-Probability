@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleDecompositionRegeneration at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CycleDecompositionRegeneration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CycleDecompositionLaw
 
 /-!
@@ -134,13 +134,13 @@ theorem hittingAfter_label {r : RawCode} {x : Trajectory (Vertex r)}
     simp only [coord, h]
   have hs : {j | n ≤ j ∧ coord j (labelTraj x) ∈ S'} = {j | n ≤ j ∧ coord j x ∈ S} := by
     ext j
-    simp only [Set.mem_setOf_eq, coord, h]
+    simp only [Set.mem_ofPred_eq, coord, h]
   rw [MeasureTheory.hittingAfter_def, MeasureTheory.hittingAfter_def]
   dsimp only
   rw [hs]
   by_cases hex : ∃ j, n ≤ j ∧ coord j x ∈ S
-  · rw [if_pos hex, if_pos (hc.2 hex)]
-  · rw [if_neg hex, if_neg (fun h' => hex (hc.1 h'))]
+  · rw [ite_eq_left hex, ite_eq_left (hc.2 hex)]
+  · rw [ite_eq_right hex, ite_eq_right (fun h' => hex (hc.1 h'))]
 
 theorem retTime_labelTraj {r : RawCode} (x : Trajectory (Vertex r)) (w : Vertex r) :
     retTime w.val (labelTraj x) = retTime w x := by
@@ -150,7 +150,7 @@ theorem retTime_labelTraj {r : RawCode} (x : Trajectory (Vertex r)) (w : Vertex 
       exitAfter coord (fun _ => ((0 : ℝ≥0) : WithTop ℝ≥0)) x := by
     rw [exitAfter_zero_eq, exitAfter_zero_eq]
     refine hittingAfter_label (fun t => ?_) 0
-    simp only [Set.mem_setOf_eq, labelTraj_apply, ne_eq, hinj.eq_iff]
+    simp only [Set.mem_ofPred_eq, labelTraj_apply, ne_eq, hinj.eq_iff]
   have hmem : ∀ t, x t ∈ some '' ((({w} : Finset (Vertex r))) : Set (Vertex r)) ↔
       labelTraj x t ∈ some '' ((({w.val} : Finset ℕ)) : Set ℕ) := by
     intro t
@@ -194,14 +194,14 @@ theorem exists_lift_fun {Ω Y : Type*} [MeasurableSpace Ω] [MeasurableSpace Y] 
   have hg : ∀ ω, p (g₀ ω) := by
     intro ω
     by_cases hω : ω ∈ G₀
-    · simp only [hg₀, if_pos hω]
+    · simp only [hg₀, ite_eq_left hω]
       exact hgood ω hω
-    · simp only [hg₀, if_neg hω]
+    · simp only [hg₀, ite_eq_right hω]
       exact hy₀
   refine ⟨fun ω => ⟨g₀ ω, hg ω⟩, (Measurable.ite hG₀m hf measurable_const).subtype_mk, ?_⟩
   filter_upwards [hae] with ω hω
   show g₀ ω = f ω
-  simp only [hg₀, if_pos hω]
+  simp only [hg₀, ite_eq_left hω]
 
 /-- The length of a killed path, read along the dense sequence: the supremum of the dense times
 at which the path is not at `∞`. -/
@@ -233,7 +233,7 @@ theorem iSup_denseSeq_lt {r : ℝ≥0} (hr : 0 < r) :
     obtain ⟨q, ⟨k, rfl⟩, hq1, hq2⟩ :=
       Dense.exists_between (TopologicalSpace.denseRange_denseSeq ℝ≥0) hc'
     refine lt_iSup_iff.2 ⟨k, ?_⟩
-    rw [if_pos hq2]
+    rw [ite_eq_left hq2]
     exact ENNReal.coe_lt_coe.2 hq1
 
 /-! ### 3. Transport to the regularity subtype -/
@@ -285,7 +285,7 @@ theorem forwardRegeneration_regSlotLaw (G : Set Env)
     (hwalk : ∀ e ∈ G, EnvironmentAreaClockAdmissible e) {e : Env} (he : e ∈ G) {n : ℕ}
     (hn : (e.val.1 n).isSome) : ForwardRegeneration n (regSlotLaw G hwalk n e) := by
   classical
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hw := isReflectedWalk_areaFamily e (hwalk e he)
   have hconn := decode_connected e
   set z : Vertex e.val := ⟨n, hn⟩ with hz
@@ -371,9 +371,9 @@ theorem forwardRegeneration_regSlotLaw (G : Set Env)
           glue (labelTraj (PF.trajectory ω)) r cem s
         rw [hr]
         by_cases hs : s < r
-        · rw [if_pos (WithTop.coe_lt_coe.2 hs), glue_of_lt hs]
+        · rw [ite_eq_left (WithTop.coe_lt_coe.2 hs), glue_of_lt hs]
           rfl
-        · rw [if_neg (fun h => hs (WithTop.coe_lt_coe.1 h)), glue_of_le (not_lt.1 hs)]
+        · rw [ite_eq_right (fun h => hs (WithTop.coe_lt_coe.1 h)), glue_of_le (not_lt.1 hs)]
           rfl
       have hr0 : 0 < r := by
         have := Cyc.len_pos (firstCycle n (g ω))
@@ -388,11 +388,11 @@ theorem forwardRegeneration_regSlotLaw (G : Set Env)
               ((TopologicalSpace.denseSeq ℝ≥0 k : ℝ≥0) : ℝ≥0∞) else 0 := by
           intro k
           by_cases hk : TopologicalSpace.denseSeq ℝ≥0 k < r
-          · rw [if_pos hk, if_pos]
+          · rw [ite_eq_left hk, ite_eq_left]
             rw [glue_of_lt hk, h1, labelTraj_apply]
             intro hnone
             exact h3 k (Option.map_eq_none_iff.1 hnone)
-          · rw [if_neg hk, if_neg]
+          · rw [ite_eq_right hk, ite_eq_right]
             rw [glue_of_le (not_lt.1 hk)]
             exact fun h => h rfl
         simp only [hterm]

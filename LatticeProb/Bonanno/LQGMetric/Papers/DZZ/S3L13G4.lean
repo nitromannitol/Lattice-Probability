@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L13G4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G3
 
 /-!
@@ -60,30 +60,30 @@ theorem exists_door {C C' : DyBox} (hC : IsCell m δ C) (hC' : IsCell m δ C') (
             exact hne (eq_of_sub_cell hC' hC le_rfl hle hsub).symm
         · -- `𝖢'` below `𝖢`
           have ha : ((C'.k : ℝ) + 1) * C'.side = C.k * C.side := by
-            push_neg at hk1; linarith
+            push Not at hk1; linarith
           obtain ⟨x, s, s', h1, h2, h3⟩ := door_horiz hC' hC hk hrs ha
-            (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
-            (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+            (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+            (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
           exact flip x s s' h1 h2 h3
       · -- `𝖢` below `𝖢'`
         have ha : ((C.k : ℝ) + 1) * C.side = C'.k * C'.side := by
-          push_neg at hk2; linarith
+          push Not at hk2; linarith
         exact door_horiz hC hC' hk hr ha
-          (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
-          (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+          (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+          (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
     · -- `𝖢'` left of `𝖢`
       have ha : ((C'.j : ℝ) + 1) * C'.side = C.j * C.side := by
-        push_neg at hj1; linarith
+        push Not at hj1; linarith
       obtain ⟨x, s, s', h1, h2, h3⟩ := door_vert hC' hC hk hrs ha
-        (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
-        (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+        (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+        (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
       exact flip x s s' h1 h2 h3
   · -- `𝖢` left of `𝖢'`
     have ha : ((C.j : ℝ) + 1) * C.side = C'.j * C'.side := by
-      push_neg at hj2; linarith
+      push Not at hj2; linarith
     exact door_vert hC hC' hk hr ha
-      (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
-      (by by_contra hh; push_neg at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+      (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
+      (by by_contra hh; push Not at hh; exact hzz (Complex.ext (by linarith) (by linarith)))
 
 end DZZ
 end LQGMetric

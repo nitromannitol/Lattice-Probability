@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPHigh at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPHigh at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRawSmall
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ThresholdExp
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneAShift
@@ -72,7 +72,7 @@ theorem j1_fixed_p_small_high_of_C1
   refine ⟨A₀, CN, cN, CP, cP,
     hA₀, hCN, hcN, hCP, hcP, ?_⟩
   intro Ω _ P W hW K m hH i c T hT
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let B := Real.exp (C * Real.sqrt (K : ℝ))
   have hB : 1 ≤ B := Real.one_le_exp (mul_nonneg hC (Real.sqrt_nonneg _))
   have hL := (hshift K T)

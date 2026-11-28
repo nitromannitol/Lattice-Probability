@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StageDifferenceWeakMaximalProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StageDifferenceWeakMaximalProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GatedResidualWeakMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StageDifferenceWeakMaximal
 
@@ -199,7 +199,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpace
   by_cases hlamtop : lam = ∞
   · have hempty : {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p} = ∅ := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt, hlamtop]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt, hlamtop]
       exact le_top
     rw [hempty, measure_empty]
     exact zero_le
@@ -238,7 +238,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpace
         = {p : MarkedEnvironment | ENNReal.ofReal t
             < densityMaximal (gatedStageDifferenceDensity a b) p} := by
       ext p
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq,
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq,
         lt_densityMaximal_iff (gatedStageDifferenceDensity a b) ht p]
     have hTmeas : MeasurableSet {p : MarkedEnvironment | ∃ r : ℝ, 0 < r ∧
         ENNReal.ofReal (t * r ^ 2)
@@ -262,7 +262,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpace
     have hae : {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p}
         =ᵐ[ν.prod gridLaw] {p : MarkedEnvironment | ENNReal.ofReal t
             < densityMaximal (gatedStageDifferenceDensity a b) p} := by
-      rw [Filter.eventuallyEq_set]
+      rw [Filter.eventuallyEqSet_iff]
       filter_upwards [ae_densityMaximal_gated_eq ν hν hFE a b] with p hp
       rw [hp, hlamt]
     calc (ν.prod gridLaw) {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p}

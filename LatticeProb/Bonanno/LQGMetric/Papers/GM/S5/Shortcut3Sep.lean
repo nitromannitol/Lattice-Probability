@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut3Sep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut3Sep at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut3Win
 
 /-!
@@ -64,7 +64,7 @@ lemma near_end_m2m3 {S : EData} (hS : S.Ranges) {r : ℝ} (hr : 0 < r) {V : Set 
         _ ≤ _ := norm_add₃_le
     rw [norm_sub_rev ((c : ℂ) * e) w, norm_sub_rev w s, hce] at h1
     nlinarith
-  · push_neg at hc
+  · push Not at hc
     have hce' : ‖(c : ℂ) * e - e‖ = (c - 1) * (2 * r) := by
       have : (c : ℂ) * e - e = ((c - 1 : ℝ) : ℂ) * e := by push_cast; ring
       rw [this, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by linarith), he]
@@ -127,7 +127,7 @@ theorem sep_sides_m2m3 {S : EData} (hS : S.Ranges) {r : ℝ} (hr : 0 < r) {V O :
     exact hyC (mem_connectedComponentIn hyO)
   intro p hp q hq
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   rcases hp with hp | hp <;> rcases hq with hq | hq
   · -- `C_𝕩` and `R`: condition (2)
     have := hsep p hp q hq.1 hq.2

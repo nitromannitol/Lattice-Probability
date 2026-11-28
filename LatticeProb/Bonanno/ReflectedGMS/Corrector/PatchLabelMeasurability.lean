@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.PatchLabelMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.PatchLabelMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PatchSolvableEventMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.VaryingVertexIndexing
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MeasurableSelectedBlocks
@@ -59,7 +59,7 @@ theorem isClosed_boxCarrier (l u : Fin 2 → ℝ) : IsClosed (boxCarrier l u) :=
   have hEq : boxCarrier l u
       = ⋂ i : Fin 2, (fun z : Plane => z i) ⁻¹' Set.Icc (l i) (u i) := by
     refine Set.ext fun z => ?_
-    simp only [boxCarrier, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Icc]
+    simp only [boxCarrier, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Icc]
   rw [hEq]
   exact isClosed_iInter fun i => isClosed_Icc.preimage (continuous_planeCoord i)
 
@@ -68,7 +68,7 @@ theorem isOpen_openBox (l u : Fin 2 → ℝ) :
   have hEq : {z : Plane | ∀ i, l i < z i ∧ z i < u i}
       = ⋂ i : Fin 2, (fun z : Plane => z i) ⁻¹' Set.Ioo (l i) (u i) := by
     refine Set.ext fun z => ?_
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Ioo]
+    simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_Ioo]
   rw [hEq]
   exact isOpen_iInter_of_finite fun i => isOpen_Ioo.preimage (continuous_planeCoord i)
 
@@ -106,12 +106,12 @@ theorem frontier_boxCarrier_eq_iUnion (l u : Fin 2 → ℝ) (hlu : ∀ i, l i �
   refine Set.ext fun z => ?_
   constructor
   · rintro ⟨hz, hnot⟩
-    simp only [Set.mem_setOf_eq, not_forall] at hnot
+    simp only [Set.mem_ofPred_eq, not_forall] at hnot
     obtain ⟨i, hi⟩ := hnot
     have hzi := hz i
     have hcase : z i ≤ l i ∨ u i ≤ z i := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact hi ⟨hcon.1, hcon.2⟩
     refine Set.mem_iUnion.2 ⟨i, ?_⟩
     rcases hcase with hlow | hupp

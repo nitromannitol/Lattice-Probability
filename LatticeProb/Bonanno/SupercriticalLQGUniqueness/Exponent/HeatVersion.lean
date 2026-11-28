@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.HeatVersion at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.HeatVersion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.NV1Evidence
@@ -813,8 +813,8 @@ theorem exists_heat_whiteNoise_cdf_bounds
   have ht1 : ε ^ 2 ∈ Set.Ioo (0 : ℝ) 1 := ⟨ht.1, by linarith [ht.2]⟩
   obtain ⟨Ω', mΩ', P', Xh', W, Y', hP', hX', hW, hY', htail⟩ :=
     hp29 (ε ^ 2) ht
-  letI : MeasurableSpace Ω' := mΩ'
-  letI : IsProbabilityMeasure P' := hP'
+  let : MeasurableSpace Ω' := mΩ'
+  let : IsProbabilityMeasure P' := hP'
   refine ⟨Ω', mΩ', P', W, hP', hW, fun a => ?_⟩
   let r₁ : ℝ≥0∞ := ENNReal.ofReal (Real.exp (|ξ| * M))
   let r₂ : ℝ≥0∞ := ENNReal.ofReal (Real.exp (|ξ| * x))

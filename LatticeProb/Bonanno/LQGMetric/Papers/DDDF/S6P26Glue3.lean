@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Glue3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Glue3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Glue2
 
 /-!
@@ -81,7 +81,7 @@ theorem s6_step1_glue (ξ : ℝ) : S6Step1Glue ξ := by
     have := (S6.mem_dyBlock hu0).1
     rw [e0] at this
     have : (u.1 : ℝ) ≤ 0 := by
-      by_contra hc; push_neg at hc; nlinarith
+      by_contra hc; push Not at hc; nlinarith
     have : u.1 ≤ 0 := by exact_mod_cast this
     omega
   have hv : (N : ℤ) - 2 ≤ v.1 := by

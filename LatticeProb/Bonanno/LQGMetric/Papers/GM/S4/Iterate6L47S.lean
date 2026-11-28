@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6L47S at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6L47S at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate5Core
 
 /-!
@@ -103,9 +103,9 @@ theorem gm_h47_kS [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
   have hG : MeasurableSet[gmSigFk D h 𝕫 𝕨 (fun ω => sel 𝕫 𝕨 (h ω)) R.ℓ 𝕣 ε β k]
       ({ω | Kt ω ⊆ ball 𝕫 ρ'} ∩ {ω | 𝕨 ∉ Kt ω}) := by
     have e1 : {ω | Kt ω ⊆ ball 𝕫 ρ'} = {ω | (Kt ω ∩ (ball 𝕫 ρ')ᶜ).Nonempty}ᶜ := by
-      ext ω; simp only [mem_compl_iff, mem_setOf_eq, inter_compl_nonempty_iff, not_not]
+      ext ω; simp only [mem_compl_iff, Set.mem_ofPred_eq, inter_compl_nonempty_iff, not_not]
     have e2 : {ω | 𝕨 ∉ Kt ω} = {ω | (Kt ω ∩ {𝕨}).Nonempty}ᶜ := by
-      ext ω; simp only [mem_compl_iff, mem_setOf_eq, inter_singleton_nonempty]
+      ext ω; simp only [mem_compl_iff, Set.mem_ofPred_eq, inter_singleton_nonempty]
     have hm : MeasurableSet[setSigma Kt] ({ω | Kt ω ⊆ ball 𝕫 ρ'} ∩ {ω | 𝕨 ∉ Kt ω}) := by
       rw [e1, e2]
       exact MeasurableSet.inter (m := setSigma Kt)
@@ -162,7 +162,7 @@ theorem gm_h47_kS [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
   refine gm_h47_k_core h38 hC24 hC27 hC14 hγ hγ2 hD hh R h𝕫𝕨 sel hη k hℓ𝕣 hε h𝕣 hlam3 hlam1
     hlam11 hlam2 hlam21 hRads' Ef hΛ hψ₀ h0 S hψS hE2 hEf2 h4 hG hS (by linarith) hcard hδ
     (le_trans (measureReal_mono (inter_subset_inter_left _ fun x hx => ?_)) hP) hReg
-  simp only [mem_setOf_eq] at hx ⊢
+  simp only [Set.mem_ofPred_eq] at hx ⊢
   linarith
 
 open scoped Classical in

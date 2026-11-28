@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412jComp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412jComp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodP412
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L47MeasC
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Meas
@@ -77,7 +77,7 @@ theorem p412j_condExp_completion0 [IsProbabilityMeasure P] {h : Ω → DistC} (h
     (iInf₂_le (1 : ℝ) one_pos).trans (p412j_fieldSigma0On_le hmh _)
   have hm' : fieldSigmaClosed0 h K ≤ (inferInstance : MeasurableSpace (NullMeasurableSpace Ω P)) :=
     hm.trans p412j_le_null
-  haveI : IsFiniteMeasure (P.completion.trim hm') := isFiniteMeasure_trim (μ := P.completion) hm'
+  have : IsFiniteMeasure (P.completion.trim hm') := isFiniteMeasure_trim (μ := P.completion) hm'
   have hsf : SigmaFinite (P.completion.trim hm') := IsFiniteMeasure.toSigmaFinite _
   by_cases hf : Integrable f P
   · have hf' := (p412j_integrable_completion (P := P) f).2 hf

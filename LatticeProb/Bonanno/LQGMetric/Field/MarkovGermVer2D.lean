@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGermVer2D at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGermVer2D at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer2C
 
 /-!
@@ -47,7 +47,7 @@ lemma exists_zeta (V : Set ℂ) {ε : ℝ} (hε : 0 < ε) :
     ((isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const))
     (fun x hx => by
       obtain ⟨h1, h2⟩ := hx
-      simp only [mem_setOf_eq] at h1 h2
+      simp only [Set.mem_ofPred_eq] at h1 h2
       exact ⟨show ε / 8 < dV V x by linarith, show dV V x < 3 * ε / 4 by linarith⟩)
   refine ⟨ζ, hs, fun x => hr (mem_range_self x), fun x hx => ?_,
     fun x ha hb => (h1 x).1 ⟨ha, hb⟩⟩

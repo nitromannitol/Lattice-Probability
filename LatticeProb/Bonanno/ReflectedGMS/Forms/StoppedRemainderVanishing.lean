@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderVanishing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedRemainderVanishing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderPartialTerm
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournOccupationLowerBound
 
@@ -211,7 +211,7 @@ theorem tsum_speed_mul_ofReal_integral_sq_martingaleLimit_ne_top (t : ℝ≥0) :
   exact ENNReal.ofReal_ne_top
 
 theorem tsum_speed_ne_top : ∑' z, ENNReal.ofReal (m z) ≠ ⊤ := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have := lintegral_reflectedSpeedLaw_eq_tsum PF m (fun _ ↦ (1 : ℝ≥0∞))
   simp only [lintegral_one, measure_univ, mul_one] at this
   rw [← this]

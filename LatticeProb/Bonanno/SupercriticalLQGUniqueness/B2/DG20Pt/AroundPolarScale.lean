@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundPolarScale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundPolarScale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail
 
  
@@ -24,13 +24,13 @@ private theorem shiftBox_openSet (B : Strong.Box) (a : ℝ) :
   constructor
   · intro hw
     refine ⟨w - (a : ℂ), ?_, by ring⟩
-    simp only [Strong.Box.openSet, shiftBox, Set.mem_setOf_eq,
+    simp only [Strong.Box.openSet, shiftBox, Set.mem_ofPred_eq,
       Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im,
       sub_zero] at hw ⊢
     exact ⟨by linarith [hw.1], by linarith [hw.2.1],
       by linarith [hw.2.2.1], by linarith [hw.2.2.2]⟩
   · rintro ⟨v, hv, rfl⟩
-    simp only [Strong.Box.openSet, shiftBox, Set.mem_setOf_eq,
+    simp only [Strong.Box.openSet, shiftBox, Set.mem_ofPred_eq,
       Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
       add_zero] at hv ⊢
     exact ⟨by linarith [hv.1], by linarith [hv.2.1],
@@ -44,12 +44,12 @@ private theorem shiftBox_closedSet (B : Strong.Box) (a : ℝ) :
   · intro hw
     refine ⟨w - (a : ℂ), ?_, by ring⟩
     simp only [Strong.Box.closedSet, LQGMetric.RectCross.rect, shiftBox,
-      Set.mem_setOf_eq, Complex.sub_re, Complex.sub_im,
+      Set.mem_ofPred_eq, Complex.sub_re, Complex.sub_im,
       Complex.ofReal_re, Complex.ofReal_im, sub_zero] at hw ⊢
     constructor <;> constructor <;> linarith [hw.1.1, hw.1.2, hw.2.1, hw.2.2]
   · rintro ⟨v, hv, rfl⟩
     simp only [Strong.Box.closedSet, LQGMetric.RectCross.rect, shiftBox,
-      Set.mem_setOf_eq, Complex.add_re, Complex.add_im,
+      Set.mem_ofPred_eq, Complex.add_re, Complex.add_im,
       Complex.ofReal_re, Complex.ofReal_im, add_zero] at hv ⊢
     constructor <;> constructor <;> linarith [hv.1.1, hv.1.2, hv.2.1, hv.2.2]
 

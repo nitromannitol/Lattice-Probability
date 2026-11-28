@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3CM4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3CM4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3CM1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Geom
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32UClip
@@ -49,7 +49,7 @@ lemma cm_dgL38Upper_biUnion {μ : Ω → Measure ℂ} {β : ℝ} {ι : Type}
   have hsub : {ω | ¬ ∀ z ∈ ⋃ i ∈ s, S i, μ ω (ball z (ε ^ β)) ≤ ENNReal.ofReal ε} ⊆
       ⋃ i ∈ s, {ω | ¬ ∀ z ∈ S i, μ ω (ball z (ε ^ β)) ≤ ENNReal.ofReal ε} := by
     intro ω hω
-    simp only [mem_setOf_eq, not_forall, mem_iUnion, exists_prop] at hω ⊢
+    simp only [Set.mem_ofPred_eq, not_forall, mem_iUnion, exists_prop] at hω ⊢
     obtain ⟨z, ⟨i, hi, hz⟩, hn⟩ := hω
     exact ⟨i, hi, z, hz, hn⟩
   calc _ ≤ _ := measure_mono hsub
@@ -113,7 +113,7 @@ theorem cm_dgL38Upper_dzzVIn (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (
     (fun x hx => DG.dgL38Upper_muHU hW hγ hγ2 (by positivity)
       (cm_closedBall_sub_openSquare (by linarith) (ht.1 x hx)) hβ)
   refine ⟨p, C, ε₀, hp, hε₀, fun ε hε hεε => (measure_mono fun ω hω => ?_).trans (hb ε hε hεε)⟩
-  simp only [mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   intro hall
   apply hω
   intro z hz

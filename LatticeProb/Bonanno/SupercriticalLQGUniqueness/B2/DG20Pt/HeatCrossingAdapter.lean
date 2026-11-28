@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatCrossingAdapter at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatCrossingAdapter at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiCrossingComparison
 
  
@@ -15,7 +15,7 @@ private lemma square_eq_rect :
     unitSquare = (rectAB 1 1).toSet := by
   ext z
   simp only [unitSquare, rectAB, MarkedRect.toSet, Complex.mem_reProdIm, Set.mem_Icc,
-    zero_add, Set.mem_setOf_eq]
+    zero_add, Set.mem_ofPred_eq]
   tauto
 
 private lemma left_eq_rect :

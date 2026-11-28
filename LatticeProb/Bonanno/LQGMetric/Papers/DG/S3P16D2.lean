@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P16D2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P16D2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16D1
 
 set_option autoImplicit false
@@ -137,7 +137,7 @@ theorem p16d_lower_path {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 
       have hz5 : p16dSup (z - dgCenter m k) ≤ 5 * a / 2 := by
         have := hleave 0 ⟨le_rfl, zero_le_one⟩
         rw [hp.source] at this; linarith
-      rw [if_pos hz5]
+      rw [ite_eq_left hz5]
       have hd : ‖dgCenter m kz - dgCenter m k‖ ≤ 6 * δ := by
         have h1 := p16d_sup_sub (dgCenter m kz - dgCenter m k) (z - dgCenter m k)
         rw [sub_sub_sub_cancel_right] at h1
@@ -159,8 +159,8 @@ theorem p16d_lower_path {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 
     have e : ∀ k, (A k).indicator (fun _ => (1 : ℝ)) r =
         if p16dSup (p r - dgCenter m k) ≤ 5 * a / 2 then 1 else 0 := fun k => by
       by_cases h : p16dSup (p r - dgCenter m k) ≤ 5 * a / 2
-      · rw [indicator_of_mem (show r ∈ A k from ⟨hr, h⟩), if_pos h]
-      · rw [indicator_of_notMem (show r ∉ A k from fun hh => h hh.2), if_neg h]
+      · rw [indicator_of_mem (show r ∈ A k from ⟨hr, h⟩), ite_eq_left h]
+      · rw [indicator_of_notMem (show r ∉ A k from fun hh => h hh.2), ite_eq_right h]
     simp only [e]
     rw [Finset.sum_boole]
     exact_mod_cast p16d_card_near m F (p r)

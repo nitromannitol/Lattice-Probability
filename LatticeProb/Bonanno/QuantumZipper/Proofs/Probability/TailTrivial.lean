@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.TailTrivial at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied and unused simp arguments are removed. -/
+   source module QuantumZipper.Proofs.Probability.TailTrivial at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied, unused simp arguments are removed and the attribute instance_reducible is added to class-valued definitions. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.GermZeroOne
 import Mathlib.Probability.StrongLaw
 
@@ -157,6 +157,7 @@ theorem ae_tendsto_div_nat {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal 
   simp [h0]
 
 /-- The large-time tail σ-algebra `⋂_t σ(A_u : u ≥ t)` of a process. -/
+@[instance_reducible]
 def tailFar (A : ℝ≥0 → Ω → ℝ) : MeasurableSpace Ω :=
   ⨅ t : ℝ≥0, MeasurableSpace.comap (fun ω (u : Set.Ici t) => A u ω) inferInstance
 

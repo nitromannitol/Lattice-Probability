@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D110A at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.CONF.S3D110A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module and isHarmPart0_addConst_iff. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108A
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3Norm
@@ -137,7 +137,7 @@ abbrev harmPart0 (P : Measure Ω) (h : Ω → DistC) (U : Set ℂ) : Ω → ℂ 
 theorem isHarmPart0_harmPart0 {P : Measure Ω} {h : Ω → DistC} {U : Set ℂ}
     (hex : ∃ H, IsHarmPart0 P h U H) : IsHarmPart0 P h U (harmPart0 P h U) := by
   unfold harmPart0 harmPart
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 /-- a function harmonic on a neighbourhood of `U` times a test function supported in `U` is

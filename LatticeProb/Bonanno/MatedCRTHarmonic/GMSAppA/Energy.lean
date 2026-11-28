@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.Energy at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.Energy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA4
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.IG.GFF.AbsContCM
@@ -164,7 +164,7 @@ lemma norm_fderiv_harm_le {g : ℂ → ℝ} (hg : HarmonicOnNhd g (ball (0 : ℂ
       have := norm_sub_norm_le z y
       linarith
     have h2 : ∫ z in closedBall y δ, |g z| ≤ ∫ z in K, |g z| :=
-      setIntegral_mono_set hint (ae_of_all _ fun z => abs_nonneg _) (HasSubset.Subset.eventuallyLE hBK)
+      setIntegral_mono_set hint (ae_of_all _ fun z => abs_nonneg _) (LE.le.eventuallySubset hBK)
     have hc : expNegInvGlue 1 / (δ ^ 2 * ∫ y, radProf 1 y) = mvConst / δ ^ 2 := by
       rw [mvConst]; field_simp
     rw [hc]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RSum at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RDefs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RHit
@@ -222,7 +222,7 @@ theorem laneA3_sum_condHit_L2_le.{v} :
         laneC_conditional_lintegral_mono_ae P hm (hYeq b).symm.le] with ω h1 h2
       exact le_antisymm h1 h2
     filter_upwards [(Filter.eventually_all_finset I).2 hb] with ω hω
-    rw [Finset.sum_congr rfl hω, lintegral_finset_sum I fun b _ => hYhm b]
+    rw [Finset.sum_congr rfl hω, MeasureTheory.lintegral_finsetSum I fun b _ => hYhm b]
   
   have hstep2 : ∫⁻ ω, (∑ b ∈ I, ∫⁻ x, Y b x ∂(κ ω)) ^ (2 : ℝ) ∂P ≤
       ∫⁻ x, Zh x ^ (2 : ℝ) ∂P := by
@@ -252,7 +252,7 @@ theorem laneA3_sum_condHit_L2_le.{v} :
     have hsub : {ω | ENNReal.ofReal (Ncard * Real.exp t) ≤ Z ω} ⊆ Lo ∪ Up := by
       intro ω hω
       by_contra hnot
-      simp only [mem_union, not_or, Lo, Up, mem_setOf_eq, not_exists, not_and] at hnot
+      simp only [mem_union, not_or, Lo, Up, Set.mem_ofPred_eq, not_exists, not_and] at hnot
       have hgood : ∀ b ∈ laneSourceIdx Q K,
           ω ∉ j1RoundCutLowerEvent ξ Q W P K n (laneBCoarseIndex Q K) T
             (lambdaN ξ W P (n - K)) b ∧
@@ -278,7 +278,7 @@ theorem laneA3_sum_condHit_L2_le.{v} :
       calc P {ω | ENNReal.ofReal (Ncard * Real.exp t) ≤ Zh ω}
           ≤ P {ω | ENNReal.ofReal (Ncard * Real.exp t) ≤ Z ω} :=
             measure_mono_ae (hZeq.mono fun ω h hs => by
-              simp only [mem_setOf_eq] at hs ⊢; rw [h]; exact hs)
+              simp only [Set.mem_ofPred_eq] at hs ⊢; rw [h]; exact hs)
         _ ≤ P (Lo ∪ Up) := measure_mono hsub
         _ ≤ P Lo + P Up := measure_union_le _ _
         _ ≤ _ := add_le_add hlowP hupP

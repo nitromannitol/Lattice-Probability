@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5W5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5W5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5W4
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinCells
 
@@ -91,7 +91,7 @@ theorem l37_cells_encW (hW : IsWhiteNoise P W) {γ α : ℝ} (hγ : 0 < γ) (hγ
       have hnK' : b'.n ≤ K := by have : b.n = Bw.n + b'.n := rfl; omega
       refine mem_iUnion₂.2 ⟨b'.n, Finset.mem_Icc.2 ⟨hn1, hnK'⟩, b', rfl, ?_⟩
       show ω ∈ Bad b'
-      simp only [Bad]; rw [if_pos hnK]
+      simp only [Bad]; rw [ite_eq_left hnK]
       exact ⟨⟨hb.1.le, hE⟩, hnot⟩
     · left; exact hE
   have hlevel : ∀ n ∈ Finset.Icc 1 K,
@@ -102,10 +102,10 @@ theorem l37_cells_encW (hW : IsWhiteNoise P W) {γ α : ℝ} (hγ : 0 < γ) (hγ
     by_cases hbK0 : (wEmb Bw b).n ≤ K
     · have hbK : ((wEmb Bw b).n : ℝ) ≤ C * Real.logb 2 δ⁻¹ :=
         (Nat.cast_le.2 hbK0).trans (Nat.floor_le hKr)
-      simp only [Bad]; rw [if_pos hbK0]
+      simp only [Bad]; rw [ite_eq_left hbK0]
       exact ENNReal.toReal_le_of_le_ofReal (by positivity)
         (hperc δ ⟨hδ0, hδa⟩ δ' hδ' Bw b (hb ▸ hn1) hbK)
-    · simp only [Bad]; rw [if_neg hbK0, measureReal_empty]
+    · simp only [Bad]; rw [ite_eq_right hbK0, measureReal_empty]
       positivity
   have hterm : ∀ n ∈ Finset.Icc 1 K, ((2 : ℝ) ^ n) ^ 2 * δ ^ (10 * C + 10) ≤
       Real.exp (-((8 * C + 10) * L)) := by

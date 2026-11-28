@@ -12,19 +12,20 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import prefetch_toolchain as pf
 
-PINNED_TOOLCHAIN="leanprover/lean4:v4.32.0"
+PINNED_TOOLCHAIN="leanprover/lean4:v4.35.0-rc2"
 
 
 class ParseTests(unittest.TestCase):
     def test_release_tag_is_parsed(self):
         self.assertEqual(pf.parse_toolchain("leanprover/lean4:v4.32.0\n"),"v4.32.0")
+        self.assertEqual(pf.parse_toolchain("leanprover/lean4:v4.35.0-rc2\n"),"v4.35.0-rc2")
 
     def test_other_toolchains_are_not_release_tags(self):
-        for text in ("leanprover/lean4:v4.34.0-rc1","leanprover/lean4:stable","leanprover/lean4:nightly","other/lean4:v4.32.0"):
+        for text in ("leanprover/lean4:v4.34.0-beta1","leanprover/lean4:stable","leanprover/lean4:nightly","other/lean4:v4.32.0"):
             self.assertIsNone(pf.parse_toolchain(text),text)
 
     def test_elan_directory_name(self):
-        self.assertEqual(pf.toolchain_dir_name(PINNED_TOOLCHAIN),"leanprover--lean4---v4.32.0")
+        self.assertEqual(pf.toolchain_dir_name(PINNED_TOOLCHAIN),"leanprover--lean4---v4.35.0-rc2")
 
 
 class PinnedTableTests(unittest.TestCase):
@@ -32,8 +33,8 @@ class PinnedTableTests(unittest.TestCase):
         text=(pf.ROOT/"lean-toolchain").read_text().strip()
         self.assertEqual(text,PINNED_TOOLCHAIN)
         asset,size,sha256=pf.PINNED[text]["linux-x86_64"]
-        self.assertEqual(asset,"lean-4.32.0-linux.tar.zst")
-        self.assertEqual(size,559392068)
+        self.assertEqual(asset,"lean-4.35.0-rc2-linux.tar.zst")
+        self.assertEqual(size,595391556)
         self.assertRegex(sha256,r"^[0-9a-f]{64}$")
 
     def test_unpinned_toolchain_has_no_entry(self):
@@ -55,7 +56,7 @@ class SkipTests(unittest.TestCase):
             root,elan_home=Path(tmp)/"repo",Path(tmp)/"elan"
             root.mkdir()
             (root/"lean-toolchain").write_text(PINNED_TOOLCHAIN+"\n")
-            (elan_home/"toolchains"/"leanprover--lean4---v4.32.0").mkdir(parents=True)
+            (elan_home/"toolchains"/"leanprover--lean4---v4.35.0-rc2").mkdir(parents=True)
             with patch.object(pf,"platform_key",return_value="linux-x86_64"), patch.object(pf.urllib.request,"urlopen",side_effect=AssertionError("network used")), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(pf.install(root,elan_home),0)
 

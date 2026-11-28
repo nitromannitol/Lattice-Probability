@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61E at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 
 /-!
@@ -64,7 +64,7 @@ theorem dzzLem61Lower_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : Ω
     have hL : 0 < Real.log δ⁻¹ := Real.log_pos ((one_lt_inv₀ hδ.1).mpr hδ.2)
     exact (mul_nonpos_of_nonpos_of_nonneg (by linarith [hι.1]) hL.le).trans
       (integral_nonneg fun ω => logMinLGD_nonneg _ _ _ _)
-  push_neg at hχ
+  push Not at hχ
   set ξ := min (ξ₀ / 2) ((1 - α) / 40) with hξdef
   have hξ : 0 < ξ := lt_min (by linarith) (by linarith)
   have hξ₀' : ξ < ξ₀ := (min_le_left _ _).trans_lt (by linarith)

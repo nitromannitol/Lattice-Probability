@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5W8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5W8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5W7
 
 /-!
@@ -136,7 +136,7 @@ theorem l35_start_hpW (hW : IsWhiteNoise P W) {γ α ι : ℝ} (hγ : 0 < γ) (h
       have hb' : cb b0.n ac = b0 := hac.symm
       rw [hb']
       simp only [Bad]
-      rw [if_pos ⟨hxb, hnK⟩]
+      rw [ite_eq_left ⟨hxb, hnK⟩]
       exact ⟨⟨hb.1.le, hE⟩, hlt⟩
     · left; exact hE
   have hlevel : ∀ n ∈ Finset.Icc 1 K, ∀ ac : Fin 3 × Fin 3,

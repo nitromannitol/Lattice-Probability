@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolationSimilarity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BlockInterpolationSimilarity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SelectedSquareSimilarity
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ApproximantCovarianceFromBlockTransport
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.VaryingVertexIndexing
@@ -196,7 +196,7 @@ theorem isBlockInterpolation_transport_iff (h : IsSimilarityRelabel s u hs e e' 
   have hG : gridSimilarity s hs u D = dilate s hs (translate u D) := rfl
   rw [hG]
   by_cases hm : m = 0
-  · rw [IsBlockInterpolation, IsBlockInterpolation, if_pos hm, if_pos hm]
+  · rw [IsBlockInterpolation, IsBlockInterpolation, ite_eq_left hm, ite_eq_left hm]
     constructor
     · intro H
       funext v
@@ -208,7 +208,7 @@ theorem isBlockInterpolation_transport_iff (h : IsSimilarityRelabel s u hs e e' 
       funext v'
       obtain ⟨v, rfl⟩ := relabel.surjective v'
       rw [transportField_apply, H, SimilarityCentroidCovariance.cellCentroid_similarityRelabel h hF v]
-  · rw [IsBlockInterpolation, IsBlockInterpolation, if_neg hm, if_neg hm]
+  · rw [IsBlockInterpolation, IsBlockInterpolation, ite_eq_right hm, ite_eq_right hm]
     refine and_congr ?_ ?_
     · constructor
       · intro H v hv

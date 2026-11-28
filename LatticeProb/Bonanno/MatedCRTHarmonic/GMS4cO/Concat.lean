@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.Concat at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
+   source module MatedCRTHarmonic.GMS4cO.Concat at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import Mathlib
 
 /-!
@@ -44,7 +44,7 @@ theorem clampT_mem {ℓ : ℝ} (hℓ : 0 ≤ ℓ) (t : ℝ) : clampT ℓ t ∈ I
 theorem clampT_clampT {ℓ : ℝ} (hℓ : 0 ≤ ℓ) (t : ℝ) : clampT ℓ (clampT ℓ t) = clampT ℓ t :=
   clampT_of_mem (clampT_mem hℓ t)
 
-theorem clampT_of_nonpos {ℓ t : ℝ} (hℓ : 0 ≤ ℓ) (ht : t ≤ 0) : clampT ℓ t = 0 := by
+theorem clampT_of_nonpos {ℓ t : ℝ} (_hℓ : 0 ≤ ℓ) (ht : t ≤ 0) : clampT ℓ t = 0 := by
   unfold clampT
   exact max_eq_left ((min_le_left _ _).trans ht)
 

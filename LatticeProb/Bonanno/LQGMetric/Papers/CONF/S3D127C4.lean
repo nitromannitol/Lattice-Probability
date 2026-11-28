@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127C4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127C4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127C3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L33M
 
@@ -110,7 +110,7 @@ theorem extCorkscrew_confU {r δ : ℝ} (hr : 0 < r) (hδ : 0 < δ) (z : ℂ) (T
       · refine ⟨z, by rw [dist_comm, dist_eq_norm]; exact hpz, fun w hw ↦ hcompl w ?_⟩
         rw [mem_ball, dist_eq_norm] at hw
         intro h; linarith [h.1]
-      · push_neg at hpz
+      · push Not at hpz
         have hn : 0 < ‖p - z‖ := hρ.trans hpz
         set l : ℝ := 1 - ρ / (2 * ‖p - z‖)
         have hl0 : 0 ≤ l := by

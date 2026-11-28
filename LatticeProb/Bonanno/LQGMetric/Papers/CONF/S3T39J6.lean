@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L35
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39H5
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusMeas4
@@ -205,12 +205,12 @@ theorem t39j6_filledBall_nonpos (d : ContMetric) (z₀ : ℂ) {s : ℝ} (hs : s 
     filledBall d z₀ s = ∅ := by
   have hb : ballM d z₀ s = ∅ := by
     ext x
-    simp only [ballM, mem_setOf_eq, mem_empty_iff_false, iff_false, not_lt]
+    simp only [ballM, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false, not_lt]
     exact hs.trans (dist_nonneg (x := d.pt z₀) (y := d.pt x))
   simp only [filledBall, hb, closure_empty, empty_union, compl_empty, notMem_empty,
     not_false_eq_true, true_and, connectedComponentIn_univ]
   ext x
-  simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
+  simp only [Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
   exact fun hb' => NormedSpace.unbounded_univ ℝ ℂ
     (hb'.subset (isPreconnected_univ.subset_connectedComponent (mem_univ x)))
 
@@ -251,7 +251,7 @@ theorem t39j6_localSigma_empty (h : Ω → DistC) : localSigma h (fun _ => ∅) 
       have e : E = F := by rw [hE]; ext ω; simp [hS]
       rw [e]; exact hF'
     · have : E = ∅ := by
-        rw [hE]; ext ω; simp only [mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false]
+        rw [hE]; ext ω; simp only [mem_inter_iff, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
         exact fun h' => hS h'.1
       rw [this]; exact @MeasurableSet.empty Ω ⊥
 

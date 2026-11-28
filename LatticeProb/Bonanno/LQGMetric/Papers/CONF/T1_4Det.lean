@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.T1_4Det at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.T1_4Det at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412bStep1
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_4S2
 
@@ -58,7 +58,7 @@ theorem t14_exists_rat_radius (hbd : ∀ u : ℝ, Bornology.IsBounded (ballM D z
       rw [this, hw, sub_self, norm_zero, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hδ]
       exact hδ
     · have e : w + δ * v - z = ((1 + δ : ℝ) : ℂ) * (w - z) := by
-        simp only [hvdef, hw, if_false]; push_cast; ring
+        simp only [hvdef, hw, ite_false]; push_cast; ring
       have hwz : 0 < ‖w - z‖ := norm_pos_iff.2 (sub_ne_zero.2 hw)
       rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
       nlinarith
@@ -166,7 +166,7 @@ theorem t14_core
   classical
   set Gx : ℂ → ℝ → ℂ := fun x => if hx : ∃ G, IsGeodesicL D G τ z x then hx.choose else fun _ => z
   have hGx : ∀ x ∈ X, IsGeodesicL D (Gx x) τ z x := fun x hx => by
-    simp only [Gx, dif_pos (hlev x hx)]
+    simp only [Gx, dite_eq_left (hlev x hx)]
     exact (hlev x hx).choose_spec
   have hF : ∀ y Q, IsLeftmostGeod D z s y Q → ∃ Q' ∈ Gx '' X, EqOn Q Q' (Icc 0 t) := by
     intro y Q hQ

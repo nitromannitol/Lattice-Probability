@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedOccupationCorePairing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedOccupationCorePairing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ActualStoppedOccupationDensity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreInput
@@ -119,9 +119,9 @@ theorem actualStoppedVertexOccupation_nonneg (PF : ProcessFamily V)
   dsimp only [Pi.zero_apply]
   by_cases hp : ω ∈ B ∧ (r.toNNReal : WithTop ℝ≥0) < tau ω ∧
       PF.X r.toNNReal ω = some x
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     norm_num
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
 
 /-- Joint measurability is needed only for an indistinguishable dyadic version. -/
 theorem integrable_actualStoppedVertexOccupation
@@ -153,9 +153,9 @@ theorem integrable_actualStoppedVertexOccupation
     dsimp only [Function.uncurry, F]
     by_cases hp : p.1 ∈ B ∧ (p.2.toNNReal : WithTop ℝ≥0) < tau p.1 ∧
         Theorem16.dyadicLimit PF.X p.2.toNNReal p.1 = some x
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       norm_num
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       norm_num
   apply hi.integral_prod_left.congr
   filter_upwards [Theorem16.ae_dyadicLimit_eq (h z).2.2.1 (h z).2.2.2.1] with ω hω

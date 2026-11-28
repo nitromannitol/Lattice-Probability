@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationStopping at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationStopping at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationAdapted
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaTimeChangeJumpLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationExitTime
@@ -106,12 +106,12 @@ noncomputable def fastClock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFa
 theorem fastClock_of_good (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     fastClock F m PF t ω = ((inverseAreaClock F m PF ω t : ℝ≥0) : WithTop ℝ≥0) := by
   unfold fastClock
-  exact if_pos hω
+  exact ite_eq_left hω
 
 theorem fastClock_of_not_good (hω : ¬ ClockGood F m PF ω) (t : ℝ≥0) :
     fastClock F m PF t ω = ((t : ℝ≥0) : WithTop ℝ≥0) := by
   unfold fastClock
-  exact if_neg hω
+  exact ite_eq_right hω
 
 /-- **`hfin`**: the clock is finite at every time and every sample. -/
 theorem fastClock_ne_top (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)

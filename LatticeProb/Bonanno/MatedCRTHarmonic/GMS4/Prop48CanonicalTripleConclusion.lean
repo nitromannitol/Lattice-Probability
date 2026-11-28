@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalTripleConclusion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalTripleConclusion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalTripleTail
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalLintegral
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cQ.ThickReaders
@@ -169,7 +169,7 @@ theorem prop48_canonical_of_tripleH4_aux
           mul_le_mul_of_nonneg_left hpow_le (by positivity)
         _ ≤ C * ε ^ α :=
           mul_le_mul_of_nonneg_right (by dsimp [C]; linarith [hCreg', hCvar]) hεpow
-    letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+    let : IsProbabilityMeasure P := D.isProbabilityMeasure
     calc
       P {ω | A * (∫ z in domain, f z) +
           ε ^ α * GMS4.prop48TestSupNorm ρ f <

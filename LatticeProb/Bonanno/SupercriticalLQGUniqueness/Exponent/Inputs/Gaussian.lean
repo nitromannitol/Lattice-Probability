@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Inputs.Gaussian at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.Inputs.Gaussian at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L24
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Zero
@@ -29,7 +29,7 @@ theorem quantile_ratio_sqrt (hW : IsWhiteNoise P W) (ξ : ℝ)
     {p : ℝ} (hp0 : 0 < p) (hp : p < 1 / 2) (n : ℕ) :
     LambdaN ξ W P n (ENNReal.ofReal p) ≤
       Real.exp ((Real.sqrt (2 * ξ ^ 2 * Real.log 2) / p) * Real.sqrt n) := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   unfold LambdaN
   refine Finset.sup'_le _ _ fun k hk => ?_
   have hkn : (k : ℝ) ≤ n := by exact_mod_cast Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
@@ -64,7 +64,7 @@ theorem octave_sup_tail (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
     P {ω | ENNReal.ofReal (SupTail.ferniqueCF * Real.sqrt (2 * Real.sqrt 2) + u) ≤
       ⨆ z ∈ SupTail.ferniqueBox 0 1, ENNReal.ofReal |Y z ω|} ≤
       ENNReal.ofReal (2 * 4 ^ m * Real.exp (-u ^ 2 / (2 * Real.log 2))) := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   let N : ℕ := 2 ^ m
   have hN0 : 0 < N := by simp [N]
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
@@ -226,7 +226,7 @@ theorem real_sup_event_subset {Y : ℂ → Ω → ℝ}
   have hc : Continuous fun z => |Y z ω| := continuous_abs.comp (hYc ω)
   obtain ⟨z, hz, hmax⟩ := (SupTail.isCompact_ferniqueBox 0 1).exists_isMaxOn
     ⟨0, SupTail.mem_ferniqueBox_self (by norm_num)⟩ hc.continuousOn
-  letI : Nonempty (SupTail.ferniqueBox 0 1) :=
+  let : Nonempty (SupTail.ferniqueBox 0 1) :=
     ⟨⟨0, SupTail.mem_ferniqueBox_self (by norm_num)⟩⟩
   have hsup : (⨆ x : SupTail.ferniqueBox 0 1, |Y x ω|) ≤ |Y z ω| :=
     ciSup_le fun x => hmax x.2

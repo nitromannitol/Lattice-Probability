@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale.Smoothing at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale.Smoothing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale.CanonicalH
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.L2_2D
@@ -98,7 +98,7 @@ theorem gaussian_smoothing_event
   have hP : MeasurableSet {t | ω ∈ E ↔ localShift U (q ω) t ∈ S} := by
     by_cases he : ω ∈ E
     · simpa [he] using hB
-    · simpa only [he, false_iff, not_iff_not, Set.compl_setOf] using hB.compl
+    · simpa only [he, false_iff, not_iff_not, Set.compl_ofPred] using hB.compl
   have htrans : ∀ᵐ t ∂standardGaussian,
       (ω ∈ E ↔ localShift U (q ω) t ∈ S) := by
     apply gaussian_ae_untranslate hP (a ω)

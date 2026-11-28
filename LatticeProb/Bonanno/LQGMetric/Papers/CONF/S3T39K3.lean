@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K0
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1A
@@ -99,7 +99,7 @@ theorem t39k_aeEventIn_of_trAE {S : Set Ω} (hC : AEEventIn P m C)
     (hS : MeasurableSet[t39jTrAE P m C] S) : AEEventIn P m (S ∩ C) := by
   obtain ⟨B, hB, hSB⟩ := hS
   obtain ⟨F, hF, hCF⟩ := hC
-  exact ⟨B ∩ F, hB.inter hF, hSB.trans (Filter.EventuallyEq.inter (Filter.EventuallyEq.refl _ B) hCF)⟩
+  exact ⟨B ∩ F, hB.inter hF, hSB.trans (Filter.EventuallyEqSet.inter (Filter.EventuallyEq.refl _ B) hCF)⟩
 
 /-- **gluing**: an event which is a trace event on each piece `C ∩ A n` of an a.s. cover of `C`
 by trace events `A n` is a trace event on `C` -/
@@ -165,7 +165,7 @@ theorem t39k_setSigma_le_trAE (hlen : ∀ᵐ ω ∂P, D (h ω) ∈ lenSet) {s : 
       exact ⟨hst, lt_of_le_of_lt h0 (by positivity)⟩
     · intro hk
       by_contra hpos
-      push_neg at hpos
+      push Not at hpos
       obtain ⟨k, hk'⟩ := exists_nat_one_div_lt hpos
       exact absurd (hk k).2 (not_lt.2 hk'.le)
   have hsub : ∀ V : Set ℂ, IsOpen V →
@@ -182,7 +182,7 @@ theorem t39k_setSigma_le_trAE (hlen : ∀ᵐ ω ∂P, D (h ω) ∈ lenSet) {s : 
     · intro hK
       by_cases hs0 : s ω ≤ 0
       · exact Or.inl hs0
-      · push_neg at hs0
+      · push Not at hs0
         obtain ⟨ε, hε, hεV⟩ := conf21_rc_filled hω z₀ hs0 hV hK
         obtain ⟨w, hw1, hw2⟩ := exists_rat_btwn (lt_min (lt_add_of_pos_right (s ω) hε) hst)
         refine Or.inr ⟨w, (lt_min_iff.1 hw2).2.le, hw1, ?_⟩

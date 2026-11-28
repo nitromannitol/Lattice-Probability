@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cS.AffineCircleSpatial at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4cS.AffineCircleSpatial at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ConeCircleSpatial
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Rescale
@@ -78,7 +78,7 @@ theorem ae_affine_zeroCone_localCircle_continuous_eventually
         (restrictTo (GMS4c.thickOpen V δ)
           (IGLaw.affField r 0 z (zeroConeField γ X₀ B₀ B₀' ω)))
         (CellScaling.dyadicScale k) v) w := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨K, hK⟩ := QuantumZipper.AtomlessUncond.exists_radius_lt hδ
   filter_upwards [ae_radialGood D.gff₀ D.bm_B₀ D.bm_B₀'
       (LQGCoord.lqgQ_pos hγ.1), ae_tendsto_mollAvgS_circleAvg D.gff₀]

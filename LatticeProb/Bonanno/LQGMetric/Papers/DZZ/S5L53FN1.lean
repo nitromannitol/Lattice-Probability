@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53FN1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53FN1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53HB2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53UF2
 
@@ -153,7 +153,7 @@ theorem l53fn_node4 {P : Measure Ω} [IsProbabilityMeasure P] {W : WNSpace → �
     refine le_trans (measure_mono ?_) h
     rintro ω ⟨hωE, hn⟩
     by_cases h0 : l53Chain γ W αs ((2 : ℝ)⁻¹ ^ k) u v R T₁ ω = []
-    · rw [mem_setOf_eq, h0] at hn
+    · rw [Set.mem_ofPred_eq, h0] at hn
       exact absurd (l53fn_uv_nil (dzzWall (tildeBox u v) (dzzMuIn γ W ω)) u v
         ((2 : ℝ)⁻¹ ^ (k + l)) T) hn
     · exact ⟨⟨hωE, h0⟩, _, rfl, hn⟩

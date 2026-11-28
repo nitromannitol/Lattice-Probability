@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.NonvertexContinuityEnvironment at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.NonvertexContinuityEnvironment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.NonvertexJumpsFromEnergyBudget
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialCutoffEnvironment
 
@@ -67,7 +67,7 @@ theorem ae_hcont_of_cutoffs (ν : Measure Env) [IsProbabilityMeasure ν]
   filter_upwards [hcut,
     AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax] with e hcute hlog
   intro hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   have hcutΦ := hcute hnt D hG hdat
   obtain ⟨hmin, hrate, hwalk, -⟩ := hdat
   obtain ⟨hw, hdom, hm, hmsum⟩ := summableFastRate_spec e D hG

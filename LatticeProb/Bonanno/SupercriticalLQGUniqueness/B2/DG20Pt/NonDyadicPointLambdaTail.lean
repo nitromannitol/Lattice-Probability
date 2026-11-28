@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointLambdaTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointLambdaTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointScaledTail
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointWNLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicScaleCoupling
@@ -72,7 +72,7 @@ theorem dg20_non_dyadic_point_lambda_tails
         lfppDOn (ξ : ℝ) (fun y => phiVer W P δ 1 y ω) U z w} =
       P {ω | ENNReal.ofReal M < ENNReal.ofReal lam⁻¹ *
         lfppDOn (ξ : ℝ) (fun y => phiVer W' P δ 1 y ω) U z w} := by
-    simpa only [mem_setOf_eq] using hLawSup
+    simpa only [Set.mem_ofPred_eq] using hLawSup
   have hLawInf' :
       P {ω | ENNReal.ofReal lam⁻¹ *
         lfppDOn (ξ : ℝ) (fun y => phiVer W P δ 1 y ω) U z w <
@@ -80,7 +80,7 @@ theorem dg20_non_dyadic_point_lambda_tails
       P {ω | ENNReal.ofReal lam⁻¹ *
         lfppDOn (ξ : ℝ) (fun y => phiVer W' P δ 1 y ω) U z w <
           ENNReal.ofReal M⁻¹} := by
-    simpa only [mem_setOf_eq] using hLawInf
+    simpa only [Set.mem_ofPred_eq] using hLawInf
   have htail := hscaled n s hs hs1
   change P {ω | ENNReal.ofReal M <
       ENNReal.ofReal lam⁻¹ *

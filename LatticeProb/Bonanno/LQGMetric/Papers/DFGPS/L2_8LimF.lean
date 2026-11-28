@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8LimF at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8LimF at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8LimPos
 
 set_option autoImplicit false
@@ -80,7 +80,7 @@ theorem ae_posOffDiag_of_le_mul {X : Type*} [MetricSpace X] [CompactSpace X] {Ω
     exact lt_of_le_of_lt (by exact_mod_cast hij) hω
   have he : (⋂ j : ℕ, {ω | (j : ℝ) < K ω}) = ∅ := by
     ext ω
-    simp only [mem_iInter, mem_setOf_eq, mem_empty_iff_false, iff_false, not_forall, not_lt]
+    simp only [mem_iInter, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall, not_lt]
     exact exists_nat_ge (K ω)
   rw [he, measure_empty] at hT
   obtain ⟨j, hj⟩ := (hT.eventually (gt_mem_nhds (show (0 : ℝ≥0∞) < ENNReal.ofReal ζ by

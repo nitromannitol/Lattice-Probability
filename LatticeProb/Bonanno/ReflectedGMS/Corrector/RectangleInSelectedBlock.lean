@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.RectangleInSelectedBlock at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.RectangleInSelectedBlock at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRectangleHarmonicity
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedEnergyProjections
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedProjectionProducers
@@ -184,7 +184,7 @@ theorem vectorPairing_eq_zero_of_engulfed [Countable V] {F : IndexedCells V} (hF
   classical
   have hAB : patchVertices F Q ⊆ patchVertices F Q' :=
     patchVertices_subset_of_engulfed F hQQ'
-  have hRA : patchVertices F Q \ boundaryVertices F Q ⊆ patchVertices F Q := Set.diff_subset
+  have hRA : patchVertices F Q \ boundaryVertices F Q ⊆ patchVertices F Q := Set.sdiff_subset
   have hRB : patchVertices F Q \ boundaryVertices F Q ⊆ patchVertices F Q' := hRA.trans hAB
   have hnbrA : ∀ x ∈ patchVertices F Q \ boundaryVertices F Q, ∀ y : V,
       F.graph.Adj x y → y ∈ patchVertices F Q := by

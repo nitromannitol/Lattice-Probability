@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.MeshFamily
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.CellModel
@@ -45,7 +45,7 @@ noncomputable def meshGoodPoint : Ω := by
       exact h (Exists.intro ω hω))
     have hzero : P Set.univ = 0 := by
       simpa using hfalse
-    haveI := D.isProbabilityMeasure
+    have := D.isProbabilityMeasure
     rw [measure_univ] at hzero
     exact (by norm_num : (1 : ℝ≥0∞) ≠ 0) hzero
   exact Classical.choose hnonempty
@@ -58,7 +58,7 @@ theorem meshGoodPoint_mem : meshGoodPoint D ∈ (meshGoodSetData D).val := by
       intro ω hω
       exact h (Exists.intro ω hω))
     have hzero : P Set.univ = 0 := by simpa using hfalse
-    haveI := D.isProbabilityMeasure
+    have := D.isProbabilityMeasure
     rw [measure_univ] at hzero
     exact (by norm_num : (1 : ℝ≥0∞) ≠ 0) hzero)
 
@@ -137,7 +137,7 @@ theorem bundleGeometry_cell (ω : Ω) (k : ℕ) :
         (CellFamily.mesh k * ((x : ℝ) - 1)) (CellFamily.mesh k * x) :=
       Classical.choose_spec (Classical.choose_spec H)
     have hb := bundleBM_eq_of_mem D ω hω
-    rw [bundleGeometry, dite_eq_left hω, bundleCurve, if_pos hω]
+    rw [bundleGeometry, dite_eq_left hω, bundleCurve, ite_eq_left hω]
     change (hb.symm ▸ G).2.cell = _
     exact (BundleGeometry.embedding_cell_cast (D := D) k hb.symm G).trans hcell
   · let H := ((meshGoodSetData D).property.2.1 (meshGoodPoint D)
@@ -148,7 +148,7 @@ theorem bundleGeometry_cell (ω : Ω) (k : ℕ) :
         (CellFamily.mesh k * ((x : ℝ) - 1)) (CellFamily.mesh k * x) :=
       Classical.choose_spec (Classical.choose_spec H)
     have hb := bundleBM_eq_of_not_mem D ω hω
-    rw [bundleGeometry, dite_eq_right hω, bundleCurve, if_neg hω]
+    rw [bundleGeometry, dite_eq_right hω, bundleCurve, ite_eq_right hω]
     change (hb.symm ▸ G).2.cell = _
     exact (BundleGeometry.embedding_cell_cast (D := D) k hb.symm G).trans hcell
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48ZeroIG at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48ZeroIG at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48ConeDisk
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCM.BundleIG
@@ -29,7 +29,7 @@ theorem prop48_zeroCone_indepFun_IGdata
     IndepFun (fun ω => coneField (X₀ ω)
       (coneRadial γ 0 (fun t => B₀ t ω) (fun t => B₀' t ω)))
       (fun ω => (hIG₀ ω, U ω)) P := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨Bc, hBcm, hBc⟩ := ConeScaling.exists_continuousMap_version D.bm_B₀
   obtain ⟨Bc', hBc'm, hBc'⟩ := ConeScaling.exists_continuousMap_version D.bm_B₀'
   have hIGcones : IndepFun (fun ω => (hIG₀ ω, U ω))
@@ -117,7 +117,7 @@ theorem prop48_zeroCone_disk_IGdata_law_eq_wholePlaneGFF
         (fun t => B₀ t ω) (fun t => B₀' t ω))), (hIG₀ ω, U ω))) =
       P.map (fun ω => (restrictTo (ballO 0 1) (h ω),
         (hIG₀ ω, U ω))) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hraw : AEMeasurable (fun ω => coneField (X₀ ω)
       (coneRadial γ 0 (fun t => B₀ t ω) (fun t => B₀' t ω))) P :=
     aemeasurable_prop48ZeroConeField D

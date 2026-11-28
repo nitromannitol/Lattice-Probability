@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L214SepMob at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L214SepMob at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import Mathlib.Topology.Path
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.Convex
@@ -41,7 +41,7 @@ theorem l214Mob_im {q z : ℂ} (hq : ‖q‖ = 1) (hz : z ≠ q) :
   simp only [add_re, sub_re, add_im, sub_im]
   linear_combination hq'
 
-theorem l214Mob_re_of_ne {q ζ : ℂ} (hζ : ζ ≠ q) :
+theorem l214Mob_re_of_ne {q ζ : ℂ} (_hζ : ζ ≠ q) :
     (l214Mob q ζ).re = -2 * (ζ * conj q).im / ‖q - ζ‖ ^ 2 := by
   rw [l214Mob, mul_div_assoc, Complex.mul_re, I_re, I_im, zero_mul, one_mul, zero_sub,
     div_im, Complex.sq_norm (q - ζ)]

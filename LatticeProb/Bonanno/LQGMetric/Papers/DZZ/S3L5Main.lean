@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5Main at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5Asym
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L9
 
@@ -53,7 +53,7 @@ lemma startEv_bound [IsFiniteMeasure P] {γ δ δ' ι q : ℝ} {A : Set ℂ} {E 
     rw [e]; exact h u (hA rfl)
   · have e : startEv γ W δ δ' ι A = univ := by
       ext ω
-      simp only [startEv, mem_setOf_eq, mem_univ, iff_true]
+      simp only [startEv, Set.mem_ofPred_eq, mem_univ, iff_true]
       intro u hu; exact absurd ⟨u, hu⟩ hs
     rw [e, univ_inter]; linarith
 

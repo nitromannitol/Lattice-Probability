@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ActualThresholdArrayShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ActualThresholdArrayShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.WindowModulusGridTransfer
 
 /-!
@@ -219,7 +219,7 @@ noncomputable def localizedMartingaleArray_add_const {Ω : Type*} {mΩ : Measura
         = {ω | ∃ t ≤ H, A.Y n t ω ≠ X n t ω} := by
       intro n
       ext ω
-      simp only [Set.mem_setOf_eq, ne_eq, add_left_inj]
+      simp only [Set.mem_ofPred_eq, ne_eq, add_left_inj]
     simpa only [hset] using A.agree
 
 /-- **A convergent scale sequence is bounded.**  This is the side condition of the shift at the

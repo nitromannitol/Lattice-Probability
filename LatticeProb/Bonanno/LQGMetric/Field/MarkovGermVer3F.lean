@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGermVer3F at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGermVer3F at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer3E
 
 /-!
@@ -49,14 +49,14 @@ lemma exists_ring_bump {δ : ℝ} (hδ : 0 < δ) (hδ4 : δ ≤ 1 / 4) :
     ((isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const))
     (fun x hx => by
       obtain ⟨h1, h2⟩ := hx
-      simp only [mem_setOf_eq] at h1 h2
+      simp only [Set.mem_ofPred_eq] at h1 h2
       exact ⟨show 1 - δ < ‖x‖ by linarith, show ‖x‖ < 1 + 2 * δ by linarith⟩)
   refine ⟨ζ, hs, fun x => hr (mem_range_self x), fun x hx => ?_,
     fun x ha hb => (h1 x).1 ⟨ha.le, hb.le⟩, ?_⟩
   · have : x ∈ Function.support ζ := hx
     rw [hsupp] at this; exact this
   · have : (1 : ℂ) ∈ Function.support ζ := by
-      rw [hsupp]; simp only [mem_inter_iff, mem_setOf_eq, norm_one]
+      rw [hsupp]; simp only [mem_inter_iff, Set.mem_ofPred_eq, norm_one]
       constructor <;> linarith
     exact this
 

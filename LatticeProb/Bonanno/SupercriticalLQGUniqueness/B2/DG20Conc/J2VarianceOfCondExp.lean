@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2VarianceOfCondExp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2VarianceOfCondExp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.EfronBlocks
 
@@ -30,7 +30,7 @@ theorem j2_log_variance_le_of_condExp_bound
         (fun ω => T20B.restrD (fun x => psiMN Q W P K n x ω))]; P] ≤ N) :
     Var[L24.logLenPsi ξ Q W P n; P] ≤
       ξ ^ 2 * (K * Real.log 2) + N := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let X : Ω → T20B.dyD → ℝ :=
     fun ω => T20B.restrD (fun x => psiMN Q W P K n x ω)
   have hK := isPsiVersion_psiMN (Q := Q) hW hKn

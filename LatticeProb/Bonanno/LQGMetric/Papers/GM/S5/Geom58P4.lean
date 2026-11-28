@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58P4 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S5.Geom58P4 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom58P3
 
 /-!
@@ -26,7 +26,7 @@ def pathFam (L Rt : Set ℂ) (n : ℕ) (S : ℕ → Set ℂ) : ℕ → Set ℂ
   | 0 => L
   | k + 1 => if k + 1 < n then S k else Rt
 
-lemma pathFam_cases {L Rt : Set ℂ} {n i : ℕ} {S : ℕ → Set ℂ} (hn : 0 < n) (hi : i ≤ n) :
+lemma pathFam_cases {L Rt : Set ℂ} {n i : ℕ} {S : ℕ → Set ℂ} (_hn : 0 < n) (hi : i ≤ n) :
     (i = 0 ∧ pathFam L Rt n S i = L) ∨ (∃ k, i = k + 1 ∧ k + 1 < n ∧ pathFam L Rt n S i = S k) ∨
       (i = n ∧ pathFam L Rt n S i = Rt) := by
   rcases i with _ | k

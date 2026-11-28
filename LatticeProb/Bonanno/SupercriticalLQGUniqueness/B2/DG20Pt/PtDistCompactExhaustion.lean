@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistCompactExhaustion at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistCompactExhaustion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistTailParameters
 import Mathlib.Topology.Compactness.SigmaCompact
@@ -19,7 +19,7 @@ theorem pt_dist_open_compact_exhaustion
     ∃ J : ℕ → Set ℂ,
       (∀ n, IsCompact (J n)) ∧ (∀ n, J n ⊆ U) ∧
       ∀ K : Set ℂ, IsCompact K → K ⊆ U → ∃ n, K ⊆ J n := by
-  letI : LocallyCompactSpace U := hU.locallyCompactSpace
+  let : LocallyCompactSpace U := hU.locallyCompactSpace
   let E : CompactExhaustion U := CompactExhaustion.choice U
   let J : ℕ → Set ℂ := fun n => Subtype.val '' E n
   refine ⟨J, ?_, ?_, ?_⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61C
 
 /-!
@@ -98,7 +98,7 @@ theorem dzzL61SegBound_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : �
     have := hLlog δ hδ
     exact (mul_nonpos_of_nonpos_of_nonneg (by linarith) this.le).trans
       (integral_nonneg fun ω => logMinLGD_nonneg _ _ _ _)
-  push_neg at hχ
+  push Not at hχ
   have hξ9 : ξ ≤ 9 / 20 := by linarith
   set a : ℝ := α / 20 with hadef
   have ha0 : 0 < a := by positivity
@@ -121,7 +121,7 @@ theorem dzzL61SegBound_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : �
     have hne : (L δ ∩ F).Nonempty := by
       obtain ⟨x, hx⟩ := h.nonempty (Real.rpow_pos_of_pos hδ _).le
       exact ⟨x, hx, h.1 hx⟩
-    simp only [v, dif_pos hne]; exact hne.some_mem.1
+    simp only [v, dite_eq_left hne]; exact hne.some_mem.1
   have hvbox : ∀ δ, v δ ∈ sqBox u a := fun δ => (isClosed_sqBox _ _).frontier_subset (hvF δ)
   -- the two fixed points completing the admissible families
   set a₀ : ℂ := u + ((α / 40 : ℝ) : ℂ)
@@ -206,7 +206,7 @@ theorem dzzL61SegBound_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : �
   obtain ⟨δ, hbad, hδ1, hL1, h1, h2, h3, h4, h5, h6⟩ := (hcon.and_eventually hall).exists
   have hδ0 : 0 < δ := hδ1.1
   have hLp := hLlog δ hδ1
-  push_neg at hbad
+  push Not at hbad
   beta_reduce at h1 h2 h3 hbad
   have h4' := ae_iff.mp h4
   set E1 := (conc1Event μ P δ ι'' (L δ) G)ᶜ
@@ -226,13 +226,13 @@ theorem dzzL61SegBound_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : �
       _ < 1 := ENNReal.ofReal_lt_one.mpr (by norm_num)
   obtain ⟨ω, hω⟩ : ∃ ω, ω ∉ E1 ∪ E2 ∪ E3 ∪ E4 := by
     by_contra hh
-    push_neg at hh
+    push Not at hh
     have : P univ ≤ P (E1 ∪ E2 ∪ E3 ∪ E4) := measure_mono fun ω _ => hh ω
     rw [measure_univ] at this
     exact absurd hU (not_lt.mpr this)
-  simp only [E1, E2, E3, E4, mem_union, not_or, mem_compl_iff, not_not, mem_setOf_eq] at hω
+  simp only [E1, E2, E3, E4, mem_union, not_or, mem_compl_iff, not_not, Set.mem_ofPred_eq] at hω
   obtain ⟨⟨⟨c1, c2⟩, c3⟩, c4⟩ := hω
-  simp only [conc1Event, mem_setOf_eq] at c1 c2
+  simp only [conc1Event, Set.mem_ofPred_eq] at c1 c2
   set mL := lgdMinSet (μ ω) δ (L δ) G with hmLdef
   set mv := lgdMinSet (μ ω) δ {v δ} G with hmvdef
   set mk := lgdMinSet (μ ω) δ {v δ} (frontier (sqBox (v δ) κb)) with hmkdef

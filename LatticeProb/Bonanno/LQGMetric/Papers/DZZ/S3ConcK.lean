@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcK at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcK at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcH
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L6Exp
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3CM4
@@ -51,7 +51,7 @@ lemma kc_isCompact_dzzV : IsCompact dzzV := by
 lemma kc_lt_of_le_pow {κ δ : ℝ} {N n : ℕ} (hN : (2 : ℝ)⁻¹ ^ N < δ ^ κ)
     (h : δ ^ κ ≤ (2 : ℝ)⁻¹ ^ n) : n < N := by
   by_contra h'
-  push_neg at h'
+  push Not at h'
   have : (2 : ℝ)⁻¹ ^ n ≤ (2 : ℝ)⁻¹ ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) h'
   linarith
 
@@ -160,7 +160,7 @@ lemma kc_tendsto_bad (hW : IsWhiteNoise P W) {ε : ℝ} (hε : 0 < ε) :
     unfold kcBad
     refine MeasurableSet.iUnion fun a => MeasurableSet.iUnion fun b =>
       MeasurableSet.iUnion fun c => MeasurableSet.iUnion fun d => ?_
-    simp only [setOf_and]
+    simp only [Set.ofPred_and]
     refine (MeasurableSet.const _).inter ((MeasurableSet.const _).inter
       ((MeasurableSet.const _).inter ?_))
     exact measurableSet_lt measurable_const
@@ -180,13 +180,13 @@ lemma kc_tendsto_bad (hW : IsWhiteNoise P W) {ε : ℝ} (hε : 0 < ε) :
       {ω | Y ⟨a, b⟩ ω ≠ tildeHInf W ε ⟨a, b⟩ ω}) ?_ ?_
     · intro ω hω
       by_contra hN
-      simp only [mem_iUnion, mem_setOf_eq, not_exists, not_not] at hN
+      simp only [mem_iUnion, Set.mem_ofPred_eq, not_exists, not_not] at hN
       obtain ⟨η, hη, hU⟩ := Metric.uniformContinuousOn_iff.1
         (kc_isCompact_dzzV.uniformContinuousOn_of_continuous (hYc ω).continuousOn) (1 / 2)
         (by norm_num)
       obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one (half_pos hη) (by norm_num : (2 : ℝ)⁻¹ < 1)
       have hω' := mem_iInter.1 hω m
-      simp only [kcBad, mem_iUnion, mem_setOf_eq] at hω'
+      simp only [kcBad, mem_iUnion, Set.mem_ofPred_eq] at hω'
       obtain ⟨a, b, c, d, h1, h2, h3, h4⟩ := hω'
       have := hU _ h1 _ h2 (by linarith)
       rw [Real.dist_eq, hN a b, hN c d] at this
@@ -226,13 +226,13 @@ theorem dzzCoarseReg (hW : IsWhiteNoise P W) (γ : ℝ) : DZZCoarseReg P γ W :=
         ∀ q : CoarsePt (dzzCmc γ) δ, |x (Sum.inr q) - x (Sum.inr (kcProj M q))| ≤ 1 / 2}} ⊆
         ⋃ ε ∈ hS.toFinset, kcBad W ε M := by
       intro ω hω
-      simp only [mem_setOf_eq, not_forall, not_le] at hω
+      simp only [Set.mem_ofPred_eq, not_forall, not_le] at hω
       obtain ⟨q, hq⟩ := hω
       obtain ⟨a, b, hab⟩ := q.2.2.1
       obtain ⟨c, d, hcd⟩ := kcGrid_rat M q.1.1
       simp only [mem_iUnion]
       refine ⟨q.1.2, (Set.Finite.mem_toFinset hS).2 q.2.2.2, ?_⟩
-      simp only [kcBad, mem_iUnion, mem_setOf_eq]
+      simp only [kcBad, mem_iUnion, Set.mem_ofPred_eq]
       refine ⟨a, b, c, d, ?_, ?_, ?_, ?_⟩
       · rw [← hab]; exact q.2.1
       · rw [← hcd]; exact kcGrid_mem M q.2.1

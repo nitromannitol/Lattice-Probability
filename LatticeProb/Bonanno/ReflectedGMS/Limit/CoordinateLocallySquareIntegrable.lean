@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoordinateLocallySquareIntegrableExit
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoordinateLocallySquareIntegrableLocalizer
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationFiltration
@@ -131,7 +131,7 @@ theorem ae_exists_cutoff_and_hU_of_isHarmonicCoordinate (ν : Measure Env)
   obtain ⟨R₀, hR₀pos, hR₀⟩ := hdiam
   refine ⟨R₀, hR₀pos, ?_⟩
   intro hnt D hG hdata i R hR
-  letI := hnt
+  let := hnt
   obtain ⟨U, hUeq⟩ := hcut hnt D hG hdata i R
   refine ⟨U, hUeq, ?_⟩
   have hRpos : (0 : ℝ) < (R : ℝ) := lt_of_lt_of_le hR₀pos hR
@@ -309,7 +309,7 @@ theorem coordinateLocallySquareIntegrable_of_radii (e : Env) [Nontrivial (Vertex
   intro i
   obtain ⟨hmin, hrate, hwalkA, -⟩ := id hdat
   obtain ⟨hw, hdom, hm, hmsum⟩ := summableFastRate_spec e D hG
-  haveI : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
+  have : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
     isFiniteMeasure_areaSampleLaw_completion e D hG start
   have hF : Geometry (decode e) := decode_geometry e
   have hz : CellRepresentatives (decode e) (lexMinField.at e) :=
@@ -397,7 +397,7 @@ theorem coordinateLocallySquareIntegrable_of_radii (e : Env) [Nontrivial (Vertex
       (show (0 : ℝ≥0) ≤ t from zero_le) _ h0.compl
     convert hc using 1
     ext ω
-    simp only [mem_setOf_eq, mem_compl_iff, not_le]
+    simp only [Set.mem_ofPred_eq, mem_compl_iff, not_le]
     exact Iff.rfl
   -- the localized stopped coordinate is adapted
   have hZadapt : ∀ n : ℕ, StronglyAdapted
@@ -638,7 +638,7 @@ theorem ae_coordinateLocallySquareIntegrable (ν : Measure Env) [IsProbabilityMe
     AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax,
     hΦ.2.2.2.2.1] with e hcutE hdiam hlog hΦe
   intro hnt D hG hdat start Xexp Xexact M hpcc
-  letI := hnt
+  let := hnt
   obtain ⟨Rc, -, hcutR⟩ := hcutE
   obtain ⟨Rd, -, hdiamR⟩ := hdiam
   obtain ⟨Rs, -, hsub⟩ := hΦe.2.2.2.2.2 (lexMinField.at e) (isCellRepresentative_lexMinField e)

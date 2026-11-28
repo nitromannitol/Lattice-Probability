@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P18R2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P18R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P18R1
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.L2_2D
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgCont
@@ -99,7 +99,7 @@ theorem r18_tendsto_mollAvg_harm {U : Opens ℂ} {g : ℂ → ℝ} (hg : Harmoni
     (hev n hn).symm⟩)
   have hca : Real.circleAverage f x δ = g x := by
     rw [Real.circleAverage_congr_sphere (f₂ := g) fun y hy => hfg y ?_]
-    · refine HarmonicOnNhd.circleAverage_eq (fun y hy => hg y (hB ?_))
+    · refine InnerProductSpace.HarmonicOnNhd.circleAverage_eq (fun y hy => hg y (hB ?_))
       rw [mem_closedBall, abs_of_pos hδ] at hy; rw [mem_closedBall]
       linarith
     · rw [mem_sphere, abs_of_pos hδ, dist_eq_norm] at hy
@@ -115,7 +115,7 @@ theorem r18_circleAvg_split {U : Opens ℂ} {g : ℂ → ℝ} (hg : HarmonicOnNh
     circleAvg T δ x = g x + circleAvg T₂ δ x := by
   have h1 := r18_tendsto_mollAvg_harm hg hT hδ hδρ hB
   have hsplit : ∀ n, mollAvg T₂ n x δ = mollAvg T n x δ - mollAvg T₁ n x δ := fun n => by
-    simp only [mollAvg_eq, hsum, ContinuousLinearMap.add_apply]
+    simp only [mollAvg_eq, hsum, add_apply]
     ring
   have h2 : Tendsto (fun n => mollAvg T₂ n x δ) atTop (𝓝 (a - g x)) := by
     simp_rw [hsplit]; exact ha.sub h1
@@ -133,14 +133,14 @@ lemma r18G_spec {U : Opens ℂ} {hh' : Ω → DistC} {ω : Ω}
       ∀ φ : TestOn U, restrictTo U (hh' ω) φ = ∫ x, g x * φ x) :
     HarmonicOnNhd (r18G U hh' ω) (U : Set ℂ) ∧
       ∀ φ : TestOn U, restrictTo U (hh' ω) φ = ∫ x, r18G U hh' ω x * φ x := by
-  rw [r18G, dif_pos h]; exact h.choose_spec
+  rw [r18G, dite_eq_left h]; exact h.choose_spec
 
 lemma r18G_continuousOn (U : Opens ℂ) (hh' : Ω → DistC) (ω : Ω) :
     ContinuousOn (r18G U hh' ω) (U : Set ℂ) := by
   by_cases h : ∃ g : ℂ → ℝ, HarmonicOnNhd g (U : Set ℂ) ∧
       ∀ φ : TestOn U, restrictTo U (hh' ω) φ = ∫ x, g x * φ x
   · exact fun y hy => ((r18G_spec h).1 y hy).1.continuousAt.continuousWithinAt
-  · rw [r18G, dif_neg h]; exact continuousOn_const
+  · rw [r18G, dite_eq_right h]; exact continuousOn_const
 
 /-- **`H_δ(x) − G(x)` is a version of `hz_δ(x)`** -/
 theorem r18_ae_version [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → DistC}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Fin4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Glue
@@ -71,7 +71,7 @@ theorem measurable_hitLevel_gen (hc : ∀ x, Continuous (f x)) (hm : ∀ t, Meas
   have hex : MeasurableSet {x | ∃ t : ℝ≥0, f x t = a} := by
     have e : {x | ∃ t : ℝ≥0, f x t = a} = (fun x => fun t => f x t - a) ⁻¹' zeroSet := by
       ext x
-      simp only [mem_setOf_eq, mem_preimage]
+      simp only [Set.mem_ofPred_eq, mem_preimage]
       rw [mem_zeroSet_iff (show Continuous fun t => f x t - a from (hc x).sub continuous_const)]
       simp only [sub_eq_zero]
     rw [e]
@@ -83,7 +83,7 @@ theorem measurable_hitLevel_gen (hc : ∀ x, Continuous (f x)) (hm : ∀ t, Meas
     have hw := hc x
     have hcm : Continuous fun t => f x (min t m) - a :=
       (hw.comp (continuous_id.min continuous_const)).sub continuous_const
-    simp only [mem_preimage, mem_Iic, mem_union, mem_compl_iff, mem_setOf_eq]
+    simp only [mem_preimage, mem_Iic, mem_union, mem_compl_iff, Set.mem_ofPred_eq]
     rw [mem_zeroSet_iff hcm]
     constructor
     · intro h

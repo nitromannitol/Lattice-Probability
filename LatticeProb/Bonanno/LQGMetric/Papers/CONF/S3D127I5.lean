@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127I5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127I5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127I4
 
 /-!
@@ -48,7 +48,7 @@ lemma confU_eq_empty {r : ℝ} (hr : r ≤ 0) (δ : ℝ) (z : ℂ) (T : Finset (
 lemma confU_eq_annulus {r δ : ℝ} (hr : 0 < r) (hδ : δ ≤ 0) (z : ℂ) (T : Finset (ℤ × ℤ)) :
     confU r δ z T = confU r 1 z ∅ := by
   ext w
-  simp only [confU, mem_diff, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+  simp only [confU, Set.mem_sdiff, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
     notMem_empty, not_false_eq_true, and_true, mem_iUnion, not_exists, and_iff_left_iff_imp]
   intro hw k _ hk
   have hε : δ * r ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hδ hr.le

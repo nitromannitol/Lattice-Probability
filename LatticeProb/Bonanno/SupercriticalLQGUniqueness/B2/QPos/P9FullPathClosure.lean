@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P9FullPathClosure at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P9FullPathClosure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.InputsFullPath
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P9JointClosure
@@ -23,7 +23,7 @@ theorem dgff_jointComparison_of_fullPathComparison
   intro ξ Ω _ P W hW
   obtain ⟨J, hJprob, hJD, hJP, hpath⟩ := hfull ξ P W hW
   refine ⟨J, hJprob, hJD, hJP, ?_⟩
-  letI (n : ℕ) : IsProbabilityMeasure (J n) := hJprob n
+  let (n : ℕ) : IsProbabilityMeasure (J n) := hJprob n
   intro δ hδ
   apply Filter.Tendsto.squeeze' (hpath δ hδ) tendsto_const_nhds
   · filter_upwards [Filter.eventually_ge_atTop 4] with n hn

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112L2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D112L2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112L1b
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108P2D
 
@@ -123,7 +123,7 @@ theorem conf33G_step2_T {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {D : DistC →
   have hFfin : F.Finite := by
     have := finite_confFree (ε := δ * 1) (r := 1) (by simpa using hδ) 0 T
     simpa using this
-  haveI : Fintype F := hFfin.fintype
+  have : Fintype F := hFfin.fintype
   set ι := F
   have hCsub : ∀ i : ι, confComp F i.1 ⊆ F := fun i => confComp_subset i.2
   set W₀ : ι → Opens ℂ := fun i => w33G δ (confComp F i.1)
@@ -191,7 +191,7 @@ theorem conf33G_step2 {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {D : DistC → C
   have hTI : T ∈ I.powerset := Finset.mem_powerset.2 fun k hk => by
     simpa [I] using hT k hk
   have h1 : min 1 m ≤ g T := (min_le_right _ _).trans (Finset.inf'_le _ hTI)
-  have h2 : g T = (H T hTne).choose := by simp only [g, dif_pos hTne]
+  have h2 : g T = (H T hTne).choose := by simp only [g, dite_eq_left hTne]
   rw [h2] at h1
   exact @conf33GStep2At_mono D c δ s T _ _ h1 (H T hTne).choose_spec.2
 

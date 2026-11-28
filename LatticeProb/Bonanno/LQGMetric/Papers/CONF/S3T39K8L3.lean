@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K8L3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K8L3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8g
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8L2
 
@@ -34,10 +34,10 @@ theorem k8_of_discI (hLA : T39K8LocAccessI) {K J : Set ℂ} (hK : IsClosed K)
   have hKn : ∀ z ∈ K, ‖z‖ ≤ (n : ℝ) - 1 := fun z hz => by
     have := hM hz; rw [mem_closedBall, dist_zero_right] at this
     linarith [le_max_right R M]
-  refine ⟨n, fun ⟨z, hz, hz'⟩ => by have := hKn z hz; simp only [mem_setOf_eq] at hz'; linarith,
+  refine ⟨n, fun ⟨z, hz, hz'⟩ => by have := hKn z hz; simp only [Set.mem_ofPred_eq] at hz'; linarith,
     fun m => ?_⟩
   by_contra hk
-  push_neg at hk
+  push Not at hk
   choose q hW hJ hd using hk
   choose x' hx'J hx'b using hJ
   have hfb : IsCompact (closure J) := by

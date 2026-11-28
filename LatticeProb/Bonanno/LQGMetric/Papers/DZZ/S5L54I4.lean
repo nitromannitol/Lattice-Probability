@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54I4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54I4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54I3
 
 /-!
@@ -35,7 +35,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     (hLeg : ∀ u ∈ dzzVbar, DZZProp317Leg P (dzzMuIn γ W) ξ u) :
     DZZLem54SegQ P (dzzMuIn γ W) χ := by
   intro u hu
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   refine ⟨min (ξ * χ / 8) (min (χ / 4) (1 / 2)), 2 / χ, by positivity, by positivity,
     by rw [div_mul_cancel₀ _ hχ.ne'], fun ι hι => ?_⟩
   obtain ⟨hι0, hιι₀⟩ := hι
@@ -91,7 +91,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     intro δ hδ
     by_cases hb : Bad δ
     · obtain ⟨hseg, -⟩ := hLf δ hb
-      simp only [hLgdef, if_pos hb]
+      simp only [hLgdef, ite_eq_left hb]
       have hk := (Real.rpow_pos_of_pos hδ.1 κ).le
       refine ⟨hseg.1, Or.inr ⟨hseg.isConnected hk, ?_⟩⟩
       refine le_trans ?_ (hseg.diam_ge (by norm_num) hk)
@@ -100,7 +100,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
       rw [e]
       have := Real.rpow_pos_of_pos hδ.1 κ
       nlinarith [hb.1]
-    · simp only [hLgdef, if_neg hb]
+    · simp only [hLgdef, ite_eq_right hb]
       exact ⟨singleton_subset_iff.2 (right_pt_mem_frontier u), Or.inl ⟨_, rfl⟩⟩
   obtain ⟨δ₀, hδ₀, hconc⟩ := hconcL Lg hadm (ι / 4) ⟨by positivity, by linarith⟩
   -- eventual facts
@@ -151,7 +151,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
   set L := Lf δ with hLdef
   have hLg : Lg δ = L := by
     show (if Bad δ then Lf δ else {p₀}) = L
-    rw [if_pos hb]
+    rw [ite_eq_left hb]
   have hℓ0 : 0 < Real.log δ⁻¹ := Real.log_pos ((one_lt_inv₀ hδ0).2 hδ1)
   obtain ⟨j, hwall, hside, s', t', hs', ht', hl1, hl2, himg⟩ :=
     seg_side (Real.rpow_pos_of_pos hδ0 κ) hseg
@@ -161,7 +161,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
   have hθK : simMap (aJ j) b '' legSq u (1 / 20) j ⊆ dzzVXi ξ := by
     rw [hθ]; exact (thJ_legSq u j).trans (K₅₄_subset_dzzVXi hξ.le hξ1)
   obtain ⟨Ω', _, P', W₁, W₂, hW₁, hW₂, hP⟩ := hCpl j b hθK
-  haveI := hW₁.isProbabilityMeasure
+  have := hW₁.isProbabilityMeasure
   set lam := ε * Real.log δ⁻¹ with hlam
   have hlam0 : 0 ≤ lam := by positivity
   set δ' := δ ^ (1 - ε) with hδ'def
@@ -195,7 +195,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
       ({⊤} : Set ℕ∞)} = 0 := by
     refine measure_mono_null (fun ω hω => ?_) (ae_iff.1 (ae_legSq_lt_top (P := P) hW hγ hγ2
       hδ0 hu (hside hx₀)))
-    simp only [mem_setOf_eq, mem_singleton_iff] at hω ⊢
+    simp only [Set.mem_ofPred_eq, mem_singleton_iff] at hω ⊢
     intro hlt
     have hlt' : lgdMinSet (dzzWall (legSq u (1 / 20) j) (dzzMuIn γ W ω)) δ {u} L < ⊤ :=
       lt_of_le_of_lt (iInf₂_le_of_le u (mem_singleton _) (iInf₂_le _ hx₀)) hlt
@@ -218,9 +218,9 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
           ({⊤} : Set ℕ∞)} := by
     intro ω hω
     by_contra hno
-    simp only [mem_union, not_or, mem_setOf_eq, mem_singleton_iff] at hno hω
+    simp only [mem_union, not_or, Set.mem_ofPred_eq, mem_singleton_iff] at hno hω
     obtain ⟨⟨hg, h2⟩, h3⟩ := hno
-    simp only [hG, mem_setOf_eq, not_not] at hg
+    simp only [hG, Set.mem_ofPred_eq, not_not] at hg
     set Q₁ := lgdMinSet (dzzWall (legWall u (1 / 20) L) (dzzMuIn γ W₁ ω)) δ {u} L
     set Q₂ := lgdMinSet (dzzWall K₅₄ (dzzMuIn γ W₂ ω)) δ' {u₅₄} (vSeg s' t')
     have hQ : Q₂ ≤ Q₁ := by
@@ -284,10 +284,10 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     rw [h, measure_univ] at this
     exact lt_irrefl _ this
   obtain ⟨ω, hω⟩ := (ne_univ_iff_exists_notMem _).1 hne
-  simp only [mem_union, not_or, mem_setOf_eq, not_lt, not_not] at hω
+  simp only [mem_union, not_or, Set.mem_ofPred_eq, not_lt, not_not] at hω
   obtain ⟨hω1, hω2⟩ := hω
   rw [mem_compl_iff, not_not] at hω2
-  simp only [legConc, conc1Event, mem_setOf_eq] at hω2
+  simp only [legConc, conc1Event, Set.mem_ofPred_eq] at hω2
   have h2 := (abs_le.1 hω2).2
   simp only [hXdef] at hω1 hE
   rw [hc, hlog'] at hω1

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowCodingKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowCodingKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowCodingLine
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleSpliceKernel
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationKernelMeasurability
@@ -135,11 +135,11 @@ theorem measurable_toENatLabel : Measurable toENatLabel := measurable_of_countab
 theorem measurable_rawLabel (q : ℚ) : Measurable fun x : TwoSidedCoding => rawLabel x q := by
   by_cases hq : 0 ≤ q
   · have h : (fun x : TwoSidedCoding => rawLabel x q) =
-        fun x => toENatLabel (x.1 (q : ℝ).toNNReal) := funext fun x => if_pos hq
+        fun x => toENatLabel (x.1 (q : ℝ).toNNReal) := funext fun x => ite_eq_left hq
     rw [h]
     exact measurable_toENatLabel.comp ((measurable_pi_apply _).comp measurable_fst)
   · have h : (fun x : TwoSidedCoding => rawLabel x q) =
-        fun x => toENatLabel (x.2 (-(q : ℝ)).toNNReal) := funext fun x => if_neg hq
+        fun x => toENatLabel (x.2 (-(q : ℝ)).toNNReal) := funext fun x => ite_eq_right hq
     rw [h]
     exact measurable_toENatLabel.comp ((measurable_pi_apply _).comp measurable_snd)
 
@@ -254,13 +254,13 @@ theorem build_of_mem {ω : (areaFamily e).Ω × (areaFamily e).Ω} (h : ω ∈ g
     build z e r ω = goodPath z e r ω (halfGood_of_mem_goodSet z e r h) := by
   classical
   unfold build
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem build_of_not_mem {ω : (areaFamily e).Ω × (areaFamily e).Ω} (h : ω ∉ goodSet z e r) :
     build z e r ω = cemFlow := by
   classical
   unfold build
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 variable {z e r}
 
@@ -294,12 +294,12 @@ theorem ratRead_build_of_mem {ω : (areaFamily e).Ω × (areaFamily e).Ω}
     by_cases hq : 0 ≤ q
     · rw [glue_of_nonneg _ _ (by exact_mod_cast hq)]
       unfold rawLabel
-      rw [if_pos hq]
+      rw [ite_eq_left hq]
       rfl
     · have hq' : (q : ℝ) < 0 := by exact_mod_cast not_le.1 hq
       rw [glue_of_neg _ _ hq']
       unfold rawLabel
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
       have h1 := labelPath_eventually_const hg.2 (-q)
       rw [Rat.cast_neg] at h1
       exact leftLim_eq_of_eventuallyEq_const (h1.mono fun x hx => hx.1)
@@ -310,7 +310,7 @@ theorem ratRead_build_of_mem {ω : (areaFamily e).Ω × (areaFamily e).Ω}
       obtain ⟨⟨v, hv⟩, -⟩ := hg.1.fixed q
       rw [(extPath_spec hg.1).2 _ v hv]
       unfold rawLabel
-      rw [if_pos hq]
+      rw [ite_eq_left hq]
       show z.at e v = repAt z e (toENatLabel (((areaFamily e).X (q : ℝ).toNNReal ω.1).map
         Subtype.val))
       rw [hv]
@@ -318,7 +318,7 @@ theorem ratRead_build_of_mem {ω : (areaFamily e).Ω × (areaFamily e).Ω}
     · have hq' : (q : ℝ) < 0 := by exact_mod_cast not_le.1 hq
       rw [glue_of_neg _ _ hq']
       unfold rawLabel
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
       have h1 := labelPath_eventually_const hg.2 (-q)
       rw [Rat.cast_neg] at h1
       rw [leftLim_eq_of_eventuallyEq_const (h1.mono fun x hx => hx.2)]
@@ -354,8 +354,8 @@ theorem measurable_build : Measurable (build z e r) := by
           labelTraj ((areaFamily e).trajectory ω.2))) else ratRead cemFlow := by
       funext ω
       by_cases h : ω ∈ goodSet z e r
-      · rw [if_pos h, ratRead_build_of_mem h]
-      · rw [if_neg h, build_of_not_mem z e r h]
+      · rw [ite_eq_left h, ratRead_build_of_mem h]
+      · rw [ite_eq_right h, build_of_not_mem z e r h]
     rw [heq]
     exact Measurable.ite (measurableSet_goodSet z e r) hcode measurable_const
   -- a map into the carrier is measurable iff its rational-time reading is
@@ -386,13 +386,13 @@ theorem flowFibre_of_live {z : CellField} {G : Set Env} {e : Env} (h : Live G e)
       ((areaFamily e).P (rootVertex h))).map (build z e (rootVertex h)) := by
   classical
   unfold flowFibre
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem flowFibre_of_not_live {z : CellField} {G : Set Env} {e : Env} (h : ¬ Live G e) :
     flowFibre z G e = Measure.dirac cemFlow := by
   classical
   unfold flowFibre
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- **The extension input (B3)**: at every live environment, the representative path of the area
 walk from the root cell extends càdlàg almost surely. -/

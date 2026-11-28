@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6L422U at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6L422U at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL422F
 
 /-!
@@ -172,7 +172,7 @@ theorem gm_L4_22P {Ω : Type} [MeasurableSpace Ω] {D : DistC → ContMetric} {P
     h2𝕫.1.trans (gm_filledBall_mono _ _ hτt)
   have hfar : 2 * lam * e < ‖𝕫 - z‖ := by
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have hlt : 2 * lam * e < a * 𝕣 := by
       rw [hedef, ← mul_assoc]; exact mul_lt_mul_of_pos_right hεa' h𝕣
     have hzK : z ∈ filledBall (D (h ω)) 𝕫 t := hballK (by

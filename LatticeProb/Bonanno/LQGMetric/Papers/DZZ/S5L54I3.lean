@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54I3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54I3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54I2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54F1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117G3
@@ -50,7 +50,7 @@ lemma log_toNat_mono_of_one_le {m n : ℕ∞} (h : m ≤ n) (hn : n < ⊤) (h1 :
   have hm : m < ⊤ := lt_of_le_of_lt h hn
   have h1' : (1 : ℝ) ≤ m.toNat := by
     obtain ⟨k, rfl⟩ := ENat.ne_top_iff_exists.mp hm.ne
-    simp only [ENat.toNat_coe]; exact_mod_cast h1
+    simp only [ENat.toNat_natCast]; exact_mod_cast h1
   refine Real.log_le_log (by linarith) ?_
   exact_mod_cast ENat.toNat_le_toNat h hn.ne
 

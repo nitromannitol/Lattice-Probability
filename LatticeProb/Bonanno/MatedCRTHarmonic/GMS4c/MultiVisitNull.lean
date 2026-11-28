@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.MultiVisitNull at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.MultiVisitNull at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ExcursionCoverage
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.JointMeasurable
 import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OG4Adapter
@@ -48,7 +48,7 @@ theorem measurableSet_multiVisitRelation :
         ⟨(ha.trans hsb).le, hbmid.trans hmid, (het.trans hd).le⟩
       refine mem_iUnion.mpr ⟨a, mem_iUnion.mpr ⟨b,
         mem_iUnion.mpr ⟨e, mem_iUnion.mpr ⟨d, ?_⟩⟩⟩⟩
-      simp only [R, if_pos hchain, mem_inter_iff, mem_setOf_eq]
+      simp only [R, ite_eq_left hchain, mem_inter_iff, Set.mem_ofPred_eq]
       exact ⟨⟨s, ⟨ha.le, hsb.le⟩, hsz⟩, ⟨t, ⟨het.le, hd.le⟩, htz⟩⟩
     · simp only [mem_iUnion]
       rintro ⟨a, b, e, d, hp⟩
@@ -58,7 +58,7 @@ theorem measurableSet_multiVisitRelation :
         · simp [R] at hp
           exact_mod_cast hp.1
       rcases (show p ∈ R a b e d from hp) with hp
-      simp only [R, if_pos hchain, mem_inter_iff, mem_setOf_eq] at hp
+      simp only [R, ite_eq_left hchain, mem_inter_iff, Set.mem_ofPred_eq] at hp
       obtain ⟨⟨s, hs, hsz⟩, ⟨t, ht, htz⟩⟩ := hp
       exact ⟨s, t, hs.2.trans_lt (hchain.2.1.trans_le ht.1), hsz, htz⟩
   rw [heq]
@@ -102,7 +102,7 @@ theorem volume_multiVisitPoints_eq_zero {c : C(ℝ, ℂ)}
       constructor
       · exact (hbmid.trans hmid).le
       · exact (het.trans hd).le
-    simp only [cover, if_pos hchain, mem_inter_iff]
+    simp only [cover, ite_eq_left hchain, mem_inter_iff]
     exact ⟨⟨s, ⟨ha.le, hsb.le⟩, hsz⟩, ⟨t, ⟨het.le, hd.le⟩, htz⟩⟩
   apply nonpos_iff_eq_zero.mp
   calc
@@ -157,7 +157,7 @@ theorem ae_bundle_uniqueVisit_fixed
     (D : MatedCRTHarmonic.MatedCRT.IsMatingOfTreesCoupling γ P X X₀ hIG₀
       B B' B₀ B₀' U ηL η η₀ bm) (z : ℂ) :
     ∀ᵐ ω ∂P, z ∉ multiVisitPoints (ηL ω) := by
-  haveI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  have : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hE : MeasurableSet {p : Ω × ℂ | p.2 ∈ multiVisitPoints (ηL p.1)} :=
     measurableSet_multiVisitRelation.preimage
       ((D.measurable_curves.1.comp measurable_fst).prodMk measurable_snd)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovIndep at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted. -/
+   source module LQGMetric.Field.MarkovIndep at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are renamed and unused section instance arguments are omitted. -/
 import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -66,7 +66,7 @@ lemma indep_of_map_restrict_eq {Z : Ω → E} (hZ : Measurable Z) {m : Measurabl
   rw [this, mul_comm]
 
 omit [SecondCountableTopology E] [CompleteSpace E] in
-lemma tendsto_setIntegral_char {Z : Ω → E} {Zn : ℕ → Ω → E} (hZ : Measurable Z)
+lemma tendsto_setIntegral_char {Z : Ω → E} {Zn : ℕ → Ω → E} (_hZ : Measurable Z)
     (hZn : ∀ n, Measurable (Zn n))
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n => Zn n ω) atTop (𝓝 (Z ω))) (L : StrongDual ℝ E)
     (t : Set Ω) :
@@ -84,7 +84,7 @@ lemma tendsto_setIntegral_char {Z : Ω → E} {Zn : ℕ → Ω → E} (hZ : Meas
 
 /-- **Independence passes to a.s. limits.** -/
 theorem indep_comap_of_tendsto_ae {Z : Ω → E} {Zn : ℕ → Ω → E} (hZ : Measurable Z)
-    (hZn : ∀ n, Measurable (Zn n)) {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
+    (hZn : ∀ n, Measurable (Zn n)) {m : MeasurableSpace Ω} (_hm : m ≤ mΩ)
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n => Zn n ω) atTop (𝓝 (Z ω)))
     (hind : ∀ n, Indep (MeasurableSpace.comap (Zn n) inferInstance) m P) :
     Indep (MeasurableSpace.comap Z inferInstance) m P := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Window at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Window at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Slope
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Window
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Bridge
@@ -125,7 +125,7 @@ theorem laneB_whiteNoise_median_window
           C * (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q - ζ) * (m : ℝ)) := by
   obtain ⟨W₀, hW₀⟩ := LQGMetric.WhiteNoise.exists_isWhiteNoise
   let P₀ := LQGDimension.ExistAsm.stdP
-  letI := hW₀.isProbabilityMeasure
+  let := hW₀.isProbabilityMeasure
   obtain ⟨α, hα⟩ := laneB_reference_slope (P := P₀) (W := W₀) hW₀ ξ.property
   have hslope := Exponent.SlopeAssembly.slope_of_normalized_error
     (lambdaN (ξ : ℝ) W₀ P₀) α hα

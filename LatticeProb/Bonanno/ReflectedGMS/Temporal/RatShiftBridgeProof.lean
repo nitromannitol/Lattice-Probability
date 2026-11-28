@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RatShiftBridgeProof at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RatShiftBridgeProof at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RatShiftBridgePathwise
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedRegenAllStarts
 
@@ -505,7 +505,7 @@ theorem measure_bad_rev (u : ℝ≥0) (hu : 0 < u) :
     intro c hc
     obtain ⟨huL, hbad⟩ := hc
     by_contra hnot
-    simp only [mem_union, mem_setOf_eq, not_or, not_and, not_not] at hnot
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_and, not_not] at hnot
     refine hbad (goodAtQ_of_goodAt (goodAt_cycRev c hu huL hnot.1 fun hlt => ?_))
     exact goodAt_of_goodAtQ c.2.regLL (hnot.2 (lt_tsub_iff_right.1 hlt))
   refine measure_mono_null hsub ?_
@@ -649,7 +649,7 @@ theorem ae_lab_splice :
   have hsp : (splice ω).1 = (fwdPath ω, bwdPath ω) := by
     show spliceRaw ω = _
     unfold spliceRaw
-    rw [if_pos hgs]
+    rw [ite_eq_left hgs]
   rw [hsp]
   exact ⟨hf.2, hb.2⟩
 

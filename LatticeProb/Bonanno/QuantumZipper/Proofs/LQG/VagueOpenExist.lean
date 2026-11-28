@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.VagueOpenExist at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.VagueOpenExist at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistenceVague
 import LatticeProb.Bonanno.QuantumZipper.LQG.Local
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
@@ -127,7 +127,7 @@ theorem exists_isVagueLimitOn_of_tendsto_open {U : Set ℂ} (hUo : IsOpen U) {μ
 
 /-- **Convergence of a test integral from convergent approximants** (the Cauchy argument of
 `VagueH.tendsto_of_denseTestFamily`, with the approximating family given abstractly). -/
-theorem tendsto_of_approx {μs : ℕ → Measure ℂ} {K : Set ℂ} (hK : IsCompact K)
+theorem tendsto_of_approx {μs : ℕ → Measure ℂ} {K : Set ℂ} (_hK : IsCompact K)
     (hfinK : ∀ᶠ k in atTop, μs k K < ∞) {f : ℂ → ℝ} (hf : Continuous f)
     (hfs : HasCompactSupport f) (hfK : tsupport f ⊆ K) {φ : ℂ → ℝ} (hφc : Continuous φ)
     (hφs : HasCompactSupport φ) (hφfin : ∀ᶠ k in atTop, μs k (tsupport φ) < ∞)
