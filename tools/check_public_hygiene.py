@@ -37,8 +37,18 @@ def workflow_findings(text, comparator=False):
                               ("required preflight",r"^\s*run: python3 tools/verify.py --preflight-only\s*$"),
                               ("required production gate",r"^\s*run: python3 tools/verify.py (?![^\n]*--preflight-only)[^\n]*--evidence-dir [^\n]+$")):
         if not re.search(pattern,text,re.M): issues.append("missing configured workflow requirement: "+mandatory)
-    for forbidden in ("restore-keys:","curl ","cargo +stable","toolchain install stable","continue-on-error: true"):
+    for forbidden in ("curl ","cargo +stable","toolchain install stable","continue-on-error: true"):
         if forbidden in text: issues.append("unsafe workflow configuration: "+forbidden)
+    # A build cache may be restored from an earlier build of the library, by one of these prefixes only. This
+    # cannot change a verdict: Lake rebuilds every module whose source or dependency trace changed, the build of
+    # every production module in check_warnings still fails on any diagnostic, and the axiom audit covers every
+    # constant; the restored build only saves time. Saves stay under the exact key, on main, after success.
+    allowed={"library-v1-${{ runner.os }}-${{ runner.arch }}-"}
+    if comparator: allowed.add("comparator-project-v1-${{ runner.os }}-${{ runner.arch }}-")
+    for block in re.finditer(r"^(\s*)restore-keys:\s*\|\s*\n((?:\1\s+\S[^\n]*\n)+)",text,re.M):
+        for entry in (line.strip() for line in block.group(2).splitlines()):
+            if entry not in allowed: issues.append("unsafe workflow configuration: restore-keys "+entry)
+    if re.search(r"^\s*restore-keys:(?!\s*\|\s*$)",text,re.M): issues.append("unsafe workflow configuration: restore-keys")
     if comparator:
         for mandatory in ("--tools-only","--tool-root","--evidence-dir","--comparator", "go-version: '1.24.0'", "1.85.0"):
             if mandatory not in text: issues.append("missing comparator/tool verification: "+mandatory)
