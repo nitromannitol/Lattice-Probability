@@ -173,7 +173,7 @@ theorem tendstoInMeasure_truncRatio {P : Measure Ω} (X : ℕ → ℕ → Ω →
         {ω | δ ≤ dist (∑ k ∈ Finset.range (L n), X n k ω ^ 2) σsq} := by
     intro n ω hω
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_exists, not_and, not_lt,
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_exists, not_and, not_lt,
       not_le] at hcon hω
     obtain ⟨hX, hV'⟩ := hcon
     rw [Real.dist_eq] at hV'

@@ -61,7 +61,7 @@ def GaussianHerbstBound (n : ℕ) : Prop :=
 /-- The `n = 0` case of the Gaussian log-Sobolev inequality: the space is a single point. -/
 theorem gaussianLogSobolev_zero : GaussianLogSobolev 0 := by
   intro h hpos hint hintlog hnorm C hLip
-  haveI : Subsingleton (Fin 0 → ℝ) := inferInstance
+  have : Subsingleton (Fin 0 → ℝ) := inferInstance
   have h_eq : h = fun _ => h (fun _ => 0) :=
     funext (fun x => congrArg h (Subsingleton.elim x _))
   have h1 : ∫ y, h y ∂(Measure.pi fun _ : Fin 0 => gaussianReal 0 1) = h (fun _ => 0) := by
@@ -77,7 +77,7 @@ theorem gaussianLogSobolev_zero : GaussianLogSobolev 0 := by
 /-- The `n = 0` case of the Herbst bound: the space is a single point. -/
 theorem gaussianHerbstBound_zero : GaussianHerbstBound 0 := by
   intro f L hL hLip lam hlam
-  haveI : Subsingleton (Fin 0 → ℝ) := inferInstance
+  have : Subsingleton (Fin 0 → ℝ) := inferInstance
   have hconst : ∀ x : Fin 0 → ℝ, f x = f (fun _ => 0) :=
     fun x => congrArg f (Subsingleton.elim x _)
   have hzero : ∀ x : Fin 0 → ℝ,

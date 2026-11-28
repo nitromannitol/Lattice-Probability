@@ -49,7 +49,7 @@ theorem integral_sq_sum_eq_sum_integral_sq
     have ihI : Integrable (fun ω => (Sn ω) ^ 2) μ := ihI0
     have ihE : ∫ ω, (Sn ω) ^ 2 ∂μ = ∑ k ∈ Finset.range t, ∫ ω, (ξ k ω) ^ 2 ∂μ := ihE0
     have hSnmeas' : Measurable[𝔽 t] Sn := hSnmeas t
-    haveI hfinT : IsFiniteMeasure (μ.trim (hle t)) := isFiniteMeasure_trim (hle t)
+    have hfinT : IsFiniteMeasure (μ.trim (hle t)) := isFiniteMeasure_trim (hle t)
     have hSnmeasamb : AEStronglyMeasurable Sn μ :=
       (hSnmeas'.mono (hle t) le_rfl).aestronglyMeasurable
     have hξtmeasamb : AEStronglyMeasurable (ξ t) μ := (hint t).aestronglyMeasurable

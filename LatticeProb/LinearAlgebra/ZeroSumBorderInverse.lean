@@ -29,21 +29,21 @@ noncomputable def groundInverseExtension (L : Matrix ι ι R) (r : ι) : Matrix 
 /-- The extended grounded inverse vanishes in its ground row. -/
 theorem groundInverseExtension_ground_row (L : Matrix ι ι R) (r y : ι) :
     groundInverseExtension L r r y = 0 := by
-  simp only [groundInverseExtension, dif_pos]
+  simp only [groundInverseExtension, dite_eq_left]
 
 /-- The extended grounded inverse vanishes in its ground column. -/
 theorem groundInverseExtension_ground_column (L : Matrix ι ι R) (r x : ι) :
     groundInverseExtension L r x r = 0 := by
   by_cases hx : x = r
-  · simp only [groundInverseExtension, dif_pos hx]
-  · simp only [groundInverseExtension, dif_neg hx, dif_pos]
+  · simp only [groundInverseExtension, dite_eq_left hx]
+  · simp only [groundInverseExtension, dite_eq_right hx, dite_eq_left]
 
 /-- Away from the ground, the extension is the genuine grounded inverse. -/
 theorem groundInverseExtension_apply (L : Matrix ι ι R) (r : ι)
     (x y : {z : ι // z ≠ r}) :
     groundInverseExtension L r x.val y.val =
       (L.submatrix (fun z : {z : ι // z ≠ r} => z.val) (fun z : {z : ι // z ≠ r} => z.val))⁻¹ x y := by
-  simp only [groundInverseExtension, dif_neg x.prop, dif_neg y.prop]
+  simp only [groundInverseExtension, dite_eq_right x.prop, dite_eq_right y.prop]
 
 /-- **Inverse of the zero-sum border.** Replacing the ground row of `L` by
 the unit row at `t` gives an inverse whose ground column is one. Every other
@@ -64,15 +64,15 @@ theorem inv_updateRow_single_of_row_sum_zero (L : Matrix ι ι R)
     · subst x
       simp only [Matrix.mul_apply, Matrix.updateRow_self, Pi.single_apply]
       simp only [ite_mul, zero_mul, one_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true, W, Matrix.one_apply]
+        ite_true, W, Matrix.one_apply]
       by_cases hy : y = r
-      · simp only [hy, if_true]
-      · simp only [hy, Ne.symm hy, if_false, sub_self]
+      · simp only [hy, ite_true]
+      · simp only [hy, Ne.symm hy, ite_false, sub_self]
     · simp only [Matrix.mul_apply, Matrix.updateRow_ne hx]
       by_cases hy : y = r
       · subst y
-        simp only [W, if_true, mul_one, hs, Matrix.one_apply, hx, if_false]
-      · simp only [W, hy, if_false, mul_sub, Finset.sum_sub_distrib,
+        simp only [W, ite_true, mul_one, hs, Matrix.one_apply, hx, ite_false]
+      · simp only [W, hy, ite_false, mul_sub, Finset.sum_sub_distrib,
           ← Finset.sum_mul, hs, zero_mul, sub_zero]
         rw [Fintype.sum_eq_add_sum_subtype_ne (fun z => L x z * K z y) r]
         simp only [K, groundInverseExtension_ground_row, mul_zero, zero_add]
