@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RExt at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RExt at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RHit
 
  
@@ -67,7 +67,7 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
   intro z
   by_cases h : e.re = 0
   · have hz : z = e - (s : ℂ) := by
-      simp only [z, laneC1ROut, if_pos h]
+      simp only [z, laneC1ROut, ite_eq_left h]
       ring
     have hzre : z.re = -s := by rw [hz]; simp [h]
     refine ⟨Or.inl (by rw [hzre]; linarith), fun hsq => ?_, by rw [hzre]; linarith,
@@ -77,7 +77,7 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
     simp
   · have him : e.im = 1 := hside.resolve_left h
     have hz : z = e + (s : ℂ) * I := by
-      simp only [z, laneC1ROut, if_neg h]
+      simp only [z, laneC1ROut, ite_eq_right h]
       ring
     have hzre : z.re = e.re := by rw [hz]; simp
     have hzim : z.im = 1 + s := by rw [hz]; simp [him]
@@ -97,17 +97,17 @@ theorem laneC1R_rim_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s
   intro z
   by_cases h : e.re = 0
   · have hzre : z.re = -1 := by
-      simp only [z, laneC1ROut, if_pos h, laneC1RCorner]
+      simp only [z, laneC1ROut, ite_eq_left h, laneC1RCorner]
       simp [h]
     refine ⟨Or.inl (by rw [hzre]; norm_num), fun hsq => by linarith [hsq.1],
       by rw [hzre]; norm_num, fun hne => absurd h hne⟩
   · have him : e.im = 1 := hside.resolve_left h
     have hzim : z.im = 2 := by
-      simp only [z, laneC1ROut, if_neg h, laneC1RCorner]
+      simp only [z, laneC1ROut, ite_eq_right h, laneC1RCorner]
       simp [him]
       norm_num
     have hzre : z.re = e.re - s * (1 + e.re) := by
-      simp only [z, laneC1ROut, if_neg h, laneC1RCorner]
+      simp only [z, laneC1ROut, ite_eq_right h, laneC1RCorner]
       simp
       ring
     refine ⟨Or.inr (by rw [hzim]; norm_num), fun hsq => by linarith [hsq.2.2.2],

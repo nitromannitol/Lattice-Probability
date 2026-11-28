@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused instance arguments are omitted from some theorems and unused tactics are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFCore
 
  
@@ -36,7 +36,9 @@ def ext (β : ℝ) (y : V → ℝ) : Option V → ℝ
   | none => β
   | some v => y v
 
+omit [Fintype V] [DecidableEq V] in
 @[simp] theorem ext_none (β : ℝ) (y : V → ℝ) : ext β y none = β := rfl
+omit [Fintype V] [DecidableEq V] in
 @[simp] theorem ext_some (β : ℝ) (y : V → ℝ) (v : V) : ext β y (some v) = y v := rfl
 
  
@@ -51,9 +53,11 @@ def bdryCond (i : V) : ℝ :=
   ∑ e, Γ.cond e * (ind (Γ.tail e) i * (if Γ.head e = none then 1 else 0) +
     (if Γ.tail e = none then 1 else 0) * ind (Γ.head e) i)
 
+omit [Fintype V] in
 theorem ind_nonneg (a : Option V) (x : V) : 0 ≤ ind a x := by
   unfold ind; split_ifs <;> norm_num
 
+omit [Fintype V] in
 theorem edgeCond_self (i : V) : Γ.edgeCond i i = 0 := by
   unfold edgeCond
   apply Finset.sum_eq_zero
@@ -124,9 +128,8 @@ theorem precision_mulVec_eq_lap (β : ℝ) (y : V → ℝ) (x : V) :
   have htx := Γ.tail_ne_head e
   rcases hte : Γ.tail e with _ | v <;> rcases hhe : Γ.head e with _ | w
   · exact absurd (hte.trans hhe.symm) htx
-  all_goals simp only [ind, ext_none, ext_some, Option.some.injEq, reduceCtorEq, if_false,
-    ite_true, ite_false, ↓reduceIte]
-  all_goals first | ring | (split_ifs <;> subst_vars <;> ring)
+  all_goals simp only [ind, ext_none, ext_some, Option.some.injEq, reduceCtorEq, ↓reduceIte]
+  all_goals ring
 
  
 theorem energy_eq_edge_sum (y : V → ℝ) :
@@ -158,9 +161,8 @@ theorem energy_eq_edge_sum (y : V → ℝ) :
   have htx := Γ.tail_ne_head e
   rcases hte : Γ.tail e with _ | v <;> rcases hhe : Γ.head e with _ | w
   · exact absurd (hte.trans hhe.symm) htx
-  all_goals simp only [ind, ext_none, ext_some, Option.some.injEq, reduceCtorEq, if_false,
-    ite_true, ite_false, ↓reduceIte]
-  all_goals first | ring | (split_ifs <;> subst_vars <;> ring)
+  all_goals simp only [ext_none, ext_some]
+  all_goals ring
 
 end EdgeGraph
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.DualNorm at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.DualNorm at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.GFF.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.InnerProductSpace.Dual
@@ -245,7 +245,7 @@ theorem norm_gradFeat_sq {f : ℂ → ℝ} (hf : ContDiff ℝ 1 f)
     (hE : IntegrableOn (fun z => ‖fderiv ℝ f z‖ ^ 2) D) :
     ‖gradFeat D f‖ ^ 2 = dirichletEnergyOn D f := by
   have hL := memLp_gradVal hf hE
-  rw [gradFeat, dif_pos hL, ← real_inner_self_eq_norm_sq, L2.inner_def]
+  rw [gradFeat, dite_eq_left hL, ← real_inner_self_eq_norm_sq, L2.inner_def]
   have h1 : ∫ p, ⟪hL.toLp _ p, hL.toLp _ p⟫ ∂gradMeasure D =
       ∫ p, gradVal f p ^ 2 ∂gradMeasure D := by
     refine integral_congr_ae ?_
@@ -260,14 +260,14 @@ lemma gradVal_add {f g : ℂ → ℝ} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ
     gradVal (f + g) = gradVal f + gradVal g := by
   funext p
   simp only [gradVal, Pi.add_apply, fderiv_add (hf.differentiable one_ne_zero p.1)
-    (hg.differentiable one_ne_zero p.1), ContinuousLinearMap.add_apply]
+    (hg.differentiable one_ne_zero p.1), add_apply]
   ring
 
 lemma gradVal_smul (a : ℝ) {f : ℂ → ℝ} (hf : ContDiff ℝ 1 f) :
     gradVal (a • f) = a • gradVal f := by
   funext p
   simp only [gradVal, Pi.smul_apply, fderiv_const_smul (hf.differentiable one_ne_zero p.1) a,
-    ContinuousLinearMap.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   ring
 
 lemma gradFeat_add (hV : IsDNSpace D V) {f g : ℂ → ℝ} (hf : f ∈ V) (hg : g ∈ V) :
@@ -276,7 +276,7 @@ lemma gradFeat_add (hV : IsDNSpace D V) {f g : ℂ → ℝ} (hf : f ∈ V) (hg :
   have hLg := memLp_gradVal (hV.smooth g hg) (hV.energy g hg)
   have hLfg := memLp_gradVal (D := D) (hV.smooth _ (hV.add_mem f hf g hg))
     (hV.energy _ (hV.add_mem f hf g hg))
-  rw [gradFeat, gradFeat, gradFeat, dif_pos hLf, dif_pos hLg, dif_pos hLfg, ← MemLp.toLp_add]
+  rw [gradFeat, gradFeat, gradFeat, dite_eq_left hLf, dite_eq_left hLg, dite_eq_left hLfg, ← MemLp.toLp_add]
   exact MemLp.toLp_congr _ _ (Eventually.of_forall fun p =>
     congrFun (gradVal_add (hV.smooth f hf) (hV.smooth g hg)) p)
 
@@ -285,7 +285,7 @@ lemma gradFeat_smul (hV : IsDNSpace D V) (a : ℝ) {f : ℂ → ℝ} (hf : f ∈
   have hLf := memLp_gradVal (hV.smooth f hf) (hV.energy f hf)
   have hLaf := memLp_gradVal (D := D) (hV.smooth _ (hV.smul_mem a f hf))
     (hV.energy _ (hV.smul_mem a f hf))
-  rw [gradFeat, gradFeat, dif_pos hLf, dif_pos hLaf, ← MemLp.toLp_const_smul]
+  rw [gradFeat, gradFeat, dite_eq_left hLf, dite_eq_left hLaf, ← MemLp.toLp_const_smul]
   exact MemLp.toLp_congr _ _ (Eventually.of_forall fun p =>
     congrFun (gradVal_smul a (hV.smooth f hf)) p)
 
@@ -517,7 +517,7 @@ lemma rieszVec_pair_of_exists
     (h : ∃ v ∈ gradClosure D V, ∀ f ∈ V, ⟪v, gradFeat D f⟫ = ∫ x, f x ∂μ) :
     ∀ f ∈ V, ⟪rieszVec D V μ, gradFeat D f⟫ = ∫ x, f x ∂μ := by
   unfold rieszVec
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec.2
 
 theorem dualNormSq_eq_norm_rieszVec (hV : IsDNSpace D V) [IsFiniteMeasure μ]
