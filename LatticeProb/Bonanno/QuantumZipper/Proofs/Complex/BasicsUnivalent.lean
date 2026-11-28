@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.BasicsUnivalent at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.BasicsUnivalent at commit 31e7483; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -74,7 +74,7 @@ theorem deriv_ne_zero_of_injOn (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     · -- `m = 1`: then `deriv f z₀ = g z₀ ≠ 0`
       have h1 : HasDerivAt (fun z => (z - z₀) ^ 1 * g z) (g z₀) z₀ := by
         have := ((hasDerivAt_id z₀).sub_const z₀).mul hg.differentiableAt.hasDerivAt
-        simp only [id, sub_self, zero_mul, one_mul, zero_add] at this
+        simp only [id, sub_self, zero_mul, one_mul] at this
         simpa [Pi.mul_def] using this
       have h2 : HasDerivAt (fun z => f z - f z₀) (g z₀) z₀ :=
         h1.congr_of_eventuallyEq hfg
@@ -115,7 +115,7 @@ theorem deriv_ne_zero_of_injOn (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
       exact (differentiableAt_const c).mul
         (((hV z₀ hz₀V).2.differentiableAt.div_const _).cpow_const (hV z₀ hz₀V).1)
     have := ((hasDerivAt_id z₀).sub_const z₀).mul hrd.hasDerivAt
-    simp only [id, sub_self, zero_mul, one_mul, zero_add, hrz₀] at this
+    simp only [id, sub_self, zero_mul, one_mul, hrz₀] at this
     rw [add_zero] at this
     exact this
   have hstrict : HasStrictDerivAt φ c z₀ := by

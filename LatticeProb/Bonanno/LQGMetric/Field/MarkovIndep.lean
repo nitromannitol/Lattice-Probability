@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovIndep at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovIndep at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted. -/
 import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -45,6 +45,7 @@ instance (t : Set Ω) (Y : Ω → E) : IsFiniteMeasure (resMap P t Y) := by
 instance (c : ENNReal) [Fact (c ≠ ⊤)] (Y : Ω → E) : IsFiniteMeasure (c • lawMap P Y) := by
   unfold lawMap; exact Measure.smul_finite _ Fact.out
 
+omit [IsProbabilityMeasure P] [NormedAddCommGroup E] [NormedSpace ℝ E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E] in
 lemma map_restrict_eq_of_indep {Y : Ω → E} (hY : Measurable Y) {m : MeasurableSpace Ω}
     (hind : Indep (MeasurableSpace.comap Y inferInstance) m P) {t : Set Ω}
     (ht : MeasurableSet[m] t) : resMap P t Y = P t • lawMap P Y := by
@@ -53,6 +54,7 @@ lemma map_restrict_eq_of_indep {Y : Ω → E} (hY : Measurable Y) {m : Measurabl
     Measure.smul_apply, Measure.map_apply hY hB, smul_eq_mul, (Indep_iff _ _ _).1 hind _ _ ⟨B, hB, rfl⟩ ht,
     mul_comm]
 
+omit [IsProbabilityMeasure P] [NormedAddCommGroup E] [NormedSpace ℝ E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E] in
 lemma indep_of_map_restrict_eq {Z : Ω → E} (hZ : Measurable Z) {m : MeasurableSpace Ω}
     (h : ∀ t, MeasurableSet[m] t → resMap P t Z = P t • lawMap P Z) :
     Indep (MeasurableSpace.comap Z inferInstance) m P := by
@@ -63,6 +65,7 @@ lemma indep_of_map_restrict_eq {Z : Ω → E} (hZ : Measurable Z) {m : Measurabl
     Measure.smul_apply, smul_eq_mul] at this
   rw [this, mul_comm]
 
+omit [SecondCountableTopology E] [CompleteSpace E] in
 lemma tendsto_setIntegral_char {Z : Ω → E} {Zn : ℕ → Ω → E} (hZ : Measurable Z)
     (hZn : ∀ n, Measurable (Zn n))
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n => Zn n ω) atTop (𝓝 (Z ω))) (L : StrongDual ℝ E)
@@ -127,11 +130,11 @@ theorem tendstoInMeasure_pi [IsFiniteMeasure P] {ι : Type*} [Fintype ι] {Z : �
   have hsub : ∀ n, {ω | ε ≤ ‖Zn n ω - Z ω‖} ⊆ ⋃ i, {ω | ε ≤ ‖Zn n ω i - Z ω i‖} := by
     intro n ω hω
     by_contra hc
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, not_exists, not_le] at hc
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, not_exists, not_le] at hc
     exact (not_le.2 ((pi_norm_lt_iff hε).2 fun i => by simpa using hc i)) hω
   have hsum : Tendsto (fun n => ∑ i, P {ω | ε ≤ ‖Zn n ω i - Z ω i‖}) atTop (𝓝 0) := by
     rw [show (0 : ENNReal) = ∑ _i : ι, 0 by simp]
-    exact tendsto_finset_sum _ fun i _ => (tendstoInMeasure_iff_norm.1 (h i)) ε hε
+    exact tendsto_finsetSum _ fun i _ => (tendstoInMeasure_iff_norm.1 (h i)) ε hε
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum (fun n => zero_le)
     fun n => (measure_mono (hsub n)).trans (measure_iUnion_fintype_le _ _)
 
