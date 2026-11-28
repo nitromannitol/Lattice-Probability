@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceOccupationPotential at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTraceOccupationPotential at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceOccupationRenewal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceRenewal
 
@@ -120,7 +120,7 @@ theorem holdingKernel_ae_nonneg {w : S → ℝ} (hw : ∀ z, 0 < w z)
   apply ae_all_iff.2
   intro n
   let μ : Measure (ℕ → ℝ) := Measure.infinitePi fun j => expMeasure (w (y j))
-  haveI (j : ℕ) : IsProbabilityMeasure (expMeasure (w (y j))) :=
+  have (j : ℕ) : IsProbabilityMeasure (expMeasure (w (y j))) :=
     isProbabilityMeasure_expMeasure (hw (y j))
   have hpos : ∀ᵐ s ∂expMeasure (w (y n)), 0 < s := by
     rw [ae_iff]

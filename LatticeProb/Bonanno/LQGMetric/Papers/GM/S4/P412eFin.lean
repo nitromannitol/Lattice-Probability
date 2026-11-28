@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eFin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eFin at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eConcat
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
 import Mathlib.Analysis.Complex.Convex
@@ -34,7 +34,7 @@ theorem p412e_compl_closedBall_isPreconnected (z : ℂ) {r : ℝ} (hr : 0 < r) :
     IsPreconnected (closedBall z r)ᶜ := by
   have hS : (closedBall z r)ᶜ = (fun w : ℂ => z + Complex.exp w) '' {w : ℂ | Real.log r < w.re} := by
     ext u
-    simp only [mem_compl_iff, mem_closedBall, not_le, mem_image, mem_setOf_eq, dist_eq_norm]
+    simp only [mem_compl_iff, mem_closedBall, not_le, mem_image, mem_ofPred_eq, dist_eq_norm]
     constructor
     · intro hu
       have hne : u - z ≠ 0 := by intro h; rw [h, norm_zero] at hu; linarith

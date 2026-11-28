@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperPath at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperWalk
 import LatticeProb.Bonanno.LQGDimension.LFPP.TreeInequalityAux
@@ -208,19 +208,19 @@ theorem exists_graphPath_of_dgPath {δ ξ : ℝ} (hδ : 0 < δ) (hξ : 0 ≤ ξ)
     · exact hTs i h
     · rw [hT1 i (by omega)]
   have hsT_lt : ∀ i < n, s (T i) < s (T (i+1)) := fun i hi => by
-    rw [hsT i hi.le, hsT (i+1) hi, if_pos hi]
+    rw [hsT i hi.le, hsT (i+1) hi, ite_eq_left hi]
     split_ifs with h
     · push_cast; linarith
     · have : (n:ℝ) = i + 1 := by exact_mod_cast (show n = i + 1 by omega)
       rw [this] at hnle; linarith
   have hTmono : ∀ i < n, T i ≤ T (i+1) := fun i hi => by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := hsmono (T (i+1)) (T i) (hT (i+1)).1 hc.le (hT i).2
     linarith [hsT_lt i hi]
   have hpiece : ∀ i < n, δ ≤ s (T (i+1)) - s (T i) ∧ s (T (i+1)) - s (T i) ≤ 2 * δ :=
     fun i hi => by
-    rw [hsT i hi.le, hsT (i+1) hi, if_pos hi]
+    rw [hsT i hi.le, hsT (i+1) hi, ite_eq_left hi]
     split_ifs with h
     · push_cast; constructor <;> linarith
     · have : (n:ℝ) = i + 1 := by exact_mod_cast (show n = i + 1 by omega)

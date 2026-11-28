@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.InterpolatedConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.InterpolatedConvergence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.WeakConvergenceTransfer
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceMainStatement
 
@@ -68,12 +68,12 @@ noncomputable def replaceAt (z : CellField) (e₀ : Env) (p : Vertex e₀.val �
 open Classical in
 theorem replaceAt_value_self (z : CellField) (e₀ : Env) (p : Vertex e₀.val → Plane) :
     (replaceAt z e₀ p).value e₀ = extendPoints e₀ p :=
-  if_pos rfl
+  ite_eq_left rfl
 
 open Classical in
 theorem replaceAt_value_of_ne (z : CellField) {e₀ e : Env} (p : Vertex e₀.val → Plane)
     (he : e ≠ e₀) : (replaceAt z e₀ p).value e = z.value e :=
-  if_neg he
+  ite_eq_right he
 
 /-- At `e₀` the modified field is the point choice. -/
 theorem replaceAt_at (z : CellField) (e₀ : Env) (p : Vertex e₀.val → Plane) :
@@ -82,7 +82,7 @@ theorem replaceAt_at (z : CellField) (e₀ : Env) (p : Vertex e₀.val → Plane
   show (replaceAt z e₀ p).value e₀ v.val = p v
   rw [replaceAt_value_self]
   unfold extendPoints
-  rw [dif_pos v.property]
+  rw [dite_eq_left v.property]
 
 /-- The modified field is again a measurable cell representative. -/
 theorem isCellRepresentative_replaceAt (z : CellField) (hz : IsCellRepresentative z) (e₀ : Env)

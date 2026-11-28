@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceTransition at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTraceTransition at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceGraph
 import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
 
@@ -34,12 +34,12 @@ theorem inducedTransProb_eq_harmonic_trace_div
     by_cases hz : z ∈ A
     · have he : G.harmonicMeasure hG A z y = if z = y then 1 else 0 := by
         exact G.energyMin_eqOn hG hA (G.indic y) hz
-      simp only [he, ReflectedWalk.ConductanceGraph.jumpTerm, if_pos hz, add_zero, d]
+      simp only [he, ReflectedWalk.ConductanceGraph.jumpTerm, ite_eq_left hz, add_zero, d]
       split_ifs with hzy
       · subst z; simp
       · simp
     · have hzy : z ≠ y := fun he => hz (he ▸ hy)
-      simp only [ReflectedWalk.ConductanceGraph.jumpTerm, if_neg hz, d, if_neg hzy, zero_add]
+      simp only [ReflectedWalk.ConductanceGraph.jumpTerm, ite_eq_right hz, d, ite_eq_right hzy, zero_add]
       ring
   rw [G.inducedTransProb_of_mem_of_mem hG hx hy, ← tsum_div_const]
   simp_rw [hpoint]

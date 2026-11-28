@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Trunc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L7Trunc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Eta
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L5Kernel
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatMeas
@@ -43,7 +43,7 @@ theorem killedHeat_sub_inter_ball_le {t : ℝ≥0} (ht : t ≠ 0) (A : Set ℂ) 
   set X := stdBridge t
   have hX : IsPlanarBridge t X P2 := isPlanarBridge_stdBridge ht
   have hY := isPlanarBridge_neg hX
-  haveI := hX.gauss.isProbabilityMeasure
+  have := hX.gauss.isProbabilityMeasure
   have hr3 : 0 < r / 3 := by positivity
   set EA := bridgeEvent A t v v X
   set EB := bridgeEvent (A ∩ Metric.ball v r) t v v X
@@ -52,7 +52,7 @@ theorem killedHeat_sub_inter_ball_le {t : ℝ≥0} (ht : t ≠ 0) (A : Set ℂ) 
   have hsub : EA \ EB ⊆ (F false X ∪ F true X) ∪ (F false (fun s ω => -X s ω) ∪
       F true (fun s ω => -X s ω)) := by
     rintro ω ⟨hA, hB⟩
-    simp only [EA, EB, bridgeEvent, mem_setOf_eq, not_forall] at hA hB
+    simp only [EA, EB, bridgeEvent, mem_ofPred_eq, not_forall] at hA hB
     obtain ⟨s, hs, hsB⟩ := hB
     have hpath : bridgePath t v v X s ω = v + X s ω := by simp [bridgePath]
     have hnot : X s ω ∉ Metric.ball (0 : ℂ) r := by
@@ -63,7 +63,7 @@ theorem killedHeat_sub_inter_ball_le {t : ℝ≥0} (ht : t ≠ 0) (A : Set ℂ) 
       simpa using h
     rw [Metric.mem_ball, dist_zero_right, not_lt] at hnot
     have hle := Complex.norm_le_abs_re_add_abs_im (X s ω)
-    simp only [F, mem_union, mem_setOf_eq, coordProc_false, coordProc_true, Complex.neg_re,
+    simp only [F, mem_union, mem_ofPred_eq, coordProc_false, coordProc_true, Complex.neg_re,
       Complex.neg_im]
     rcases le_total (r / 2) |(X s ω).re| with h | h
     · rcases le_or_gt 0 (X s ω).re with h0 | h0

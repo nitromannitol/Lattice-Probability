@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3SmallN at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3SmallN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Energy
 
  
@@ -93,7 +93,7 @@ variable (R r : ℤ) (hr : 1 ≤ r) (hrR : r ≤ R)
 include hr hrR
 
 theorem sqWalk_zero : sqWalk R r 0 = (R, 0) := by
-  unfold sqWalk; rw [if_pos (by push_cast; omega)]; simp
+  unfold sqWalk; rw [ite_eq_left (by push_cast; omega)]; simp
 
 theorem sqWalk_box (t : ℕ) (ht : (t : ℤ) ≤ R - r + 8 * r) :
     |(sqWalk R r t).1| ≤ R ∧ |(sqWalk R r t).2| ≤ r := by
@@ -127,12 +127,12 @@ theorem sqWalk_side5 (t : ℕ) (h1 : R - r + 7 * r ≤ (t : ℤ)) (h2 : (t : ℤ
   unfold sqWalk; split_ifs <;> simp only <;> omega
 
 theorem sqWalk_start (t : ℕ) (h : (t : ℤ) = R - r) : sqWalk R r t = (r, 0) := by
-  unfold sqWalk; rw [if_pos (by omega)]; ext <;> simp <;> omega
+  unfold sqWalk; rw [ite_eq_left (by omega)]; ext <;> simp <;> omega
 
 theorem sqWalk_end (t : ℕ) (h : (t : ℤ) = R - r + 8 * r) : sqWalk R r t = (r, 0) := by
   unfold sqWalk
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-    if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+    ite_eq_right (by omega)]
   ext <;> simp <;> omega
 
 end SqWalk
@@ -203,7 +203,7 @@ theorem small_mass (n : ℕ) (hn : 4 ≤ n) :
       have e2 : (W (A + r')).1 = r := by
         rw [hW]; exact sqWalk_side1 R r hr1 hrR _ (by push_cast; omega) (by push_cast; omega)
       simp only [rightInd, e1, e2]
-      rw [if_neg (by omega), if_pos (by omega)]
+      rw [ite_eq_right (by omega), ite_eq_left (by omega)]
       norm_num
     have z3 : ∑ k ∈ Ico (A + 3 * r') (A + 5 * r'), crossVal (0, 0) (W k) (W (k + 1)) = 0 := by
       apply sum_eq_zero; intro k hk; rw [mem_Ico] at hk

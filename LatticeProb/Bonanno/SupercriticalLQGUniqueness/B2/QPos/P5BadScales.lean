@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5BadScales at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5BadScales at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Events
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5IndependentTail
 
@@ -122,7 +122,7 @@ theorem bad_scales_prob (c : ℝ) (hc : 0 < c)
     · rw [hWcard] at this; exact this
     intro k hk
     unfold scaleEvent
-    rw [dif_pos hk]
+    rw [dite_eq_left hk]
     have hk4 : 4 ≤ n - k := by have := (hz k hk).1; omega
     have hlow := lowCircuit_prob (hz k hk) u
     have hpre : tresCLM (hz k hk) ⁻¹' B k = (tresCLM (hz k hk) ⁻¹' lowCircuit (n - k) u)ᶜ := rfl
@@ -153,13 +153,13 @@ theorem bad_scales_prob (c : ℝ) (hc : 0 < c)
     set OB := W.filter fun k => C₂ < osc n z k (annSites n z k) h
     have hLF : LF.card < K / 32 := by
       by_contra hle
-      push_neg at hle
+      push Not at hle
       obtain ⟨T, hT, hTc⟩ := Finset.exists_subset_card_eq hle
       exact hn1 ⟨T, hT.trans (Finset.filter_subset _ _), hTc,
         fun k hk => (Finset.mem_filter.mp (hT hk)).2⟩
     have hOB : OB.card ≤ K / 32 := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       apply hn2
       show (1 / 8 : ℝ) * K / 4 < (OB.card : ℝ)
       have : (K / 32 : ℕ) + 1 ≤ OB.card := hlt
@@ -171,7 +171,7 @@ theorem bad_scales_prob (c : ℝ) (hc : 0 < c)
     
     obtain ⟨k, hkHB, hkn⟩ : ∃ k ∈ HB, k ∉ LF ∪ OB := by
       by_contra hall
-      push_neg at hall
+      push Not at hall
       have hsubs : HB ⊆ LF ∪ OB := hall
       have := Finset.card_le_card hsubs
       have := Finset.card_union_le LF OB
@@ -186,11 +186,11 @@ theorem bad_scales_prob (c : ℝ) (hc : 0 < c)
       rw [Finset.mem_filter]
       refine ⟨hkW, ?_⟩
       unfold scaleEvent
-      rw [dif_pos hkW]
+      rw [dite_eq_left hkW]
       exact hl
     have hosck : osc n z k (annSites n z k) h ≤ C₂ := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       exact hkOB (Finset.mem_filter.mpr ⟨hkW, hlt⟩)
     obtain ⟨Pk, hPk, hPku⟩ := hlowk
     

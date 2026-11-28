@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanPunct at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.JordanPunct at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanBasic
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
 
@@ -58,7 +58,7 @@ theorem jp_isPreconnected_diff_singleton {V : Set ℂ} (hVo : IsOpen V) (hV : Is
     (z : ℂ) : IsPreconnected (V \ {z}) := by
   by_cases hz : z ∈ V
   swap
-  · rwa [diff_singleton_eq_self hz]
+  · rwa [sdiff_singleton_eq_self hz]
   obtain ⟨r, hr, hrV⟩ := Metric.isOpen_iff.1 hVo z hz
   have key : ∀ u' v' : Set ℂ, IsOpen u' → IsOpen v' → Disjoint u' v' → v' ⊆ V \ {z} →
       V \ {z} ⊆ u' ∪ v' → ball z r \ {z} ⊆ u' → v'.Nonempty → False := by
@@ -118,11 +118,11 @@ theorem jp_isPreconnected_filledBall_diff (hs : 0 < s) (hL : D.IsLength) :
   have hBz : IsPreconnected (ballM D z s \ {z}) :=
     jp_isPreconnected_diff_singleton hBo (jb_isPreconnected_ballM D z s hL) z
   have hXz : IsPreconnected (X \ {z}) := by
-    refine hBz.subset_closure (diff_subset_diff_left subset_closure) ?_
+    refine hBz.subset_closure (sdiff_subset_sdiff_left subset_closure) ?_
     intro x hx
     have h1 : ballM D z s ⊆ closure (ballM D z s ∩ {z}ᶜ) :=
       (dense_compl_singleton z).open_subset_closure_inter hBo
-    rw [← diff_eq] at h1
+    rw [← sdiff_eq] at h1
     exact closure_minimal h1 isClosed_closure hx.1
   -- a base point of `𝓑_s ∖ {z}`
   obtain ⟨r, hr, hrB⟩ := Metric.isOpen_iff.1 hBo z (jb_mem_ballM D z s hs)
@@ -135,7 +135,7 @@ theorem jp_isPreconnected_filledBall_diff (hs : 0 < s) (hL : D.IsLength) :
     rw [h, sub_self, norm_zero] at hn
     linarith
   have hx₀X : x₀ ∈ X \ {z} := ⟨subset_closure hx₀B.1, hx₀B.2⟩
-  have hXK : X \ {z} ⊆ filledBall D z s \ {z} := diff_subset_diff_left subset_union_left
+  have hXK : X \ {z} ⊆ filledBall D z s \ {z} := sdiff_subset_sdiff_left subset_union_left
   refine isPreconnected_of_forall x₀ fun y hy => ?_
   by_cases hyX : y ∈ X
   · exact ⟨X \ {z}, hXK, hx₀X, ⟨hyX, hy.2⟩, hXz⟩
@@ -169,13 +169,13 @@ theorem jp_isPreconnected_filledBall_diff (hs : 0 < s) (hL : D.IsLength) :
 /-- **J0**: `𝓑^•_s` is preconnected. -/
 theorem jp_isPreconnected_filledBall (hs : 0 < s) (hL : D.IsLength) :
     IsPreconnected (filledBall D z s) := by
-  refine (jp_isPreconnected_filledBall_diff hs hL).subset_closure diff_subset fun x hx => ?_
+  refine (jp_isPreconnected_filledBall_diff hs hL).subset_closure sdiff_subset fun x hx => ?_
   by_cases hxz : x = z
   · rw [hxz]
     have h1 : ballM D z s ⊆ closure (ballM D z s ∩ {z}ᶜ) :=
       (dense_compl_singleton _).open_subset_closure_inter (jb_isOpen_ballM D z s)
-    rw [← diff_eq] at h1
-    exact closure_mono (diff_subset_diff_left (subset_closure.trans subset_union_left))
+    rw [← sdiff_eq] at h1
+    exact closure_mono (sdiff_subset_sdiff_left (subset_closure.trans subset_union_left))
       (h1 (jb_mem_ballM D z s hs))
   · exact subset_closure ⟨hx, hxz⟩
 

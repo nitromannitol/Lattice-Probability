@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.TopoOrdCara at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.TopoOrdCara at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.Lift
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Jordan
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
@@ -70,7 +70,7 @@ theorem to_near (hz : z ∈ interior K) :
 theorem to_omega_eq (hz : z ∈ interior K) :
     toOmega K z = (fun x => (x - z)⁻¹) '' Kᶜ ∪ {0} := by
   ext w
-  simp only [toOmega, mem_union, mem_setOf_eq, mem_image, mem_compl_iff]
+  simp only [toOmega, mem_union, mem_ofPred_eq, mem_image, mem_compl_iff]
   constructor
   · rintro (h | h)
     · exact Or.inl ⟨z + w⁻¹, h, GM.jo_inv_right⟩
@@ -85,7 +85,7 @@ theorem to_isOpen_omega (hK : IsCompact K) (hz : z ∈ interior K) : IsOpen (toO
   obtain ⟨δ, hδ, hfar⟩ := to_far (z := z) hK
   have he : toOmega K z = ({0}ᶜ ∩ (fun w => z + w⁻¹) ⁻¹' Kᶜ) ∪ ball 0 δ := by
     ext w
-    simp only [toOmega, mem_union, mem_setOf_eq, mem_inter_iff, mem_compl_iff,
+    simp only [toOmega, mem_union, mem_ofPred_eq, mem_inter_iff, mem_compl_iff,
       mem_singleton_iff, mem_preimage, mem_ball_zero_iff]
     constructor
     · rintro (h | h)
@@ -142,8 +142,8 @@ theorem to_isPreconnected_omega (hK : IsCompact K) (hz : z ∈ interior K)
 theorem to_compl_omega :
     (toOmega K z)ᶜ = (fun x => (x - z)⁻¹) '' (K \ {z}) := by
   ext w
-  simp only [toOmega, mem_compl_iff, mem_union, mem_setOf_eq, mem_singleton_iff, not_or,
-    not_not, mem_image, mem_diff]
+  simp only [toOmega, mem_compl_iff, mem_union, mem_ofPred_eq, mem_singleton_iff, not_or,
+    not_not, mem_image, Set.mem_sdiff]
   constructor
   · rintro ⟨hK, hw0⟩
     refine ⟨z + w⁻¹, ⟨hK, fun e => hw0 ?_⟩, GM.jo_inv_right⟩
@@ -237,7 +237,7 @@ theorem to_isPreconnected_punct (r : ℝ) : IsPreconnected (ball z r \ {z}) := b
   have he : ball z r \ {z} = (fun p : ℝ × ℝ => z + (p.1 : ℂ) * Complex.exp ((p.2 : ℂ) *
       Complex.I)) '' (Ioo 0 r ×ˢ univ) := by
     ext x
-    simp only [mem_diff, mem_ball, mem_singleton_iff, mem_image, mem_prod, mem_Ioo, mem_univ,
+    simp only [Set.mem_sdiff, mem_ball, mem_singleton_iff, mem_image, mem_prod, mem_Ioo, mem_univ,
       and_true, Prod.exists, dist_eq_norm]
     constructor
     · rintro ⟨hx, hxz⟩

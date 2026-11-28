@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Hat at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Hat at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMLLN
@@ -124,9 +124,9 @@ theorem hitPosInd_shift_eq {w : ℝ≥0 → ℝ} (hw : Continuous w) {c : ℝ}
       exact ⟨t - x, tsub_pos_of_lt hxt, by rw [add_tsub_cancel_of_le hxt.le]; exact h⟩
   unfold hitPosInd
   by_cases h : x < lastPass w c
-  · rw [if_pos h, indicator_of_mem ((mem_hitPosSet_iff hc' c).2 (key.2 h))]
+  · rw [ite_eq_left h, indicator_of_mem ((mem_hitPosSet_iff hc' c).2 (key.2 h))]
     rfl
-  · rw [if_neg h, indicator_of_notMem (fun hm => h (key.1 ((mem_hitPosSet_iff hc' c).1 hm)))]
+  · rw [ite_eq_right h, indicator_of_notMem (fun hm => h (key.1 ((mem_hitPosSet_iff hc' c).1 hm)))]
 
 /-! ### The functional `F` and the kernel `χ_c` -/
 
@@ -155,7 +155,7 @@ theorem chiKill_eq (hb : GoodBM b P) (σ μ c z : ℝ) :
     ext ω
     have hc : Continuous fun t => z + dpath σ μ b ω t :=
       continuous_const.add (continuous_dpath hb σ μ ω)
-    simp only [mem_setOf_eq, mem_preimage, mem_inter_iff]
+    simp only [mem_ofPred_eq, mem_preimage, mem_inter_iff]
     rw [mem_posAllSet_iff hc, mem_hitPosSet_iff hc]
   rw [chiKill, hS, ← lintegral_indicator_one
     (hm (measurableSet_posAllSet.inter (measurableSet_hitPosSet c)))]
@@ -251,9 +251,9 @@ theorem killF_shift_eq {w : ℝ≥0 → ℝ} (hw : Continuous w) {c : ℝ}
   simp only [killF, e]
   rw [hitPosInd_shift_eq hw hB]
   by_cases h : s.toNNReal + U < lastPass w c
-  · rw [if_pos h, indicator_of_mem (show s ∈ {s : ℝ | s.toNNReal + U < lastPass w c} from h),
+  · rw [ite_eq_left h, indicator_of_mem (show s ∈ {s : ℝ | s.toNNReal + U < lastPass w c} from h),
       mul_one]
-  · rw [if_neg h, indicator_of_notMem (show s ∉ {s : ℝ | s.toNNReal + U < lastPass w c} from h),
+  · rw [ite_eq_right h, indicator_of_notMem (show s ∉ {s : ℝ | s.toNNReal + U < lastPass w c} from h),
       mul_zero]
 
 /-- **W5(i), `Ŷ` side: killed finite-dimensional identity for `Ŷ`** (blueprint
@@ -280,7 +280,7 @@ theorem lintegral_postLast_killed (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ
             continuous_const
         have hB : BddAbove {t | postLast (dpath σ μ b ω) 0 t = c} := by
           refine ⟨T, fun t ht => ?_⟩
-          simp only [mem_setOf_eq, postLast, sub_zero] at ht
+          simp only [mem_ofPred_eq, postLast, sub_zero] at ht
           by_contra h
           have h' : T ≤ lastPass (dpath σ μ b ω) 0 + t :=
             (le_of_lt (not_le.1 h)).trans le_add_self

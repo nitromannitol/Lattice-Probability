@@ -145,9 +145,9 @@ theorem boxFinset_eq_biUnion_orthantBox (r : ℕ) :
     have hi : |x i| ≤ (r : ℤ) := by have := hx i; simpa using this
     have hle := abs_le.mp hi
     by_cases h : 0 ≤ x i
-    · rw [if_pos (by simpa [decide_eq_true_iff] using h), Finset.mem_Ico]
+    · rw [ite_eq_left (by simpa [decide_eq_true_iff] using h), Finset.mem_Ico]
       exact ⟨h, by omega⟩
-    · rw [if_neg (by simp [h]), Finset.mem_Ico]
+    · rw [ite_eq_right (by simp [h]), Finset.mem_Ico]
       push Not at h
       exact ⟨by omega, h⟩
   · rintro ⟨s, -, hx⟩
@@ -155,10 +155,10 @@ theorem boxFinset_eq_biUnion_orthantBox (r : ℕ) :
     intro i
     have hi := hx i
     by_cases h : s i = true
-    · rw [if_pos h, Finset.mem_Ico] at hi
+    · rw [ite_eq_left h, Finset.mem_Ico] at hi
       simp only [Pi.zero_apply, sub_zero]
       rw [abs_of_nonneg hi.1]; omega
-    · rw [if_neg h, Finset.mem_Ico] at hi
+    · rw [ite_eq_right h, Finset.mem_Ico] at hi
       simp only [Pi.zero_apply, sub_zero]
       rw [abs_of_neg hi.2]; omega
 
@@ -413,7 +413,7 @@ theorem anchoredBox_smallC (s : Fin d → Bool) (R : ℕ) :
   rw [mem_anchoredBox, Fintype.mem_piFinset]
   refine forall_congr' fun i => ?_
   by_cases h : s i = true
-  · simp only [h, if_true, mul_one, Int.ceil_natCast]; norm_num
+  · simp only [h, ite_true, mul_one, Int.ceil_natCast]; norm_num
   · have hf : s i = false := by cases hs : s i <;> simp_all
     have hc : ((R + 1 : ℕ) : ℝ) * ((R : ℝ) / (R + 1)) = (R : ℝ) := by
       push_cast
@@ -462,7 +462,7 @@ theorem ae_eq_of_measurePreserving_idempotent {Ω : Type*} [MeasurableSpace Ω] 
     intro ω _
     by_cases h : S ω = ω
     · simp [h]
-    · simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    · simp only [Set.mem_preimage, Set.mem_ofPred_eq]
       exact hidem ω
   have hpre : S ⁻¹' {ω | S ω = ω} = Set.univ := Set.eq_univ_of_univ_subset hsub
   have hB : μ {ω | S ω = ω} = 1 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Geometry.UniformGridDilationInvariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Geometry.UniformGridDilationInvariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.UniformGridTranslationInvariance
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
@@ -226,7 +226,7 @@ theorem smul_preimage_square_carrier_dilate {s : ℝ} (hs : 0 < s) (D : Grid) (c
       = (square D (c.1 - levelShift s D, c.2)).carrier := by
   ext z
   have hz : ∀ i, ((s • z) i) = s * z i := fun _ => rfl
-  simp only [Set.mem_preimage, Rectangle.carrier, Set.mem_setOf_eq, hz,
+  simp only [Set.mem_preimage, Rectangle.carrier, Set.mem_ofPred_eq, hz,
     square_lower_dilate hs D c, square_upper_dilate hs D c]
   constructor
   · intro h i
@@ -318,8 +318,8 @@ theorem levelShift_eq_ite (s : ℝ) (D : Grid) :
     linarith
   rw [levelShift, hsplit, Int.floor_add_intCast]
   by_cases hc : D.phase + Int.fract (Real.logb 2 s) < 1
-  · rw [if_pos hc, Int.floor_eq_zero_iff.2 (Set.mem_Ico.2 ⟨by linarith, hc⟩), zero_add]
-  · rw [if_neg hc]
+  · rw [ite_eq_left hc, Int.floor_eq_zero_iff.2 (Set.mem_Ico.2 ⟨by linarith, hc⟩), zero_add]
+  · rw [ite_eq_right hc]
     have h1 : ((1 : ℤ) : ℝ) ≤ D.phase + Int.fract (Real.logb 2 s) := by
       push_cast
       linarith [not_lt.1 hc]
@@ -400,7 +400,7 @@ theorem preimage_inter_phaseLow {s : ℝ} (hs : 0 < s) (k : ℤ) (n : ℕ) (S : 
     obtain ⟨h1, h2⟩ := hD
     have h2' : D.phase + Int.fract (Real.logb 2 s) < 1 := h2
     have hlev : levelShift s D = ⌊Real.logb 2 s⌋ := by
-      rw [levelShift_eq_ite, if_pos h2']
+      rw [levelShift_eq_ite, ite_eq_left h2']
     refine ⟨?_, h2⟩
     show dilateCyl s n (gridCylinder (k - ⌊Real.logb 2 s⌋) n D) ∈ S
     rw [← hlev, ← gridCylinder_dilate hs k n D]
@@ -409,7 +409,7 @@ theorem preimage_inter_phaseLow {s : ℝ} (hs : 0 < s) (k : ℤ) (n : ℕ) (S : 
     obtain ⟨h1, h2⟩ := hD
     have h2' : D.phase + Int.fract (Real.logb 2 s) < 1 := h2
     have hlev : levelShift s D = ⌊Real.logb 2 s⌋ := by
-      rw [levelShift_eq_ite, if_pos h2']
+      rw [levelShift_eq_ite, ite_eq_left h2']
     refine ⟨?_, h2'⟩
     show gridCylinder k n (dilate s hs D) ∈ S
     rw [gridCylinder_dilate hs k n D, hlev]
@@ -426,7 +426,7 @@ theorem preimage_sdiff_phaseLow {s : ℝ} (hs : 0 < s) (k : ℤ) (n : ℕ) (S : 
     obtain ⟨h1, h2⟩ := hD
     have h2' : ¬ (D.phase + Int.fract (Real.logb 2 s) < 1) := h2
     have hlev : levelShift s D = ⌊Real.logb 2 s⌋ + 1 := by
-      rw [levelShift_eq_ite, if_neg h2']
+      rw [levelShift_eq_ite, ite_eq_right h2']
     refine ⟨?_, h2⟩
     show dilateCyl s n (gridCylinder (k - (⌊Real.logb 2 s⌋ + 1)) n D) ∈ S
     rw [← hlev, ← gridCylinder_dilate hs k n D]
@@ -435,7 +435,7 @@ theorem preimage_sdiff_phaseLow {s : ℝ} (hs : 0 < s) (k : ℤ) (n : ℕ) (S : 
     obtain ⟨h1, h2⟩ := hD
     have h2' : ¬ (D.phase + Int.fract (Real.logb 2 s) < 1) := h2
     have hlev : levelShift s D = ⌊Real.logb 2 s⌋ + 1 := by
-      rw [levelShift_eq_ite, if_neg h2']
+      rw [levelShift_eq_ite, ite_eq_right h2']
     refine ⟨?_, h2'⟩
     show gridCylinder k n (dilate s hs D) ∈ S
     rw [gridCylinder_dilate hs k n D, hlev]

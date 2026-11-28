@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AllOffsetsModulus at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.AllOffsetsModulus at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (GaussTK). -/
@@ -422,10 +422,10 @@ theorem chainT_band_moment [IsProbabilityMeasure P] (hX : IsFreeGFFModConstH X P
     intro j
     have hint : Integrable (fun ω => incr j (fun a => bandH γ X t ε a ω)) P := by
       unfold incr
-      exact integrable_finset_sum _ fun l hl => (hpair j l hl).1
+      exact integrable_finsetSum _ fun l hl => (hpair j l hl).1
     refine ⟨hint, ?_⟩
     unfold incr
-    rw [integral_finset_sum _ fun l hl => (hpair j l hl).1]
+    rw [integral_finsetSum _ fun l hl => (hpair j l hl).1]
     refine (Finset.sum_le_sum fun l hl => (hpair j l hl).2).trans ?_
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     have hy : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
@@ -441,10 +441,10 @@ theorem chainT_band_moment [IsProbabilityMeasure P] (hX : IsFreeGFFModConstH X P
     fun j => (integrable_const _).add ((hincr j).1.div_const _)
   have hint : Integrable (fun ω => chainT m n (fun a => bandH γ X t ε a ω)) P := by
     unfold chainT
-    exact integrable_finset_sum _ fun j _ => hjint j
+    exact integrable_finsetSum _ fun j _ => hjint j
   refine ⟨hint, ?_⟩
   unfold chainT
-  rw [integral_finset_sum _ fun j _ => hjint j]
+  rw [integral_finsetSum _ fun j _ => hjint j]
   have hterm : ∀ j ∈ Finset.Ico m n, ∫ ω, (θm ^ j +
       incr j (fun a => bandH γ X t ε a ω) / θm ^ (3 * j)) ∂P ≤
       θm ^ j + Cm * (256 / 343 : ℝ) ^ j := by
@@ -522,9 +522,9 @@ theorem lintegral_dens_chainT_le [IsProbabilityMeasure P] (hX : IsFreeGFFModCons
   have hmeas_pt : ∀ a : ℝ, Measurable (fun φ : Icc (1 : ℝ) 2 → ℝ => hfun φ a) := by
     intro a
     by_cases ha : a ∈ Icc (1 : ℝ) 2
-    · simp only [hfun, dif_pos ha]
+    · simp only [hfun, dite_eq_left ha]
       exact measurable_const.mul (((measurable_pi_apply _).const_mul _).exp)
-    · simp only [hfun, dif_neg ha]; exact measurable_const
+    · simp only [hfun, dite_eq_right ha]; exact measurable_const
   have hmG : Measurable (fun φ : Icc (1 : ℝ) 2 → ℝ => chainT m n (hfun φ)) := by
     unfold chainT incr
     exact Finset.measurable_sum _ fun j _ => measurable_const.add
@@ -536,7 +536,7 @@ theorem lintegral_dens_chainT_le [IsProbabilityMeasure P] (hX : IsFreeGFFModCons
     simp only [Function.comp, hG]
     refine chainT_congr m n fun j l hl => ?_
     have hmem : dpt j l ∈ Icc (1 : ℝ) 2 := ⟨dpt_ge_one j l, dpt_le_two hl⟩
-    simp only [hfun, dif_pos hmem, bandH, bandΦ]
+    simp only [hfun, dite_eq_left hmem, bandH, bandΦ]
   have hE0eq : E0 = (fun v : Unit → ℝ => (2 * ε) ^ (γ ^ 2 / 4) * exp (γ / 2 * v ())) ∘
       (fun ω (_ : Unit) => V2 ω) := rfl
   have hI : IndepFun E0 G P := by

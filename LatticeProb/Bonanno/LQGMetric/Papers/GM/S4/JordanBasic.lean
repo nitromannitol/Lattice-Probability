@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanBasic at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.JordanBasic at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
 import Mathlib.Analysis.Normed.Module.Connected
@@ -115,7 +115,7 @@ theorem jb_compl_filledBall_eq {R : ℝ} (hR : closure (ballM D z s) ⊆ ball 0 
     (Set.disjoint_left.2 fun _ ha hb => QuantumZipper.CA.Topo.setOf_lt_norm_subset_compl hR ha hb)
     hp
   ext x
-  simp only [filledBall, mem_compl_iff, mem_union, mem_setOf_eq, not_or, not_and]
+  simp only [filledBall, mem_compl_iff, mem_union, mem_ofPred_eq, not_or, not_and]
   constructor
   · rintro ⟨hxX, hxb⟩
     have hsub := QuantumZipper.CA.Topo.subset_connectedComponentIn_compl_of_unbounded hR

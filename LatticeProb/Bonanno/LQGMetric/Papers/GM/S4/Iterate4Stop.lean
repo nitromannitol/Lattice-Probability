@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4Stop at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4Stop at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.Defs
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.UnitInterval
@@ -75,7 +75,7 @@ theorem gm_lastExitTime_eq_iSup (η : C(unitInterval, ℂ)) {K : Set ℂ} (hK : 
     obtain ⟨k, hk1, hk2⟩ :=
       (denseRange_denseSeq unitInterval).exists_mem_open hO ⟨u, hu, hcs⟩
     refine lt_of_lt_of_le ?_ (le_ciSup hbdd k)
-    simp only [hf, if_pos hk1]; exact hk2
+    simp only [hf, ite_eq_left hk1]; exact hk2
   · refine ciSup_le fun k => ?_
     simp only [hf]; split_ifs with hk
     · exact le_csSup hAbdd ⟨_, rfl, hk⟩

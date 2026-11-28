@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Lower
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Dilate
@@ -85,7 +85,7 @@ lemma mem_cell_iff {δ : ℝ} (x : ℂ) : x ∈ rS 𝕣 ∩ gridPts (δ * 𝕣) 
 
 lemma mem_leftVerts_iff {δ : ℝ} (x : ℂ) :
     x ∈ leftVerts (δ * 𝕣) 𝕣 ↔ (𝕣 : ℂ)⁻¹ * x ∈ leftVerts δ 1 := by
-  simp only [leftVerts, mem_setOf_eq, mem_cell_iff h𝕣]
+  simp only [leftVerts, mem_ofPred_eq, mem_cell_iff h𝕣]
   refine and_congr_right fun _ => ⟨fun H y hy => ?_, fun H y hy => ?_⟩
   · have := H ((𝕣 : ℂ) * y) (by rwa [← mul_assoc,
       inv_mul_cancel₀ (by exact_mod_cast h𝕣.ne'), one_mul])
@@ -97,7 +97,7 @@ lemma mem_leftVerts_iff {δ : ℝ} (x : ℂ) :
 
 lemma mem_rightVerts_iff {δ : ℝ} (x : ℂ) :
     x ∈ rightVerts (δ * 𝕣) 𝕣 ↔ (𝕣 : ℂ)⁻¹ * x ∈ rightVerts δ 1 := by
-  simp only [rightVerts, mem_setOf_eq, mem_cell_iff h𝕣]
+  simp only [rightVerts, mem_ofPred_eq, mem_cell_iff h𝕣]
   refine and_congr_right fun _ => ⟨fun H y hy => ?_, fun H y hy => ?_⟩
   · have := H ((𝕣 : ℂ) * y) (by rwa [← mul_assoc,
       inv_mul_cancel₀ (by exact_mod_cast h𝕣.ne'), one_mul])

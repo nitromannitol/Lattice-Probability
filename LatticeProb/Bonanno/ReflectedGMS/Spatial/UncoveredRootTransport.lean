@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.UncoveredRootTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.UncoveredRootTransport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import LatticeProb.Bonanno.ReflectedGMS.Environment.RootDensities
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
@@ -114,7 +114,7 @@ theorem measurableSet_envCoveredProd :
   have hEq : {p : Env × Plane | p.2 ∈ envCoveredSet p.1}
       = ⋃ n : ℕ, (fun p : Env × Plane => (p.1.val.1 n, p.2)) ⁻¹' slotCoveredSupport := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_preimage]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_preimage]
     exact mem_envCoveredSet_iff p.1 p.2
   rw [hEq]
   refine MeasurableSet.iUnion fun n => ?_

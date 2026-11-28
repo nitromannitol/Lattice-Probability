@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedCycleReversal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TwoSidedCycleReversal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleSplice
 
 /-!
@@ -84,7 +84,7 @@ theorem holdE_eq {v : ℕ} {x : Trajectory ℕ} {L h : ℝ≥0} (hL : h < L)
       obtain ⟨q, ⟨n, rfl⟩, hq1, hq2⟩ :=
         Dense.exists_between (TopologicalSpace.denseRange_denseSeq ℝ≥0) (lt_min hb hL)
       refine (iInf_le _ n).trans ?_
-      rw [if_pos (haft _ hq1.le (lt_of_lt_of_le hq2 (min_le_right _ _)))]
+      rw [ite_eq_left (haft _ hq1.le (lt_of_lt_of_le hq2 (min_le_right _ _)))]
       exact ENNReal.coe_le_coe.2 (lt_of_lt_of_le hq2 (min_le_left _ _)).le
   · refine le_iInf fun n => ?_
     split_ifs with hne

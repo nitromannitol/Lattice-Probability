@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.RTHmpBC at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm18.RTHmpBC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Zipper.SWCoreN2Main
 
 set_option autoImplicit false
@@ -50,7 +50,7 @@ theorem hmp_box_bound {d : ℕ} {Z : (Fin d → ℝ) → Ω → ℝ} {D : Set (F
         ({ω | η / 3 ≤ Z i₀ ω} ∪ {ω | η / 3 ≤ -Z i₀ ω})) ≤
       ENNReal.ofReal (2 * Real.exp (fgmChainConst d β * L + π ^ 2 / 8 * L ^ 2 -
           η / 3 * (r ^ (β / 2))⁻¹) + 2 * Real.exp (V₁ / 2 - η / 3)) := by
-  haveI : Countable D := hD.to_subtype
+  have : Countable D := hD.to_subtype
   set A := swcn2Box D (r ^ 2) g with hA
   set u := r ^ (β / 2) with hu
   have hu0 : 0 < u := Real.rpow_pos_of_pos hr _
@@ -168,13 +168,13 @@ theorem hmp_ae_eventually_le {d : ℕ} (Z : ℕ → (Fin d → ℝ) → Ω → �
   have hbad_le : ∀ k g, P (bad k g) ≤ ENNReal.ofReal (b k) := by
     intro k g
     by_cases hne : (A k g).Nonempty
-    · have hmem : i₀ k g ∈ A k g := by simp only [hi₀, dif_pos hne]; exact hne.some_mem
-      simp only [hbad, if_pos hne]
+    · have hmem : i₀ k g ∈ A k g := by simp only [hi₀, dite_eq_left hne]; exact hne.some_mem
+      simp only [hbad, ite_eq_left hne]
       have h := hmp_box_bound (hD k) (hG k) (hc k) (hZm k) hβ hβ1 hL (hr k)
         (swcn2_radius_le_one k) (hvar k) (hmod k) g (i₀ k g) hmem (P := P) (η := η k)
       refine h.trans (le_of_eq ?_)
       rw [swcn2_rad_rpow_inv]
-    · simp only [hbad, if_neg hne, measure_empty]; exact bot_le
+    · simp only [hbad, ite_eq_right hne, measure_empty]; exact bot_le
   have hcard : ∀ k, ((G k).card : ℝ) ≤ (2 * R + 5) ^ d * ((4 : ℝ) ^ d) ^ k := by
     intro k
     have hr2 : r k ^ 2 = ((4 : ℝ) ^ k)⁻¹ := by
@@ -259,7 +259,7 @@ theorem hmp_ae_eventually_le {d : ℕ} (Z : ℕ → (Fin d → ℝ) → Ω → �
   have hgG : g ∈ G k := swcn2_round_mem hs hR (hDR k θ hθ)
   have hne : (A k g).Nonempty := ⟨θ, hθA⟩
   have hnb : ω ∉ bad k g := fun h => hk (mem_biUnion hgG h)
-  simp only [hbad, if_pos hne, mem_union, mem_ofPred_eq, not_or, not_exists, not_and,
+  simp only [hbad, ite_eq_left hne, mem_union, mem_ofPred_eq, not_or, not_exists, not_and,
     not_le] at hnb
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hnb
   have a1 := h1 θ hθA

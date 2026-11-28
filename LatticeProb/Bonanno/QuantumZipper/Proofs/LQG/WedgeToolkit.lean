@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeToolkit at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.WedgeToolkit at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSample
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.GaussianToolkit
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.Regularization
@@ -993,7 +993,7 @@ theorem ae_integral_radial (hX : IsFreeGFFModConstH X P) (hG : IsRegVersion X P 
   have h0 := noAtoms_of_isAdmissibleH hμ 0
   have hrSA := isAdmissibleH_radSmear hμ
   obtain ⟨hfin, ⟨K, hK, hKH, hμK⟩, C, hC, hbd⟩ := hμ
-  haveI := hfin
+  have := hfin
   obtain ⟨R₀, hR₀⟩ := hK.isBounded.subset_closedBall (0 : ℂ)
   set R := max R₀ 1 with hR_def
   have hR1 : 1 ≤ R := le_max_right _ _
@@ -1283,7 +1283,7 @@ theorem map_gaussFam_eq (hX : IsFreeGFFModConstH X P) {I : Type*} (p q : I → B
         ∑ i : J, ∑ j : J, (L₁ fun k => if i = k then 1 else 0) *
           (L₂ fun k => if j = k then 1 else 0) * kernelCov2 neumannH (r i).1 (r j).1 := by
     intro r L₁ L₂
-    haveI := key r
+    have := key r
     rw [covarianceBilinDual_eq_covariance IsGaussian.memLp_two_id,
       covariance_map L₁.continuous.aestronglyMeasurable L₂.continuous.aestronglyMeasurable
         (hmJ r).aemeasurable, hL r L₁, hL r L₂,
@@ -1292,8 +1292,8 @@ theorem map_gaussFam_eq (hX : IsFreeGFFModConstH X P) {I : Type*} (p q : I → B
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [covariance_const_mul_left, covariance_const_mul_right, cov_gaussFam hX r i j]
     ring
-  haveI := key p
-  haveI := key q
+  have := key p
+  have := key q
   refine IsGaussian.ext_covarianceBilinDual ?_ ?_
   · rw [hmean p, hmean q]
   · ext L₁ L₂
@@ -1725,9 +1725,9 @@ theorem measurable_latCoords {Ω : Type*} [MeasurableSpace Ω] {Y : Ω → Field
   · have := (fcN_admissible n).1
     exact measurable_lateral_of hY (fcN n)
   · obtain ⟨M, δ, hd⟩ := CharFun.exists_dens ρ
-    haveI : IsFiniteMeasure (volume.withDensity fun z => ENNReal.ofReal (ρ.1 z)) :=
+    have : IsFiniteMeasure (volume.withDensity fun z => ENNReal.ofReal (ρ.1 z)) :=
       hd.admissible.1
-    haveI : IsFiniteMeasure (volume.withDensity fun z => ENNReal.ofReal (-ρ.1 z)) :=
+    have : IsFiniteMeasure (volume.withDensity fun z => ENNReal.ofReal (-ρ.1 z)) :=
       hd.neg.admissible.1
     exact (measurable_lateral_of hY _).sub (measurable_lateral_of hY _)
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.GoodAnnulusUnique at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.GoodAnnulusUnique at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Meas.Geod
 import LatticeProb.Bonanno.LQGMetric.Meas.CR
 import Mathlib.Topology.Order.ProjIcc
@@ -113,7 +113,7 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
       D.1 (F s, x) = |(s : ℝ) - t| * L := by
     intro s
     by_cases hs : (s : ℝ) ≤ t
-    · have hF : F s = η₁ (pj ((s : ℝ) / t)) := if_pos hs
+    · have hF : F s = η₁ (pj ((s : ℝ) / t)) := ite_eq_left hs
       have a1 : D.1 (u, F s) = s * L := by
         rw [hF, ← h1.1, d1, hp1 s hs, show ((0 : unitInterval) : ℝ) = 0 from rfl, sub_zero,
           abs_of_nonneg (div_nonneg s.2.1 ht0.le)]
@@ -128,7 +128,7 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
         rw [a3, hxv, abs_of_nonpos (by linarith)] at this; linarith
       · have := D.2.triangle u (F s) v
         rw [a1] at this; linarith
-    · have hF : F s = η₂ (pj (((s : ℝ) - t) / (1 - t))) := if_neg hs
+    · have hF : F s = η₂ (pj (((s : ℝ) - t) / (1 - t))) := ite_eq_right hs
       have hst : t < s := not_le.1 hs
       have a2 : D.1 (F s, v) = (1 - s) * L := by
         rw [hF, ← h2.2.1, d2, hp2 s hs, show ((1 : unitInterval) : ℝ) = 1 from rfl,
@@ -148,8 +148,8 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
     intro a b hab
     by_cases ha : (a : ℝ) ≤ t
     · by_cases hb : (b : ℝ) ≤ t
-      · have hFa : F a = η₁ (pj ((a : ℝ) / t)) := if_pos ha
-        have hFb : F b = η₁ (pj ((b : ℝ) / t)) := if_pos hb
+      · have hFa : F a = η₁ (pj ((a : ℝ) / t)) := ite_eq_left ha
+        have hFb : F b = η₁ (pj ((b : ℝ) / t)) := ite_eq_left hb
         rw [hFa, hFb, d1, hp1 a ha, hp1 b hb, ← sub_div, abs_of_nonneg (div_nonneg
           (by linarith) ht0.le)]
         field_simp; rfl
@@ -158,8 +158,8 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
           abs_of_nonneg (by linarith [not_le.1 hb])] at this
         linarith
     · have hb : ¬ (b : ℝ) ≤ t := fun hb => ha (hab.trans hb)
-      have hFa : F a = η₂ (pj (((a : ℝ) - t) / (1 - t))) := if_neg ha
-      have hFb : F b = η₂ (pj (((b : ℝ) - t) / (1 - t))) := if_neg hb
+      have hFa : F a = η₂ (pj (((a : ℝ) - t) / (1 - t))) := ite_eq_right ha
+      have hFb : F b = η₂ (pj (((b : ℝ) - t) / (1 - t))) := ite_eq_right hb
       rw [hFa, hFb, d2, hp2 a ha, hp2 b hb, ← sub_div, abs_of_nonneg (div_nonneg
         (by linarith) ht1'.le)]
       field_simp; ring_nf; rfl
@@ -172,11 +172,11 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
     linarith [(hend a).2.1]
   refine ⟨⟨F, hFc⟩, ⟨?_, ?_, fun a b => ?_⟩, ?_⟩
   · show F 0 = u
-    have : F 0 = η₁ (pj (((0 : unitInterval) : ℝ) / t)) := if_pos (by simp [ht0.le])
+    have : F 0 = η₁ (pj (((0 : unitInterval) : ℝ) / t)) := ite_eq_left (by simp [ht0.le])
     rw [this, show ((0 : unitInterval) : ℝ) = 0 from rfl, zero_div, e0, h1.1]
   · show F 1 = v
     have : F 1 = η₂ (pj ((((1 : unitInterval) : ℝ) - t) / (1 - t))) :=
-      if_neg (by simp; linarith)
+      ite_eq_right (by simp; linarith)
     rw [this, show ((1 : unitInterval) : ℝ) = 1 from rfl, div_self ht1'.ne', e1, h2.2.1]
   · show D.1 (F a, F b) = |(b : ℝ) - a| * L
     rcases le_total (a : ℝ) b with hab | hab
@@ -184,7 +184,7 @@ theorem exists_geod_through {D : ContMetric} {u v x : ℂ} {t : ℝ} (ht0 : 0 < 
     · rw [dist_symm', hinc b a hab, abs_of_nonpos (by linarith)]; ring
   · show F (pj t) = x
     have hpt : ((pj t : unitInterval) : ℝ) = t := pj_coe_of_mem ⟨ht0.le, ht1.le⟩
-    have : F (pj t) = η₁ (pj (((pj t : unitInterval) : ℝ) / t)) := if_pos hpt.le
+    have : F (pj t) = η₁ (pj (((pj t : unitInterval) : ℝ) / t)) := ite_eq_left hpt.le
     rw [this, hpt, div_self ht0.ne', e1, h1.2.1]
 
 /-- uniqueness of the geodesic ⇒ `MidUnique`, when geodesics exist between all pairs -/

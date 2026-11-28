@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DiameterBlockIndex
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
@@ -65,7 +65,7 @@ constant `√2` is not needed below. -/
 theorem dist_le_two_mul_side (D : Grid) (s : SquareIndex) {z w : Plane}
     (hz : z ∈ (square D s).carrier) (hw : w ∈ (square D s).carrier) :
     dist z w ≤ 2 * side D s.1 := by
-  simp only [Rectangle.carrier, Set.mem_setOf_eq] at hz hw
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq] at hz hw
   have hside : (0 : ℝ) < side D s.1 := side_pos D s.1
   have hcoord : ∀ i : Fin 2, dist (z i) (w i) ≤ side D s.1 := by
     intro i
@@ -91,7 +91,7 @@ theorem dist_le_two_mul_side (D : Grid) (s : SquareIndex) {z w : Plane}
 empty. -/
 theorem mem_carrier_lowerCorner (Q : Rectangle) :
     (WithLp.toLp 2 (fun i => Q.lower i) : Plane) ∈ Q.carrier := by
-  simp only [Rectangle.carrier, Set.mem_setOf_eq]
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq]
   intro i
   refine ⟨?_, ?_⟩
   · show Q.lower i ≤ Q.lower i
@@ -125,7 +125,7 @@ theorem interior_carrier_nonempty (Q : Rectangle) : (interior Q.carrier).Nonempt
       Metric.ball (WithLp.toLp 2 (fun i => (Q.lower i + Q.upper i) / 2) : Plane) ρ
         ⊆ Q.carrier := by
     intro z hz
-    simp only [Rectangle.carrier, Set.mem_setOf_eq]
+    simp only [Rectangle.carrier, Set.mem_ofPred_eq]
     intro i
     have hlt : dist z (WithLp.toLp 2 (fun i => (Q.lower i + Q.upper i) / 2) : Plane) < ρ :=
       Metric.mem_ball.mp hz
@@ -150,7 +150,7 @@ theorem rectangle_carrier_subset_closedBall (Q : Rectangle) :
     ∃ r : ℝ, 0 ≤ r ∧ Q.carrier ⊆ Metric.closedBall (0 : Plane) r := by
   refine ⟨(|Q.lower 0| + |Q.upper 0|) + (|Q.lower 1| + |Q.upper 1|), by positivity, ?_⟩
   intro w hw
-  simp only [Rectangle.carrier, Set.mem_setOf_eq] at hw
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq] at hw
   have ha0 : (0 : ℝ) ≤ |Q.lower 0| + |Q.upper 0| := by positivity
   have hb0 : (0 : ℝ) ≤ |Q.lower 1| + |Q.upper 1| := by positivity
   have hw0 : |w 0| ≤ |Q.lower 0| + |Q.upper 0| := by
@@ -465,7 +465,7 @@ noncomputable def containingIndex (D : Grid) (k : ℤ) (z : Plane) : SquareIndex
 
 theorem mem_square_containingIndex (D : Grid) (k : ℤ) (z : Plane) :
     z ∈ (square D (containingIndex D k z)).carrier := by
-  simp only [Rectangle.carrier, Set.mem_setOf_eq]
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq]
   intro i
   have hside : (0 : ℝ) < side D k := side_pos D k
   have hne : side D k ≠ 0 := ne_of_gt hside
@@ -579,7 +579,7 @@ theorem side_lt_of_selected_of_meets (F : IndexedCells V) (D : Grid) (m : ℝ)
     refine ⟨max 1 (R₀ / ε), lt_of_lt_of_le one_pos (le_max_left _ _), ?_⟩
     intro R hR s hs hmeet
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hR1 : (1 : ℝ) ≤ R := le_trans (le_max_left _ _) hR
     have hRpos : (0 : ℝ) < R := lt_of_lt_of_le one_pos hR1
     have hRdiv : R₀ / ε ≤ R := le_trans (le_max_right _ _) hR

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStrongMarkov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianStrongMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BoundedBrownianMarkov
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteExit
 import Mathlib.MeasureTheory.Measure.Continuity
@@ -49,7 +49,7 @@ theorem standardBrownianLaw_aeFiniteStopping_map_restrict {d : ℕ}
     (hfinite : ∀ᵐ ω ∂μ, τ ω ≠ ∞)
     {A : Set (BrownianPath d)} (hA : MeasurableSet[hτ.measurableSpace] A) :
     (μ.restrict A).map (fun ω ↦ shiftedBrownianPath (τ ω).toNNReal ω) = μ A • μ := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hm : Measurable (fun ω ↦ shiftedBrownianPath (τ ω).toNNReal ω) :=
     measurable_variable_shiftedBrownianPath (ENNReal.measurable_toNNReal.comp hτ.measurable')
   ext S hS
@@ -79,9 +79,9 @@ theorem standardBrownianLaw_aeFiniteStopping_map_restrict {d : ℕ}
           {ω | τ ω ≤ (n : ℝ≥0∞)}) := by
       ext ω
       by_cases h : τ ω ≤ (n : ℝ≥0∞)
-      · simp only [mem_inter_iff, mem_preimage, An, mem_setOf_eq, h,
+      · simp only [mem_inter_iff, mem_preimage, An, mem_ofPred_eq, h,
           min_eq_left h, and_true]
-      · simp only [mem_inter_iff, mem_preimage, An, mem_setOf_eq, h, and_false]
+      · simp only [mem_inter_iff, mem_preimage, An, mem_ofPred_eq, h, and_false]
     rw [hsets] at heval
     exact heval.trans (mul_comm _ _)
   have hleft := tendsto_measure_truncated_by_ae_finite μ hfinite

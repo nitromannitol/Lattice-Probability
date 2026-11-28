@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eL413 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eL413 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eFin2
 
 /-!
@@ -107,7 +107,7 @@ theorem p412e_geod_eucl {Ω : Type} {D : DistC → ContMetric} {h : Ω → DistC
   -- first exit: `P` never reaches Euclidean distance `a𝕣` from `P(s)`
   have hin : ∀ u ∈ Icc s t, ‖P u - P s‖ < a * 𝕣 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨u, hu, hu'⟩ := hcon
     have hf : ContinuousOn (fun v => ‖P v - P s‖) (Icc s u) :=
       ((hPc.mono fun v hv => hIcc v ⟨hv.1, hv.2.trans hu.2⟩).sub continuousOn_const).norm

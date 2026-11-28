@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.Lemma25 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.MatedCRT.Lemma25 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.GraphMeasurability
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.LocalFiniteness
 import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.Deg
@@ -145,7 +145,7 @@ private theorem lemma25_shifted_twoSidedMin {s t : ℝ} (hs0 : 0 ≤ s) (hst : s
 theorem lemma25_baseCoord_isPreBrownianReal {γ : ℝ} {μ : Measure Path2}
     (hμ : IsCorrelatedBM2 γ μ) (i : Fin 2) :
     IsPreBrownianReal (lemma25BaseCoord i) μ := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   have hGP : IsGaussianProcess (lemma25BaseCoord i) μ := by
     apply hμ.isGaussianProcess.of_isGaussianProcess
     intro t
@@ -200,7 +200,7 @@ theorem lemma25_isBrownianAfterStopping {γ : ℝ} {μ : Measure Path2}
     (hT : IsStoppingTime (QuantumZipper.Williams.pastFilt (lemma25BaseCoord i)
       (lemma25_baseCoord_measurable i)) (fun ω => (T ω : WithTop ℝ≥0))) :
     IsBrownianReal (QuantumZipper.StrongMarkov.smShift (lemma25BaseCoord i) T) μ := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   let B := lemma25BaseCoord i
   let hm := lemma25_baseCoord_measurable i
   have hBm : ∀ t, Measurable (B t) := hm
@@ -241,7 +241,7 @@ theorem lemma25_smShift_unitDropProbability {γ : ℝ} {μ : Measure Path2}
       (lemma25_baseCoord_measurable i)) (fun ω => (T ω : WithTop ℝ≥0))) :
     μ {ω | QuantumZipper.StrongMarkov.smShift (lemma25BaseCoord i) T 1 ω < -1} =
       gaussianReal 0 1 (Iio (-1 : ℝ)) := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   have hPost := lemma25_isBrownianAfterStopping hμ i hT
   have hm : ∀ t, Measurable (lemma25BaseCoord i t) := lemma25_baseCoord_measurable i
   have hc : ∀ ω, Continuous (lemma25BaseCoord i · ω) := fun ω => by
@@ -270,7 +270,7 @@ theorem lemma25_condExp_unitDrop {γ : ℝ} {μ : Measure Path2}
       {ω | QuantumZipper.StrongMarkov.smShift (lemma25BaseCoord i) T 1 ω < -1}.indicator
         (fun _ : Path2 => (1 : ℝ)) ω) | hT.measurableSpace] =ᵐ[μ] fun _ =>
         (gaussianReal 0 1 (Iio (-1 : ℝ))).toReal := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   let B := lemma25BaseCoord i
   let hm := lemma25_baseCoord_measurable i
   have hBm : ∀ t, Measurable (B t) := hm

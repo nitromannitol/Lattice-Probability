@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.LineConnectedPoint at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.LineConnectedPoint at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
 import Mathlib.Util.AssertNoSorry
 
@@ -62,7 +62,7 @@ theorem inducedGraph_singleton_connected_of_lineConnected (hH : H.IsCellConfigur
       {K : H.cells | ((K : Set Plane) ∩ horizontal (z 0 - δ) (z 0 + δ) (z 1)).Nonempty} =
         {K : H.cells | ((K : Set Plane) ∩ {z}).Nonempty} := by
     ext K
-    simp only [Set.mem_setOf_eq, Set.inter_singleton_nonempty]
+    simp only [Set.mem_ofPred_eq, Set.inter_singleton_nonempty]
     constructor
     · rintro ⟨p, hpK, hpL⟩
       exact hnear K K.2 ⟨p, hpK, mem_closedBall_of_mem_horizontal hpL⟩
@@ -85,7 +85,7 @@ theorem inducedGraph_connected_of_isCompact (hH : H.IsCellConfiguration)
   have hWfin : {K : H.cells | ((K : Set Plane) ∩ L).Nonempty}.Finite :=
     ((finite_restrict_of_isCompact hH hLc).preimage Subtype.val_injective.injOn).subset
       fun K hK => ⟨K.2, hK⟩
-  haveI : Finite {K : H.cells | ((K : Set Plane) ∩ L).Nonempty} := hWfin.to_subtype
+  have : Finite {K : H.cells | ((K : Set Plane) ∩ L).Nonempty} := hWfin.to_subtype
   have hcover : ∀ p ∈ L, ∃ K : {K : H.cells | ((K : Set Plane) ∩ L).Nonempty},
       p ∈ (((K : H.cells) : Cell) : Set Plane) := by
     intro p hp

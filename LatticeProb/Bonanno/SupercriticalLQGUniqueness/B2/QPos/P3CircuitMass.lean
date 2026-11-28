@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3CircuitMass at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3CircuitMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3SmallN
 
  
@@ -87,7 +87,7 @@ theorem small_mass_uniform (n : ℕ) (hn : 4 ≤ n) (hn' : n ≤ 16) :
     _ ≤ ∑ y', ENNReal.ofReal ((boxConductances n).boundary y') *
           pathMass n (ExcursionEncircles n) y' :=
         single_le_sum (f := fun y' => ENNReal.ofReal ((boxConductances n).boundary y') *
-          pathMass n (ExcursionEncircles n) y') (fun _ _ => zero_le') (mem_univ y)
+          pathMass n (ExcursionEncircles n) y') (fun _ _ => zero_le) (mem_univ y)
 
 end SupercriticalLQGUniqueness.B2.QPos.P3
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupConservation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SemigroupConservation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.RealSemigroup
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
@@ -93,10 +93,10 @@ private theorem cfc_apply_of_apply_eq_one
     | star_id =>
         rw [map_star, cfcHom_id, hR.star_eq]
         simpa [x] using hu
-    | add g h hg hh => simp only [map_add, ContinuousLinearMap.add_apply, hg, hh,
+    | add g h hg hh => simp only [map_add, add_apply, hg, hh,
         ContinuousMap.add_apply, Complex.ofReal_add, add_smul]
     | mul g h hg hh =>
-        simp only [map_mul, ContinuousLinearMap.mul_apply, hh, map_smul, hg,
+        simp only [map_mul, mul_apply_eq_comp, hh, map_smul, hg,
           ContinuousMap.mul_apply, Complex.ofReal_mul]
         rw [smul_smul]
         exact congrArg (fun z : ℂ => z • u)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.OccupationHit at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.OccupationHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Occupation
@@ -93,7 +93,7 @@ stays strictly above `a`. Own elementary proof (intermediate value theorem). -/
 theorem hitLevel_lt_of_neg {w : ℝ≥0 → ℝ} (hw : Continuous w) (hw0 : w 0 = 0) {a : ℝ}
     (ha : a < 0) {m : ℝ≥0} (hm : m < hitLevel w a) : a < w m := by
   by_contra h
-  push_neg at h
+  push Not at h
   obtain ⟨s, hs, hsa⟩ := intermediate_value_Icc' (show (0 : ℝ≥0) ≤ m by simp)
     hw.continuousOn (show a ∈ Icc (w m) (w 0) from ⟨h, by rw [hw0]; exact ha.le⟩)
   have hle : hitLevel w a ≤ m :=
@@ -173,13 +173,13 @@ because `μ > 0`). Chebyshev at integer times, as in `WedgeTrans.ae_exists_below
 never hit then the path is below `x` at every integer time, and `P(Y n < x) ≤ n σ²/(μ n − x)²`. -/
 theorem ae_exists_eq_level (hb : GoodBM b P) {σ μ x : ℝ} (hσ : 0 < σ) (hμ : 0 < μ)
     (hx : 0 < x) : ∀ᵐ ω ∂P, ∃ t : ℝ≥0, dpath σ μ b ω t = x := by
-  haveI : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
   rw [ae_iff]
   set F : Set Ω := {ω | ¬ ∃ t : ℝ≥0, dpath σ μ b ω t = x} with hF
   have hsub : F ⊆ {ω | ∀ n : ℕ, dpath σ μ b ω n < x} := by
     intro ω hω n
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨s, -, hs⟩ := intermediate_value_Icc (show (0 : ℝ≥0) ≤ (n : ℝ≥0) by simp)
       (continuous_dpath hb σ μ ω).continuousOn
       (show x ∈ Icc (dpath σ μ b ω 0) (dpath σ μ b ω n) from
@@ -429,10 +429,10 @@ theorem measurable_dpath_hitLevel_add (hb : GoodBM b P) (σ μ a : ℝ) (u : ℝ
       have hτn : hittingBtwn (fun t (ω : Ω) => dpath σ μ b ω t) {a} 0 (n : ℝ≥0) ω
           = hitLevel (dpath σ μ b ω) a := by
         simp only [hittingBtwn]
-        rw [if_pos hne]
+        rw [ite_eq_left hne]
         exact hinf
       have hne' : ¬ (hitLevel (dpath σ μ b ω) a = (n : ℝ≥0)) := ne_of_lt hnτ
-      rw [hτn, if_neg hne']
+      rw [hτn, ite_eq_right hne']
     · have hempty : {t : ℝ≥0 | dpath σ μ b ω t = a} = ∅ := by
         ext t
         exact ⟨fun ht => absurd ⟨t, ht⟩ hω, fun ht => absurd ht (Set.notMem_empty t)⟩
@@ -446,9 +446,9 @@ theorem measurable_dpath_hitLevel_add (hb : GoodBM b P) (σ μ a : ℝ) (u : ℝ
         exact hω ⟨j, hj⟩
       have hτn : hittingBtwn (fun t (ω : Ω) => dpath σ μ b ω t) {a} 0 (n : ℝ≥0) ω = (n : ℝ≥0) := by
         simp only [hittingBtwn]
-        exact if_neg hno
+        exact ite_eq_right hno
       simp only []
-      rw [hτn, if_pos rfl, hzero, zero_add]
+      rw [hτn, ite_eq_left rfl, hzero, zero_add]
 
 /-- **Joint measurability.** `(ω, u) ↦ Y (τ(ω) + u) (ω)` is measurable on `Ω × ℝ≥0`, where
 `Y = dpath σ μ b` and `τ = hitLevel Y a`. -/

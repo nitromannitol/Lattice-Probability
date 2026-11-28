@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.LogCutoffEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.LogCutoffEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpatialRadiusEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.ExtendedEnergy
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -172,7 +172,7 @@ theorem incidence_tsum_eq (F : IndexedCells V) (A : Set V) :
   apply tsum_congr
   intro v
   by_cases hv : v ∈ A
-  · simp only [hv, if_true]
+  · simp only [hv, ite_true]
     rw [ENNReal.tsum_mul_right,
       ← ENNReal.ofReal_tsum_of_nonneg (F.graph.c_nonneg v) (F.graph.summable_c v)]
     change ENNReal.ofReal (F.graph.pi v) *
@@ -221,7 +221,7 @@ theorem maskedEnergy_le_localMass (F : IndexedCells V) (f : V → ℝ)
             (sq_nonneg (Metric.diam (F.cell p.1 : Set Plane) -
               Metric.diam (F.cell p.2 : Set Plane)))]
         have hgrad := mul_le_mul_of_nonneg_left hsquare (F.graph.c_nonneg p.1 p.2)
-        simp only [hp, if_true, a, Prod.swap, hv, hw, F.graph.c_symm p.2 p.1]
+        simp only [hp, ite_true, a, Prod.swap, hv, hw, F.graph.c_symm p.2 p.1]
         rw [← ENNReal.ofReal_mul (F.graph.c_nonneg p.1 p.2),
           ← ENNReal.ofReal_mul (F.graph.c_nonneg p.1 p.2),
           ← ENNReal.ofReal_add (mul_nonneg (F.graph.c_nonneg _ _) (sq_nonneg _))
@@ -230,7 +230,7 @@ theorem maskedEnergy_le_localMass (F : IndexedCells V) (f : V → ℝ)
         apply ENNReal.ofReal_le_ofReal
         unfold ReflectedWalk.ConductanceGraph.gradSq
         exact hgrad.trans_eq (by ring)
-    · simp only [hp, if_false]
+    · simp only [hp, ite_false]
       exact zero_le
   calc
     maskedEnergyENN F f S ≤

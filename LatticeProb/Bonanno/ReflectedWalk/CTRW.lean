@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.CTRW at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedWalk.CTRW at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
 import LatticeProb.Bonanno.ReflectedWalk.Theorem16Statement
 import Mathlib.Probability.ProductMeasure
@@ -73,7 +73,7 @@ lemma expMeasure_one_restrict_map_sub {c : ℝ} (hc : 0 ≤ c) :
     rw [← ofReal_cdf, cdf_expMeasure_eq one_pos, one_mul]
   have e : (fun r : ℝ => r - c) ⁻¹' Set.Iic a ∩ Set.Ioi c = Set.Iic (a + c) \ Set.Iic c := by
     ext r
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic, Set.mem_Ioi, Set.mem_diff,
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_Iic, Set.mem_Ioi, Set.mem_sdiff,
       not_le]
     constructor
     · rintro ⟨h1, h2⟩
@@ -81,7 +81,7 @@ lemma expMeasure_one_restrict_map_sub {c : ℝ} (hc : 0 ≤ c) :
     · rintro ⟨h1, h2⟩
       exact ⟨by linarith, h2⟩
   by_cases ha : 0 ≤ a
-  · rw [e, measure_diff (Set.Iic_subset_Iic.mpr (by linarith)) measurableSet_Iic.nullMeasurableSet
+  · rw [e, measure_sdiff (Set.Iic_subset_Iic.mpr (by linarith)) measurableSet_Iic.nullMeasurableSet
       (measure_ne_top _ _), hcdf, hcdf, hcdf, ite_eq_left ha, ite_eq_left (by linarith), ite_eq_left hc]
     have h1 : 0 ≤ 1 - Real.exp (-c) := by
       rw [sub_nonneg]
@@ -91,7 +91,7 @@ lemma expMeasure_one_restrict_map_sub {c : ℝ} (hc : 0 ≤ c) :
     rw [neg_add, Real.exp_add]
     ring
   · have e' : (fun r : ℝ => r - c) ⁻¹' Set.Iic a ∩ Set.Ioi c = ∅ := by
-      rw [e, Set.diff_eq_empty]
+      rw [e, Set.sdiff_eq_empty]
       exact Set.Iic_subset_Iic.mpr (by linarith)
     rw [e', measure_empty, hcdf, ite_eq_right ha, ENNReal.ofReal_zero, mul_zero]
 

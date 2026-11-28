@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Events at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Events at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Radii
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CircuitMeasurable
@@ -57,11 +57,11 @@ theorem distEvent_annDet (m : ℕ) (ξ R : ℝ) : AnnDet (distEvent m ξ R) := b
     congr 1
     funext p
     exact pathCost_congr ξ fun c hc => hgg' c (p.2.2.1 c hc)
-  simp only [distEvent, Set.mem_setOf_eq, this]
+  simp only [distEvent, Set.mem_ofPred_eq, this]
 
 theorem lowCircuit_annDet (m : ℕ) (u : ℝ) : AnnDet (lowCircuit m u) := by
   intro g g' hgg'
-  simp only [lowCircuit, Set.mem_setOf_eq]
+  simp only [lowCircuit, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨p, hp, hpu⟩
     exact ⟨p, hp, fun c hc => by rw [← hgg' c (hp.2.2.1 c hc)]; exact hpu c hc⟩
@@ -77,7 +77,7 @@ theorem highCircuit_measurable (m : ℕ) (u : ℝ) : MeasurableSet (highCircuit 
 theorem lowCircuit_eq_neg (m : ℕ) (u : ℝ) :
     lowCircuit m u = (fun g => -g) ⁻¹' highCircuit m u := by
   ext g
-  simp only [lowCircuit, highCircuit, Set.mem_setOf_eq, Set.mem_preimage, PiLp.neg_apply,
+  simp only [lowCircuit, highCircuit, Set.mem_ofPred_eq, Set.mem_preimage, PiLp.neg_apply,
     neg_le_neg_iff]
 
 theorem lowCircuit_measurable (m : ℕ) (u : ℝ) : MeasurableSet (lowCircuit m u) := by
@@ -177,7 +177,7 @@ theorem around_far_vertex (n : ℕ) (hn : 4 ≤ n) {p : List (DGFFSite n)}
   have hw1 := fst_natAbs_le_latticeRadius (w.1 - z)
   simp only [Prod.fst_sub] at he1 hw1
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have hce := hc e he
   have hcw := hc w hw
   have hpow : ((2 ^ (n - 1) : ℕ) : ℤ) = (2 : ℤ) ^ (n - 1) := by norm_cast

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Geometry.DyadicGridTranslation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Geometry.DyadicGridTranslation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLawUniqueness
 
 /-! # The translation (re-rooting) action on dyadic grids
@@ -297,7 +297,7 @@ theorem square_carrier_translate (D : Grid) (u : Plane) (s : SquareIndex) :
           (square D (s.1, fun j => s.2 j + latticeShift D u s.1 j)).carrier := by
   ext z
   have hzu : ∀ i, ((z + u) i) = z i + u i := fun _ => rfl
-  simp only [Rectangle.carrier, mem_setOf_eq, mem_preimage, hzu,
+  simp only [Rectangle.carrier, mem_ofPred_eq, mem_preimage, hzu,
     square_lower_translate, square_upper_translate]
   constructor
   · intro h i

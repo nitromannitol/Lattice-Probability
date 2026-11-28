@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Main at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipLimit
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Coupling
@@ -67,12 +67,12 @@ theorem soupCirc_lower (hK : G.precision.PosDef) {t : ℝ} (ht : 0 ≤ t) (Pc : 
     exact hnn s
   · rw [Set.indicator_of_notMem (show s ∉ {s : Soup (Excursion W) | ∀ i, s.2 i ∉
       circExcursions Pc} from hs), sub_zero]
-    push_neg at hs
+    push Not at hs
     obtain ⟨i, c, hc, hci⟩ := hs
     have hS : EdgeGraph.SoupCirc Pc s :=
       ⟨c, hc, fun x hx => (EdgeGraph.soupVisitCount_ne_zero_iff s x).mpr
         (by obtain ⟨j, hj⟩ := hci x hx; exact ⟨i, j, hj⟩)⟩
-    rw [if_pos hS, mul_one]
+    rw [ite_eq_left hS, mul_one]
 
 end WiredConductances
 
@@ -108,7 +108,7 @@ theorem subdiv_circuitMass (n M : ℕ) (hM : 2 ≤ M) :
     intro γ
     have hiff : γ ∈ WiredConductances.circExcursions (boxAroundSets n M) ↔
         HasAroundPath n (EdgeGraph.traceSet M γ) := by
-      simp only [WiredConductances.circExcursions, boxAroundSets, Set.mem_setOf_eq,
+      simp only [WiredConductances.circExcursions, boxAroundSets, Set.mem_ofPred_eq,
         Set.mem_image, HasAroundPath, EdgeGraph.mem_traceSet]
       constructor
       · rintro ⟨c, ⟨p, hp, rfl⟩, hc⟩
@@ -120,8 +120,8 @@ theorem subdiv_circuitMass (n M : ℕ) (hM : 2 ≤ M) :
         obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hx
         exact hpS z (List.mem_toFinset.mp hz)
     by_cases h : HasAroundPath n (EdgeGraph.traceSet M γ)
-    · rw [if_pos h, Set.indicator_of_mem (hiff.mpr h)]
-    · rw [if_neg h, Set.indicator_of_notMem (fun h' => h (hiff.mp h'))]
+    · rw [ite_eq_left h, Set.indicator_of_mem (hiff.mpr h)]
+    · rw [ite_eq_right h, Set.indicator_of_notMem (fun h' => h (hiff.mp h'))]
   rw [tsum_congr h1, EdgeGraph.tsum_trace_event (boxEdgeGraph n) M hM (boxEdgeGraph_posDef n)
     (HasAroundPath n) (not_hasAroundPath_empty n), boxEdgeGraph_toWired]
   unfold boxCircuitMass
@@ -130,8 +130,8 @@ theorem subdiv_circuitMass (n M : ℕ) (hM : 2 ≤ M) :
   have hiff : HasAroundPath n γ.visitSet ↔ ExcursionEncircles n γ := by
     simp only [HasAroundPath, ExcursionEncircles, Excursion.Visits, Excursion.mem_visitSet]
   by_cases h : HasAroundPath n γ.visitSet
-  · rw [if_pos h, Set.indicator_of_mem (show γ ∈ {γ | ExcursionEncircles n γ} from hiff.mp h)]
-  · rw [if_neg h, Set.indicator_of_notMem
+  · rw [ite_eq_left h, Set.indicator_of_mem (show γ ∈ {γ | ExcursionEncircles n γ} from hiff.mp h)]
+  · rw [ite_eq_right h, Set.indicator_of_notMem
       (show γ ∉ {γ | ExcursionEncircles n γ} from fun h' => h (hiff.mpr h'))]
 
  
@@ -147,7 +147,7 @@ theorem preimage_boxCircuitEvent (n M : ℕ) (u : ℝ) :
       (· + WiredConductances.constVec u) ⁻¹' EdgeGraph.circEvent (boxAroundSets n M) := by
   ext φ
   simp only [boxCircuitEvent, EdgeGraph.circEvent, boxAroundSets, Set.mem_preimage,
-    Set.mem_setOf_eq, Set.mem_image]
+    Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨p, hp, hpu⟩
     refine ⟨_, ⟨p, hp, rfl⟩, fun x hx => ?_⟩

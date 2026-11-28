@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.CellScaling.MeshMeasurableWalk at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.CellScaling.MeshMeasurableWalk at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.Model
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.GraphMeasurability
@@ -87,8 +87,8 @@ theorem meshGridRawDegree_eq_graph_deg (ε : ℝ) (ω : MatedCRT.Path2)
   have hBfinite : B.Finite := by
     rw [hB]
     exact (G.outDarts x).finite_toSet
-  letI : Fintype B := hBfinite.fintype
-  letI : Fintype A := Fintype.ofEquiv B eAB
+  let : Fintype B := hBfinite.fintype
+  let : Fintype A := Fintype.ofEquiv B eAB
   have hsum : meshGridRawDegree ε ω x = ∑' c : A, (1 : ℝ≥0∞) := by
     unfold meshGridRawDegree
     have hindicator : (fun d : MeshGridDartCode =>
@@ -97,9 +97,9 @@ theorem meshGridRawDegree_eq_graph_deg (ε : ℝ) (ω : MatedCRT.Path2)
       funext d
       by_cases hd : d ∈ A
       · have hactive : meshGridDartActiveAt ε ω x d := by simpa [A] using hd
-        rw [if_pos hactive, Set.indicator_of_mem hd]
+        rw [ite_eq_left hactive, Set.indicator_of_mem hd]
       · have hactive : ¬ meshGridDartActiveAt ε ω x d := by simpa [A] using hd
-        rw [if_neg hactive, Set.indicator_of_notMem hd]
+        rw [ite_eq_right hactive, Set.indicator_of_notMem hd]
     rw [hindicator, ← tsum_subtype A (fun _ => (1 : ℝ≥0∞))]
   calc
     meshGridRawDegree ε ω x = ∑' c : A, (1 : ℝ≥0∞) := hsum

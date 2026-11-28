@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipBox
 
  
@@ -185,12 +185,12 @@ theorem etaBox_small (n : ℕ) {u : ℝ} (hu : 0 < u) {ε : ℝ} (hε : 0 < ε) 
       intro j hj
       simp only [Finset.mem_Ico] at hj
       unfold tBdry
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
     · apply Finset.sum_congr rfl
       intro j hj
       simp only [Finset.mem_Ico] at hj
       unfold tBdry
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
   rw [hsplit]
   have h1 := interior_part_le ht.le hN1 (t := t)
   have h2 := near_part_le ht hN1

@@ -44,14 +44,14 @@ theorem mark_eventually_eq {u a : Plane} {P : Piece} (hu : Plane.IsDirection u)
     filter_upwards [he] with q hq
     have hqa : ¬ Crosses u P q := fun h => (not_le_of_gt hq) h.1
     have haa : ¬ Crosses u P a := fun h => (not_le_of_gt hlo) h.1
-    rw [mark, mark, if_neg hqa, if_neg haa]
+    rw [mark, mark, ite_eq_right hqa, ite_eq_right haa]
   by_cases hhi : max (hgt u P.1) (hgt u P.2) < hgt u a
   · have he := continuousAt_const.eventually_lt
       (continuous_hgt_right u).continuousAt hhi
     filter_upwards [he] with q hq
     have hqa : ¬ Crosses u P q := fun h => (not_lt_of_ge hq.le) h.2.1
     have haa : ¬ Crosses u P a := fun h => (not_lt_of_ge hhi.le) h.2.1
-    rw [mark, mark, if_neg hqa, if_neg haa]
+    rw [mark, mark, ite_eq_right hqa, ite_eq_right haa]
   have hlo' : min (hgt u P.1) (hgt u P.2) < hgt u a :=
     lt_of_le_of_ne (not_lt.mp hlo) hmin.symm
   have hhi' : hgt u a < max (hgt u P.1) (hgt u P.2) :=
@@ -69,13 +69,13 @@ theorem mark_eventually_eq {u a : Plane} {P : Piece} (hu : Plane.IsDirection u)
   · have hef := (continuous_fwd_right u).continuousAt.eventually_lt
       (continuous_fwd_meet u P.1 P.2).continuousAt hf
     filter_upwards [helo, hehi, hef] with q hqlo hqhi hqf
-    rw [mark, mark, if_pos ⟨hqlo.le, hqhi, hqf⟩, if_pos ⟨hlo'.le, hhi', hf⟩]
+    rw [mark, mark, ite_eq_left ⟨hqlo.le, hqhi, hqf⟩, ite_eq_left ⟨hlo'.le, hhi', hf⟩]
   · have hef := (continuous_fwd_meet u P.1 P.2).continuousAt.eventually_lt
       (continuous_fwd_right u).continuousAt hf
     filter_upwards [hef] with q hqf
     have hqa : ¬ Crosses u P q := fun h => (not_lt_of_ge hqf.le) h.2.2
     have haa : ¬ Crosses u P a := fun h => (not_lt_of_ge hf.le) h.2.2
-    rw [mark, mark, if_neg hqa, if_neg haa]
+    rw [mark, mark, ite_eq_right hqa, ite_eq_right haa]
 
 /-- Finite edge parity is locally constant off the trace and every endpoint
 height, even when the edge list is open. -/
@@ -101,7 +101,7 @@ with the same forward coordinate as its endpoint. -/
 theorem mark_incident_backward_eq_zero {u a b q : Plane}
     (hab : hgt u a ≠ hgt u b) (hb : fwd u b < fwd u a)
     (hq : fwd u q = fwd u a) : mark u (a, b) q = 0 := by
-  apply if_neg
+  apply ite_eq_right
   rintro ⟨hlo, hhi, hf⟩
   have hm := meet_mem_seg hab hlo hhi.le
   change meet u a b (hgt u q) ∈ segment ℝ a b at hm
@@ -137,7 +137,7 @@ theorem mark_incident_forward_sum {u a c : Plane} (hu : Plane.IsDirection u)
       rintro ⟨_, h, _⟩
       rw [max_eq_left hca.le, hgt_across hu] at h
       exact (not_lt_of_ge (le_add_of_nonneg_right ht.le)) h
-    rw [mark, mark, if_pos hminus, if_neg hplus, add_zero]
+    rw [mark, mark, ite_eq_left hminus, ite_eq_right hplus, add_zero]
   · have hac' : hgt u a < hgt u c := sub_pos.mp hd
     rw [abs_of_pos hd] at htc
     have hplus : Crosses u (a, c) (a + t • Plane.perp u) := by
@@ -152,7 +152,7 @@ theorem mark_incident_forward_sum {u a c : Plane} (hu : Plane.IsDirection u)
       rintro ⟨h, _, _⟩
       rw [min_eq_left hac'.le, hgt_across hu] at h
       exact (not_le_of_gt (add_lt_of_neg_right _ (neg_neg_of_pos ht))) h
-    rw [mark, mark, if_neg hminus, if_pos hplus, zero_add]
+    rw [mark, mark, ite_eq_right hminus, ite_eq_left hplus, zero_add]
 
 /-- **Finite endpoint parity jump.** At an isolated endpoint with one
 backward and one forward incident edge, sufficiently small opposite transverse

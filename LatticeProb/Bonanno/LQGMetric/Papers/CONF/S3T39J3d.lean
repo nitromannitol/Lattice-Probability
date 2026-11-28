@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J3d at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J3d at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J3c
 
 set_option autoImplicit false
@@ -150,7 +150,7 @@ theorem t39j_arcL_cover {Γ : Set ℂ} (hΓ : JordanMap.IsJordanCurve Γ) {L m :
     have hfirst : t39jFirst (Nat.find hex) Γ := fun i' hi' hv' he =>
       Nat.find_min hex hi' ⟨lt_trans hi' hj₀L, hv', he.trans hj₀x⟩
     refine ⟨Nat.find hex, lt_of_lt_of_le hj₀L hLm, ?_⟩
-    unfold t39jArcL; rw [if_pos ⟨hj₀L, hj₀v, hfirst⟩]; exact hj₀x.symm
+    unfold t39jArcL; rw [ite_eq_left ⟨hj₀L, hj₀v, hfirst⟩]; exact hj₀x.symm
   · have hxF : x ∈ Γ \ t39jCut L Γ := ⟨hx, hxP⟩
     obtain ⟨j, hjf, hjC⟩ := t39j_label_in_comp hΓ L hxF
     obtain ⟨i, him, hif, hrc⟩ := hQ j hjf
@@ -173,7 +173,7 @@ theorem t39j_arcL_cover {Γ : Set ℂ} (hΓ : JordanMap.IsJordanCurve Γ) {L m :
       exact hi₀C
     refine ⟨Nat.find hex, hi₀m, ?_⟩
     unfold t39jArcL
-    rw [if_neg hnS1, if_pos hnew, t39j_class_eq hΓ L (t39j_free_mem hΓ hi₀f)]
+    rw [ite_eq_right hnS1, ite_eq_left hnew, t39j_class_eq hΓ L (t39j_free_mem hΓ hi₀f)]
     exact hi₀C
 
 /-- a valid label outside a closed set missing a point of `Γ` -/

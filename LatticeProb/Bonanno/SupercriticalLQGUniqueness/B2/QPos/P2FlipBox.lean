@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipBox at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipBox at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipReal
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2BoxGraph
@@ -44,7 +44,7 @@ theorem boxHalfCond_ge (h : BoxHE n) : dgffConductance / 2 ≤ boxHalfCond n h :
 
 theorem boxHalfCond_of_none {h : BoxHE n} (hh : boxNbr n h.1 h.2 = none) :
     boxHalfCond n h = dgffConductance := by
-  unfold boxHalfCond; rw [if_pos hh]
+  unfold boxHalfCond; rw [ite_eq_left hh]
 
  
 def tInt (M t : ℝ) : ℝ := 4 * M * dgffConductance * t / ((M / 4) ^ 2 * Real.sqrt (M / 4))
@@ -219,43 +219,43 @@ theorem posAvg_le (M : ℕ) (hM : 2 ≤ M) {u : ℝ} (hu : 0 < u) (J : ℕ) (h :
     have := flip_inl_le M hM hu h h.1
     have h1 : ¬ (1 ≤ 0 ∧ 0 < M ∧ boxNbr n h.1 h.2 = none) := by omega
     have h2 : ¬ (0 = M ∧ boxNbr n h.1 h.2 = none) := by omega
-    rw [if_neg h1, if_neg h2]
+    rw [ite_eq_right h1, ite_eq_right h2]
     linarith
   by_cases hqM : q < M
   · rw [(boxEdgeGraph n).subPos_of_lt M h hq0 hqM]
     have h2 : ¬ (q = M ∧ boxNbr n h.1 h.2 = none) := by omega
-    rw [if_neg h2, add_zero]
+    rw [ite_eq_right h2, add_zero]
     change flipBound _ _ ≤ _
     cases hb : boxNbr n h.1 h.2 with
     | some w =>
       have := flip_inr_interior_le M hM hu h ⟨q - 1, by omega⟩ hb
       have h1 : ¬ (1 ≤ q ∧ q < M ∧ (some w : Option (DGFFSite n)) = none) := by simp
-      rw [if_neg h1]
+      rw [ite_eq_right h1]
       linarith
     | none =>
       have := flip_inr_boundary_le M hM hu J h ⟨q - 1, by omega⟩ hb
       have hqq : M - ((q - 1) + 1) = M - q := by omega
       simp only [hqq] at this
       have h1 : 1 ≤ q ∧ q < M ∧ (none : Option (DGFFSite n)) = none := ⟨by omega, hqM, rfl⟩
-      rw [if_pos h1]
+      rw [ite_eq_left h1]
       linarith
   · have hqe : M = q := by omega
     subst hqe
     rw [(boxEdgeGraph n).subPos_M M h (by omega),
       show (boxEdgeGraph n).head h = boxNbr n h.1 h.2 from rfl]
     have h1 : ¬ (1 ≤ M ∧ M < M ∧ boxNbr n h.1 h.2 = none) := by omega
-    rw [if_neg h1, add_zero]
+    rw [ite_eq_right h1, add_zero]
     cases hb : boxNbr n h.1 h.2 with
     | some w =>
       change flipBound _ _ ≤ _
       have := flip_inl_le M hM hu h w
       have h2 : ¬ (M = M ∧ (some w : Option (DGFFSite n)) = none) := by simp
-      rw [if_neg h2]
+      rw [ite_eq_right h2]
       linarith
     | none =>
       change Real.exp _ ≤ _
       have h2 : (M = M ∧ (none : Option (DGFFSite n)) = none) := ⟨rfl, rfl⟩
-      rw [if_pos h2, boxHalfCond_of_none n hb]
+      rw [ite_eq_left h2, boxHalfCond_of_none n hb]
       linarith
 
 end SupercriticalLQGUniqueness.B2.QPos

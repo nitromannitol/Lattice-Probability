@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournExitLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SojournExitLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnConditional
 
 /-!
@@ -167,12 +167,12 @@ theorem ae_exit_vertex_of_stopEvent :
     rw [ENNReal.tsum_mul_left, tsum_ofReal_exit_eq_one G hG x, mul_one]
   have hdiff : PF.P z (stopEvent PF.X τ x \ ⋃ v, stopEvent PF.X τ x ∩
       stopEvent PF.X (hitAfter PF.X {s : Option V | s ≠ some x} τ) v) = 0 := by
-    rw [measure_diff (iUnion_subset fun v => inter_subset_left)
+    rw [measure_sdiff (iUnion_subset fun v => inter_subset_left)
       (NullMeasurableSet.iUnion hEvnull) (measure_ne_top _ _), hunion, tsub_self]
   have hae : ∀ᵐ ω ∂PF.P z, ω ∉ stopEvent PF.X τ x \ ⋃ v, stopEvent PF.X τ x ∩
       stopEvent PF.X (hitAfter PF.X {s : Option V | s ≠ some x} τ) v := by
     rw [ae_iff]
-    simpa only [not_not, setOf_mem_eq] using hdiff
+    simpa only [not_not, ofPred_mem_eq] using hdiff
   filter_upwards [hae] with ω hω hE
   have hmem : ω ∈ ⋃ v, stopEvent PF.X τ x ∩
       stopEvent PF.X (hitAfter PF.X {s : Option V | s ≠ some x} τ) v := by
@@ -191,9 +191,9 @@ theorem map_exitTriple_eq :
   have hR : RightContinuousAtInfty (PF.P z) PF.X := (h z).2.2.2.1
   have hρm := aemeasurable_exitTime h z x hτm
   have hLm := aemeasurable_holding h z x hτm
-  haveI : IsProbabilityMeasure ((expMeasure (w x)).map toWithTop) :=
+  have : IsProbabilityMeasure ((expMeasure (w x)).map toWithTop) :=
     ⟨map_toWithTop_expMeasure_univ h x⟩
-  haveI : IsFiniteMeasure (exitKernel G x) := isFiniteMeasure_exitKernel G hG x
+  have : IsFiniteMeasure (exitKernel G x) := isFiniteMeasure_exitKernel G hG x
   have hΦ : AEMeasurable (exitTriple PF.X x τ) ((PF.P z).restrict (stopEvent PF.X τ x)) :=
     (aemeasurable_exitTriple h z x hτm).restrict
   have hτμ : AEMeasurable τ ((PF.P z).restrict (stopEvent PF.X τ x)) := hτm.restrict
@@ -276,9 +276,9 @@ theorem lintegral_exitTriple (g : WithTop ℝ≥0 × (WithTop ℝ≥0 × Option 
     (∫⁻ ω in stopEvent PF.X τ x, g (exitTriple PF.X x τ ω) ∂PF.P z) =
       ∫⁻ ω in stopEvent PF.X τ x, ∫⁻ l, ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) *
         g (τ ω, (l, some v)) ∂(expMeasure (w x)).map toWithTop ∂PF.P z := by
-  haveI : IsProbabilityMeasure ((expMeasure (w x)).map toWithTop) :=
+  have : IsProbabilityMeasure ((expMeasure (w x)).map toWithTop) :=
     ⟨map_toWithTop_expMeasure_univ h x⟩
-  haveI : IsFiniteMeasure (exitKernel G x) := isFiniteMeasure_exitKernel G hG x
+  have : IsFiniteMeasure (exitKernel G x) := isFiniteMeasure_exitKernel G hG x
   have hΦ : AEMeasurable (exitTriple PF.X x τ) ((PF.P z).restrict (stopEvent PF.X τ x)) :=
     (aemeasurable_exitTriple h z x hτm).restrict
   have hτμ : AEMeasurable τ ((PF.P z).restrict (stopEvent PF.X τ x)) := hτm.restrict

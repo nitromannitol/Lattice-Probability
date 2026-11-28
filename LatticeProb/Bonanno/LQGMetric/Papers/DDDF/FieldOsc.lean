@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.FieldOsc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.FieldOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldGrad
 import Mathlib.Analysis.Complex.OperatorNorm
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -185,7 +185,7 @@ theorem prop3_tail : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
         continuous_norm.comp ((hYc ω).continuous_fderiv (by norm_num))
       obtain ⟨zs, hzs, hmax⟩ := (isCompact_ferniqueBox 0 1).exists_isMaxOn
         ⟨0, mem_ferniqueBox_self zero_le_one⟩ hcont.continuousOn
-      haveI : Nonempty (ferniqueBox (0 : ℂ) 1) := ⟨⟨0, mem_ferniqueBox_self zero_le_one⟩⟩
+      have : Nonempty (ferniqueBox (0 : ℂ) 1) := ⟨⟨0, mem_ferniqueBox_self zero_le_one⟩⟩
       have hle : (⨆ z : ferniqueBox 0 1, ‖fderiv ℝ (fun x => Y x ω) z‖) ≤
           ‖fderiv ℝ (fun x => Y x ω) zs‖ := ciSup_le fun z => hmax z.2
       have hn : ‖fderiv ℝ (fun x => Y x ω) zs‖ ≤ |G 0 zs ω| + |G 1 zs ω| := by

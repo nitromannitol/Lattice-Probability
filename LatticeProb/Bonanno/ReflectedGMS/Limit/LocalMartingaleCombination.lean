@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalMartingaleCombination at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.LocalMartingaleCombination at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CommonSquareLocalizer
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedAdaptedness
 
@@ -60,7 +60,7 @@ theorem indicator_stoppedProcess_min_eq
   have hmin : (fun ω => min (τ ω) (σ ω)) = fun ω => min (σ ω) (τ ω) :=
     funext fun ω => min_comm _ _
   rw [hmin]
-  simp only [Set.indicator, Set.mem_setOf_eq, lt_min_iff]
+  simp only [Set.indicator, Set.mem_ofPred_eq, lt_min_iff]
   split_ifs <;> simp_all
 
 /-! ## Stopping a localized martingale at a further stopping time -/
@@ -135,7 +135,7 @@ theorem stoppedProcess_indicator_add
       stoppedProcess (fun t => {ω | ⊥ < ρ ω}.indicator (M t)) ρ +
         stoppedProcess (fun t => {ω | ⊥ < ρ ω}.indicator (N t)) ρ := by
   funext t ω
-  simp only [stoppedProcess, Pi.add_apply, Set.indicator, Set.mem_setOf_eq]
+  simp only [stoppedProcess, Pi.add_apply, Set.indicator, Set.mem_ofPred_eq]
   split_ifs <;> simp
 
 /-- The exact localization of a scalar multiple is the scalar multiple of the exact
@@ -145,7 +145,7 @@ theorem stoppedProcess_indicator_const_mul
     stoppedProcess (fun t => {ω | ⊥ < ρ ω}.indicator (fun ω => c * M t ω)) ρ =
       c • stoppedProcess (fun t => {ω | ⊥ < ρ ω}.indicator (M t)) ρ := by
   funext t ω
-  simp only [stoppedProcess, Pi.smul_apply, smul_eq_mul, Set.indicator, Set.mem_setOf_eq]
+  simp only [stoppedProcess, Pi.smul_apply, smul_eq_mul, Set.indicator, Set.mem_ofPred_eq]
   split_ifs <;> simp
 
 /-- **The sum of two local martingales is a local martingale**, localized by the

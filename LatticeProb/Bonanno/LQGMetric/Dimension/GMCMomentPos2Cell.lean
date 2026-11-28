@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2Cell at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2Cell at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2GFF
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqTRL
 
@@ -64,7 +64,7 @@ lemma cellMap_im (j : ℕ) (i : ℕ × ℕ) (t : ℂ) :
   rw [← mul_assoc, inv_pow, mul_inv_cancel₀ (by positivity), one_mul]
 
 lemma cellMap_mem_cell_iff (j : ℕ) (i : ℕ × ℕ) (t : ℂ) : cellMap j i t ∈ cell j i ↔ t ∈ cell0 := by
-  simp only [cell, cell0, mem_setOf_eq, cellMap_re, cellMap_im]
+  simp only [cell, cell0, mem_ofPred_eq, cellMap_re, cellMap_im]
   constructor <;> rintro ⟨a, b, c, d⟩ <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 lemma measurable_cellMap (j : ℕ) (i : ℕ × ℕ) : Measurable (cellMap j i) := by

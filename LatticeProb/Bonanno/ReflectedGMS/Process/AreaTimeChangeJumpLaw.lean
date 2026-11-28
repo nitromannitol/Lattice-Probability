@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaTimeChangeJumpLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaTimeChangeJumpLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClocks
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockContinuity
 
@@ -131,7 +131,7 @@ theorem inverseAreaClock_eq_symm (F : IndexedCells V) (m : V → ℝ)
     inverseAreaClock F m PF ω t = e.symm t := by
   have hset : {s : ℝ≥0 | (t : ℝ≥0∞) ≤ areaClock F m PF s ω} = Ici (e.symm t) := by
     ext s
-    rw [Set.mem_setOf_eq, ← he s, ENNReal.coe_le_coe, Set.mem_Ici]
+    rw [Set.mem_ofPred_eq, ← he s, ENNReal.coe_le_coe, Set.mem_Ici]
     constructor
     · intro hst
       have hmono := e.symm.monotone hst

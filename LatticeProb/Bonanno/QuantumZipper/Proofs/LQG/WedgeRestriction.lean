@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeRestriction at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.WedgeRestriction at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeToolkit
 
 /-!
@@ -319,8 +319,8 @@ theorem map_eq_of_gaussian_vec {ι : Type*} [Fintype ι] {U : ι → Ω → ℝ}
     (hcov : ∀ i j, cov[U i, U j; P] = cov[V i, V j; P']) :
     P.map (fun ω i => U i ω) = P'.map (fun ω i => V i ω) := by
   classical
-  haveI := hU.isGaussian_map
-  haveI := hV.isGaussian_map
+  have := hU.isGaussian_map
+  have := hV.isGaussian_map
   have hmU : Measurable fun ω i => U i ω := measurable_pi_iff.2 hUm
   have hmV : Measurable fun ω i => V i ω := measurable_pi_iff.2 hVm
   have hL0 : ∀ (L : StrongDual ℝ (ι → ℝ)) (x : ι → ℝ),

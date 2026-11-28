@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7Field at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P7Field at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Kernel
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoise
@@ -63,7 +63,7 @@ lemma indicator_cell1_mul {N : ℕ} (hN : 0 < N) (c c' : ℤ) (r : ℝ) :
   by_cases hc : c = c'
   · subst hc
     by_cases hr : r ∈ cell1 N c <;> simp [hr]
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     by_cases hr : r ∈ cell1 N c
     · have hr' : r ∉ cell1 N c' := fun hr' => hc (cell1_eq_of_mem hN hr hr')
       simp [hr, hr']
@@ -99,9 +99,9 @@ theorem integral_prof_mul (N : ℕ) (hN : 0 < N) (s s' : ℝ) (a b : ℤ) :
       intro c' _
       rw [← indicator_cell1_mul hN]; ring
     rw [sum_congr rfl this]
-    simp only [mul_ite, mul_zero, sum_ite_eq, if_pos (show c ∈ sites1 N from ‹_›)]
+    simp only [mul_ite, mul_zero, sum_ite_eq, ite_eq_left (show c ∈ sites1 N from ‹_›)]
   simp_rw [hprod]
-  rw [integral_finset_sum _ fun c _ => integrable_indicator_cell1 N c _]
+  rw [integral_finsetSum _ fun c _ => integrable_indicator_cell1 N c _]
   simp_rw [integral_const_mul]
   rw [sum_congr rfl fun c _ => by
     rw [integral_indicator_one (measurableSet_cell1 N c), volume_cell1 hN]]
@@ -151,8 +151,8 @@ lemma cell1_subset {N : ℕ} (hN : 0 < N) {c : ℤ} (hc : c ∈ sites1 N) :
   have h2 : (c : ℝ) ≤ (N : ℤ) - 1 := by exact_mod_cast hc.2
   push_cast at h1 h2
   constructor
-  · by_contra h; push_neg at h; nlinarith
-  · by_contra h; push_neg at h; nlinarith
+  · by_contra h; push Not at h; nlinarith
+  · by_contra h; push Not at h; nlinarith
 
 lemma abs_prof_le (N : ℕ) (hN : 0 < N) {s : ℝ} (hs : 0 ≤ s) (a : ℤ) (r : ℝ) :
     |prof N s a r| ≤ (2 * N - 1 : ℝ) ^ 2 * Real.exp (-s / 2) *
@@ -190,7 +190,7 @@ lemma abs_prof_le (N : ℕ) (hN : 0 < N) {s : ℝ} (hs : 0 ≤ s) (a : ℤ) (r :
 
 lemma continuous_qker (N : ℕ) (a c : ℤ) : Continuous (fun s => qker N s a c) := by
   unfold qker
-  exact continuous_const.mul (continuous_finset_sum _ fun k _ =>
+  exact continuous_const.mul (continuous_finsetSum _ fun k _ =>
     ((Real.continuous_exp.comp (continuous_id.neg.mul continuous_const)).mul
       continuous_const).mul continuous_const)
 
@@ -349,7 +349,7 @@ lemma integral_fKer_mul_slice (n : ℕ) (v u : DGFFSite n) (t : ℝ) :
   unfold fKer
   by_cases ht : 0 < t
   · have hmem : ∀ y : ℂ, ((t, y) : ℝ × ℂ) ∈ {q : ℝ × ℂ | 0 < q.1} := fun _ => ht
-    simp only [Set.indicator_of_mem (hmem _), if_pos ht]
+    simp only [Set.indicator_of_mem (hmem _), ite_eq_left ht]
     have e : ∀ y : ℂ, Real.sqrt π * (prof (Nn n) (t / 2) v.1.1 y.re *
         prof (Nn n) (t / 2) v.1.2 y.im) *
         (Real.sqrt π * (prof (Nn n) (t / 2) u.1.1 y.re * prof (Nn n) (t / 2) u.1.2 y.im)) =
@@ -365,7 +365,7 @@ lemma integral_fKer_mul_slice (n : ℕ) (v u : DGFFSite n) (t : ℝ) :
       (fun r => prof (Nn n) (t / 2) v.1.2 r * prof (Nn n) (t / 2) u.1.2 r),
       integral_prof_mul (Nn n) hN, integral_prof_mul (Nn n) hN, add_halves]
   · have hmem : ∀ y : ℂ, ((t, y) : ℝ × ℂ) ∉ {q : ℝ × ℂ | 0 < q.1} := fun _ => ht
-    simp only [Set.indicator_of_notMem (hmem _), if_neg ht, zero_mul, integral_zero]
+    simp only [Set.indicator_of_notMem (hmem _), ite_eq_right ht, zero_mul, integral_zero]
 
  
 lemma mul_qker_eq (N : ℕ) (hN : 0 < N) (t : ℝ) (a b : ℤ) :
@@ -392,12 +392,12 @@ lemma integral_slice_eq_Gmat (n : ℕ) (v u : DGFFSite n) :
   have hint : ∀ k ∈ modes N, ∀ l ∈ modes N, IntegrableOn
       (fun t => Real.exp (-(mu N k + mu N l) * t)) (Set.Ioi 0) := fun k hk l hl =>
     integrableOn_exp_mul_Ioi (by linarith [mu_pos N hk, mu_pos N hl]) 0
-  rw [integral_finset_sum _ fun k hk => integrable_finset_sum _ fun l hl =>
+  rw [integral_finsetSum _ fun k hk => integrable_finsetSum _ fun l hl =>
     (hint k hk l hl).const_mul _]
   unfold Gmat
   rw [mul_sum]
   refine sum_congr rfl fun k hk => ?_
-  rw [integral_finset_sum _ fun l hl => (hint k hk l hl).const_mul _, mul_sum]
+  rw [integral_finsetSum _ fun l hl => (hint k hk l hl).const_mul _, mul_sum]
   refine sum_congr rfl fun l hl => ?_
   rw [integral_const_mul, integral_exp_mul_Ioi (by linarith [mu_pos N hk, mu_pos N hl])]
   have hpos : 0 < mu N k + mu N l := add_pos (mu_pos N hk) (mu_pos N hl)
@@ -426,8 +426,8 @@ theorem inner_fKerL2 (n : ℕ) (v u : DGFFSite n) :
   refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
   dsimp only
   by_cases ht : 0 < t
-  · rw [if_pos ht, Set.indicator_of_mem (show t ∈ Set.Ioi (0 : ℝ) from ht)]
-  · rw [if_neg ht, Set.indicator_of_notMem (show t ∉ Set.Ioi (0 : ℝ) from ht)]
+  · rw [ite_eq_left ht, Set.indicator_of_mem (show t ∈ Set.Ioi (0 : ℝ) from ht)]
+  · rw [ite_eq_right ht, Set.indicator_of_notMem (show t ∉ Set.Ioi (0 : ℝ) from ht)]
 
  
 
@@ -446,9 +446,9 @@ lemma measurable_dgffVec (n : ℕ) {P : Measure Ω} {W : WNSpace → Ω → ℝ}
  
 theorem map_dgffVec (n : ℕ) {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) : P.map (dgffVec n W) = boxDGFF n := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   have hm := measurable_dgffVec n hW
-  haveI : IsProbabilityMeasure (P.map (dgffVec n W)) := inferInstance
+  have : IsProbabilityMeasure (P.map (dgffVec n W)) := inferInstance
   refine Measure.ext_of_charFun (funext fun x => ?_)
   rw [boxDGFF, WiredConductances.gaussianOfPrecision,
     charFun_multivariateGaussian (box_precision_posDef n).inv.posSemidef]
@@ -486,7 +486,7 @@ def dgffCoupling (n : ℕ) (P : Measure Ω) (W : WNSpace → Ω → ℝ) :
 
 theorem dgffCoupling_isProbability (n : ℕ) {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) : IsProbabilityMeasure (dgffCoupling n P W) := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   unfold dgffCoupling
   infer_instance
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.Lift at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.Lift at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoDegree
 
@@ -181,11 +181,11 @@ theorem continuousOn_glue {f g : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b) (hbc
     ContinuousOn (fun u => if u ≤ b then f u else g u) (Icc a c) := by
   rw [← Icc_union_Icc_eq_Icc hab hbc]
   refine ContinuousOn.union_of_isClosed ?_ ?_ isClosed_Icc isClosed_Icc
-  · exact hf.congr fun u hu => by rw [if_pos hu.2]
+  · exact hf.congr fun u hu => by rw [ite_eq_left hu.2]
   · refine hg.congr fun u hu => ?_
     by_cases h : u ≤ b
-    · rw [if_pos h, le_antisymm h hu.1, hfg]
-    · rw [if_neg h]
+    · rw [ite_eq_left h, le_antisymm h hu.1, hfg]
+    · rw [ite_eq_right h]
 
 /-! ## Positive Jordan lifts: integer periods and positions -/
 

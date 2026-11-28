@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DirectionalNondegeneracy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.DirectionalNondegeneracy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicLawIngredients
@@ -372,7 +372,7 @@ theorem exists_edge_directionalGradient_ne_zero [Countable V] (F : IndexedCells 
     {ξ : Fin 2 → ℝ} (hξ : ξ ≠ 0) :
     ∃ v w : V, 0 < F.graph.c v w ∧ directionalGradient Phi ξ v w ≠ 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hKpos : 0 < ‖directionVector ξ‖ := norm_directionVector_pos hξ
   have hKne : ‖directionVector ξ‖ ≠ 0 := ne_of_gt hKpos
   have hQpos : 0 < ∑ i : Fin 2, ξ i * ξ i := sum_mul_self_pos hξ

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Nested at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Nested at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4HarmonicMax
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFMarkovLaw
 
@@ -84,7 +84,7 @@ theorem tresCLM_apply {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k
     (h : EuclideanSpace ℝ (DGFFSite n)) (c : DGFFSite (n - k)) :
     tresCLM hk h c = resid n (scaleSites n z k) h (shiftSite hk c) := by
   unfold tresCLM resid
-  rw [dif_pos (shiftSite_mem hk c)]
+  rw [dite_eq_left (shiftSite_mem hk c)]
   simp [LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft'_apply,
     boxResidualInnerCLM_apply]
   rfl
@@ -98,8 +98,8 @@ theorem tres_law {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k) :
   have hbase' : IsGaussian (boxDGFF (n - k)) := by
     unfold boxDGFF WiredConductances.gaussianOfPrecision
     infer_instance
-  letI := hbase
-  letI := hbase'
+  let := hbase
+  let := hbase'
   apply IsGaussian.ext
   · simp only [id]
     rw [(tresCLM hk).integral_id_map IsGaussian.integrable_id, boxDGFF_mean, boxDGFF_mean,
@@ -125,7 +125,7 @@ theorem tres_law {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k) :
       have e : ∀ c : DGFFSite (n - k), (fun h : EuclideanSpace ℝ (DGFFSite n) => tresCLM hk h c) =
           fun h => (boxResidualField n (boxInnerOuterEquiv n (scaleSites n z k)) h).1
             ⟨shiftSite hk c, shiftSite_mem hk c⟩ := by
-        intro c; funext h; rw [tresCLM_apply]; unfold resid; rw [dif_pos (shiftSite_mem hk c)]
+        intro c; funext h; rw [tresCLM_apply]; unfold resid; rw [dite_eq_left (shiftSite_mem hk c)]
       rw [e a, e b, boxResidualField_inner_covariance, innerBlock_inv_eq_green]
       congr 1
       have hS : innerSet n (scaleSites n z k) = sqBox z (2 ^ (n - k)) :=
@@ -153,7 +153,7 @@ theorem boxDGFF_map_neg (m : ℕ) : (boxDGFF m).map (fun g => -g) = boxDGFF m :=
   have hbase : IsGaussian (boxDGFF m) := by
     unfold boxDGFF WiredConductances.gaussianOfPrecision
     infer_instance
-  letI := hbase
+  let := hbase
   set L : EuclideanSpace ℝ (DGFFSite m) →L[ℝ] EuclideanSpace ℝ (DGFFSite m) :=
     -(ContinuousLinearMap.id ℝ _)
   have hL : (fun g : EuclideanSpace ℝ (DGFFSite m) => -g) = ⇑L := by
@@ -176,7 +176,7 @@ theorem boxDGFF_map_neg (m : ℕ) : (boxDGFF m).map (fun g => -g) = boxDGFF m :=
       simp [PiLp.inner_apply]
     rw [hcoord a, hcoord b]
     rw [covariance_map_fun (by fun_prop) (by fun_prop) (by fun_prop)]
-    simp only [L, ContinuousLinearMap.neg_apply, ContinuousLinearMap.id_apply, PiLp.neg_apply]
+    simp only [L, neg_apply, ContinuousLinearMap.id_apply, PiLp.neg_apply]
     rw [covariance_fun_neg_left, covariance_fun_neg_right, neg_neg]
   all_goals exact IsGaussian.memLp_two_id
 

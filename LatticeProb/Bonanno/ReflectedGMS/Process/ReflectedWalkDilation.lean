@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ReflectedWalkDilation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ReflectedWalkDilation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.Existence
 
 /-!
@@ -99,12 +99,12 @@ theorem hittingAfter_dilate {Ω β : Type*} (u : ℝ≥0 → Ω → β) (S : Set
       rwa [inv_mul_cancel_left₀ ha.ne']
   simp only [hittingAfter]
   by_cases h : ∃ j : ℝ≥0, 0 ≤ j ∧ u j ω ∈ S
-  · rw [if_pos (hex.2 h), if_pos h, scaleTop_coe]
+  · rw [ite_eq_left (hex.2 h), ite_eq_left h, scaleTop_coe]
     congr 1
     have himg : {i : ℝ≥0 | 0 ≤ i ∧ u (a⁻¹ * i) ω ∈ S}
         = (OrderIso.mulLeft₀ a ha) '' {i : ℝ≥0 | 0 ≤ i ∧ u i ω ∈ S} := by
       ext i
-      simp only [mem_setOf_eq, mem_image, OrderIso.mulLeft₀_apply, zero_le, true_and]
+      simp only [mem_ofPred_eq, mem_image, OrderIso.mulLeft₀_apply, zero_le, true_and]
       constructor
       · intro hi
         exact ⟨a⁻¹ * i, hi, mul_inv_cancel_left₀ ha.ne' i⟩
@@ -114,7 +114,7 @@ theorem hittingAfter_dilate {Ω β : Type*} (u : ℝ≥0 → Ω → β) (S : Set
     · rfl
     · obtain ⟨j, hj⟩ := h
       exact ⟨j, hj⟩
-  · rw [if_neg (mt hex.1 h), if_neg h]
+  · rw [ite_eq_right (mt hex.1 h), ite_eq_right h]
     rfl
 
 /-- Hitting times only see the hit set through the preimage. -/
@@ -128,8 +128,8 @@ theorem hittingAfter_comp_of_iff {Ω β γ : Type*} (X : ℝ≥0 → Ω → β) 
     Set.ext hiff
   simp only [hittingAfter]
   by_cases h1 : ∃ j : ℝ≥0, 0 ≤ j ∧ X j ω ∈ S
-  · rw [if_pos ((exists_congr hiff).2 h1), if_pos h1, hset]
-  · rw [if_neg (mt (exists_congr hiff).1 h1), if_neg h1]
+  · rw [ite_eq_left ((exists_congr hiff).2 h1), ite_eq_left h1, hset]
+  · rw [ite_eq_right (mt (exists_congr hiff).1 h1), ite_eq_right h1]
 
 end Scaling
 
@@ -555,7 +555,7 @@ theorem isReflectedWalk_dilateFamily {G : ConductanceGraph V} {G' : ConductanceG
     show (𝓧.X (a⁻¹ * 0) ω).map σ = some z'
     rw [mul_zero, hω]
     simp
-  · haveI : ∀ x, SigmaFinite (𝓧.law x) := fun x => by
+  · have : ∀ x, SigmaFinite (𝓧.law x) := fun x => by
       unfold ProcessFamily.law
       infer_instance
     rw [hlaw]

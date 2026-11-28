@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicGridLawUniqueness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicGridLawUniqueness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -71,7 +71,7 @@ theorem origin_add_nat (D : Grid) (k : ℤ) (m : ℕ) (i : Fin 2) :
         rw [← add_assoc]
         exact origin_succ D (k + (m : ℤ)) i
       rw [hcast, hstep, ih, Fin.sum_univ_castSucc]
-      simp only [Fin.coe_castSucc, Fin.val_last]
+      simp only [Fin.val_castSucc, Fin.val_last]
       ring
 
 /-- The relative origin recorded by `gridCylinder` at level `k + m`, expressed through the
@@ -133,7 +133,7 @@ theorem measurable_reindex (m n' n : ℕ) (h : m + n' ≤ n) : Measurable (reind
 measurable function of the deeper level-`k` cylinder. -/
 theorem gridCylinder_reindex (k : ℤ) (m n' n : ℕ) (h : m + n' ≤ n) (D : Grid) :
     gridCylinder (k + (m : ℤ)) n' D = reindex m n' n h (gridCylinder k n D) := by
-  simp only [gridCylinder, reindex, Prod.mk.injEq, true_and, Fin.coe_castLE, Fin.coe_natAdd]
+  simp only [gridCylinder, reindex, Prod.mk.injEq, true_and, Fin.val_castLE, Fin.val_natAdd]
   constructor
   · funext i
     exact relOrigin_add_nat D k m i
@@ -187,7 +187,7 @@ theorem origin_eq_neg_rel_mul_side (D : Grid) (k : ℤ) (i : Fin 2) :
 theorem generateFrom_gridCylinderSets :
     (inferInstance : MeasurableSpace Grid) = MeasurableSpace.generateFrom gridCylinderSets := by
   refine le_antisymm ?_ ?_
-  · letI G : MeasurableSpace Grid := MeasurableSpace.generateFrom gridCylinderSets
+  · let G : MeasurableSpace Grid := MeasurableSpace.generateFrom gridCylinderSets
     have hcyl : ∀ (k : ℤ) (n : ℕ), Measurable (gridCylinder k n) :=
       fun k n => measurable_gridCylinder_generateFrom k n
     have hphase : Measurable (fun D : Grid => D.phase) :=

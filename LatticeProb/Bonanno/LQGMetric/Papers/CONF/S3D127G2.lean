@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127G2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127G2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127G1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L5Bridge
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P29Second
@@ -186,7 +186,7 @@ theorem one_sub_bridgeStay_ball_le' {t : ℝ≥0} (ht : t ≠ 0) {v w : ℂ} {r 
   set X := stdBridge t
   have hX : IsPlanarBridge t X P2 := isPlanarBridge_stdBridge ht
   have hY := DZZ.isPlanarBridge_neg hX
-  haveI := hX.gauss.isProbabilityMeasure
+  have := hX.gauss.isProbabilityMeasure
   have hr4 : 0 < r / 4 := by positivity
   set E := bridgeEvent (ball v r) t v w X
   set F : Bool → (ℝ≥0 → Ω2 → ℂ) → Set Ω2 := fun b Z =>
@@ -194,7 +194,7 @@ theorem one_sub_bridgeStay_ball_le' {t : ℝ≥0} (ht : t ≠ 0) {v w : ℂ} {r 
   have hsub : Eᶜ ⊆ (F false X ∪ F true X) ∪ (F false (fun s ω => -X s ω) ∪
       F true (fun s ω => -X s ω)) := by
     intro ω hω
-    simp only [E, bridgeEvent, mem_compl_iff, mem_setOf_eq, not_forall] at hω
+    simp only [E, bridgeEvent, mem_compl_iff, mem_ofPred_eq, not_forall] at hω
     obtain ⟨s, hs, hsB⟩ := hω
     have hst : (s : ℝ) / t ≤ 1 := by
       rw [div_le_one (NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr ht))]; exact_mod_cast hs
@@ -209,7 +209,7 @@ theorem one_sub_bridgeStay_ball_le' {t : ℝ≥0} (ht : t ≠ 0) {v w : ℂ} {r 
         (((s : ℝ) / t : ℝ) : ℂ) * (w - v) + X s ω by ring] at hsB
       linarith
     have hle := Complex.norm_le_abs_re_add_abs_im (X s ω)
-    simp only [F, mem_union, mem_setOf_eq, DZZ.coordProc_false, DZZ.coordProc_true,
+    simp only [F, mem_union, mem_ofPred_eq, DZZ.coordProc_false, DZZ.coordProc_true,
       Complex.neg_re, Complex.neg_im]
     rcases le_total (r / 3) |(X s ω).re| with h | h
     · rcases le_or_gt 0 (X s ω).re with h0 | h0
@@ -301,7 +301,7 @@ theorem integral_heat_sub_killed_mul_survG_le {U : Set ℂ} (hU : IsOpen U) {τ�
           _ ≤ heatKernel τ₁ x y * e1 := mul_le_mul_of_nonneg_left hq hh0
           _ ≤ (ω + e1) * heatKernel τ₁ x y + e2 * heatKernel (2 * τ₁) x y := by
               nlinarith [mul_nonneg hω0 hh0, mul_nonneg he2 hh0']
-      · push_neg at hxy
+      · push Not at hxy
         have htail := heatKernel_le_tail_G ht (by positivity : (0 : ℝ) ≤ ρ / 3) hxy.le
         calc (heatKernel τ₁ x y - killedHeat U τ₁ x y) * survG U τ₂ y
             ≤ heatKernel τ₁ x y * 1 := mul_le_mul hd1 hS1 hS0 hh0

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableSelectedAtIndex at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MeasurableSelectedAtIndex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MeasurableSelectedBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableBlockMinimizer
@@ -116,7 +116,7 @@ theorem ancestor_eq_of_digitWord (D : Grid) (s : SquareIndex) (j : ℕ) :
     ancestor D s j = ancestorOfWord s (wordExtend (digitWord s j D)) j := by
   rw [ancestor_eq_ancestorOfWord]
   refine ancestorOfWord_congr s j fun t ht => ?_
-  simp only [wordExtend, digitWord, dif_pos ht]
+  simp only [wordExtend, digitWord, dite_eq_left ht]
 
 /-- The digit word is a measurable function of the marked configuration, with finitely many
 values, so its level sets partition the parameter space measurably. -/
@@ -126,7 +126,7 @@ theorem measurableSet_digitWord_eq (s : SquareIndex) (j : ℕ) (w : Fin j → Fi
       = ⋂ t : Fin j, ⋂ i : Fin 2,
           (fun p : Env × Grid => p.2.digit (s.1 + (t.val : ℤ)) i) ⁻¹' {w t i} := by
     ext p
-    simp only [mem_setOf_eq, mem_iInter, mem_preimage, mem_singleton_iff, digitWord,
+    simp only [mem_ofPred_eq, mem_iInter, mem_preimage, mem_singleton_iff, digitWord,
       funext_iff]
   rw [hEq]
   refine MeasurableSet.iInter fun t => MeasurableSet.iInter fun i => ?_

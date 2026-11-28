@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.CellFamily.WaypointNet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.CellFamily.WaypointNet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.Interfaces
 
 /-!
@@ -222,7 +222,7 @@ theorem exists_waypoint_polar_annular_net (z : ℂ) {r s₀ : ℝ}
         Complex.exp ((a : ℂ) * Complex.I) := by
       dsimp [a]
       by_cases harg : (y - z).arg < 0
-      · simp only [if_pos harg]
+      · simp only [ite_eq_left harg]
         have hcast : (((y - z).arg + 2 * Real.pi : ℝ) : ℂ) * Complex.I =
             ((y - z).arg : ℂ) * Complex.I + 2 * (Real.pi : ℂ) * Complex.I := by
           push_cast
@@ -234,7 +234,7 @@ theorem exists_waypoint_polar_annular_net (z : ℂ) {r s₀ : ℝ}
           _ = Complex.exp (((y - z).arg : ℝ) * Complex.I + 2 * (Real.pi : ℂ) * Complex.I) :=
             (Complex.exp_add _ _).symm
           _ = Complex.exp ((((y - z).arg + 2 * Real.pi : ℝ) : ℂ) * Complex.I) := by rw [hcast]
-      · simp only [if_neg harg]
+      · simp only [ite_eq_right harg]
     have hnormrepr := Complex.norm_mul_exp_arg_mul_I (y - z)
     rw [harg_repr] at hnormrepr
     have hyrepr : y - z = ((R * r : ℝ) : ℂ) * Complex.exp ((a : ℂ) * Complex.I) := by

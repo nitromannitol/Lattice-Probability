@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ComplexResolvent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ComplexResolvent at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ComplexifiedOperator
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventRange
 
@@ -106,9 +106,9 @@ theorem denseRange_complexOneResolvent (m : V → ℝ) (hm : ∀ v, 0 < m v) :
 theorem complexOneResolvent_spectrum_subset (m : V → ℝ) :
     spectrum ℝ (complexOneResolvent G m) ⊆ Set.Icc (0 : ℝ) 1 := by
   rcases subsingleton_or_nontrivial (ComplexL2 V) with h | h
-  · letI := h
+  · let := h
     simp only [spectrum.of_subsingleton, Set.empty_subset]
-  · letI := h
+  · let := h
     intro x hx
     exact ⟨spectrum_nonneg_of_nonneg (complexOneResolvent_nonneg G m) hx,
       (Real.le_norm_self x).trans

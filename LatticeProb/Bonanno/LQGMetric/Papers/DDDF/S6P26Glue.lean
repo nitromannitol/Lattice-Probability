@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Glue at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Glue at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S1Chain
 
 /-!
@@ -98,7 +98,7 @@ lemma clampB_adj (lo hi : ℤ) {a b : ℤ × ℤ} (h1 : |a.1 - b.1| ≤ 1) (h2 :
   · exact Or.inl h
   · refine Or.inr ⟨?_, e1, e2, e3, e4⟩
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact h (Prod.ext hc.1 hc.2)
 
 namespace SiteCirc

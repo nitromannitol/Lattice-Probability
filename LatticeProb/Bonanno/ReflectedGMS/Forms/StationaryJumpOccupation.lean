@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryJumpOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryJumpOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
@@ -145,7 +145,7 @@ theorem lintegral_stationaryJumpOccupation_reflectedSpeedLaw
     (∫⁻ ω, stationaryJumpOccupation PF G m u t ω
       ∂reflectedSpeedLaw PF m) =
       ENNReal.ofReal ((t : ℝ) * (2 * G.Energy u)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let F : PF.Ω → ℝ → ℝ≥0∞ := fun ω r ↦
     (Icc (0 : ℝ) (t : ℝ)).indicator
       (dyadicVertexCarreDuChamp PF G m u ω) r

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.GoodMarkedSpace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.GoodMarkedSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalConsumerForm
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SimilarityBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.GoodEnvironmentSet
@@ -190,7 +190,7 @@ theorem measurableSet_coveredMarked : MeasurableSet coveredMarked := by
   have heq : (fun ω : goodSet × Grid => ((ω.1.1 : Env), (0 : Plane))) ⁻¹'
       {p : Env × Plane | p.2 ∈ Spatial.envCoveredSet p.1} = coveredMarked := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
     exact (mem_coveredMarked_iff ω).symm
   rwa [heq] at h
 

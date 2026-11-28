@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Meas.Internal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Meas.Internal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Meas.Geod
 import LatticeProb.Bonanno.LQGMetric.Meas.CR
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalLimitC
@@ -206,14 +206,14 @@ theorem chainInf_le_pathLength (D : ContMetric) {V : Set ℂ} (hV : IsOpen V) (z
     by_cases h0 : k = 0
     · subst h0
       have : u 0 = 0 := by simp [u]
-      simp only [c, if_pos rfl, this, Path.extend_zero, dist_self]
+      simp only [c, ite_eq_left rfl, this, Path.extend_zero, dist_self]
       exact hρ0
     · by_cases h1 : k = n + 1
       · subst h1
         have : u (n + 1) = 1 := by rw [hu_eq _ le_rfl]; push_cast; exact div_self (by positivity)
         rw [show c (n + 1) = w by simp [c], this, Path.extend_one, dist_self]
         exact hρ0
-      · simp only [c, if_neg h0, if_neg h1]
+      · simp only [c, ite_eq_right h0, ite_eq_right h1]
         rw [dist_comm]
         exact hm k
   have hγstep : ∀ k, k ≤ n → dist (γ.extend (u k)) (γ.extend (u (k + 1))) < δ / 4 := by
@@ -236,7 +236,7 @@ theorem chainInf_le_pathLength (D : ContMetric) {V : Set ℂ} (hV : IsOpen V) (z
       D.chainStep V (c k) (c (k + 1)) = edist (D.pt (c k)) (D.pt (c (k + 1))) := by
     intro k hk
     unfold chainStep
-    rw [if_pos]
+    rw [ite_eq_left]
     by_contra hcon
     rw [not_lt] at hcon
     have h1 := hδY (u k) (hu_mem k)
@@ -257,8 +257,8 @@ theorem chainInf_le_pathLength (D : ContMetric) {V : Set ℂ} (hV : IsOpen V) (z
     rw [List.map_map]
     refine List.map_congr_left fun k hk => ?_
     have hk' : k < n := List.mem_range.1 hk
-    simp only [Function.comp_apply, c, if_neg (Nat.succ_ne_zero k),
-      if_neg (show k + 1 ≠ n + 1 by omega)]
+    simp only [Function.comp_apply, c, ite_eq_right (Nat.succ_ne_zero k),
+      ite_eq_right (show k + 1 ≠ n + 1 by omega)]
   have hc0 : c 0 = z := by simp [c]
   have hcn : c (n + 1) = w := by simp [c]
   have hlen : ∑ k ∈ Finset.range (n + 1), edist (γ.extend (u k)) (γ.extend (u (k + 1))) ≤

@@ -85,7 +85,7 @@ theorem upper_bound_dim_two :
   obtain ⟨C, hC, h⟩ := rpow_sum_upper_bound 2 (by norm_num) 1 (by norm_num)
   refine ⟨C, hC, fun ε hε => ?_⟩
   have hd := h ε hε
-  rw [if_pos (show (1 : ℝ) < ((2 : ℕ) : ℝ) by norm_num)] at hd
+  rw [ite_eq_left (show (1 : ℝ) < ((2 : ℕ) : ℝ) by norm_num)] at hd
   exact hd
 
 /-- The critical lattice sum in dimension one: for every `R ≥ 2` the sum over the nonzero integer

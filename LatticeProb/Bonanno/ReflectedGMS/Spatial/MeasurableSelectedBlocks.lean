@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.MeasurableSelectedBlocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.MeasurableSelectedBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 
@@ -503,7 +503,7 @@ theorem measurable_blockLevelAt (henv : Measurable R.env) (hgrid : Measurable R.
           (⋃ l : ℤ, {ω : Ω | OriginSelected (decode (R.env ω)) (R.grid ω) m l})ᶜ := by
       ext ω
       simp only [mem_preimage, mem_singleton_iff, mem_union, mem_compl_iff, mem_iUnion,
-        mem_setOf_eq, not_exists]
+        mem_ofPred_eq, not_exists]
       constructor
       · intro hω
         by_cases hex : ∃ l : ℤ, OriginSelected (decode (R.env ω)) (R.grid ω) m l
@@ -511,7 +511,7 @@ theorem measurable_blockLevelAt (henv : Measurable R.env) (hgrid : Measurable R.
           have hspec := originSelected_blockLevel hex
           rwa [show blockLevel (decode (R.env ω)) (R.grid ω) m = k from hω] at hspec
         · refine Or.inr ?_
-          push_neg at hex
+          push Not at hex
           exact hex
       · rintro (h | h)
         · exact hlevel ω k h
@@ -525,7 +525,7 @@ theorem measurable_blockLevelAt (henv : Measurable R.env) (hgrid : Measurable R.
   · have hEq : R.blockLevelAt m ⁻¹' {k}
         = {ω : Ω | OriginSelected (decode (R.env ω)) (R.grid ω) m k} := by
       ext ω
-      simp only [mem_preimage, mem_singleton_iff, mem_setOf_eq]
+      simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq]
       constructor
       · intro hω
         by_cases hex : ∃ l : ℤ, OriginSelected (decode (R.env ω)) (R.grid ω) m l

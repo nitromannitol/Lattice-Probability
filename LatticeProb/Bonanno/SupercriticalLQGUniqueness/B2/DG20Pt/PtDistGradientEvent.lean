@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistGradientEvent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistGradientEvent at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistSquareCover
 
  
@@ -33,7 +33,7 @@ theorem pt_dist_grad_bounded_tail (V : Set ℂ)
   have hC : 0 < C := by dsimp [C]; positivity
   refine ⟨C, σ2, hC, hσ2, ?_⟩
   intro Ω _ P W hW k Y hY hYc t ht
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let bad : ℂ → Set Ω := fun c => {ω | t ≤ ((2 : ℝ) ^ k)⁻¹ *
     ⨆ z : ferniqueBox 0 1,
       ‖fderiv ℝ (fun x => Y (x + c) ω) z‖}

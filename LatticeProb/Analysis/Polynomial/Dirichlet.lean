@@ -73,7 +73,7 @@ theorem ballDirichletOperator_injective {d : ℕ} (hd : 1 ≤ d)
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ)
     (c : Euc d) {r : ℝ} (hr : 0 < r) (m : ℕ) :
     Function.Injective (ballDirichletOperator c r m) := by
-  letI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  let : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   apply LinearMap.ker_eq_bot.mp
   apply LinearMap.ker_eq_bot'.mpr
   intro q hq

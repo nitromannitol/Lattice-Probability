@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppingLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianStoppingLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteStopping
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -31,7 +31,7 @@ lemma map_eq_of_ae_tendsto_of_map_eq {Ω : Type*} [MeasurableSpace Ω]
     {ν : Measure (BrownianPath d)} (heq : ∀ n, P.map (fₙ n) = ν)
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n ↦ fₙ n ω) atTop (𝓝 (f ω))) :
     P.map f = ν := by
-  haveI : IsFiniteMeasure ν := by rw [← heq 0]; infer_instance
+  have : IsFiniteMeasure ν := by rw [← heq 0]; infer_instance
   apply ext_of_forall_integral_eq_of_IsFiniteMeasure
   intro g
   have hint := tendsto_integral_of_dominated_convergence (fun _ : Ω ↦ ‖g‖)

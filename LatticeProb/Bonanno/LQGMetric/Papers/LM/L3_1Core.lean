@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1Core at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1Core at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Prob.BinomialDomination
 import LatticeProb.Bonanno.LQGMetric.Blueprint.LMResults
 
@@ -101,11 +101,11 @@ theorem prob_countOcc_lt_le {μ : Measure Ω} [IsProbabilityMeasure μ] (ℱ : F
       {ω | (Blueprint.countOcc G K ω : ℝ) < β * K} ∪
       {ω | (j : ℝ) ≤ binomDomCount G' K ω ∧ binomDomHits G' E' K ω ≤ α * j} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, Set.mem_union] at hω ⊢
+    simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
     by_cases hc : (Blueprint.countOcc G K ω : ℝ) < β * K
     · exact Or.inl hc
     · right
-      push_neg at hc
+      push Not at hc
       have hcnt : binomDomCount G' K ω = Blueprint.countOcc G K ω := binomDomCount_shift_eq G K ω
       refine ⟨?_, ?_⟩
       · rw [hcnt]; exact_mod_cast Nat.ceil_le.2 (by exact_mod_cast hc)

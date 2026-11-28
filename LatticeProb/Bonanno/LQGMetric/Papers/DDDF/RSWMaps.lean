@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.RSWMaps at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.RSWMaps at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.RSWPath
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Node
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L12
@@ -100,7 +100,7 @@ theorem rsw_geom {a b a' b' : ℝ} (ha : 0 < a) (hab : a < b) (ha' : 0 < a') (hb
     · simp only [S, mem_preimage, hmot1]; exact hAs
     · simp only [S, mem_preimage, hmot1]; exact hBt
   obtain ⟨G, hG⟩ := forces_iter p ha hab hbase
-  letI : Fintype ↥G := hG.1.fintype
+  let : Fintype ↥G := hG.1.fintype
   refine ⟨↥G × (Fin m × Fin m), inferInstance, fun τ => mot τ.1 ⁻¹' K,
     fun τ => mot τ.1 ⁻¹' A τ.2.1, fun τ => mot τ.1 ⁻¹' B τ.2.2,
     fun τ => mot τ.1 ⁻¹' U τ.2.1 τ.2.2, fun τ => F τ.2.1 τ.2.2 ∘ mot τ.1, ?_, ?_, ?_⟩

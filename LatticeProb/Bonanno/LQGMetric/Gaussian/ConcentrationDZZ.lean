@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationDZZ at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationDZZ at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationLip
 
 set_option autoImplicit false
@@ -108,7 +108,7 @@ theorem dzz_lemma21_gram (c : ℝ) (hc : 0 < c) :
   -- `P(d ≤ 0) ≥ c`.
   have hc0 : c ≤ μ.real {z | d z - m ≤ -m} := by
     refine hB.trans (measureReal_mono (fun z hz => ?_))
-    simp only [mem_setOf_eq] at hz ⊢
+    simp only [mem_ofPred_eq] at hz ⊢
     have : d z = 0 := infDist_zero_of_mem hz
     linarith
   -- The lower tail bounds the mean: `m ≤ σ C₀`.
@@ -129,7 +129,7 @@ theorem dzz_lemma21_gram (c : ℝ) (hc : 0 < c) :
   have hu : 0 ≤ lam - max 1 C₀ * σ := by linarith
   have hup := tail_le_of_lipschitz hd (u := lam - m) (by linarith)
   refine (measureReal_mono (fun z hz => ?_)).trans (hup.trans ?_)
-  · simp only [mem_setOf_eq] at hz ⊢
+  · simp only [mem_ofPred_eq] at hz ⊢
     linarith
   · refine exp_le_exp.2 (div_le_div_of_nonneg_right ?_ (by positivity))
     refine neg_le_neg (pow_le_pow_left₀ hu (by linarith) 2)

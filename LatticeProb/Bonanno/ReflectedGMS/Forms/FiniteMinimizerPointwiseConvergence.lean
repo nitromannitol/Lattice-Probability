@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteDirichletEnergyLimit
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.Order.Compact
@@ -242,7 +242,7 @@ theorem tendsto_pointwise_of_levelMinimizers [Countable V] (hA : BoundaryAnchore
     Tendsto (fun n => F n x) atTop (𝓝 (f x)) := by
   by_contra hcon
   rw [Metric.tendsto_atTop] at hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨ε, hε, hfreq⟩ := hcon
   have hfr : ∃ᶠ n in atTop, ε ≤ dist (F n x) (f x) := by
     rw [Filter.frequently_atTop]

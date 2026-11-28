@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CircleContinuity at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CircleContinuity at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Field.Sample
 import LatticeProb.Bonanno.QuantumZipper.GFF.Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMMoments
@@ -489,14 +489,14 @@ theorem exists_continuous_modification (hZ : ∀ z, AEMeasurable (Z z) P) {K : �
     limUnder atTop (fun n => Z (dyadicRoundC n z) ω) else 0, ?_, ?_, ?_⟩
   · intro ω
     by_cases h : ∀ R : ℕ, ∃ N, ∀ j ≥ N, GoodLevel (fun z => Z z ω) R j
-    · simp only [if_pos h]; exact continuousOn_of_good h
-    · simp only [if_neg h]; exact continuousOn_const
+    · simp only [ite_eq_left h]; exact continuousOn_of_good h
+    · simp only [ite_eq_right h]; exact continuousOn_const
   · intro z hz
     filter_upwards [ae_good hZ hK hmom, ae_tendsto_at hZ hK hmom hz] with ω hG ht
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     exact ht.limUnder_eq
   · filter_upwards [ae_good hZ hK hmom] with ω hG z hz
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     obtain ⟨R, hR⟩ := exists_boxR hz
     obtain ⟨N, hN⟩ := hG R
     exact tendsto_of_good (f := fun z => Z z ω) hR hN

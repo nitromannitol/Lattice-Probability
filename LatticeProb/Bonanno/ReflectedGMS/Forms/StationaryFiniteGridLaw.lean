@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryFiniteGridLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryFiniteGridLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedMarkovConditional
 
@@ -75,7 +75,7 @@ private lemma reflectedGridEvent_succ (PF : ProcessFamily V) (δ : ℝ≥0) (n :
       reflectedGridEvent PF δ n v ∩
         {ω | PF.X (((n + 1 : ℕ) : ℝ≥0) * δ) ω = some (v (n + 1))} := by
   ext ω
-  simp only [reflectedGridEvent, mem_setOf_eq, mem_inter_iff, Finset.mem_range]
+  simp only [reflectedGridEvent, mem_ofPred_eq, mem_inter_iff, Finset.mem_range]
   constructor
   · intro h
     exact ⟨fun i hi => h i (by omega), h (n + 1) (by omega)⟩
@@ -193,13 +193,13 @@ theorem reflectedSpeedLaw_reflectedGridEvent_real
     by_cases hz : z = v 0
     · subst z
       simp
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       apply measure_mono_null (t := {ω | PF.X 0 ω ≠ some z})
       · intro ω hω hzero
         apply hz
         have hv := hω 0 (by simp [E, reflectedGridEvent])
         exact Option.some.inj (hzero.symm.trans (by simpa using hv))
-      · simpa only [ae_iff, mem_compl_iff, mem_setOf_eq, not_not] using (h z).1
+      · simpa only [ae_iff, mem_compl_iff, mem_ofPred_eq, not_not] using (h z).1
   have hmass :
       reflectedSpeedLaw PF m E = ENNReal.ofReal (m (v 0)) * PF.P (v 0) E := by
     unfold reflectedSpeedLaw
@@ -208,7 +208,7 @@ theorem reflectedSpeedLaw_reflectedGridEvent_real
     change (∑' z, ENNReal.ofReal (m z) * PF.P z E) = _
     rw [tsum_eq_single (v 0)]
     · intro z hz
-      rw [hstart, if_neg hz]
+      rw [hstart, ite_eq_right hz]
       simp
   rw [measureReal_def, hmass, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (hm (v 0)).le]

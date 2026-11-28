@@ -157,7 +157,7 @@ theorem exists_circle_incident_mark (θ : ℝ) {u b : Plane}
         rintro ⟨_, h | h⟩
         · exact (not_lt_of_ge hleft.le) h.2
         · exact (not_lt_of_ge hup.le) h.1
-      rw [mark, if_neg hmiss, if_neg hcond]
+      rw [mark, ite_eq_right hmiss, ite_eq_right hcond]
     · have hτ : 0 < φ - θ := sub_pos.mpr hright
       have hqlo : hgt u a < hgt u q := sub_pos.mp ((div_pos_iff_of_pos_right hτ).mp hh)
       have hqhi : hgt u q < hgt u b := by
@@ -218,7 +218,7 @@ theorem exists_circle_incident_mark (θ : ℝ) {u b : Plane}
         rintro ⟨_, h | h⟩
         · exact (not_lt_of_ge hdown.le) h.1
         · exact (not_lt_of_ge hright.le) h.2
-      rw [mark, if_neg hmiss, if_neg hcond]
+      rw [mark, ite_eq_right hmiss, ite_eq_right hcond]
 
 /-- **Original-circle endpoint jump (internal).** A finite chain with just
 two incident edges at an original circle endpoint has opposite parity on the
@@ -266,7 +266,7 @@ theorem exists_circle_endpoint_jump_internal (θ : ℝ) {u b c : Plane} {R : Lis
   have hfalse : ∀ φ : ℝ, ¬ (0 < inner ℝ (b - a) a ∧
       ((hgt u a < hgt u b ∧ θ < φ) ∨ (hgt u b < hgt u a ∧ φ < θ))) :=
     fun _ h => (not_lt_of_ge hb.le) h.1
-  rw [if_neg (hfalse _)] at hm hp
+  rw [ite_eq_right (hfalse _)] at hm hp
   have hcm' := hcm (θ - t) (by rw [hmabs]; exact ht2) hminus.ne
   have hcp' := hcm (θ + t) (by rw [hpabs]; exact ht2) hplus.ne'
   have hsum : mark u (a, c) (coordinateEquiv (Real.cos (θ - t), Real.sin (θ - t))) +
@@ -277,16 +277,16 @@ theorem exists_circle_endpoint_jump_internal (θ : ℝ) {u b c : Plane} {R : Lis
         rintro ⟨_, h | h⟩
         · exact (not_lt_of_ge hminus.le) h.2
         · exact (not_lt_of_ge hup.le) h.1
-      rw [if_neg hfm] at hcm'
-      rw [if_pos ⟨hc, Or.inl ⟨hup, hplus⟩⟩] at hcp'
+      rw [ite_eq_right hfm] at hcm'
+      rw [ite_eq_left ⟨hc, Or.inl ⟨hup, hplus⟩⟩] at hcp'
       rw [hcm', hcp', zero_add]
     · have hfp : ¬ (0 < inner ℝ (c - a) a ∧
           ((hgt u a < hgt u c ∧ θ < θ + t) ∨ (hgt u c < hgt u a ∧ θ + t < θ))) := by
         rintro ⟨_, h | h⟩
         · exact (not_lt_of_ge hdown.le) h.1
         · exact (not_lt_of_ge hplus.le) h.2
-      rw [if_pos ⟨hc, Or.inr ⟨hdown, hminus⟩⟩] at hcm'
-      rw [if_neg hfp] at hcp'
+      rw [ite_eq_left ⟨hc, Or.inr ⟨hdown, hminus⟩⟩] at hcm'
+      rw [ite_eq_right hfp] at hcp'
       rw [hcm', hcp', add_zero]
   have hrm := hrest (θ - t) (by rw [mem_ball, Real.dist_eq, hmabs]; exact ht3)
   have hrp := hrest (θ + t) (by rw [mem_ball, Real.dist_eq, hpabs]; exact ht3)

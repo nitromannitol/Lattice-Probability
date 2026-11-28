@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.ExistHeatCov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.ExistHeatCov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyVar
 import LatticeProb.Bonanno.LQGDimension.LFPP.HeatKernel
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -46,7 +46,7 @@ lemma ae_dist2_pos : ∀ᵐ p : ℂ × ℂ ∂volume, 0 < dist2 p := by
   have h0 : volume ({u} : Set ℂ) = 0 := measure_singleton u
   rw [ae_iff]
   refine measure_mono_null (fun v hv => ?_) h0
-  simp only [mem_setOf_eq, dist2, norm_pos_iff, sub_ne_zero, not_not] at hv
+  simp only [mem_ofPred_eq, dist2, norm_pos_iff, sub_ne_zero, not_not] at hv
   simp [hv]
 
 /-- **Signed Frullani identity.** For integrable `f` on `ℂ × ℂ` with `∫ f = 0` and

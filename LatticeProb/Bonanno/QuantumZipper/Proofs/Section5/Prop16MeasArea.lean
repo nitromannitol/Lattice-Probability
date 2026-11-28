@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Section5.Prop16MeasArea at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Section5.Prop16MeasArea at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.Measurability
@@ -51,7 +51,7 @@ def goodSet (γ : ℝ) (x : α → FieldSample) (U : α → Set ℂ) : Set α :=
 theorem isVagueLimitOn_qAreaMeasureOn {γ : ℝ} {y : FieldSample} {V : Set ℂ}
     (hg : ∃ m, IsVagueLimitOn V (areaApprox γ y) m) :
     IsVagueLimitOn V (areaApprox γ y) (qAreaMeasureOn γ y V) := by
-  unfold qAreaMeasureOn; rw [dif_pos hg]; exact hg.choose_spec
+  unfold qAreaMeasureOn; rw [dite_eq_left hg]; exact hg.choose_spec
 
 /-- Pre-limit integrals with a parameter-dependent integrand are measurable. -/
 theorem measurable_integral_areaApprox_param (γ : ℝ) (k : ℕ) {x : α → FieldSample}

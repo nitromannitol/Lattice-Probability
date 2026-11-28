@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5OneStep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5OneStep at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5OneStepDet
 
  
@@ -57,7 +57,7 @@ theorem distBad_prob (n : ℕ) (z : ℤ × ℤ) (K : ℕ) (hK : 2 ∣ K) (hK0 : 
     exact this
   intro k hk
   unfold scaleEvent
-  rw [dif_pos hk]
+  rw [dite_eq_left hk]
   have hpre : tresCLM (hz k hk) ⁻¹' B k = (tresCLM (hz k hk) ⁻¹' distEvent (n - k) ξ R)ᶜ := rfl
   rw [hpre]
   apply compl_le_ofReal ((tresCLM (hz k hk)).continuous.measurable (distEvent_measurable _ ξ R))

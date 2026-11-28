@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.AttainedCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.AttainedCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.DefsLemmas
 import LatticeProb.Bonanno.LQGMetric.Field.ExistGFF
 
@@ -100,7 +100,7 @@ lemma scaleCount_eq (ε ν : ℝ) (Q : ℕ → Prop) :
   unfold scaleCount scaleSetK
   congr 1
   ext k
-  simp only [mem_setOf_eq, and_assoc]
+  simp only [mem_ofPred_eq, and_assoc]
 
 lemma scaleCount_mono {ε ν : ℝ} (hε : 0 < ε) {Q Q' : ℕ → Prop}
     (h : ∀ k ∈ scaleSetK ε ν, Q k → Q' k) : scaleCount ε ν Q ≤ scaleCount ε ν Q' := by

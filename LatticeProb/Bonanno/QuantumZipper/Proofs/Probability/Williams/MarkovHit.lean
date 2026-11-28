@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.MarkovHit at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.MarkovHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Markov
 
@@ -115,7 +115,7 @@ theorem map_smPath_dpath_of_stopping (hb : GoodBM b P) (σ μ : ℝ) {T : Ω →
     (hT : IsStoppingTime (pastFilt b hb.meas) (fun ω => (T ω : WithTop ℝ≥0))) :
     P.map (fun ω => fun u : ℝ≥0 => dpath σ μ b ω (T ω + u) - dpath σ μ b ω (T ω)) =
       P.map (fun ω => fun t : ℝ≥0 => dpath σ μ b ω t) := by
-  haveI : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
   have hsm : Measurable (StrongMarkov.smPath b T) :=
     StrongMarkov.measurable_smPath hb.cont hb.meas
       (StrongMarkov.measurable_of_isStoppingTime hT)
@@ -160,7 +160,7 @@ theorem strongMarkov_hit_step (hb : GoodBM b P) (σ μ : ℝ) (a : ℝ) (n : ℝ
           A (fun t => dpath σ μ b ω (min t
             (hittingBtwn (fun t ω => dpath σ μ b ω t) {a} 0 n ω))) ∂P)
         * ∫⁻ ω', G (dpath σ μ b ω') ∂P := by
-  haveI : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
   set Y : ℝ≥0 → Ω → ℝ := fun t ω => dpath σ μ b ω t with hY
   set τn : Ω → ℝ≥0 := hittingBtwn Y {a} 0 n with hτn
   set En : Set Ω := {ω | Y (τn ω) ω = a} with hEn
@@ -308,7 +308,7 @@ theorem strongMarkov_hit (hb : GoodBM b P) (σ μ : ℝ) (a : ℝ)
       = (∫⁻ ω in {ω | ∃ t : ℝ≥0, dpath σ μ b ω t = a},
           A (fun t => dpath σ μ b ω (min t (hitLevel (dpath σ μ b ω) a))) ∂P)
         * ∫⁻ ω', G (dpath σ μ b ω') ∂P := by
-  haveI : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
   -- abbreviations: capped hitting times, the events, the two integrands
   set τn : ℕ → Ω → ℝ≥0 :=
     fun n ω => hittingBtwn (fun t ω => dpath σ μ b ω t) {a} 0 (n : ℝ≥0) ω with hτn

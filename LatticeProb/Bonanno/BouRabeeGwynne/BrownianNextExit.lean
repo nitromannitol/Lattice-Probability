@@ -75,7 +75,7 @@ theorem brownianNextExitTime_frozen {d : ℕ} {U : Set (Euc d)} (hU : IsOpen U)
     have hfrozen : brownianNextExitTime U z τ (frozenBrownianPath t ω) =
         (s : ℝ≥0∞) + if η ≤ ((t - s : ℝ≥0) : ℝ≥0∞) then η else ∞ := by
       unfold brownianNextExitTime
-      rw [hτ t ω, if_pos h]
+      rw [hτ t ω, ite_eq_left h]
       change τ ω + continuousExitTime U (z + ω (min s t))
         (shiftedBrownianPath s (frozenBrownianPath t ω)) = _
       rw [hs, min_eq_left hst, shiftedBrownianPath_frozen ω hst,
@@ -87,8 +87,8 @@ theorem brownianNextExitTime_frozen {d : ℕ} {U : Set (Euc d)} (hU : IsOpen U)
     · exact add_top _
   · have hnext : ¬ brownianNextExitTime U z τ ω ≤ (t : ℝ≥0∞) :=
       fun hn ↦ h ((le_brownianNextExitTime U z τ ω).trans hn)
-    rw [if_neg hnext]
-    simp only [brownianNextExitTime, hτ t ω, if_neg h, top_add]
+    rw [ite_eq_right hnext]
+    simp only [brownianNextExitTime, hτ t ω, ite_eq_right h, top_add]
 
 theorem isStoppingTime_brownianNextExitTime {d : ℕ} {U : Set (Euc d)} (hU : IsOpen U)
     (z : Euc d) {τ : BrownianPath d → ℝ≥0∞} (hm : Measurable τ)
@@ -110,7 +110,7 @@ theorem standardBrownianLaw_ae_finiteNextExit {d : ℕ} (hd : 1 ≤ d)
     (hτ : IsStoppingTime (brownianNaturalFiltration d) τ)
     (hfinite : ∀ᵐ ω ∂μ, τ ω ≠ ∞) :
     ∀ᵐ ω ∂μ, brownianNextExitTime U z τ ω ≠ ∞ := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hH := measurable_brownianPosition_stopping hτ z
   have hF := measurable_variable_shiftedBrownianPath
     (ENNReal.measurable_toNNReal.comp hτ.measurable')

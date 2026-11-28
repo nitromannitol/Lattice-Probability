@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegLog at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegLog at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.FrostmanReg
 
 /-!
@@ -116,7 +116,7 @@ theorem integrable_log_norm_frostman [IsFiniteMeasure ν] {R : ℝ}
       rcases eq_or_lt_of_le (norm_nonneg z) with h0 | h0
       · rw [← h0, Real.log_zero]; exact hM0
       · exact (Real.log_le_log h0 hzR).trans (le_max_left _ _)
-    rw [sub_zero, div_one, ← ofReal_norm_eq_enorm, Real.norm_eq_abs]
+    rw [sub_zero, div_one, ← ofReal_norm, Real.norm_eq_abs]
     calc ENNReal.ofReal |Real.log ‖z‖| ≤ ENNReal.ofReal (max (-Real.log ‖z‖) 0 + M) := by
           refine ENNReal.ofReal_le_ofReal ?_
           rcases le_total 0 (Real.log ‖z‖) with h1 | h1

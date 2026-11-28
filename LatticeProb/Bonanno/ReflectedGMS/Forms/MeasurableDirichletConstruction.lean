@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.MeasurableDirichletConstruction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.MeasurableDirichletConstruction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -112,9 +112,9 @@ theorem dirichletMatrix_mulVec_apply (G : ReflectedWalk.ConductanceGraph V) (B :
     rw [dirichletMatrix_apply]
     by_cases hij : i = j
     · subst hij
-      rw [if_pos rfl, if_pos rfl, G.c_self]
+      rw [ite_eq_left rfl, ite_eq_left rfl, G.c_self]
       ring
-    · rw [if_neg hij, if_neg hij]
+    · rw [ite_eq_right hij, ite_eq_right hij]
       ring
   have hsum : ∑ y : V, G.c ↑i y * h y
       = (∑ a ∈ B, G.c ↑i a * h a) + ∑ j : FreeIndex B, G.c ↑i ↑j * h ↑j :=
@@ -126,7 +126,7 @@ theorem dirichletMatrix_mulVec_apply (G : ReflectedWalk.ConductanceGraph V) (B :
   rw [Matrix.mulVec_apply_eq_sum, Finset.sum_congr rfl fun j _ => hterm j,
     Finset.sum_sub_distrib, Finset.sum_ite_eq]
   rw [hexp, hsum]
-  simp only [Finset.mem_univ, if_true]
+  simp only [Finset.mem_univ, ite_true]
   ring
 
 /-! ### Summation by parts on a finite vertex type -/
@@ -176,10 +176,10 @@ noncomputable def freeExtend (B : Finset V) (w : FreeIndex B → ℝ) : V → �
 theorem freeExtend_apply_free (B : Finset V) (w : FreeIndex B → ℝ) (j : FreeIndex B) :
     freeExtend B w ↑j = w j := by
   show (if hx : (↑j : V) ∈ B then (0 : ℝ) else w ⟨↑j, hx⟩) = w j
-  rw [dif_neg j.2]
+  rw [dite_eq_right j.2]
 
 theorem freeExtend_apply_anchor (B : Finset V) (w : FreeIndex B → ℝ) {a : V} (ha : a ∈ B) :
-    freeExtend B w a = 0 := dif_pos ha
+    freeExtend B w a = 0 := dite_eq_left ha
 
 /-- **The free-cut Dirichlet matrix is injective on an anchored graph.** A kernel vector
 extends by zero to a function with zero Dirichlet energy and zero trace on the anchors, and
@@ -272,9 +272,9 @@ theorem eq_anchoredSolution (G : ReflectedWalk.ConductanceGraph V) {B : Finset V
   funext x
   rw [anchoredSolution_apply]
   by_cases hx : x ∈ B
-  · rw [dif_pos hx]
+  · rw [dite_eq_left hx]
     exact htrace x hx
-  · rw [dif_neg hx]
+  · rw [dite_eq_right hx]
     exact congrFun hinv ⟨x, hx⟩
 
 /-- **The explicit solution is the anchored Dirichlet minimizer.** It carries the
@@ -320,9 +320,9 @@ theorem measurable_adjugate_of_entries {n : Type*} [Fintype n] [DecidableEq n]
   intro k l
   simp only [Matrix.updateRow_apply]
   by_cases hk : k = j
-  · simp only [if_pos hk]
+  · simp only [ite_eq_left hk]
     exact measurable_const
-  · simp only [if_neg hk]
+  · simp only [ite_eq_right hk]
     exact hM k l
 
 /-- Entries of the inverse of a matrix with measurable entries are measurable: they are
@@ -351,9 +351,9 @@ theorem measurable_dirichletMatrix_entry {G : Ω → ReflectedWalk.ConductanceGr
     Measurable fun ω => dirichletMatrix (G ω) B i j := by
   simp only [dirichletMatrix_apply]
   by_cases hij : i = j
-  · simp only [if_pos hij]
+  · simp only [ite_eq_left hij]
     exact Finset.measurable_sum _ fun y _ => hG _ y
-  · simp only [if_neg hij]
+  · simp only [ite_eq_right hij]
     exact (hG _ _).neg
 
 /-- The load vector is measurable in the conductance and boundary data. -/
@@ -373,9 +373,9 @@ theorem measurable_anchoredSolution {G : Ω → ReflectedWalk.ConductanceGraph V
     Measurable fun ω => anchoredSolution (G ω) B (u ω) x := by
   simp only [anchoredSolution_apply]
   by_cases hx : x ∈ B
-  · simp only [dif_pos hx]
+  · simp only [dite_eq_left hx]
     exact hu x
-  · simp only [dif_neg hx]
+  · simp only [dite_eq_right hx]
     have hpt : ∀ ω : Ω,
         ((dirichletMatrix (G ω) B)⁻¹ *ᵥ boundaryLoad (G ω) B (u ω)) ⟨x, hx⟩
           = ∑ j : FreeIndex B, (dirichletMatrix (G ω) B)⁻¹ ⟨x, hx⟩ j *

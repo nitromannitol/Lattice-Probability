@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.LocalPatchLineBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.LocalPatchLineBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.VerticalLineVariation
 import LatticeProb.Bonanno.ReflectedGMS.Graph.Restriction
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
@@ -86,19 +86,19 @@ theorem edgeGradAbs_restrictGraph (G : ReflectedWalk.ConductanceGraph V) (f : V 
     (A : Set V) (p : A × A) :
     edgeGradAbs (restrictGraph G A) (fun v => f v.1) p = edgeGradAbs G f (p.1.1, p.2.1) := by
   by_cases h : G.Adj p.1.1 p.2.1
-  · rw [edgeGradAbs, edgeGradAbs, if_pos h, if_pos ((adj_restrictGraph G A p.1 p.2).mpr h)]
-  · rw [edgeGradAbs, edgeGradAbs, if_neg h,
-      if_neg fun hh => h ((adj_restrictGraph G A p.1 p.2).mp hh)]
+  · rw [edgeGradAbs, edgeGradAbs, ite_eq_left h, ite_eq_left ((adj_restrictGraph G A p.1 p.2).mpr h)]
+  · rw [edgeGradAbs, edgeGradAbs, ite_eq_right h,
+      ite_eq_right fun hh => h ((adj_restrictGraph G A p.1 p.2).mp hh)]
 
 theorem reciprocalConductance_restrictGraph (G : ReflectedWalk.ConductanceGraph V)
     (A : Set V) (p : A × A) :
     reciprocalConductance (restrictGraph G A) p = reciprocalConductance G (p.1.1, p.2.1) := by
   by_cases h : G.Adj p.1.1 p.2.1
-  · rw [reciprocalConductance, reciprocalConductance, if_pos h,
-      if_pos ((adj_restrictGraph G A p.1 p.2).mpr h)]
+  · rw [reciprocalConductance, reciprocalConductance, ite_eq_left h,
+      ite_eq_left ((adj_restrictGraph G A p.1 p.2).mpr h)]
     rfl
-  · rw [reciprocalConductance, reciprocalConductance, if_neg h,
-      if_neg fun hh => h ((adj_restrictGraph G A p.1 p.2).mp hh)]
+  · rw [reciprocalConductance, reciprocalConductance, ite_eq_right h,
+      ite_eq_right fun hh => h ((adj_restrictGraph G A p.1 p.2).mp hh)]
 
 /-- The reciprocal-conductance mass of the restricted graph is at most the whole-plane
 one: restriction only deletes edges. -/
@@ -289,15 +289,15 @@ theorem exists_notMem_and_le_of_setLIntegral_lt (W : ℝ → ℝ≥0∞) (hW : M
   have hsubB : {y : ℝ | t < W y} ∩ s ⊆ {y : ℝ | t ≤ W y} ∩ s := by
     rintro y ⟨hy, hys⟩
     refine ⟨?_, hys⟩
-    simp only [Set.mem_setOf_eq] at hy ⊢
+    simp only [Set.mem_ofPred_eq] at hy ⊢
     exact hy.le
   have hBle : t * volume ({y : ℝ | t < W y} ∩ s) ≤ c :=
     le_trans (mul_le_mul' (le_refl t) (measure_mono hsubB)) hmarkov
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : s \ N ⊆ {y : ℝ | t < W y} ∩ s := fun y hy => ⟨hcon y hy.1 hy.2, hy.1⟩
   have hvol : volume s ≤ volume ({y : ℝ | t < W y} ∩ s) := by
-    rw [← measure_diff_null (μ := volume) (s := s) hN]
+    rw [← measure_sdiff_null (μ := volume) (s := s) hN]
     exact measure_mono hsub
   exact absurd (le_trans (mul_le_mul' (le_refl t) hvol) hBle) (not_le.mpr hlt)
 

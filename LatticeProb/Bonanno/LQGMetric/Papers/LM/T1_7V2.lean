@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_7V2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_7V2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_7E1
 
 /-!
@@ -150,7 +150,7 @@ theorem t17v_es (ν : Measure β) [IsProbabilityMeasure ν] {Y : β → ι → E
           (max (Φ (Function.update (Y d) i (Y d' i)) - F d) 0 ^ 2) ∂ν ∂ν :=
         Finset.sum_le_sum fun i _ => hstep i
     _ = _ := by
-        rw [lintegral_finset_sum]
+        rw [lintegral_finsetSum]
         intro i _
         exact (hmeasH i).lintegral_prod_right'
 

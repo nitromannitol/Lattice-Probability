@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Connect at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Connect at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SignKernel
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph
@@ -55,7 +55,7 @@ theorem soupVisitCount_ne_zero_iff (s : Soup (Excursion W)) (x : W) :
 theorem edgeCond_pos_exists (i j : W) (h : 0 < Γ.edgeCond i j) :
     ∃ e, (Γ.tail e = some i ∧ Γ.head e = some j) ∨ (Γ.tail e = some j ∧ Γ.head e = some i) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have : Γ.edgeCond i j = 0 := by
     unfold edgeCond
     apply Finset.sum_eq_zero
@@ -64,20 +64,20 @@ theorem edgeCond_pos_exists (i j : W) (h : 0 < Γ.edgeCond i j) :
     have hA : ind (Γ.tail e) i * ind (Γ.head e) j = 0 := by
       unfold ind
       by_cases ht : Γ.tail e = some i
-      · rw [if_neg (h1 ht)]; ring
-      · rw [if_neg ht]; ring
+      · rw [ite_eq_right (h1 ht)]; ring
+      · rw [ite_eq_right ht]; ring
     have hB : ind (Γ.tail e) j * ind (Γ.head e) i = 0 := by
       unfold ind
       by_cases ht : Γ.tail e = some j
-      · rw [if_neg (h2 ht)]; ring
-      · rw [if_neg ht]; ring
+      · rw [ite_eq_right (h2 ht)]; ring
+      · rw [ite_eq_right ht]; ring
     rw [hA, hB]; ring
   linarith
 
 theorem bdryCond_pos_exists (i : W) (h : 0 < Γ.bdryCond i) :
     ∃ e, (Γ.tail e = some i ∧ Γ.head e = none) ∨ (Γ.tail e = none ∧ Γ.head e = some i) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have : Γ.bdryCond i = 0 := by
     unfold bdryCond
     apply Finset.sum_eq_zero
@@ -86,13 +86,13 @@ theorem bdryCond_pos_exists (i : W) (h : 0 < Γ.bdryCond i) :
     have hA : ind (Γ.tail e) i * (if Γ.head e = none then 1 else 0) = 0 := by
       unfold ind
       by_cases ht : Γ.tail e = some i
-      · rw [if_neg (h1 ht)]; ring
-      · rw [if_neg ht]; ring
+      · rw [ite_eq_right (h1 ht)]; ring
+      · rw [ite_eq_right ht]; ring
     have hB : (if Γ.tail e = none then 1 else 0) * ind (Γ.head e) i = 0 := by
       unfold ind
       by_cases ht : Γ.tail e = none
-      · rw [if_neg (h2 ht)]; ring
-      · rw [if_neg ht]; ring
+      · rw [ite_eq_right (h2 ht)]; ring
+      · rw [ite_eq_right ht]; ring
     rw [hA, hB]; ring
   linarith
 
@@ -115,7 +115,7 @@ theorem excursionWeight_pos_steps (γ : Excursion W) (hγ : 0 < Γ.toWired.excur
       exact absurd hγ (lt_irrefl 0)
     · unfold WiredConductances.killedTransition at h0
       by_contra hle
-      push_neg at hle
+      push Not at hle
       have : Γ.toWired.edge (γ.2 l.castSucc) (γ.2 l.succ) ≤ 0 := hle
       have := div_nonpos_of_nonpos_of_nonneg this (Γ.toWired.totalRate_nonneg (γ.2 l.castSucc))
       linarith
@@ -303,7 +303,7 @@ theorem signAverage_lower (C : ℝ) (hC : 0 < C) {u : ℝ} (hu : 0 ≤ u) (Pc : 
       Γ.disBound u a e else 0) :=
     Finset.sum_nonneg fun e _ => by split_ifs; exact Γ.disBound_nonneg u a e; exact le_rfl
   by_cases hc : SoupCirc Pc s
-  · rw [if_pos hc]
+  · rw [ite_eq_left hc]
     obtain ⟨c, hcPc, hcv⟩ := hc
     set good : (W → Bool) → Prop := fun σ => ∀ x, soupVisitCount s x ≠ 0 → σ x = true
     have hmem : ∀ σ, good σ → signApply σ a ∈ circEvent Pc := by
@@ -317,9 +317,9 @@ theorem signAverage_lower (C : ℝ) (hC : 0 < C) {u : ℝ} (hu : 0 ≤ u) (Pc : 
       apply Finset.sum_le_sum
       intro σ _
       by_cases hσ : good σ
-      · rw [if_pos hσ, Set.indicator_of_mem (hmem σ hσ)]
+      · rw [ite_eq_left hσ, Set.indicator_of_mem (hmem σ hσ)]
         simp
-      · rw [if_neg hσ]
+      · rw [ite_eq_right hσ]
         exact mul_nonneg (hκ0 σ) (Set.indicator_nonneg (fun _ _ => zero_le_one) _)
     have hstep2 : ∑ σ : W → Bool, (if good σ then κ σ else 0) =
         1 - ∑ σ : W → Bool, (if good σ then 0 else κ σ) := by
@@ -333,9 +333,9 @@ theorem signAverage_lower (C : ℝ) (hC : 0 < C) {u : ℝ} (hu : 0 ≤ u) (Pc : 
       apply Finset.sum_le_sum
       intro σ _
       by_cases hσ : good σ
-      · rw [if_pos hσ]
+      · rw [ite_eq_left hσ]
         exact Finset.sum_nonneg fun e _ => by split_ifs <;> first | exact hκ0 σ | exact le_rfl
-      · rw [if_neg hσ]
+      · rw [ite_eq_right hσ]
         simp only [good, not_forall] at hσ
         obtain ⟨x, hx, hσx⟩ := hσ
         have hσx' : σ x = false := by simpa using hσx
@@ -344,7 +344,7 @@ theorem signAverage_lower (C : ℝ) (hC : 0 < C) {u : ℝ} (hu : 0 ≤ u) (Pc : 
             (if sigHat σ (Γ.tail e') ≠ sigHat σ (Γ.head e') then κ σ else 0) else 0) :=
           fun e' _ => by split_ifs <;> first | exact hκ0 σ | exact le_rfl
         refine le_trans ?_ (Finset.single_le_sum hnn (Finset.mem_univ e))
-        rw [if_pos ⟨h1, h2⟩, if_pos h3]
+        rw [ite_eq_left ⟨h1, h2⟩, ite_eq_left h3]
     have hstep4 : ∑ σ : W → Bool, ∑ e, (if VisOrB s (Γ.tail e) ∧ VisOrB s (Γ.head e) then
           (if sigHat σ (Γ.tail e) ≠ sigHat σ (Γ.head e) then κ σ else 0) else 0) ≤
         ∑ e, (if VisOrB s (Γ.tail e) ∧ VisOrB s (Γ.head e) then Γ.disBound u a e else 0) := by
@@ -352,11 +352,11 @@ theorem signAverage_lower (C : ℝ) (hC : 0 < C) {u : ℝ} (hu : 0 ≤ u) (Pc : 
       apply Finset.sum_le_sum
       intro e _
       by_cases hv : VisOrB s (Γ.tail e) ∧ VisOrB s (Γ.head e)
-      · simp only [if_pos hv]
+      · simp only [ite_eq_left hv]
         exact Γ.sum_signKernel_disagree_le_disBound C hC hu a ha e
       · simp [hv]
     linarith
-  · rw [if_neg hc]
+  · rw [ite_eq_right hc]
     linarith
 
 end EdgeGraph

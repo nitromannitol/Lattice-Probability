@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.ConstrainedCov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.ConstrainedCov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.ConstrainedCovEst
 
 /-!
@@ -87,7 +87,7 @@ def Bq (q : Prm) (x : ℝ) : ℝ :=
 lemma continuous_Bq (q : Prm) (hf : Continuous q.f) (hf' : Continuous q.f') :
     Continuous (Bq q) := by
   unfold Bq
-  refine continuous_const.mul (continuous_finset_sum _ fun k _ => continuous_const.mul ?_)
+  refine continuous_const.mul (continuous_finsetSum _ fun k _ => continuous_const.mul ?_)
   refine (continuous_bvec ?_ ?_ ?_ ?_ k).abs
   · exact continuous_affineFn _ _
   · exact (continuous_affineFn _ _).add hf

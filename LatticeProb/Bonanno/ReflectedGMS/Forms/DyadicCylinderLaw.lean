@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicCylinderLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicCylinderLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicFiniteBitLaw
 
 /-! The arbitrary integer level cylinder law of the constructed dyadic grid.
@@ -330,9 +330,9 @@ theorem coordRel_of_nonneg {k : ℤ} (hk : 0 ≤ k) (x y : ℝ) :
 theorem measurable_coordDigitInt (k : ℤ) :
     Measurable fun p : ℝ × ℝ => coordDigitInt p.1 p.2 k := by
   by_cases hk : k < 0
-  · simp only [coordDigitInt, if_pos hk]
+  · simp only [coordDigitInt, ite_eq_left hk]
     exact measurable_bitInt.comp (measurable_const.mul (measurable_fract.comp measurable_fst))
-  · simp only [coordDigitInt, if_neg hk]
+  · simp only [coordDigitInt, ite_eq_right hk]
     exact measurable_bitInt.comp (measurable_const.mul (measurable_fract.comp measurable_snd))
 
 theorem measurable_coordDigitFin (k : ℤ) :
@@ -393,14 +393,14 @@ theorem coordDigitFin_of_nonneg {k : ℤ} (hk : 0 ≤ k) (x y : ℝ) :
   have hk' : ¬ k < 0 := by omega
   have hp : (2 : ℝ) ^ k = (2 : ℝ) ^ k.toNat := by
     rw [← zpow_natCast (2 : ℝ) k.toNat, Int.toNat_of_nonneg hk]
-  simp only [coordDigitFin, coordDigitInt, if_neg hk', hp, bitFin]
+  simp only [coordDigitFin, coordDigitInt, ite_eq_right hk', hp, bitFin]
 
 theorem coordDigitFin_of_neg {k : ℤ} (hk : k < 0) (x y : ℝ) :
     coordDigitFin x y k = bitFin ((2 : ℝ) ^ (-(k + 1)).toNat * Int.fract x) := by
   have hnn : (0 : ℤ) ≤ -(k + 1) := by omega
   have hp : (2 : ℝ) ^ (-(k + 1)) = (2 : ℝ) ^ (-(k + 1)).toNat := by
     rw [← zpow_natCast (2 : ℝ) (-(k + 1)).toNat, Int.toNat_of_nonneg hnn]
-  simp only [coordDigitFin, coordDigitInt, if_pos hk, hp, bitFin]
+  simp only [coordDigitFin, coordDigitInt, ite_eq_left hk, hp, bitFin]
 
 /-! ### Nonnegative levels: gluing the digits below the level -/
 
@@ -441,7 +441,7 @@ theorem coordCylinder_eq_glueSplit {k : ℤ} (hk : 0 ≤ k) (n : ℕ) {x y : ℝ
       have hjnn : ¬ (((j : ℕ) : ℤ) < 0) := by omega
       have hpow : (2 : ℝ) ^ (((j : ℕ) : ℤ)) = (2 : ℝ) ^ (j : ℕ) := zpow_natCast (2 : ℝ) _
       simp only [Function.comp_apply, shiftBits_snd, bitsUpTo, Fin.val_castAdd, bitFin_val,
-        coordDigitInt, if_neg hjnn, hpow, hfy]
+        coordDigitInt, ite_eq_right hjnn, hpow, hfy]
     have hval : digitValue ((shiftBits (k.toNat + n) y).2 ∘ Fin.castAdd n)
         = coordFutureNum x y k := by
       rw [digitValue, coordFutureNum, Finset.sum_congr rfl fun j _ => hterm j]
@@ -577,12 +577,12 @@ theorem negIndex_bijective (t q n : ℕ) (h : t + q = n) :
   have h2 := j2.isLt
   by_cases c1 : (j1 : ℕ) < t
   · by_cases c2 : (j2 : ℕ) < t
-    · simp only [negIndex, dif_pos c1, dif_pos c2, Sum.inl.injEq, Fin.mk.injEq] at hj
+    · simp only [negIndex, dite_eq_left c1, dite_eq_left c2, Sum.inl.injEq, Fin.mk.injEq] at hj
       exact Fin.ext (by omega)
-    · simp [negIndex, dif_pos c1, dif_neg c2] at hj
+    · simp [negIndex, dite_eq_left c1, dite_eq_right c2] at hj
   · by_cases c2 : (j2 : ℕ) < t
-    · simp [negIndex, dif_neg c1, dif_pos c2] at hj
-    · simp only [negIndex, dif_neg c1, dif_neg c2, Sum.inr.injEq, Fin.mk.injEq] at hj
+    · simp [negIndex, dite_eq_right c1, dite_eq_left c2] at hj
+    · simp only [negIndex, dite_eq_right c1, dite_eq_right c2, Sum.inr.injEq, Fin.mk.injEq] at hj
       exact Fin.ext (by omega)
 
 /-- The cylinder data assembled from the two independent digit blocks. -/
@@ -668,7 +668,7 @@ theorem coordCylinder_eq_negAssemble {k : ℤ} {n p t s q : ℕ} (hk : k < 0)
     by_cases hj : (j : ℕ) < t
     · have hkj : k + (j.val : ℤ) < 0 := by omega
       have hidx : negIndex t q n hq j = Sum.inl ⟨t - 1 - (j : ℕ), by omega⟩ := by
-        simp only [negIndex, dif_pos hj]
+        simp only [negIndex, dite_eq_left hj]
       have hexp : (-(k + (j.val : ℤ) + 1)).toNat = (t - 1 - (j : ℕ)) + s := by omega
       have hinner : (2 : ℝ) ^ (t - 1 - (j : ℕ)) * ((2 : ℝ) ^ s * x)
           = (2 : ℝ) ^ ((t - 1 - (j : ℕ)) + s) * x := by
@@ -680,7 +680,7 @@ theorem coordCylinder_eq_negAssemble {k : ℤ} {n p t s q : ℕ} (hk : k < 0)
       have hkj : 0 ≤ k + (j.val : ℤ) := by omega
       have hidx : negIndex t q n hq j
           = Sum.inr ⟨(j : ℕ) - t, by have := j.isLt; omega⟩ := by
-        simp only [negIndex, dif_neg hj]
+        simp only [negIndex, dite_eq_right hj]
       have hexp : (k + (j.val : ℤ)).toNat = (j : ℕ) - t := by omega
       rw [coordDigitFin_of_nonneg hkj, hfy, hidx]
       simp only [Sum.elim_inr, bitsUpTo, hexp]

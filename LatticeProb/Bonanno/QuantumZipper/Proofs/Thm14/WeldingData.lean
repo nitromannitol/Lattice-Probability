@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm14.WeldingData at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Thm14.WeldingData at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm14.Determination
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseFlow
@@ -346,8 +346,8 @@ theorem weldingHom_eqOn_of_weldingData_eq {W W' : ℝ → ℝ} {T T' : ℝ} {F F
     fun q hq => ?_⟩
   have h2 := congrFun (congrArg Prod.snd h) q
   simp only [weldingData] at h2
-  rw [if_pos (show zeroMinus W T ≤ (q : ℝ) ∧ (q : ℝ) ≤ 0 from hq),
-    if_pos (show zeroMinus W' T' ≤ (q : ℝ) ∧ (q : ℝ) ≤ 0 by rw [← h1]; exact hq)] at h2
+  rw [ite_eq_left (show zeroMinus W T ≤ (q : ℝ) ∧ (q : ℝ) ≤ 0 from hq),
+    ite_eq_left (show zeroMinus W' T' ≤ (q : ℝ) ∧ (q : ℝ) ≤ 0 by rw [← h1]; exact hq)] at h2
   exact h2
 
 /-- **Injectivity up to the reverse map (A3).** Equal welding data of two simple reverse hulls,

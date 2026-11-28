@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127G5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127G5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127G2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127C1
 
@@ -116,7 +116,7 @@ theorem killedSurv_step {U : Set ℂ} (hU : IsOpen U) {γ ρ Λ β A B : ℝ} (h
     intro w
     by_cases hw : dist w y ≤ Λ * ρ
     · exact le_add_right (mul_le_mul' le_rfl (hnear w hw))
-    · push_neg at hw
+    · push Not at hw
       refine le_add_left ?_
       calc ENNReal.ofReal (killedHeat U h y w) * killedSurv U (s - h) w
           ≤ ENNReal.ofReal (heatKernel (ρ ^ 2) y w) * ENNReal.ofReal (B * (2 * dist w y) ^ β) :=
@@ -224,7 +224,7 @@ theorem killedSurv_le_rpow_of_step {U : Set ℂ} (hU : IsOpen U) {L γ : ℝ} (h
       intro ρ hr hrL y hy s hs
       by_cases hbig : L * q ^ (n + 1) < ρ
       · exact ih ρ hbig hrL y hy s hs
-      push_neg at hbig
+      push Not at hbig
       have hρ0 : 0 < ρ := lt_of_le_of_lt (by positivity) hr
       have hρq : ρ ≤ L * q := hbig.trans (by
         exact mul_le_mul_of_nonneg_left (pow_le_of_le_one hq0.le hq1.le (by omega)) hL.le)
@@ -246,7 +246,7 @@ theorem killedSurv_le_rpow_of_step {U : Set ℂ} (hU : IsOpen U) {L γ : ℝ} (h
         by_cases hr'L : r' ≤ L
         · refine ih r' hr' hr'L w hw s' ?_
           rw [hs'c]; nlinarith
-        · push_neg at hr'L
+        · push Not at hr'L
           exact htriv r' (lt_of_le_of_lt (by
             rw [div_eq_mul_inv]; exact mul_le_of_le_one_right hL.le (inv_le_one_of_one_le₀ (by linarith))) hr'L) s' hs'pos w
       have hr1 : L * q ^ (n + 1) < (Λ + 1) * ρ := by
@@ -276,7 +276,7 @@ theorem killedSurv_le_rpow_of_step {U : Set ℂ} (hU : IsOpen U) {L γ : ℝ} (h
   by_cases hρL : L < ρ
   · exact htriv ρ (lt_of_le_of_lt (by
       rw [div_eq_mul_inv]; exact mul_le_of_le_one_right hL.le (inv_le_one_of_one_le₀ (by linarith))) hρL) H hH0 y
-  push_neg at hρL
+  push Not at hρL
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hρ hL) hq1
   have hn' : L * q ^ (n + 1) < ρ := by
     have : q ^ (n + 1) ≤ q ^ n := pow_le_pow_of_le_one hq0.le hq1.le (by omega)

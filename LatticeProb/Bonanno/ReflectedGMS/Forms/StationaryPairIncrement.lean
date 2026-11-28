@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupEnergyBound
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CadlagJumpPartitionFatou
@@ -80,11 +80,11 @@ theorem measure_pair_eq_mul (h : IsReflectedWalk G w hmin PF) (z x : V) (t s : �
   have h1 : Set.univ ∩ stopEvent PF.X τ x ∩ futureAt PF.X τ ⁻¹' {γ | γ s = b} =
       {ω | PF.X t ω = some x ∧ PF.X (t + s) ω = b} := by
     ext ω
-    simp only [Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_preimage, Set.mem_setOf_eq,
+    simp only [Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_preimage, Set.mem_ofPred_eq,
       hfut, hstop]
   have h2 : Set.univ ∩ stopEvent PF.X τ x = {ω | PF.X t ω = some x} := by
     ext ω
-    simp only [Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_setOf_eq, hstop]
+    simp only [Set.mem_inter_iff, Set.mem_univ, true_and, Set.mem_ofPred_eq, hstop]
   have h3 : PF.law x {γ | γ s = b} = PF.P x {ω | PF.X s ω = b} := by
     have htraj : Measurable PF.trajectory := measurable_pi_iff.mpr PF.measurable_X
     rw [ProcessFamily.law, Measure.map_apply htraj hB]
@@ -256,7 +256,7 @@ theorem integrable_partitionSquareSum_rawPath (T : ℝ≥0) (n : ℕ) :
     Integrable (fun ω => partitionSquareSum (rawPath PF (unweight m (valueInclusion G m U)) ω) T n)
       (reflectedSpeedLaw PF m) := by
   unfold partitionSquareSum
-  exact integrable_finset_sum _ fun i _ => integrable_sq_sub_rawPath h hG hm hmsum U _ _
+  exact integrable_finsetSum _ fun i _ => integrable_sq_sub_rawPath h hG hm hmsum U _ _
 
 /-- **The expected dyadic partition square sum is at most `2 T 𝓔(U)`**, uniformly in the
 mesh. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L24 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.L24 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L24Psi
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L22
 
@@ -72,7 +72,7 @@ theorem ratio_le_of_variance [IsProbabilityMeasure P] {ξ : ℝ} {Y : ℂ → Ω
   -- `ℓ > 0`
   have hl0 : 0 < l := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have : {ω | L ω ≤ l} = ∅ := eq_empty_of_forall_notMem fun ω (h : L ω ≤ l) =>
       absurd ((hLpos ω).trans_le h) (not_lt.2 hneg)
     rw [this, measure_empty] at hlo

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.LiftGeod at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.LiftGeod at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.Lift
 
 /-!
@@ -70,7 +70,7 @@ theorem cl_not_mem_filledBall_of_frontier (hyd : D.1 (z, y) = t)
     (hy : y ∈ frontier (filledBall D z t)) (hst : s < t) : y ∉ filledBall D z s := by
   have hyc : y ∉ closure (ballM D z s) := fun h' => by
     have := cl_closure_ballM_subset D z s h'
-    simp only [mem_setOf_eq, hyd] at this
+    simp only [mem_ofPred_eq, hyd] at this
     linarith
   have hopen : IsOpen (connectedComponentIn (closure (ballM D z s))ᶜ y) :=
     isClosed_closure.isOpen_compl.connectedComponentIn
@@ -81,7 +81,7 @@ theorem cl_not_mem_filledBall_of_frontier (hyd : D.1 (z, y) = t)
   obtain ⟨p, hp1, hp2⟩ := mem_closure_iff.mp hcl _ hopen hyy
   have hpt : p ∉ closure (ballM D z t) ∧
       ¬ Bornology.IsBounded (connectedComponentIn (closure (ballM D z t))ᶜ p) := by
-    simp only [filledBall, mem_compl_iff, mem_union, mem_setOf_eq, not_or, not_and] at hp2
+    simp only [filledBall, mem_compl_iff, mem_union, mem_ofPred_eq, not_or, not_and] at hp2
     exact ⟨hp2.1, hp2.2 hp2.1⟩
   have heq := connectedComponentIn_eq hp1
   rintro (h' | ⟨_, hb⟩)
@@ -116,7 +116,7 @@ theorem cl_geod_mem_frontier (hP : IsGeodesicL D P L z y) (hs : 0 < s) (hsL : s 
   have hsub : P '' Ioc s L ⊆ (closure (ballM D z s))ᶜ := by
     rintro _ ⟨u, hu, rfl⟩ h'
     have := cl_closure_ballM_subset D z s h'
-    simp only [mem_setOf_eq] at this
+    simp only [mem_ofPred_eq] at this
     rw [cl_geodL_dist hP ⟨hs.le.trans hu.1.le, hu.2⟩] at this
     linarith [hu.1]
   have hconn : IsPreconnected (P '' Ioc s L) :=
@@ -255,9 +255,9 @@ theorem concat_geod (hQ : IsGeodesicL D Q t z w) (hP : IsGeodesicL D P s z x) (h
   refine ⟨ht.trans hts, by simp [ht, hQ.2.1], ?_, fun a ha b hb => ?_⟩
   · by_cases h : s ≤ t
     · have : s = t := le_antisymm h hts
-      simp only [h, if_true]; rw [this, hQ.2.2.1, ← hw, ← this, hP.2.2.1]
-    · simp only [h, if_false, hP.2.2.1]
-  · by_cases hat : a ≤ t <;> by_cases hbt : b ≤ t <;> simp only [hat, hbt, if_true, if_false]
+      simp only [h, ite_true]; rw [this, hQ.2.2.1, ← hw, ← this, hP.2.2.1]
+    · simp only [h, ite_false, hP.2.2.1]
+  · by_cases hat : a ≤ t <;> by_cases hbt : b ≤ t <;> simp only [hat, hbt, ite_true, ite_false]
     · exact hQ.2.2.2 a ⟨ha.1, hat⟩ b ⟨hb.1, hbt⟩
     · rw [key a ⟨ha.1, hat⟩ b ⟨(not_le.1 hbt).le, hb.2⟩, abs_of_nonneg (by linarith)]
     · rw [D.2.symm, key b ⟨hb.1, hbt⟩ a ⟨(not_le.1 hat).le, ha.2⟩, abs_of_nonpos (by linarith)]
@@ -271,8 +271,8 @@ theorem IsAngleLift.glue {z : ℂ} {P Q : ℝ → ℂ} {a b c : ℝ} {α β : �
       (fun r => if r ≤ b then α r else β r) := by
   refine ⟨continuousOn_glue hab hbc hα.1 hβ.1 hαβ, fun r hr => ?_⟩
   by_cases h : r ≤ b
-  · simp only [h, if_true]; exact hα.2 r ⟨hr.1, h⟩
-  · simp only [h, if_false]; exact hβ.2 r ⟨(not_le.1 h).le, hr.2⟩
+  · simp only [h, ite_true]; exact hα.2 r ⟨hr.1, h⟩
+  · simp only [h, ite_false]; exact hβ.2 r ⟨(not_le.1 h).le, hr.2⟩
 
 /-- **S-left-restr** (CONF l. 554) -/
 theorem isLeftmost_restr (hl : IsLeftmostGeod D z s x P) (ht : 0 < t) (hts : t < s) :
@@ -297,8 +297,8 @@ theorem isLeftmost_restr (hl : IsLeftmostGeod D z s x P) (ht : 0 < t) (hts : t <
     have := hleft _ hQ'; simpa using this
   have h't : t' ≤ t := ht'.2.le
   exact hW t' ⟨ht'.1, ht'.2.trans hts⟩ φ θ hφ _ _ hα' hβ'
-    (by simp only [not_le.2 hts, if_false]) u v hu1 (by simp only [h't, if_true]; exact hu2)
-    (by simp only [h't, if_true]; exact hv1) (by simp only [h't, if_true]; exact hv2)
+    (by simp only [not_le.2 hts, ite_false]) u v hu1 (by simp only [h't, ite_true]; exact hu2)
+    (by simp only [h't, ite_true]; exact hv1) (by simp only [h't, ite_true]; exact hv2)
 
 end Det
 

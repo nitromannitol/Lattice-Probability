@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DGLow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DGLow at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Law
 import LatticeProb.Bonanno.LQGMetric.Blueprint.DFGPSInputsDG
@@ -139,7 +139,7 @@ theorem le_ellN_of_prob_lt (hW : IsWhiteNoise P W) {ξ : ℝ} {K : ℕ} {p c : �
     c ≤ ellN ξ W P K (ENNReal.ofReal p) := by
   have := hW.isProbabilityMeasure
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hv := isPhiVersion_phiMN hW (Nat.zero_le K)
   have h1 := prob_le_ellQ (ξ := ξ) (P := P) hv.cont hv.meas (rectAB 1 1)
     (p := ENNReal.ofReal p) (ENNReal.ofReal_pos.2 hp) (ENNReal.ofReal_lt_one.2 hp1)
@@ -201,9 +201,9 @@ theorem prob_lenObs_lt_tendsto_zero (hKU : DGThm1_5KU) {γ : ℝ} (hγ : 0 < γ)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum (fun K => zero_le)
     fun K => (measure_mono ?_).trans (measure_union_le _ _)
   intro ω hω
-  simp only [mem_setOf_eq] at hω
+  simp only [mem_ofPred_eq] at hω
   by_contra hn
-  simp only [mem_union, mem_setOf_eq, not_or, not_not] at hn
+  simp only [mem_union, mem_ofPred_eq, not_or, not_not] at hn
   obtain ⟨hA', hB'⟩ := hn
   have hv := isPhiVersion_phiMN hW (Nat.zero_le K)
   set δ : ℝ := (2 : ℝ)⁻¹ ^ K with hδ

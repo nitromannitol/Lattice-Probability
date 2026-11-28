@@ -25,7 +25,7 @@ theorem tight_transfer {d : ℕ} (D : Set (Space d)) (hD : IsDomain D)
   refine ⟨N, ψ, hψt, ?_⟩
   refine le_trans (measure_mono ?_) htight
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   by_contra hcon
   push Not at hcon
   exact absurd (negSobolevNorm_le_sup_add D h η hη N ψ hψt hnet (F ω) (hadd ω) (hsmul ω) hcon)

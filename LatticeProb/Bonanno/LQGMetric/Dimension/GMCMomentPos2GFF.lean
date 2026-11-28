@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2GFF at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2GFF at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2Main
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqCont
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqGauss
@@ -32,7 +32,7 @@ namespace DGMC
 
 lemma convex_sqIn (s : ℝ) : Convex ℝ (sqIn s) := by
   have : sqIn s = Complex.reLm ⁻¹' Icc s (1 - s) ∩ Complex.imLm ⁻¹' Icc s (1 - s) := by
-    ext z; simp only [sqIn, mem_setOf_eq, mem_inter_iff, mem_preimage, mem_Icc,
+    ext z; simp only [sqIn, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Icc,
       Complex.reLm_coe, Complex.imLm_coe]; tauto
   rw [this]
   exact ((convex_Icc _ _).linear_preimage _).inter ((convex_Icc _ _).linear_preimage _)

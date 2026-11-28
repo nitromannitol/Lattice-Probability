@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W4Trans at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W4Trans at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W4Cond
 
@@ -100,14 +100,14 @@ theorem prob_zero_le (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) (y : ℝ) :
     ∫⁻ ω, zeroSet.indicator (1 : (ℝ≥0 → ℝ) → ℝ≥0∞) (fun u => y + dpath σ μ b ω u) ∂P ≤
       (ENNReal.ofReal μ + (occ σ μ (Set.Ioc (-1) 0))⁻¹)
         * occ σ μ ((fun z => y + z) ⁻¹' Set.Icc (-1) 1) := by
-  haveI := isProbabilityMeasure_of_goodBM hb
+  have := isProbabilityMeasure_of_goodBM hb
   set c' := occ σ μ (Set.Ioc (-1) 0) with hc'
   have hm : Measurable fun ω => fun u : ℝ≥0 => y + dpath σ μ b ω u :=
     measurable_pi_iff.2 fun u => measurable_const.add (measurable_dpath hb σ μ u)
   have hS : {ω | ∃ t, dpath σ μ b ω t = -y}
       = (fun ω => fun u : ℝ≥0 => y + dpath σ μ b ω u) ⁻¹' zeroSet := by
     ext ω
-    simp only [mem_setOf_eq, mem_preimage]
+    simp only [mem_ofPred_eq, mem_preimage]
     rw [mem_zeroSet_iff (show Continuous fun u : ℝ≥0 => y + dpath σ μ b ω u from
       continuous_const.add (continuous_dpath hb σ μ ω))]
     constructor <;> rintro ⟨t, ht⟩ <;> exact ⟨t, by linarith⟩

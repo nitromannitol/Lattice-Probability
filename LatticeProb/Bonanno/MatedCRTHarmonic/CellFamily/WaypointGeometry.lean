@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.CellFamily.WaypointGeometry at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.CellFamily.WaypointGeometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.Interfaces
 import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.StrongMarkov
@@ -57,7 +57,7 @@ theorem waypoint_hitBefore_measurableAt_max_one
     have hdecomp : {ω : ℕ → S | hitTime A ω < hitTime B ω} =
         ⋃ n : ℕ, {ω | hitTime A ω = n} ∩ {ω | (n : ℕ∞) < hitTime B ω} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
       constructor
       · intro hlt
         have hfin : hitTime A ω ≠ ⊤ := ne_top_of_lt (lt_of_lt_of_le hlt le_top)

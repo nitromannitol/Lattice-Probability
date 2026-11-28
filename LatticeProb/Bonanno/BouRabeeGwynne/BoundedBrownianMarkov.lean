@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BoundedBrownianMarkov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BoundedBrownianMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppingApprox
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppingLimit
 
@@ -29,7 +29,7 @@ theorem standardBrownianLaw_boundedStopping_map_restrict {d : ℕ}
     (N : ℝ≥0) (hN : ∀ ω, σ ω ≤ N)
     {A : Set (BrownianPath d)} (hA : MeasurableSet[hσ.measurableSpace] A) :
     (μ.restrict A).map (fun ω ↦ shiftedBrownianPath (σ ω) ω) = μ A • μ := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hmσ : Measurable σ := by
     have hcoe : Measurable (fun ω ↦ (σ ω : ℝ≥0∞)) := hσ.measurable'
     simpa only [Function.comp_def, ENNReal.toNNReal_coe] using

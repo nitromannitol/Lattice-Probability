@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableBlockMinimizer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MeasurableBlockMinimizer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MeasurableDirichletConstruction
 
 /-!
@@ -70,7 +70,7 @@ theorem measurable_select_of_countable {Ω α ι : Type*} [MeasurableSpace Ω]
   intro t ht
   have hset : (fun ω => g (p ω) ω) ⁻¹' t = ⋃ i : ι, {ω | p ω = i} ∩ g i ⁻¹' t := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hω
       exact ⟨p ω, rfl, hω⟩
@@ -116,10 +116,10 @@ theorem blockSolution_apply_mem (G : ReflectedWalk.ConductanceGraph V) (s b : Fi
     (u : V → ℝ) {x : V} (hx : x ∈ s) :
     blockSolution G s b u x =
       anchoredSolution (restrictGraph G ((s : Set V))) (blockAnchors s b)
-        (fun y : ↥(s : Set V) => u ↑y) ⟨x, Finset.mem_coe.2 hx⟩ := dif_pos hx
+        (fun y : ↥(s : Set V) => u ↑y) ⟨x, Finset.mem_coe.2 hx⟩ := dite_eq_left hx
 
 theorem blockSolution_apply_not_mem (G : ReflectedWalk.ConductanceGraph V) (s b : Finset V)
-    (u : V → ℝ) {x : V} (hx : x ∉ s) : blockSolution G s b u x = u x := dif_neg hx
+    (u : V → ℝ) {x : V} (hx : x ∉ s) : blockSolution G s b u x = u x := dite_eq_right hx
 
 /-- Inside the block the extended field is the explicit finite solution. -/
 theorem blockSolution_restrict (G : ReflectedWalk.ConductanceGraph V) (s b : Finset V)
@@ -222,7 +222,7 @@ theorem measurable_varyingBlockSolution [Countable V]
     rintro ⟨s, b⟩
     have hEq : {ω | (S ω, B ω) = (s, b)} = {ω | S ω = s} ∩ {ω | B ω = b} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Prod.mk.injEq]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Prod.mk.injEq]
     rw [hEq]
     exact (hS s).inter (hB b)
   show Measurable fun ω => blockSolution (G ω) (S ω) (B ω) (u ω) x
@@ -306,7 +306,7 @@ theorem measurableSet_anchorFinset_eq {A : Ω → Set V}
   · have hset : {ω | anchorFinset (A ω) s = b}
         = ⋂ x ∈ (s : Set V), {ω | (x ∈ A ω) ↔ (x ∈ b)} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_coe]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_coe]
       constructor
       · intro h x hx
         constructor
@@ -340,7 +340,7 @@ theorem measurableSet_anchorFinset_eq {A : Ω → Set V}
       exact (hA x).compl
   · have hset : {ω | anchorFinset (A ω) s = b} = (∅ : Set Ω) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       intro h
       refine hsub fun y hy => ?_
       have hy' : y ∈ anchorFinset (A ω) s := by rw [h]; exact hy
@@ -356,7 +356,7 @@ theorem measurableSet_anchorFinset_block_eq [Countable V] {A : Ω → Set V} {S 
   have hset : {ω | anchorFinset (A ω) (S ω) = b}
       = ⋃ s : Finset V, {ω | S ω = s} ∩ {ω | anchorFinset (A ω) s = b} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff]
     constructor
     · intro h
       exact ⟨S ω, rfl, h⟩

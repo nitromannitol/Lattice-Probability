@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppingHistory at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianStoppingHistory at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStrongMarkov
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianPathFreezing
 
@@ -36,7 +36,7 @@ theorem standardBrownianLaw_stopping_history_joint {d : ℕ}
     (hhistory : Measurable[hτ.measurableSpace] history) :
     μ.map (fun ω ↦ (history ω, shiftedBrownianPath (τ ω).toNNReal ω)) =
       (μ.map history).prod μ := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hmH : Measurable history := hhistory.mono hτ.measurableSpace_le le_rfl
   have hmF : Measurable (fun ω ↦ shiftedBrownianPath (τ ω).toNNReal ω) :=
     measurable_variable_shiftedBrownianPath (ENNReal.measurable_toNNReal.comp hτ.measurable')

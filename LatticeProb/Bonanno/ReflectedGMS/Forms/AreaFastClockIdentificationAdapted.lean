@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationAdapted at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationAdapted at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockContinuity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
@@ -105,7 +105,7 @@ theorem measurable_occupationVersion (PF : ProcessFamily V) (q : V → ℝ≥0�
       (measurable_swap_toNNReal (mΩ := PF.naturalFiltration t)
         (measurable_uncurry_dyadicLimit (mΩ := PF.naturalFiltration t) hcap))).indicator
           (measurable_snd measurableSet_Icc)
-  letI : MeasurableSpace PF.Ω := PF.naturalFiltration t
+  let : MeasurableSpace PF.Ω := PF.naturalFiltration t
   have hjoint' : Measurable (Function.uncurry H) := hjoint
   change Measurable fun ω ↦ ∫⁻ r in Icc (0 : ℝ) (t : ℝ),
     (dyadicLimit (cappedProcess PF t) (Real.toNNReal r) ω).elim 0 q

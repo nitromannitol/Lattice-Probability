@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20Ind
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L24
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.C8
@@ -49,7 +49,7 @@ lemma ellQ_pos [IsProbabilityMeasure P] {ξ : ℝ} {Y : ℂ → Ω → ℝ} (hYc
     (by simp [rectAB]) (by simp [rectAB, MarkedRect.crossWidth])
   have hlo := prob_le_ellQ (ξ := ξ) (P := P) hYc hYm (rectAB 1 1) hq0 hq1
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   have : {ω | lenObs ξ Y (rectAB 1 1) ω ≤ ellQ ξ P Y (rectAB 1 1) q} = ∅ :=
     eq_empty_of_forall_notMem fun ω h => absurd ((hLpos ω).trans_le h) (not_lt.2 hneg)
   rw [this, measure_empty] at hlo

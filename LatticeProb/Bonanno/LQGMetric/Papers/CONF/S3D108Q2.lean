@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108Q2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D108Q2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108M1
 
 /-!
@@ -67,7 +67,7 @@ lemma integral_condExp_mul_ge_of_split (ℱ : Filtration ℕ m0) (n : ℕ)
     {Φ Ψ : DistC → ℝ} (hΦ : IsFKGFunZB P X Φ) (hΨ : IsFKGFunZB P X Ψ) :
     (∫ ω, (P[fun ω => Φ (X ω) | ℱ n]) ω ∂P) * (∫ ω, (P[fun ω => Ψ (X ω) | ℱ n]) ω ∂P) ≤
       ∫ ω, (P[fun ω => Φ (X ω) | ℱ n]) ω * (P[fun ω => Ψ (X ω) | ℱ n]) ω ∂P := by
-  haveI hRp : IsProbabilityMeasure (P.map R) :=
+  have hRp : IsProbabilityMeasure (P.map R) :=
     (Measure.isProbabilityMeasure_map_iff hs.measR.aemeasurable).2 ‹_›
   have hSm : Measurable S := hs.measS.mono (ℱ.le n) le_rfl
   have hind : IndepFun S R P :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ExponentialTruncatedMean at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ExponentialTruncatedMean at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
 import Mathlib.Probability.Distributions.Exponential
 
@@ -35,12 +35,12 @@ include hr
 
 theorem expMeasure_Iic_eq (c : ℝ) (hc : 0 ≤ c) :
     expMeasure r (Iic c) = ENNReal.ofReal (1 - Real.exp (-(r * c))) := by
-  haveI : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
-  rw [← ofReal_cdf, cdf_expMeasure_eq hr, if_pos hc]
+  have : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
+  rw [← ofReal_cdf, cdf_expMeasure_eq hr, ite_eq_left hc]
 
 theorem expMeasure_Ioi_eq (y : ℝ) (hy : 0 ≤ y) :
     expMeasure r (Ioi y) = ENNReal.ofReal (Real.exp (-(r * y))) := by
-  haveI : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
+  have : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
   have hcompl : Ioi y = (Iic y)ᶜ := (compl_Iic).symm
   rw [hcompl, prob_compl_eq_one_sub measurableSet_Iic, expMeasure_Iic_eq hr y hy]
   have he : Real.exp (-(r * y)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith [hr.le])
@@ -91,7 +91,7 @@ theorem expMeasure_apply_eq_lintegral {s : Set ℝ} (hs : MeasurableSet s) :
 theorem lintegral_ofReal_min_expMeasure (c : ℝ) (hc : 0 ≤ c) :
     (∫⁻ t, ENNReal.ofReal (min t c) ∂expMeasure r) =
       ENNReal.ofReal (1 / r) * expMeasure r (Iic c) := by
-  haveI : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
+  have : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
   have hpos : ∀ᵐ t ∂expMeasure r, (0 : ℝ) < t := by
     rw [ae_iff]
     have he : {t : ℝ | ¬ (0 : ℝ) < t} = Iic 0 := by ext t; simp
@@ -113,7 +113,7 @@ theorem lintegral_ofReal_min_expMeasure (c : ℝ) (hc : 0 ≤ c) :
     · rw [indicator_of_notMem (fun h => hyc (mem_Iio.1 h))]
       have he : {t : ℝ | y < min t c} = ∅ := by
         ext t
-        simp only [mem_setOf_eq, lt_min_iff, mem_empty_iff_false, iff_false, not_and]
+        simp only [mem_ofPred_eq, lt_min_iff, mem_empty_iff_false, iff_false, not_and]
         intro _
         exact hyc
       rw [he, measure_empty]

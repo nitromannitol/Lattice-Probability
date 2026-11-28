@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationVector at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationVector at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationDZZ
 import LatticeProb.Bonanno.LQGMetric.Gaussian.PittVector
 
@@ -91,7 +91,7 @@ theorem dzz_lemma21_strong (c : ℝ) (hc : 0 < c) : ∃ C : ℝ, 1 ≤ C ∧ ∀
   have hmeas : MeasurableSet {x : Fin n → ℝ | lam ≤ infDist x B} :=
     measurableSet_le measurable_const (continuous_infDist_pt B).measurable
   have e := measureReal_preimage_eq hX hmap hmeas
-  simp only [preimage_setOf_eq] at e
+  simp only [preimage_ofPred_eq] at e
   rw [e]
   exact h
 
@@ -118,7 +118,7 @@ theorem borellTIS_gaussianVector (hn : (Finset.univ : Finset (Fin n)).Nonempty)
   have hmeas : MeasurableSet {x : Fin n → ℝ | u ≤ Finset.univ.sup' hn x - m} :=
     measurableSet_le measurable_const (hsc.measurable.sub measurable_const)
   have e := measureReal_preimage_eq hX hmap hmeas
-  simp only [preimage_setOf_eq] at e
+  simp only [preimage_ofPred_eq] at e
   rw [e]
   exact borellTIS_finiteMax hn v hvσ hu
 

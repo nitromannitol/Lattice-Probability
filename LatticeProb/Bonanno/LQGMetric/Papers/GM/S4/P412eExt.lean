@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eExt at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eExt at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eL413c
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eStep3
 
@@ -49,7 +49,7 @@ theorem p412e_ext_of_noHit {Ω : Type} {D : DistC → ContMetric} {h : Ω → Di
         ENNReal.ofReal (ε' * 𝕣) ≤ dU (filledBall (D (h ω)) 𝕫 t)ᶜ (P u₀) v := by
   intro u₀ hu₀ hu₀K v hv
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨X, hXK, hXc, hXd, v₀, hv₀, hb, hPV, e, he1, he2, heV⟩ := p412e_GML4_13 h𝕣 ha hχ hχχ hc
     hω hL hP ht htL hbd hy hPI hu₀ hu₀K hv.1 hv.2 hε0 hε1 hεa hsmall hlt hKreg hreg
   set ε₂ := 2 * ε' ^ (R.χ / R.χ') * 𝕣 with hε₂def

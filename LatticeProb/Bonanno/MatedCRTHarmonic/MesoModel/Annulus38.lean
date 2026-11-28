@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MesoModel.Annulus38 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MesoModel.Annulus38 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Lemma38Inputs
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
@@ -362,7 +362,7 @@ theorem annulus38_lemma38AnnulusHitBad_of_oneScaleBadBound
         exact False.elim hs
     have htarget : target = Set.univ := by
       ext ω
-      simp only [target, CellFamily.Lemma38EnvironmentGood, Set.mem_setOf_eq,
+      simp only [target, CellFamily.Lemma38EnvironmentGood, Set.mem_ofPred_eq,
         Set.mem_univ, iff_true]
       intro s hs
       have hs' : s ∈ (∅ : Set ℝ) := by rw [← hempty]; exact hs

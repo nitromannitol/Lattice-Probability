@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L12Chain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L12Chain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.LGDBasic
 import Mathlib.Topology.UnitInterval
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -54,7 +54,7 @@ theorem chain_count_le {μ : Measure ℂ} {δ r R : ℝ} {u v : ℂ} (hR : 0 ≤
     obtain ⟨i, hi⟩ := h2 t
     have hρ : ρ i < r := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have hne : (ball (c i) (ρ i) ∩ closedBall u R).Nonempty :=
         ⟨P t, hi, by rw [mem_closedBall, dist_eq_norm]; simp only at ht; rw [ht]; exact hs.2⟩
       exact absurd (h1 i) (not_le.2 (hmass _ _ hcon hne))
@@ -74,7 +74,7 @@ theorem chain_count_le {μ : Measure ℂ} {δ r R : ℝ} {u v : ℂ} (hR : 0 ≤
   · rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _),
       ENNReal.ofReal_le_ofReal_iff (by positivity)] at hvol
     linarith
-  · push_neg at hr
+  · push Not at hr
     obtain ⟨i, hi⟩ := h2 0
     have hne : (ball (c i) (ρ i) ∩ closedBall u R).Nonempty :=
       ⟨P 0, hi, by rw [P.source]; exact mem_closedBall_self hR⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412fHit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412fHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanBasic
 
 /-!
@@ -37,7 +37,7 @@ theorem p412f_frontier_hit_meas {Ω : Type} (A : Ω → Set ℂ) (hA : ∀ ω, I
         ({ω | (A ω ∩ ball p r).Nonempty} ∩
           ⋃ p' ∈ S ∩ ball p r, ⋃ n : ℕ, {ω | (A ω ∩ ball p' (1 / (n + 1))).Nonempty}ᶜ) := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_compl_iff, exists_prop]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_compl_iff, exists_prop]
     constructor
     · rintro ⟨x, hxf, hxU⟩
       obtain ⟨ρ, hρ, hρU⟩ := Metric.isOpen_iff.1 hU x hxU

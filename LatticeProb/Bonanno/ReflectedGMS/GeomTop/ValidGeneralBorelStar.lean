@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.ValidGeneralBorelStar at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.ValidGeneralBorelStar at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralGeometry
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GenericLines
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
@@ -142,7 +142,7 @@ theorem subset_sing (S : CellConfiguration.SingularSet C)
     have hconn := hL.1 (z 0 - η) (z 0 + η) (z 1) hdisj
     have hset : {v | C.Hits (horizontal (z 0 - η) (z 0 + η) (z 1)) v} = {v | C.Hits {z} v} := by
       ext v
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       constructor
       · rintro ⟨p, hpv, hpL⟩
         refine ⟨z, hnear v ⟨p, hpv, closedBall_subset_closedBall hηδ (hsub hpL)⟩, rfl⟩
@@ -173,7 +173,7 @@ theorem inducedConnected_of_isCompact {L : Set Plane} (hLc : IsCompact L)
   classical
   have hacc : ∀ z ∈ L, z ∉ accSet C := fun z hz h => hL z hz (Or.inl (Or.inl h))
   have hWfin : {v | C.Hits L v}.Finite := finite_hits_of_isCompact hLc hacc
-  haveI : Finite {v | C.Hits L v} := hWfin.to_subtype
+  have : Finite {v | C.Hits L v} := hWfin.to_subtype
   have hcover : ∀ p ∈ L, ∃ K : {v | C.Hits L v}, p ∈ (C.cell (K : V) : Set Plane) := by
     intro p hp
     have hp' : p ∈ ⋃ v, (C.cell v : Set Plane) := by

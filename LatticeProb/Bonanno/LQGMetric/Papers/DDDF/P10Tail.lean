@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.P10Tail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.P10Tail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L9Tail
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenCountable
 import LatticeProb.Bonanno.LQGMetric.LFPP.PathAnalytic
@@ -75,7 +75,7 @@ theorem tail_cross {ξ σ ε : ℝ} (hξ : 0 < ξ) (hσ : 0 < σ) (hε0 : 0 < ε
       ext ω; simp only [hLdef, hL'def, htop, ENNReal.mul_top hc0, lt_self_iff_false,
         mem_ofPred_eq, mem_empty_iff_false]
     simp only [hLdef, hL'def] at this
-    rw [this, measure_empty]; exact zero_le'
+    rw [this, measure_empty]; exact zero_le
   obtain ⟨P₀, hP₀⟩ := hadm
   obtain ⟨Q, hQa, hQ⟩ := exists_enum_family (ξ := ξ) hK hP₀
   have hLt : ∀ ω, L ω ≠ ∞ := fun ω =>

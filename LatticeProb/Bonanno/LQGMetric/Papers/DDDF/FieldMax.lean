@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.FieldMax at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.FieldMax at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldOsc
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseKernel
 import Mathlib.Analysis.Calculus.MeanValue
@@ -143,7 +143,7 @@ theorem prop2_tail : ∃ C : ℝ, 0 < C ∧
   have hsame := ae_eq_of_continuous_modification (P := P) hYc (fun ω => (hY'c ω).continuous)
     (fun x => (hY x).trans (hY' x).symm)
   set S := ferniqueBox (0 : ℂ) 1
-  haveI : Nonempty S := ⟨⟨0, mem_ferniqueBox_self zero_le_one⟩⟩
+  have : Nonempty S := ⟨⟨0, mem_ferniqueBox_self zero_le_one⟩⟩
   set A : Fin (2 ^ n) × Fin (2 ^ n) → Set Ω := fun ik =>
     {ω | α * n ≤ |Y' ⟨a * ik.1, a * ik.2⟩ ω|} with hA
   set B : Set Ω := {ω | α * C * Real.sqrt n / 2 ≤

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K8L1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K8L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.TopoOrdCara
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eArcs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoJaniszewski
@@ -96,7 +96,7 @@ theorem k8l_jordan_arc {γ : ℂ → ℂ} (hγc : ContinuousOn γ (sphere 0 1))
         push_cast; rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hs.2])
       simpa [hh, hc] using this
     · exfalso
-      push_neg at h1 h2
+      push Not at h1 h2
       refine hnot ⟨(s - t₁ - e) / (1 - 2 * e), ⟨?_, ?_⟩, ?_⟩
       · exact div_nonneg (by linarith) (by linarith)
       · rw [div_le_one (by linarith)]; linarith

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.RegularSampleKolmogorov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.RegularSampleKolmogorov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
 
 /-!
@@ -75,7 +75,7 @@ theorem near_D {j : ℕ} (hg : GoodD f R j) {a a' : Fin d → ℤ} (ha : InRange
       simp only [Pi.add_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul]
       by_cases hi : (i : ℕ) = m
       · have : i = i₀ := Fin.ext hi
-        subst this; rw [if_pos hi, if_pos rfl, hc, mul_one]
+        subst this; rw [ite_eq_left hi, ite_eq_left rfl, hc, mul_one]
       · have : i ≠ i₀ := fun h => hi (by rw [h])
         simp [hi, this]
     have hc := h1 i₀
@@ -425,14 +425,14 @@ theorem exists_continuous_modification_D (hd : d ≤ 4) (hZ : ∀ q, AEMeasurabl
     limUnder atTop (fun n => Z (rndD n q) ω) else 0, ?_, ?_, ?_⟩
   · intro ω
     by_cases h : ∀ R : ℕ, ∃ N, ∀ j ≥ N, GoodD (fun q => Z q ω) R j
-    · simp only [if_pos h]; exact continuous_of_good_D h
-    · simp only [if_neg h]; exact continuous_const
+    · simp only [ite_eq_left h]; exact continuous_of_good_D h
+    · simp only [ite_eq_right h]; exact continuous_const
   · intro q
     filter_upwards [ae_good_D hd hZ hmom, ae_tendsto_at_D hZ hmom q] with ω hG ht
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     exact ht.limUnder_eq
   · filter_upwards [ae_good_D hd hZ hmom] with ω hG q
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     obtain ⟨R, hR⟩ := exists_nat_ge ‖q‖
     obtain ⟨N, hN⟩ := hG R
     exact tendsto_of_good_D (f := fun q => Z q ω) (mem_boxD_of_norm hR) hN

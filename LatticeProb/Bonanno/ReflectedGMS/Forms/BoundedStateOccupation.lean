@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.BoundedStateOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.BoundedStateOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
 import Mathlib.Probability.Martingale.Basic
@@ -78,7 +78,7 @@ theorem stronglyMeasurable_boundedStateOccupationVersion
     (fun ω ↦ ∫ r : ℝ in Icc 0 (t : ℝ),
       f (dyadicLimit (boundedOccupationCappedProcess PF t)
         (Real.toNNReal r) ω))
-  letI : MeasurableSpace PF.Ω := PF.naturalFiltration t
+  let : MeasurableSpace PF.Ω := PF.naturalFiltration t
   have hjoint' : Measurable (Function.uncurry F) := hjoint
   simpa only [F, integral_indicator measurableSet_Icc] using
     hjoint'.stronglyMeasurable.integral_prod_right

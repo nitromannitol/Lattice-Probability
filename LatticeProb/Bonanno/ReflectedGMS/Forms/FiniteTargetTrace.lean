@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTargetTrace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTargetTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTargetOrthogonality
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexTest
 
@@ -55,7 +55,7 @@ theorem energyMin_indic_pairing_offDiagonal
   intro z
   simp only [ReflectedWalk.ConductanceGraph.lapTerm,
     G.energyMin_eqOn hG hA (G.indic x) hy,
-    ReflectedWalk.ConductanceGraph.indic, if_neg (Ne.symm hxy), sub_zero,
+    ReflectedWalk.ConductanceGraph.indic, ite_eq_right (Ne.symm hxy), sub_zero,
     ReflectedWalk.ConductanceGraph.harmonicMeasure]
 
 /-- The actual effective off-diagonal finite-target conductances are symmetric. -/
