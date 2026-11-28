@@ -10,7 +10,8 @@ open ReflectedGMS ReflectedGMS.Code
 
 namespace LatticeProb
 
-noncomputable local instance : MeasurableSpace (NonemptyCompacts ℂ) := borel _
+noncomputable local instance instBorelNonemptyCompactsComplexCompactComponentCount :
+    MeasurableSpace (NonemptyCompacts ℂ) := borel _
 local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- A homeomorphism maps the non-singleton components bijectively. -/

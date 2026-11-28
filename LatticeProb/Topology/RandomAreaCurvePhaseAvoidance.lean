@@ -12,7 +12,8 @@ open Set MeasureTheory TopologicalSpace
 
 namespace LatticeProb
 
-noncomputable local instance : MeasurableSpace (NonemptyCompacts ℂ) := borel _
+noncomputable local instance instBorelNonemptyCompactsRandomAreaCurvePhaseAvoidance :
+    MeasurableSpace (NonemptyCompacts ℂ) := borel _
 local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- An independent atomless phase avoids every compact set in a countable

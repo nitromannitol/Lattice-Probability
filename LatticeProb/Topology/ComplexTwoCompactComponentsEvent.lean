@@ -10,7 +10,8 @@ open scoped unitInterval
 
 namespace LatticeProb
 
-noncomputable local instance : MeasurableSpace (NonemptyCompacts ℂ) := borel _
+noncomputable local instance instBorelNonemptyCompactsComplexTwoCompactComponentsEvent :
+    MeasurableSpace (NonemptyCompacts ℂ) := borel _
 local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- A homeomorphism preserves the existence of two distinct non-singleton components. -/

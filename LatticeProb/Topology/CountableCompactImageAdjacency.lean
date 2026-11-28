@@ -8,7 +8,8 @@ open Set Topology TopologicalSpace
 
 namespace LatticeProb
 
-noncomputable local instance : MeasurableSpace (NonemptyCompacts ℂ) := borel _
+noncomputable local instance instBorelNonemptyCompactsCountableCompactImageAdjacency :
+    MeasurableSpace (NonemptyCompacts ℂ) := borel _
 local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- Adjacency preservation under all active image matches is a measurable event. -/
