@@ -1,14 +1,21 @@
 name: CI
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to a pull request cancels its older run; every push to main runs to the end, so that
+# each commit of main gets a verdict.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -38,12 +45,23 @@ jobs:
         with:
           path: .lake/build
           key: library-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'lake-manifest.json', 'LatticeProb.lean', 'LatticeProb/**/*.lean', 'LatticeProbAudit/**/*.lean', 'LatticeProbAudit/**/comparator.json', 'tools/**/*.py', '.github/workflows/*.yml', 'README.md', 'formalization.yaml') }}
+          # On a miss, restore the newest earlier build of this library, so that Lake rebuilds only the
+          # modules that changed and their dependents.
+          restore-keys: |
+            library-v1-${{ runner.os }}-${{ runner.arch }}-
       - name: Get dependency cache
         run: /usr/bin/flock "$LAKE_LOCK" lake exe cache get
+      # The library is built in its own step, with the job's time budget, before the gates; the build of
+      # every production module in tools/check_warnings.py then replays these results and still fails on
+      # any warning.
+      - name: Build the library
+        if: steps.project-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 330
+        run: /usr/bin/flock "$LAKE_LOCK" lake build LatticeProb
       - name: Run every required production gate on cache hit and miss
         run: python3 tools/verify.py --evidence-dir "$RUNNER_TEMP/library-verification"
       - name: Save only successfully verified project artifacts
-        if: success() && steps.project-cache.outputs.cache-hit != 'true'
+        if: success() && steps.project-cache.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .lake/build
