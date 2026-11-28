@@ -1,7 +1,8 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareCK1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatKernelSquareCK1 at commit fdb5cad; only the module paths of local imports are changed, a deprecated lemma is replaced and one Mathlib import is added.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareFold
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -57,7 +58,7 @@ lemma imgSum_neg (L s c : ℝ) : imgSum L s (-c) = imgSum L s c := by
 
 lemma measurable_imgSum_comp (L s : ℝ) {f : ℝ → ℝ} (hf : Measurable f) :
     Measurable (fun w => imgSum L s (f w)) :=
-  Measurable.ennreal_tsum fun _ => ENNReal.measurable_ofReal.comp
+  Measurable.tsum fun _ => ENNReal.measurable_ofReal.comp
     ((continuous_gauss1 s).measurable.comp (hf.add_const _))
 
 lemma intervalDirKernel_eq_imgSum {a L s : ℝ} (hs : 0 < s) (hL : 0 < L) (u v : ℝ) :

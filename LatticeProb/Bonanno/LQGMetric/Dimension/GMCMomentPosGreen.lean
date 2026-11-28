@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPosGreen at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPosGreen at commit 31e7483; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqCov
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.A1RPick
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
@@ -116,9 +116,9 @@ theorem pseudoHyp_le {Φ : ℂ → ℂ} (hd : DifferentiableOn ℂ Φ H) (hm : M
   have h := schwarz_H_at_I (Ψ := Φ ∘ A) (hd.comp hAd hAH) (hm.comp hAH) hvH
   simp only [Function.comp_apply, hAv, hAI] at h
   have e1 : u - a = (a.im : ℂ) * (v - I) := by
-    rw [← hAv]; apply Complex.ext <;> simp [hA] <;> ring
+    rw [← hAv]; apply Complex.ext <;> simp [hA]; ring
   have e2 : u - conj a = (a.im : ℂ) * (v + I) := by
-    rw [← hAv]; apply Complex.ext <;> simp [hA] <;> ring
+    rw [← hAv]; apply Complex.ext <;> simp [hA]; ring
   have hvI : v + I ≠ 0 := by
     intro h0
     have := congrArg Complex.im h0

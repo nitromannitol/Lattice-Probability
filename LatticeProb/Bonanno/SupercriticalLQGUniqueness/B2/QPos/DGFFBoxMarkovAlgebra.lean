@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.DGFFBoxMarkovAlgebra at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.DGFFBoxMarkovAlgebra at commit fdb5cad; only the module paths of local imports are changed, `letI` becomes `let` and two unused names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFSchur
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFModel
@@ -32,8 +32,8 @@ theorem box_schur_markov_covariance (n : ℕ) {I O : Type*}
     let H := boxSplitPrecision n e
     let A := H.toBlocks₁₁
     let B := H.toBlocks₁₂
-    let C := H.toBlocks₂₁
-    let D := H.toBlocks₂₂
+    let _C := H.toBlocks₂₁
+    let _D := H.toBlocks₂₂
     (H⁻¹).toBlocks₁₂ + A⁻¹ * B * (H⁻¹).toBlocks₂₂ = 0 ∧
       (H⁻¹).toBlocks₁₁ + A⁻¹ * B * (H⁻¹).toBlocks₂₁ = A⁻¹ := by
   let H := boxSplitPrecision n e
@@ -47,13 +47,13 @@ theorem box_schur_markov_covariance (n : ℕ) {I O : Type*}
     convert hH.submatrix (e := Sum.inl) Sum.inl_injective using 1
     ext i j
     rfl
-  letI : Invertible A := hA.isUnit.invertible
+  let : Invertible A := hA.isUnit.invertible
   have hb : fromBlocks A B C D = H := by
     simpa [A, B, C, D] using (fromBlocks_toBlocks H)
-  letI : Invertible (fromBlocks A B C D) := by
+  let : Invertible (fromBlocks A B C D) := by
     rw [hb]
     exact hH.isUnit.invertible
-  letI : Invertible (D - C * ⅟A * B) :=
+  let : Invertible (D - C * ⅟A * B) :=
     Matrix.invertibleOfFromBlocks₁₁Invertible A B C D
   dsimp only
   constructor

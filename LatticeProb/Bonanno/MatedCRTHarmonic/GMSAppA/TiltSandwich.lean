@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.TiltSandwich at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMSAppA.TiltSandwich at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LongRange
 
 /-!
@@ -41,7 +41,7 @@ def tLo (Ψ : S → ℝ≥0∞) (ρ : S → ℝ) (t : ℝ) : S → ℝ≥0∞ :=
 
 /-- **The upper sandwich** `∫ Ψ ρ ≤ (1+t) ∫ Ψ + ∫ Ψ ρ 1_{ρ>1+t}`. -/
 theorem lintegral_mul_ofReal_le_tilt {Ψ : S → ℝ≥0∞} (hΨ : Measurable Ψ) {ρ : S → ℝ}
-    {t : ℝ} (ht : 0 ≤ t) :
+    {t : ℝ} (_ht : 0 ≤ t) :
     ∫⁻ s, Ψ s * ENNReal.ofReal (ρ s) ∂ν ≤
       ENNReal.ofReal (1 + t) * ∫⁻ s, Ψ s ∂ν + ∫⁻ s, tUp Ψ ρ t s ∂ν := by
   have hpt : ∀ s, Ψ s * ENNReal.ofReal (ρ s) ≤ ENNReal.ofReal (1 + t) * Ψ s + tUp Ψ ρ t s := by
@@ -62,7 +62,7 @@ theorem lintegral_mul_ofReal_le_tilt {Ψ : S → ℝ≥0∞} (hΨ : Measurable �
 
 /-- **The lower sandwich** `∫ Ψ ≤ ∫ Ψ ρ + t ∫ Ψ + ∫ Ψ 1_{ρ<1−t}`. -/
 theorem lintegral_le_tilt {Ψ : S → ℝ≥0∞} (hΨ : Measurable Ψ) {ρ : S → ℝ} (hρm : Measurable ρ)
-    {t : ℝ} (ht : 0 ≤ t) :
+    {t : ℝ} (_ht : 0 ≤ t) :
     ∫⁻ s, Ψ s ∂ν ≤ ∫⁻ s, Ψ s * ENNReal.ofReal (ρ s) ∂ν + ENNReal.ofReal t * ∫⁻ s, Ψ s ∂ν +
       ∫⁻ s, tLo Ψ ρ t s ∂ν := by
   have hpt : ∀ s, Ψ s ≤ Ψ s * ENNReal.ofReal (ρ s) + ENNReal.ofReal t * Ψ s + tLo Ψ ρ t s := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20BBlocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20BBlocks at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20BStep3
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoisePsiCont
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L13Approx
@@ -184,7 +184,7 @@ lemma sqClamp_mem (x : ℂ) : sqClamp x ∈ L23.sq01 := by
   rw [L23.mem_sq01]
   simp only [sqClamp, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_im,
     Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero, add_zero, Complex.add_im,
-    Complex.mul_im, zero_add, zero_mul]
+    Complex.mul_im, zero_add]
   exact ⟨(projIcc (0 : ℝ) 1 zero_le_one x.re).2, (projIcc (0 : ℝ) 1 zero_le_one x.im).2⟩
 
 lemma sqClamp_of_mem {x : ℂ} (hx : x ∈ L23.sq01) : sqClamp x = x := by

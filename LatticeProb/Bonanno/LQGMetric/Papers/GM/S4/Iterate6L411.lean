@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6L411 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6L411 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.RegularityCond7
 
 /-!
@@ -30,7 +30,7 @@ variable {Ω : Type} [MeasurableSpace Ω] {D : DistC → ContMetric} {P : Measur
 
 /-- the assembly of GM Lemma 4.11 for every `a ∈ (0, regAmin a₂ … a₇]` -/
 theorem gm_L4_11_of_condsA [IsProbabilityMeasure P] {p a₂ a₃ a₄ a₅ a₆ a₇ a : ℝ} (hp : p < 1)
-    (ha₂ : 0 < a₂) (ha₃ : 0 < a₃) (ha₄ : 0 < a₄) (ha₅ : 0 < a₅) (ha₆ : 0 < a₆) (ha₇ : 0 < a₇)
+    (_ha₂ : 0 < a₂) (_ha₃ : 0 < a₃) (_ha₄ : 0 < a₄) (_ha₅ : 0 < a₅) (_ha₆ : 0 < a₆) (_ha₇ : 0 < a₇)
     (h1 : ∀ 𝕣 : ℝ, 0 < 𝕣 → P (regC1 D h R 𝕣)ᶜ ≤ ENNReal.ofReal ((1 - p) / 7))
     (H2 : RegCondAt P (regC2 D h H R) (1 - (1 - p) / 7) a₂)
     (H3 : RegCondAt P (regC3 D h R) (1 - (1 - p) / 7) a₃)

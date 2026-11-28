@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.TwoPoint at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.TwoPoint at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseHolo
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseFlow
 import LatticeProb.Bonanno.QuantumZipper.Field.Sample
@@ -565,7 +565,7 @@ theorem norm_circleMap_le_add (z : ℂ) {r : ℝ} (hr : 0 ≤ r) (θ : ℝ) :
 private lemma revMap_of_not_mem' {T : ℝ} (hT : 0 ≤ T) {z : ℂ} (hz : ¬ 0 < z.im) :
     revMap W T z = 0 := by
   unfold revMap
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨u, hu⟩
   obtain ⟨h1, h2⟩ := hu.2 0 ⟨le_rfl, hT⟩
   rw [h2, intervalIntegral.integral_same] at h1
@@ -578,8 +578,8 @@ theorem measurable_revMap (hW : Continuous W) {T : ℝ} (hT : 0 ≤ T) :
     funext z
     show revMap W T z = if z ∈ H then revMap W T z else 0
     by_cases hz : z ∈ H
-    · rw [if_pos hz]
-    · rw [if_neg hz]; exact revMap_of_not_mem' hT hz
+    · rw [ite_eq_left hz]
+    · rw [ite_eq_right hz]; exact revMap_of_not_mem' hT hz
   rw [e]
   exact ContinuousOn.measurable_piecewise (differentiableOn_revMap W hW hT).continuousOn
     continuousOn_const isOpen_H.measurableSet
@@ -594,7 +594,7 @@ theorem foldedCircle_map_apply {g : ℂ → ℂ} (hg : Measurable g) (w : ℂ) (
     Measure.restrict_apply' measurableSet_Ico]
   congr 2
   ext θ
-  simp only [mem_inter_iff, mem_preimage, mem_setOf_eq]
+  simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq]
   exact and_comm
 
 theorem foldedCircle_apply' (w : ℂ) (r : ℝ) {B : Set ℂ} (hB : MeasurableSet B) :
@@ -748,7 +748,7 @@ theorem foldedCircle_strip_le (w : ℂ) {r τ : ℝ} (hr : 0 < r) (hτ : 0 < τ)
   have hB : MeasurableSet {x : ℂ | |x.im| < τ} :=
     (isOpen_lt (continuous_abs.comp Complex.continuous_im) continuous_const).measurableSet
   rw [foldedCircle_apply' w r hB]
-  simp only [mem_setOf_eq, im_foldH, abs_abs]
+  simp only [mem_ofPred_eq, im_foldH, abs_abs]
   calc (ENNReal.ofReal (2 * π))⁻¹ *
         volume {θ : ℝ | θ ∈ Ico 0 (2 * π) ∧ |(circleMap w r θ).im| < τ}
       ≤ (ENNReal.ofReal (2 * π))⁻¹ * ENNReal.ofReal (36 * π * Real.sqrt (τ / r)) :=
@@ -769,7 +769,7 @@ theorem foldedCircle_im_nonpos (w : ℂ) {r : ℝ} (hr : 0 < r) :
     rw [foldedCircle_apply' w r hB1, foldedCircle_apply' w r hB2]
     refine mul_le_mul' le_rfl (measure_mono fun θ hθ => ⟨hθ.1, ?_⟩)
     have h1 := hθ.2
-    simp only [mem_setOf_eq, im_foldH] at h1 ⊢
+    simp only [mem_ofPred_eq, im_foldH] at h1 ⊢
     rw [abs_abs]
     have := abs_nonneg (circleMap w r θ).im
     linarith
@@ -785,7 +785,7 @@ theorem foldedCircle_ae_mem_H (w : ℂ) {r : ℝ} (hr : 0 < r) :
     ∀ᵐ x ∂foldedCircle w r, x ∈ H := by
   rw [ae_iff]
   refine measure_mono_null (fun x hx => ?_) (foldedCircle_im_nonpos w hr)
-  simp only [mem_setOf_eq] at hx ⊢
+  simp only [mem_ofPred_eq] at hx ⊢
   exact not_lt.1 hx
 
 theorem foldedCircle_ae_abs_im_le (w : ℂ) {r : ℝ} (hr : 0 ≤ r) :
@@ -797,7 +797,7 @@ theorem foldedCircle_ae_abs_im_le (w : ℂ) {r : ℝ} (hr : 0 ≤ r) :
   have : {θ : ℝ | θ ∈ Ico 0 (2 * π) ∧ foldH (circleMap w r θ) ∈ {x : ℂ | ¬ |x.im| ≤ ‖w‖ + r}}
       = ∅ := by
     ext θ
-    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and, not_not]
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and, not_not]
     intro _
     exact (Complex.abs_im_le_norm _).trans ((norm_foldH _).le.trans
       (norm_circleMap_le_add w hr θ))
@@ -823,7 +823,7 @@ theorem integrable_log_im_foldedCircle (w : ℂ) {r : ℝ} (hr : 0 < r) :
         (Real.measurable_exp.comp (measurable_const.mul measurable_id)))
     · have hsub : {x : ℂ | t < h x} ⊆ {x | |x.im| < Real.exp (-t)} := by
         intro x hx
-        simp only [mem_setOf_eq, hh, lt_max_iff] at hx ⊢
+        simp only [mem_ofPred_eq, hh, lt_max_iff] at hx ⊢
         rcases hx with hx | hx
         · rcases eq_or_lt_of_le (abs_nonneg x.im) with h0 | h0
           · rw [← h0, Real.log_zero] at hx; linarith
@@ -885,7 +885,7 @@ theorem foldedCircle_ae_norm_le (w : ℂ) {r : ℝ} (hr : 0 ≤ r) :
   have : {θ : ℝ | θ ∈ Ico 0 (2 * π) ∧ foldH (circleMap w r θ) ∈ {x : ℂ | ¬ ‖x‖ ≤ ‖w‖ + r}}
       = ∅ := by
     ext θ
-    simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and, not_not]
+    simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and, not_not]
     intro _
     exact (norm_foldH _).le.trans (norm_circleMap_le_add w hr θ)
   rw [this, measure_empty, mul_zero]
@@ -966,7 +966,7 @@ theorem lintegral_logRatio_le (w : ℂ) {r τ : ℝ} (hr : 0 < r) (hτ : 0 < τ)
     (Real.measurable_exp.comp (measurable_const.mul measurable_id)))) fun t (ht : 0 < t) => ?_
   have hsub : {x : ℂ | t < h x} ⊆ {x | |x.im| < τ * Real.exp (-t)} := by
     intro x hx
-    simp only [mem_setOf_eq, hh, lt_max_iff] at hx ⊢
+    simp only [mem_ofPred_eq, hh, lt_max_iff] at hx ⊢
     rcases hx with hx | hx
     · rcases eq_or_lt_of_le (abs_nonneg x.im) with h0 | h0
       · rw [← h0, div_zero, Real.log_zero] at hx; linarith
@@ -992,7 +992,7 @@ theorem integrable_of_log_bound {G : ℂ → ℝ} (hGm : Measurable G) {A R : �
   exact hGb x hxH (hx.trans hwR)
 
 /-- The truncation error `∫ |G − G ∘ clampIm τ| dσ` is `O(√τ · (1 + |log τ|))`, uniformly. -/
-theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (hGm : Measurable G) {A R : ℝ} (hA : 0 ≤ A)
+theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (_hGm : Measurable G) {A R : ℝ} (hA : 0 ≤ A)
     (hGb : ∀ u ∈ H, ‖u‖ ≤ 2 * R + 1 → |G u| ≤ A + |Real.log u.im|) (w : ℂ) {r τ : ℝ}
     (hr : 0 < r) (hτ : 0 < τ) (hτ1 : τ ≤ 1) (hwR : ‖w‖ + r ≤ R) :
     ∫ u, |G u - G (clampIm τ u)| ∂foldedCircle w r ≤
@@ -1030,7 +1030,7 @@ theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (hGm : Measurable G) {A R : 
         Set.indicator_nonneg (fun _ _ => hc0) u
       linarith
     · have hmem : u ∈ {u : ℂ | |u.im| < τ} := by
-        simp only [mem_setOf_eq]; rw [abs_of_pos huH']; exact h1
+        simp only [mem_ofPred_eq]; rw [abs_of_pos huH']; exact h1
       rw [Set.indicator_of_mem hmem]
       have hG1 := hGb u huH (by linarith [norm_nonneg u])
       have hcl : clampIm τ u ∈ H :=
@@ -1058,7 +1058,7 @@ theorem integral_abs_sub_clamp_le {G : ℂ → ℝ} (hGm : Measurable G) {A R : 
   have := mul_le_mul_of_nonneg_right hSle hc0
   nlinarith [this, hhle]
 
-theorem exists_tail_small {K c ε : ℝ} (hK : 0 ≤ K) (hε : 0 < ε) :
+theorem exists_tail_small {K c ε : ℝ} (_hK : 0 ≤ K) (hε : 0 < ε) :
     ∃ τ, 0 < τ ∧ τ ≤ 1 ∧ K * Real.sqrt τ * (c + 2 * |Real.log τ|) < ε := by
   have h1 : Tendsto (fun τ : ℝ => Real.log τ * τ ^ (1 / 2 : ℝ)) (𝓝[>] 0) (𝓝 0) :=
     tendsto_log_mul_rpow_nhdsGT_zero (by norm_num)

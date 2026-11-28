@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L5Bridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S2L5Bridge at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatRefl3
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSupp
 import LatticeProb.Bonanno.LQGMetric.Statement.Dimension
@@ -41,6 +41,7 @@ open KilledHeat
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
+omit [MeasurableSpace Ω] in
 lemma coordProc_neg (X : ℝ≥0 → Ω → ℂ) :
     coordProc (fun s ω => -X s ω) = fun p ω => -coordProc X p ω := by
   funext p ω

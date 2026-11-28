@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.AppA3SFub at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DG.AppA3SFub at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable).
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistSFub2
@@ -66,6 +66,7 @@ lemma sfub_integral_sq_Y {x : ℂ} (hx : x ∈ S) : ∫ ω, Y x ω ^ 2 ∂P ≤ 
   exact pow_le_pow_left₀ (norm_nonneg _) (hkM x hx) 2
 
 include hS hμS hYc in
+omit [MeasurableSpace Ω] in
 lemma sfub_integrable_slice (ω : Ω) : Integrable (fun x => Y x ω) μ := by
   obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn (hYc ω).continuousOn
   exact Integrable.of_bound (hYc ω).aestronglyMeasurable C

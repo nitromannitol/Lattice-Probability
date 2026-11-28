@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P29Inc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P29Inc at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareL1
 import Mathlib.Analysis.Calculus.MeanValue
 
@@ -200,7 +201,7 @@ theorem intervalShift_lintegral_le {a L r : ℝ} (hr : 0 < r) (hL : 0 < L) (u u'
     ENNReal.measurable_ofReal.comp (continuous_abs.comp ((hc.comp hf).sub (hc.comp hf'))).measurable
   rw [lintegral_add_left (f := fun v => ∑' n : ℤ,
     ENNReal.ofReal |gauss1 r (u - v + 2 * n * L) - gauss1 r (u' - v + 2 * n * L)|)
-    (Measurable.ennreal_tsum fun n : ℤ => hm _ _ (by fun_prop) (by fun_prop))]
+    (Measurable.tsum fun n : ℤ => hm _ _ (by fun_prop) (by fun_prop))]
   rw [lintegral_tsum fun n : ℤ => hmeas (fun w => u - w + 2 * n * L) (fun w => u' - w + 2 * n * L)
       (by fun_prop) (by fun_prop),
     lintegral_tsum fun n : ℤ => hmeas (fun w => u + w - 2 * a + 2 * n * L)

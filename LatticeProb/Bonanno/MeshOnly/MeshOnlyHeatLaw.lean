@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyHeatLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyHeatLaw at commit fdb5cad; only the module paths of local imports are changed, a deprecated name is replaced and an unused simp argument is removed. -/
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatKernel
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatPoissonLaw
 import Mathlib.MeasureTheory.Measure.Real
@@ -34,7 +34,7 @@ lemma uniformizedNStepPMF_toReal_eq_killed_pow (m : V → ℝ) (hm : ∀ v, 0 < 
   induction n generalizing x with
   | zero =>
     by_cases hxy : y = x <;>
-      simp [uniformizedNStepPMF, PMF.pure_apply, Matrix.one_apply, hxy, eq_comm]
+      simp [uniformizedNStepPMF, PMF.pure_apply, hxy, eq_comm]
   | succ n ih =>
     by_cases hx : x ∈ S
     · rw [uniformizedNStepPMF, PMF.bind_apply, tsum_fintype,
@@ -49,7 +49,7 @@ lemma uniformizedNStepPMF_toReal_eq_killed_pow (m : V → ℝ) (hm : ∀ v, 0 < 
       by_cases hz : z ∈ S
       · simp [killedUniformizationMatrix, hx, hz]
       · have hzy : y ≠ z := fun h => hz (h ▸ hy)
-        rw [N.killedUniformizationMatrix_pow_of_not_mem m S hz, if_neg hzy]
+        rw [N.killedUniformizationMatrix_pow_of_not_mem m S hz, ite_eq_right hzy]
         simp [killedUniformizationMatrix, hx, hz]
     · rw [N.uniformizedNStepPMF_of_not_mem m hm S hx,
         N.killedUniformizationMatrix_pow_of_not_mem m S hx]

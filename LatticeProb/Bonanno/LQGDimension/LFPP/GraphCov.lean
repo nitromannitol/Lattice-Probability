@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.GraphCov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.GraphCov at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.Blueprint.Draft.LFPPPlan
 import LatticeProb.Bonanno.LQGDimension.Section2.SubadditiveAux
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
@@ -779,14 +779,14 @@ theorem core_tendsto {ι κ : Type*} [Fintype κ] {l : Filter ι} [l.IsCountably
         · rw [abs_zero]; exact mul_nonneg hS0 (lk_nonneg _ _)
       have hGp : G i p = (if w0 i p.1 ≤ p.2 ∧ p.2 ≤ w1 i p.1 then Kf σ p.2 (b i p.1 p.2) else 0) -
           Kf σ p.2 (b0 i p.1) := by
-        simp only [hG]; rw [if_pos hp]
+        simp only [hG]; rw [ite_eq_left hp]
       have hbp : bound p = 2 * S * lk B p.2 := by
         simp only [hbound]; rw [Set.indicator_of_mem hp, one_mul]
       rw [hGp, hbp, Real.norm_eq_abs]
       have h3 := abs_sub (if w0 i p.1 ≤ p.2 ∧ p.2 ≤ w1 i p.1 then Kf σ p.2 (b i p.1 p.2) else 0)
         (Kf σ p.2 (b0 i p.1))
       linarith
-    · have hGp : G i p = 0 := by simp only [hG]; rw [if_neg hp]
+    · have hGp : G i p = 0 := by simp only [hG]; rw [ite_eq_right hp]
       have hbp : bound p = 0 := by
         simp only [hbound]; rw [Set.indicator_of_notMem hp, zero_mul]
       rw [hGp, hbp, norm_zero]
@@ -799,7 +799,7 @@ theorem core_tendsto {ι κ : Type*} [Fintype κ] {l : Filter ι} [l.IsCountably
           fun i => G i p := by
         filter_upwards [(hw0 p.1 hpo).eventually (eventually_le_atBot p.2),
           (hw1 p.1 hpo).eventually (eventually_ge_atTop p.2)] with i h0 h1
-        simp only [hG]; rw [if_pos hp, if_pos ⟨h0, h1⟩]
+        simp only [hG]; rw [ite_eq_left hp, ite_eq_left ⟨h0, h1⟩]
       refine Tendsto.congr' hev ?_
       have hsum : Tendsto (fun i => ∑ k, |σ k| * (|b i p.1 p.2 k - b0 i p.1 k| / |p.2|)) l
           (𝓝 0) := by
@@ -808,7 +808,7 @@ theorem core_tendsto {ι κ : Type*} [Fintype κ] {l : Filter ι} [l.IsCountably
         simpa using this
       exact squeeze_zero_norm (fun i => by rw [Real.norm_eq_abs]; exact abs_Kf_sub_le σ hp2 _ _)
         hsum
-    · simp only [hG]; simp only [if_neg hp]; exact tendsto_const_nhds
+    · simp only [hG]; simp only [ite_eq_right hp]; exact tendsto_const_nhds
   have hDCT := tendsto_integral_filter_of_dominated_convergence bound
     (hGmeas.mono fun i hi => hi.aestronglyMeasurable)
     (hGbound.mono fun i hi => ae_of_all _ hi) hbound_int hlim
@@ -821,7 +821,7 @@ theorem core_tendsto {ι κ : Type*} [Fintype κ] {l : Filter ι} [l.IsCountably
     refine ⟨hbound_int.mono' hGm.aestronglyMeasurable (ae_of_all _ hGb), fun x => ?_⟩
     by_cases hx : x ∈ Icc (0:ℝ) 1
     · rw [Set.indicator_of_mem hx]
-      simp only [hG, hx, if_true]
+      simp only [hG, hx, ite_true]
       have hind : (fun w => if w0 i x ≤ w ∧ w ≤ w1 i x then Kf σ w (b i x w) else 0) =
           (Icc (w0 i x) (w1 i x)).indicator (fun w => Kf σ w (b i x w)) := by
         funext w; simp [Set.indicator, mem_Icc]
@@ -837,7 +837,7 @@ theorem core_tendsto {ι κ : Type*} [Fintype κ] {l : Filter ι} [l.IsCountably
       rw [integral_sub hint1 (integrable_Kf σ _), hind, integral_indicator measurableSet_Icc,
         integral_Kf, integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (hlei x hx)]
     · rw [Set.indicator_of_notMem hx]
-      simp only [hG]; simp only [if_neg hx, integral_zero]
+      simp only [hG]; simp only [ite_eq_right hx, integral_zero]
   refine ⟨?_, ?_⟩
   · filter_upwards [hid] with i hi
     obtain ⟨hint, hx⟩ := hi
@@ -953,7 +953,7 @@ theorem graphCovLimit : GraphCovLimit := by
     simp [hBf, σ4, bvec, Fin.sum_univ_four]
     ring
   have hBc : Continuous Bf :=
-    continuous_const.mul (continuous_finset_sum _ fun k _ => continuous_const.mul
+    continuous_const.mul (continuous_finsetSum _ fun k _ => continuous_const.mul
       (continuous_bvec hfc continuous_const hf'c continuous_const k).abs)
   -- hypotheses of the dominated convergence
   have hf'lim : ∀ x w : ℝ, Tendsto (fun δ => f' (δ * w + x)) (𝓝[>] 0) (𝓝 (f' x)) := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGraph at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGraph at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and an unused simp argument is removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFModel
@@ -75,7 +75,7 @@ theorem boxNbr_eq_some_iff (n : ℕ) (z w : DGFFSite n) (d : Fin 4) :
     constructor
     · intro h; rw [← h]
     · intro h; exact Subtype.ext h.symm
-  · simp only [reduceCtorEq, false_iff]
+  · simp only [false_iff]
     intro h
     exact hm (h ▸ w.2)
 
@@ -110,10 +110,10 @@ theorem boxEdgeGraph_edgeCond (n : ℕ) (z w : DGFFSite n) :
       intro d
       unfold EdgeGraph.ind
       by_cases h : boxNbr n a d = some b
-      · rw [if_pos h, if_pos ((boxNbr_eq_some_iff n a b d).mp h)]
+      · rw [ite_eq_left h, ite_eq_left ((boxNbr_eq_some_iff n a b d).mp h)]
         unfold boxHalfCond
         simp [h]
-      · rw [if_neg h, if_neg (fun h' => h ((boxNbr_eq_some_iff n a b d).mpr h'))]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h ((boxNbr_eq_some_iff n a b d).mpr h'))]
         ring
     rw [Finset.sum_congr rfl (fun d _ => hd d), ← Finset.mul_sum, sum_dir_ind]
     split_ifs <;> ring
@@ -134,22 +134,22 @@ theorem boxEdgeGraph_edgeCond (n : ℕ) (z w : DGFFSite n) :
     simp only [ht]
     by_cases hxz : x = z <;> by_cases hxw : x = w
     · subst hxz; subst hxw
-      simp only [if_true, one_mul, mul_add, Finset.sum_add_distrib]
+      simp only [ite_true, one_mul, mul_add, Finset.sum_add_distrib]
       rfl
     · subst hxz
-      simp only [if_true, if_neg hxw, one_mul, zero_mul, add_zero]
+      simp only [ite_true, ite_eq_right hxw, one_mul, zero_mul, add_zero]
       rfl
     · subst hxw
-      simp only [if_true, if_neg hxz, one_mul, zero_mul, zero_add]
+      simp only [ite_true, ite_eq_right hxz, one_mul, zero_mul, zero_add]
       rfl
-    · simp only [if_neg hxz, if_neg hxw, zero_mul, add_zero, mul_zero, Finset.sum_const_zero]
+    · simp only [ite_eq_right hxz, ite_eq_right hxw, zero_mul, add_zero, mul_zero, Finset.sum_const_zero]
   rw [Finset.sum_congr rfl (fun x _ => hx x), Finset.sum_add_distrib, Finset.sum_ite_eq',
-    Finset.sum_ite_eq', if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _), hdir, hdir]
+    Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _), ite_eq_left (Finset.mem_univ _), hdir, hdir]
   have hsymm : latticeAdjacent w.1 z.1 ↔ latticeAdjacent z.1 w.1 :=
     ⟨latticeAdjacent_symm, latticeAdjacent_symm⟩
   by_cases hadj : latticeAdjacent z.1 w.1
-  · rw [if_pos hadj, if_pos (hsymm.mpr hadj), if_pos hadj]; ring
-  · rw [if_neg hadj, if_neg (fun h => hadj (hsymm.mp h)), if_neg hadj]; ring
+  · rw [ite_eq_left hadj, ite_eq_left (hsymm.mpr hadj), ite_eq_left hadj]; ring
+  · rw [ite_eq_right hadj, ite_eq_right (fun h => hadj (hsymm.mp h)), ite_eq_right hadj]; ring
 
 theorem boxEdgeGraph_bdryCond (n : ℕ) (z : DGFFSite n) :
     (boxEdgeGraph n).bdryCond z = boxBoundaryConductance n z := by
@@ -168,25 +168,25 @@ theorem boxEdgeGraph_bdryCond (n : ℕ) (z : DGFFSite n) :
       rw [htail]; exact Option.some_ne_none x
     by_cases hxz : x = z
     · subst hxz
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       apply Finset.sum_congr rfl
       intro d _
-      rw [if_neg (hnone d), zero_mul, add_zero]
+      rw [ite_eq_right (hnone d), zero_mul, add_zero]
       have hind : EdgeGraph.ind ((boxEdgeGraph n).tail (x, d)) x = 1 := by
         unfold EdgeGraph.ind; rw [htail]; simp
       rw [hind, one_mul]
       have hh : (boxEdgeGraph n).head (x, d) = boxNbr n x d := rfl
       by_cases hb : boxNbr n x d = none
-      · rw [if_pos (hh.trans hb), if_pos hb]; rfl
-      · rw [if_neg (fun h => hb (hh.symm.trans h)), if_neg hb]; rfl
-    · rw [if_neg hxz]
+      · rw [ite_eq_left (hh.trans hb), ite_eq_left hb]; rfl
+      · rw [ite_eq_right (fun h => hb (hh.symm.trans h)), ite_eq_right hb]; rfl
+    · rw [ite_eq_right hxz]
       apply Finset.sum_eq_zero
       intro d _
-      rw [if_neg (hnone d), zero_mul, add_zero]
+      rw [ite_eq_right (hnone d), zero_mul, add_zero]
       have hind : EdgeGraph.ind ((boxEdgeGraph n).tail (x, d)) z = 0 := by
         unfold EdgeGraph.ind; rw [htail]; simp [hxz]
       rw [hind, zero_mul, mul_zero]
-  rw [Finset.sum_congr rfl (fun x _ => hx x), Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+  rw [Finset.sum_congr rfl (fun x _ => hx x), Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
   have hz := z.2
   rw [mem_interiorSites] at hz
   have hd : ∀ d : Fin 4, boxHalfCond n (z, d) * (if boxNbr n z d = none then 1 else 0) =
@@ -195,8 +195,8 @@ theorem boxEdgeGraph_bdryCond (n : ℕ) (z : DGFFSite n) :
     unfold boxHalfCond
     simp only
     by_cases h : boxNbr n z d = none
-    · rw [if_pos h, if_pos h, if_pos ((boxNbr_eq_none_iff n z d).mp h), mul_one]
-    · rw [if_neg h, if_neg h, if_neg (fun h' => h ((boxNbr_eq_none_iff n z d).mpr h')), mul_zero]
+    · rw [ite_eq_left h, ite_eq_left h, ite_eq_left ((boxNbr_eq_none_iff n z d).mp h), mul_one]
+    · rw [ite_eq_right h, ite_eq_right h, ite_eq_right (fun h' => h ((boxNbr_eq_none_iff n z d).mpr h')), mul_zero]
   rw [Finset.sum_congr rfl (fun d _ => hd d), Fin.sum_univ_four]
   unfold boxBoundaryConductance
   have d0 : dirVec 0 = (1, 0) := rfl

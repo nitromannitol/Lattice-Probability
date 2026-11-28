@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Poly at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36Poly at commit fdb5cad; only the module paths of local imports are changed, `simpa` becomes `simp` where `simp` already closes the goal.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.Adapter
 import LatticeProb.Bonanno.LQGDimension.LFPP.PolygonRiemann
@@ -36,7 +36,7 @@ theorem isDGPath_polyPath (V : ℕ → ℂ) (m : ℕ) (hm : 0 < m) :
   refine ⟨?_, ?_, mapsTo_univ _ _, continuousOn_polyPath V m hm, ?_⟩
   · have h00 : (0:ℝ) ∈ Icc ((0:ℝ)/m) (((0:ℝ)+1)/m) := ⟨by norm_num, by positivity⟩
     have h0eq : polyPath V m 0 = edgeAff V m 0 0 := by
-      have := polyPath_eq_edgeAff V m hm 0 hm 0 (by simpa using h00)
+      have := polyPath_eq_edgeAff V m hm 0 hm 0 (by simp)
       simpa using this
     rw [h0eq]
     unfold edgeAff

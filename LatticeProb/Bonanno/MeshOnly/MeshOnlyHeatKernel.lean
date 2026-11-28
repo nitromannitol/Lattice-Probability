@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyHeatKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyHeatKernel at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatPositivity
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatUniformization
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatMatrixBounds
@@ -52,7 +52,7 @@ lemma killedHeatDensity_apply (m : V → ℝ) (S : Set V) {x : V} (hx : x ∈ S)
     ext v
     by_cases hv : v = x
     · subst v; simp [hx]
-    · simp [Pi.single_eq_of_ne hv, hv]
+    · simp [hv]
   simp [killedHeatDensity, killedHeatFlow, hi, Matrix.mulVec_single, div_eq_mul_inv]
 
 lemma hasDerivAt_killedHeatDensity_weighted_sq (m : V → ℝ) (hm : ∀ v, m v ≠ 0)

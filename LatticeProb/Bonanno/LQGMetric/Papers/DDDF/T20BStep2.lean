@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20BStep2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20BStep2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20BBlocks
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L24
 import LatticeProb.Bonanno.LQGMetric.Prob.EfronSteinCopy
@@ -131,7 +131,7 @@ theorem dddf_t20_step2 (hW : IsWhiteNoise P W) (Q : PsiParams) (hQ : PsiSmall Q)
   -- the length functional on the pieces
   have hfX : ∀ z, fLen ξ (fun j => X j z) = L23.logLen ξ (fun x => ∑ o, G o x z.1) := fun z =>
     fLen_eq (continuous_finsetSum _ fun o _ => hGc o z.1) fun c => by
-      simp only [X, R, restrD, Finset.sum_apply]
+      simp only [X, R, restrD]
   have hfU : ∀ z i, fLen ξ (Function.update (fun j => X j z) i (X' i z)) =
       L23.logLen ξ (fun x => ∑ o, G o x z.1 - G i x z.1 + G i x z.2) := fun z i =>
     fLen_eq (((continuous_finsetSum _ fun o _ => hGc o z.1).sub (hGc i z.1)).add (hGc i z.2))

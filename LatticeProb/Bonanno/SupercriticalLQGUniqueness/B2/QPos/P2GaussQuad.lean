@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussQuad at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussQuad at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GaussLinAlg
 
  
@@ -133,7 +133,7 @@ theorem integral_cexp_shift_sq (K : Matrix V V ℝ) (hK : K.PosDef) (θ : V → 
           apply Finset.sum_congr rfl; intro i _; ring]
         ring
       have hφ : (fun v => (WithLp.toLp 2 φ : EuclideanSpace ℝ V) v) = φ := rfl
-      simp only [hφ]
+      simp only
       rw [show (∑ v, θ v * ((WithLp.toLp 2 φ : EuclideanSpace ℝ V) v + w) ^ 2 / 2) =
         ∑ v, θ v * (φ v + w) ^ 2 / 2 from rfl, hexpand]
       rw [Complex.ofReal_add, add_mul, Complex.exp_add, Complex.ofReal_sum, Finset.sum_mul,
@@ -150,9 +150,9 @@ theorem integral_cexp_shift_sq (K : Matrix V V ℝ) (hK : K.PosDef) (θ : V → 
   have h0 := hgen 0
   simp only [add_zero] at h0
   rw [h0]
-  simp only [zero_mul, Complex.ofReal_zero, zero_pow two_ne_zero, mul_zero, neg_zero,
-    zero_div, Complex.exp_zero, mul_one, one_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-    zero_pow, zero_div]
+  simp only [zero_mul, Complex.ofReal_zero, zero_pow two_ne_zero, neg_zero,
+    zero_div, Complex.exp_zero, mul_one, one_mul,
+    zero_div]
   have hsum := GaussDiag.sum_beta_sq_div K θ hK p hp
   rw [Finset.prod_mul_distrib, ← Complex.exp_sum]
   have hterm : ∀ i, -((u * GaussDiag.β K θ i : ℝ) * I) ^ 2 / (4 * quadCoeff (GaussDiag.μ K θ i)) =

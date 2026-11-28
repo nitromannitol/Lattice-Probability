@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovZBIndep at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovZBIndep at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGerm
 
 /-!
@@ -37,6 +37,7 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
   {h : Ω → DistC}
 
 omit [IsProbabilityMeasure P] in
+omit [MeasurableSpace Ω] in
 lemma comap_pi_eq_iSup {T : Type*} (Y : T → Ω → ℝ) :
     MeasurableSpace.comap (fun ω t => Y t ω) MeasurableSpace.pi =
       ⨆ I : Finset T, MeasurableSpace.comap (fun ω (t : I) => Y t ω) inferInstance := by
@@ -102,6 +103,7 @@ theorem indep_cmLin_fieldSigmaClosed (hh : IsNormalizedWPGFF h P) {U : Opens ℂ
       simp [this]
 
 omit [IsProbabilityMeasure P] in
+omit [MeasurableSpace Ω] in
 lemma comap_finset_mono {T : Type*} (Y : T → Ω → ℝ) {I₁ I₂ : Finset T} (hI : I₁ ⊆ I₂) :
     MeasurableSpace.comap (fun ω (t : I₁) => Y t ω) inferInstance ≤
       MeasurableSpace.comap (fun ω (t : I₂) => Y t ω) inferInstance := by

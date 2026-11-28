@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.BubbleCutoff at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.BubbleCutoff at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused tactics are removed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.MixedPoincare
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -240,8 +240,8 @@ lemma bubbleCutoff_expNegInvGlue_hasDerivAt (x : ℝ) :
     simp
   rw [e] at h
   refine h.congr_deriv ?_
-  simp only [Polynomial.derivative_one, sub_zero, Polynomial.eval_mul, Polynomial.eval_pow,
-    Polynomial.eval_X, Polynomial.eval_one, mul_one]
+  simp only [Polynomial.derivative_one, sub_zero, Polynomial.eval_pow,
+    Polynomial.eval_X, mul_one]
   rw [div_eq_mul_inv, inv_pow]
   ring
 
@@ -274,9 +274,7 @@ lemma bubbleCutoff_deriv_smoothTransition_bound_form (x : ℝ) :
         (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 := by
   rw [(bubbleCutoff_hasDerivAt_smoothTransition x).deriv]
   congr 1
-  first
-    | ring
-    | ring_nf
+  ring
 
 /-- The key ratio bound: `ab/D² ≤ e^{v-u}` with `a = e^{-u}`, `b = e^{-v}`, `D = a + b`. -/
 lemma bubbleCutoff_ratio_le (u v : ℝ) :
@@ -295,7 +293,7 @@ lemma bubbleCutoff_ratio_le (u v : ℝ) :
   exact mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le
 
 /-- `|s'|` in terms of `u = 1/x`, `v = 1/(1-x)` in the window `0 < x < 1`. -/
-lemma bubbleCutoff_abs_deriv_smoothTransition_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+lemma bubbleCutoff_abs_deriv_smoothTransition_eq {x : ℝ} (_hx0 : 0 < x) (_hx1 : x < 1) :
     |deriv Real.smoothTransition x| =
       ((x⁻¹) ^ 2 + ((1 - x)⁻¹) ^ 2) *
         (expNegInvGlue x * expNegInvGlue (1 - x) /
@@ -310,9 +308,7 @@ lemma bubbleCutoff_abs_deriv_smoothTransition_eq {x : ℝ} (hx0 : 0 < x) (hx1 : 
   rw [abs_of_nonneg (div_nonneg hnum
     (pow_pos (Real.smoothTransition.pos_denom x) 2).le)]
   simp only [← inv_pow]
-  first
-    | ring
-    | ring_nf
+  ring
 
 /-- `u²e^{-u} ≤ 4e^{-2}` (from `y e^{-y} ≤ e^{-1}` with `y = u/2`). -/
 lemma bubbleCutoff_sq_mul_exp_neg_le {u : ℝ} (hu : 0 ≤ u) :
@@ -469,7 +465,7 @@ lemma bubbleCutoff_logCutoffRadial_eq_zero {r R : ℝ} (hr : 0 < r) (h : 2 * r <
     (hs : s < (2 * r) ^ 2) : logCutoffRadial r R s = 0 := by
   have hL : 0 < Real.log (R / (2 * r)) := bubbleCutoff_log_pos hr h
   by_cases h0 : s ≤ 0
-  · simp only [logCutoffRadial, if_pos h0]
+  · simp only [logCutoffRadial, ite_eq_left h0]
   · have hspos : 0 < s := lt_of_not_ge h0
     have hsle : Real.log s ≤ Real.log ((2 * r) ^ 2) :=
       (Real.log_le_log_iff hspos (by positivity)).mpr hs.le
@@ -482,7 +478,7 @@ lemma bubbleCutoff_logCutoffRadial_eq_zero {r R : ℝ} (hr : 0 < r) (h : 2 * r <
           (Real.log s - 2 * Real.log (2 * r)) / 2 := by ring
       rw [h5]
       exact div_nonpos_of_nonpos_of_nonneg h4 (by norm_num)
-    simp only [logCutoffRadial, if_neg h0, logCutoffProfile]
+    simp only [logCutoffRadial, ite_eq_right h0, logCutoffProfile]
     exact Real.smoothTransition.zero_of_nonpos
       (mul_nonpos_of_nonpos_of_nonneg hfac (inv_nonneg.mpr hL.le))
 
@@ -494,7 +490,7 @@ lemma bubbleCutoff_contDiff_logCutoffRadial {r R : ℝ} (hr : 0 < r) (h : 2 * r 
   rcases lt_trichotomy s 0 with hs | hs | hs
   · refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
     filter_upwards [eventually_lt_nhds hs] with t ht
-    simp only [logCutoffRadial, if_pos ht.le]
+    simp only [logCutoffRadial, ite_eq_left ht.le]
   · subst hs
     refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
     filter_upwards [Iio_mem_nhds (show (0 : ℝ) < (2 * r) ^ 2 by positivity)] with t ht
@@ -502,7 +498,7 @@ lemma bubbleCutoff_contDiff_logCutoffRadial {r R : ℝ} (hr : 0 < r) (h : 2 * r 
   · refine (((bubbleCutoff_contDiff_logCutoffProfile r R).contDiffAt.comp s
       (((Real.contDiffAt_log (x := s)).2 hs.ne').div_const 2))).congr_of_eventuallyEq ?_
     filter_upwards [eventually_gt_nhds hs] with t ht
-    simp only [logCutoffRadial, Function.comp_def, if_neg ht.not_ge]
+    simp only [logCutoffRadial, Function.comp_def, ite_eq_right ht.not_ge]
 
 lemma bubbleCutoff_differentiable_logCutoffRadial {r R : ℝ} (hr : 0 < r) (h : 2 * r < R) :
     Differentiable ℝ (logCutoffRadial r R) := by
@@ -510,7 +506,7 @@ lemma bubbleCutoff_differentiable_logCutoffRadial {r R : ℝ} (hr : 0 < r) (h : 
   rcases lt_trichotomy s 0 with hs | hs | hs
   · refine (differentiableAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
     filter_upwards [eventually_lt_nhds hs] with t ht
-    simp only [logCutoffRadial, if_pos ht.le]
+    simp only [logCutoffRadial, ite_eq_left ht.le]
   · subst hs
     refine (differentiableAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
     filter_upwards [Iio_mem_nhds (show (0 : ℝ) < (2 * r) ^ 2 by positivity)] with t ht
@@ -518,7 +514,7 @@ lemma bubbleCutoff_differentiable_logCutoffRadial {r R : ℝ} (hr : 0 < r) (h : 
   · refine ((bubbleCutoff_differentiable_logCutoffProfile r R (Real.log s / 2)).comp s
       ((Real.differentiableAt_log hs.ne').div_const 2)).congr_of_eventuallyEq ?_
     filter_upwards [eventually_gt_nhds hs] with t ht
-    simp only [logCutoffRadial, Function.comp_def, if_neg ht.not_ge]
+    simp only [logCutoffRadial, Function.comp_def, ite_eq_right ht.not_ge]
 
 /-- Derivative bound for the rescaled profile: the affine rescaling divides the derivative by
 the window length `L = log (R/(2r))`. -/
@@ -558,17 +554,14 @@ lemma bubbleCutoff_deriv_logCutoffRadial_le {r R : ℝ} (hr : 0 < r) (h : 2 * r 
   have hL : 0 < Real.log (R / (2 * r)) := bubbleCutoff_log_pos hr h
   have hev : logCutoffRadial r R =ᶠ[𝓝 s] fun t => logCutoffProfile r R (Real.log t / 2) := by
     filter_upwards [eventually_gt_nhds hs] with t ht
-    simp only [logCutoffRadial, if_neg (not_le.mpr ht)]
+    simp only [logCutoffRadial, ite_eq_right (not_le.mpr ht)]
   have hder : HasDerivAt (fun t : ℝ => logCutoffProfile r R (Real.log t / 2))
       (deriv (logCutoffProfile r R) (Real.log s / 2) * (2 * s)⁻¹) s := by
     have hlog : HasDerivAt (fun t : ℝ => Real.log t / 2) ((2 * s)⁻¹) s := by
       have h0 : HasDerivAt (fun t : ℝ => Real.log t / 2) (s⁻¹ / 2) s :=
         (Real.hasDerivAt_log hs.ne').div_const 2
       have e : s⁻¹ / 2 = (2 * s)⁻¹ := by
-        first
-          | (simp only [div_eq_mul_inv]; field_simp; ring)
-          | (field_simp; ring)
-          | ring_nf
+        simp only [div_eq_mul_inv]; field_simp
       rwa [e] at h0
     have hcomp :=
       (bubbleCutoff_differentiable_logCutoffProfile r R (Real.log s / 2)).hasDerivAt.comp s hlog
@@ -585,17 +578,14 @@ lemma bubbleCutoff_deriv_logCutoffRadial_le {r R : ℝ} (hr : 0 < r) (h : 2 * r 
       ≤ (logCutoffConst / Real.log (R / (2 * r))) * (2 * s)⁻¹ :=
         mul_le_mul_of_nonneg_right hψb (by positivity)
     _ = logCutoffConst / (Real.log (R / (2 * r)) * 2 * s) := by
-        first
-          | (simp only [div_eq_mul_inv]; field_simp; ring)
-          | (field_simp; ring)
-          | ring_nf
+        simp only [div_eq_mul_inv]; field_simp
 
 lemma bubbleCutoff_logCutoff_mem_Icc (p : ℂ) (r R : ℝ) (x : ℂ) :
     logCutoff p r R x ∈ Set.Icc 0 1 := by
   by_cases hs : ‖x - p‖ ^ 2 ≤ 0
-  · simp only [logCutoff, logCutoffRadial, if_pos hs]
+  · simp only [logCutoff, logCutoffRadial, ite_eq_left hs]
     exact ⟨le_rfl, zero_le_one⟩
-  · simp only [logCutoff, logCutoffRadial, if_neg hs, logCutoffProfile]
+  · simp only [logCutoff, logCutoffRadial, ite_eq_right hs, logCutoffProfile]
     exact ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
 lemma bubbleCutoff_logCutoff_eq_zero (p : ℂ) {r R : ℝ} (hr : 0 < r) (h : 2 * r < R) {x : ℂ}
@@ -603,7 +593,7 @@ lemma bubbleCutoff_logCutoff_eq_zero (p : ℂ) {r R : ℝ} (hr : 0 < r) (h : 2 *
   have hL : 0 < Real.log (R / (2 * r)) := bubbleCutoff_log_pos hr h
   have h2r : 0 < 2 * r := by linarith
   by_cases hs : ‖x - p‖ ^ 2 ≤ 0
-  · simp only [logCutoff, logCutoffRadial, if_pos hs]
+  · simp only [logCutoff, logCutoffRadial, ite_eq_left hs]
   · have hspos : 0 < ‖x - p‖ ^ 2 := lt_of_not_ge hs
     have hsle : ‖x - p‖ ^ 2 ≤ (2 * r) ^ 2 := by nlinarith [norm_nonneg (x - p)]
     have hlog : Real.log (‖x - p‖ ^ 2) / 2 ≤ Real.log (2 * r) := by
@@ -613,7 +603,7 @@ lemma bubbleCutoff_logCutoff_eq_zero (p : ℂ) {r R : ℝ} (hr : 0 < r) (h : 2 *
       rw [hp] at h1
       rw [div_le_iff₀ (by norm_num : (0 : ℝ) < 2)]
       linarith
-    simp only [logCutoff, logCutoffRadial, if_neg hs, logCutoffProfile]
+    simp only [logCutoff, logCutoffRadial, ite_eq_right hs, logCutoffProfile]
     exact Real.smoothTransition.zero_of_nonpos
       (mul_nonpos_of_nonpos_of_nonneg (by linarith) (inv_nonneg.mpr hL.le))
 
@@ -638,7 +628,7 @@ lemma bubbleCutoff_logCutoff_eq_one (p : ℂ) {r R : ℝ} (hr : 0 < r) (h : 2 * 
         mul_one]
     rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
     linarith
-  simp only [logCutoff, logCutoffRadial, if_neg (not_le.mpr hspos), logCutoffProfile]
+  simp only [logCutoff, logCutoffRadial, ite_eq_right (not_le.mpr hspos), logCutoffProfile]
   refine Real.smoothTransition.one_of_one_le ?_
   have h3 : (1 : ℝ) ≤ (Real.log (‖x - p‖ ^ 2) / 2 - Real.log (2 * r)) *
       (Real.log (R / (2 * r)))⁻¹ := by
@@ -713,9 +703,6 @@ lemma bubbleCutoff_fderiv_logCutoff_le (p : ℂ) {r R : ℝ} (hr : 0 < r) (h : 2
             (by positivity)
       _ = logCutoffConst / (Real.log (R / (2 * r)) * ‖x - p‖) := by
           rw [pow_two]
-          first
-            | field_simp
-            | (field_simp; ring)
-            | ring_nf
+          field_simp
 
 end QuantumZipper.K3

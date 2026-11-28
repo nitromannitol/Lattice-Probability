@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.ForwardFlow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.ForwardFlow at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardODE
 import LatticeProb.Bonanno.QuantumZipper.SLE.Defs
 import Mathlib.Analysis.ODE.Gronwall
@@ -450,7 +450,7 @@ theorem fwdMap_congr_drive {W W' : ℝ → ℝ} (hW : Continuous W) (hW' : Conti
       fwdMap_eq hW' hz (isForwardSol_congr_drive h hu) ⟨hT, le_rfl⟩]
   · have hex' : ¬ ∃ u, IsForwardSol W' z T u := fun ⟨u, hu⟩ =>
       hex ⟨u, isForwardSol_congr_drive (fun r hr => (h r hr).symm) hu⟩
-    simp only [fwdMap, dif_neg hex, dif_neg hex']
+    simp only [fwdMap, dite_eq_right hex, dite_eq_right hex']
 
 /-- The set of non-swallowing paths is open in `C([0,T])`, and `f_T(z)` is continuous on it. -/
 theorem isOpen_goodPaths_continuousOn_fwdMap (hz : 0 < z.im) {T : ℝ} (hT : 0 ≤ T) :

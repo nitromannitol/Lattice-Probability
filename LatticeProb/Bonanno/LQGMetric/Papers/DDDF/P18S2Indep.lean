@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.P18S2Indep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.P18S2Indep at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, `<;>` becomes `;` where one goal remains, unused tactics and simp arguments are removed, and `simpa` becomes `simp` where `simp` already closes the goal. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S2Site
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Indep
 import LatticeProb.Bonanno.LQGMetric.Perc.Peierls
@@ -46,16 +46,17 @@ lemma continuous_sbox (x : ℤ × ℤ) : Continuous (sbox x) :=
 
 lemma sbox_re (x : ℤ × ℤ) (y : ℂ) : (sbox x y).re ∈ Icc (x.1 : ℝ) (x.1 + 3) := by
   have := (projIcc (x.1 : ℝ) (x.1 + 3) (by linarith) y.re).2
-  simpa [sbox] using this
+  simp [sbox]
 
 lemma sbox_im (x : ℤ × ℤ) (y : ℂ) : (sbox x y).im ∈ Icc (x.2 : ℝ) (x.2 + 3) := by
   have := (projIcc (x.2 : ℝ) (x.2 + 3) (by linarith) y.im).2
-  simpa [sbox] using this
+  simp [sbox]
 
 lemma sbox_of_mem {x : ℤ × ℤ} {y : ℂ} (h1 : y.re ∈ Icc (x.1 : ℝ) (x.1 + 3))
     (h2 : y.im ∈ Icc (x.2 : ℝ) (x.2 + 3)) : sbox x y = y := by
   apply Complex.ext <;> simp [sbox, projIcc_of_mem _ h1, projIcc_of_mem _ h2]
 
+omit [MeasurableSpace Ω] in
 /-- an event `{ℓ < L(R)}` for `R` in the box of `x` is an event of `ψ ∘ sbox x` -/
 lemma exists_set_gt_lenObs {Y : ℂ → Ω → ℝ} (hYc : ∀ ω, Continuous fun x => Y x ω) (ℓ : ℝ)
     (x : ℤ × ℤ) (R : MarkedRect)
@@ -73,6 +74,7 @@ lemma exists_set_gt_lenObs {Y : ℂ → Ω → ℝ} (hYc : ∀ ω, Continuous fu
   show ℓ < (rectLen ξ (fun y => Y y ω) R).toReal ↔ _
   rw [rectLen, e]; exact h
 
+omit [MeasurableSpace Ω] in
 /-- **the badness of the site `x` is an event of `ψ ∘ sbox x`** -/
 theorem siteBad_eq_preimage {Y : ℂ → Ω → ℝ} (hYc : ∀ ω, Continuous fun x => Y x ω) (ℓ : ℝ)
     (x : ℤ × ℤ) :
@@ -89,17 +91,17 @@ theorem siteBad_eq_preimage {Y : ℂ → Ω → ℝ} (hYc : ∀ ω, Continuous f
     · rcases h1 with h1 | h1 <;> linarith [hy.1.1]
     · rcases h2 with h2 | h2 <;> linarith [hy.2.1]
   obtain ⟨T1, hT1, h1⟩ := exists_set_gt_lenObs (ξ := ξ) hYc ℓ x (sB (sh x))
-    (mk _ (by left; simp [sB, sh]) (by left; simp [sB, sh]) (by simp [sB, sh] <;> linarith)
+    (mk _ (by left; simp [sB, sh]) (by left; simp [sB, sh]) (by simp [sB, sh])
       (by simp [sB, sh]))
   obtain ⟨T2, hT2, h2⟩ := exists_set_gt_lenObs (ξ := ξ) hYc ℓ x (sT (sh x))
-    (mk _ (by left; simp [sT, sh]) (by right; simp [sT, sh] <;> ring) (by simp [sT, sh] <;> linarith)
-      (by simp [sT, sh] <;> linarith))
+    (mk _ (by left; simp [sT, sh]) (by right; simp [sT, sh]; ring) (by simp [sT, sh])
+      (by simp [sT, sh]; linarith))
   obtain ⟨T3, hT3, h3⟩ := exists_set_gt_lenObs (ξ := ξ) hYc ℓ x (sL (sh x))
     (mk _ (by left; simp [sL, sh]) (by left; simp [sL, sh]) (by simp [sL, sh])
-      (by simp [sL, sh] <;> linarith))
+      (by simp [sL, sh]))
   obtain ⟨T4, hT4, h4⟩ := exists_set_gt_lenObs (ξ := ξ) hYc ℓ x (sR (sh x))
-    (mk _ (by right; simp [sR, sh] <;> ring) (by left; simp [sR, sh]) (by simp [sR, sh] <;> linarith)
-      (by simp [sR, sh] <;> linarith))
+    (mk _ (by right; simp [sR, sh]; ring) (by left; simp [sR, sh]) (by simp [sR, sh]; linarith)
+      (by simp [sR, sh]))
   refine ⟨T1 ∪ T2 ∪ T3 ∪ T4, ((hT1.union hT2).union hT3).union hT4, ?_⟩
   ext ω
   simp only [siteBad, mem_union, mem_ofPred_eq, h1, h2, h3, h4]

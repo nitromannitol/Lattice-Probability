@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Prop43CM at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S5.Prop43CM at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.EventDefs
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
@@ -51,6 +51,7 @@ lemma subTest_eq_addFun_neg_cm (g : DistC) (φ : TestC) :
     subTest g φ = addFun g (testCont (-φ)) := by
   rw [subTest, testCont_neg_cm]
 
+omit [IsProbabilityMeasure P] in
 /-- GM (5.6), unconditional form: `P[pair0 (h − φ) ∈ S] ≤ Λ P[pair0 h ∈ S]` if the
 Cameron–Martin density of `h − φ` is `≤ Λ` on `S`. -/
 theorem measure_subTest_le_cm (hh : IsWholePlaneGFF h P) (φ : TestC)
@@ -72,6 +73,7 @@ theorem measure_subTest_le_cm (hh : IsWholePlaneGFF h P) (φ : TestC)
     _ = ENNReal.ofReal Λ * lawPair0 h P S := by
         rw [setLIntegral_const]
 
+omit [IsProbabilityMeasure P] in
 /-- GM (5.6)–(5.7) integrated over an event `B`: if `B ∩ {φc = φ} = {pair0 h ∈ C φ}` with
 `C φ` invariant under `g ↦ g − φ`, the random `φc` takes values in the finite set `G`, a.s. on `X`
 the field `h − φc` lies in `C_T`, and the density of `h − φ` is `≤ Λ` on `C_T`, then

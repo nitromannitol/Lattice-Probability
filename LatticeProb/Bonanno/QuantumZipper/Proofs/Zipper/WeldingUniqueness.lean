@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.WeldingUniqueness at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Zipper.WeldingUniqueness at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Blueprint.ComplexAnalysis
 import LatticeProb.Bonanno.QuantumZipper.Analysis.Removability
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseHolo
@@ -48,7 +48,7 @@ theorem revSol_norm_gt_half {W : ℝ → ℝ} {z : ℂ} {T M : ℝ} {u : ℝ →
     (hu : IsReverseSol W z T u) (hM : ∀ s ∈ Icc (0 : ℝ) T, |W s| ≤ M)
     (hz : 4 * (M + T + 1) ≤ ‖z‖) : ∀ s ∈ Icc (0 : ℝ) T, ‖z‖ / 2 < ‖u s‖ := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨s₁, hs₁, hs₁'⟩ := hcon
   have hT : 0 ≤ T := hs₁.1.trans hs₁.2
   have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM 0 ⟨le_rfl, hT⟩)
@@ -62,7 +62,7 @@ theorem revSol_norm_gt_half {W : ℝ → ℝ} {z : ℂ} {T M : ℝ} {u : ℝ →
   set s₀ := sInf S
   have hlt : ∀ r ∈ Icc (0 : ℝ) T, r < s₀ → ‖z‖ / 2 < ‖u r‖ := fun r hr hrs => by
     by_contra h
-    push_neg at h
+    push Not at h
     exact absurd (csInf_le hSbdd ⟨hr, h⟩) (not_le.2 hrs)
   have heq := (hu.2 s₀ hs₀.1).2
   have hint : ‖∫ r in (0 : ℝ)..s₀, 2 / u r‖ ≤ 4 / ‖z‖ * |s₀ - 0| := by
@@ -344,14 +344,14 @@ theorem GlueData.bound (hF : GlueData F a b φ) : ∃ C : ℝ, ∀ z ∈ Hbar, �
   · have := mem_of_Hbar_of_H hc (isClosed_le continuous_norm continuous_const) (P := {w | ‖w‖ ≤ C})
       (fun w hw hwR => hCR w hw hwR) hz hzR
     exact this.trans (le_max_left _ _)
-  · push_neg at hzR
+  · push Not at hzR
     exact (hC' z ⟨hz, by simpa using hzR⟩).trans (le_max_right _ _)
 
 theorem glueInv_spec (hF : GlueData F a b φ) {w : ℂ} (hw : w ∈ Hbar) :
     glueInv F w ∈ Hbar ∧ F (glueInv F w) = w := by
   have h : ∃ x ∈ Hbar, F x = w := hF.surj hw
   unfold glueInv
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem glueMap_apply (hF : GlueData F a b φ) (hF' : GlueData F' a b φ')
@@ -412,9 +412,9 @@ theorem reflHbar_mem (z : ℂ) : reflHbar z ∈ Hbar := by
   split_ifs with h
   · exact h
   · show (0 : ℝ) ≤ (conj z).im
-    simp only [conj_im]; push_neg at h; linarith
+    simp only [conj_im]; push Not at h; linarith
 
-theorem reflHbar_of_mem {z : ℂ} (hz : z ∈ Hbar) : reflHbar z = z := if_pos hz
+theorem reflHbar_of_mem {z : ℂ} (hz : z ∈ Hbar) : reflHbar z = z := ite_eq_left hz
 
 theorem norm_reflHbar (z : ℂ) : ‖reflHbar z‖ = ‖z‖ := by
   unfold reflHbar; split_ifs <;> simp
@@ -480,14 +480,14 @@ theorem glueExt_inv (hF : GlueData F a b φ) (hF' : GlueData F' a b φ')
   have hφ' : EqOn φ' φ (Icc a 0) := fun s hs => (hφ hs).symm
   by_cases hw : 0 ≤ w.im
   · have hm := glueMap_mem hF hF' hφ hw
-    simp only [glueExt, if_pos hw, if_pos (show 0 ≤ (glueMap F F' w).im from hm)]
+    simp only [glueExt, ite_eq_left hw, ite_eq_left (show 0 ≤ (glueMap F F' w).im from hm)]
     exact glueMap_inv hF hF' hφ hw
-  · push_neg at hw
+  · push Not at hw
     have hcw : conj w ∈ H := by show (0 : ℝ) < (conj w).im; simp only [conj_im]; linarith
     have hm := glueMap_H hF hF' hφ hcw
     have hneg : ¬ (0 ≤ (conj (glueMap F F' (conj w))).im) := by
       simp only [conj_im, not_le, neg_neg_iff_pos]; exact hm
-    simp only [glueExt, if_neg (not_le.2 hw), if_neg hneg, Complex.conj_conj]
+    simp only [glueExt, ite_eq_right (not_le.2 hw), ite_eq_right hneg, Complex.conj_conj]
     rw [glueMap_inv hF hF' hφ (wu_H_subset_Hbar hcw), Complex.conj_conj]
 
 theorem glueExt_bound (hF : GlueData F a b φ) (hF' : GlueData F' a b φ')
@@ -503,11 +503,11 @@ theorem glueExt_bound (hF : GlueData F a b φ) (hF' : GlueData F' a b φ')
     exact (norm_sub_le _ _).trans (add_le_add (hC' x hx) (hC x hx))
   refine ⟨C' + C, fun w => ?_⟩
   by_cases hw : 0 ≤ w.im
-  · simp only [glueExt, if_pos hw]; exact hHbar w hw
-  · push_neg at hw
+  · simp only [glueExt, ite_eq_left hw]; exact hHbar w hw
+  · push Not at hw
     have hcw : conj w ∈ Hbar := by
       show (0 : ℝ) ≤ (conj w).im; simp only [conj_im]; linarith
-    simp only [glueExt, if_neg (not_le.2 hw)]
+    simp only [glueExt, ite_eq_right (not_le.2 hw)]
     have : conj (glueMap F F' (conj w)) - w = conj (glueMap F F' (conj w) - conj w) := by
       simp
     rw [this, Complex.norm_conj]
@@ -676,7 +676,7 @@ theorem revMap_eq_of_welding_eq (hCar : Blueprint.RevMapCaratheodory)
           rw [← hFeq hx, glueMap_apply hG hG' hweld (wu_H_subset_Hbar hx), hF'eq hx])
     refine hd.congr_of_eventuallyEq ?_
     filter_upwards [wu_isOpen_H.mem_nhds hw] with y hy
-    simp only [glueExt, if_pos (le_of_lt (show (0 : ℝ) < y.im from hy))]
+    simp only [glueExt, ite_eq_left (le_of_lt (show (0 : ℝ) < y.im from hy))]
   -- holomorphy off `K₀` and off the real line
   have hdoff : DifferentiableOn ℂ (glueExt F F') (K₀ᶜ \ {z | z.im = 0}) := by
     intro w ⟨hwK, hw0⟩
@@ -695,7 +695,7 @@ theorem revMap_eq_of_welding_eq (hCar : Blueprint.RevMapCaratheodory)
       filter_upwards [hopen.mem_nhds hneg] with y hy
       have hy' : y.im < 0 := hy
       have hcy : 0 ≤ (conj y).im := by simp only [conj_im]; linarith
-      simp only [glueExt, Function.comp, if_neg (not_le.2 hy'), if_pos hcy]
+      simp only [glueExt, Function.comp, ite_eq_right (not_le.2 hy'), ite_eq_left hcy]
     · exact hdH w hpos fun h => hwK (Or.inl (subset_closure h))
   have hK₀c : IsOpen K₀ᶜ := hrem.1.isClosed.isOpen_compl
   have hdiffOn : DifferentiableOn ℂ e K₀ᶜ :=
@@ -711,7 +711,7 @@ theorem revMap_eq_of_welding_eq (hCar : Blueprint.RevMapCaratheodory)
       exact ⟨C, by rintro _ ⟨v, rfl⟩; exact hC v⟩
     have h1 := hd.apply_eq_apply_of_bounded hb w 0
     have h0 : glueExt F F' 0 = 0 := by
-      simp only [glueExt, zero_im, le_refl, if_true]
+      simp only [glueExt, zero_im, le_refl, ite_true]
       exact glueMap_zero hG hG' hweld
     rw [h0, sub_zero] at h1
     exact sub_eq_zero.1 h1
@@ -719,7 +719,7 @@ theorem revMap_eq_of_welding_eq (hCar : Blueprint.RevMapCaratheodory)
   have h1 := hid (revMap W T z)
   have hmem : revMap W T z ∈ Hbar := by
     rw [← hFeq hz]; exact hG.mapsHbar (wu_H_subset_Hbar hz)
-  simp only [glueExt, if_pos (show 0 ≤ (revMap W T z).im from hmem)] at h1
+  simp only [glueExt, ite_eq_left (show 0 ≤ (revMap W T z).im from hmem)] at h1
   rw [← hFeq hz, glueMap_apply hG hG' hweld (wu_H_subset_Hbar hz), hF'eq hz] at h1
   rw [hFeq hz] at h1
   exact h1

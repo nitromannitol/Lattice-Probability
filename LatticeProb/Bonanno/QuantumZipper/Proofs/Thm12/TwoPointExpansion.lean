@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm12.TwoPointExpansion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm12.TwoPointExpansion at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseODE
 import LatticeProb.Bonanno.QuantumZipper.GFF.Kernels
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -90,7 +90,7 @@ lemma norm_inv_sub_inv_le_tpe {δ : ℝ} (hδ : 0 < δ) {a b : ℂ} (ha : δ ≤
 /-! ### Two-sided Gronwall estimate -/
 
 /-- If `‖g'‖ ≤ K ‖g‖` on `(0,T)`, then `‖g t‖ ≤ ‖g 0‖ e^{Kt}` and `‖g 0‖ ≤ ‖g t‖ e^{Kt}`. -/
-theorem norm_le_gronwall_two_sided {g g' : ℝ → ℂ} {K T : ℝ} (hK : 0 ≤ K)
+theorem norm_le_gronwall_two_sided {g g' : ℝ → ℂ} {K T : ℝ} (_hK : 0 ≤ K)
     (hcont : ContinuousOn g (Icc 0 T))
     (hder : ∀ t ∈ Ioo 0 T, HasDerivAt g (g' t) t)
     (hbd : ∀ t ∈ Ioo 0 T, ‖g' t‖ ≤ K * ‖g t‖) {t : ℝ} (ht : t ∈ Icc 0 T) :

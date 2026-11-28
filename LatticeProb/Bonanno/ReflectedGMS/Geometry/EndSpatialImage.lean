@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Geometry.EndSpatialImage at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Geometry.EndSpatialImage at commit fdb5cad; only the module paths of local imports are changed; haveI and letI are replaced by have and let. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.SingularGeometry
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialEnds
 import Mathlib.Topology.Compactification.OnePoint.Basic
@@ -686,8 +686,8 @@ adjacency graph is connected and locally finite by `GeometrySingular`, and mathl
 is the universe of the mathlib lemma.) -/
 theorem nonempty_graphEnd_of_infinite {W : Type} [Countable W] [Infinite W] {F' : IndexedCells W}
     (h : GeometrySingular F') : (GraphEnd F').Nonempty := by
-  haveI : Fact F'.graph.toSimpleGraph.Preconnected := ⟨h.connected.preconnected⟩
-  haveI : F'.graph.toSimpleGraph.LocallyFinite := fun v => (h.neighborSet_finite v).fintype
+  have : Fact F'.graph.toSimpleGraph.Preconnected := ⟨h.connected.preconnected⟩
+  have : F'.graph.toSimpleGraph.LocallyFinite := fun v => (h.neighborSet_finite v).fintype
   exact SimpleGraph.nonempty_ends_of_infinite _
 
 /-- With an empty singular set every end has spatial image `∞`. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.MultiTimeCharFunFromIncrements at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.MultiTimeCharFunFromIncrements at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused instance arguments are omitted from some theorems and unused binder names in proofs are replaced by underscores. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ConditionalGaussianIdentification
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -191,7 +191,7 @@ theorem tendsto_integral_cexp_sub_of_tendstoInMeasure [IsProbabilityMeasure P]
         linarith [min_le_left (2 : ℝ) |a k ω - b k ω|]
       · have hnot : ω ∉ {ω | δ ≤ ‖a k ω - b k ω‖} := hω
         rw [Set.indicator_of_notMem hnot, zero_add]
-        push_neg at hω
+        push Not at hω
         rw [Real.norm_eq_abs] at hω
         linarith [min_le_right (2 : ℝ) |a k ω - b k ω|]
     have hint : Integrable
@@ -235,6 +235,7 @@ noncomputable def gridQuad (B : E → E → ℝ) (θ : ℕ → E) (v : ℕ → �
 noncomputable def gaussFactor (B : E → E → ℝ) (η : E) (s t : ℝ≥0) : ℂ :=
   ((Real.exp (-(B η η * ((t : ℝ) - (s : ℝ)) / 2)) : ℝ) : ℂ)
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 theorem norm_gaussFactor_le_one (B : E → E → ℝ) (hBnn : ∀ a, 0 ≤ B a a) (η : E)
     {s t : ℝ≥0} (hst : s ≤ t) : ‖gaussFactor B η s t‖ ≤ 1 := by
   rw [gaussFactor, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
@@ -243,6 +244,7 @@ theorem norm_gaussFactor_le_one (B : E → E → ℝ) (hBnn : ∀ a, 0 ≤ B a a
     mul_nonneg (hBnn η) (sub_nonneg.2 (NNReal.coe_le_coe.2 hst))
   linarith
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 /-- Peeling the last time of the quadratic form. -/
 theorem gridQuad_succ (B : E → E → ℝ) (hBsymm : ∀ a b, B a b = B b a) (θ : ℕ → E)
     (v : ℕ → ℝ≥0) (n : ℕ) :
@@ -257,6 +259,7 @@ theorem gridQuad_succ (B : E → E → ℝ) (hBsymm : ∀ a b, B a b = B b a) (�
   rw [hsw]
   ring
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 /-- Updating a direction beyond the grid does not change the quadratic form. -/
 theorem gridQuad_update_of_le (B : E → E → ℝ) (θ : ℕ → E) (v : ℕ → ℝ≥0) {m n : ℕ}
     (hnm : n ≤ m) (x : E) :
@@ -279,6 +282,7 @@ theorem gridSum_succ_succ (θ : ℕ → E) (v : ℕ → ℝ≥0) (X : ℝ≥0 �
   simp only [gridSum, Finset.sum_range_succ, h1, h2, inner_add_left, inner_sub_right]
   ring
 
+omit [InnerProductSpace ℝ E] in
 /-- **Peeling the last increment of the quadratic form.** -/
 theorem gridQuad_succ_succ (B : E → E → ℝ) (hBadd : ∀ a b c, B (a + b) c = B a c + B b c)
     (hBsymm : ∀ a b, B a b = B b a) (θ : ℕ → E) (v : ℕ → ℝ≥0) (hv : Monotone v) (m : ℕ)
@@ -439,7 +443,7 @@ theorem clampExt_zero {α : Type*} {n : ℕ} (w : Fin (n + 1) → α) : clampExt
 
 theorem monotone_clampExt {n : ℕ} {w : Fin (n + 1) → ℝ≥0} (hw : Monotone w) :
     Monotone (clampExt w) :=
-  fun a b hab => hw (Fin.mk_le_mk.2 (min_le_min_right n hab))
+  fun _ _ hab => hw (Fin.mk_le_mk.2 (min_le_min_right n hab))
 
 /-- Prepending `0` to a monotone family keeps it monotone. -/
 theorem monotone_cons_zero {n : ℕ} (u : Fin n → ℝ≥0) (hu : Monotone u) :
@@ -505,7 +509,7 @@ theorem tendsto_integral_cexp_finSum [IsProbabilityMeasure P]
     simp only [Finset.sum_range]
     simp only [clampExt_apply_fin, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ,
       Function.comp_apply, hz1, hz2, NNReal.coe_zero, mul_zero, Finset.sum_const_zero,
-      zero_add, add_zero]
+      zero_add]
     refine (Fintype.sum_equiv (Tuple.sort u) _ _ (fun i => ?_))
     exact Fintype.sum_equiv (Tuple.sort u) _ _ (fun _ => rfl)
   simp only [hS, hQ] at hmain
