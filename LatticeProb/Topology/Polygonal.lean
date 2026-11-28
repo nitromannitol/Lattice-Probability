@@ -52,12 +52,12 @@ theorem not_separates_empty (p : Plane) : ¬ Separates (∅ : Set Plane) p := by
   intro h
   have hcomp : (∅ : Set Plane)ᶜ = Set.univ := by simp
   rw [Separates, hcomp, connectedComponentIn_univ] at h
-  haveI : ProperSpace Plane := inferInstance
+  have : ProperSpace Plane := inferInstance
   have hc : CompactSpace Plane :=
     Metric.compactSpace_iff_isBounded_univ.mpr (by
       rw [← PreconnectedSpace.connectedComponent_eq_univ (x := p)]
       exact h)
-  haveI : NoncompactSpace Plane := inferInstance
+  have : NoncompactSpace Plane := inferInstance
   exact (not_compactSpace_iff.mpr inferInstance) hc
 
 /-- A point is not separated from itself by a set it avoids. -/
