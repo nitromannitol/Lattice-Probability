@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyNashKernelBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyNashKernelBound at commit fdb5cad; only the module paths of local imports are changed; unused tactics are removed. -/
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyNashTwoRegimes
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyNashRate
 
@@ -51,7 +51,7 @@ theorem on_diagonal_decay_of_defective_nash {d : ℕ} (hd : 1 ≤ d)
     linarith [hQ s hs]
   have hbound := nash_two_regime_decay X (fun s => -2 * Q s) hc hε hp
     (fun s hs => (hX s hs).le) hderiv hdecay ht
-  have he₁ : -1 / (2 * (1 / (d : ℝ))) = -(d : ℝ) / 2 := by field_simp <;> ring
+  have he₁ : -1 / (2 * (1 / (d : ℝ))) = -(d : ℝ) / 2 := by field_simp
   have he₂ : -1 / (1 / (d : ℝ)) = -(d : ℝ) := by field_simp
   rw [he₁, he₂] at hbound
   have htermA : (c * (1 / (d : ℝ)) * t) ^ (-(d : ℝ) / 2) =

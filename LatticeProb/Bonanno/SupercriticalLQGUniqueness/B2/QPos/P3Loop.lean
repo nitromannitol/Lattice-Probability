@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Loop at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Loop at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and tactic combinators are simplified.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Winding
 
@@ -163,13 +163,13 @@ theorem simple_loop_cyclic {l : List (ℤ × ℤ)} (hch : l.IsChain latticeAdjac
   · exact hch.infix (List.IsPrefix.isInfix (List.dropLast_prefix l))
   · have hch' := hch
     rw [← hdl, List.isChain_append] at hch'
-    obtain ⟨z, hz⟩ : ∃ z, l.dropLast.head? = some z := ⟨_, List.head?_eq_head hpne⟩
-    obtain ⟨w, hw'⟩ : ∃ w, l.dropLast.getLast? = some w := ⟨_, List.getLast?_eq_getLast hpne⟩
+    obtain ⟨z, hz⟩ : ∃ z, l.dropLast.head? = some z := ⟨_, List.head?_eq_some_head hpne⟩
+    obtain ⟨w, hw'⟩ : ∃ w, l.dropLast.getLast? = some w := ⟨_, List.getLast?_eq_some_getLast hpne⟩
     refine ⟨z, w, hz, hw', ?_⟩
     have hadj := hch'.2.2 w hw' (l.getLast hne) (by simp)
     have hzl : l.getLast hne = z := by
       have h1 := hcl.2
-      rw [List.getLast?_eq_getLast hne] at h1
+      rw [List.getLast?_eq_some_getLast hne] at h1
       have h2 : l.head? = some z := by
         conv_lhs => rw [← hdl]
         rw [List.head?_append, hz]; rfl
@@ -192,7 +192,7 @@ theorem seg_succ_cons (w : ℕ → ℤ × ℤ) (s d : ℕ) : seg w s (d + 1) = w
 theorem seg_getLast (w : ℕ → ℤ × ℤ) (s d : ℕ) :
     (seg w s d).getLast (seg_ne_nil w s d) = w (s + d) := by
   have := seg_getLast? w s d
-  rw [List.getLast?_eq_getLast (seg_ne_nil w s d)] at this
+  rw [List.getLast?_eq_some_getLast (seg_ne_nil w s d)] at this
   exact Option.some_injective _ this
 
 theorem getLast_append_seg (L : List (ℤ × ℤ)) (w : ℕ → ℤ × ℤ) (s d : ℕ)
@@ -217,7 +217,7 @@ theorem isChain_glue_seg (L : List (ℤ × ℤ)) (hL : L ≠ []) (w : ℕ → �
   rw [List.isChain_append]
   refine ⟨hLc, seg_isChain w hw 1 d, ?_⟩
   intro x hx y hy
-  rw [List.getLast?_eq_getLast hL] at hx
+  rw [List.getLast?_eq_some_getLast hL] at hx
   rw [seg_head?] at hy
   simp at hx hy
   rw [← hx, ← hy, hlast]
@@ -248,11 +248,11 @@ theorem strip_crossing (w : ℕ → ℤ × ℤ) (hw : ∀ k, latticeAdjacent (w 
   let Hf : ℕ → ℤ × ℤ := fun i => (a + i, H)
   let Dn : ℕ → ℤ × ℤ := fun i => (a', H - i)
   have hU : ∀ k, latticeAdjacent (U k) (U (k + 1)) := fun k => by
-    simp only [U, latticeAdjacent]; right; right; left; constructor <;> push_cast <;> ring
+    simp only [U, latticeAdjacent]; right; right; left; constructor <;> push_cast; ring
   have hHf : ∀ k, latticeAdjacent (Hf k) (Hf (k + 1)) := fun k => by
-    simp only [Hf, latticeAdjacent]; left; constructor <;> push_cast <;> ring
+    simp only [Hf, latticeAdjacent]; left; constructor <;> push_cast; ring
   have hDn : ∀ k, latticeAdjacent (Dn k) (Dn (k + 1)) := fun k => by
-    simp only [Dn, latticeAdjacent]; right; right; right; constructor <;> push_cast <;> ring
+    simp only [Dn, latticeAdjacent]; right; right; right; constructor <;> push_cast; ring
   have hU0 : U 0 = w (k1 + d1) := by simp only [U]; ext <;> simp [ha, hb]
   have hUe : U (1 + dU) = Hf 0 := by simp only [U, Hf]; ext <;> push_cast <;> omega
   have hHe : Hf (1 + dH) = Dn 0 := by simp only [Hf, Dn]; ext <;> push_cast <;> omega
@@ -274,7 +274,7 @@ theorem strip_crossing (w : ℕ → ℤ × ℤ) (hw : ∀ k, latticeAdjacent (w 
   have hcl : IsClosed Γ := by
     refine ⟨by simp [hΓ, seg_ne_nil], ?_⟩
     rw [hΓ, List.head?_append, List.head?_append, List.head?_append, seg_head?,
-      List.getLast?_eq_getLast (by simp [seg_ne_nil]), getLast_append_seg, hDe]
+      List.getLast?_eq_some_getLast (by simp [seg_ne_nil]), getLast_append_seg, hDe]
     rfl
   
   have hdec : ∀ c : ℤ × ℤ, wind c Γ =
@@ -296,7 +296,7 @@ theorem strip_crossing (w : ℕ → ℤ × ℤ) (hw : ∀ k, latticeAdjacent (w 
     rw [sum_crossVal_above Hf hHf c 0 _ (fun i _ => by simpa [Hf] using hc)]
     simp only [rightInd, Hf]
     push_cast
-    rw [if_pos (by omega), if_neg (by omega)]
+    rw [ite_eq_left (by omega), ite_eq_right (by omega)]
     norm_num
   
   have hout : ∀ i ≤ d2, w (k2 + i) ∉ Γ := by
@@ -324,7 +324,7 @@ theorem strip_crossing (w : ℕ → ℤ × ℤ) (hw : ∀ k, latticeAdjacent (w 
     rw [sum_crossVal_above w hw (w k2) k1 d1 (fun i hi => by
       have := abs_le.mp (hγ1 i hi.le); omega)]
     simp only [rightInd]
-    rw [if_neg (by omega), if_pos (by simp; omega)]
+    rw [ite_eq_right (by omega), ite_eq_left (by simp; omega)]
     norm_num
   have hend : wind (w (k2 + d2)) Γ = 1 := by
     rw [hdec, hUv, hDv]

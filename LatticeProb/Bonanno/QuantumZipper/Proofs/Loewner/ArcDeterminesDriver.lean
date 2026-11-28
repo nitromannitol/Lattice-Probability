@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.ArcDeterminesDriver at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.ArcDeterminesDriver at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm14.FromThm13
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardFlow
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardHolo
@@ -306,7 +306,7 @@ theorem exists_reparam {η η' : ℝ → ℂ} (hη : IsSimpleChord η) (hη' : I
     rw [← Ioc_insert_left hT.le, image_insert_eq, image_insert_eq, heq, h0, h0']
   -- the embedding of `[0,T]` by `η`
   let e : Icc (0 : ℝ) T → ℂ := fun x => η x
-  have hec : Continuous e := (hc.mono Icc_subset_Ici_self).restrict
+  have hec : Continuous e := (hc.mono Icc_subset_Ici_self).domRestrict
   have hei : Function.Injective e := fun x y hxy =>
     Subtype.ext (hinj (Icc_subset_Ici_self x.2) (Icc_subset_Ici_self y.2) hxy)
   have hemb := hec.isClosedEmbedding hei
@@ -319,7 +319,7 @@ theorem exists_reparam {η η' : ℝ → ℂ} (hη : IsSimpleChord η) (hη' : I
     rw [hemb.isInducing.continuous_iff]
     have : e ∘ σ = fun x : Icc (0 : ℝ) T => η' x := funext hσ
     rw [this]
-    exact (hc'.mono Icc_subset_Ici_self).restrict
+    exact (hc'.mono Icc_subset_Ici_self).domRestrict
   have hσi : Function.Injective σ := fun x y hxy => Subtype.ext
     (hinj' (Icc_subset_Ici_self x.2) (Icc_subset_Ici_self y.2) (by rw [← hσ, ← hσ, hxy]))
   let σr : ℝ → ℝ := fun x => σ (projIcc 0 T hT.le x)

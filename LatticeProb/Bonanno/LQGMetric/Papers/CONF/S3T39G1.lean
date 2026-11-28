@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39G1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39G1 at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39Exp
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39Markov
 
@@ -105,7 +105,7 @@ theorem t39g_hstep (P : Measure Ω) [IsProbabilityMeasure P] (F : MeasurableSpac
     have e1 : t39Count s Act' ω = t39Count s Act ω := by
       unfold t39Count
       refine Finset.sum_congr rfl fun i _ => ?_
-      by_cases hi : ω ∈ Act i <;> by_cases hg : ω ∈ G i <;> simp [Act', Set.indicator, hωA, hi, hg]
+      by_cases hi : ω ∈ Act i <;> by_cases hg : ω ∈ G i <;> simp [Act', Set.indicator, hωA, hi]
     have e2 : t39Count s (fun i => Act' i ∩ (G i)ᶜ) ω =
         t39Count s (fun i => Act i ∩ (G i)ᶜ) ω := by
       unfold t39Count

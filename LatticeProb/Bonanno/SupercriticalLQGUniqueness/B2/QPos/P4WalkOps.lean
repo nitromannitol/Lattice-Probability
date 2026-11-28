@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4WalkOps at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P4WalkOps at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and `push_neg` becomes `push Not`.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Walk2D
 
@@ -107,10 +107,10 @@ def stopOp (U : Finset (ℤ × ℤ)) (f : ℤ × ℤ → ℝ) (a : ℤ × ℤ) :
   if a ∈ U then avg f a else f a
 
 theorem stopOp_of_mem {U : Finset (ℤ × ℤ)} {f : ℤ × ℤ → ℝ} {a : ℤ × ℤ} (ha : a ∈ U) :
-    stopOp U f a = avg f a := if_pos ha
+    stopOp U f a = avg f a := ite_eq_left ha
 
 theorem stopOp_of_not_mem {U : Finset (ℤ × ℤ)} {f : ℤ × ℤ → ℝ} {a : ℤ × ℤ} (ha : a ∉ U) :
-    stopOp U f a = f a := if_neg ha
+    stopOp U f a = f a := ite_eq_right ha
 
 theorem stopIter_out (U : Finset (ℤ × ℤ)) (t : ℕ) (f : ℤ × ℤ → ℝ) {a : ℤ × ℤ}
     (ha : a ∉ U) : (stopOp U)^[t] f a = f a := by
@@ -228,7 +228,7 @@ theorem stayProb_nonneg (U : Finset (ℤ × ℤ)) (t : ℕ) (a : ℤ × ℤ) : 0
 theorem exitProb_out (U : Finset (ℤ × ℤ)) (t : ℕ) {a : ℤ × ℤ} (ha : a ∉ U) :
     exitProb U t a = 1 := by
   unfold exitProb
-  rw [stopIter_out U t _ ha, if_neg ha]
+  rw [stopIter_out U t _ ha, ite_eq_right ha]
 
  
 
@@ -249,7 +249,7 @@ theorem exitProb_ball_le (U : Finset (ℤ × ℤ)) (x : ℤ × ℤ) (m : ℤ) (h
       · simp only [mul_one]
         have hm : m ≤ |a.1 - x.1| ∨ m ≤ |a.2 - x.2| := by
           by_contra hc
-          push_neg at hc
+          push Not at hc
           exact ha (hball a hc.1 hc.2)
         rcases hm with hm | hm
         · have h1 : ((m : ℝ)) ^ 2 ≤ (((a.1 - x.1 : ℤ) : ℝ)) ^ 2 := by
@@ -279,9 +279,9 @@ theorem exitProb_ball_le (U : Finset (ℤ × ℤ)) (x : ℤ × ℤ) (m : ℤ) (h
         have h2 : avg g a = g a + 1 := avg_sqdist x a
         push_cast
         nlinarith
-      · rw [stopOp_of_not_mem ha, stopIter_out U t _ ha, if_neg ha]
+      · rw [stopOp_of_not_mem ha, stopIter_out U t _ ha, ite_eq_right ha]
         have h0 := ih a
-        rw [stopIter_out U t _ ha, if_neg ha] at h0
+        rw [stopIter_out U t _ ha, ite_eq_right ha] at h0
         push_cast
         linarith
   have := key t x
@@ -296,10 +296,10 @@ def killOp (U : Finset (ℤ × ℤ)) (f : ℤ × ℤ → ℝ) (a : ℤ × ℤ) :
   if a ∈ U then avg (fun c => if c ∈ U then f c else 0) a else 0
 
 theorem killOp_of_mem {U : Finset (ℤ × ℤ)} {f : ℤ × ℤ → ℝ} {a : ℤ × ℤ} (ha : a ∈ U) :
-    killOp U f a = avg (fun c => if c ∈ U then f c else 0) a := if_pos ha
+    killOp U f a = avg (fun c => if c ∈ U then f c else 0) a := ite_eq_left ha
 
 theorem killOp_of_not_mem {U : Finset (ℤ × ℤ)} {f : ℤ × ℤ → ℝ} {a : ℤ × ℤ} (ha : a ∉ U) :
-    killOp U f a = 0 := if_neg ha
+    killOp U f a = 0 := ite_eq_right ha
 
  
 def ind (U : Finset (ℤ × ℤ)) (c : ℤ × ℤ) : ℝ := if c ∈ U then 1 else 0
@@ -397,11 +397,11 @@ theorem killOp_ind_le (U : Finset (ℤ × ℤ)) (a : ℤ × ℤ) : killOp U (ind
       avg_mono (fun c => by unfold ind; split_ifs <;> norm_num) a
     rw [avg_const] at h1
     unfold ind
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     exact h1
   · rw [killOp_of_not_mem ha]
     unfold ind
-    rw [if_neg ha]
+    rw [ite_eq_right ha]
 
  
 theorem alive_succ_le (U : Finset (ℤ × ℤ)) (t : ℕ) (a : ℤ × ℤ) :
@@ -471,7 +471,7 @@ theorem sum_alive_le (U : Finset (ℤ × ℤ)) (z1 R : ℤ)
           omega
         have hle' : |(((c + stepVec s).1 - z1 : ℤ) : ℝ)| ≤ R := by exact_mod_cast hle
         split_ifs with hcs
-        · simp only [hg, if_pos hcs]; exact le_rfl
+        · simp only [hg, ite_eq_left hcs]; exact le_rfl
         · nlinarith [sq_abs (((c + stepVec s).1 - z1 : ℤ) : ℝ),
             abs_nonneg (((c + stepVec s).1 - z1 : ℤ) : ℝ)]
       have h1 : avg (fun c' => if c' ∈ U then g c' else 0) c ≤
@@ -483,7 +483,7 @@ theorem sum_alive_le (U : Finset (ℤ × ℤ)) (z1 R : ℤ)
       have hgc : g c = (R : ℝ) ^ 2 - (((c.1 - z1 : ℤ) : ℝ)) ^ 2 := by simp [hg, hc]
       rw [hgc]
       linarith
-    · simp only [hg, if_neg hc]
+    · simp only [hg, ite_eq_right hc]
       norm_num
   
   have key : ∀ t : ℕ, ∀ a : ℤ × ℤ,
@@ -533,11 +533,11 @@ theorem stayProb_eq_alive (U : Finset (ℤ × ℤ)) (t : ℕ) (a : ℤ × ℤ) :
       intro s _
       by_cases hs : a + stepVec s ∈ U
       · dsimp only
-        rw [if_pos hs]
+        rw [ite_eq_left hs]
         exact ih _
       · dsimp only
-        rw [if_neg hs, stopIter_out U t _ hs, if_neg hs]
-    · rw [stopOp_of_not_mem ha, killOp_of_not_mem ha, stopIter_out U t _ ha, if_neg ha]
+        rw [ite_eq_right hs, stopIter_out U t _ hs, ite_eq_right hs]
+    · rw [stopOp_of_not_mem ha, killOp_of_not_mem ha, stopIter_out U t _ ha, ite_eq_right ha]
 
  
 
@@ -573,7 +573,7 @@ theorem abs_le_of_harmonic (U : Finset (ℤ × ℤ)) (z1 R : ℤ)
     have h := alive_mul_le U z1 R hU T a₀
     have : (T : ℝ) * alive U T a₀ ≤ (T : ℝ) / 2 := h.trans hRT
     by_contra hc
-    push_neg at hc
+    push Not at hc
     nlinarith
   set M' : ℝ := |H a₀|
   have hfix : (stopOp U)^[T] H = H := stopIter_harmonic U T hH
@@ -600,7 +600,7 @@ theorem abs_le_of_harmonic (U : Finset (ℤ × ℤ)) (z1 R : ℤ)
   set q := (stopOp U)^[T] (fun c => if c ∈ U then (1 : ℝ) else 0) a₀
   have hM'le : M' ≤ M := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have he' : e = 1 - q := by linarith
     have : M' ≤ M * e + M' * q := h1.trans h3
     rw [he'] at this

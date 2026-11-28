@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGDimension.LFPP.BlockConstructionAux3 at commit fdb5cad; only the module paths of local imports are changed, an unused variable name is replaced by `_`.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux2
 import LatticeProb.Bonanno.LQGDimension.Gaussian.MaxInequality
@@ -37,7 +37,7 @@ def Yf (β : Tri → E) (x : E) : Tri → ℝ := fun q => ⟪β q, x⟫
 
 omit [FiniteDimensional ℝ E] in
 theorem measurable_Yf (β : Tri → E) : Measurable (Yf β) :=
-  Measurable.of_eval fun q => (continuous_const.inner continuous_id).measurable
+  Measurable.of_eval fun _ => (continuous_const.inner continuous_id).measurable
 
 /-- `Φ` only depends on the coordinates in `F`. -/
 def IsLoc (F : Finset Tri) (Φ : (Tri → ℝ) → ℝ) : Prop :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.ConstrainedCovPoly at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGDimension.LFPP.ConstrainedCovPoly at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGDimension.Blueprint.Draft.LFPPPlan
 import LatticeProb.Bonanno.LQGDimension.Section2.SubadditiveAux
@@ -67,7 +67,7 @@ lemma constrPoly_eq (M : ℕ) (δ : ℝ) (f : ℝ → ℝ) {x y : ℂ} (hxy : x 
   congr 1
   · refine List.map_congr_left (fun i hi => ?_)
     rw [List.mem_range] at hi
-    simp only [uv, hi, if_true]
+    simp only [uv, hi, ite_true]
     have hsum : ∑ j ∈ Finset.Icc 1 i, ‖y - x‖ / (M : ℝ) *
         Real.sqrt (1 - (δ * M * (f ((j : ℝ) / M) - f (((j : ℝ) - 1) / M))) ^ 2) =
         ‖y - x‖ * hor1 M δ f i := by
@@ -129,7 +129,7 @@ lemma uv_succ_sub {M : ℕ} (δ : ℝ) (f : ℝ → ℝ) {i : ℕ} (hi : i + 1 <
     uv M δ f (i + 1) - uv M δ f i = ((hstep M δ f (i + 1) : ℝ) : ℂ) +
       ((δ * (f (((i : ℝ) + 1) / M) - f ((i : ℝ) / M)) : ℝ) : ℂ) * Complex.I := by
   have hi' : i < M := by omega
-  simp only [uv, hi, hi', if_true, hor1_succ]
+  simp only [uv, hi, hi', ite_true, hor1_succ]
   push_cast
   ring
 
@@ -297,7 +297,7 @@ lemma uv_last_sub (m : ℕ) (δ : ℝ) (f : ℝ → ℝ) (hf1 : f 1 = 0) :
         ((aj (m + 1) δ f (m + 1) / ((m : ℝ) + 1) : ℝ) : ℂ) * Complex.I := by
   have h1 : ¬ (m + 1 < m + 1) := lt_irrefl _
   have h2 : m < m + 1 := Nat.lt_succ_self m
-  simp only [uv, h1, h2, if_true, if_false]
+  simp only [uv, h1, h2, ite_true, ite_false]
   have ha : aj (m + 1) δ f (m + 1) / ((m : ℝ) + 1) =
       -(δ * f ((m : ℝ) / ((m + 1 : ℕ) : ℝ))) := by
     unfold aj
@@ -446,13 +446,13 @@ lemma norm_uv_sub_gpt_le {M : ℕ} (hM : 0 < M) {δ η : ℝ} {f : ℝ → ℝ} 
     ‖uv M δ f i - gpt M δ f i‖ ≤ η := by
   have hMr : (0 : ℝ) < M := by exact_mod_cast hM
   rcases lt_or_eq_of_le hi with hi' | rfl
-  · simp only [uv, hi', if_true, gpt]
+  · simp only [uv, hi', ite_true, gpt]
     rw [show ((hor1 M δ f i : ℝ) : ℂ) + ((δ * f ((i : ℝ) / M) : ℝ) : ℂ) * Complex.I -
         ((((i : ℝ) / M : ℝ) : ℂ) + ((δ * f ((i : ℝ) / M) : ℝ) : ℂ) * Complex.I) =
         ((hor1 M δ f i - (i : ℝ) / M : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
       Real.norm_eq_abs]
     exact abs_hor1_sub_le hM hη0 hη1 haη hi
-  · simp only [uv, lt_irrefl, if_false, gpt, div_self hMr.ne', hf1, mul_zero]
+  · simp only [uv, lt_irrefl, ite_false, gpt, div_self hMr.ne', hf1, mul_zero]
     simp [hη0]
 
 lemma norm_gpt_le {M : ℕ} (hM : 0 < M) {δ B : ℝ} {f : ℝ → ℝ} (hδ : 0 ≤ δ)
@@ -601,7 +601,7 @@ lemma norm_uv_sub_uv_le {M : ℕ} (hM : 0 < M) {δ d : ℝ} {f f' : ℝ → ℝ}
   have hMr : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hd0 : 0 ≤ d := (abs_nonneg _).trans (hd 0 (Nat.zero_le _))
   rcases lt_or_eq_of_le hi with hi' | rfl
-  · simp only [uv, hi', if_true]
+  · simp only [uv, hi', ite_true]
     rw [show ((hor1 M δ f i : ℝ) : ℂ) + ((δ * f ((i : ℝ) / M) : ℝ) : ℂ) * Complex.I -
         (((hor1 M δ f' i : ℝ) : ℂ) + ((δ * f' ((i : ℝ) / M) : ℝ) : ℂ) * Complex.I) =
         ((hor1 M δ f i - hor1 M δ f' i : ℝ) : ℂ) +
@@ -627,7 +627,7 @@ lemma norm_uv_sub_uv_le {M : ℕ} (hM : 0 < M) {δ d : ℝ} {f f' : ℝ → ℝ}
     calc _ ≤ i * (2 * δ * d) + δ * d := by gcongr
       _ ≤ M * (2 * δ * d) + M * (δ * d) := by linarith
       _ = 3 * M * δ * d := by ring
-  · simp only [uv, lt_irrefl, if_false, sub_self, norm_zero]
+  · simp only [uv, lt_irrefl, ite_false, sub_self, norm_zero]
     positivity
 
 lemma abs_uW_sub_uW_le {M : ℕ} (hM : 0 < M) {δ d : ℝ} {f f' : ℝ → ℝ} (hδ : 0 ≤ δ)

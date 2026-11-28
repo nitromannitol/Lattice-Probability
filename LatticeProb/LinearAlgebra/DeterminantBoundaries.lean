@@ -19,8 +19,8 @@ theorem determinantCoeff_degree_zero {n : ℕ} (V : Matrix (Fin n) (Fin 0) ℝ)
     (S : Finset (Fin n)) : determinantCoeff V S = if S = ∅ then 1 else 0 := by
   by_cases hS : S = ∅
   · subst S
-    rw [if_pos rfl, determinantCoeff_of_card_eq V ∅ (Finset.card_empty), Matrix.det_isEmpty]
-  · rw [if_neg hS]
+    rw [ite_eq_left rfl, determinantCoeff_of_card_eq V ∅ (Finset.card_empty), Matrix.det_isEmpty]
+  · rw [ite_eq_right hS]
     exact determinantCoeff_of_card_ne V S (fun h => hS (Finset.card_eq_zero.mp h))
 
 /-- Coefficients above the number of coordinates vanish on every subset. -/
@@ -45,8 +45,8 @@ theorem determinantCoeff_full_degree {n : ℕ} (V : Matrix (Fin n) (Fin n) ℝ)
       apply Finset.orderEmbOfFin_unique hcard
       · intro i; exact Finset.mem_univ i
       · exact strictMono_id
-    rw [if_pos rfl, determinantCoeff_of_card_eq V _ hcard, he, Matrix.submatrix_id_id]
-  · rw [if_neg hS]
+    rw [ite_eq_left rfl, determinantCoeff_of_card_eq V _ hcard, he, Matrix.submatrix_id_id]
+  · rw [ite_eq_right hS]
     apply determinantCoeff_of_card_ne
     intro hcard
     exact hS (Finset.eq_univ_of_card S (hcard.trans (Fintype.card_fin n).symm))

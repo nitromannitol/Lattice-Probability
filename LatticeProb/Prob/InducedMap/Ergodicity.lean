@@ -23,7 +23,7 @@ private theorem entSet_eq_iUnion_iter {T : Ω → Ω} {A E : Set Ω} :
     entSet T A E = ⋃ n : ℕ, ({x : Ω | T^[n] x ∈ A} ∩
       (⋂ j : Fin n, {x : Ω | T^[(j : ℕ)] x ∉ A}) ∩ {x : Ω | T^[n] x ∈ E}) := by
   ext x
-  simp only [entSet, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
+  simp only [entSet, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_iInter]
   constructor
   · rintro ⟨n, h1, h2, h3⟩
     exact ⟨n, ⟨h1, fun j => h2 j.val j.isLt⟩, h3⟩
@@ -70,7 +70,7 @@ omit [MeasurableSpace Ω] in
 `T x ∈ entSet T A E ↔ x ∈ entSet T A E`. -/
 private theorem entSet_comp_iff_of_notMem (T : Ω → Ω) (A E : Set Ω) {x : Ω} (hx : x ∉ A) :
     T x ∈ entSet T A E ↔ x ∈ entSet T A E := by
-  simp only [entSet, Set.mem_setOf_eq]
+  simp only [entSet, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨n, h1, h2, h3⟩
     refine ⟨n.succ, ?_, ?_, ?_⟩
@@ -105,7 +105,7 @@ private theorem entSet_comp_iff_inducedMap_mem (T : Ω → Ω) (A E : Set Ω) {x
     unfold inducedMap
     rw [hk, Function.iterate_succ_apply]
   rw [hid]
-  simp only [entSet, Set.mem_setOf_eq]
+  simp only [entSet, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨n, hnA, hnavoid, hnE⟩
     have hret : retTime T A x = n + 1 := by
@@ -227,7 +227,8 @@ for `μ.restrict A`. -/
 private theorem eventuallyConst_restrict_of_inter_eq {μ : Measure Ω} {A E S : Set Ω}
     (hA : MeasurableSet A) (hES : S ∩ A = E ∩ A) (hS : EventuallyConst S (ae μ)) :
     EventuallyConst E (ae (μ.restrict A)) := by
-  rw [Filter.eventuallyConst_set] at hS ⊢
+  replace hS := (Filter.eventuallyEmptyOrUniv_iff (s := S) (l := ae μ)).1 hS
+  refine (Filter.eventuallyEmptyOrUniv_iff (s := E) (l := ae (μ.restrict A))).2 ?_
   rcases hS with hS | hS
   · left
     rw [MeasureTheory.ae_restrict_iff' hA]

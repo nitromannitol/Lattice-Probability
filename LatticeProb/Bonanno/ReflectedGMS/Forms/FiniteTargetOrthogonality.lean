@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTargetOrthogonality at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTargetOrthogonality at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.ReflectedWalk.Proposition13
 
 /-!
@@ -25,7 +25,7 @@ theorem dirichletForm_add_const_left (f g : V → ℝ) (c : ℝ) :
   apply tsum_congr
   intro p
   unfold ReflectedWalk.ConductanceGraph.gradProd
-  congr 1 <;> ring
+  congr 1; ring
 
 /-- The actual finite-target minimizer is orthogonal to every full finite-energy
 variation vanishing on that target. -/

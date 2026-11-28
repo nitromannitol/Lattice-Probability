@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanLimitAux2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.RecordMeanLimitAux2 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.Blueprint.Draft.LFPPPlan
 import LatticeProb.Bonanno.LQGDimension.Section2.SubadditiveAux
 
@@ -61,7 +61,7 @@ variable {M : ℕ}
 
 lemma nodeF_out (p : Fin (M + 4) → ℝ) {x : ℝ} (hx : x ∉ Icc (0 : ℝ) 1) : nodeF M p x = 0 := by
   unfold nodeF
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨h0, h1⟩
   exact hx ⟨h0.le, h1.le⟩
 
@@ -79,7 +79,7 @@ lemma nodeF_node (hM : 0 < M) (p : Fin (M + 4) → ℝ) (j : ℕ) :
   · congr 1
     rw [mul_div_cancel₀ _ hM'.ne', Nat.floor_natCast]
   · unfold nodeV
-    rw [dif_neg]
+    rw [dite_eq_right]
     rintro ⟨hj0, hjM⟩
     apply h
     refine ⟨by positivity, ?_⟩
@@ -181,7 +181,7 @@ lemma continuous_energy_fOf (n : ℕ) :
         (nodeV (16 ^ n) p (k + 1) - nodeV (16 ^ n) p k) ^ 2 :=
     funext fun p => energy_fOf n p
   rw [e]
-  exact continuous_const.mul (continuous_finset_sum _ fun k _ =>
+  exact continuous_const.mul (continuous_finsetSum _ fun k _ =>
     ((continuous_nodeV _).sub (continuous_nodeV _)).pow 2)
 
 lemma continuous_p0Of : Continuous (p0Of M) := by
@@ -225,7 +225,7 @@ def Kset (n k : ℕ) (B ρ : ℝ) : Set (Fin (16 ^ n + 4) → ℝ) :=
 lemma isCompact_Kset (n k : ℕ) {B : ℝ} (hB : 0 ≤ B) (ρ : ℝ) : IsCompact (Kset n k B ρ) := by
   refine (isCompact_closedBall (0 : Fin (16 ^ n + 4) → ℝ) B).of_isClosed_subset ?_ ?_
   · have h1 : IsClosed {p : Fin (16 ^ n + 4) → ℝ | ∀ i, |p i| ≤ B} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       exact isClosed_iInter fun i => isClosed_le (continuous_apply i).abs continuous_const
     have h2 : IsClosed {p : Fin (16 ^ n + 4) → ℝ | energy (fOf n p) ≤ k + 2} :=
       isClosed_le (continuous_energy_fOf n) continuous_const
