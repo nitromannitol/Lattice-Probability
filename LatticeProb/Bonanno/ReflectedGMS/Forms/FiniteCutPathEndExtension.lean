@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteCutPathEndExtension at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteCutPathEndExtension at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexIndicatorLeftLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexIndicatorRightContinuity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.EndLabelConstruction
@@ -48,7 +48,7 @@ theorem ae_exitAfter_defined_on_stopEvent
       NullMeasurableSet (stopEvent PF.X σ v) (PF.P z) := by
     refine (nullMeasurableSet_stopEvent PF.measurable_X hii hR hσ.measurable_mk v).congr ?_
     filter_upwards [hσ.ae_eq_mk] with ω hω
-    simp only [stopEvent, Set.mem_setOf_eq, stoppedValue, hω]
+    simp only [stopEvent, Set.mem_ofPred_eq, stoppedValue, hω]
   have hJ (v : V) : NullMeasurableSet (J v) (PF.P z) :=
     (hnull τ hτm x).inter (hnull ρ hρm v)
   have hJJ : ∀ ⦃v v' : V⦄, v ≠ v' → AEDisjoint (PF.P z) (J v) (J v') := by

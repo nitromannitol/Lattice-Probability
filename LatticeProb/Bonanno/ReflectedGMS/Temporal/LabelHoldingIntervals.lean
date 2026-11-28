@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.LabelHoldingIntervals at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.LabelHoldingIntervals at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationFlow
 
 /-!
@@ -109,15 +109,15 @@ theorem exitLen_pos (Y : CadlagPath ℕ∞) {s : ℝ} (hs : Y.toFun s ≠ ⊤) :
   refine lt_of_lt_of_le (ENNReal.ofReal_pos.2 hε) (le_exitLen Y fun u hsu hne => ?_)
   refine ENNReal.ofReal_le_ofReal ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   exact hne (hεv u hsu.le (by linarith))
 
 theorem holdLen_of_top (Y : CadlagPath ℕ∞) {s : ℝ} (hs : Y.toFun s = ⊤) : holdLen Y s = 0 :=
-  if_pos hs
+  ite_eq_left hs
 
 theorem holdLen_of_ne_top (Y : CadlagPath ℕ∞) {s : ℝ} (hs : Y.toFun s ≠ ⊤) :
     holdLen Y s = entryLen Y s + exitLen Y s :=
-  if_neg hs
+  ite_eq_right hs
 
 theorem holdLen_pos (Y : CadlagPath ℕ∞) {s : ℝ} (hs : Y.toFun s ≠ ⊤) : 0 < holdLen Y s := by
   rw [holdLen_of_ne_top Y hs]
@@ -163,10 +163,10 @@ theorem mem_holdSet_iff_of_ge (Y : CadlagPath ℕ∞) {s t : ℝ} (hs : Y.toFun 
     have hkey : ENNReal.ofReal (t - s + ε / 2) ≤ exitLen Y s := by
       refine le_exitLen Y fun u hsu hne => ENNReal.ofReal_le_ofReal ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hut : t < u := by
         by_contra hle
-        push_neg at hle
+        push Not at hle
         exact hne (hconst u (by
           rw [Set.uIcc_of_le hst]
           exact ⟨hsu.le, hle⟩))
@@ -189,7 +189,7 @@ theorem mem_holdSet_iff_of_le (Y : CadlagPath ℕ∞) {s t : ℝ} (hs : Y.toFun 
   · rintro ⟨-, hconst⟩
     refine le_entryLen Y fun u hus hne => ENNReal.ofReal_le_ofReal ?_
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hne (hconst u (by
       rw [Set.uIcc_of_ge hts]
       exact ⟨by linarith, hus.le⟩))
@@ -484,9 +484,9 @@ theorem measurable_exitLen : Measurable fun p : CadlagPath ℕ∞ × ℝ => exit
     rw [exitLen_eq_iInf_rat]
     refine iInf_congr fun q => ?_
     by_cases hq : p.2 < (q : ℝ) ∧ p.1.toFun q ≠ p.1.toFun p.2
-    · rw [if_pos hq]
+    · rw [ite_eq_left hq]
       exact iInf_pos hq
-    · rw [if_neg hq]
+    · rw [ite_eq_right hq]
       exact iInf_neg hq
   rw [hEq]
   refine Measurable.iInf fun q => Measurable.ite ?_ ?_ measurable_const
@@ -502,9 +502,9 @@ theorem measurable_entryLen : Measurable fun p : CadlagPath ℕ∞ × ℝ => ent
     rw [entryLen_eq_iInf_rat]
     refine iInf_congr fun q => ?_
     by_cases hq : (q : ℝ) < p.2 ∧ p.1.toFun q ≠ p.1.toFun p.2
-    · rw [if_pos hq]
+    · rw [ite_eq_left hq]
       exact iInf_pos hq
-    · rw [if_neg hq]
+    · rw [ite_eq_right hq]
       exact iInf_neg hq
   rw [hEq]
   refine Measurable.iInf fun q => Measurable.ite ?_ ?_ measurable_const

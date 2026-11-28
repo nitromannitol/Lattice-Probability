@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RatShiftBridgePathwise at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RatShiftBridgePathwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RatShiftBridgeCadlag
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedRegenerativeInvariance
 
@@ -175,7 +175,7 @@ theorem rawLabel_eq_lineLabel (p : TwoSidedReg) (hL : Lab p.1) (q : ℚ) :
     rawLabel p.1 q = lineLabel p q := by
   by_cases hq : 0 ≤ q
   · unfold rawLabel
-    rw [if_pos hq, lineLabel_of_nonneg p (by exact_mod_cast hq)]
+    rw [ite_eq_left hq, lineLabel_of_nonneg p (by exact_mod_cast hq)]
   · have hq' : q < 0 := not_le.1 hq
     have hqr : (q : ℝ) < 0 := by exact_mod_cast hq'
     obtain ⟨w, ε, hε, hb⟩ := goodAt_of_goodAtQ p.2.bwd (hL.2 (-q) (neg_pos.2 hq'))
@@ -183,7 +183,7 @@ theorem rawLabel_eq_lineLabel (p : TwoSidedReg) (hL : Lab p.1) (q : ℚ) :
     rw [hcast] at hb
     have hval : p.1.2 (-(q : ℝ)).toNNReal = some w := hb _ (by rw [dist_self]; exact hε)
     unfold rawLabel
-    rw [if_neg hq, hval]
+    rw [ite_eq_right hq, hval]
     symm
     refine lineLabel_neg_of_const p (α := -(q : ℝ) - min ε (-(q : ℝ))) (β := -(q : ℝ) + ε)
       (by linarith [min_le_right ε (-(q : ℝ))]) (fun s h1 h2 => hb s ?_) ?_ ?_
@@ -332,7 +332,7 @@ theorem bridge_step (z : CellField) (e : Env) (p : TwoSidedReg)
   · have hrho : rho p = p := Subtype.ext (by
       show rhoRaw p.1 = p.1
       unfold rhoRaw
-      rw [if_pos hret])
+      rw [ite_eq_left hret])
     refine ⟨x, 0, hx, ?_⟩
     have h0x : flowShift 0 x = x :=
       Prod.ext (CadlagPath.timeShift_zero _) (CadlagPath.timeShift_zero _)
@@ -341,12 +341,12 @@ theorem bridge_step (z : CellField) (e : Env) (p : TwoSidedReg)
   have hrho1 : (rho p).1.1 = shiftBy (retLen p.1.1) p.1.1 := by
     show (rhoRaw p.1).1 = _
     unfold rhoRaw
-    rw [if_neg hret]
+    rw [ite_eq_right hret]
   have hrho2 : (rho p).1.2 =
       TwoSidedCycleSplice.glue (revPiece p.1.1 (retLen p.1.1)) (retLen p.1.1) p.1.2 := by
     show (rhoRaw p.1).2 = _
     unfold rhoRaw
-    rw [if_neg hret]
+    rw [ite_eq_right hret]
   have key : ∀ q : ℚ, ∃ ε : ℝ, 0 < ε ∧ ∀ y : ℝ, (q : ℝ) + retLen p.1.1 ≤ y →
       y < (q : ℝ) + retLen p.1.1 + ε → lineLabel p y = rawLabel (rho p).1 q := by
     intro q
@@ -355,7 +355,7 @@ theorem bridge_step (z : CellField) (e : Env) (p : TwoSidedReg)
       refine ⟨ε, hε, fun y hy1 hy2 => ?_⟩
       rw [hk y hy1 hy2]
       unfold rawLabel
-      rw [if_pos hq, hw]
+      rw [ite_eq_left hq, hw]
       rfl
     · have hq' : q < 0 := not_le.1 hq
       have hcast : (((-q : ℚ) : ℝ)) = -(q : ℝ) := by push_cast; ring
@@ -365,7 +365,7 @@ theorem bridge_step (z : CellField) (e : Env) (p : TwoSidedReg)
       refine ⟨ε, hε, fun y hy1 hy2 => ?_⟩
       rw [hk y hy1 hy2]
       unfold rawLabel
-      rw [if_neg hq, hw]
+      rw [ite_eq_right hq, hw]
       rfl
   refine ⟨x, retLen p.1.1, hx, Prod.ext (funext fun q => ?_) (funext fun q => ?_)⟩
   · obtain ⟨ε, hε, hk⟩ := key q

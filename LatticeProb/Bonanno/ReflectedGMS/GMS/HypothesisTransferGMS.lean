@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.HypothesisTransferGMS at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.HypothesisTransferGMS at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransfer
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedMeasurable
@@ -44,15 +44,15 @@ theorem rootAt_eq_some_imp {V : Type*} (F : IndexedCells V) {z : Plane} {v : V}
   classical
   unfold RootDensities.rootAt at h
   by_cases hz : z ∈ RootDensities.boundaryMask F
-  · rw [dif_pos hz] at h
+  · rw [dite_eq_left hz] at h
     cases h
-  · rw [dif_neg hz] at h
+  · rw [dite_eq_right hz] at h
     by_cases hex : ∃! w, RootDensities.IsInteriorRoot F z w
-    · rw [dif_pos hex] at h
+    · rw [dite_eq_left hex] at h
       have hspec := hex.exists.choose_spec
       rw [Option.some_inj.mp h] at hspec
       exact ⟨hz, hspec⟩
-    · rw [dif_neg hex] at h
+    · rw [dite_eq_right hex] at h
       cases h
 
 /-- **The code of a line-connected configuration is a general environment.** -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Main2 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Main2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Main1
 
@@ -41,7 +41,7 @@ theorem measurable_truncK {Φ : ℝ → ℝ≥0∞} (hΦ : Measurable Φ) (K : �
 
 theorem truncK_mono (Φ : ℝ → ℝ≥0∞) (z : ℝ) : Monotone fun K => truncK Φ K z := by
   intro K K' h
-  simp only [truncK, indicator_apply, mem_setOf_eq]
+  simp only [truncK, indicator_apply, Set.mem_ofPred_eq]
   have hKK : (K : ℝ) ≤ K' := by exact_mod_cast h
   have hKK' : (K : ℝ≥0∞) ≤ K' := by exact_mod_cast h
   split_ifs with h1 h2
@@ -52,7 +52,7 @@ theorem truncK_mono (Φ : ℝ → ℝ≥0∞) (z : ℝ) : Monotone fun K => trun
 
 theorem iSup_truncK (Φ : ℝ → ℝ≥0∞) (z : ℝ) : ⨆ K, truncK Φ K z = Φ z := by
   refine le_antisymm (iSup_le fun K => ?_) ?_
-  · simp only [truncK, indicator_apply, mem_setOf_eq]
+  · simp only [truncK, indicator_apply, Set.mem_ofPred_eq]
     split_ifs
     · exact min_le_left _ _
     · exact zero_le
@@ -69,7 +69,7 @@ theorem iSup_truncK (Φ : ℝ → ℝ≥0∞) (z : ℝ) : ⨆ K, truncK Φ K z =
 
 theorem truncK_le (Φ : ℝ → ℝ≥0∞) (hΦ0 : ∀ z ≤ 0, Φ z = 0) (K : ℕ) (z : ℝ) :
     truncK Φ K z ≤ (Ioc (0 : ℝ) K).indicator (fun _ => (K : ℝ≥0∞)) z := by
-  simp only [truncK, indicator_apply, mem_setOf_eq, mem_Ioc]
+  simp only [truncK, indicator_apply, Set.mem_ofPred_eq, mem_Ioc]
   split_ifs with h1 h2 h2
   · exact min_le_right _ _
   · have hz : z ≤ 0 := by
@@ -95,7 +95,7 @@ theorem lintegral_killed_occ_all (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ)
       = ENNReal.ofReal (occDens σ μ 0) * ∫⁻ z, truncK Φ K z * chiKill b P σ μ c z := by
     intro K
     refine lintegral_killed_occ hb hσ hμ hc (measurable_truncK hΦ K) (fun z hz => ?_) ?_
-    · simp only [truncK, indicator_apply, mem_setOf_eq, hΦ0 z hz, zero_min]
+    · simp only [truncK, indicator_apply, Set.mem_ofPred_eq, hΦ0 z hz, zero_min]
       split_ifs <;> rfl
     · refine ne_top_of_le_ne_top ?_ (lintegral_mono (truncK_le Φ hΦ0 K))
       rw [lintegral_indicator_const measurableSet_Ioc, Real.volume_Ioc]
@@ -117,7 +117,7 @@ theorem lintegral_killed_occ_all (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ)
     rw [← lintegral_iSup hmeas
       (fun K K' h m => indicator_le_indicator (truncK_mono Φ _ h))]
     refine lintegral_congr fun m => ?_
-    simp only [iSup_indicator, indicator_apply, mem_setOf_eq]
+    simp only [iSup_indicator, indicator_apply, Set.mem_ofPred_eq]
     split_ifs
     · exact (iSup_truncK Φ _).symm
     · simp
@@ -149,11 +149,11 @@ theorem psiRev_eq_posSet (hb : GoodBM b P) (σ μ : ℝ) {n : ℕ} (u : Fin n �
   refine lintegral_congr fun ω => ?_
   rw [posSet_indicator_mul (w := fun t => z + dpath σ (-μ) b ω t)
     (continuous_const.add (continuous_dpath hb σ (-μ) ω))]
-  simp only [indicator_apply, mem_setOf_eq]
+  simp only [indicator_apply, Set.mem_ofPred_eq]
 
 theorem measurable_psiRev (hb : GoodBM b P) (σ μ : ℝ) {n : ℕ} (u : Fin n → ℝ≥0) (U r : ℝ≥0)
     {g : (Fin n → ℝ) → ℝ≥0∞} (hg : Measurable g) : Measurable (psiRev b P σ μ u U r g) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   rw [show psiRev b P σ μ u U r g = _ from funext (psiRev_eq_posSet hb σ μ u U r g)]
   have hpm : Measurable fun p : ℝ × Ω => fun t => p.1 + dpath σ (-μ) b p.2 t :=
     measurable_pi_iff.2 fun t =>
@@ -206,10 +206,10 @@ theorem revHit_pathwise (x : ℝ≥0 → ℝ) (c : ℝ) {n : ℕ} (u : Fin n →
       refine ⟨by linarith, ?_⟩
       rw [← NNReal.coe_lt_coe, NNReal.coe_add, Real.coe_toNNReal _ hs]
       linarith
-  simp only [indicator_apply, mem_Ioi, mem_setOf_eq]
+  simp only [indicator_apply, mem_Ioi, Set.mem_ofPred_eq]
   by_cases hA : 0 < l ∧ l.toNNReal + (U + r) < T
   · obtain ⟨h1, h2⟩ := key.2 hA
-    rw [if_pos h1, if_pos h2, if_pos hA.1, if_pos hA.2]
+    rw [ite_eq_left h1, ite_eq_left h2, ite_eq_left hA.1, ite_eq_left hA.2]
     congr 1
     funext i
     rw [add_comm]

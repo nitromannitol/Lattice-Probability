@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8ProofCont at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8ProofCont at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Ratio
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyUnif
@@ -33,7 +33,7 @@ theorem convex_closedSq (a : ℂ) (s : ℝ) : Convex ℝ (closedSq a s) := by
   intro x hx y hy u v hu hv huv
   obtain ⟨h1, h2, h3, h4⟩ := hx
   obtain ⟨k1, k2, k3, k4⟩ := hy
-  simp only [closedSq, mem_setOf_eq, Complex.add_re, Complex.add_im, Complex.real_smul,
+  simp only [closedSq, mem_ofPred_eq, Complex.add_re, Complex.add_im, Complex.real_smul,
     Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
     add_zero]
   have e : ∀ t : ℝ, t = u * t + v * t := fun t => by rw [← add_mul, huv, one_mul]
@@ -59,7 +59,7 @@ theorem isCompact_closedSq (a : ℂ) {s : ℝ} (hs : 0 ≤ s) : IsCompact (close
   refine (isCompact_closedBall (0 : ℂ) (‖a‖ + 2 * s)).of_isClosed_subset ?_
     (closedSq_subset_closedBall a hs)
   have e : closedSq a s = (Complex.re ⁻¹' Icc a.re (a.re + s)) ∩ (Complex.im ⁻¹' Icc a.im (a.im + s)) := by
-    ext x; simp only [closedSq, mem_setOf_eq, mem_inter_iff, mem_preimage, mem_Icc]; tauto
+    ext x; simp only [closedSq, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Icc]; tauto
   rw [e]
   exact (isClosed_Icc.preimage Complex.continuous_re).inter
     (isClosed_Icc.preimage Complex.continuous_im)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P28U1Link at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P28U1Link at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P28Up2
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DiamMean
 
@@ -64,7 +64,7 @@ theorem link_small {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW : IsWhiteNo
   · have hsub : {ω | ferniqueCF * Real.sqrt 6 + (2 * (N + 1) * Real.log 2 + m) <
         ⨆ z : ferniqueBox 0 1, |phiVer W P δ 1 z ω|} ⊆
         {ω | ferniqueCF * Real.sqrt 6 + (2 * (N + 1) * Real.log 2 + m) ≤
-        ⨆ z : ferniqueBox 0 1, |phiVer W P δ 1 z ω|} := fun ω hω => by simp only [mem_setOf_eq] at hω ⊢; exact hω.le
+        ⨆ z : ferniqueBox 0 1, |phiVer W P δ 1 z ω|} := fun ω hω => by simp only [Set.mem_ofPred_eq] at hω ⊢; exact hω.le
     refine (measure_mono hsub).trans ?_
     rw [← ofReal_measureReal (measure_ne_top _ _)]
     exact ENNReal.ofReal_le_ofReal ((phiVer_sup_tail_unif hW N hδa hδb hδ1 hm).trans hεm)

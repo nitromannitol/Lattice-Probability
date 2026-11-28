@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SLUMetricAPI at commit fdb5cad; only the module paths of local imports are changed.
+   source module SLUMetricAPI at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SLUSupport
 import LatticeProb.Bonanno.LQGMetric.Metric.CurveNatural
@@ -382,15 +382,15 @@ theorem toSet_dilate (A : EuclideanAnnulus) (r : ℝ) (hr : 0 < r) :
       {z | B.innerRadius < dist z B.center ∧ dist z B.center < B.outerRadius} := by
     intro B
     ext z
-    simp only [EuclideanAnnulus.toSet, closure_ball _ (hr₁ B), mem_diff, Metric.mem_ball,
-      Metric.mem_closedBall, not_le, mem_setOf_eq]
+    simp only [EuclideanAnnulus.toSet, closure_ball _ (hr₁ B), Set.mem_sdiff, Metric.mem_ball,
+      Metric.mem_closedBall, not_le, Set.mem_ofPred_eq]
     exact and_comm
   have hd : ∀ w : ℂ, dist (r • w) (r • A.center) = r * dist w A.center := fun w => by
     rw [dist_smul₀, Real.norm_of_nonneg hr.le]
   ext z
   rw [toSet_eq, Set.mem_smul_set, toSet_eq]
   simp only [EuclideanAnnulus.dilate, EuclideanAnnulus.center, EuclideanAnnulus.innerRadius,
-    EuclideanAnnulus.outerRadius, mem_setOf_eq] at hd ⊢
+    EuclideanAnnulus.outerRadius, Set.mem_ofPred_eq] at hd ⊢
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨r⁻¹ • z, ⟨?_, ?_⟩, smul_inv_smul₀ hr.ne' z⟩

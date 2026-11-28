@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerationKernelMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RegenerationKernelMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationLabelExhaustion
 import LatticeProb.Bonanno.ReflectedWalk.Step1
 
@@ -95,7 +95,7 @@ noncomputable def vertexPath (e : Env) (g : ℕ → ℕ) (j : ℕ) : Vertex e.va
   if h : (e.val.1 (g j)).isSome then ⟨g j, h⟩ else baseVertex e
 
 theorem vertexPath_of_isSome {e : Env} {g : ℕ → ℕ} {j : ℕ} (h : (e.val.1 (g j)).isSome) :
-    vertexPath e g j = ⟨g j, h⟩ := dif_pos h
+    vertexPath e g j = ⟨g j, h⟩ := dite_eq_left h
 
 theorem labelPair_preimage_pairRect_of_active (e : Env) (m : ℕ) (g : ℕ → ℕ) (B : ℕ → Set ℝ)
     (hall : ∀ j ≤ m, (e.val.1 (g j)).isSome) :
@@ -130,7 +130,7 @@ instance labelPairLaw_isProbabilityMeasure (N x : ℕ) (e : Env) :
     IsProbabilityMeasure (labelPairLaw N x e) := by
   unfold labelPairLaw
   split_ifs with hx
-  · haveI := nontrivial_vertex e
+  · have := nontrivial_vertex e
     infer_instance
   · infer_instance
 
@@ -144,9 +144,9 @@ theorem labelPairLaw_pairRect (N x : ℕ) (e : Env) (hx : (e.val.1 x).isSome) (m
       (∏ i ∈ Finset.range m, ProbabilityTheory.expMeasure (labelRate e (g i)) (B i)) *
         ((if g 0 = x then 1 else 0) *
           ∏ i ∈ Finset.range m, ENNReal.ofReal (labelTransProb N e (g i) (g (i + 1)))) := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hw : ∀ v : Vertex e.val, 0 < areaRate (decode e) v := areaRate_pos e
-  rw [labelPairLaw, dif_pos hx,
+  rw [labelPairLaw, dite_eq_left hx,
     Measure.map_apply measurable_labelPair (measurableSet_pairRect m g hB),
     labelPair_preimage_pairRect_of_active e m g B hall]
   have hA : MeasurableSet {y : ℕ → Vertex e.val | ∀ j ≤ m, y j = vertexPath e g j} :=
@@ -158,7 +158,7 @@ theorem labelPairLaw_pairRect (N x : ℕ) (e : Env) (hx : (e.val.1 x).isSome) (m
         ∏ i ∈ Finset.range m,
           ProbabilityTheory.expMeasure (areaRate (decode e) (vertexPath e g i)) (B i) := by
     intro y hy
-    haveI : ∀ i : ℕ, IsProbabilityMeasure
+    have : ∀ i : ℕ, IsProbabilityMeasure
         (ProbabilityTheory.expMeasure (areaRate (decode e) (y i))) :=
       fun i => ProbabilityTheory.isProbabilityMeasure_expMeasure (hw (y i))
     rw [holdingKernel_apply hw y, Measure.infinitePi_pi _ fun j _ => hB j]
@@ -178,10 +178,10 @@ theorem labelPairLaw_pairRect (N x : ℕ) (e : Env) (hx : (e.val.1 x).isSome) (m
       rw [vertexPath_of_isSome h0]
       by_cases hg : g 0 = x
       · have hv : (⟨g 0, h0⟩ : Vertex e.val) = ⟨x, hx⟩ := Subtype.ext hg
-        rw [if_pos hv, if_pos hg]
+        rw [ite_eq_left hv, ite_eq_left hg]
       · have hv : (⟨g 0, h0⟩ : Vertex e.val) ≠ ⟨x, hx⟩ :=
           fun h => hg (congrArg Subtype.val h)
-        rw [if_neg hv, if_neg hg]
+        rw [ite_eq_right hv, ite_eq_right hg]
     · refine Finset.prod_congr rfl fun i hi => ?_
       have hi1 : (e.val.1 (g i)).isSome := hall i (le_of_lt (Finset.mem_range.1 hi))
       have hi2 : (e.val.1 (g (i + 1))).isSome := hall (i + 1) (Finset.mem_range.1 hi)
@@ -229,15 +229,15 @@ theorem measurable_labelPairLaw_pairRect (N x m : ℕ) (g : ℕ → ℕ) {B : �
     funext e
     by_cases hx : (e.val.1 x).isSome
     · have hxS : e ∈ {e : Env | (e.val.1 x).isSome} := hx
-      rw [if_pos hxS]
+      rw [ite_eq_left hxS]
       by_cases hall : ∀ j ≤ m, (e.val.1 (g j)).isSome
-      · rw [if_pos ((hAiff e).2 hall), labelPairLaw_pairRect N x e hx m g hB hall]
-      · haveI := nontrivial_vertex e
-        rw [if_neg (fun h => hall ((hAiff e).1 h)), labelPairLaw, dif_pos hx,
+      · rw [ite_eq_left ((hAiff e).2 hall), labelPairLaw_pairRect N x e hx m g hB hall]
+      · have := nontrivial_vertex e
+        rw [ite_eq_right (fun h => hall ((hAiff e).1 h)), labelPairLaw, dite_eq_left hx,
           Measure.map_apply measurable_labelPair (measurableSet_pairRect m g hB),
           labelPair_preimage_pairRect_of_not e m g B hall, measure_empty]
     · have hxS : e ∉ {e : Env | (e.val.1 x).isSome} := hx
-      rw [if_neg hxS, labelPairLaw, dif_neg hx]
+      rw [ite_eq_right hxS, labelPairLaw, dite_eq_right hx]
   rw [heq]
   have hAm : MeasurableSet A :=
     MeasurableSet.iInter fun j => RegenerationKernel.measurableSet_slotPresent (g j)
@@ -295,10 +295,10 @@ theorem chainTransition_eq_labelPairLaw (e : Env) (N : ℕ) {x y : ℕ} (hx : (e
         holdingKernel (areaRate (decode e)))
         {p | ContinuousTimeChain.jumpPath p t = some (⟨y, hy⟩ : Vertex e.val)} =
       labelPairLaw N x e {p | ContinuousTimeChain.jumpPath p t = some y} := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hS : MeasurableSet {p : (ℕ → ℕ) × (ℕ → ℝ) | ContinuousTimeChain.jumpPath p t = some y} :=
     ContinuousTimeChain.measurable_jumpPath t (measurableSet_singleton _)
-  rw [labelPairLaw, dif_pos hx, Measure.map_apply measurable_labelPair hS]
+  rw [labelPairLaw, dite_eq_left hx, Measure.map_apply measurable_labelPair hS]
   congr 1
   ext p
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, jumpPath_labelPair]
@@ -315,7 +315,7 @@ theorem tendsto_labelPairLaw (e : Env) (he : EnvironmentAreaClockAdmissible e) {
     Tendsto (fun k => labelPairLaw (levelIndex e n + k) n e
         {p | ContinuousTimeChain.jumpPath p t = some m}) atTop
       (𝓝 ((areaFamily e).transition ⟨n, hn⟩ t ⟨m, hm⟩)) := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hrw := isReflectedWalk_areaFamily e he
   have hw : ∀ v : Vertex e.val, 0 < areaRate (decode e) v := areaRate_pos e
   have hR : ∀ v, RightContinuousAtInfty ((areaFamily e).P v) (areaFamily e).X :=
@@ -338,7 +338,7 @@ theorem slotTransition_of_mem {G : Set Env} {n : ℕ} {t : ℝ≥0} {m : ℕ} {e
     (h : e ∈ G ∧ (e.val.1 n).isSome ∧ (e.val.1 m).isSome) :
     slotTransition G n t m e = (areaFamily e).transition ⟨n, h.2.1⟩ t ⟨m, h.2.2⟩ := by
   unfold slotTransition
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 /-- **`hmeas` of `RegenerationKernel.rootedKernel`, PROVED**: on any measurable admissible gate
 the area-clock transition function `e ↦ P_e^{H_n}(X_t = H_m)` is a measurable function of the

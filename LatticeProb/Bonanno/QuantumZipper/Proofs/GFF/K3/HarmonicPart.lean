@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.HarmonicPart at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.HarmonicPart at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
@@ -67,7 +67,7 @@ theorem bilin_rot' (B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (p q : ℝ) (hn : p ^ 2
     B (p • (1 : ℂ) + q • Complex.I) (p • (1 : ℂ) + q • Complex.I) +
       B ((-q) • (1 : ℂ) + p • Complex.I) ((-q) • (1 : ℂ) + p • Complex.I) =
       B 1 1 + B Complex.I Complex.I := by
-  simp only [map_add, map_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [map_add, map_smul, add_apply, smul_apply,
     smul_eq_mul]
   linear_combination (B 1 1 + B Complex.I Complex.I) * hn
 
@@ -285,7 +285,7 @@ theorem integral_laplacian_eq_zero {φ : ℂ → ℝ} (hφ : ContDiff ℝ 2 φ) 
     ∫ x, Δ φ x = 0 := by
   have h := integral_gradInner_eq_neg_integral_mul_laplacian (u := fun _ => (1 : ℝ))
     contDiff_const hφ hc
-  simp only [gradInner, fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.zero_apply,
+  simp only [gradInner, fderiv_fun_const, Pi.zero_apply, zero_apply,
     zero_mul, add_zero, integral_zero, one_mul] at h
   linarith
 

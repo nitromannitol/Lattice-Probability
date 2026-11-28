@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eAccess at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eAccess at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eConcat
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412cLC
 
@@ -52,7 +52,7 @@ theorem p412e_concat_shrink {γ : ℕ → ℝ → X} {q : X} (hc : ∀ k, Contin
     obtain ⟨hk1, hk2⟩ := p412eIdx_spec ht.1 h1
     set k := p412eIdx t
     have hkN : N ≤ k := by
-      by_contra hlt; push_neg at hlt
+      by_contra hlt; push Not at hlt
       have := p412eU_mono (Nat.succ_le_of_lt hlt)
       exact absurd (htN.trans hk2) (not_lt.2 this)
     have heq : p412eCat γ q t = γ k (p412ePhi k t) := by simp [p412eCat, h1, k]

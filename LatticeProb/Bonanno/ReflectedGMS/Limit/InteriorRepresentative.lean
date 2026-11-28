@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.InteriorRepresentative at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.InteriorRepresentative at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CellRootedEncodingRepair
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssembly
@@ -99,12 +99,12 @@ theorem rectangle_projection (D : Set Plane) (hD : IsPreconnected D) {y : Plane}
     volume {t : ℝ | ∃ z ∈ D, |z 0 - y 0| < r ∧ |z 1 - y 1| < r ∧ z 1 = t} ≠ 0 ∨
       volume {t : ℝ | ∃ z ∈ D, |z 0 - y 0| < r ∧ |z 1 - y 1| < r ∧ z 0 = t} ≠ 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨hA, hB⟩ := hcon
   have pick : ∀ {N : Set ℝ}, volume N = 0 → ∀ {α β : ℝ}, α < β → ∃ t ∈ Ioo α β, t ∉ N := by
     intro N hN α β hαβ
     by_contra h
-    push_neg at h
+    push Not at h
     have h0 : volume (Ioo α β) = 0 := measure_mono_null h hN
     rw [Real.volume_Ioo, ENNReal.ofReal_eq_zero] at h0
     linarith
@@ -131,7 +131,7 @@ theorem rectangle_projection (D : Set Plane) (hD : IsPreconnected D) {y : Plane}
     by_cases h2 : z ∈ U₂
     · exact Or.inr h2
     · left
-      simp only [U₂, Set.mem_setOf_eq, not_or, not_lt] at h2
+      simp only [U₂, Set.mem_ofPred_eq, not_or, not_lt] at h2
       obtain ⟨h1, h2, h3, h4⟩ := h2
       obtain ⟨hQ0, hQ1⟩ := hin z h1 h2 h3 h4
       show a < z 0 ∧ z 0 < b ∧ c < z 1 ∧ z 1 < d
@@ -146,7 +146,7 @@ theorem rectangle_projection (D : Set Plane) (hD : IsPreconnected D) {y : Plane}
     obtain ⟨z, hz, hzQ⟩ := hout
     refine ⟨z, hz, ?_⟩
     by_contra h2
-    simp only [U₂, Set.mem_setOf_eq, not_or, not_lt] at h2
+    simp only [U₂, Set.mem_ofPred_eq, not_or, not_lt] at h2
     obtain ⟨h1, h2, h3, h4⟩ := h2
     exact hzQ (hin z h1 h2 h3 h4)
   obtain ⟨z, -, hz1, hz2⟩ := hD U₁ U₂ hU₁ hU₂ hcover hne1 hne2
@@ -267,7 +267,7 @@ theorem eq_of_mem_freeSet (hF : Geometry F) (hL : AELineConnected F) {v w : V} {
     linarith
   have hout : ∃ z ∈ (F.cell w : Set Plane), ¬ (|z 0 - p 0| < ε / 2 ∧ |z 1 - p 1| < ε / 2) := by
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨x, hx⟩ := hF.2.1 w
     have hxc := h x (interior_subset hx)
     exact Set.disjoint_left.1 (hF.2.2.2.1 hwv) hx (hQ x hxc.1 hxc.2).1
@@ -276,14 +276,14 @@ theorem eq_of_mem_freeSet (hF : Geometry F) (hL : AELineConnected F) {v w : V} {
   · have hex : ∃ t, t ∈ {t : ℝ | ∃ z ∈ (F.cell w : Set Plane), |z 0 - p 0| < ε / 2 ∧
         |z 1 - p 1| < ε / 2 ∧ z 1 = t} ∧ HorizontalGood F t := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hA (measure_mono_null (fun t ht => h t ht) (ae_iff.1 hL.1))
     obtain ⟨t, ⟨z, hzw, h0, h1, rfl⟩, hgood⟩ := hex
     exact hwv (eq_of_mem_freeSet_horizontalGood F hF (hQ z h0 h1) hzw hgood)
   · have hex : ∃ t, t ∈ {t : ℝ | ∃ z ∈ (F.cell w : Set Plane), |z 0 - p 0| < ε / 2 ∧
         |z 1 - p 1| < ε / 2 ∧ z 0 = t} ∧ VerticalGood F t := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hB (measure_mono_null (fun t ht => h t ht) (ae_iff.1 hL.2))
     obtain ⟨t, ⟨z, hzw, h0, h1, rfl⟩, hgood⟩ := hex
     exact hwv (eq_of_mem_freeSet_verticalGood F hF (hQ z h0 h1) hzw hgood)
@@ -297,7 +297,7 @@ theorem exists_clear_point (hF : Geometry F) (hL : AELineConnected F) (v : V) :
   rw [Metric.le_infDist (F.cell w).nonempty]
   intro y hy
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   exact hwv (eq_of_mem_freeSet F hF hL (hball (Metric.mem_ball.2 (by rwa [dist_comm]))) hy)
 
 /-! ### 3. Clear points -/
@@ -540,7 +540,7 @@ noncomputable def interiorField : CellField where
 theorem interiorField_at (e : Env) (v : Vertex e.val) :
     interiorField.at e v = candidate ((decode e).cell v) (selIndex e v.val) := by
   show interiorValue e v.val = _
-  rw [interiorValue, if_pos v.property, slotCell_eq_cell]
+  rw [interiorValue, ite_eq_left v.property, slotCell_eq_cell]
 
 /-- **The value at every active vertex is a clear point of its cell.** -/
 theorem clear_interiorField (e : Env) (v : Vertex e.val) :

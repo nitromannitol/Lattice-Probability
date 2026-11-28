@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RSelect at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RSelect at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RSum
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenCountable
 import Mathlib.MeasureTheory.Function.FactorsThrough
@@ -104,7 +104,7 @@ theorem laneA3R_hitWeight_factor {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Me
       MeasurableSet[laneA3RFieldSigma Q W P n] (laneCHits γ j n K m b)) (b : ℤ × ℤ) :
     ∃ w : (ℂ → ℝ) → ℝ≥0∞, Measurable w ∧
       laneA3HitWeight P W hW Q ξ γ n K b =ᵐ[P] fun ω => w (laneA3RField Q W P n ω) := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hψ := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le n)
   have hmF := laneA3RFieldSigma_le hW Q n
   have hYm := laneA3R_field_eval_measurable Q W P n

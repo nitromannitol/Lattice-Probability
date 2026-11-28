@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.GridAveragedInvariantVersion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.GridAveragedInvariantVersion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.GridAveragedConstantReduction
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BracketLLNRootChain
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.UniformGridTranslationInvariance
@@ -93,9 +93,9 @@ theorem measurableSet_posCyl {A : Set ℝ} (hA : MeasurableSet A) : MeasurableSe
     (MeasurableSet.prod (MeasurableSet.univ_pi fun i => ?_) MeasurableSet.univ)
   show MeasurableSet (if i = 0 then A else Set.univ)
   by_cases hi : i = 0
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     exact hA
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     exact MeasurableSet.univ
 
 /-- Under a uniform grid law, the relative position of the origin at every level is uniform on
@@ -108,7 +108,7 @@ theorem measure_posCyl {ν : Measure Grid} (hlaw : UniformGridLaw ν) (k : ℤ) 
   have hpi : (Measure.pi fun _ : Fin 2 => volume.restrict (Set.Ico (0 : ℝ) 1))
       (Set.univ.pi fun i : Fin 2 => if i = 0 then A else Set.univ)
         = (volume.restrict (Set.Ico (0 : ℝ) 1)) A := by
-    rw [Measure.pi_pi, Fin.prod_univ_two, if_pos rfl, if_neg (by decide : ¬((1 : Fin 2) = 0)),
+    rw [Measure.pi_pi, Fin.prod_univ_two, ite_eq_left rfl, ite_eq_right (by decide : ¬((1 : Fin 2) = 0)),
       hphase, mul_one]
   rw [← Measure.map_apply (ReflectedGMS.DyadicGridLaw.measurable_gridCylinder k 0)
       (measurableSet_posCyl hA), hlaw.2 k 0, posCyl, Measure.prod_prod, Measure.prod_prod, hpi,
@@ -190,9 +190,9 @@ theorem ae_exists_mem_rootTimeBlock {ν : Measure Grid} (hlaw : UniformGridLaw �
         intro i
         by_cases hi : i = 0
         · subst hi
-          rw [if_pos rfl]
+          rw [ite_eq_left rfl]
           exact hmem
-        · rw [if_neg hi]
+        · rw [ite_eq_right hi]
           exact Set.mem_univ _
       exact ⟨Set.mem_univ _, fun i _ => hpi i, Set.mem_univ _⟩
     calc ν {D : Grid | ∀ k : ℤ, a ∉ rootTimeBlock D k}
@@ -368,7 +368,7 @@ theorem measurable_setAvg_rootTimeBlock {Ω : Type*} [MeasurableSpace Ω] {dens 
         = {q : (Ω × Grid) × ℝ | q.1.2.origin k 0 ≤ q.2} ∩
           {q : (Ω × Grid) × ℝ | q.2 < q.1.2.origin k 0 + side q.1.2 k} := by
       ext q
-      simp only [rootTimeBlock_eq, Set.mem_Ico, Set.mem_setOf_eq, Set.mem_inter_iff]
+      simp only [rootTimeBlock_eq, Set.mem_Ico, Set.mem_ofPred_eq, Set.mem_inter_iff]
     rw [heq]
     exact (measurableSet_le (horig.comp measurable_fst) measurable_snd).inter
       (measurableSet_lt measurable_snd ((horig.add hside).comp measurable_fst))
@@ -417,7 +417,7 @@ noncomputable def timeVec (t : ℝ) : Plane :=
 
 theorem timeVec_zero (t : ℝ) : timeVec t 0 = t := by
   show (if (0 : Fin 2) = 0 then t else 0) = t
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 /-- The parabolic scaling of the time grid by the factor `C`: dilation of the time axis by
 `C²` (the identity for `C ≤ 0`, where it is never used). -/
@@ -426,7 +426,7 @@ noncomputable def gridScale (C : ℝ) (D : Grid) : Grid :=
 
 theorem gridScale_of_pos {C : ℝ} (hC : 0 < C) (D : Grid) :
     gridScale C D = dilate (C ^ 2) (pow_pos hC 2) D := by
-  rw [gridScale, dif_pos hC]
+  rw [gridScale, dite_eq_left hC]
 
 /-! ### Composition with the bracket lane -/
 

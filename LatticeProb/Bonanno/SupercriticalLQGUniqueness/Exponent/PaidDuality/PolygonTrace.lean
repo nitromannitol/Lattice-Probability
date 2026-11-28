@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.PaidDuality.PolygonTrace at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.PaidDuality.PolygonTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.PaidDuality.AnnularRect
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.PolygonCofinality
@@ -32,7 +32,7 @@ theorem concatPath_trace {P Q : ℝ → ℂ} (hjoin : P 1 = Q 0) :
         (LQGMetric.LFPP.concatPath_eqOn_left P Q (show u ∈ Set.Iic (1 / 2) from hu')).symm
     · right
       refine ⟨2 * u + -1, ⟨by linarith [not_le.mp hu'], by linarith [hu.2]⟩, ?_⟩
-      simp only [LQGMetric.LFPP.concatPath, if_neg hu']
+      simp only [LQGMetric.LFPP.concatPath, ite_eq_right hu']
   · rintro (⟨t, ht, rfl⟩ | ⟨t, ht, rfl⟩)
     · refine ⟨t / 2, ⟨by linarith [ht.1], by linarith [ht.2]⟩, ?_⟩
       have h := LQGMetric.LFPP.concatPath_eqOn_left P Q
@@ -54,7 +54,7 @@ theorem polygonPath_end (v : ℕ → ℂ) (n : ℕ) :
       change LQGMetric.LFPP.concatPath (Exponent.PolygonCofinality.polygonPath v n)
         (LQGMetric.LFPP.segPath (v n) (v (n + 1))) 1 = _
       simp only [LQGMetric.LFPP.concatPath, LQGMetric.LFPP.segPath,
-        if_neg (show ¬ (1 : ℝ) ≤ 1 / 2 by norm_num)]
+        ite_eq_right (show ¬ (1 : ℝ) ≤ 1 / 2 by norm_num)]
       norm_num
 
  

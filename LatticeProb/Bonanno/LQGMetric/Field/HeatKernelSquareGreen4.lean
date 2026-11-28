@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareGreen4 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatKernelSquareGreen4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen3
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.Polar
@@ -35,7 +35,7 @@ lemma hasFDerivAt_sep {g h g' h' : ℝ → ℝ} (hg : ∀ x, HasDerivAt g (g' x)
   have h1 := (hg z.re).comp_hasFDerivAt z Complex.reCLM.hasFDerivAt
   have h2 := (hh z.im).comp_hasFDerivAt z Complex.imCLM.hasFDerivAt
   refine (h1.mul h2).congr_fderiv (ContinuousLinearMap.ext fun (v : ℂ) => ?_)
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+  simp only [add_apply, smul_apply, smul_eq_mul,
     Function.comp_apply, Complex.reCLM_apply, Complex.imCLM_apply]
   ring
 

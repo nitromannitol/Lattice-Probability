@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8LimPos at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8LimPos at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8Lim
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
@@ -87,7 +87,7 @@ theorem exists_not_mem_smallSetC [CompactSpace X] {d : C(X × X, ℝ)} (hd : IsP
       rw [h, dist_self] at this; linarith
     refine ⟨d p0, hd _ _ hne0, fun η hη ⟨x, y, hxy, hle⟩ => ?_⟩
     have := hmin (show (x, y) ∈ K from hxy)
-    simp only [mem_setOf_eq] at this
+    simp only [Set.mem_ofPred_eq] at this
     linarith
 
 /-- **Positivity of limits under domination** (law level; see the module docstring). -/
@@ -170,7 +170,7 @@ theorem ae_posOffDiag_of_dominated [CompactSpace X]
   -- step 3: union over `δ = 1/(k+1)`
   refine ae_iff.2 (measure_mono_null (fun d hd => ?_)
     (measure_iUnion_null fun k : ℕ => hN (1 / ((k : ℝ) + 1)) Nat.one_div_pos_of_nat))
-  simp only [IsPosOffDiag, not_forall, not_lt, mem_setOf_eq] at hd
+  simp only [IsPosOffDiag, not_forall, not_lt, Set.mem_ofPred_eq] at hd
   obtain ⟨x, y, hxy, hle⟩ := hd
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt (dist_pos.2 hxy)
   exact mem_iUnion.2 ⟨k, x, y, hk.le, hle⟩

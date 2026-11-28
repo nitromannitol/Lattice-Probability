@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19Sc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L19Sc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19Lev
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L21R
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11Sc
@@ -166,8 +166,8 @@ theorem dgLem319Scaled_of_input {P : Measure Ω} [IsProbabilityMeasure P]
           rw [← hk]; show T ω * c ≤ Real.exp (l319Lev k₀ (T ω * c) : ℤ)
           rw [hceil]; exact le_exp_ceil_log (hTpos ω)
         have := hp hZω k z hTk (by rwa [hm] at hz)
-        simpa only [Mf, if_pos hkk] using this
-      · simp only [Mf, if_neg hkk, goodAnn, ENNReal.ofReal_one]
+        simpa only [Mf, ite_eq_left hkk] using this
+      · simp only [Mf, ite_eq_right hkk, goodAnn, ENNReal.ofReal_one]
         exact one_le_dgLGDSet _ _ _ _ _)
     (fun k z hz => hgood _ (hmin k) z hz) (fun k F hF hfar => hind _ (hmin k) F hF hfar)
   obtain ⟨r1, r2⟩ := ann_quarter ((2 : ℝ)⁻¹ ^ j) b n
@@ -199,7 +199,7 @@ theorem dgLem319Scaled_of_input {P : Measure Ω} [IsProbabilityMeasure P]
   change Real.exp (-√(n : ℝ)) * T ω ^ (-β) ≤ Mf (κ ω)
   rw [eT]
   by_cases hk : κ ω ≤ k₀
-  · simp only [Mf, if_pos hk]
+  · simp only [Mf, ite_eq_left hk]
     have hceil : κ ω = ⌈Real.log (T ω * c)⌉ := by
       have : min ⌈Real.log (T ω * c)⌉ (k₀ + 1) = κ ω := rfl
       rcases min_choice ⌈Real.log (T ω * c)⌉ (k₀ + 1) with e | e
@@ -222,7 +222,7 @@ theorem dgLem319Scaled_of_input {P : Measure Ω} [IsProbabilityMeasure P]
         = Real.exp (-√(n : ℝ)) * Real.exp (√(n : ℝ) / 2) * (T ω * c) ^ (-β) := by ring
       _ ≤ Real.exp (-β) * C * (T ω * c) ^ (-β) := by gcongr
       _ ≤ _ := hthr
-  · simp only [Mf, if_neg hk]
+  · simp only [Mf, ite_eq_right hk]
     have hbig : Real.exp k₀ ≤ T ω * c := by
       have h1 : k₀ + 1 ≤ ⌈Real.log (T ω * c)⌉ := by
         have : min ⌈Real.log (T ω * c)⌉ (k₀ + 1) = κ ω := rfl

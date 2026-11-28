@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7Compare2D at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P7Compare2D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Compare1D
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoisePhi
@@ -230,7 +230,7 @@ lemma slice_short_le {n : ℕ} (v : DGFFSite n) {t : ℝ} (ht0 : 0 < t)
     (ht : t ∉ Set.Icc (((2 : ℝ)⁻¹ ^ n) ^ 2) (((2 : ℝ)⁻¹ ^ 0) ^ 2)) :
     ∫ y : ℂ, (fKer n v (t, y) - Real.sqrt π * phiKernel ((2 : ℝ)⁻¹ ^ n) ((2 : ℝ)⁻¹ ^ 0)
         (siteZ n v) (t, y)) ^ 2 ≤ π * (Nn n : ℝ) ^ 2 := by
-  rw [slice_fKer_only v ht, if_pos ht0]
+  rw [slice_fKer_only v ht, ite_eq_left ht0]
   have hN0 := Nn_pos n
   have hNp : (0 : ℝ) < Nn n := by exact_mod_cast hN0
   have h1 := qker_diag_le_one (Nn n) hN0 ht0.le (site_fst_mem n v)
@@ -274,7 +274,7 @@ lemma slice_long_le {n : ℕ} (v : DGFFSite n) {t : ℝ} (ht1 : 1 < t) :
         (siteZ n v) (t, y)) ^ 2 ≤ π ^ 2 * Real.exp (-t / 2) := by
   have hnot : t ∉ Set.Icc (((2 : ℝ)⁻¹ ^ n) ^ 2) (((2 : ℝ)⁻¹ ^ 0) ^ 2) := by
     intro h; have := h.2; simp at this; linarith
-  rw [slice_fKer_only v hnot, if_pos (by linarith)]
+  rw [slice_fKer_only v hnot, ite_eq_left (by linarith)]
   have hN0 := Nn_pos n
   have h1 := mul_qker_diag_le_exp (Nn n) hN0 ht1.le v.1.1
   have h2 := mul_qker_diag_le_exp (Nn n) hN0 ht1.le v.1.2
@@ -447,7 +447,7 @@ theorem norm_fKer_sub_phi_sq_le {n : ℕ} (hn : 4 ≤ n) (v : DGFFSite n)
   have hN0 := Nn_pos n
   have hN1 : 1 ≤ Nn n := hN0
   rw [show phiKernelL2 ((2 : ℝ)⁻¹ ^ n) ((2 : ℝ)⁻¹ ^ 0) (siteZ n v) = hg.toLp _ by
-    rw [phiKernelL2, dif_pos ha]]
+    rw [phiKernelL2, dite_eq_left ha]]
   rw [show fKerL2 n v = hf.toLp _ from rfl, norm_toLp_sub_smul_sq hf hg]
   have hint : Integrable (fun p : ℝ × ℂ => (fKer n v p - Real.sqrt π *
       phiKernel ((2 : ℝ)⁻¹ ^ n) ((2 : ℝ)⁻¹ ^ 0) (siteZ n v) p) ^ 2) := by
@@ -483,7 +483,7 @@ theorem norm_fKer_sub_phi_sq_le {n : ℕ} (hn : 4 ≤ n) (v : DGFFSite n)
             apply Set.indicator_nonneg; intro _ _; positivity
           linarith
         · have hlt : t < 1 / (Nn n : ℝ) ^ 2 := by
-            by_contra hge; push_neg at hge
+            by_contra hge; push Not at hge
             exact hmid ⟨hge, by linarith⟩
           rw [Set.indicator_of_mem (show t ∈ Set.Ioo (0 : ℝ) (1 / (Nn n : ℝ) ^ 2) from ⟨ht0, hlt⟩),
             Set.indicator_of_notMem (show t ∉ Set.Ioi (1 : ℝ) from h1)]
@@ -491,7 +491,7 @@ theorem norm_fKer_sub_phi_sq_le {n : ℕ} (hn : 4 ≤ n) (v : DGFFSite n)
           linarith
     · have hnot : t ∉ Set.Icc (((2 : ℝ)⁻¹ ^ n) ^ 2) (((2 : ℝ)⁻¹ ^ 0) ^ 2) := by
         intro h; exact ht0 (lt_of_lt_of_le (by positivity) h.1)
-      rw [slice_fKer_only v hnot, if_neg ht0]
+      rw [slice_fKer_only v hnot, ite_eq_right ht0]
       have := timeMaj_nonneg (Nn n) t
       unfold timeMaj at this
       exact this

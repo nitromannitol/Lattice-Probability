@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_4N6 at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_4N6 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4N5
 
 /-!
@@ -80,7 +80,7 @@ theorem lmHarmCenterLeaf : LMHarmCenterLeaf := by
   have hg0ae : g0 =ᵐ[P] fun ω => I⁻¹ * (Y ω ψ0 - Z0 ω) := by
     filter_upwards [hhG] with ω h1
     have k := congrArg (fun T : DistC => T ψ0) (hdec ω)
-    simp only [ContinuousLinearMap.add_apply] at k
+    simp only [add_apply] at k
     simp only [hg0def, Z0, restrictTo_testOn1, ← h1]
     rw [k, div_eq_inv_mul]; ring
   have hg0L : MemLp g0 2 P := ((hYψL.sub hZ0L).const_mul I⁻¹).ae_eq hg0ae.symm
@@ -129,7 +129,7 @@ theorem lmHarmCenterLeaf : LMHarmCenterLeaf := by
         intro n
         simp only [Zn, restrictTo_testOn1]
         rw [mollAvg_eq, mollAvg_eq, show Y ω = hh0 ω + hz ω from hdec ω,
-          ContinuousLinearMap.add_apply]
+          add_apply]
         ring
       have hT := (ha.comp (tendsto_add_atTop_nat N)).sub (hG1.comp (tendsto_add_atTop_nat N))
       have he : a - g 0 = Δ ω := by simp only [Δ, hYρa, hg0]

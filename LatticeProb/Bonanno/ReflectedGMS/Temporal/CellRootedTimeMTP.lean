@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CellRootedTimeMTP at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CellRootedTimeMTP at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTemporalTransport
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AnnealedTemporalTransport
 
@@ -170,7 +170,7 @@ theorem measurable_numerator_integrand
       Set.indicator {p : (Env × FlowCoding) × ℝ | p.1.2.1.toFun p.2 = (m : ℕ∞)}
         (fun p => V p.1 0 p.2) := by
     funext p
-    simp only [Set.indicator_apply, Set.mem_setOf_eq]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   rw [hfun]
   exact hg.indicator hset
 
@@ -282,7 +282,7 @@ theorem timeIntegral_of_mem {V : FlowSpace → ℝ → ℝ → ℝ≥0∞} {κs 
     timeIntegral V κs Gs e v.val w.val = pathIntegral V κs e v.val w.val := by
   classical
   unfold timeIntegral
-  rw [if_pos ⟨he, v.property, w.property⟩]
+  rw [ite_eq_left ⟨he, v.property, w.property⟩]
 
 theorem measurableSet_isSome_slot (n : ℕ) : MeasurableSet {e : Env | (e.val.1 n).isSome} :=
   (measurable_isSome_slot n) (measurableSet_singleton true)
@@ -308,14 +308,14 @@ noncomputable def toCPI (V : FlowSpace → ℝ → ℝ → ℝ≥0∞)
   absent_source e n m h := by
     classical
     unfold timeIntegral
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨-, hn, -⟩
     rw [h] at hn
     exact Bool.false_ne_true hn
   absent_target e n m h := by
     classical
     unfold timeIntegral
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨-, -, hm⟩
     rw [h] at hm
     exact Bool.false_ne_true hm
@@ -334,12 +334,12 @@ noncomputable def toCPI (V : FlowSpace → ℝ → ℝ → ℝ≥0∞)
     unfold timeIntegral
     by_cases hG : e ∈ Gs
     · have hG' : similarityTargetEnv s u hs e ∈ Gs := (hclosed s u hs e).1 hG
-      rw [if_pos ⟨hG', isSome_simLabel v.property, isSome_simLabel v'.property⟩,
-        if_pos ⟨hG, v.property, v'.property⟩]
+      rw [ite_eq_left ⟨hG', isSome_simLabel v.property, isSome_simLabel v'.property⟩,
+        ite_eq_left ⟨hG, v.property, v'.property⟩]
       exact pathIntegral_similarity hV hfr hpar κs hs u e v.val v'.val
         (hcov e hG v.val v.property s u hs)
     · have hG' : similarityTargetEnv s u hs e ∉ Gs := fun h' => hG ((hclosed s u hs e).2 h')
-      rw [if_neg (fun h' => hG' h'.1), if_neg (fun h' => hG h'.1)]
+      rw [ite_eq_right (fun h' => hG' h'.1), ite_eq_right (fun h' => hG h'.1)]
 
 end Transport
 
@@ -435,7 +435,7 @@ theorem sum_mul_pathIntegral_eq
         Set.indicator {p : FlowCoding × ℝ × ℝ | p.1.1.toFun p.2.2 = ((o.val : ℕ) : ℕ∞)}
           (fun p => V (e, p.1) p.2.1 p.2.2) := by
       funext p
-      simp only [W, Set.indicator_apply, Set.mem_setOf_eq]
+      simp only [W, Set.indicator_apply, Set.mem_ofPred_eq]
     rw [hfun]
     exact hg.indicator hset
   have hcovW : TimeShiftCovariant codingShift W := by
@@ -446,7 +446,7 @@ theorem sum_mul_pathIntegral_eq
     have hVr : V (e, codingShift r x) (s - r) (t - r) = V (e, x) s t := by
       rw [← plainShift_mk]
       exact hcov r s t (e, x)
-    simp only [W, Set.indicator_apply, Set.mem_setOf_eq, hY, hVr]
+    simp only [W, Set.indicator_apply, Set.mem_ofPred_eq, hY, hVr]
   have key := lintegral_lintegral_timeTransport (startMixture κs e) volume codingShift W hW hcovW
     hshift measurePreserving_neg_volume
   have hL : ∫⁻ x, (∫⁻ t, W x 0 t) ∂(startMixture κs e) =
@@ -465,7 +465,7 @@ theorem sum_mul_pathIntegral_eq
         rw [hx]
         intro h
         exact hv (Subtype.ext (Nat.cast_injective h))
-      simp only [W, Set.indicator_apply, Set.mem_setOf_eq, hne, if_false, lintegral_zero]
+      simp only [W, Set.indicator_apply, Set.mem_ofPred_eq, hne, ite_false, lintegral_zero]
     rw [hint, mul_zero]
   have hR : ∫⁻ x, (∫⁻ t, W x t 0) ∂(startMixture κs e) =
       volume ((decode e).cell o : Set Plane) * ∫⁻ x, (∫⁻ s, V (e, x) s 0) ∂(κs o.val e) := by
@@ -479,7 +479,7 @@ theorem sum_mul_pathIntegral_eq
     congr 1
     refine lintegral_congr_ae ?_
     filter_upwards [hstart o] with x hx
-    simp only [W, Set.indicator_apply, Set.mem_setOf_eq, hx, if_true]
+    simp only [W, Set.indicator_apply, Set.mem_ofPred_eq, hx, ite_true]
   rw [← hL, key, hR]
 
 end Incoming

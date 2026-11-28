@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPotentialUniformTime at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryPotentialUniformTime at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicSupportDensity
 
@@ -123,7 +123,7 @@ theorem exists_integrable_sq_envelope_of_dyadic_grids
     rw [HasFiniteIntegral]
     have henorm : (fun ω => ‖D ω‖ₑ) =ᵐ[P] U := by
       filter_upwards [hDU] with ω hω
-      rw [← hω, ← ofReal_norm_eq_enorm,
+      rw [← hω, ← ofReal_norm,
         Real.norm_of_nonneg ENNReal.toReal_nonneg]
     rw [lintegral_congr_ae henorm]
     exact hUbound.trans_lt ENNReal.ofReal_lt_top
@@ -149,7 +149,7 @@ theorem exists_integrable_sq_envelope_of_dyadic_grids
     · rw [heq]
       have hend : dyadicTime T 0 1 = T := by simp [dyadicTime]
       simpa only [hend] using hdom 0 1 (by simp)
-    · letI : (𝓝[dyadicSupport T ∩ Ioi t] t).NeBot :=
+    · let : (𝓝[dyadicSupport T ∩ Ioi t] t).NeBot :=
         dyadicSupport_nhdsWithin_Ioi_neBot T (t := t)
           (lt_of_le_of_lt zero_le htT) htT
       have hlim : Tendsto (fun r => (Y r ω - Y 0 ω) ^ 2)

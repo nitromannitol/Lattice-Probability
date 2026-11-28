@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedIdentification at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedIdentification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetTraceTransition
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceOccupationResolventLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceLaplaceConvergence
@@ -358,12 +358,12 @@ theorem reflected_transitionLaw_eq_semigroupProbabilityKernel
             apply measure_congr
             filter_upwards [(h x).2.1 t] with ω hω
             obtain ⟨y, hy⟩ := hω.1
-            simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
+            simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false]
             rw [hy]
             simp
           _ = 0 := measure_empty
       simpa only [Set.preimage, Set.mem_singleton_iff, Option.some_ne_none,
-        Set.setOf_false, measure_empty] using hz
+        Set.ofPred_false, measure_empty] using hz
   | some y =>
       have heq : PF.P x {ω | PF.X t ω = some y} =
           semigroupProbabilityKernel G m hm hmsum t x {y} := by
@@ -371,6 +371,6 @@ theorem reflected_transitionLaw_eq_semigroupProbabilityKernel
           ← reflected_vertexProbability_eq_semigroupKernel h hG hm hmsum t x y,
           ENNReal.ofReal_toReal (measure_ne_top _ _)]
       simpa only [Set.preimage, Set.mem_singleton_iff, Option.some.injEq,
-        Set.setOf_eq_eq_singleton] using heq
+        Set.ofPred_eq_eq_singleton] using heq
 
 end ReflectedGMS

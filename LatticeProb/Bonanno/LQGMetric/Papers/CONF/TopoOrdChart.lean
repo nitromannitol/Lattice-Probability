@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.TopoOrdChart at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.TopoOrdChart at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.TopoOrdCara2
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.KoebeBasic
 
@@ -88,8 +88,8 @@ theorem isChart_of_disc_map {K : Set ℂ} {z : ℂ} {f : ℂ → ℂ}
   have hgne : ∀ w ∈ closedBall (0 : ℂ) 1, g w ≠ 0 := by
     intro w hw
     by_cases hw0 : w = 0
-    · simp only [hg, hw0, if_true]; exact hd0
-    · simp only [hg, hw0, if_false]; exact div_ne_zero (hfne w hw hw0) hw0
+    · simp only [hg, hw0, ite_true]; exact hd0
+    · simp only [hg, hw0, ite_false]; exact div_ne_zero (hfne w hw hw0) hw0
   have hgc : ContinuousOn g (closedBall 0 1) := by
     intro w hw
     by_cases hw0 : w = 0
@@ -103,15 +103,15 @@ theorem isChart_of_disc_map {K : Set ℂ} {z : ℂ} {f : ℂ → ℂ}
         have he : g =ᶠ[𝓝[≠] (0 : ℂ)] fun t => t⁻¹ • f t := by
           filter_upwards [self_mem_nhdsWithin] with t ht0
           have ht0' : t ≠ 0 := ht0
-          simp only [hg, if_neg ht0', smul_eq_mul, div_eq_mul_inv]; ring
-        simp only [hg, if_true]
+          simp only [hg, ite_eq_right ht0', smul_eq_mul, div_eq_mul_inv]; ring
+        simp only [hg, ite_true]
         exact ht.congr' he.symm
       exact hca.continuousWithinAt
     · have hcw : ContinuousWithinAt (fun w => f w / w) (closedBall 0 1) w :=
         (hfc w hw).div continuousWithinAt_id hw0
-      refine hcw.congr_of_eventuallyEq ?_ (by simp only [hg, if_neg hw0])
+      refine hcw.congr_of_eventuallyEq ?_ (by simp only [hg, ite_eq_right hw0])
       filter_upwards [nhdsWithin_le_nhds (isOpen_compl_singleton.mem_nhds hw0)] with t ht0
-      simp only [hg, if_neg (show t ≠ 0 from ht0)]
+      simp only [hg, ite_eq_right (show t ≠ 0 from ht0)]
   have hmem : ∀ (σ : unitInterval) (t : ℝ),
       (σ : ℂ) * Complex.exp (-(t : ℂ) * Complex.I) ∈ closedBall (0 : ℂ) 1 := by
     intro σ t
@@ -193,7 +193,7 @@ theorem isChart_of_disc_map {K : Set ℂ} {z : ℂ} {f : ℂ → ℂ}
     rw [Complex.exp_sub, hΛe]
     simp only
     rw [hpt ζ hζ]
-    simp only [hg, if_neg (Complex.exp_ne_zero _)]
+    simp only [hg, ite_eq_right (Complex.exp_ne_zero _)]
     rw [div_div_eq_mul_div, Complex.exp_neg, div_eq_mul_inv, mul_inv_cancel₀ (Complex.exp_ne_zero _), one_mul]
   have hLper : ∀ ζ, L (ζ + 2 * Real.pi * Complex.I) = L ζ + 2 * Real.pi * Complex.I := by
     intro ζ

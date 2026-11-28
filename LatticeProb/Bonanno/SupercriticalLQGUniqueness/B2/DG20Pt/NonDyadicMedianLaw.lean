@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianCompare
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Law
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Bridge
@@ -43,7 +43,7 @@ theorem map_lenObs_phiVer_eq_of_whiteNoise
       (rectAB 1 1)).toReal ∈ S} =
     P₂ {ω | (rectLen ξ (fun z => phiVer V P₂ δ 1 z ω)
       (rectAB 1 1)).toReal ∈ S}
-  simpa only [rectLen, Set.mem_setOf_eq] using he
+  simpa only [rectLen, Set.mem_ofPred_eq] using he
 
  
 theorem lambdaDelta_eq_of_whiteNoise

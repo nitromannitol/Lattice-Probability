@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianQuadraticMoments at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianQuadraticMoments at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
 import LatticeProb.Bonanno.BouRabeeGwynne.GaussianIncrementBounds
 import Mathlib.Algebra.Order.Chebyshev
@@ -40,7 +40,7 @@ theorem standardBrownianLaw_integral_coordinate_mul {d : ℕ}
   · have hind : IndepFun (fun ω : BrownianPath d ↦ ω t i)
         (fun ω : BrownianPath d ↦ ω t j) μ :=
       (hμ.2.2.indepFun hij).comp (measurable_pi_apply t) (measurable_pi_apply t)
-    rw [if_neg hij, hind.integral_fun_mul_eq_mul_integral
+    rw [ite_eq_right hij, hind.integral_fun_mul_eq_mul_integral
       ((hμ.2.1 i).integrable_eval t).aestronglyMeasurable
       ((hμ.2.1 j).integrable_eval t).aestronglyMeasurable,
       (hμ.2.1 i).integral_eval, zero_mul]
@@ -57,11 +57,11 @@ theorem standardBrownianLaw_integral_quadratic {d : ℕ}
     (standardBrownianLaw_integrable_coordinate_mul hμ t i j).const_mul _
   have hrow (i : Fin d) :
       Integrable (fun ω : BrownianPath d ↦ ∑ j, H i j * (ω t i * ω t j)) μ :=
-    integrable_finset_sum _ (fun j _ ↦ hint i j)
-  rw [integral_finset_sum _ (fun i _ ↦ hrow i), Finset.mul_sum]
+    integrable_finsetSum _ (fun j _ ↦ hint i j)
+  rw [integral_finsetSum _ (fun i _ ↦ hrow i), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [integral_finset_sum _ (fun j _ ↦ hint i j)]
+  rw [integral_finsetSum _ (fun j _ ↦ hint i j)]
   simp only [integral_const_mul, standardBrownianLaw_integral_coordinate_mul hμ]
   simp [mul_ite, mul_comm]
 
@@ -81,7 +81,7 @@ lemma standardBrownianLaw_integrable_norm_fourth {d : ℕ}
   have hi (i : Fin d) : Integrable (fun ω : BrownianPath d ↦ ω t i ^ 4) μ :=
     ((hμ.2.1 i).hasLaw_eval t).integrable_fun_comp (gaussianReal_integrable_fourth_power t)
   have hbound : Integrable (fun ω : BrownianPath d ↦ (d : ℝ) * ∑ i, ω t i ^ 4) μ :=
-    (integrable_finset_sum _ (fun i _ ↦ hi i)).const_mul _
+    (integrable_finsetSum _ (fun i _ ↦ hi i)).const_mul _
   have hm : AEStronglyMeasurable (fun ω : BrownianPath d ↦ ‖ω t‖ ^ 4) μ :=
     ((continuous_eval_const t).norm.pow 4).aestronglyMeasurable
   apply hbound.mono' hm
@@ -99,10 +99,10 @@ theorem standardBrownianLaw_integral_norm_fourth_le {d : ℕ}
   calc
     (∫ ω, ‖ω t‖ ^ 4 ∂μ) ≤ ∫ ω, (d : ℝ) * ∑ i, ω t i ^ 4 ∂μ :=
       integral_mono (standardBrownianLaw_integrable_norm_fourth hμ t)
-        ((integrable_finset_sum _ (fun i _ ↦ hi i)).const_mul _)
+        ((integrable_finsetSum _ (fun i _ ↦ hi i)).const_mul _)
         (fun ω ↦ euclidean_norm_fourth_le_coordinate_fourth (ω t))
     _ = (d : ℝ) * ∑ i : Fin d, 3 * (t : ℝ) ^ 2 := by
-      rw [integral_const_mul, integral_finset_sum _ (fun i _ ↦ hi i)]
+      rw [integral_const_mul, integral_finsetSum _ (fun i _ ↦ hi i)]
       congr 1
       apply Finset.sum_congr rfl
       intro i hi'

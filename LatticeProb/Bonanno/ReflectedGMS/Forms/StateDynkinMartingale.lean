@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StateDynkinMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StateDynkinMartingale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1SemigroupTimeIntegral
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1TrajectoryOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIntegrableTrajectoryConditional
@@ -34,7 +34,7 @@ private theorem integrable_bounded_vertexSpeedMeasure
     Integrable u (vertexSpeedMeasure m) := by
   let x₀ : V := Classical.choice (inferInstance : Nonempty V)
   have hC : 0 ≤ C := (norm_nonneg (u x₀)).trans (hu x₀)
-  letI : IsFiniteMeasure (vertexSpeedMeasure m) :=
+  let : IsFiniteMeasure (vertexSpeedMeasure m) :=
     vertexSpeedMeasure_isFinite m hmsum
   exact Integrable.of_bound (measurable_of_countable u).aestronglyMeasurable C
     (ae_of_all _ fun x ↦ hu x)

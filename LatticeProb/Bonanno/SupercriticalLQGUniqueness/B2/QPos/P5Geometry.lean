@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Geometry at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Geometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Independence
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CenteredExtraction
@@ -68,7 +68,7 @@ def unshiftOr (n : ℕ) (z : ℤ × ℤ) (k : ℕ) (c : DGFFSite n) : DGFFSite (
 theorem unshiftOr_val {n : ℕ} {z : ℤ × ℤ} {k : ℕ} {c : DGFFSite n} (hc : AnnAt n z k c) :
     (unshiftOr n z k c).1 = c.1 - z := by
   unfold unshiftOr
-  rw [dif_pos (latticeRadius_lt_of_le_outer hc.2)]
+  rw [dite_eq_left (latticeRadius_lt_of_le_outer hc.2)]
 
 theorem shiftSite_unshiftOr {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k) {c : DGFFSite n}
     (hc : AnnAt n z k c) : shiftSite hk (unshiftOr n z k c) = c := by

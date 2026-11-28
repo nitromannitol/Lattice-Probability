@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P4_1StepAsm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.P4_1StepAsm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1StepAnn
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1Cov
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1Xi
@@ -204,11 +204,11 @@ theorem prop4_1_of_tube (h31 : Prop3_1) (hscal : DFGPSScaling) (hXQ : GMXiQBound
     refine good_event_bound (ξ := ξ) (E := (8 / 3 * ε) ^ (p' - 1 - ξ ^ 2 / 2)) (h ω) n w hε0 h𝕣 hA0 hcs0.le (fun m j k hjk => (hwsep m j k hjk).1)
       (hgeo 𝕣 h𝕣) (fun m k => ?_) (fun m => ?_) ?_
     · have := hc.1 m k
-      simp only [hAnndef, mem_compl_iff, not_not, mem_setOf_eq] at this
+      simp only [hAnndef, mem_compl_iff, not_not, Set.mem_ofPred_eq] at this
       rw [e1, e2, e3] at this
       exact this
     · have := hc.2 m
-      simp only [hSmdef, mem_setOf_eq, not_lt] at this
+      simp only [hSmdef, Set.mem_ofPred_eq, not_lt] at this
       exact this
     · -- the exponent bookkeeping
       have hscl := (hsc (8 / 3 * ε) ⟨by positivity, by linarith only [hεδ']⟩ 𝕣 h𝕣).1

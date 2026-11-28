@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.SpatialExtensionEnvironment at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.SpatialExtensionEnvironment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCore
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCadlag
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionChainJumps
@@ -185,7 +185,7 @@ theorem ae_hreg_of_inputs (ν : Measure Env) [IsProbabilityMeasure ν]
     AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax]
     with e hcute htce hnbje hedgee hlog
   intro hn hnt D hG hdat Xexp hXexp
-  letI := hnt
+  let := hnt
   have hcutΦ := hcute hnt D hG hdat
   have htcω := htce hn hnt D hG hdat
   have hnbjω := hnbje hn hnt D hG hdat
@@ -322,11 +322,11 @@ theorem ae_hreg_of_cutoffs_and_continuity (ν : Measure Env) [IsProbabilityMeasu
   refine ae_hreg_of_inputs ν hmt hFE Φ hcut (fun n => ?_) (fun n => ?_) (fun n => ?_)
   · refine Filter.Eventually.of_forall fun e => ?_
     intro hn hnt D hG hdat
-    letI := hnt
+    let := hnt
     exact ae_isHomeomorphicTimeChange_summableFastRate e D hG hdat ⟨n, hn⟩
   · filter_upwards [hcont n] with e hconte
     intro hn hnt D hG hdat
-    letI := hnt
+    let := hnt
     filter_upwards [ae_isHomeomorphicTimeChange_summableFastRate e D hG hdat ⟨n, hn⟩,
       ae_noBoundaryEntrance_areaPath e D hG hdat ⟨n, hn⟩, hconte hn hnt D hG hdat]
       with ω htcω hentω hcontω
@@ -334,7 +334,7 @@ theorem ae_hreg_of_cutoffs_and_continuity (ν : Measure Env) [IsProbabilityMeasu
       (SpatialExtensionChainJumps.noJumpsAtNonvertexTimes_of_timeChange htcω hcontω)
   · refine Filter.Eventually.of_forall fun e => ?_
     intro hn hnt D hG hdat
-    letI := hnt
+    let := hnt
     exact ae_edgeJumps_areaPath e D hG hdat ⟨n, hn⟩
 
 end Environment

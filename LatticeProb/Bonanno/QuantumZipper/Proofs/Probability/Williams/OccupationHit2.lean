@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.OccupationHit2 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.OccupationHit2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted.
    Changed: docstring wording of the module. -/
@@ -71,7 +71,7 @@ theorem lt_of_never_hit_neg {w : ℝ≥0 → ℝ} (hw : Continuous w) (hw0 : w 0
     (ha : a < 0) (h : ¬ ∃ t : ℝ≥0, w t = a) : ∀ m : ℝ≥0, a < w m := by
   intro m
   by_contra hma
-  push_neg at hma
+  push Not at hma
   obtain ⟨s, -, hs⟩ := intermediate_value_Icc' (show (0 : ℝ≥0) ≤ m by simp) hw.continuousOn
     (show a ∈ Set.Icc (w m) (w 0) from ⟨hma, by rw [hw0]; exact ha.le⟩)
   exact h ⟨s, hs⟩
@@ -91,7 +91,7 @@ theorem occ_eq_hit_mul (hb : GoodBM b P) (σ μ a : ℝ) {A : Set ℝ} (hA : Mea
     (hside : ∀ (ω : Ω) (m : ℝ≥0), m < hitLevel (dpath σ μ b ω) a → dpath σ μ b ω m ∉ A)
     (hoff : ∀ (ω : Ω), (¬ ∃ t : ℝ≥0, dpath σ μ b ω t = a) → ∀ m : ℝ≥0, dpath σ μ b ω m ∉ A) :
     occ σ μ A = P {ω | ∃ t : ℝ≥0, dpath σ μ b ω t = a} * occ σ μ ((fun z => z + a) ⁻¹' A) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   set S : Set ℝ := (fun z => z + a) ⁻¹' A with hS
   have hSm : MeasurableSet S := hA.preimage (measurable_id.add_const a)
   set E : Set Ω := {ω | ∃ t : ℝ≥0, dpath σ μ b ω t = a} with hE
@@ -243,7 +243,7 @@ evaluating at the point `y` gives the formula": here `occ_shift_neg` on interval
 `c(y) = P(τ_y<∞)·c(0)`. -/
 theorem prob_hit_neg (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {y : ℝ} (hy : y < 0) :
     0 < occDens σ μ 0 ∧ P.real {ω | ∃ t, dpath σ μ b ω t = y} = occDens σ μ y / occDens σ μ 0 := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   refine ⟨occDens_pos_zero hσ hμ, ?_⟩
   have hstep : ∀ a c : ℝ, a < c → c ≤ 0 →
       ∫ w in a..c, occDens σ μ (w + y)

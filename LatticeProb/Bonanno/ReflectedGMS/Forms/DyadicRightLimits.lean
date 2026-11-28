@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicRightLimits at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicRightLimits at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicPotentialCrossings
 import LatticeProb.Bonanno.ReflectedGMS.Forms.UpcrossingSampling
 import LatticeProb.Bonanno.ReflectedGMS.Forms.OneSidedAlternation
@@ -107,7 +107,7 @@ theorem exists_common_dyadic_grid (T : ℝ≥0) (hT : 0 < T)
     Finset.le_sup (f := level) (Finset.mem_univ i)
   have htime' (i : ℕ) (hi : i ≤ 2 * m) :
       p i = dyadicTime T N (q i) := by
-    simp only [q, dif_pos hi]
+    simp only [q, dite_eq_left hi]
     rw [dyadicTime_refine_to T (hlevel ⟨i, by omega⟩)]
     exact htime ⟨i, by omega⟩
   have hq : StrictMonoOn q (Iic (2 * m)) := by

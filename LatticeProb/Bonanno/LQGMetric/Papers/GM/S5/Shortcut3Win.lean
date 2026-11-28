@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut3Win at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut3Win at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut3Tip
 
 /-!
@@ -104,11 +104,11 @@ lemma window_m2m3 {P : ℝ → ℂ} (hP : Continuous P) {a b d D₀ : ℝ} (hab 
   have hσ₁₂ : σ₁ < σ₂ := lt_of_le_of_ne hσ₁T.1.2 (fun h => both _ hσ₁T.2 (h ▸ hσ₂T.2))
   refine ⟨σ₁, σ₂, hσ₁T.1.1, hσ₁₂, hσ₂T.1.2, hσ₁T.2, hσ₂T.2, fun τ hτ => ⟨?_, ?_⟩⟩
   · by_contra h
-    push_neg at h
+    push Not at h
     have := le_csSup hT'b ⟨⟨hσ₁T.1.1.trans hτ.1.le, hτ.2.le⟩, h⟩
     linarith [hτ.1]
   · by_contra h
-    push_neg at h
+    push Not at h
     have := csInf_le hTb ⟨⟨hσ₁T.1.1.trans hτ.1.le, hτ.2.le.trans hσ₂T.1.2⟩, h⟩
     linarith [hτ.2]
 

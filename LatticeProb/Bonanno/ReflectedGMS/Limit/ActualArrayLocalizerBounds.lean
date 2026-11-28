@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ActualArrayLocalizerBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ActualArrayLocalizerBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppingCrossMoment
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ThresholdStoppedMartingaleMoments
 
@@ -95,11 +95,11 @@ theorem ofReal_le_absRunningSup_of_forall_gt {N : ℝ≥0 → Ω → ℝ} {ω : 
     (h : ∀ u : ℝ≥0, t < u → ENNReal.ofReal R ≤ absRunningSup N u ω) :
     ENNReal.ofReal R ≤ absRunningSup N t ω := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hbtop : absRunningSup N t ω ≠ ⊤ := hcon.ne_top
   have hRpos : 0 < R := by
     by_contra hR
-    push_neg at hR
+    push Not at hR
     rw [ENNReal.ofReal_eq_zero.mpr hR] at hcon
     exact absurd hcon (not_lt.mpr zero_le)
   have hbR : (absRunningSup N t ω).toReal < R := by
@@ -114,7 +114,7 @@ theorem ofReal_le_absRunningSup_of_forall_gt {N : ℝ≥0 → Ω → ℝ} {ω : 
     exact (ENNReal.ofReal_lt_ofReal_iff hypos).mpr hby
   have habs : |N t ω| < y := by
     by_contra hcon2
-    push_neg at hcon2
+    push Not at hcon2
     have h1 : ENNReal.ofReal |N t ω| ≤ absRunningSup N t ω :=
       ofReal_abs_le_absRunningSup N ω (le_refl t)
     exact absurd ((ENNReal.ofReal_le_ofReal hcon2).trans h1) (not_le.mpr hbylt)
@@ -146,7 +146,7 @@ theorem exists_lt_abs_of_ofReal_le_absRunningSup {N : ℝ≥0 → Ω → ℝ} {R
     obtain ⟨hs, hlt2⟩ := lt_iSup_iff.mp hs1
     refine ⟨s, mem_Icc.mpr ⟨zero_le, mem_Iic.mp hs⟩, ?_⟩
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact absurd (ENNReal.ofReal_le_ofReal hcon) (not_le.mpr hlt2)
 
 /-- Conversely, exceeding every strictly smaller level before `t` forces the running
@@ -155,11 +155,11 @@ theorem ofReal_le_absRunningSup_of_forall_lt {N : ℝ≥0 → Ω → ℝ} {R : �
     {t : ℝ≥0} (h : ∀ c : ℝ, c < R → ∃ s ∈ Icc (0 : ℝ≥0) t, c < |N s ω|) :
     ENNReal.ofReal R ≤ absRunningSup N t ω := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hbtop : absRunningSup N t ω ≠ ⊤ := hcon.ne_top
   have hRpos : 0 < R := by
     by_contra hR
-    push_neg at hR
+    push Not at hR
     rw [ENNReal.ofReal_eq_zero.mpr hR] at hcon
     exact absurd hcon (not_lt.mpr zero_le)
   have hbR : (absRunningSup N t ω).toReal < R := by
@@ -191,10 +191,10 @@ theorem absThresholdStop_le_iff {N : ℝ≥0 → Ω → ℝ} {R : ℝ} {ω : Ω}
   · intro hle
     have hex : ∃ j : ℝ≥0, 0 ≤ j ∧ absRunningSup N j ω ∈ Ici (ENNReal.ofReal R) := by
       by_contra hno
-      rw [absThresholdStop, hittingAfter, if_neg hno] at hle
+      rw [absThresholdStop, hittingAfter, ite_eq_right hno] at hle
       exact absurd (top_unique hle) WithTop.coe_ne_top
     refine ofReal_le_absRunningSup_of_forall_gt hr fun u htu => ?_
-    rw [absThresholdStop, hittingAfter, if_pos hex] at hle
+    rw [absThresholdStop, hittingAfter, ite_eq_left hex] at hle
     have hcoe : sInf {i : ℝ≥0 | 0 ≤ i ∧ absRunningSup N i ω ∈ Ici (ENNReal.ofReal R)} ≤ t :=
       WithTop.coe_le_coe.mp hle
     have hne : {i : ℝ≥0 | 0 ≤ i ∧ absRunningSup N i ω ∈ Ici (ENNReal.ofReal R)}.Nonempty :=
@@ -226,7 +226,7 @@ theorem isStoppingTime_absThresholdStop
         {ω | ∃ s ∈ insert t (D ∩ Iic t), R - 1 / ((k : ℝ) + 1) < |N s ω|} =
           ⋃ s ∈ insert t (D ∩ Iic t), {ω | R - 1 / ((k : ℝ) + 1) < |N s ω|} := by
       ext ω
-      simp only [mem_setOf_eq, mem_iUnion, exists_prop]
+      simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
     rw [hshape]
     refine MeasurableSet.biUnion hcount fun s hs => ?_
     have hst : s ≤ t := by
@@ -239,7 +239,7 @@ theorem isStoppingTime_absThresholdStop
   have hiff : ∀ᵐ ω ∂P, (ω ∈ S ↔ ω ∈ A) := by
     filter_upwards [hr] with ω hω
     have habs : IsRightContinuous fun s => |N s ω| := fun a => (hω a).abs
-    simp only [hSdef, hAdef, mem_setOf_eq, mem_iInter]
+    simp only [hSdef, hAdef, mem_ofPred_eq, mem_iInter]
     rw [absThresholdStop_le_iff hω t]
     constructor
     · intro h k
@@ -260,7 +260,7 @@ theorem isStoppingTime_absThresholdStop
       exact fun hs => hs.2 (hω.mp hs.1)
     have hshape : {ω | ¬ω ∉ S \ A} = S \ A := by
       ext ω
-      simp only [mem_setOf_eq, not_not]
+      simp only [mem_ofPred_eq, not_not]
     rw [← hshape]
     exact ae_iff.mp hnot
   have hAS : P (A \ S) = 0 := by
@@ -269,12 +269,12 @@ theorem isStoppingTime_absThresholdStop
       exact fun hs => hs.2 (hω.mpr hs.1)
     have hshape : {ω | ¬ω ∉ A \ S} = A \ S := by
       ext ω
-      simp only [mem_setOf_eq, not_not]
+      simp only [mem_ofPred_eq, not_not]
     rw [← hshape]
     exact ae_iff.mp hnot
   have hset : S = (A \ (A \ S)) ∪ (S \ A) := by
     ext ω
-    simp only [mem_diff, mem_union]
+    simp only [Set.mem_sdiff, mem_union]
     tauto
   change MeasurableSet[F t] S
   rw [hset]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L13G2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G1
 
 /-!
@@ -94,7 +94,7 @@ lemma mem_boxAt_of_center {n i l : ℕ} {p : ℂ} (hp1 : p.re ≤ 1) (hp2 : p.im
   obtain ⟨hj, hk⟩ := boxAt_jk_of_center hp1 hp2 hi hl
   have hs : (boxAt n p).side = (2 : ℝ)⁻¹ ^ n := rfl
   rw [abs_le] at h1 h2
-  simp only [closedBox, Set.mem_setOf_eq, hj, hk, hs]
+  simp only [closedBox, Set.mem_ofPred_eq, hj, hk, hs]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 lemma center_boxAt_of_center {n i l : ℕ} {p : ℂ} (hp1 : p.re ≤ 1) (hp2 : p.im ≤ 1)

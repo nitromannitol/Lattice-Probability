@@ -100,7 +100,7 @@ theorem gaussianReal_abs_ge_le (w : ℝ≥0) (v : ℝ) (hwv : (w : ℝ) ≤ v) (
       measurableSet_le measurable_const measurable_id.abs
     rw [MeasureTheory.Measure.dirac_apply' (0 : ℝ) hmeas]
     have h0 : (0 : ℝ) ∉ {x : ℝ | a ≤ |x|} := by
-      simp only [Set.mem_setOf_eq, abs_zero, not_le]
+      simp only [Set.mem_ofPred_eq, abs_zero, not_le]
       exact ha
     rw [Set.indicator_of_notMem h0]
     exact zero_le
@@ -126,7 +126,7 @@ theorem gaussianReal_abs_ge_le (w : ℝ≥0) (v : ℝ) (hwv : (w : ℝ) ≤ v) (
       exact hup
     have hsub : {x : ℝ | a ≤ |x|} ⊆ {x : ℝ | a ≤ x} ∪ {x : ℝ | a ≤ -x} := by
       intro x hx
-      simp only [Set.mem_setOf_eq] at hx
+      simp only [Set.mem_ofPred_eq] at hx
       rcases le_total 0 x with h | h
       · left; simpa [abs_of_nonneg h] using hx
       · right; simpa [abs_of_nonpos h] using hx
@@ -369,7 +369,7 @@ theorem map_gaussIso_vector [Countable ι] {m : ℕ} (gs : Fin m → lp (fun _ :
       (WithLp.toLp 2 (fun i => ⇑(LatticeProb.gaussIso (gs i)) ω) :
         EuclideanSpace ℝ (Fin m))) := by
     fun_prop
-  haveI : IsProbabilityMeasure ((LatticeProb.gaussLaw ι).map
+  have : IsProbabilityMeasure ((LatticeProb.gaussLaw ι).map
       (fun ω : ι → ℝ => (WithLp.toLp 2 (fun i => ⇑(LatticeProb.gaussIso (gs i)) ω) :
         EuclideanSpace ℝ (Fin m)))) := inferInstance
   refine Measure.ext_of_charFun (funext fun t => ?_)

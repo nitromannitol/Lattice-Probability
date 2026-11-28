@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta9A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3Eta9A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32W12
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta3
 
@@ -108,7 +108,7 @@ lemma volume_dzzV_diff_openSquare : volume (dzzV \ openSquare) = 0 := by
       ({z : ℂ | z.im = 0} ∪ {z | z.im = 1}) := by
     intro z ⟨⟨h1, h2, h3, h4⟩, hz⟩
     by_contra hc
-    simp only [mem_union, mem_setOf_eq, not_or] at hc
+    simp only [mem_union, Set.mem_ofPred_eq, not_or] at hc
     exact hz ⟨lt_of_le_of_ne h1 (Ne.symm hc.1.1), lt_of_le_of_ne h2 hc.1.2,
       lt_of_le_of_ne h3 (Ne.symm hc.2.1), lt_of_le_of_ne h4 hc.2.2⟩
   refine measure_mono_null h (measure_union_null (measure_union_null (volume_re_eq 0)
@@ -134,12 +134,12 @@ theorem ae_etaChaos_le_iSup_inner (hW : IsWhiteNoise P W) (γ δ : ℝ) {B : Set
     (volume_lt_top_of_subset_dzzV (hA.trans hBV)).ne
   set D : ℕ → Set ℂ := fun k => B \ innerSq k with hD
   have hDm : ∀ k, MeasurableSet (D k) := fun k => hB.diff (measurableSet_innerSq k)
-  have hDa : Antitone D := fun k l hkl => diff_subset_diff_right (innerSq_mono hkl)
+  have hDa : Antitone D := fun k l hkl => Set.sdiff_subset_sdiff_right (innerSq_mono hkl)
   have hDvol : ⨅ k, volume (D k) = 0 := by
-    rw [← hDa.measure_iInter (fun k => (hDm k).nullMeasurableSet) ⟨0, hfin diff_subset⟩]
+    rw [← hDa.measure_iInter (fun k => (hDm k).nullMeasurableSet) ⟨0, hfin Set.sdiff_subset⟩]
     refine measure_mono_null ?_ volume_dzzV_diff_openSquare
     intro z hz
-    simp only [mem_iInter, hD, mem_diff] at hz
+    simp only [mem_iInter, hD, Set.mem_sdiff] at hz
     refine ⟨hBV (hz 0).1, fun ho => ?_⟩
     rw [← iUnion_innerSq] at ho
     obtain ⟨k, hk⟩ := mem_iUnion.1 ho
@@ -159,7 +159,7 @@ theorem ae_etaChaos_le_iSup_inner (hW : IsWhiteNoise P W) (γ δ : ℝ) {B : Set
     ae_tendsto_etaApprox hW γ δ (hB.inter (measurableSet_innerSq k)) (hfin inter_subset_left)
   have hT2 : ∀ᵐ ω ∂P, ∀ k, Tendsto (fun n => etaApprox W γ δ n (D k) ω) atTop
       (𝓝 (etaChaos W γ δ (D k) ω)) := ae_all_iff.2 fun k =>
-    ae_tendsto_etaApprox hW γ δ (hDm k) (hfin diff_subset)
+    ae_tendsto_etaApprox hW γ δ (hDm k) (hfin Set.sdiff_subset)
   filter_upwards [hY, hT, hT1, hT2] with ω hY hT hT1 hT2
   have hsplit : ∀ k, etaChaos W γ δ B ω =
       etaChaos W γ δ (B ∩ innerSq k) ω + etaChaos W γ δ (D k) ω := by
@@ -168,7 +168,7 @@ theorem ae_etaChaos_le_iSup_inner (hW : IsWhiteNoise P W) (γ δ : ℝ) {B : Set
     have e : (fun n => etaApprox W γ δ n B ω) = fun n =>
         etaApprox W γ δ n (B ∩ innerSq k) ω + etaApprox W γ δ n (D k) ω := by
       funext n
-      exact (lintegral_inter_add_diff _ B (measurableSet_innerSq k)).symm
+      exact (MeasureTheory.lintegral_inter_add_sdiff _ B (measurableSet_innerSq k)).symm
     rw [e]
     exact (hT1 k).add (hT2 k)
   calc etaChaos W γ δ B ω

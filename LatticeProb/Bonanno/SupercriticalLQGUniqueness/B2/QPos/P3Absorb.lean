@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Absorb at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Absorb at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.InputsP2
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxConnected
@@ -112,7 +112,7 @@ theorem hasSum_slices (n : ℕ) (y : DGFFSite n) :
       intro N; simp [mulVec, dotProduct]
     simp_rw [this]
     rw [show (0 : ℝ) = ∑ _j : DGFFSite n, (0 : ℝ) by simp]
-    exact tendsto_finset_sum _ fun j _ =>
+    exact tendsto_finsetSum _ fun j _ =>
       (boxConductances n).killedTransition_pow_apply_tendsto_zero (box_hK n) y j
   have h1 : (P ^ 0 *ᵥ (fun _ => (1 : ℝ))) y = 1 := by simp
   rw [h1]
@@ -194,10 +194,10 @@ theorem pathMass_first_step (n : ℕ) (Φ : Excursion (DGFFSite n) → Prop) (y 
     have h0 : (consExc y γ).2 0 = y := rfl
     rw [sum_eq_single (γ.2 0)]
     · by_cases hΦ : Φ (consExc y γ)
-      · rw [if_pos ⟨rfl, hΦ⟩, if_pos ⟨h0, hΦ⟩, exitW_consExc,
+      · rw [ite_eq_left ⟨rfl, hΦ⟩, ite_eq_left ⟨h0, hΦ⟩, exitW_consExc,
           ENNReal.ofReal_mul ((boxConductances n).killedTransition_nonneg _ _)]
-      · rw [if_neg (fun h => hΦ h.2), if_neg (fun h => hΦ h.2)]; simp
-    · intro b _ hb; rw [if_neg (fun h => hb h.1.symm)]; simp
+      · rw [ite_eq_right (fun h => hΦ h.2), ite_eq_right (fun h => hΦ h.2)]; simp
+    · intro b _ hb; rw [ite_eq_right (fun h => hb h.1.symm)]; simp
     · intro h; exact absurd (mem_univ _) h
   simp_rw [hpt]
   exact ENNReal.tsum_comp_le_tsum_of_injective (consExc_injective y)
@@ -225,9 +225,9 @@ theorem circuitSum_eq (n : ℕ) :
   rw [sum_eq_single (γ.2 0)]
   · simp only [true_and]
     by_cases hE : ExcursionEncircles n γ
-    · rw [Set.indicator_of_mem (show γ ∈ {γ | ExcursionEncircles n γ} from hE), if_pos hE,
+    · rw [Set.indicator_of_mem (show γ ∈ {γ | ExcursionEncircles n γ} from hE), ite_eq_left hE,
         excursionWeight_eq, ENNReal.ofReal_mul ((boxConductances n).boundary_nonneg _)]
-    · rw [Set.indicator_of_notMem (show γ ∉ {γ | ExcursionEncircles n γ} from hE), if_neg hE]
+    · rw [Set.indicator_of_notMem (show γ ∉ {γ | ExcursionEncircles n γ} from hE), ite_eq_right hE]
       simp
   · intro b _ hb; simp [Ne.symm hb]
   · intro h; exact absurd (mem_univ _) h

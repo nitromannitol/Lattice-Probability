@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_6Thm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_6Thm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_6Main
 
 /-!
@@ -131,7 +131,7 @@ theorem lmThm1_6_of {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (h42 : LMLem4_2 p) : L
       exact fun n R m => measure_eq_zero_iff_ae_notMem.1 (hG n R m)
     filter_upwards [hxi.1.2.2.1, hall] with ω hlen hnot
     by_contra hbad
-    push_neg at hbad
+    push Not at hbad
     obtain ⟨n, hn⟩ := exists_nat_gt ((C + 2) / ((D' ω).1 (z₁, z₂) - C * (D ω).1 (z₁, z₂)))
     have hgap : 0 < (D' ω).1 (z₁, z₂) - C * (D ω).1 (z₁, z₂) := by linarith
     have hδ : (0 : ℝ) < 1 / (n + 1 : ℝ) := by positivity
@@ -166,7 +166,7 @@ theorem lmThm1_6_of {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (h42 : LMLem4_2 p) : L
       linarith
   -- all `z, w` by continuity (LM l. 832–834)
   obtain ⟨Q, hQc, hQd⟩ := TopologicalSpace.exists_countable_dense ℂ
-  have : Countable (Q × Q) := by haveI := hQc.to_subtype; infer_instance
+  have : Countable (Q × Q) := by have := hQc.to_subtype; infer_instance
   have hQ : ∀ᵐ ω ∂P, ∀ q : Q × Q, (D' ω).1 (q.1, q.2) ≤ C * (D ω).1 (q.1, q.2) :=
     ae_all_iff.2 fun q => hfix q.1 q.2
   filter_upwards [hQ] with ω hω z w

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Gradient at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Gradient at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Coupling
 
  
@@ -53,7 +53,7 @@ theorem harmonic_diff_even (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
   by_cases hdm : m ≤ d
   · have := sqrt_div_ge_one hmpos (by exact_mod_cast hdm : (m : ℝ) ≤ d)
     nlinarith
-  push_neg at hdm
+  push Not at hdm
   
   obtain ⟨i, hi⟩ : ∃ i, du (x, y) = 2 * i := ⟨du (x, y) / 2, by omega⟩
   obtain ⟨j, hj⟩ : ∃ j, dv (x, y) = 2 * j := by

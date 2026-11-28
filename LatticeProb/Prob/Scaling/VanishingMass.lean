@@ -1,6 +1,7 @@
 /- First-moment and addition criteria for vanishing errors.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib
 open MeasureTheory Filter Topology
@@ -50,7 +51,7 @@ theorem tendsto_measure_add_gt_zero {ι Ω : Type*} [MeasurableSpace Ω] {μ : M
   have hsub : {ω | a < |e i ω + f i ω|} ⊆ {ω | a / 2 < |e i ω|} ∪ {ω | a / 2 < |f i ω|} := by
     intro ω hω
     by_contra h
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at h
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at h
     have := abs_add_le (e i ω) (f i ω)
     change a < |e i ω + f i ω| at hω
     linarith

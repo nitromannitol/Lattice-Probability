@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CompleteCycleReversalGrid at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CompleteCycleReversalGrid at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleReversal
 import Mathlib.MeasureTheory.Integral.Indicator
 
@@ -136,7 +136,7 @@ def wext {n : ℕ} (w : Fin (n + 1) → Option ℕ) : ℕ → Option ℕ :=
 
 theorem wext_gridWord {N n k : ℕ} (hk : k ≤ n) (x : Trajectory ℕ) :
     wext (gridWord N n x) k = gridSeq N x k := by
-  simp only [wext, gridWord, dif_pos (Nat.lt_succ_of_le hk)]
+  simp only [wext, gridWord, dite_eq_left (Nat.lt_succ_of_le hk)]
 
 /-- **The discrete complete cycle** of a sequence: at `v` on the indices `< a`, off `v` on
 `[a, n)`, back at `v` at `n`. -/
@@ -190,16 +190,16 @@ theorem DCyc.blockRev {v a n : ℕ} {y : ℕ → Option ℕ} (h : DCyc v a n y) 
   lt := h.lt
   hold k hk := by
     simp only [ReflectedGMS.CycleReversalGrid.blockRev]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact h.hold k hk
   exc k hk1 hk2 := by
     simp only [ReflectedGMS.CycleReversalGrid.blockRev]
-    rw [if_pos ⟨hk1, hk2⟩]
+    rw [ite_eq_left ⟨hk1, hk2⟩]
     have := h.one_le
     exact h.exc _ (by omega) (by omega)
   ret := by
     simp only [ReflectedGMS.CycleReversalGrid.blockRev]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact h.ret
 
 theorem dcyc_blockRev_iff {v a n : ℕ} {y : ℕ → Option ℕ} :
@@ -372,12 +372,12 @@ theorem measure_revSetT_eq {α : Type*} [MeasurableSpace α] (μ : Measure α)
   have hrev : revWords v N a n F s = wordRev a ⁻¹' {w | Obs N n F s (wext w)} ∩
       {w | DCyc v a n (wext w)} := by
     ext w
-    simp only [revWords, mem_inter_iff, mem_preimage, mem_setOf_eq]
+    simp only [revWords, mem_inter_iff, mem_preimage, mem_ofPred_eq]
     exact and_comm
   have hfwd : fwdWords v N a n F s = {w | Obs N n F s (wext w)} ∩
       {w | DCyc v a n (wext w)} := by
     ext w
-    simp only [fwdWords, mem_inter_iff, mem_setOf_eq]
+    simp only [fwdWords, mem_inter_iff, mem_ofPred_eq]
     exact and_comm
   show μ ((gridWord N n ∘ X) ⁻¹' revWords v N a n F s) =
     μ ((gridWord N n ∘ X) ⁻¹' fwdWords v N a n F s)
@@ -479,7 +479,7 @@ theorem GoodCyc.eventually_dRead (hx : GoodCyc v x h L) (t : ℝ≥0) (j : ℕ) 
       NNReal.coe_lt_coe.1 (by push_cast; linarith)
     rw [glue_of_lt htL]
     simp only [dRead]
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
     exact hb _ hτ1 hτ2
   · filter_upwards with N
     have hLt : L ≤ t := not_lt.1 htL
@@ -487,7 +487,7 @@ theorem GoodCyc.eventually_dRead (hx : GoodCyc v x h L) (t : ℝ≥0) (j : ℕ) 
       have := ci_mono N hLt
       omega
     unfold dRead
-    rw [if_neg hk, glue_of_le hLt]
+    rw [ite_eq_right hk, glue_of_le hLt]
     rfl
 
 /-- The reversed cycle path of a good path, evaluated. -/
@@ -517,7 +517,7 @@ theorem GoodCyc.eventually_dRead_rev (hx : GoodCyc v x h L) (t : ℝ≥0) (j : �
     have hkn : ci N t + 1 < ci N L := hka.trans_le (ci_mono N hx.lt.le)
     have hτ : ((ci N t + 1 : ℕ) : ℝ≥0) * gδ N < h := lt_ci_iff.1 hka
     simp only [dRead, blockRev]
-    rw [if_pos hkn, if_neg (by omega), cycRevPath, glue_of_lt hth]
+    rw [ite_eq_left hkn, ite_eq_right (by omega), cycRevPath, glue_of_lt hth]
     show x (((ci N t + 1 : ℕ) : ℝ≥0) * gδ N) = some j ↔ some v = some j
     rw [hx.hold _ hτ]
   · rcases lt_or_ge t L with htL | hLt
@@ -553,7 +553,7 @@ theorem GoodCyc.eventually_dRead_rev (hx : GoodCyc v x h L) (t : ℝ≥0) (j : �
       have hτ2 : (j' : ℝ≥0) * gδ N < L - (t - h) :=
         NNReal.coe_lt_coe.1 (by rw [hTreal]; push_cast; linarith)
       simp only [dRead, blockRev]
-      rw [if_pos hkn, if_pos (show ci N h ≤ ci N t + 1 ∧ ci N t + 1 < ci N L from
+      rw [ite_eq_left hkn, ite_eq_left (show ci N h ≤ ci N t + 1 ∧ ci N t + 1 < ci N L from
         ⟨by omega, hkn⟩), ← hj', hx.cycRevPath_of_mid hht htL]
       show x ((j' : ℝ≥0) * gδ N) = some j ↔ leftLim x (L - (t - h)) = some j
       rcases hor with hin | hout
@@ -566,7 +566,7 @@ theorem GoodCyc.eventually_dRead_rev (hx : GoodCyc v x h L) (t : ℝ≥0) (j : �
         have := ci_mono N hLt
         omega
       simp only [dRead]
-      rw [if_neg hk, cycRevPath, glue_of_le (hx.lt.le.trans hLt),
+      rw [ite_eq_right hk, cycRevPath, glue_of_le (hx.lt.le.trans hLt),
         glue_of_le (tsub_le_tsub_right hLt h)]
       rfl
 
@@ -583,7 +583,7 @@ theorem isPiSystem_cylSys : IsPiSystem (cylSys v) := by
   rintro _ ⟨F₁, s₁, rfl⟩ _ ⟨F₂, s₂, rfl⟩ -
   refine ⟨F₁ ∪ F₂, min s₁ s₂, ?_⟩
   ext c
-  simp only [cylS, mem_inter_iff, mem_setOf_eq, Finset.mem_union, lt_min_iff]
+  simp only [cylS, mem_inter_iff, mem_ofPred_eq, Finset.mem_union, lt_min_iff]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩
     exact ⟨fun p hp => hp.elim (h1 p) (h3 p), h2, h4⟩
@@ -613,7 +613,7 @@ theorem measurableSet_gen_eval (t : ℝ≥0) (S : Set (Option ℕ)) :
     intro j
     have : {c : Cyc v | c.1.1 t = some j} = ⋃ m : ℕ, cylS {(t, j)} (m : ℝ≥0) := by
       ext c
-      simp only [mem_setOf_eq, mem_iUnion, cylS, Finset.mem_singleton, forall_eq]
+      simp only [mem_ofPred_eq, mem_iUnion, cylS, Finset.mem_singleton, forall_eq]
       constructor
       · intro h'
         obtain ⟨m, hm⟩ := exists_nat_gt c.1.2
@@ -626,7 +626,7 @@ theorem measurableSet_gen_eval (t : ℝ≥0) (S : Set (Option ℕ)) :
       {c : Cyc v | c.1.1 t = none} := by
     have : {c : Cyc v | c.1.1 t = none} = (⋃ j : ℕ, {c : Cyc v | c.1.1 t = some j})ᶜ := by
       ext c
-      simp only [mem_setOf_eq, mem_compl_iff, mem_iUnion, not_exists]
+      simp only [mem_ofPred_eq, mem_compl_iff, mem_iUnion, not_exists]
       cases c.1.1 t <;> simp
     rw [this]
     exact (MeasurableSet.iUnion hsome).compl

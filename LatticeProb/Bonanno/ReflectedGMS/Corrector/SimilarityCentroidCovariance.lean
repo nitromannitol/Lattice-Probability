@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SimilarityCentroidCovariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.SimilarityCentroidCovariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NullBoundaryRoots
@@ -144,7 +144,7 @@ theorem setIntegral_positiveSimilarity (s : ℝ) (u : Plane) {A : Set Plane}
   have hfinm : IsFiniteMeasure (volume.restrict A) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hfin.lt_top⟩
   have hconst : IntegrableOn (fun _ : Plane => s • u) A volume := by
-    haveI := hfinm
+    have := hfinm
     exact integrable_const _
   have hintS : IntegrableOn (fun w : Plane => s • w) A volume := hint.smul s
   have hsplit : (fun w : Plane => positiveSimilarity s u w)

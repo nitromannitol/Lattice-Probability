@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.AlmostSureCutoffBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.AlmostSureCutoffBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.LogCutoffSpatialBoundedness
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 
@@ -138,7 +138,7 @@ theorem tsum_cellDensity_le_setLIntegral (F : IndexedCells V) (hF : Geometry F)
       (RootDensities.rootAt_eq_some_iff F hF z v₀.1).2 ⟨hz, hv₀⟩
     rw [hroot]
     exact le_rfl
-  · push_neg at hex
+  · push Not at hex
     have hzero : ∀ v : A, Set.indicator (interior (F.cell v.1 : Set Plane))
         (fun _ => g v.1) z = 0 :=
       fun v => Set.indicator_of_notMem (hex v) _

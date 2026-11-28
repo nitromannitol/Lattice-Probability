@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8GffCV at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8GffCV at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8GffKolm
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare2
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P29Third
@@ -154,7 +154,7 @@ lemma heatBdd_val {U : Set ℂ} (hU : MeasurableSet U) {s : ℝ} (hs : 0 < s) (x
       exact KilledHeat.heatKernel_le_inv s hs.le x z
     · rw [indicator_of_notMem hz, abs_zero]; positivity
   unfold heatBdd
-  exact congrArg Subtype.val (dif_pos hcond)
+  exact congrArg Subtype.val (dite_eq_left hcond)
 
 lemma abs_indicator_heat_sub_le {U : Set ℂ} {s : ℝ} (hs : 0 < s) (x x' z : ℂ) :
     |U.indicator (fun w => heatKernel s x w) z - U.indicator (fun w => heatKernel s x' w) z| ≤

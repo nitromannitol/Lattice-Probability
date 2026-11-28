@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4B at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4
@@ -149,7 +149,7 @@ theorem ae_areaGood_wn (hW : IsWhiteNoise P W) (hh : IsWholePlaneGFF h₀ P)
   have hn0 : (0 : ℝ) < n := by
     rcases Nat.eq_zero_or_pos n with h0 | h0
     · have := hn hz₀
-      simp only [cutSet, h0, Nat.cast_zero, zero_mul, mem_setOf_eq] at this
+      simp only [cutSet, h0, Nat.cast_zero, zero_mul, Set.mem_ofPred_eq] at this
       linarith
     · exact_mod_cast h0
   filter_upwards [hr.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / ((1 : ℕ) + 2 : ℝ) / 2 by

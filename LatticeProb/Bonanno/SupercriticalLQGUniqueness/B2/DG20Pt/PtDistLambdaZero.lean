@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistLambdaZero at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistLambdaZero at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Zero
 
  
@@ -17,7 +17,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 theorem pt_dist_lambdaN_zero_ge_one {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
     (ξ : ℝ) : 1 ≤ lambdaN ξ W P 0 := by
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let Y : ℂ → Ω → ℝ := phiMN W P 0 0
   let R : MarkedRect := rectAB 1 1
   have hY := isPhiVersion_phiMN hW (le_refl 0)

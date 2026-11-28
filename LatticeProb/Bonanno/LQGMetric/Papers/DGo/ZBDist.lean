@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.ZBDist at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DGo.ZBDist at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.ZBSFub
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovVer
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovAsmB
@@ -106,18 +106,18 @@ theorem exists_zbDist (hL : 0 < L) (hW : IsWhiteNoise P W) :
   have hrS : ∀ ω ∈ S, restrictTo O (hz ω) = 0 := fun ω hω =>
     injective_pairJ O (funext fun c => by
       show restrictTo O (hz ω) (comb O c) = (0 : DistOn O) (comb O c)
-      rw [ContinuousLinearMap.zero_apply]
+      rw [zero_apply]
       exact hω c)
   classical
   refine ⟨fun ω => if ω ∈ S then hz ω else 0, Measurable.ite hS hm measurable_const,
     fun φ => ?_, fun ω => ?_⟩
   · filter_upwards [hSae, hv φ] with ω h1 h2
-    simp only [if_pos h1]
+    simp only [ite_eq_left h1]
     exact h2
   · by_cases hω : ω ∈ S
-    · simp only [if_pos hω]
+    · simp only [ite_eq_left hω]
       exact hrS ω hω
-    · simp only [if_neg hω]
+    · simp only [ite_eq_right hω]
       exact ContinuousLinearMap.zero_comp _
 
 lemma extZeroTest_monoCLM (φ : TestOn (sqOpens a L)) :

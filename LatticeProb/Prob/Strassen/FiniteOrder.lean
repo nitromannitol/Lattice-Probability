@@ -32,8 +32,8 @@ theorem exists_monotone_matrix_of_upper_set_domination
   have hf : Function.Injective f := orderCode_injective
   let μ := finiteLaw f p₂
   let ν := finiteLaw f p₁
-  haveI : IsProbabilityMeasure μ := isProbabilityMeasure_finiteLaw f p₂ hp₂ hsum₂
-  haveI : IsProbabilityMeasure ν := isProbabilityMeasure_finiteLaw f p₁ hp₁ hsum₁
+  have : IsProbabilityMeasure μ := isProbabilityMeasure_finiteLaw f p₂ hp₂ hsum₂
+  have : IsProbabilityMeasure ν := isProbabilityMeasure_finiteLaw f p₁ hp₁ hsum₁
   have hdom' : ∀ A, MeasurableSet A → IsIncreasingSet A → ν A ≤ μ A := by
     intro A hA hinc
     have hupper : IsUpperSet (f ⁻¹' A) := by
@@ -44,7 +44,7 @@ theorem exists_monotone_matrix_of_upper_set_domination
       sum_indicator_ofReal_eq p₁ hp₁, sum_indicator_ofReal_eq p₂ hp₂]
     exact ENNReal.ofReal_le_ofReal (hdom _ hupper)
   obtain ⟨π, hπ, hfst, hsnd, hsupp⟩ := exists_monotone_coupling μ ν hdom'
-  letI : IsProbabilityMeasure π := hπ
+  let : IsProbabilityMeasure π := hπ
   let q : P → P → ℝ := fun x y => (π {(f y, f x)}).toReal
   have hrow : ∀ x, ∑ y, q x y = p₁ x :=
     finite_atom_row π f hf p₁ p₂ hp₁ hfst hsnd

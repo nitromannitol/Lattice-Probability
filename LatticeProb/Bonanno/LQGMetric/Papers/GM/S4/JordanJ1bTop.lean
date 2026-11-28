@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanJ1bTop at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.JordanJ1bTop at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanJ1b
 
 /-!
@@ -42,7 +42,7 @@ theorem j1b_bumping {Γ F : Set ℂ} (hΓc : IsCompact Γ) (hΓ : IsPreconnected
   set G := Γ ∩ F with hG
   have hGc : IsCompact G := hΓc.inter_right hF
   have hGcl : IsClosed G := hGc.isClosed
-  haveI : CompactSpace G := isCompact_iff_compactSpace.1 hGc
+  have : CompactSpace G := isCompact_iff_compactSpace.1 hGc
   set x' : G := ⟨x, hx⟩
   rw [connectedComponentIn_eq_image hx]
   by_contra hne
@@ -277,7 +277,7 @@ theorem gm_j1bTop_of_sector (hsec : GMSector) : GMJ1bTop := by
   refine hsec x (R' / 8) (R' / 2) (K C₁) (K C₂) (K C₃) _ (by positivity) (by linarith)
     (hK C₁ hC₁) (hK C₂ hC₂) (hK C₃ hC₃) (hdisj C₁ hC₁ C₂ hC₂ h21.symm)
     (hdisj C₁ hC₁ C₃ hC₃ h31.symm) (hdisj C₂ hC₂ C₃ hC₃ h32.symm)
-    isPreconnected_connectedComponentIn (hWsub.trans diff_subset) ?_
+    isPreconnected_connectedComponentIn (hWsub.trans sdiff_subset) ?_
     ⟨⟨y C₁, hg₁ ▸ hgy C₁ hC₁, hyK C₁ hC₁⟩, ⟨y C₂, hg₂ ▸ hgy C₂ hC₂, hyK C₂ hC₂⟩,
       ⟨y C₃, hg₃ ▸ hgy C₃ hC₃, hyK C₃ hC₃⟩⟩
   refine disjoint_left.2 fun p hp hpK => (hWsub hp).2 ?_

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.DefsLemmas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.DefsLemmas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightA
 
@@ -79,17 +79,17 @@ lemma PairSetting.swap {γ : ℝ} {D D' : DistC → ContMetric} {c : ℝ → ℝ
 lemma GUp_swap (D D' : DistC → ContMetric) (r β : ℝ) {C' : ℝ} (hC : 0 < C') :
     GUp D' D r C' β = GLow D D' r C'⁻¹ β := by
   ext g
-  simp only [GUp, GLow, mem_setOf_eq, le_inv_mul_iff₀ hC]
+  simp only [GUp, GLow, mem_ofPred_eq, le_inv_mul_iff₀ hC]
 
 lemma GLow_swap (D D' : DistC → ContMetric) (r β : ℝ) {c' : ℝ} (hc : 0 < c') :
     GLow D' D r c' β = GUp D D' r c'⁻¹ β := by
   ext g
-  simp only [GUp, GLow, mem_setOf_eq, inv_mul_le_iff₀ hc]
+  simp only [GUp, GLow, mem_ofPred_eq, inv_mul_le_iff₀ hc]
 
 lemma attainedUp_swap (D D' : DistC → ContMetric) (α r : ℝ) {C' : ℝ} (hC : 0 < C') :
     attainedUp D' D α r C' = attainedLow D D' α r C'⁻¹ := by
   ext g
-  simp only [attainedUp, attainedLow, mem_setOf_eq, le_inv_mul_iff₀ hC]
+  simp only [attainedUp, attainedLow, mem_ofPred_eq, le_inv_mul_iff₀ hC]
 
 /-- `inf (1/f) = 1/sup f` for `f` with values in `[C⁻¹, C]` -/
 lemma ciInf_inv_eq {ι : Type*} [Nonempty ι] {f : ι → ℝ} {C : ℝ} (hC : 0 < C)

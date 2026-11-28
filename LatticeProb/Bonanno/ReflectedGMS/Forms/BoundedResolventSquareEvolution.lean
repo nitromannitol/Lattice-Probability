@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.BoundedResolventSquareEvolution at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.BoundedResolventSquareEvolution at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedResolventSquareGenerator
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1SquareDynkin
 
@@ -61,7 +61,7 @@ theorem boundedResolventSquare_l1_dynkin
     simpa only [uSq, pow_two] using
       hasFiniteEnergy_mul_of_bounded G huBound' huBound' huE huE
   have huSq : Integrable uSq (vertexSpeedMeasure m) := by
-    haveI : IsFiniteMeasure (vertexSpeedMeasure m) :=
+    have : IsFiniteMeasure (vertexSpeedMeasure m) :=
       vertexSpeedMeasure_isFinite m hmsum
     apply Integrable.mono (integrable_const ((max N 0) ^ 2))
       (measurable_of_countable _).aestronglyMeasurable

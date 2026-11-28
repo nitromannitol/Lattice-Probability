@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54B at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54A
 
 /-!
@@ -69,7 +69,7 @@ lemma l54_exists_Icc_piece {a t h : ℝ} {n : ℕ} (hn : 1 ≤ n) (hh : 0 < h)
   · refine ⟨m, hmn, ?_, ?_⟩
     · rw [le_div_iff₀ hh] at hm1; linarith
     · rw [div_lt_iff₀ hh] at hm2; linarith
-  · push_neg at hmn
+  · push Not at hmn
     refine ⟨n - 1, by omega, ?_, ?_⟩
     · have : ((n - 1 : ℕ) : ℝ) ≤ (t - a) / h :=
         le_trans (by exact_mod_cast (show n - 1 ≤ m by omega)) hm1

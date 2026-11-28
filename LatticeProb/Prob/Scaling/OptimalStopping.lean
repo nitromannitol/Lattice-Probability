@@ -7,8 +7,9 @@ of a terminal-reward stopping problem, `sSup ((c * F) '' rules) = c * sSup (F ''
 instance of this with `S` the set of terminal values.
 
 Moved from Parking-Sharpness.
+Later edits: a deprecated import is replaced.
 -/
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 
 open scoped Pointwise

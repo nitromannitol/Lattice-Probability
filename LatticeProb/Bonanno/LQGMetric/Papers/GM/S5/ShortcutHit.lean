@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.ShortcutHit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.ShortcutHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.EventDefs
 
 /-!
@@ -66,7 +66,7 @@ theorem gm_L5_12 {D : ContMetric} {z w x' y' : ℂ} {r δ Δ' : ℝ} {Q : C(unit
       ENNReal.ofReal Δ' ≤ setDist D (Metric.sphere 0 (2 * r)) (Metric.sphere 0 (3 * r))) :
     δ * r ≤ ‖(2 / 3 : ℂ) * x' - (2 / 3 : ℂ) * y'‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hnx : ‖(2 / 3 : ℂ) * x'‖ = 2 * r := by
     rw [norm_mul, hx.1]; norm_num; ring
   have hny : ‖(2 / 3 : ℂ) * y'‖ = 2 * r := by

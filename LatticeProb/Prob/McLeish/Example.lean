@@ -90,12 +90,12 @@ def coordFiltration : Filtration ℕ (inferInstance : MeasurableSpace (ℕ → �
 lemma rowValue_of_lt (x : ℝ) {n k : ℕ} (h : k < n + 1) :
     rowValue n k x = sgn x / Real.sqrt ((n : ℝ) + 1) := by
   unfold rowValue
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 /-- The row profile vanishes at an index `k ≥ n + 1`. -/
 lemma rowValue_of_not_lt (x : ℝ) {n k : ℕ} (h : ¬k < n + 1) : rowValue n k x = 0 := by
   unfold rowValue
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 /-- The row profile is measurable. -/
 lemma measurable_rowValue (n k : ℕ) : Measurable (rowValue n k) := by

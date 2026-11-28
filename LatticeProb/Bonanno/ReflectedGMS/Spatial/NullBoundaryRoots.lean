@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.NullBoundaryRoots at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.NullBoundaryRoots at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.CellSlotMeasurable
@@ -65,13 +65,13 @@ tested on a fixed countable dense set of points. -/
 theorem measurableSet_cellInterior :
     MeasurableSet {p : CompactCell × Plane | p.2 ∈ interior (p.1 : Set Plane)} := by
   obtain ⟨D, hDcount, hDdense⟩ := exists_countable_dense Plane
-  haveI : Countable D := hDcount.to_subtype
+  have : Countable D := hDcount.to_subtype
   have key : {p : CompactCell × Plane | p.2 ∈ interior (p.1 : Set Plane)}
       = ⋃ n : ℕ, ⋂ y : D, {p : CompactCell × Plane |
           dist p.2 (y : Plane) < 1 / (n + 1) → (y : Plane) ∈ (p.1 : Set Plane)} := by
     ext p
     obtain ⟨K, w⟩ := p
-    simp only [mem_setOf_eq, mem_iUnion, mem_iInter]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_iInter]
     constructor
     · intro hw
       obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp isOpen_interior w hw
@@ -117,7 +117,7 @@ theorem measurableSet_cellInterior :
       = {p : CompactCell × Plane | dist p.2 (y : Plane) < 1 / (n + 1)}ᶜ ∪
         {p : CompactCell × Plane | (y : Plane) ∈ (p.1 : Set Plane)} := by
     ext p
-    simp only [mem_setOf_eq, mem_union, mem_compl_iff]
+    simp only [mem_ofPred_eq, mem_union, mem_compl_iff]
     exact imp_iff_not_or
   rw [hunion]
   exact h1.compl.union h2
@@ -385,7 +385,7 @@ theorem boundaryTransport_eq_tsum_vertex (e : Env) (w z : Plane) :
     | none =>
         refine absurd (show (fun n : ℕ => slotBoundaryTransport (e.val.1 n) w z) n = 0 from ?_) hn
         simp [slotBoundaryTransport, hcase]
-    | some K => simp [mem_setOf_eq, hcase]
+    | some K => simp [mem_ofPred_eq, hcase]
   have hterm : ∀ v : Vertex e.val,
       slotBoundaryTransport (e.val.1 v.val) w z
         = cellBoundaryTransport ((decode e).cell v) w z := by

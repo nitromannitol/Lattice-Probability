@@ -2,9 +2,10 @@
 Signed traversal on original copied tree paths. The definition and its zero-case
 proofs are adapted from finite-avalanches, Electrical/Trees/SignedPathTraversal.
 The cut-color identity uses only the exact elementary rooted forest predicate.
+Later edits: a deprecated import is replaced.
 -/
 import LatticeProb.Graph.CopiedGraph.TwoRootForest
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical

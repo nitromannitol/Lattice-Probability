@@ -69,9 +69,9 @@ theorem exists_finite_simultaneous_jet_net {d : ℕ} {K : Set (Space d)}
       ∀ f ∈ S, ∃ g ∈ T, ∀ k ≤ m, ∀ x,
         ‖iteratedFDeriv ℝ k (fun y => f y - g y) x‖ ≤ ε := by
   classical
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   let J := (i : Fin (m + 1)) → Space d [×i.val]→L[ℝ] ℝ
-  letI : ∀ i : Fin (m + 1),
+  let : ∀ i : Fin (m + 1),
       FiniteDimensional ℝ (Space d [×i.val]→L[ℝ] ℝ) :=
     fun i => jet_finiteDimensional d i.val
   let jet (f : S) : BoundedContinuousFunction K J :=
@@ -100,7 +100,7 @@ theorem exists_finite_simultaneous_jet_net {d : ℕ} {K : Set (Space d)}
     exact hl.dist_le_mul x.val y.val
   obtain ⟨T, hTS, hTfin, hTnet⟩ :=
     exists_finite_vector_supNet (Set.range jet) hC hjetb hjetlip hε
-  letI : Fintype T := hTfin.fintype
+  let : Fintype T := hTfin.fintype
   have hpre : ∀ g : T, ∃ f : S, jet f = g.val := fun g => hTS g.property
   choose pick hpick using hpre
   let U : Set (Space d → ℝ) := Set.range (fun g : T => (pick g).val)

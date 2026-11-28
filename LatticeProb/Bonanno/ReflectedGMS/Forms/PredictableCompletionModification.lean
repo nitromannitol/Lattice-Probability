@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PredictableCompletionModification at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.PredictableCompletionModification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergySquareCompensation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.PolarizedJumpOccupation
@@ -119,7 +119,7 @@ theorem measurableSet_predictable_prod_of_null
         show MeasurableSet[F.predictable] (Jᶜ ×ˢ N)
         have hcompl : Jᶜ ×ˢ N = (univ : Set ℝ≥0) ×ˢ N \ J ×ˢ N := by
           ext p
-          simp only [mem_prod, mem_compl_iff, mem_univ, true_and, mem_diff, not_and]
+          simp only [mem_prod, mem_compl_iff, mem_univ, true_and, Set.mem_sdiff, not_and]
           tauto
         rw [hcompl]
         exact (measurableSet_predictable_univ_prod_of_null hnull hN).diff hJ
@@ -158,7 +158,7 @@ theorem measurableSet_predictable_inter_null_prod
         have hcompl : Tᶜ ∩ (univ : Set ℝ≥0) ×ˢ N =
             (univ : Set ℝ≥0) ×ˢ N \ (T ∩ (univ : Set ℝ≥0) ×ˢ N) := by
           ext p
-          simp only [mem_inter_iff, mem_compl_iff, mem_diff, not_and]
+          simp only [mem_inter_iff, mem_compl_iff, Set.mem_sdiff, not_and]
           tauto
         rw [hcompl]
         exact hK.diff hT
@@ -210,11 +210,11 @@ theorem isStronglyPredictable_of_ae_eq
     ext p
     obtain ⟨r, ω⟩ := p
     by_cases hp : ¬ ∀ t : ℝ≥0, A t ω = B t ω
-    · simp only [mem_preimage, mem_union, mem_inter_iff, mem_diff, mem_prod, mem_univ,
-        mem_setOf_eq, true_and, hp, uncurry_apply_pair] <;> tauto
+    · simp only [mem_preimage, mem_union, mem_inter_iff, Set.mem_sdiff, mem_prod, mem_univ,
+        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair] <;> tauto
     · have heq : A r ω = B r ω := not_not.mp hp r
-      simp only [mem_preimage, mem_union, mem_inter_iff, mem_diff, mem_prod, mem_univ,
-        mem_setOf_eq, true_and, hp, uncurry_apply_pair, heq] <;> tauto
+      simp only [mem_preimage, mem_union, mem_inter_iff, Set.mem_sdiff, mem_prod, mem_univ,
+        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair, heq] <;> tauto
   rw [key]
   refine MeasurableSet.union ?_ ?_
   · exact measurableSet_predictable_inter_null_prod (m₂ := m₂) hnull hN (hB hs)
@@ -308,7 +308,7 @@ theorem pastSigma_le_iSup_comap_encode {V : Type v} {Ω : Type v}
   -- Install the coded σ-algebra as *the* measurable structure of `Ω`, so that the
   -- pointwise criterion `measurable_pi_iff` reads it off instance search: `Ω`
   -- carries no other `MeasurableSpace` here, so nothing is shadowed.
-  letI 𝒢 : MeasurableSpace Ω := ⨆ s : ℝ≥0, ⨆ _ : s ≤ t,
+  let 𝒢 : MeasurableSpace Ω := ⨆ s : ℝ≥0, ⨆ _ : s ≤ t,
     MeasurableSpace.comap (fun ω => enc (X s ω)) (inferInstance : MeasurableSpace ℕ)
   have key : ∀ s : ℝ≥0, s ≤ t →
       MeasurableSpace.comap (X s) (inferInstance : MeasurableSpace (Option V)) ≤ 𝒢 := by

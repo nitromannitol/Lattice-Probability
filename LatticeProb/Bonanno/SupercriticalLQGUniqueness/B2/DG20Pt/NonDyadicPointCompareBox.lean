@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareBox at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareBox at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBoundedCompare
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Ratio
 
@@ -43,7 +43,7 @@ theorem dg20_non_dyadic_point_compare_on_bounded
     positivity
   refine ⟨a, ha, ?_⟩
   intro Ω _ P W hW ξ z w n s u hs hs1 hu
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   dsimp only
   let r : ℝ := (2 : ℝ) ^ s
   have hr : 0 < r := by dsimp [r]; positivity

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Radii at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Radii at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5PathCost
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5GridCount
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5AnnulusNonempty
@@ -136,7 +136,7 @@ theorem far_endpoint (n : ℕ) (hn : 5 ≤ n) (z : ℤ × ℤ) {γ : List (DGFFS
     exact Option.some_injective _ hb
   rw [ha', hb']
   by_contra hc
-  push_neg at hc
+  push Not at hc
   obtain ⟨h1, h2⟩ := hc
   have hgap := outer_gap_large n hn
   have htri : latticeRadius b.1 ≤ latticeRadius (b.1 - a.1) + latticeRadius a.1 := by
@@ -173,13 +173,13 @@ theorem grid_round (n K : ℕ) (hK : K + 3 ≤ n) (v : DGFFSite n) :
       set w := (x + hs) / s
       have hup : w ≤ 2 ^ (K + 1) := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have : s * (2 ^ (K + 1) + 1) ≤ s * w := by
           exact mul_le_mul_of_nonneg_left (by omega) hs0.le
         nlinarith
       have hlo : -(2 ^ (K + 1)) ≤ w := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have : s * w ≤ s * (-(2 ^ (K + 1)) - 1) := by
           exact mul_le_mul_of_nonneg_left (by omega) hs0.le
         nlinarith

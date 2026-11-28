@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5CircuitBase at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P5CircuitBase at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CircuitInput
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5AnnulusNonempty
@@ -39,7 +39,7 @@ theorem dgffCircuit_forces_distance (n : ℕ) (hn : 4 ≤ n)
       IsDGFFAroundPath n p ∧ ∀ z ∈ p, -u ≤ h z) :
     Real.exp (-(ξ : ℝ) * u) ≤ dgffAnnulusDistance n (ξ : ℝ) h := by
   rcases hc with ⟨p, hp, hh⟩
-  haveI : Nonempty {p : List (DGFFSite n) // IsDGFFAnnulusPath n p} :=
+  have : Nonempty {p : List (DGFFSite n) // IsDGFFAnnulusPath n p} :=
     dgff_annulusPath_nonempty n hn
   unfold dgffAnnulusDistance
   apply le_ciInf

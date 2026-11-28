@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.OwnedFieldPairingTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.OwnedFieldPairingTransport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyPolarization
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableEndpointTransport
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.OwnedBlockDensityEquality
@@ -111,19 +111,19 @@ theorem pairCoeffAt_of_isSome (e : Env) (Ψ H : Vertex e.val → Plane) {a b : �
       = (decode e).graph.c ⟨a, ha⟩ ⟨b, hb⟩ *
         inner ℝ (Ψ ⟨b, hb⟩ - Ψ ⟨a, ha⟩) (H ⟨b, hb⟩ - H ⟨a, ha⟩) := by
   unfold pairCoeffAt
-  rw [dif_pos ha, dif_pos hb]
+  rw [dite_eq_left ha, dite_eq_left hb]
 
 theorem pairCoeffAt_of_not_isSome_left (e : Env) (Ψ H : Vertex e.val → Plane) {a : ℕ}
     (ha : ¬ (e.val.1 a).isSome) (b : ℕ) : pairCoeffAt e Ψ H a b = 0 := by
   unfold pairCoeffAt
-  rw [dif_neg ha]
+  rw [dite_eq_right ha]
 
 theorem pairCoeffAt_of_not_isSome_right (e : Env) (Ψ H : Vertex e.val → Plane) (a : ℕ) {b : ℕ}
     (hb : ¬ (e.val.1 b).isSome) : pairCoeffAt e Ψ H a b = 0 := by
   unfold pairCoeffAt
   by_cases ha : (e.val.1 a).isSome
-  · rw [dif_pos ha, dif_neg hb]
-  · rw [dif_neg ha]
+  · rw [dite_eq_left ha, dite_eq_right hb]
+  · rw [dite_eq_right ha]
 
 /-- At a pair of actual vertices the coefficient is the manuscript expression. -/
 theorem pairCoeffAt_vertex (e : Env) (Ψ H : Vertex e.val → Plane) (v w : Vertex e.val) :

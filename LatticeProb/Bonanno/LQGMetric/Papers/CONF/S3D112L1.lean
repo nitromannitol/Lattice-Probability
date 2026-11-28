@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112L1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D112L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112A
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryAffine
 
@@ -68,7 +68,7 @@ theorem confCtr_scale (δ r : ℝ) (z : ℂ) (k : ℤ × ℤ) :
 theorem confSq_scale {δ r : ℝ} (hr : 0 < r) (z : ℂ) (k : ℤ × ℤ) :
     confSq (δ * r) z k = affFwd r z '' confSq δ 0 k := by
   refine eq_image_affFwd_of hr.ne' fun y => ?_
-  simp only [confSq, mem_setOf_eq, affFwd_re, affFwd_im, Complex.zero_re, Complex.zero_im,
+  simp only [confSq, Set.mem_ofPred_eq, affFwd_re, affFwd_im, Complex.zero_re, Complex.zero_im,
     zero_add]
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
@@ -82,7 +82,7 @@ lemma norm_affFwd_sub {r : ℝ} (hr : 0 < r) (z y : ℂ) : ‖affFwd r z y - z�
 theorem confMidAnn_scale {δ r : ℝ} (hr : 0 < r) (z : ℂ) :
     confMidAnn z r (δ * r) = affFwd r z '' confMidAnn 0 1 δ := by
   refine eq_image_affFwd_of hr.ne' fun y => ?_
-  simp only [confMidAnn, mem_setOf_eq, norm_affFwd_sub hr, sub_zero]
+  simp only [confMidAnn, Set.mem_ofPred_eq, norm_affFwd_sub hr, sub_zero]
   constructor
   · rintro ⟨h1, h2⟩; constructor <;> nlinarith
   · rintro ⟨h1, h2⟩; constructor <;> nlinarith
@@ -99,7 +99,7 @@ theorem annulus_scale {r : ℝ} (hr : 0 < r) (z : ℂ) (a b : ℝ) :
 lemma confSqIdx_image {δ r : ℝ} (hr : 0 < r) (z : ℂ) (V : Set ℂ) :
     confSqIdx (δ * r) z (affFwd r z '' V) = confSqIdx δ 0 V := by
   ext k
-  simp only [confSqIdx, mem_setOf_eq, confSq_scale hr z k]
+  simp only [confSqIdx, Set.mem_ofPred_eq, confSq_scale hr z k]
   rw [← image_inter (fun a b h => by
     have := congrArg (affMap r z) h; rwa [affMap_affFwd hr.ne', affMap_affFwd hr.ne'] at this),
     image_nonempty]
@@ -120,7 +120,7 @@ theorem confU_scale {δ r : ℝ} (hr : 0 < r) (z : ℂ) (T : Finset (ℤ × ℤ)
     confU r δ z T = affFwd r z '' confU 1 δ 0 T := by
   have hinj : Function.Injective (affFwd r z) := fun a b h => by
     have := congrArg (affMap r z) h; rwa [affMap_affFwd hr.ne', affMap_affFwd hr.ne'] at this
-  rw [confU, confU, image_diff hinj, annulus_scale hr z 3 4, image_iUnion₂]
+  rw [confU, confU, Set.image_sdiff hinj, annulus_scale hr z 3 4, image_iUnion₂]
   simp only [mul_one]
   simp_rw [confSq_scale hr z]
 
@@ -171,7 +171,7 @@ theorem closure_innerPart_subset {U : Set ℂ} (hU : IsOpen U) {ε : ℝ} (hε :
   have hfr : u ∈ frontier U := by
     rw [frontier, hU.interior_eq]; exact ⟨h1, hnot⟩
   have : infDist u (frontier U) = 0 := infDist_zero_of_mem hfr
-  simp only [mem_setOf_eq, this] at h2
+  simp only [Set.mem_ofPred_eq, this] at h2
   linarith
 
 /-! ## `W_C ⊆ U_{δr/4}` -/
@@ -203,9 +203,9 @@ lemma int_window {ε x m : ℝ} (hε : 0 < ε) {j a b : ℤ} (h1 : (j : ℝ) * �
     (h2 : x ≤ ((j : ℝ) + 1) * ε) (h3 : m * ε < x) (h4 : x < (m + 1) * ε)
     (hma : min (a : ℝ) b ≤ m) (hmb : m ≤ max (a : ℝ) b) : min a b ≤ j ∧ j ≤ max a b := by
   have e1 : (j : ℝ) < max (a : ℝ) b + 1 := by
-    by_contra hc; push_neg at hc; nlinarith
+    by_contra hc; push Not at hc; nlinarith
   have e2 : min (a : ℝ) b - 1 < j := by
-    by_contra hc; push_neg at hc; nlinarith
+    by_contra hc; push Not at hc; nlinarith
   have e1' : (j : ℝ) < ((max a b : ℤ) : ℝ) + 1 := by push_cast; exact e1
   have e2' : ((min a b : ℤ) : ℝ) - 1 < j := by push_cast; exact e2
   constructor
@@ -351,7 +351,7 @@ theorem confFatW_subset_innerPart {δ r : ℝ} (hε : 0 < δ * r) (z : ℂ) {T :
     rw [le_infDist hfne]
     intro x hx
     have hxq : δ * r / 2 ≤ dist x q := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       exact hx.2 (hBi (mem_ball.2 hc))
     linarith [dist_triangle x y q, dist_comm x y]
   linarith

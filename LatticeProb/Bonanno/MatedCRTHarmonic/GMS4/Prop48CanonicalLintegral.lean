@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalLintegral at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalLintegral at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalH3
 import LatticeProb.Bonanno.MatedCRTHarmonic.BundleSec4.Case0
 import LatticeProb.Bonanno.MatedCRTHarmonic.Canon.Finiteness
@@ -199,7 +199,7 @@ theorem exceptional_probability_holds
           mul_le_mul_of_nonneg_left hpow_le (by positivity)
         _ ≤ C' * ε ^ αreg :=
           mul_le_mul_of_nonneg_right (by dsimp [C']; linarith [hCreg']) hεpow
-    letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+    let : IsProbabilityMeasure P := D.isProbabilityMeasure
     have hprob : P {ω | ¬ (IntegrableOn (fun z => f z * uStar ε η₀ ω z) domain ∧
         ∀ᵐ z ∂volume.restrict domain,
           ENNReal.ofReal (uStar ε η₀ ω z) = GMS4b.uStar ε (η₀ ω) z)} ≤ 1 := prob_le_one

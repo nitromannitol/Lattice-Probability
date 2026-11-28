@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P22Chain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P22Chain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L2
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Poly
 import Mathlib.Combinatorics.SimpleGraph.Paths
@@ -130,7 +130,7 @@ theorem exists_chain_of_dgLGD_le {μ : Measure ℂ} {ε : ℝ} {U : Set ℂ} {z 
     have hadj := p'.adj_getVert_succ (i := i - 1) (by omega)
     rw [Nat.sub_add_cancel hi1] at hadj
     have hne := ballGraph_inter hadj
-    simp only [pt, dif_pos hne]
+    simp only [pt, dite_eq_left hne]
     exact hne.some_mem
   refine ⟨k + 1, fun i => if i = 0 then z else if i = k + 1 then w else pt i,
     fun i => x (p'.getVert i), fun i => ρ (p'.getVert i), by omega, by omega, by simp,

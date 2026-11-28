@@ -56,7 +56,7 @@ theorem prefixTo_cons_of_ne {a b c : V} (p : Path a b) (e : Quiver.Hom b c) {v :
 theorem prefixTo_cons_of_ne {a b c : V} (p : Path a b) (e : Quiver.Hom b c) {v : V}
     (hv : v ∈ (p.cons e).vertices) (hne : c ≠ v) (hv' : v ∈ p.vertices) :
     prefixTo (p.cons e) v hv = prefixTo p v hv' := by
-  simp only [prefixTo, dif_neg hne]
+  simp only [prefixTo, dite_eq_right hne]
 
 /-- Vertex membership in a concatenation is membership in either component path.
 
@@ -179,7 +179,7 @@ theorem loopErase_comp_of_fresh {a v u : V} (p : Path a v) (q : Path v u)
         have hLr : v ∈ ((loopErase p).comp (loopErase q)).vertices :=
           (mem_vertices_comp (loopErase p) (loopErase q) v).mpr
             (Or.inl (Quiver.Path.end_mem_vertices (loopErase p)))
-        rw [dif_pos hLr, dif_pos (Quiver.Path.start_mem_vertices (loopErase q)),
+        rw [dite_eq_left hLr, dite_eq_left (Quiver.Path.start_mem_vertices (loopErase q)),
           prefixTo_comp_start (loopErase p) (loopErase q) (loopErase_vertices_nodup q) hLr,
           prefixTo_start_eq_nil (loopErase q) (loopErase_vertices_nodup q)
             (Quiver.Path.start_mem_vertices (loopErase q))]
@@ -187,11 +187,11 @@ theorem loopErase_comp_of_fresh {a v u : V} (p : Path a v) (q : Path v u)
       · by_cases hnr : n ∈ (loopErase q).vertices
         · have hmem : n ∈ ((loopErase p).comp (loopErase q)).vertices :=
             (mem_vertices_comp (loopErase p) (loopErase q) n).mpr (Or.inr hnr)
-          rw [dif_pos hmem, dif_pos hnr,
+          rw [dite_eq_left hmem, dite_eq_left hnr,
             prefixTo_comp_of_not_mem (loopErase p) (loopErase q) hnL hnr hmem]
         · have hnmem : n ∉ ((loopErase p).comp (loopErase q)).vertices := fun h =>
             ((mem_vertices_comp (loopErase p) (loopErase q) n).mp h).elim hnL hnr
-          rw [dif_neg hnmem, dif_neg hnr]
+          rw [dite_eq_right hnmem, dite_eq_right hnr]
           rfl
 
 omit [DecidableEq V] in

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5OneStepDet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5OneStepDet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5BadScales
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5ScaleCounting
 
@@ -75,7 +75,7 @@ theorem goodEvent_sub (n K : ℕ) (hK32 : 32 ∣ K) (hK : 32 ≤ K) (hn : K + 3 
   set W := scaleWindow K
   have hWcard : W.card = K / 2 := scaleWindow_card K (by omega) (by omega)
   show (K / 4 : ℝ) * Real.exp (-ξ * C) * R ≤ dgffAnnulusDistance n ξ h
-  haveI := dgff_annulusPath_nonempty n (by omega)
+  have := dgff_annulusPath_nonempty n (by omega)
   apply le_ciInf
   rintro ⟨γ, hγ⟩
   show (K / 4 : ℝ) * Real.exp (-ξ * C) * R ≤ dgffPathCost n ξ h γ
@@ -98,7 +98,7 @@ theorem goodEvent_sub (n K : ℕ) (hK32 : 32 ∣ K) (hK : 32 ≤ K) (hn : K + 3 
   set HB := W.filter fun k => ∃ c ∈ annSites n z k, hfun n (scaleSites n z k) h c < -C
   have hHB : HB.card < K / 8 := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     exact hnb ⟨hge, p₀, hp₀, hp₀A, v, hvp₀, hz⟩
   set HG := W.filter fun k => ¬ ∃ c ∈ annSites n z k, hfun n (scaleSites n z k) h c < -C
   have hHGc : HG.card + HB.card = W.card := by
@@ -108,11 +108,11 @@ theorem goodEvent_sub (n K : ℕ) (hK32 : 32 ∣ K) (hK : 32 ≤ K) (hn : K + 3 
   set DF := W.filter fun k => h ∈ scaleEvent n z W hzgood (fun k => (distEvent (n - k) ξ R)ᶜ) k
   have hDF : DF.card < K / 8 := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     obtain ⟨T, hT, hTc⟩ := Finset.exists_subset_card_eq hge
     apply hnd
     unfold distBad
-    rw [dif_pos hzgood]
+    rw [dite_eq_left hzgood]
     exact ⟨T, hT.trans (Finset.filter_subset _ _), hTc,
       fun k hk => (Finset.mem_filter.mp (hT hk)).2⟩
   set DG := W.filter fun k => h ∉ scaleEvent n z W hzgood (fun k => (distEvent (n - k) ξ R)ᶜ) k
@@ -158,12 +158,12 @@ theorem goodEvent_sub (n K : ℕ) (hK32 : 32 ∣ K) (hK : 32 ≤ K) (hn : K + 3 
       have hharm : ∀ c ∈ annSites n z k, -C ≤ hfun n (scaleSites n z k) h c := by
         intro c hc
         by_contra hlt
-        push_neg at hlt
+        push Not at hlt
         exact (Finset.mem_filter.mp hkHG).2 ⟨c, hc, hlt⟩
       have hdk : R ≤ dgffAnnulusDistance (n - k) ξ (tresCLM (hzgood k hkW) h) := by
         have := (Finset.mem_filter.mp hkDG).2
         unfold scaleEvent at this
-        rw [dif_pos hkW] at this
+        rw [dite_eq_left hkW] at this
         simp only [Set.mem_preimage, Set.mem_compl_iff, not_not] at this
         exact this
       

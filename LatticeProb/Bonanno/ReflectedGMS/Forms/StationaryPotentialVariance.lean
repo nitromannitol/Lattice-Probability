@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPotentialVariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryPotentialVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialDynkin
@@ -94,7 +94,7 @@ theorem integral_sq_sub_unweight_reflectedSpeedLaw
   let u : V → ℝ := unweight m U
   let raw : Option V → ℝ := fun q ↦ q.elim 0 u
   let Z : ℝ≥0 → PF.Ω → ℝ := fun s ω ↦ raw (PF.X s ω)
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have huU : u = unweight m U := rfl
   have huL2 : HasSpeedL2 m u := hasSpeedL2_unweight m hm U
   have hweighted : weightedValue m u huL2 = U := weightedValue_unweight m hm U

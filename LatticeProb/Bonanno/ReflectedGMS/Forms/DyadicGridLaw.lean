@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicGridLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicGridLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicApproximation
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -181,7 +181,7 @@ theorem rel_succ (u w : Fin 2 → ℝ) (k : ℤ) (i : Fin 2) :
     have hFk : futureNum u w k i = 0 := by simp [futureNum, hk0]
     have hFk1 : futureNum u w (k + 1) i = 0 := by simp [futureNum, hk1]
     have hd : digitInt u w k i = bitInt ((2 : ℝ) ^ (-(k + 1)) * Int.fract (u i)) := by
-      simp only [digitInt, if_pos hk']
+      simp only [digitInt, ite_eq_left hk']
     have h2 : (2 : ℝ) ^ (-k) * Int.fract (u i)
         = 2 * ((2 : ℝ) ^ (-(k + 1)) * Int.fract (u i)) := by
       rw [show -(k + 1) = -k - 1 by ring, zpow_sub₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_one]
@@ -263,10 +263,10 @@ theorem gridCylinder_gridOf (k : ℤ) (n : ℕ) (ω : Source) :
 theorem measurable_digitInt (k : ℤ) (i : Fin 2) :
     Measurable fun ω : Source => digitInt ω.2.1 ω.2.2 k i := by
   by_cases hk : k < 0
-  · simp only [digitInt, if_pos hk]
+  · simp only [digitInt, ite_eq_left hk]
     exact measurable_bitInt.comp (measurable_const.mul
       (measurable_fract.comp ((measurable_pi_apply i).comp (measurable_fst.comp measurable_snd))))
-  · simp only [digitInt, if_neg hk]
+  · simp only [digitInt, ite_eq_right hk]
     exact measurable_bitInt.comp (measurable_const.mul
       (measurable_fract.comp ((measurable_pi_apply i).comp (measurable_snd.comp measurable_snd))))
 

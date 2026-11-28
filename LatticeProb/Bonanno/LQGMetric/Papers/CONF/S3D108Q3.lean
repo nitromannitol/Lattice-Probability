@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108Q3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D108Q3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108Q2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108L1
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatLaw
@@ -65,13 +65,13 @@ theorem cov_nonneg_of_model (ℱ : Filtration ℕ m₀) {X₀ X₀' : Ω₀ → 
     (hXm : Measurable X) (hlaw : P.map X = P₀.map X₀) {Φ Ψ : DistC → ℝ}
     (hΦ : IsFKGFunZB P X Φ) (hΨ : IsFKGFunZB P X Ψ) :
     0 ≤ cov[fun ω => Φ (X ω), fun ω => Ψ (X ω); P] := by
-  haveI : Nonempty Ω₀ := by
+  have : Nonempty Ω₀ := by
     rcases isEmpty_or_nonempty Ω₀ with h | h
     · exact absurd (Measure.eq_zero_of_isEmpty P₀) (IsProbabilityMeasure.ne_zero P₀)
     · exact h
   have hpair : Measurable fun ω₀ : Ω₀ => (X₀ ω₀, ω₀) := hX₀.prodMk measurable_id
   set ρ : Measure (DistC × Ω₀) := P₀.map fun ω₀ => (X₀ ω₀, ω₀) with hρ
-  haveI : IsProbabilityMeasure ρ := (Measure.isProbabilityMeasure_map_iff hpair.aemeasurable).2 ‹_›
+  have : IsProbabilityMeasure ρ := (Measure.isProbabilityMeasure_map_iff hpair.aemeasurable).2 ‹_›
   set κ := ρ.condKernel
   have hfst : ρ.fst = P.map X := by
     rw [hlaw, Measure.fst, hρ, Measure.map_map measurable_fst hpair]; rfl
@@ -93,7 +93,7 @@ theorem cov_nonneg_of_model (ℱ : Filtration ℕ m₀) {X₀ X₀' : Ω₀ → 
       rw [Measure.map_map measurable_snd hq]; rfl
     rw [this, hjoint, hρ, Measure.map_map measurable_snd hpair]
     exact Measure.map_id
-  haveI : IsProbabilityMeasure P' := by rw [hP']; infer_instance
+  have : IsProbabilityMeasure P' := by rw [hP']; infer_instance
   have pull1 : ∀ {p : Ω → Prop}, (∀ᵐ ω ∂P, p ω) → ∀ᵐ q ∂P', p q.1 := fun h =>
     ae_of_ae_map measurable_fst.aemeasurable (by rw [hP1]; exact h)
   have pull2 : ∀ {p : Ω₀ → Prop}, (∀ᵐ ω ∂P₀, p ω) → ∀ᵐ q ∂P', p q.2 := fun h =>

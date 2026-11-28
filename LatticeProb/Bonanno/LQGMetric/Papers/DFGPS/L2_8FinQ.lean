@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinQ at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinQ at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8LimPos
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
@@ -64,7 +64,7 @@ theorem lower_quantile_of_pos [SecondCountableTopology X] (A : ℝ → Ω → C(
       P {ω | Φ (A δ ω) ≤ c} ≤ ENNReal.ofReal ζ := by
   intro ζ hζ
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hn : ∀ n : ℕ, ∃ δ ∈ Ioo (0 : ℝ) (1 / ((n : ℝ) + 2)),
       ENNReal.ofReal ζ < P {ω | Φ (A δ ω) ≤ 1 / ((n : ℝ) + 1)} := fun n =>
     hcon _ (by positivity) _ (by positivity)

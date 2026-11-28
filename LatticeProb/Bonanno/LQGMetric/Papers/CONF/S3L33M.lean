@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3L33M at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3L33M at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L33
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.MarkovNorm
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovFinal
@@ -40,7 +40,7 @@ open Blueprint
 lemma isClosed_confSq (ε : ℝ) (z : ℂ) (k : ℤ × ℤ) : IsClosed (confSq ε z k) := by
   have e : confSq ε z k = ({w : ℂ | z.re + k.1 * ε ≤ w.re} ∩ {w | w.re ≤ z.re + (k.1 + 1) * ε}) ∩
       ({w | z.im + k.2 * ε ≤ w.im} ∩ {w | w.im ≤ z.im + (k.2 + 1) * ε}) := by
-    ext w; simp only [confSq, mem_inter_iff, mem_setOf_eq, and_assoc]
+    ext w; simp only [confSq, mem_inter_iff, Set.mem_ofPred_eq, and_assoc]
   rw [e]
   exact ((isClosed_le continuous_const Complex.continuous_re).inter
     (isClosed_le Complex.continuous_re continuous_const)).inter

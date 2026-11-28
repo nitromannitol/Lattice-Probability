@@ -104,7 +104,7 @@ theorem orthantSmooth_eq_gaussianOrthant {m : ℕ} (h : Fin m → ℝ) (σ : ℝ
   have hset : {z : EuclideanSpace ℝ (Fin m) | ∀ j, y j + z j ≤ h j}
       = {z : EuclideanSpace ℝ (Fin m) | ∀ j, z j ≤ (h - y) j} := by
     ext z
-    simp only [Set.mem_setOf_eq, Pi.sub_apply]
+    simp only [Set.mem_ofPred_eq, Pi.sub_apply]
     constructor <;> intro hz j <;> linarith [hz j]
   rw [orthantSmooth, hset]
 

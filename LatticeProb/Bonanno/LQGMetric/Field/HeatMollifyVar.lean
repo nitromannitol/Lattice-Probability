@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyVar at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatMollifyVar at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Statement.GFF
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower3
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -52,7 +52,7 @@ lemma abs_log_norm_le (u : ℂ) : |Real.log ‖u‖| ≤ ‖u‖ + logBallFun u 
   by_cases hu : ‖u‖ ≤ 1
   · rw [indicator_of_mem (by simpa using hu)]
     linarith [norm_nonneg u]
-  · push_neg at hu
+  · push Not at hu
     rw [indicator_of_notMem (by simpa using hu) , add_zero,
       abs_of_nonneg (Real.log_nonneg hu.le)]
     exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)

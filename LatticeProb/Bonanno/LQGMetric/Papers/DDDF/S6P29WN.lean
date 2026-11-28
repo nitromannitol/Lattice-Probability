@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P29WN at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P29WN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare2
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P29Third
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoise
@@ -96,7 +96,7 @@ lemma measurable_zbKerFun (hL : 0 < L) {ρ : ℂ → ℝ} (hρ : Measurable ρ) 
     unfold zbKerFun
     by_cases hq : q ∈ Ioi (0 : ℝ) ×ˢ sqOpen a L
     · have h2 : 0 < q.1 / 2 := half_pos hq.1
-      simp only [indicator_of_mem hq, if_pos h2]
+      simp only [indicator_of_mem hq, ite_eq_left h2]
     · simp only [indicator_of_notMem hq]
   rw [e]
   exact hG.indicator ((measurableSet_Ioi).prod (measurableSet_sqOpen a L))

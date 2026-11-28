@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate2Ae at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate2Ae at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.IterateP417
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
 
@@ -49,11 +49,11 @@ theorem gm_exists_version {m : MeasurableSpace Ω} {Z G : Set Ω}
   obtain ⟨T, hT, hZT⟩ := hZG
   refine ⟨T ∪ (Z \ G'), ?_, ?_, fun hZ hm hG'm => (hm _ hT).union (hZ.diff hG'm)⟩
   · have e : (T ∪ (Z \ G')) ∩ G' = T ∩ G' := by
-      ext ω; simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_diff]; tauto
+      ext ω; simp only [Set.mem_inter_iff, Set.mem_union, Set.mem_sdiff]; tauto
     rw [e]; exact hT.inter hG'
   · rw [Filter.eventuallyEqSet_iff] at hZT hGG' ⊢
     filter_upwards [hZT, hGG'] with ω h1 h2
-    simp only [Set.mem_union, Set.mem_diff, ← h1, Set.mem_inter_iff, h2]
+    simp only [Set.mem_union, Set.mem_sdiff, ← h1, Set.mem_inter_iff, h2]
     tauto
 
 end

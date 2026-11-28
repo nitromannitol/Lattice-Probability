@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2L514a at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2L514a at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2L514
 
 /-!
@@ -108,7 +108,7 @@ theorem gm_L5_14_across {D D' : DistC → ContMetric} {S : EData} (hS : S.Ranges
   have hξi : S.ξ * S.ξ⁻¹ = 1 := mul_inv_cancel₀ hξ.ne'
   intro τ₁ h₁ τ₂ h₂ h12 hin
   by_contra hfar
-  push_neg at hfar
+  push Not at hfar
   set P : ℝ → ℂ := fun τ => Qφ (projIcc 0 1 zero_le_one τ) with hP
   have hPc : Continuous P := Qφ.continuous.comp continuous_projIcc
   have hPt : ∀ τ : unitInterval, P τ = Qφ τ := fun τ => by

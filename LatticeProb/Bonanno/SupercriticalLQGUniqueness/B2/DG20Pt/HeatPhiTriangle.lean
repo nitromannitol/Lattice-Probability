@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiTriangle at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiTriangle at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiPathComparison
 
  
@@ -20,7 +20,7 @@ theorem dg20_heat_phi_bad_event_subset
       {ω | ∃ z ∈ K, b < |Y z ω - Φ z ω|} := by
   rintro ω ⟨z, hz, hbad⟩
   by_contra hno
-  simp only [mem_union, mem_setOf_eq, not_or, not_exists, not_and, not_lt] at hno
+  simp only [mem_union, mem_ofPred_eq, not_or, not_exists, not_and, not_lt] at hno
   have htri : |X z ω - Φ z ω| ≤
       |X z ω - Y z ω| + |Y z ω - Φ z ω| := by
     have heq : X z ω - Φ z ω = (X z ω - Y z ω) + (Y z ω - Φ z ω) := by ring

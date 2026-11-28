@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.JumpOccupationL1Continuity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.JumpOccupationL1Continuity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1StateTimeIntegrability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpRateEnergyContinuity
@@ -57,7 +57,7 @@ theorem mul_integral_abs_adaptedJumpOccupation_sub_le
         |(stateVertexCarreDuChamp G m u (some x)).toReal -
           (stateVertexCarreDuChamp G m v (some x)).toReal|
         ∂vertexSpeedMeasure m) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let f : V → ℝ := fun x ↦
     (stateVertexCarreDuChamp G m u (some x)).toReal -
       (stateVertexCarreDuChamp G m v (some x)).toReal

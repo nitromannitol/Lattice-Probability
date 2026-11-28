@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovWeyl2Rad at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovWeyl2Rad at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovWeyl2Pot
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovHarm
 
@@ -147,7 +147,7 @@ lemma weylFun_eq {V : Opens ℂ} (T : DistOn V)
     (hT : ∀ f : MarkovZB.zsSub (V : Set ℂ), T (MarkovHarm.cmTestOn f) = 0) {z : ℂ} {s : ℝ}
     (hs : 0 < s) (hV : closedBall z s ⊆ V) : weylFun T z = T (rbTest hs hV) := by
   have h : ∃ s, 0 < s ∧ closedBall z s ⊆ V := ⟨s, hs, hV⟩
-  rw [weylFun, dif_pos h]
+  rw [weylFun, dite_eq_left h]
   exact pair_rbTest_eq T hT _ _ _ _
 
 end MarkovWeyl2

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedCompactPaths at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedCompactPaths at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicSupport
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicLeftLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicDensity
@@ -98,7 +98,7 @@ noncomputable def toOption (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (x : V) :
     toOption G m hm (vertex G m hm x) = some x := by
   classical
-  simp only [toOption, dif_pos (mem_range_self x), Option.some.injEq]
+  simp only [toOption, dite_eq_left (mem_range_self x), Option.some.injEq]
   exact vertex_injective G m hm (Classical.choose_spec (mem_range_self x))
 
 /-- An indicator value of one identifies the corresponding embedded vertex. -/
@@ -188,7 +188,7 @@ private theorem compact_right_limit [DecidableEq V]
     ∃ p : ResolventCompactSpace.Space G m hm,
       Tendsto (fun s => ResolventCompactSpace.vertex G m hm ((PF.X s ω).getD z))
         (𝓝[globalDyadicSupport ∩ Ioi t] t) (𝓝 p) := by
-  letI : NeBot (𝓝[globalDyadicSupport ∩ Ioi t] t) := by
+  let : NeBot (𝓝[globalDyadicSupport ∩ Ioi t] t) := by
     exact globalDyadicSupport_nhdsWithin_Ioi_neBot t
   apply exists_compact_limit_of_vertex_coordinate_limits hm
   · intro y
@@ -222,7 +222,7 @@ private theorem compact_left_limit [DecidableEq V]
   · subst t
     exact ⟨ResolventCompactSpace.vertex G m hm z, by simp⟩
   have htpos : 0 < t := pos_iff_ne_zero.mpr ht
-  letI : NeBot (𝓝[globalDyadicSupport ∩ Iio t] t) := by
+  let : NeBot (𝓝[globalDyadicSupport ∩ Iio t] t) := by
     exact globalDyadicSupport_nhdsWithin_Iio_neBot htpos
   apply exists_compact_limit_of_vertex_coordinate_limits hm
   · intro y
@@ -273,7 +273,7 @@ theorem reflected_ae_exists_cadlag_resolventCompact_lift [DecidableEq V]
     (fun t => ?_) hY (fun t => compact_left_limit hm default ω hdef hleft
       (fun y => (hpot y).2) t), hY, fun t => ?_⟩
   · exact globalDyadicSupport_nhdsWithin_Ioi_neBot t
-  · letI : NeBot (𝓝[globalDyadicSupport ∩ Ioi t] t) :=
+  · let : NeBot (𝓝[globalDyadicSupport ∩ Ioi t] t) :=
       globalDyadicSupport_nhdsWithin_Ioi_neBot t
     by_cases hXt : PF.X t ω = none
     · rw [hXt]
@@ -287,7 +287,7 @@ theorem reflected_ae_exists_cadlag_resolventCompact_lift [DecidableEq V]
             (𝓝[globalDyadicSupport ∩ Ioi t] t)
             (𝓝 (if PF.X t ω = some x then 1 else 0)) :=
           (hright x t).mono_left (nhdsWithin_mono t inter_subset_right)
-        rw [if_neg (by simp [hXt])] at hr
+        rw [ite_eq_right (by simp [hXt])] at hr
         apply hr.congr'
         filter_upwards [self_mem_nhdsWithin] with s hs
         obtain ⟨v, hv⟩ := hdef s hs.1
@@ -312,7 +312,7 @@ theorem reflected_ae_exists_cadlag_resolventCompact_lift [DecidableEq V]
             (𝓝[globalDyadicSupport ∩ Ioi t] t)
             (𝓝 (if PF.X t ω = some x then 1 else 0)) :=
           (hright x t).mono_left (nhdsWithin_mono t inter_subset_right)
-        rw [if_pos hx] at hr
+        rw [ite_eq_left hx] at hr
         apply hr.congr'
         filter_upwards [self_mem_nhdsWithin] with s hs
         obtain ⟨v, hv⟩ := hdef s hs.1

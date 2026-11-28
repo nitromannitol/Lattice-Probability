@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.BundleAreaSpatial at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.BundleAreaSpatial at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ConeCircleSpatial
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ScaleKolm
 import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
@@ -58,7 +58,7 @@ theorem ae_gamma_localCircle_continuous_eventually
           (MatedCRT.coneField (X ω) (MatedCRT.coneRadial γ γ
             (fun t => B t ω) (fun t => B' t ω))))
         (dyadicScale k) w) z := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   exact ae_cone_localCircle_continuous_eventually D.gff D.bm_B D.bm_B'
     (MesoModel.FrozenIdentities.lt_lqgQ hγ) V hδ
 
@@ -73,7 +73,7 @@ theorem ae_zero_localCircle_continuous_eventually
           (MatedCRT.coneField (X₀ ω) (MatedCRT.coneRadial γ 0
             (fun t => B₀ t ω) (fun t => B₀' t ω))))
         (dyadicScale k) w) z := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   exact ae_cone_localCircle_continuous_eventually D.gff₀ D.bm_B₀ D.bm_B₀'
     (MesoModel.FrozenIdentities.lqgQ_pos hγ.1) V hδ
 

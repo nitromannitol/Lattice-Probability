@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ClockMeshInput at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ClockMeshInput at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.HoldingTimeChange
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExponentialHoldingMoments
 import Mathlib.Probability.Moments.Variance
@@ -319,7 +319,7 @@ theorem expFamily_le_abs_tsum_sub (c : (ℕ →₀ ℕ) → ℝ≥0∞) (hS : �
     have hT0 : 0 ≤ (T E).toReal := ENNReal.toReal_nonneg
     have hτ0 : 0 ≤ (∑' b : ↥((F : Set (ℕ →₀ ℕ))ᶜ), c b).toReal := ENNReal.toReal_nonneg
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     rw [abs_lt] at hcon
     rw [le_abs] at hE'
     rcases hE' with h | h <;> linarith [hcon.1, hcon.2]
@@ -430,7 +430,7 @@ theorem exists_grid_le_abs_sub {f : ℝ≥0 → ℝ} (hf : Monotone f) {g : ℝ�
     rw [← hu']
     have hg0 : (0 : ℝ) ≤ (g : ℝ) := g.coe_nonneg
     linarith
-  · push_neg at hiK
+  · push Not at hiK
     have hab : ((((i + 1 : ℕ) : ℝ≥0) * g : ℝ≥0) : ℝ) = (((i : ℝ≥0) * g : ℝ≥0) : ℝ) + g := by
       push_cast
       ring

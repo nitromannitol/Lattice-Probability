@@ -1,6 +1,7 @@
 /- Countably many compact sets suffice to enclose compact subsets of arbitrary open sets.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.Bases
@@ -21,7 +22,7 @@ theorem exists_countable_compact_enclosures (X : Type*) [TopologicalSpace X]
   have hBc : B.Countable := (countable_countableBasis X).mono fun _ h => h.1
   let S : Set (Set X) := (fun t : Set (Set X) => ⋃₀ (closure '' t)) ''
     {t : Set (Set X) | t.Finite ∧ t ⊆ B}
-  refine ⟨S, (countable_setOf_finite_subset hBc).image _, ?_, ?_⟩
+  refine ⟨S, (countable_ofPred_finite_subset hBc).image _, ?_, ?_⟩
   · rintro L ⟨t, ⟨ht, htB⟩, rfl⟩
     apply (ht.image closure).isCompact_sUnion
     rintro _ ⟨U, hU, rfl⟩

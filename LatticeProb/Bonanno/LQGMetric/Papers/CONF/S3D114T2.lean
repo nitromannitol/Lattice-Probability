@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D114T2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114T1
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D110C
 
@@ -37,17 +37,17 @@ open Blueprint
 theorem conf36_setOf_mem_eq_iUnion {Ω ι : Type} (Y : ι → Set Ω) (f : Ω → ι) :
     {ω | ω ∈ Y (f ω)} = ⋃ i : ι, {ω | f ω = i} ∩ Y i := by
   ext ω
-  simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff]
+  simp only [Set.mem_ofPred_eq, mem_iUnion, mem_inter_iff]
   exact ⟨fun hω => ⟨f ω, rfl, hω⟩, fun ⟨i, h1, h2⟩ => h1 ▸ h2⟩
 
 /-- `{ω | ∀ m ∈ [1, n'], ω ∉ G m}` is measurable if every `G m` is -/
 theorem conf36_measurableSet_avoid {Ω : Type} {M : MeasurableSpace Ω} {G : ℕ → Set Ω}
     (hG : ∀ m, MeasurableSet[M] (G m)) (n' : ℕ) :
     MeasurableSet[M] {ω | ∀ m, 1 ≤ m → m ≤ n' → ω ∉ G m} := by
-  rw [setOf_forall]
+  rw [Set.ofPred_forall]
   refine MeasurableSet.iInter fun m => ?_
   by_cases h1 : 1 ≤ m <;> by_cases h2 : m ≤ n' <;> simp only [h1, h2, true_implies,
-    false_implies, setOf_true, MeasurableSet.univ]
+    false_implies, Set.ofPred_true, MeasurableSet.univ]
   exact (hG m).compl
 
 theorem conf36_two_zpow_le {k j : ℤ} (hj : j < k) {𝔢 : ℝ} (h𝔢 : 0 < 𝔢) :
@@ -78,7 +78,7 @@ theorem conf36Eq325_fatG {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ}
   set zf : Ω → ℂ := fun ω => conf36Grid (ε ω * R / 4) (x ω) with hzf
   have h𝔯 : 0 < (2 : ℝ) ^ k * 𝔢 := mul_pos (zpow_pos (by norm_num) k) h𝔢0
   set σK := recSigma h ((2 : ℝ) ^ k * 𝔢) 𝔷 (confU ((2 : ℝ) ^ k * 𝔢) p.δ 𝔷 𝔗)ᶜ with hσK
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   set V : Set ℂ := (closure (confU ((2 : ℝ) ^ k * 𝔢) p.δ 𝔷 𝔗))ᶜ with hV
   have hVo : IsOpen V := isClosed_closure.isOpen_compl
   have hVc : IsCompact Vᶜ := by
@@ -91,7 +91,7 @@ theorem conf36Eq325_fatG {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ}
       (G := univ) MeasurableSet.univ
     rwa [inter_univ] at this
   set Tr := conf21Tr P σK _ hQ with hTr
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hTr0 : localSigma0 h Bf ≤ Tr := fun G hG =>
     conf36_trace_recSigma h hBc hloc hVo hVc hVK ((2 : ℝ) ^ k * 𝔢) 𝔷 hG
   have hTrA : ∀ Y, AEEventIn P σK Y → MeasurableSet[Tr] Y := fun Y hY => conf21_ae_inter hQ hY

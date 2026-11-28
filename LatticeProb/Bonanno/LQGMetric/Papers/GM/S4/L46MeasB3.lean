@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L46MeasB3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L46MeasB3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasDet
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusMeas
 
@@ -99,7 +99,7 @@ theorem gm_geodL_transfer {d₁ d₂ : ContMetric} {U : Set ℂ} {𝕫 : ℂ} {T
   have hlow : ∀ b ∈ Icc 0 L, b ≤ d₂.1 (𝕫, P b) := by
     intro b hb
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hb2 : P b ∈ ballM d₂ 𝕫 b := hlt
     rw [← H.ball b (hb.2.trans hL)] at hb2
     have : d₁.1 (𝕫, P b) < b := hb2

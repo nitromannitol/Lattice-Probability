@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3Eta6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta5
 
 /-!
@@ -86,7 +86,7 @@ theorem measure_sum_le_of_iIndepFun [IsProbabilityMeasure P] {ι : Type} [Fintyp
         have hTN := (Finset.mem_filter.1 hT).2
         change P (⋂ i ∈ T, Y i ⁻¹' Iic β) ≤ _
         rw [hY.meas_biInter (fun i _ => ⟨Iic β, measurableSet_Iic, rfl⟩)]
-        calc ∏ i ∈ T, P (A i) ≤ ∏ _i ∈ T, q := Finset.prod_le_prod' fun i _ => hq i
+        calc ∏ i ∈ T, P (A i) ≤ ∏ _i ∈ T, q := Finset.prod_le_prod fun i _ => hq i
           _ = q ^ T.card := Finset.prod_const q
           _ ≤ q ^ (N / 2) := pow_le_pow_right_of_le_one' hq1 (by omega)
     _ = 𝒯.card * q ^ (N / 2) := by rw [Finset.sum_const, nsmul_eq_mul]

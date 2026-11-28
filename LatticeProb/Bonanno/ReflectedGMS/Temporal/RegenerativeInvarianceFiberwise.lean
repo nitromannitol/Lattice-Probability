@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerativeInvarianceReduction
 import Mathlib.Probability.Independence.ZeroOne
 
@@ -178,9 +178,9 @@ theorem iIndep_cycleSigma {ρ : X → X} {C : X → Cyc} (μ : Measure X) [IsPro
     intro k
     rw [hf' k]
     by_cases hk : k ∈ s
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact hf k hk
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact MeasurableSet.univ
   have hinter : (⋂ k ∈ s, f k) = ⋂ k ∈ Finset.range n, f' k := by
     ext x
@@ -189,19 +189,19 @@ theorem iIndep_cycleSigma {ρ : X → X} {C : X → Cyc} (μ : Measure X) [IsPro
     · intro h k _
       rw [hf' k]
       by_cases hks : k ∈ s
-      · rw [if_pos hks]
+      · rw [ite_eq_left hks]
         exact h k hks
-      · rw [if_neg hks]
+      · rw [ite_eq_right hks]
         exact Set.mem_univ x
     · intro h k hk
       have hx := h k (hsn hk)
-      rw [hf' k, if_pos hk] at hx
+      rw [hf' k, ite_eq_left hk] at hx
       exact hx
   have hprod : (∏ k ∈ s, μ (f k)) = ∏ k ∈ Finset.range n, μ (f' k) := by
     have h1 : (∏ k ∈ s, μ (f k)) = ∏ k ∈ s, μ (f' k) :=
-      Finset.prod_congr rfl fun k hk => by rw [hf' k, if_pos hk]
+      Finset.prod_congr rfl fun k hk => by rw [hf' k, ite_eq_left hk]
     have h2 : (∏ k ∈ s, μ (f' k)) = ∏ k ∈ Finset.range n, μ (f' k) :=
-      Finset.prod_subset hsn fun k _ hks => by rw [hf' k, if_neg hks, measure_univ]
+      Finset.prod_subset hsn fun k _ hks => by rw [hf' k, ite_eq_right hks, measure_univ]
     exact h1.trans h2
   rw [hinter, hprod]
   exact measure_biInter_range_eq_prod μ hρ hC hlaw hind n f' hf'm

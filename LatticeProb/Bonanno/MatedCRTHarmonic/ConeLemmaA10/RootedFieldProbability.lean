@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.RootedFieldProbability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.RootedFieldProbability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FieldLawAssembly
 
 /-!
@@ -24,13 +24,13 @@ open MatedCRTHarmonic.GMS4.GMSA
 theorem WholePlaneRootingFieldLawInputs.rootedFieldLaw_isProbability
     {Ω : Type*} [MeasurableSpace Ω] (D : WholePlaneRootingFieldLawInputs Ω) :
     IsProbabilityMeasure (D.rootedLaw.map D.field) := by
-  letI : IsProbabilityMeasure D.unrootedLaw :=
+  let : IsProbabilityMeasure D.unrootedLaw :=
     D.normalizedWPGFF.1.gaussian.isProbabilityMeasure
   have hrooted : IsProbabilityMeasure D.rootedLaw := by
     rw [D.rootedLaw_eq_rootSample_map]
     exact (Measure.isProbabilityMeasure_map_iff
       D.rootSample_measurable.aemeasurable).2 inferInstance
-  letI : IsProbabilityMeasure D.rootedLaw := hrooted
+  let : IsProbabilityMeasure D.rootedLaw := hrooted
   exact (Measure.isProbabilityMeasure_map_iff
     D.normalizedWPGFF.1.measurable.aemeasurable).2 inferInstance
 

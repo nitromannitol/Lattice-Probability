@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L46MeasC1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L46MeasC1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Meas
 
 /-!
@@ -43,7 +43,7 @@ def gmTraceSigma (M : MeasurableSpace Ω) (E : Set Ω) (hE : MeasurableSet[M] E)
   measurableSet_compl := fun s ⟨t, ht, hst⟩ => by
     refine ⟨E \ t, hE.diff ht, ?_⟩
     have e : sᶜ ∩ E = E \ (s ∩ E) := by
-      ext x; simp only [mem_inter_iff, mem_compl_iff, mem_diff]; tauto
+      ext x; simp only [mem_inter_iff, mem_compl_iff, Set.mem_sdiff]; tauto
     rw [e]
     exact EventuallyEqSet.inter (EventuallyEq.refl _ E) (EventuallyEqSet.compl hst)
   measurableSet_iUnion := fun f hf => by

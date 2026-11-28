@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanBdy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.JordanBdy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Jordan
 
 /-!
@@ -61,7 +61,7 @@ theorem gm_filledBall_conformal (hs : 0 < s) (hL : D.IsLength)
   have hzΓ : z ∉ frontier (filledBall D z s) := jo_not_mem_frontier_self hs
   have hne : ∀ b ∈ closedBall (0 : ℂ) 1 \ {0}, φ b ≠ 0 := fun b hb =>
     jo_phi_ne_zero hφi hφ0 hb.1 hb.2
-  refine ⟨fun b => z + (φ b)⁻¹, continuousOn_const.add ((hφc.mono diff_subset).inv₀ hne),
+  refine ⟨fun b => z + (φ b)⁻¹, continuousOn_const.add ((hφc.mono sdiff_subset).inv₀ hne),
     ?_, ?_, ?_, ?_, ?_⟩
   · intro a ha b hb h
     exact hφi ha.1 hb.1 (inv_inj.1 (add_left_cancel h))
@@ -135,7 +135,7 @@ theorem gm_filledBall_bdy_connect (hs : 0 < s) (hL : D.IsLength)
   have hη : 0 < η := lt_min hη₀ (by norm_num)
   -- `φ(cl 𝔻 ∖ B(p, η))` is a compact set missing `φ p`
   have hC' : IsCompact (φ '' (closedBall 0 1 \ ball p η)) :=
-    ((isCompact_closedBall 0 1).diff isOpen_ball).image_of_continuousOn (hφc.mono diff_subset)
+    ((isCompact_closedBall 0 1).diff isOpen_ball).image_of_continuousOn (hφc.mono sdiff_subset)
   have hyC : (w - z)⁻¹ ∉ φ '' (closedBall 0 1 \ ball p η) := by
     rintro ⟨b, hb, hbp⟩
     rw [← hpw] at hbp

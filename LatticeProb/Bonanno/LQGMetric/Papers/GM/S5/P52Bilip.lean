@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.P52Bilip at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.P52Bilip at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Prop43bGeo
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Tubes57Meas
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.EventStmts
@@ -46,7 +46,7 @@ lemma measurableSet_bilipAt {D D' : DistC → ContMetric} (hDm : Measurable D)
           (D' g).1 (LocalEvent.qd i, LocalEvent.qd j)} ∩
         {g | (D' g).1 (LocalEvent.qd i, LocalEvent.qd j) ≤
           Cs * (D g).1 (LocalEvent.qd i, LocalEvent.qd j)}) := by
-    ext g; simp only [mem_setOf_eq, mem_iInter, mem_inter_iff, bilipAt_iff_dense]
+    ext g; simp only [Set.mem_ofPred_eq, mem_iInter, mem_inter_iff, bilipAt_iff_dense]
   rw [e]
   refine MeasurableSet.iInter fun i => MeasurableSet.iInter fun j => ?_
   have m1 := measurable_contMetric_apply hDm (LocalEvent.qd i, LocalEvent.qd j)

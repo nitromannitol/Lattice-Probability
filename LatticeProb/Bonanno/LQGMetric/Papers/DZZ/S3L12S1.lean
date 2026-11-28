@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12S1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12S1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12Enc
 
 /-!
@@ -65,12 +65,12 @@ lemma infix_mem_right {c c' : DyBox} {l : List DyBox} (h : [c, c'] <:+: l) : c' 
 theorem isGoodSeq_of_bad_empty {ε : ℝ} (hε : 0 < ε) {l : List DyBox} (hch : l.IsChain Neighbour)
     (h : l312Bad ε l = ∅) : IsGoodSeq ε l := by
   refine isGoodSeq_of_pairs hε l hch fun c c' hcc => ⟨?_, ?_⟩
-  · by_contra hlt; push_neg at hlt
+  · by_contra hlt; push Not at hlt
     have : c ∈ l312Bad ε l := by
       simp only [l312Bad, Finset.mem_filter, List.mem_toFinset]
       exact ⟨infix_mem_left hcc, c', Or.inl hcc, hlt⟩
     rw [h] at this; simp at this
-  · by_contra hlt; push_neg at hlt
+  · by_contra hlt; push Not at hlt
     have : c' ∈ l312Bad ε l := by
       simp only [l312Bad, Finset.mem_filter, List.mem_toFinset]
       exact ⟨infix_mem_right hcc, c, Or.inr hcc, hlt⟩
@@ -101,7 +101,7 @@ lemma l312MinLevel_le {ε : ℝ} {M : ℕ} {l : List DyBox} (hlev : ∀ c ∈ l,
   · exact Nat.zero_le _
 
 lemma n_lt_of_two_mul_side_le {c c' : DyBox} (h : 2 * c.side ≤ c'.side) : c'.n < c.n := by
-  by_contra hn; push_neg at hn
+  by_contra hn; push Not at hn
   have h1 : c'.side ≤ c.side := by
     unfold DyBox.side; exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
   have := side_pos' c
@@ -118,9 +118,9 @@ lemma l312Pot_lt {ε : ℝ} {M : ℕ} {l l' : List DyBox} (hlev' : ∀ c ∈ l',
       rwa [add_mul, one_mul] at this
     omega
   · have hm' : l312MinLevel ε l' ≤ c'.n := by
-      unfold l312MinLevel; rw [dif_pos ⟨c', hc'⟩]; exact Finset.inf'_le _ hc'
+      unfold l312MinLevel; rw [dite_eq_left ⟨c', hc'⟩]; exact Finset.inf'_le _ hc'
     obtain ⟨c₀, hc₀, he⟩ := Finset.exists_mem_eq_inf' hne DyBox.n
-    have hm : l312MinLevel ε l = c₀.n := by unfold l312MinLevel; rw [dif_pos hne, he]
+    have hm : l312MinLevel ε l = c₀.n := by unfold l312MinLevel; rw [dite_eq_left hne, he]
     have := n_lt_of_two_mul_side_le (hall c₀ hc₀)
     have := Nat.mul_le_mul_right (M + 1) hc
     omega

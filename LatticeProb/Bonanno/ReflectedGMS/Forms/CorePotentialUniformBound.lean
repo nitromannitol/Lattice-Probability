@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CorePotentialUniformBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CorePotentialUniformBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialUniformTime
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedMartingale
@@ -205,7 +205,7 @@ theorem exists_integrable_sq_envelope_compactResolventCorePotential
   let Y := compactResolventCorePotential G m hm PF default q
   let U := countableResolventCoreVector G m q
   let P := reflectedSpeedLaw PF m
-  letI : IsFiniteMeasure P := reflectedSpeedLaw_isFinite PF m hmsum
+  let : IsFiniteMeasure P := reflectedSpeedLaw_isFinite PF m hmsum
   have hdecode : unweight m (valueInclusion G m U) =
       countableResolventCoreFeature G m q := by
     dsimp only [U]

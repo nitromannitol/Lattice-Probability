@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointSquareSmallTight at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointSquareSmallTight at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PhiPointTailLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.CouplingCostTails
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.PfeAxioms.HeatVersionMeasurable
@@ -75,8 +75,8 @@ theorem dg20_heat_point_square_small_tails_of_inputs
   intro ε hε
   obtain ⟨Ω', iΩ', Q, W, φ, R, hQ', hW, hφ, hR, hfst, hsnd, hbad⟩ :=
     hcouple ε hε
-  letI : MeasurableSpace Ω' := iΩ'
-  letI : IsProbabilityMeasure Q := hQ'
+  let : MeasurableSpace Ω' := iΩ'
+  let : IsProbabilityMeasure Q := hQ'
   obtain ⟨hhiW, hloW⟩ := hwhite Q W hW ε
   obtain ⟨hhiQ, hloQ⟩ := dg20_phi_normalized_point_tail_law Q W hW
     ξ ε φ hφ U hU z w N (η / 2) ⟨hhiW, hloW⟩

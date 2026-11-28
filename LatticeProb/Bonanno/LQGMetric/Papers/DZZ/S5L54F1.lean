@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54F1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54F1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54C
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Walls2
@@ -190,7 +190,7 @@ theorem dzzLem54_lowerQ {P : Measure Ω} [IsProbabilityMeasure P] {μ : Ω → M
   have hδI : δ ∈ Ioo (0 : ℝ) δ₁ := ⟨hδ0, hlt1⟩
   have hwδ := hw δ ⟨hδ0, hδ.2.trans_le ((min_le_right _ _).trans (min_le_left _ _))⟩
   have hfδ := hf δ ⟨hδ0, hδ.2.trans_le ((min_le_right _ _).trans (min_le_right _ _))⟩
-  simp only [if_pos hlt1] at hwδ hfδ
+  simp only [ite_eq_left hlt1] at hwδ hfδ
   obtain ⟨hn1, -, -, hcount, -⟩ := hcnt δ hδI
   obtain ⟨-, -, -, hsa, hsb⟩ := hδ₁s hδI
   have hL : 0 < Real.log δ⁻¹ := Real.log_pos ((one_lt_inv₀ hδ0).mpr (hδ₁s hδI).1.2)
@@ -234,12 +234,12 @@ theorem dzzLem54_lowerQ {P : Measure Ω} [IsProbabilityMeasure P] {μ : Ω → M
       _ < 1 := ENNReal.ofReal_lt_one.mpr hreal
   obtain ⟨ω, hω⟩ : ∃ ω, ω ∉ G := by
     by_contra h
-    push_neg at h
+    push Not at h
     rw [eq_univ_of_forall h, measure_univ] at hGlt
     exact lt_irrefl _ hGlt
   simp only [hG, mem_union, mem_iUnion, mem_compl_iff, not_or, not_exists, not_not] at hω
   obtain ⟨⟨⟨hωq, hωF⟩, hωbig⟩, hωfin⟩ := hω
-  simp only [hBbig, hBfin, mem_setOf_eq, not_not] at hωbig hωfin
+  simp only [hBbig, hBfin, Set.mem_ofPred_eq, not_not] at hωbig hωfin
   -- the truncation: some segment `q` has `Q(u, S_q) ≤ min_{∂𝕍_{u,λ}} D̄^{u,2λ}(u,·)`
   obtain ⟨⟨q, hqS⟩, hq⟩ := htr (μ ω) δ hωbig (I := {q // q ∈ S}) (fun q => Sq δ q.1)
     (fun q => (hpiece δ hδI q.1 q.2).1.1) (fun z hz => by
@@ -255,7 +255,7 @@ theorem dzzLem54_lowerQ {P : Measure Ω} [IsProbabilityMeasure P] {μ : Ω → M
   have hlogq := logMinLGD_le_of_lgdMinSet_le hq hFfin
   have hcq := hωq q hqS
   have hcF := hωF
-  simp only [legConc, conc1Event, mem_setOf_eq, abs_le] at hcq hcF
+  simp only [legConc, conc1Event, Set.mem_ofPred_eq, abs_le] at hcq hcF
   have hseq := hsegδ (Sq δ q) (hpiece δ hδI q hqS).1
   rw [lt_div_iff₀ hL]
   have : (χ - ε) * Real.log δ⁻¹ < (χ - 2 * ι - 2 * ι') * Real.log δ⁻¹ :=

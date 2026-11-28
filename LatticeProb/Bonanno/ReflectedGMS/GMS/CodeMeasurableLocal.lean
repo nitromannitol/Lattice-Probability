@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.CodeMeasurableLocal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.CodeMeasurableLocal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingDef
 import Mathlib.Util.AssertNoSorry
 
@@ -83,7 +83,7 @@ theorem exists_mem_Icc_integrand_lt {H H' : CellConfig} {R : ℝ} (hR : 0 < R) {
     ∃ r ∈ Icc R (R + 1), min (ENNReal.ofReal (Real.exp (-r)))
       (⨅ (f : Plane ≃ₜ Plane) (_ : AdmissibleAt H H' r f), distortion H H' r f) < c := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hlt : c < c := calc
     c = ∫⁻ _ in Icc R (R + 1), c := by
         rw [setLIntegral_const, Real.volume_Icc, add_sub_cancel_left, ENNReal.ofReal_one,

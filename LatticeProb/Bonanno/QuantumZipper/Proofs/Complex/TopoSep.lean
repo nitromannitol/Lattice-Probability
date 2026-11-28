@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.TopoSep at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.TopoSep at commit 31e7483; the module paths of local imports are
+   changed, and the deprecated `mem_setOf_eq` is replaced by its new name `mem_ofPred_eq`. -/
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
@@ -48,7 +49,7 @@ theorem isPreconnected_setOf_lt_norm (R : ℝ) : IsPreconnected {z : ℂ | R < �
     · intro hz
       exact ⟨(‖z‖, Complex.arg z), ⟨hz, trivial⟩, Complex.norm_mul_exp_arg_mul_I z⟩
     · rintro ⟨⟨r, θ⟩, ⟨hr, -⟩, rfl⟩
-      simp only [mem_setOf_eq, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
+      simp only [mem_ofPred_eq, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
         Complex.norm_real, Real.norm_eq_abs]
       exact lt_of_lt_of_le hr (le_abs_self r)
   rw [h]

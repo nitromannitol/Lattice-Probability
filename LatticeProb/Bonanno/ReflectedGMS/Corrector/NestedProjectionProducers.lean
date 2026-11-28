@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.NestedProjectionProducers at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.NestedProjectionProducers at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedEnergyProjections
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 
@@ -239,7 +239,7 @@ theorem centroidTraceMinimizer_of_isBlockInterpolation (F : IndexedCells V) (D :
     {n : ℕ} (hn : n ≠ 0) {fn : V → Plane} (hfn : IsBlockInterpolation F D n fn)
     {t : SquareIndex} (ht : Selected F D (n : ℝ) t) :
     CentroidTraceMinimizer F (square D t) fn := by
-  rw [IsBlockInterpolation, if_neg hn] at hfn
+  rw [IsBlockInterpolation, ite_eq_right hn] at hfn
   exact hfn.2 t ht
 
 /-! ### The signed edge coefficient and its block sum

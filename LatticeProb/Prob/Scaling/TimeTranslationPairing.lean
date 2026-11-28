@@ -4,6 +4,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-! Translation of a time shift between the two factors of a pairing.
 
 Moved from Parking-Sharpness.
+Later edits: letI is replaced by let.
 -/
 
 open MeasureTheory
@@ -15,7 +16,7 @@ factor of a pairing to the other, with the sign of the shift reversed. -/
 theorem integral_translate_pairing {d : ℕ} (u g : ℝ × (Fin d → ℝ) → ℝ) (h : ℝ) :
     (∫ p : ℝ × (Fin d → ℝ), u (p.1 + h, p.2) * g p) =
       ∫ p : ℝ × (Fin d → ℝ), u p * g (p.1 - h, p.2) := by
-  letI : (volume : Measure (ℝ × (Fin d → ℝ))).IsAddRightInvariant := by
+  let : (volume : Measure (ℝ × (Fin d → ℝ))).IsAddRightInvariant := by
     change ((volume : Measure ℝ).prod (volume : Measure (Fin d → ℝ))).IsAddRightInvariant
     infer_instance
   simpa [Prod.add_def] using

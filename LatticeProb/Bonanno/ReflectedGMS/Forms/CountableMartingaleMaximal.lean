@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CountableMartingaleMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CountableMartingaleMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.PotentialGridUpcrossings
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompactVertexDynkin
@@ -141,7 +141,7 @@ theorem martingale_sq_countable_maximal_ineq
     exact ⟨k, hki.trans hij, hk⟩
   have heq : {ω | ∃ n, (ε : ℝ) ≤ (M (τ n) ω) ^ 2} = ⋃ n, E n := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, E]
+    simp only [Set.mem_ofPred_eq, mem_iUnion, E]
     constructor
     · rintro ⟨n, hn⟩; exact ⟨n, n, le_rfl, hn⟩
     · rintro ⟨n, k, _, hk⟩; exact ⟨k, hk⟩
@@ -154,7 +154,7 @@ theorem martingale_sq_countable_maximal_ineq
   have hset : E n = {ω | ∃ t ∈ (Finset.range (n + 1)).image τ,
       (ε : ℝ) ≤ (M t ω) ^ 2} := by
     ext ω
-    simp only [E, mem_setOf_eq, Finset.mem_image, Finset.mem_range]
+    simp only [E, Set.mem_ofPred_eq, Finset.mem_image, Finset.mem_range]
     constructor
     · rintro ⟨k, hkn, hk⟩
       exact ⟨τ k, ⟨k, by omega, rfl⟩, hk⟩

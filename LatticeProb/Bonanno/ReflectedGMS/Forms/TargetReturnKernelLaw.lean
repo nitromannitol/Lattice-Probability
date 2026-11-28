@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnKernelLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetReturnKernelLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnConditional
 
 /-!
@@ -99,7 +99,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
   have hE (v : V) : NullMeasurableSet (E v) (PF.P z) := by
     by_cases hv : v ∈ A
     · simp [E, hv]
-    · simp only [E, if_neg hv]
+    · simp only [E, ite_eq_right hv]
       simpa [ρ, inter_assoc, inter_self] using
         ((nullMeasurableSet_inter_stopEvent_of_stopped PF.measurable_X hii hRz hρm hρ
           (aemeasurableSetStopped_exitPair_history h z hτ hF hB v) v).inter
@@ -113,15 +113,15 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
     · simpa [E, hvA] using hv
     by_cases hv'A : v' ∈ A
     · simpa [E, hv'A] using hv'
-    simp only [E, if_neg hvA] at hv
-    simp only [E, if_neg hv'A] at hv'
+    simp only [E, ite_eq_right hvA] at hv
+    simp only [E, ite_eq_right hv'A] at hv'
     exact hvv' (Option.some_inj.1 (hv.1.2.2.2.symm.trans hv'.1.2.2.2))
   have hDE (v : V) : Disjoint D (E v) := by
     apply Set.disjoint_left.2
     intro ω hd he
     by_cases hvA : v ∈ A
     · simpa [E, hvA] using he
-    simp only [E, if_neg hvA] at he
+    simp only [E, ite_eq_right hvA] at he
     have hyv : stoppedValue PF.X ρ ω = some y := hd.2.2.2
     have hvv : stoppedValue PF.X ρ ω = some v := he.1.2.2.2
     exact hvA (Option.some_inj.1 (hvv.symm.trans hyv) ▸ hy)
@@ -226,7 +226,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
         exact ⟨hKω, hhold', hvstop⟩
       · right
         refine Set.mem_iUnion.2 ⟨v, ?_⟩
-        simp only [E, if_neg hvA]
+        simp only [E, ite_eq_right hvA]
         refine ⟨⟨hKω, hhold', hvstop⟩, ?_⟩
         have hTne : hitAfter PF.X (some '' (A : Set V)) ρ ω ≠ ⊤ := by
           rwa [← hstart]
@@ -270,7 +270,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
       · obtain ⟨v, hev⟩ := Set.mem_iUnion.1 he
         by_cases hvA : v ∈ A
         · simpa [E, hvA] using hev
-        simp only [E, if_neg hvA] at hev
+        simp only [E, ite_eq_right hvA] at hev
         have hstop : ω ∈ stopEvent PF.X τ x := hev.1.1.2
         have hexit := exit_eq hstop
         have hvstop : ω ∈ stopEvent PF.X ρ v := hev.1.2.2
@@ -311,7 +311,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
         ENNReal.ofReal (G.jumpTerm hG A x y v) := by
     by_cases hv : v ∈ A
     · simp [hv, ConductanceGraph.jumpTerm]
-    · rw [if_neg hv, ConductanceGraph.jumpTerm, if_neg hv,
+    · rw [ite_eq_right hv, ConductanceGraph.jumpTerm, ite_eq_right hv,
         ← ENNReal.ofReal_mul (div_nonneg (G.c_nonneg x v) (G.pi_nonneg x))]
   simp_rw [hjump]
   rw [ENNReal.tsum_mul_left]

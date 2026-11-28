@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianScaling at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianScaling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianLawUniqueness
 
 /-! Positive parabolic scaling preserves the actual continuous Euclidean
@@ -34,11 +34,11 @@ independence of the whole coordinate processes. -/
 theorem standardBrownianLaw_scale {d : ℕ} {μ : Measure (BrownianPath d)}
     (hμ : IsStandardBrownianLaw μ) {r : ℝ≥0} (hr : 0 < r) :
     IsStandardBrownianLaw (μ.map (scaledBrownianPath r)) := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hprob : IsProbabilityMeasure (μ.map (scaledBrownianPath r)) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_scaledBrownianPath r).aemeasurable).mpr
       inferInstance
-  letI := hprob
+  let := hprob
   refine ⟨hprob, fun i => ?_, ?_⟩
   · have hcoord : IsBrownianReal
         (fun t (ω : BrownianPath d) => (r : ℝ)⁻¹ * ω (r ^ 2 * t) i) μ := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcL4 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DZZ.S3ConcL4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcL3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcK
@@ -138,7 +138,7 @@ theorem dzzConcApprox1_ofEv {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     have := mul_le_mul_of_nonneg_left hp (by positivity : (0 : ℝ) ≤ 2 * M)
     linarith
   refine prob_compl_le (fun ω hω => ?_) (h.trans (hp.trans hq))
-  simp only [mem_compl_iff, mem_setOf_eq, not_le] at hω ⊢
+  simp only [mem_compl_iff, Set.mem_ofPred_eq, not_le] at hω ⊢
   linarith
 
 /-- `dzzConcApprox2_of` (S3ConcE) with `DZZCrudeMomentsEv` (copied proof). -/
@@ -245,7 +245,7 @@ theorem dzzConcApprox2_ofEv {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
         _ ≤ 2 := by linarith
     linarith
   refine prob_compl_le (fun ω hω => ?_) (h.trans hp)
-  simp only [mem_compl_iff, mem_setOf_eq, not_le] at hω ⊢
+  simp only [mem_compl_iff, Set.mem_ofPred_eq, not_le] at hω ⊢
   linarith
 
 /-- **`DZZConcApprox`** from `DZZDistLip1`, `DZZDistLip2` and the small-`δ` crude moments

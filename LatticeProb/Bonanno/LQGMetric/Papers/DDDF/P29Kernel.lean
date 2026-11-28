@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.P29Kernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.P29Kernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareCK2
 
 set_option autoImplicit false
@@ -44,7 +44,7 @@ lemma le_norm_of_not_mem_sqOpen {a L d : ℝ} {y' y : ℂ} (hy' : y' ∉ sqOpen 
   have hre : |(y' - y).re| ≤ ‖y' - y‖ := Complex.abs_re_le_norm _
   have him : |(y' - y).im| ≤ ‖y' - y‖ := Complex.abs_im_le_norm _
   simp only [Complex.sub_re, Complex.sub_im] at hre him
-  simp only [sqOpen, mem_setOf_eq, not_and_or, not_lt] at hy'
+  simp only [sqOpen, mem_ofPred_eq, not_and_or, not_lt] at hy'
   rcases hy' with h | h | h | h
   · have := neg_abs_le (y'.re - y.re); linarith [hyre.1]
   · have := le_abs_self (y'.re - y.re); linarith [hyre.2]

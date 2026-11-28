@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent4Dy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent4Dy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.LGDBasic
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -47,7 +47,7 @@ def dyScale (δ : ℝ) : ℕ :=
 lemma dyScale_spec {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     (2 : ℝ) ^ dyScale δ ≤ δ⁻¹ ∧ δ⁻¹ < 2 ^ (dyScale δ + 1) := by
   unfold dyScale
-  rw [dif_pos ⟨hδ, hδ1⟩]
+  rw [dite_eq_left ⟨hδ, hδ1⟩]
   exact (exists_dyadic_scale hδ hδ1).choose_spec
 
 lemma tendsto_dyScale : Tendsto dyScale (𝓝[>] 0) atTop := by
@@ -86,7 +86,7 @@ theorem tendsto_lgdRatio_iff_dyadic {g : ℝ → ℕ∞}
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [Ioo_mem_nhdsGT hδ₀] with δ hδ
     exact (hz δ hδ.1 hδ.2.le).symm
-  push_neg at hT
+  push Not at hT
   set H : ℝ → ℝ := fun δ => Real.log (g δ).toNat
   have hH : ∀ δ δ', 0 < δ → δ ≤ δ' → H δ' ≤ H δ := by
     intro δ δ' hδ hle

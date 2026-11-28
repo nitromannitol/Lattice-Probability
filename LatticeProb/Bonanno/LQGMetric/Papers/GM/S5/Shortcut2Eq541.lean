@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2Eq541 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2Eq541 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2UV
 
 /-!
@@ -35,7 +35,7 @@ open Blueprint MetricGeometry
 lemma le_of_sphere_out_m2m2 {D : ContMetric} (hlen : D.IsLength) {u : ℂ} {R m : ℝ} (hR : 0 < R)
     (hsph : ∀ q ∈ sphere u R, m ≤ D.1 (u, q)) {w : ℂ} (hw : R ≤ ‖w - u‖) : m ≤ D.1 (u, w) := by
   by_contra h
-  push_neg at h
+  push Not at h
   obtain ⟨q, hq, hq'⟩ := DFGPS.P43.exists_sphere_lt' (z₀ := u) hlen hw
     (show ‖u - u‖ ≤ R by simpa using hR.le) h
   exact absurd (hsph q hq) (not_le.2 hq')
@@ -48,7 +48,7 @@ lemma weyl_ge_of_sphere_m2m2' {D D' : ContMetric} {ξ : ℝ} {f : C(ℂ, ℝ)}
     (hsph : ∀ q ∈ sphere u R, m ≤ D.1 (u, q)) (hm : m ≤ D.1 (u, v)) :
     Real.exp a * m ≤ D'.1 (u, v) := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hV : IsOpen (ball u R) := isOpen_ball
   have hD0 : 0 ≤ D'.1 (u, v) := nonneg_m2m D' u v
   have hm0 : 0 < m := by

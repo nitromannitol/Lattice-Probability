@@ -124,7 +124,7 @@ theorem sum_roundLow_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderBot P] (a
       ⌊(D : ℝ) * a y⌋₊ := (by
     apply Finset.sum_congr rfl
     intro y hy
-    simp only [roundLow, if_neg (Finset.ne_of_mem_erase hy)])
+    simp only [roundLow, ite_eq_right (Finset.ne_of_mem_erase hy)])
   rw [← Finset.add_sum_erase (Finset.univ : Finset P) (fun y => roundLow a D y)
       (Finset.mem_univ (⊥ : P))]
   rw [h1, h2]
@@ -137,10 +137,10 @@ theorem sum_roundHigh_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderTop P] (
   have hsplit := Finset.add_sum_erase (s := (Finset.univ : Finset P)) (f := roundHigh b D)
     (a := ⊤) (Finset.mem_univ _)
   have htop : roundHigh b D (⊤ : P) = D - ∑ x ∈ (Finset.univ.erase (⊤ : P)), ⌊(D : ℝ) * b x⌋₊ :=
-    if_pos rfl
+    ite_eq_left rfl
   have hoff : ∀ x ∈ (Finset.univ.erase (⊤ : P)),
       roundHigh b D x = ⌊(D : ℝ) * b x⌋₊ :=
-    fun x hx => if_neg (Finset.ne_of_mem_erase hx)
+    fun x hx => ite_eq_right (Finset.ne_of_mem_erase hx)
   have hsum_off : ∑ x ∈ (Finset.univ.erase (⊤ : P)), roundHigh b D x
       = ∑ x ∈ (Finset.univ.erase (⊤ : P)), ⌊(D : ℝ) * b x⌋₊ :=
     Finset.sum_congr rfl hoff
@@ -181,7 +181,7 @@ theorem sum_roundLow_le_mul_sum_of_isUpperSet {P : Type*} [Fintype P] [PartialOr
         have hsum : ∑ y ∈ U, roundLow a D y = ∑ y ∈ U, ⌊(D:ℝ) * a y⌋₊ :=
           Finset.sum_congr rfl
             (fun y hy => by
-              simp only [roundLow, if_neg (show ¬(y = ⊥) from fun h => hbot (h ▸ hy))])
+              simp only [roundLow, ite_eq_right (show ¬(y = ⊥) from fun h => hbot (h ▸ hy))])
         rw [hsum]
         exact (sum_floor_mul_bounds a ha D U).1)
 
@@ -198,7 +198,7 @@ theorem mul_sum_le_sum_roundHigh_of_isUpperSet {P : Type*} [Fintype P] [PartialO
     have hcompl : ∀ x : P, x ∉ U → roundHigh b D x = ⌊(D : ℝ) * b x⌋₊ := by
       intro x hxU
       have hxne : x ≠ ⊤ := fun h => hxU (h.symm ▸ htop)
-      rw [roundHigh, if_neg hxne]
+      rw [roundHigh, ite_eq_right hxne]
     have hCeq : (∑ x ∈ Uᶜ, roundHigh b D x) = ∑ x ∈ Uᶜ, ⌊(D : ℝ) * b x⌋₊ := by
       exact Finset.sum_congr rfl (fun x hx => hcompl x (Finset.mem_compl.mp hx))
     have hC : ((∑ x ∈ Uᶜ, roundHigh b D x : ℕ) : ℝ) ≤ (D : ℝ) * ∑ x ∈ Uᶜ, b x := by
@@ -235,10 +235,10 @@ theorem abs_sum_roundLow_and_roundHigh_sub_mul_sum_le_card {P : Type*} [Fintype 
       |((∑ z ∈ E, roundHigh a D z : ℕ) : ℝ) - D * ∑ z ∈ E, a z| ≤ Fintype.card P := by
   constructor
   · exact abs_sum_round_sub_mul_sum_le_card a ha ha1 D (roundLow a D) (sum_roundLow_eq a ha ha1 D) ⊥
-      (fun z hz => by simp only [roundLow]; exact if_neg hz) E
+      (fun z hz => by simp only [roundLow]; exact ite_eq_right hz) E
   · exact abs_sum_round_sub_mul_sum_le_card a ha ha1 D (roundHigh a D)
       (sum_roundHigh_eq a ha ha1 D) ⊤
-      (fun z hz => by simp only [roundHigh]; exact if_neg hz) E
+      (fun z hz => by simp only [roundHigh]; exact ite_eq_right hz) E
 
 end StrassenAux
 

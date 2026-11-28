@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.UniformIntegrability at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.UniformIntegrability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPArea
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.BallMoment
@@ -178,7 +178,7 @@ lemma ball_one_subset_diskSquareCorners :
       ⟨Finset.mem_range.2 ha, Finset.mem_range.2 hb⟩, rfl⟩
   · have hr0 : QuantumZipper.radius 0 = 1 := by simp [QuantumZipper.radius]
     rw [sqQ, hr0, inv_one]
-    simp only [Set.mem_setOf_eq, one_smul]
+    simp only [Set.mem_ofPred_eq, one_smul]
     change z - ⟨(a : ℝ) - 1, (b : ℝ) - 1⟩ ∈ cell0
     constructor
     · dsimp [a]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareGreen5 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatKernelSquareGreen5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen4
 
@@ -63,11 +63,11 @@ theorem integral_sinMode_mul_sinMode {a L : ℝ} (hL : 0 < L) {j k : ℕ} (hk : 
     (integrableOn_Ioo_of_continuous (by fun_prop)), integral_Ioo_cos_int hL,
     integral_Ioo_cos_int hL]
   have hjk : ((j : ℤ) + k : ℤ) ≠ 0 := by omega
-  rw [if_neg hjk]
+  rw [ite_eq_right hjk]
   by_cases h : j = k
   · subst h; simp
   · have : ((j : ℤ) - k : ℤ) ≠ 0 := by omega
-    rw [if_neg this, if_neg h]; simp
+    rw [ite_eq_right this, ite_eq_right h]; simp
 
 /-- the cosine modes `cos(πk(u−a)/L)` -/
 def cosMode (a L : ℝ) (k : ℕ) (u : ℝ) : ℝ := Real.cos (π * k * (u - a) / L)
@@ -89,11 +89,11 @@ theorem integral_cosMode_mul_cosMode {a L : ℝ} (hL : 0 < L) {j k : ℕ} (hk : 
     (integrableOn_Ioo_of_continuous (by fun_prop)), integral_Ioo_cos_int hL,
     integral_Ioo_cos_int hL]
   have hjk : ((j : ℤ) + k : ℤ) ≠ 0 := by omega
-  rw [if_neg hjk]
+  rw [ite_eq_right hjk]
   by_cases h : j = k
   · subst h; simp
   · have : ((j : ℤ) - k : ℤ) ≠ 0 := by omega
-    rw [if_neg this, if_neg h]; simp
+    rw [ite_eq_right this, ite_eq_right h]; simp
 
 /-- **Orthogonality of the square modes** on `(a,a+L)²` (`j, k, j', k' ≥ 1`). -/
 theorem integral_sqOpen_sqMode_mul {a L : ℝ} (hL : 0 < L) {p q : ℕ × ℕ} (hq1 : q.1 ≠ 0)

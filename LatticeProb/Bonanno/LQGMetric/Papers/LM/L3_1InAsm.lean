@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1InAsm at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1InAsm at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1InScale
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1InQ
 import LatticeProb.Bonanno.LQGMetric.Papers.MQ.Lem41
@@ -112,12 +112,12 @@ theorem lmAnnulusIterInputQ_of (hMQ : MQLem4_1Gen) {s₁ s₂ : ℝ} (hs₂0 : 0
   let cM : ℝ → ℝ := fun M => if hM : 0 < M then
     Classical.choose (GM.exists_MQSpec hMQ hs₂0 hρ₁₂ hρ₂1 hM) else 1
   have hcM : ∀ M, 0 < M → 0 < cM M ∧ GM.MQSpec s₂ ((1 + s₂) / 2) M (cM M) := fun M hM => by
-    simp only [cM, dif_pos hM]
+    simp only [cM, dite_eq_left hM]
     exact Classical.choose_spec (GM.exists_MQSpec hMQ hs₂0 hρ₁₂ hρ₂1 hM)
   have hcM0 : ∀ M, 0 < cM M := fun M => by
     by_cases hM : 0 < M
     · exact (hcM M hM).1
-    · simp only [cM, dif_neg hM]; exact one_pos
+    · simp only [cM, dite_eq_right hM]; exact one_pos
   let M₁ : ℝ → ℝ := fun p => if hp : 0 < p then
     Classical.choose (prob_lmGood_compl_le hs₂0 hs₂ (ε := p / 12) (by positivity)) else 1
   have hM₁ : ∀ p, 0 < p → 0 < M₁ p ∧ ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
@@ -125,7 +125,7 @@ theorem lmAnnulusIterInputQ_of (hMQ : MQLem4_1Gen) {s₁ s₂ : ℝ} (hs₂0 : 0
       ∀ hh0 hz G : Ω → DistC, IsLMRep P h r hh0 hz G →
       P (lmGood (lmδ s₂) (lmδ_nonneg s₂) lmSd ((1 + s₂) / 2) (M₁ p) h G r)ᶜ ≤
         ENNReal.ofReal (3 * (p / 12)) := fun p hp => by
-    simp only [M₁, dif_pos hp]
+    simp only [M₁, dite_eq_left hp]
     exact Classical.choose_spec (prob_lmGood_compl_le hs₂0 hs₂ (ε := p / 12) (by positivity))
   refine ⟨fun M => 2 * cM M ^ 3, M₁, M₀, c₀, fun M => by have := hcM0 M; positivity, hc₀, ?_⟩
   intro Ω _ P _ h hh r hr0 hrA hrs

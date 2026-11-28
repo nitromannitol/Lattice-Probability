@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexPotentialDynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexPotentialDynkin at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexResolventExcessive
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupAlphaLaplace
@@ -192,7 +192,7 @@ theorem integrableOn_spectralSemigroup_occupationGenerator
       _ ≤ 1 := by linarith [he.1]
   have hfin : HasFiniteIntegral (fun _ : ℝ ↦ (1 : ℝ))
       (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) := by
-    letI : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) :=
+    let : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) :=
       Real.isFiniteMeasure_restrict_Ioc 0 (t : ℝ)
     exact hasFiniteIntegral_const 1
   have hi := integrableOn_cfc measurableSet_Ioc f (fun _ : ℝ ↦ (1 : ℝ))
@@ -252,7 +252,7 @@ theorem spectralSemigroup_occupationResolvent_dynkin
       _ ≤ 1 := by linarith [he.1]
   have hfin : HasFiniteIntegral (fun _ : ℝ ↦ (1 : ℝ))
       (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) := by
-    letI : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) :=
+    let : IsFiniteMeasure (volume.restrict (Ioc (0 : ℝ) (t : ℝ))) :=
       Real.isFiniteMeasure_restrict_Ioc 0 (t : ℝ)
     exact hasFiniteIntegral_const 1
   have hi := cfc_setIntegral (μ := volume) measurableSet_Ioc f

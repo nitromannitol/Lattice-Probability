@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DiffusiveModulusTranslation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.DiffusiveModulusTranslation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.TwoClockScalingLimitReduction
 
 /-!
@@ -66,7 +66,7 @@ theorem isOpen_halfLineModulusFailure (m : ℕ) (c d : ℝ) :
     IsOpen (halfLineModulusFailure (E := E) m c d) := by
   rw [isOpen_iff_forall_mem_open]
   intro f hf
-  simp only [halfLineModulusFailure, Set.mem_setOf_eq] at hf
+  simp only [halfLineModulusFailure, Set.mem_ofPred_eq] at hf
   obtain ⟨s, hs, t, ht, hst, hlt⟩ := hf
   refine ⟨{g : C(ℝ≥0, E) | c < dist (g s) (g t)}, ?_, ?_, hlt⟩
   · intro g hg
@@ -108,7 +108,7 @@ theorem scaledBrownianPath_preimage_halfLineModulusFailure_subset
     push_cast
     rw [← mul_sub, abs_mul, abs_of_nonneg hsqnn]
   intro f hf
-  simp only [Set.mem_preimage, halfLineModulusFailure, Set.mem_setOf_eq] at hf
+  simp only [Set.mem_preimage, halfLineModulusFailure, Set.mem_ofPred_eq] at hf
   obtain ⟨s, hs, t, ht, hst, hlt⟩ := hf
   rw [StatementIngredients.scaledBrownianPath_inv_apply ε hε f s,
     StatementIngredients.scaledBrownianPath_inv_apply ε hε f t, dist_smul₀,

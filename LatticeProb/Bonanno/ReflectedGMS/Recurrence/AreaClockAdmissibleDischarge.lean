@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.AreaClockAdmissibleDischarge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.AreaClockAdmissibleDischarge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockFastSpeedOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy
 
@@ -81,7 +81,7 @@ theorem environmentAreaClockGeometry_of_logCutoff (e : Env)
               {v : Vertex e.val | Hits (decode e) (Metric.closedBall (0 : Plane) R) v}
             ≤ ENNReal.ofReal (C * R ^ 2))) :
     EnvironmentAreaClockGeometry e := by
-  letI := nontrivial_vertex e
+  let := nontrivial_vertex e
   obtain ⟨zrep, hzrep⟩ := exists_cellRepresentatives (decode e)
   refine ⟨zrep, hzrep, hD, fun o => ?_⟩
   obtain ⟨r₀, C, hr₀, hC, ho, hdiam, hW⟩ := hlog zrep o

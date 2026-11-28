@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnPairProcessLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetReturnPairProcessLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnRecursion
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
 
@@ -46,7 +46,7 @@ theorem chainLaw_compProd_holdingKernel_pairRect
       holdingKernel w y (Set.pi (↑(Finset.range m)) B) =
         ∏ i ∈ Finset.range m, expMeasure (w (g i)) (B i) := by
     intro y hy
-    haveI : ∀ i : ℕ, IsProbabilityMeasure (expMeasure (w (y i))) :=
+    have : ∀ i : ℕ, IsProbabilityMeasure (expMeasure (w (y i))) :=
       fun i => isProbabilityMeasure_expMeasure (hw (y i))
     rw [holdingKernel_apply hw y, Measure.infinitePi_pi _ fun j _ => hB j]
     refine Finset.prod_congr rfl fun i hi => ?_
@@ -280,7 +280,7 @@ theorem map_targetReturnPair (h : IsReflectedWalk G w hmin PF)
   classical
   let μ := (PF.P x).map (targetReturnPair PF.X A x)
   have hpairm := aemeasurable_targetReturnPair h hG hA hx
-  haveI : IsFiniteMeasure μ := by
+  have : IsFiniteMeasure μ := by
     constructor
     rw [Measure.map_apply_of_aemeasurable hpairm MeasurableSet.univ, Set.preimage_univ]
     exact measure_lt_top _ _

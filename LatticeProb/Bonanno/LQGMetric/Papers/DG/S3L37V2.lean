@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L37V2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L37V2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L37V1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2HatTail
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiSupTail
@@ -92,7 +92,7 @@ theorem dgLem37V_l37W {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {W : WNS
     by_contra hc'
     simp only [mem_union, not_or] at hc'
     obtain ⟨⟨hN', hA'⟩, hB'⟩ := hc'
-    simp only [N, A, B, mem_setOf_eq, not_not, not_le] at hN' hA' hB'
+    simp only [N, A, B, Set.mem_ofPred_eq, not_not, not_le] at hN' hA' hB'
     refine hω fun y hy => ?_
     have h1 := hA' y hy
     have h2 := l37_abs_le_iSup (f := fun v => DDDF.phiVer W P 1 3 v ω) (hB.cont ω) (hS y hy)
@@ -163,7 +163,7 @@ lemma l37_hyp_of {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace 
     (min_le_right _ _).trans_lt (by norm_num)⟩ 1 one_pos
   refine ⟨1, K, min δ₀ 1, one_pos, lt_min hδ₀ one_pos, fun δ hδ => ?_⟩
   refine le_trans (measure_mono fun ω hω => ?_) (e δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩)
-  simp only [mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   refine fun hall => hω fun y hy => ?_
   have hL : 0 ≤ Real.log δ⁻¹ :=
     Real.log_nonneg ((one_le_inv₀ hδ.1).2 (hδ.2.trans_le (min_le_right _ _)).le)
@@ -173,7 +173,7 @@ lemma l37_hyp_of {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace 
 
 lemma p18Half_eq_sqHalf : p18Half = Blueprint.sqHalf := by
   ext z
-  simp only [p18Half, Blueprint.sqHalf, Complex.mem_reProdIm, mem_Icc, mem_setOf_eq]
+  simp only [p18Half, Blueprint.sqHalf, Complex.mem_reProdIm, mem_Icc, Set.mem_ofPred_eq]
   tauto
 
 /-- **DG L3.7 at `𝕍`-scale on `T(𝕊(1/2)) = [1/6,5/6]²`** (the input `h37` of

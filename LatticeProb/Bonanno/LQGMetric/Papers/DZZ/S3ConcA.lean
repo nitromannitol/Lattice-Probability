@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcA at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.SupTailBorell
 
 /-!
@@ -60,7 +60,7 @@ theorem dzz_lemma21_le (c : ℝ) (hc : 0 < c) : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω
   have hmeas : MeasurableSet {x : Fin n → ℝ | lam ≤ infDist x B} :=
     measurableSet_le measurable_const (continuous_infDist_pt B).measurable
   have e := measureReal_preimage_eq hX hmap hmeas
-  simp only [preimage_setOf_eq] at e
+  simp only [preimage_ofPred_eq] at e
   rw [e]
   exact h
 
@@ -92,7 +92,7 @@ theorem gauss_far_le (c : ℝ) (hc : 0 < c) : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω :
   refine (measureReal_mono ?_).trans key
   · intro ω hω
     obtain ⟨hG, hfar⟩ := hω
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     rw [le_infDist hne]
     rintro _ ⟨x', hx', rfl⟩
     obtain ⟨s, hs⟩ := hfar x' hx'

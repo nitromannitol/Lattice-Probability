@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54G1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54G1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61F1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D123
@@ -239,7 +239,7 @@ lemma legWall_eq_legSq {u : ℂ} {l : ℝ} (hl : 0 < l) {j : Fin 4} {L : Set ℂ
     legWall u l L = legSq u l j := by
   have hex : ∃ j, L ⊆ sqSide u l j := ⟨j, hL⟩
   unfold legWall
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   rw [sqSide_unique hl (Classical.choose_spec hex) hL h1 h2 hne]
 
 end DZZ

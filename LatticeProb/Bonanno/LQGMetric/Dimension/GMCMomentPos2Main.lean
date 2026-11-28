@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2Main at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2Main at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2Dec
 
 /-!
@@ -241,7 +241,7 @@ theorem LogCorr.exists_uniform_moment (hZ : LogCorr Z P β c) (hβ : 0 < β) {q 
       have : (n : ℝ) ≤ m := by exact_mod_cast hnm.le
       have := mul_le_mul_of_nonneg_right this (Real.log_pos (by norm_num : (1 : ℝ) < 2)).le
       nlinarith
-    · push_neg at hnm
+    · push Not at hnm
       obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hnm
       obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (hnm.trans hnj)
       have hlk : l ≤ k := by omega

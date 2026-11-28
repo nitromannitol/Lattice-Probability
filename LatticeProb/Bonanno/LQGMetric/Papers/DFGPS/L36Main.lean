@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Main at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36LowerR
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.Nodes
@@ -48,7 +48,7 @@ theorem lem3_6_of_upperOne (hKU : DGThm1_5KU) (hU : Lem3_6UpperOne) : DFGPS.Lem3
   have hδb : δ ∈ Ioo (0:ℝ) δ₂ := ⟨hδ.1, lt_of_lt_of_le hδ.2 (min_le_right _ _)⟩
   refine (measure_mono fun ω hω => ?_).trans ((measure_union_le _ _).trans
     ((add_le_add (H1 δ hδa 𝕣 h𝕣) (H2' δ hδb 𝕣 h𝕣)).trans_eq ?_))
-  · simp only [mem_setOf_eq, not_and_or] at hω
+  · simp only [Set.mem_ofPred_eq, not_and_or] at hω
     exact hω
   · rw [← ENNReal.ofReal_add (by positivity) (by positivity)]; ring_nf
 

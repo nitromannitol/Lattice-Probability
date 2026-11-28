@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowAllT at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowAllT at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2BoundedT
 
@@ -56,7 +56,7 @@ theorem laneA2_low_tails_allT {ξ p : ℝ} (hξ : 0 < ξ)
   refine ⟨C + Real.exp (c * Mn), c, C + Real.exp (cp * Mp), cp,
     by positivity, hc, by positivity, hcp, ?_⟩
   intro Ω _ P W hW m hm B hB T hT v z
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   by_cases hbig : H < T
   · obtain ⟨hl, hu⟩ := ht P W hW m hm B hB T hbig v z
     constructor

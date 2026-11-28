@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.TranslatedMoment at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMCUpper.TranslatedMoment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.Model
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
@@ -60,7 +60,7 @@ theorem lintegral_recentered_ball_eq_origin
     (z : ℂ) {ρ q : ℝ} (hρ : 0 < ρ) :
     ∫⁻ ω, MatedCRTHarmonic.CellScaling.lqgArea γ (recentered X z ω) (ball 0 ρ) ^ q ∂P =
       ∫⁻ ω, MatedCRTHarmonic.CellScaling.lqgArea γ (X ω) (ball 0 ρ) ^ q ∂P := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   set U : Set ℂ := ball 0 ρ
   set F : DistC → ℝ≥0∞ := fun h => MatedCRTHarmonic.ConeScaling.areaOpenFun γ U h ^ q
   have hFm : Measurable F :=
@@ -174,7 +174,7 @@ theorem exists_uniform_translated_ball_moment
       ∫⁻ ω, MatedCRTHarmonic.CellScaling.lqgArea γ (X ω) (ball z ρ) ^ q ∂P ≤
         C * ENNReal.ofReal
           (ρ ^ (q * (2 + γ ^ 2 / 2) - p * q * γ ^ 2 / 2)) := by
-  letI : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure
   have hp0 : 0 < p := lt_trans hq hqp
   have hpq : 0 < p - q := sub_pos.mpr hqp
   set a : ℝ := p / (p - q)

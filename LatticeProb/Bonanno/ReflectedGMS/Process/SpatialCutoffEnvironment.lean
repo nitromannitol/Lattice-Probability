@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.SpatialCutoffEnvironment at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.SpatialCutoffEnvironment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionEnvironment
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpatialCutoffFromLocalMass
 
@@ -86,7 +86,7 @@ theorem ae_hasSpatialCutoffs_of_isHarmonicCoordinate (ν : Measure Env)
   filter_upwards [AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax,
     hΦ.2.2.2.2.1] with e hlog hΦe
   intro hnt D hG _
-  letI := hnt
+  let := hnt
   obtain ⟨r₀, C, hr₀, hC, ho, hD, hW⟩ := hlog (lexMinField.at e) (Classical.arbitrary _)
   obtain ⟨hwpos, hdom, hm, hmsum⟩ := summableFastRate_spec e D hG
   have hm' : ∀ v, 0 < fastSpeed e D hG v := hm

@@ -9,7 +9,7 @@ import LatticeProb.LinearAlgebra.Matrix.CauchyBinet
 import LatticeProb.Prob.Determinantal.InclusionNormalization
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 
 
@@ -29,7 +29,7 @@ theorem det_principal_gram_eq_zero_of_card_gt {k : ℕ}
       (fun a : A => (a : E)) = W * W.transpose := by
     ext i j
     rfl
-  letI : IsEmpty {S : Finset (Fin k) // S.card = Fintype.card A} := ⟨by
+  let : IsEmpty {S : Finset (Fin k) // S.card = Fintype.card A} := ⟨by
     intro S
     have hle := Finset.card_le_univ S.val
     rw [Fintype.card_fin, S.property, Fintype.card_coe] at hle

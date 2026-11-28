@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowSlotShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowSlotShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowSlotKernel
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AreaClockCodingShift
 
@@ -94,7 +94,7 @@ theorem codedTwoSidedLaw_labelLaw {e : Env} (he : e ∈ G) :
     (Filter.eventually_all_finset J).2 fun q _ =>
       ae_build_fixed (hwalk e he) v (ae_mem_goodSet_live hwalk hext hlive) (τ q)
   filter_upwards [hall] with ω hω
-  simp only [codedCyl, mem_preimage, mem_setOf_eq, eq_iff_iff]
+  simp only [codedCyl, mem_preimage, Set.mem_ofPred_eq, eq_iff_iff]
   refine forall₂_congr fun q hq => ?_
   obtain ⟨w, hs, hl, -⟩ := hω q hq
   have htw : twoSidedReal (areaFamily e) ω (τ q) = some w := hs

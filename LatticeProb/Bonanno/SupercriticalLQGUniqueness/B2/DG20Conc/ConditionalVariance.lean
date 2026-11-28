@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.CoarseGaussian
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L24
@@ -60,7 +60,7 @@ theorem psi_condVar_le (hW : IsWhiteNoise P W) (Q : PsiParams)
   let Y : Ω → T20B.dyD → ℝ :=
     fun ω => T20B.restrD (fun x => psiMN Q W P 0 K x ω)
   let f : (T20B.dyD → ℝ) × (T20B.dyD → ℝ) → ℝ := crossPair ξ
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hK := isPsiVersion_psiMN (Q := Q) hW hKn
   have h0K := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le K)
   have hXm : Measurable X :=
@@ -129,7 +129,7 @@ theorem psi_condExp_eq_coarse_integral (hW : IsWhiteNoise P W) (Q : PsiParams)
   let Y : Ω → T20B.dyD → ℝ :=
     fun ω => T20B.restrD (fun x => psiMN Q W P 0 K x ω)
   let f : (T20B.dyD → ℝ) × (T20B.dyD → ℝ) → ℝ := crossPair ξ
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hK := isPsiVersion_psiMN (Q := Q) hW hKn
   have h0K := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le K)
   have hXm : Measurable X :=

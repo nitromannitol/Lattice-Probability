@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GatedApproximantMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GatedApproximantMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.GoodEnvironmentSet
 
@@ -82,7 +82,7 @@ theorem sublinearEvent_eq_iInter :
             ≤ ENNReal.ofReal ((ε.1 : ℝ) * (q.1 : ℝ))} := by
   refine Set.ext fun e => ?_
   rw [mem_sublinearEvent_iff, sublinearDiameterDecay_iff_rat (decode e)]
-  simp only [Set.mem_iInter, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter, Set.mem_iUnion, Set.mem_ofPred_eq]
 
 /-- **The good event `SublinearEvent` of the harmonic-coordinate construction is
 measurable.**  This is the first of the two halves of the input `hmeas`. -/
@@ -133,7 +133,7 @@ theorem eq_phi_of_isBlockInterpolantSelection {m : ℕ} {Θ : MarkedEnvironment 
     exact congrFun heq v
   · have hphi : phi (decode ω.1) ω.2 m = cellCentroid (decode ω.1) := by
       unfold phi
-      rw [dif_neg hex]
+      rw [dite_eq_right hex]
     rw [hΘ.centroid ω hG hex v, hphi]
 
 /-- **The measurability input `hmeas` of the harmonic-coordinate assembly, from any
@@ -155,13 +155,13 @@ theorem measurable_gatedApproximant_of_eq_phi {Θ : ℕ → MarkedEnvironment �
       by_cases hn : (ω.1.val.1 n).isSome
       · have hv : approximationAtLabel m ω n = phi (decode ω.1) ω.2 m ⟨n, hn⟩ :=
           approximationAtLabel_vertex m ω ⟨n, hn⟩
-        rw [if_pos ⟨hG, hn⟩, hv]
+        rw [ite_eq_left ⟨hG, hn⟩, hv]
         exact (hΘ m ω hG ⟨n, hn⟩).symm
       · have h0 : approximationAtLabel m ω n = 0 := by
           unfold approximationAtLabel
-          rw [dif_neg hn]
-        rw [if_neg fun h => hn h.2, h0]
-    · rw [gatedApproximant_of_notMem m hG n, if_neg fun h => hG h.1]
+          rw [dite_eq_right hn]
+        rw [ite_eq_right fun h => hn h.2, h0]
+    · rw [gatedApproximant_of_notMem m hG n, ite_eq_right fun h => hG h.1]
   rw [hEq]
   refine Measurable.ite ?_ (hmeasΘ m n) measurable_const
   exact (measurable_fst measurableSet_sublinearEvent).inter

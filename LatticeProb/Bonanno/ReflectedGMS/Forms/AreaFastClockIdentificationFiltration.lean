@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationFiltration at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationFiltration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationPath
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedAdaptedness
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BoundedStopping
@@ -129,7 +129,7 @@ theorem measurableSet_stopped_of_forall {f : Filtration ℝ≥0 m} {τ : Ω → 
   refine ⟨?_, hs⟩
   have heq : s = ⋃ n : ℕ, (s ∩ {ω | τ ω ≤ ((n : ℝ≥0) : WithTop ℝ≥0)}) := by
     ext ω
-    simp only [mem_iUnion, mem_inter_iff, mem_setOf_eq]
+    simp only [mem_iUnion, mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hω
       obtain ⟨n, hn⟩ := exists_nat_ge ((τ ω).untop (hfin ω))
@@ -179,7 +179,7 @@ theorem measurableSet_stopped_of_forall_gt {f : Filtration ℝ≥0 m}
       ⋂ k : ℕ, ⋃ n : ℕ, (B ∩ {ω | h (t + 1 / ((n : ℝ≥0) + 1)) ω ≤
         ((v + (j - v) * (1 / ((k : ℝ≥0) + 1)) : ℝ≥0) : WithTop ℝ≥0)}) := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, mem_iInter, mem_iUnion, hg, WithTop.coe_le_coe]
+    simp only [mem_inter_iff, Set.mem_ofPred_eq, mem_iInter, mem_iUnion, hg, WithTop.coe_le_coe]
     constructor
     · rintro ⟨hωB, hle⟩ k
       obtain ⟨n, hn⟩ := (((hcont ω).tendsto t).comp hulim).eventually_lt_const
@@ -281,12 +281,12 @@ noncomputable def fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : Process
 theorem fastClockNN_of_good {ω : PF.Ω} (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     fastClockNN F m PF t ω = inverseAreaClock F m PF ω t := by
   unfold fastClockNN
-  exact if_pos hω
+  exact ite_eq_left hω
 
 theorem fastClockNN_of_not_good {ω : PF.Ω} (hω : ¬ ClockGood F m PF ω) (t : ℝ≥0) :
     fastClockNN F m PF t ω = t := by
   unfold fastClockNN
-  exact if_neg hω
+  exact ite_eq_right hω
 
 theorem fastClock_eq_coe_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (t : ℝ≥0) (ω : PF.Ω) :

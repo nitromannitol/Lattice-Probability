@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.HoldingDataFlowSpace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.HoldingDataFlowSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.HoldingIntervalsSubmacroscopic
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SupTypeBlockSystem
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTemporalTransport
@@ -226,7 +226,7 @@ def nonvertexSet (ω : FlowSpace) : Set ℝ := {s : ℝ | flowHold ω s = 0}
 theorem nonvertexSet_reRootFlow (r : ℝ) (ω : FlowSpace) :
     nonvertexSet (reRootFlow r ω) = (fun s : ℝ => s + r) ⁻¹' nonvertexSet ω := by
   ext s
-  simp only [nonvertexSet, Set.mem_setOf_eq, Set.mem_preimage, flowHold_shift]
+  simp only [nonvertexSet, Set.mem_ofPred_eq, Set.mem_preimage, flowHold_shift]
 
 theorem volume_nonvertexSet_reRootFlow (r : ℝ) (ω : FlowSpace) :
     volume (nonvertexSet (reRootFlow r ω)) = volume (nonvertexSet ω) := by
@@ -237,7 +237,7 @@ theorem nonvertexSet_reScale {C : ℝ} (hC : 0 < C) (ω : FlowSpace) :
     nonvertexSet (reScale C ω) = (fun s : ℝ => (C ^ 2)⁻¹ * s) ⁻¹' nonvertexSet ω := by
   have hC2 : 0 < C ^ 2 := pow_pos hC 2
   ext s
-  simp only [nonvertexSet, Set.mem_setOf_eq, Set.mem_preimage]
+  simp only [nonvertexSet, Set.mem_ofPred_eq, Set.mem_preimage]
   have h := flowHold_scale hC ω ((C ^ 2)⁻¹ * s)
   rw [mul_inv_cancel_left₀ hC2.ne'] at h
   rw [h, mul_eq_zero]
@@ -269,7 +269,7 @@ def holdGate : Set FlowSpace :=
 theorem mem_holdGate_iff (ω : FlowSpace) :
     ω ∈ holdGate ↔ ω.1 ∈ similarityClosedGate ∧ WindowGood (Wsup ω)
       ∧ volume (nonvertexSet ω) = 0 := by
-  simp only [holdGate, Set.mem_inter_iff, Set.mem_setOf_eq, mem_flowGate_iff, and_assoc]
+  simp only [holdGate, Set.mem_inter_iff, Set.mem_ofPred_eq, mem_flowGate_iff, and_assoc]
 
 /-- **Exact invariance of the gate under the re-rooting flow.** -/
 theorem reRootFlow_mem_holdGate_iff (r : ℝ) (ω : FlowSpace) :
@@ -313,7 +313,7 @@ theorem measurableSet_windowGood : MeasurableSet {ω : FlowSpace | WindowGood (W
   have h1 : MeasurableSet {ω : FlowSpace | ∀ n : ℕ, Wsup ω n < ∞} := by
     have hEq : {ω : FlowSpace | ∀ n : ℕ, Wsup ω n < ∞} = ⋂ n : ℕ, {ω | Wsup ω n < ∞} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iInter]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter]
     rw [hEq]
     exact MeasurableSet.iInter fun n => measurableSet_lt (measurable_Wsup n) measurable_const
   have h2 : MeasurableSet {ω : FlowSpace | ∀ ε : ℚ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
@@ -323,7 +323,7 @@ theorem measurableSet_windowGood : MeasurableSet {ω : FlowSpace | WindowGood (W
         = ⋂ ε : ℚ, ⋂ _ : 0 < ε, ⋃ N : ℕ, ⋂ n : ℕ, ⋂ _ : N ≤ n,
           {ω | Wsup ω n ≤ ENNReal.ofReal (ε * n)} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_iUnion]
+      simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_iUnion]
     rw [hEq]
     exact MeasurableSet.iInter fun ε => MeasurableSet.iInter fun _ => MeasurableSet.iUnion fun N =>
       MeasurableSet.iInter fun n => MeasurableSet.iInter fun _ =>
@@ -332,7 +332,7 @@ theorem measurableSet_windowGood : MeasurableSet {ω : FlowSpace | WindowGood (W
       = {ω : FlowSpace | ∀ n : ℕ, Wsup ω n < ∞} ∩ {ω : FlowSpace | ∀ ε : ℚ, 0 < ε → ∃ N : ℕ,
           ∀ n : ℕ, N ≤ n → Wsup ω n ≤ ENNReal.ofReal (ε * n)} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, WindowGood]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, WindowGood]
   rw [hEq]
   exact h1.inter h2
 
@@ -366,7 +366,7 @@ theorem measurableSet_holdGate : MeasurableSet holdGate := by
   have hEq : {ω : FlowSpace | WindowGood (Wsup ω) ∧ volume (nonvertexSet ω) = 0}
       = {ω : FlowSpace | WindowGood (Wsup ω)} ∩ {ω : FlowSpace | volume (nonvertexSet ω) = 0} := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff]
   rw [hEq]
   exact measurableSet_windowGood.inter
     (measurable_volume_nonvertexSet (measurableSet_singleton 0))
@@ -421,7 +421,7 @@ def HoldingLawInputs (Q : Measure FlowSpace) : Prop :=
 
 theorem nonvertexSet_eq (ω : FlowSpace) : nonvertexSet ω = {s : ℝ | ω.2.1.toFun s = ⊤} := by
   ext s
-  simp only [nonvertexSet, Set.mem_setOf_eq, flowHold_eq_zero_iff]
+  simp only [nonvertexSet, Set.mem_ofPred_eq, flowHold_eq_zero_iff]
 
 /-- The countable sublinearity clause from (17.2). -/
 theorem windowGood_of_finite {ω : FlowSpace} (hcount : ∀ K : ℕ, (countedSet K ω).Finite)

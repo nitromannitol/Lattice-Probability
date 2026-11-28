@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412S at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412S at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412jAsm
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate6Main
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412U4
@@ -118,21 +118,21 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
   set E' : ℝ → ℂ → Set DistC := fun r z => if r ∈ Rad then E r z else univ with hE'
   set rr' : ℝ → ℝ → ℕ → ℝ := fun 𝕣 e k => if e ≤ ε₀ then 𝕣 / R * rr R e k else e * 𝕣 with hrr'
   have hrr'R : ∀ k, rr' R ε k = rr R ε k := fun k => by
-    simp only [hrr', if_pos hnε₀]; field_simp
+    simp only [hrr', ite_eq_left hnε₀]; field_simp
   have hrr'I : ∀ 𝕣 > 0, ∀ e ∈ Ioo (0 : ℝ) 1, ∀ k < ⌊μ * Real.logb 8 e⁻¹⌋₊,
       rr' 𝕣 e k ∈ Icc (e ^ (1 + ν) * 𝕣) (e * 𝕣) := by
     intro 𝕣 h𝕣 e he k hk
     by_cases hle : e ≤ ε₀
     · obtain ⟨h1, -⟩ := hRad e ⟨he.1, hle⟩
       obtain ⟨⟨hlo, hhi⟩, -⟩ := h1 k hk
-      simp only [hrr', if_pos hle]
+      simp only [hrr', ite_eq_left hle]
       have hc : 0 < 𝕣 / R := div_pos h𝕣 hR
       constructor
       · calc e ^ (1 + ν) * 𝕣 = 𝕣 / R * (e ^ (1 + ν) * R) := by field_simp
           _ ≤ 𝕣 / R * rr R e k := mul_le_mul_of_nonneg_left hlo hc.le
       · calc 𝕣 / R * rr R e k ≤ 𝕣 / R * (e * R) := mul_le_mul_of_nonneg_left hhi hc.le
           _ = e * 𝕣 := by field_simp
-    · simp only [hrr', if_neg hle]
+    · simp only [hrr', ite_eq_right hle]
       refine ⟨mul_le_mul_of_nonneg_right ?_ h𝕣.le, le_rfl⟩
       calc e ^ (1 + ν) ≤ e ^ (1 : ℝ) :=
             Real.rpow_le_rpow_of_exponent_ge he.1 he.2.le (by linarith)
@@ -144,7 +144,7 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
     show rr' R ε k ∈ Rad ∧ rr' R ε k ∈ Icc (ε ^ (1 + ν) * R) (ε * R)
     rw [hrr'R]
     exact ⟨(hrrI k hk').2, (hrrI k hk').1⟩
-  have hE'eq : ∀ r ∈ Rad, ∀ z, R'.E r z = E r z := fun r hr z => if_pos hr
+  have hE'eq : ∀ r ∈ Rad, ∀ z, R'.E r z = E r z := fun r hr z => ite_eq_left hr
   -- completion (D70) and the far normalization
   have hh₁ := gm_isWholePlaneGFF_completion hh
   obtain ⟨ψ₀, hψ₀, hψ⟩ := gm_exists_farTest (B * R + (4 * lam 3 * ε) ^ (-(2 / (β / 4) + 1)) * R +
@@ -164,7 +164,7 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
     intro 𝕣 h𝕣 e he
     obtain ⟨h1, h2⟩ := hRad e he
     have hc : 0 < 𝕣 / R := div_pos h𝕣 hR
-    have hR'rr : ∀ k, R'.rr 𝕣 e k = 𝕣 / R * rr R e k := fun k => if_pos he.2
+    have hR'rr : ∀ k, R'.rr 𝕣 e k = 𝕣 / R * rr R e k := fun k => ite_eq_left he.2
     refine ⟨fun k hk => ⟨?_, mem_univ _⟩, fun k hk => ?_⟩
     · obtain ⟨⟨hlo, hhi⟩, -⟩ := h1 k hk
       rw [hR'rr]
@@ -182,7 +182,7 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
     intro 𝕣 _ z r _
     by_cases hr : r ∈ Rad
     · rw [hE'eq r hr]; exact hE2 z r hr
-    · have : R'.E r z = univ := if_neg hr
+    · have : R'.E r z = univ := ite_eq_right hr
       rw [this, preimage_univ]
       exact ⟨univ, MeasurableSet.univ, EventuallyEq.rfl⟩
   have hEprob : ∀ 𝕣 > 0, ∀ z, ∀ r ∈ (fun _ : ℝ => (univ : Set ℝ)) 𝕣,
@@ -190,7 +190,7 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
     intro 𝕣 _ z r _
     by_cases hr : r ∈ Rad
     · rw [hE'eq r hr]; exact hEp z r hr
-    · have : R'.E r z = univ := if_neg hr
+    · have : R'.E r z = univ := ite_eq_right hr
       rw [this, preimage_univ, measure_univ]
       exact ENNReal.ofReal_le_one.2 h𝕡.2.le
   have hRegc := HA (min a₀ (ℓ / 4)) ⟨ha0, min_le_left _ _⟩ P.completion h₂ hh₂ H hH R' rfl rfl
@@ -245,7 +245,7 @@ theorem gm_T4_2PairOneS (h31a : LMLem3_1a) (h24e : GMS2_4e) (h318 : DFGPSProp3_1
       (hb.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (le_max_left _ _) hεM))))
     rintro ω ⟨hω1, hω2⟩
     refine ⟨hω1, ?_⟩
-    simp only [mem_setOf_eq] at hω2 ⊢
+    simp only [Set.mem_ofPred_eq] at hω2 ⊢
     refine lt_of_lt_of_le hω2 (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _))
     have t1 := Real.rpow_le_rpow_of_exponent_ge hε0 hn1.le (min_le_left θ (β / 2))
     have t2 : ((2 : ℝ)⁻¹ ^ n) ^ θ = ε ^ θ := rfl

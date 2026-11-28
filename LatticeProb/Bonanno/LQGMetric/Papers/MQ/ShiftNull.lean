@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.MQ.ShiftNull at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.MQ.ShiftNull at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
 import Mathlib.MeasureTheory.Measure.Prod
 
@@ -61,11 +61,11 @@ theorem measure_pair0_eq_zero_of_shift_null [IsProbabilityMeasure P] (hh : IsWho
   rw [Measure.prod_apply hS, lintegral_eq_zero_iff (measurable_measure_prodMk_left hS)] at h0
   have hne : ν ≠ 0 := by
     rw [Ne, Measure.restrict_eq_zero, Real.volume_Icc]; norm_num
-  haveI : (ae ν).NeBot := ae_neBot.2 hne
+  have : (ae ν).NeBot := ae_neBot.2 hne
   obtain ⟨a, ha⟩ := h0.exists
   have ha' : P {ω | pair0 (addFun (h ω) (testCont (a • φ))) ∈ C} = 0 := by
     have : {ω | pair0 (addFun (h ω) (testCont (a • φ))) ∈ C} = Prod.mk a ⁻¹' (Φ ⁻¹' C) := by
-      ext ω; simp only [mem_setOf_eq, mem_preimage, pair0_addFun_smul, Φ, I]
+      ext ω; simp only [mem_ofPred_eq, mem_preimage, pair0_addFun_smul, Φ, I]
     rw [this]; exact ha
   have hl : lawPair0 (fun ω => addFun (h ω) (testCont (a • φ))) P C = 0 := by
     rw [lawPair0, Measure.map_apply (measurable_pair0_addFun hh _) hC]; exact ha'

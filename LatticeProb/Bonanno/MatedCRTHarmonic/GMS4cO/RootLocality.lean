@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.RootLocality at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4cO.RootLocality at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.SurrogateMatching
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Lemma49Phase
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cP.SampleBridge
@@ -170,7 +170,7 @@ theorem maskedLocUStar_eq_surrObs_cfg (hR : 0 < R) (hfin : μ (ballO (0 : ℂ) R
     maskedLocUStar θ s η =
       surrObsU θ R s (storeOf (ballO 0 R) (localConfiguration (ballO 0 R) μ h ηL)) := by
   obtain ⟨ηc, hηc, hG⟩ := goodStore_of_cfg (h := h) hR hfin hreg hcurve hparam
-  rw [surrObsU, if_pos hs, ← maskedLocUStarAt_eq_timeAffine hs, maskedLocUStar_eq_at, ← hηc]
+  rw [surrObsU, ite_eq_left hs, ← maskedLocUStarAt_eq_timeAffine hs, maskedLocUStar_eq_at, ← hηc]
   exact maskedLocUStarAt_surrogate hG (by rw [hηc]; exact hroot)
     (fun t ht => huniq t (by rw [← hηc]; exact ht)) hs.le hθ
 
@@ -182,7 +182,7 @@ theorem maskedLocDA_eq_surrObs_cfg (hR : 0 < R) (hfin : μ (ballO (0 : ℂ) R) <
     maskedLocDA θ s η =
       surrObsDA θ R s (storeOf (ballO 0 R) (localConfiguration (ballO 0 R) μ h ηL)) := by
   obtain ⟨ηc, hηc, hG⟩ := goodStore_of_cfg (h := h) hR hfin hreg hcurve hparam
-  rw [surrObsDA, if_pos hs, ← maskedLocDAAt_eq_timeAffine hs, maskedLocDA_eq_at, ← hηc]
+  rw [surrObsDA, ite_eq_left hs, ← maskedLocDAAt_eq_timeAffine hs, maskedLocDA_eq_at, ← hηc]
   exact maskedLocDAAt_surrogate hG (by rw [hηc]; exact hroot)
     (fun t ht => huniq t (by rw [← hηc]; exact ht)) hs.le hθ
 

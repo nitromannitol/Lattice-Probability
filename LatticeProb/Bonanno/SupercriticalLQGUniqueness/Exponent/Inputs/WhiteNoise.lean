@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Inputs.WhiteNoise at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.Inputs.WhiteNoise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Up0
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Law
@@ -35,7 +35,7 @@ theorem square_quantile_closed_right {ξ : ℝ} {Y : ℂ → Ω → ℝ} (hW : I
     (hYc : ∀ ω, Continuous fun x => Y x ω) (hYm : ∀ x, Measurable (Y x))
     {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p < 1) :
     p ≤ P {ω | lenObs ξ Y (rectAB 1 1) ω ≤ ellQ ξ P Y (rectAB 1 1) p} := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   exact prob_le_ellQ hYc hYm (rectAB 1 1) hp0 hp1
 
  
@@ -43,7 +43,7 @@ theorem square_quantile_pos {ξ : ℝ} {Y : ℂ → Ω → ℝ} (hW : IsWhiteNoi
     (hYc : ∀ ω, Continuous fun x => Y x ω) (hYm : ∀ x, Measurable (Y x))
     {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p < 1) :
     0 < ellQ ξ P Y (rectAB 1 1) p := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   let L : Ω → ℝ := lenObs ξ Y (rectAB 1 1)
   have hLm : Measurable L := measurable_lenObs hYc hYm (rectAB 1 1)
   have h0 : P {ω | L ω ≤ 0} = 0 := by
@@ -65,7 +65,7 @@ theorem square_quantile_strict_left {ξ : ℝ} {Y : ℂ → Ω → ℝ} (hW : Is
     (hYc : ∀ ω, Continuous fun x => Y x ω) (hYm : ∀ x, Measurable (Y x))
     {p : ℝ≥0∞} (hp0 : 0 < p) (hp1 : p < 1) :
     P {ω | lenObs ξ Y (rectAB 1 1) ω < ellQ ξ P Y (rectAB 1 1) p} ≤ p := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   have h := prob_ge_ellQ (ξ := ξ) (Y := Y) (P := P) hYc hYm (rectAB 1 1) hp0 hp1
   have hm : MeasurableSet {ω | ellQ ξ P Y (rectAB 1 1) p ≤
       lenObs ξ Y (rectAB 1 1) ω} :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianG0 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MatedCRT.BrownianG0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianPathFacts
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Main
@@ -121,7 +121,7 @@ def shiftedCoordinate (i : Fin 2) (a : ℝ) : ℝ≥0 → Path2 → ℝ :=
 theorem shiftedCoordinate_isBrownianReal {γ : ℝ} {μ : Measure Path2}
     (hμ : IsCorrelatedBM2 γ μ) (i : Fin 2) (a : ℝ) :
     IsBrownianReal (shiftedCoordinate i a) μ := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   let X : ℝ → Path2 → ℝ := fun t ω => lrCoord i t ω
   have hX : IsGaussianProcess X μ := hμ.isGaussianProcess.comp_right (fun t : ℝ => (i, t))
   have hshift : IsGaussianProcess
@@ -203,7 +203,7 @@ theorem ae_locMinDistinct {γ : ℝ} {μ : Measure Path2} (hμ : IsCorrelatedBM2
     ∀ᵐ ω ∂μ, ∀ i : Fin 2, ∀ a b : ℝ, a ≠ b →
       IsLocalMin (lrCoord i · ω) a → IsLocalMin (lrCoord i · ω) b →
       lrCoord i a ω ≠ lrCoord i b ω := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   have hgood : ∀ᵐ ω ∂μ, ∀ i : Fin 2, ∀ p : ℤ,
       MatedCRTHarmonic.MoTPort.BMLocalMin.LocMinGood
         (MatedCRTHarmonic.MoTPort.BMLocalMin.path (shiftedCoordinate i (p : ℝ)) ω)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.UnmarkedCoordinateDescent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.UnmarkedCoordinateDescent at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicMainStatement
 import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Integral.Prod
@@ -313,7 +313,7 @@ theorem measurableSet_fieldEq {α : Type*} [MeasurableSpace α] {f g : α → �
   have hset : {x | f x = g x} =
       ⋂ n : ℕ, ⋂ i : Fin 2, {x | planeCoord (f x n) i = planeCoord (g x n) i} := by
     ext x
-    simp only [Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
     constructor
     · intro h _ _
       rw [h]
@@ -343,7 +343,7 @@ theorem measurableSet_descentGood (σ : Measure Grid) [SFinite σ]
     measurable_measure_prodMk_left hSmeas.compl
   have hEq : DescentGood σ Ψ = (fun e : Env => σ (Prod.mk e ⁻¹' Sᶜ)) ⁻¹' {0} := by
     ext e
-    simp only [DescentGood, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff, ae_iff]
+    simp only [DescentGood, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff, ae_iff]
     rfl
   rw [hEq]
   exact hfun (measurableSet_singleton 0)

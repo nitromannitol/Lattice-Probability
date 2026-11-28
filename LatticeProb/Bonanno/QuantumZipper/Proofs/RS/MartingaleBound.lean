@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.MartingaleBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.RS.MartingaleBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.MartingaleBoundGen
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm11.NonSwallowing
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.OnePointExpansion
@@ -267,7 +267,7 @@ theorem rs_core (hB : IsPreBrownianReal B P) (hBc : ∀ ω, Continuous (B · ω)
       have : 0 ≤ ‖z‖ := norm_nonneg _
       linarith
     have hτ : hittingBtwn U (Cl n) 0 T ω = T := by
-      simp only [hittingBtwn, if_neg hnot]
+      simp only [hittingBtwn, ite_eq_right hnot]
     simp only [hf, hτ, min_self]
   have hlim : ∀ ω, liminf (fun n => ENNReal.ofReal (f n ω)) atTop =
       ENNReal.ofReal (rsTest κ r (U T ω)) := by

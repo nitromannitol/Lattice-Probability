@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20EMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EGeo
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DSigma
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DNum
@@ -100,7 +100,7 @@ theorem dddf_t20_circuit_glue (hW : IsWhiteNoise P W) (Q : PsiParams) (hε : Q.�
   have h2 := (measurePreserving_snd (μ := P) (ν := P)).quasiMeasurePreserving.ae hzero
   filter_upwards [h1, h2] with z hz1 hz2 b hb hvis
   obtain ⟨t, ht, hnf⟩ := hvis
-  simp only [T20B.farSet, mem_setOf_eq, not_forall, not_le] at hnf
+  simp only [T20B.farSet, Set.mem_ofPred_eq, not_forall, not_le] at hnf
   obtain ⟨y, hy, hxy⟩ := hnf
   set x := γ n z.1 t
   obtain ⟨_, _, _, _, _, hγU⟩ := hγ.adm n z.1

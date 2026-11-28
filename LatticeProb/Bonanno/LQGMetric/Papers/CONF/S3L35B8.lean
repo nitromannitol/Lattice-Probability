@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3L35B8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3L35B8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L35B7
 import LatticeProb.Bonanno.LQGMetric.Field.HarmExistB
 
@@ -60,9 +60,9 @@ theorem markov_harmPart_dec {g : Ω → DistC} (hg : IsWholePlaneGFF g P) {ρ : 
     refine ⟨fun ω => ?_, fun φ ψ hφ hψ hψ1 => ?_⟩
     · by_cases hω : ∃ f : ℂ → ℝ, InnerProductSpace.HarmonicOnNhd f U ∧
         ∀ φ : TestOn V, restrictTo V (hh₀ ω) φ = ∫ x, f x * φ x
-      · simp only [hHf, dif_pos hω]
+      · simp only [hHf, dite_eq_left hω]
         exact hω.choose_spec.1
-      · simp only [hHf, dif_neg hω]
+      · simp only [hHf, dite_eq_right hω]
         exact InnerProductSpace.harmonicOnNhd_const (s := U) (0 : ℝ)
     set χ : TestC := φ - (∫ x, φ x) • ψ
     have hzψ : ∀ ω, hz ω ψ = 0 := fun ω => by
@@ -109,7 +109,7 @@ theorem markov_harmPart_dec {g : Ω → DistC} (hg : IsWholePlaneGFF g P) {ρ : 
       filter_upwards [hharm, hhG] with ω hω h1
       have hrep : hh₀ ω φ = ∫ x, hω.choose x * φ x :=
         (restrictTo_testOnHE V _ φ hφ).symm.trans (hω.choose_spec.2 _)
-      have e : Hf ω = hω.choose := dif_pos hω
+      have e : Hf ω = hω.choose := dite_eq_left hω
       rw [e, ← h1, ← hrep, hdec ω]
       show hh₀ ω φ - (∫ x, φ x) * (hh₀ ω ψ + hz ω ψ) = hh₀ ω χ
       simp only [χ, map_sub, map_smul, hzψ ω, add_zero, smul_eq_mul]
@@ -123,7 +123,7 @@ theorem markov_harmPart_dec {g : Ω → DistC} (hg : IsWholePlaneGFF g P) {ρ : 
     rw [hdec ω, hω]
   · filter_upwards [hharm, hhG] with ω hω h1
     intro φ
-    have e : Hf ω = hω.choose := dif_pos hω
+    have e : Hf ω = hω.choose := dite_eq_left hω
     rw [e, ← h1]
     exact hω.choose_spec.2 φ
 

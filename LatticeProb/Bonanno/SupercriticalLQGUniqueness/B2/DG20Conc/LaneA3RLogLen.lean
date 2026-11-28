@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RLogLen at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RLogLen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RTransfer
 
@@ -59,7 +59,7 @@ theorem laneA3R_integrable_logLen_add {Ω : Type*} [MeasurableSpace Ω] {P : Mea
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ) (K : ℕ)
     {s : ℂ → ℝ} (hs : Continuous s) :
     Integrable (fun ω' => L23.logLen ξ (fun x => psiMN Q W P 0 K x ω' + s x)) P := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hψ := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le K)
   obtain ⟨M, hM⟩ := ((rectAB 1 1).isCompact_toSet.image_of_continuousOn
     (continuous_abs.comp hs).continuousOn).isBounded.bddAbove

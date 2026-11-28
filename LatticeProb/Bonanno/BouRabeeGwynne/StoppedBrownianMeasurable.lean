@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.StoppedBrownianMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.StoppedBrownianMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.Topology.Instances.ENNReal.Lemmas
@@ -23,7 +23,7 @@ variable {d : ℕ}
 lemma measurable_continuousExitTime {U : Set (Euc d)} (hU : IsOpen U) (z : Euc d) :
     Measurable (continuousExitTime U z) := by
   obtain ⟨S, hSc, hSd, _, hStop⟩ := ENNReal.exists_countable_dense_no_zero_top
-  letI : Countable S := hSc.to_subtype
+  let : Countable S := hSc.to_subtype
   let W : Set (Euc d) := (fun x ↦ z + x) ⁻¹' U
   have hW : IsOpen W := hU.preimage (continuous_const.add continuous_id)
   apply measurable_of_Iio
@@ -32,7 +32,7 @@ lemma measurable_continuousExitTime {U : Set (Euc d)} (hU : IsOpen U) (z : Euc d
       ⋃ r : S, ⋃ (_ : r.1 < a),
         {ω : BrownianPath d | ¬ MapsTo ω (Icc 0 r.1.toNNReal) W} := by
     ext ω
-    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_setOf_eq]
+    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_ofPred_eq]
     constructor
     · intro hω
       obtain ⟨⟨t, ht⟩, hta⟩ := iInf_lt_iff.mp hω
@@ -47,7 +47,7 @@ lemma measurable_continuousExitTime {U : Set (Euc d)} (hU : IsOpen U) (z : Euc d
       exact (ENNReal.coe_lt_coe.mp htr).le
     · rintro ⟨r, hra, hsurvive⟩
       change ¬ ∀ t ∈ Icc (0 : ℝ≥0) r.1.toNNReal, z + ω t ∈ U at hsurvive
-      push_neg at hsurvive
+      push Not at hsurvive
       obtain ⟨t, ht, hout⟩ := hsurvive
       have hτ : continuousExitTime U z ω ≤ (t : ℝ≥0∞) :=
         iInf_le_of_le ⟨t, hout⟩ le_rfl

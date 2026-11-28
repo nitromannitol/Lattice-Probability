@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Graph at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36Graph at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Poly
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.Defs
@@ -214,11 +214,11 @@ theorem dgSetDist_le_graphPath {ε : ℝ} (hε : 0 < ε) (hε4 : ε ≤ 1/4) (φ
   have hWU : W j ∈ frontier U36 := by rw [hWj]; exact mem_frontier_U36 hp_re hp_im0 hp_im1
   have hWball : ∀ i ≤ j, ‖W i‖ ≤ 3 := fun i hi => by
     by_cases hij : i < j
-    · simp only [hW, hij, if_true]
+    · simp only [hW, hij, ite_true]
       have := hVsq i (by omega)
       exact (norm_le_of_re_im (a := 1) (abs_le.2 ⟨by linarith, by linarith⟩)
         (abs_le.2 ⟨by linarith, by linarith⟩)).trans (by norm_num)
-    · simp only [hW, hij, if_false]
+    · simp only [hW, hij, ite_false]
       exact (norm_le_of_re_im (a := 1) (abs_le.2 ⟨by linarith, by linarith⟩)
         (abs_le.2 ⟨by linarith, by linarith⟩)).trans (by norm_num)
   have hWlen : ∀ i < j, ‖W (i+1) - W i‖ ≤ Real.sqrt 2 * ε := fun i hi => by

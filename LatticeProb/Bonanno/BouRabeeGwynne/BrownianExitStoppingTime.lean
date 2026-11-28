@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianExitStoppingTime at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianExitStoppingTime at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.Probability.Process.Stopping
@@ -24,7 +24,7 @@ def restrictBrownianPath {d : ℕ} (t : ℝ≥0) (ω : BrownianPath d) :
 
 lemma measurable_restrictBrownianPath {d : ℕ} (t : ℝ≥0) :
     Measurable[brownianNaturalFiltration d t] (restrictBrownianPath (d := d) t) := by
-  letI : MeasurableSpace (BrownianPath d) := brownianNaturalFiltration d t
+  let : MeasurableSpace (BrownianPath d) := brownianNaturalFiltration d t
   apply ContinuousMap.measurable_iff_eval.mpr
   intro s
   exact (comap_measurable (fun ω : BrownianPath d ↦ ω s.val)).mono
@@ -44,7 +44,7 @@ lemma continuousExitTime_le_iff_not_mapsTo {d : ℕ} {U : Set (Euc d)}
     exact continuousExitTime_not_mem hU hfinite (hsurvive ⟨bot_le, htime⟩)
   · intro hsurvive
     change ¬ ∀ s ∈ Icc (0 : ℝ≥0) t, z + ω s ∈ U at hsurvive
-    push_neg at hsurvive
+    push Not at hsurvive
     obtain ⟨s, hs, hout⟩ := hsurvive
     exact (continuousExitTime_le_of_not_mem hout).trans (ENNReal.coe_le_coe.mpr hs.2)
 
@@ -65,8 +65,8 @@ theorem isStoppingTime_continuousExitTime {d : ℕ} {U : Set (Euc d)}
       (restrictBrownianPath t) ⁻¹'
         {f : C(Icc (0 : ℝ≥0) t, Euc d) | ¬ MapsTo f univ W} := by
     ext ω
-    rw [mem_setOf_eq, continuousExitTime_le_iff_not_mapsTo hU]
-    simp only [mem_preimage, mem_setOf_eq, MapsTo, mem_univ, forall_true_left,
+    rw [mem_ofPred_eq, continuousExitTime_le_iff_not_mapsTo hU]
+    simp only [mem_preimage, mem_ofPred_eq, MapsTo, mem_univ, forall_true_left,
       restrictBrownianPath, ContinuousMap.coe_mk, Subtype.forall]
     rfl
   change MeasurableSet[brownianNaturalFiltration d t]

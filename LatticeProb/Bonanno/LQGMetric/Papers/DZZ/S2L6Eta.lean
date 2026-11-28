@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L6Eta at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L6Eta at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Trunc
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L5
 
@@ -55,7 +55,7 @@ theorem bridgeStay_eta_sub_le {C : ℝ} (hC0 : 0 ≤ C) (hC : BridgeShellBound C
     linarith [bridgeStay_nonneg (openSquare ∩ Metric.ball u r ∩ Metric.ball v r) t u v]
   rw [not_not] at hu
   set X := stdBridge t
-  haveI := (isPlanarBridge_stdBridge ht).gauss.isProbabilityMeasure
+  have := (isPlanarBridge_stdBridge ht).gauss.isProbabilityMeasure
   set Eu := bridgeEvent (openSquare ∩ Metric.ball u r) t u u X
   set Ev := bridgeEvent (openSquare ∩ Metric.ball u r ∩ Metric.ball v r) t u v X
   set Fu := bridgeEvent openSquare t u u X
@@ -64,7 +64,7 @@ theorem bridgeStay_eta_sub_le {C : ℝ} (hC0 : 0 ≤ C) (hC : BridgeShellBound C
       {ω | ∀ s : ℝ≥0, s ≤ t → ‖X s ω‖ < r}
   have hsub : Eu \ Ev ⊆ (Fu \ Fv) ∪ S := by
     rintro ω ⟨hEu, hEv⟩
-    simp only [Eu, Ev, bridgeEvent, mem_setOf_eq, not_forall] at hEu hEv
+    simp only [Eu, Ev, bridgeEvent, mem_ofPred_eq, not_forall] at hEu hEv
     obtain ⟨s, hs, hns⟩ := hEv
     have huu : ∀ s' : ℝ≥0, bridgePath t u u X s' ω = u + X s' ω := fun s' => by
       simp [bridgePath]
@@ -86,7 +86,7 @@ theorem bridgeStay_eta_sub_le {C : ℝ} (hC0 : 0 ≤ C) (hC : BridgeShellBound C
             Complex.norm_real, Real.norm_eq_abs, abs_of_nonpos (by linarith), norm_sub_rev]
           exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
         by_contra hlt
-        push_neg at hlt
+        push Not at hlt
         apply hb
         constructor
         · rw [show u + (θ : ℂ) * (v - u) + X s ω - u = (θ : ℂ) * (v - u) + X s ω by ring]

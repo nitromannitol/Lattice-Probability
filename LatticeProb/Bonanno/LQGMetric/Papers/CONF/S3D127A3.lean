@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127A3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127A3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127A2
 
 set_option autoImplicit false
@@ -54,7 +54,7 @@ lemma indicator_staySet_pastVec (Q : Set ℂ) (z : ℂ) (t : ℝ≥0) (n m : ℕ
       B (gridT t n (min j m)) ω := fun j ↦ toC_coordProc B _ ω
   have hiff : pastVec B (fun j ↦ gridT t n (min j m)) ω ∈ staySet Q z m ↔
       ω ∈ stayUpTo Q B z t n (m + 1) := by
-    simp only [staySet, Set.mem_setOf_eq, hc, stayUpTo]
+    simp only [staySet, Set.mem_ofPred_eq, hc, stayUpTo]
     constructor
     · intro h1 j hj
       simpa [min_eq_left (Nat.lt_succ_iff.mp hj)] using h1 j (Nat.lt_succ_iff.mp hj)

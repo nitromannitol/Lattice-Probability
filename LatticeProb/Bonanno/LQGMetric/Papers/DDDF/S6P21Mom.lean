@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P21Mom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P21Mom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20BRatio
 
 /-!
@@ -90,7 +90,7 @@ theorem invMoment_L11 (hW : IsWhiteNoise P W) (hξ : 0 < ξ) :
     intro t ht2
     have hsub : {ω | t ≤ X ω} ⊆ {ω | L13 ω ≤ Real.exp (-t) * ℓ} := by
       intro ω hω
-      simp only [mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       have h2 : t ≤ Real.log ℓ - Real.log (L13 ω) := by
         rcases le_total 0 (Real.log ℓ - Real.log (L13 ω)) with h | h
         · simp only [X, max_eq_right h] at hω; exact hω

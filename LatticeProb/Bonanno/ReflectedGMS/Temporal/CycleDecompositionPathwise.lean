@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleDecompositionPathwise at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CycleDecompositionPathwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FirstCycleLaw
 
 /-!
@@ -173,7 +173,7 @@ theorem withHold_val {h : ℝ≥0} (hh : 0 < h) (c : Cyc v) :
     (withHold h c).1 = (withHoldPath h c, h + (c.1.2 - holdTime c)) := by
   show withHoldRaw h c = _
   unfold withHoldRaw
-  rw [if_pos hh]
+  rw [ite_eq_left hh]
 
 theorem len_withHold {h : ℝ≥0} (hh : 0 < h) (c : Cyc v) :
     (withHold h c).1.2 = h + (c.1.2 - holdTime c) := by
@@ -248,8 +248,8 @@ theorem measurable_withHold : Measurable fun p : ℝ≥0 × Cyc v => withHold p.
     funext p
     unfold withHoldRaw
     by_cases hp : 0 < p.1
-    · rw [if_pos hp, if_pos (show p ∈ {p : ℝ≥0 × Cyc v | 0 < p.1} from hp)]
-    · rw [if_neg hp, if_neg (show p ∉ {p : ℝ≥0 × Cyc v | 0 < p.1} from hp)]
+    · rw [ite_eq_left hp, ite_eq_left (show p ∈ {p : ℝ≥0 × Cyc v | 0 < p.1} from hp)]
+    · rw [ite_eq_right hp, ite_eq_right (show p ∉ {p : ℝ≥0 × Cyc v | 0 < p.1} from hp)]
   have hraw : Measurable fun p : ℝ≥0 × Cyc v => withHoldRaw p.1 p.2 := by
     rw [heq]
     exact h1
@@ -705,8 +705,8 @@ theorem splice_decomp {p : TwoSidedReg} (hP : ∀ k, Good v (nx^[k] (fwdReg p)))
   -- assemble
   apply Subtype.ext
   show spliceRaw (decomp v p) = rhoRaw p.1
-  rw [spliceRaw, if_pos hgood]
+  rw [spliceRaw, ite_eq_left hgood]
   unfold rhoRaw
-  rw [if_neg (show ¬ fwdReturn p.1.1 = ⊤ from (hP 0).2), hfwd, hbwd]
+  rw [ite_eq_right (show ¬ fwdReturn p.1.1 = ⊤ from (hP 0).2), hfwd, hbwd]
 
 end ReflectedGMS.CycleDecomposition

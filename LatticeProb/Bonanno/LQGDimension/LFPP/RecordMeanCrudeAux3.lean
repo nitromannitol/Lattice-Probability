@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanCrudeAux3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.RecordMeanCrudeAux3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanCrudeAux2
 
 /-!
@@ -44,8 +44,8 @@ lemma cpar_close {n : ℕ} {W W' : ℕ → ℂ} {r r' τ : ℝ} (h : ‖cpar n W
     have h2 := hc ⟨n + i, by omega⟩
     have hni : ¬ (n + i < n) := by omega
     have hni2 : n + i < 2 * n := by omega
-    simp only [cpar, hi, if_true] at h1
-    simp only [cpar, hni, hni2, if_false, if_true, Nat.add_sub_cancel_left] at h2
+    simp only [cpar, hi, ite_true] at h1
+    simp only [cpar, hni, hni2, ite_false, ite_true, Nat.add_sub_cancel_left] at h2
     calc ‖W i - W' i‖ ≤ |(W i - W' i).re| + |(W i - W' i).im| :=
           Complex.norm_le_abs_re_add_abs_im _
       _ ≤ τ + τ := by rw [Complex.sub_re, Complex.sub_im]; exact add_le_add h1 h2
@@ -53,7 +53,7 @@ lemma cpar_close {n : ℕ} {W W' : ℕ → ℂ} {r r' τ : ℝ} (h : ‖cpar n W
   · have h3 := hc ⟨2 * n, by omega⟩
     have hn1 : ¬ (2 * n < n) := by omega
     have hn2 : ¬ (2 * n < 2 * n) := lt_irrefl _
-    simp only [cpar, hn1, hn2, if_false] at h3
+    simp only [cpar, hn1, hn2, ite_false] at h3
     exact h3
 
 lemma cpar_diam {n : ℕ} {W W' : ℕ → ℂ} {r r' a : ℝ} (ha : 0 ≤ a)

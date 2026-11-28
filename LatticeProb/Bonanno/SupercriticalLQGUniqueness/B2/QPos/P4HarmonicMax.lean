@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4HarmonicMax at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4HarmonicMax at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4OscExpect
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationVector
 
@@ -63,7 +63,7 @@ theorem borellTIS_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : ℕ
   have hmeas : MeasurableSet {x : Fin N → ℝ | u ≤ Finset.univ.sup' hn x - m} :=
     measurableSet_le measurable_const (hsc.measurable.sub measurable_const)
   have e := LQGMetric.GaussConc.measureReal_preimage_eq hX hmap hmeas
-  simp only [Set.preimage_setOf_eq] at e
+  simp only [Set.preimage_ofPred_eq] at e
   rw [e]
   exact LQGMetric.GaussConc.borellTIS_finiteMax hn v hvσ hu
 
@@ -79,8 +79,8 @@ theorem hfunCLM_apply (n : ℕ) (S : Finset (DGFFSite n)) (c : DGFFSite n)
     (h : EuclideanSpace ℝ (DGFFSite n)) : hfunCLM n S c h = hfun n S h c := by
   unfold hfunCLM
   by_cases hc : c ∈ S
-  · rw [dif_pos hc, hfun_of_mem hc]; rfl
-  · rw [dif_neg hc, hfun_of_not_mem hc]; rfl
+  · rw [dite_eq_left hc, hfun_of_mem hc]; rfl
+  · rw [dite_eq_right hc, hfun_of_not_mem hc]; rfl
 
 theorem osc_nonneg (n : ℕ) (z : ℤ × ℤ) (k : ℕ) {A : Finset (DGFFSite n)} (hA : A.Nonempty)
     (h : EuclideanSpace ℝ (DGFFSite n)) : 0 ≤ osc n z k A h := by
@@ -98,7 +98,7 @@ theorem osc_nonneg (n : ℕ) (z : ℤ × ℤ) (k : ℕ) {A : Finset (DGFFSite n)
 
 theorem osc_integrable (n : ℕ) (z : ℤ × ℤ) (k : ℕ) {A : Finset (DGFFSite n)}
     (hA : A.Nonempty) : Integrable (osc n z k A) (boxDGFF n) := by
-  haveI : Nonempty {c // c ∈ A} := ⟨⟨hA.choose, hA.choose_spec⟩⟩
+  have : Nonempty {c // c ∈ A} := ⟨⟨hA.choose, hA.choose_spec⟩⟩
   unfold osc
   apply Integrable.add
   · apply integrable_iSup_fin
@@ -143,8 +143,8 @@ theorem harmonic_osc_sum_tail (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hWne 
   set X : EuclideanSpace ℝ (DGFFSite n) → Fin M → ℝ := fun h => T h
   have hXY : ∀ h m, X h m = Y (eC.symm m) h := by
     intro h m
-    simp only [X, T, Y, ContinuousLinearMap.pi_apply, ContinuousLinearMap.coe_sum',
-      Finset.sum_apply, ContinuousLinearMap.sub_apply, hfunCLM_apply, incrK]
+    simp only [X, T, Y, ContinuousLinearMap.pi_apply, FunLike.coe_sum,
+      Finset.sum_apply, sub_apply, hfunCLM_apply, incrK]
   have hG : IsGaussian (boxDGFF n) := by
     unfold boxDGFF WiredConductances.gaussianOfPrecision
     infer_instance
@@ -185,7 +185,7 @@ theorem harmonic_osc_sum_tail (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hWne 
           hfun n (scaleSites n z k.1) h c₁ - hfun n (scaleSites n z k.1) h c₂ =
             osc n z k.1 (A k.1) h := by
         intro k
-        haveI : Nonempty {c // c ∈ A k.1} := ⟨⟨(hA k.1 k.2).choose, (hA k.1 k.2).choose_spec⟩⟩
+        have : Nonempty {c // c ∈ A k.1} := ⟨⟨(hA k.1 k.2).choose, (hA k.1 k.2).choose_spec⟩⟩
         obtain ⟨c₁, hc₁⟩ := exists_eq_ciSup_of_finite (f := fun c : {c // c ∈ A k.1} =>
           hfun n (scaleSites n z k.1) h c.1)
         obtain ⟨c₂, hc₂⟩ := exists_eq_ciSup_of_finite (f := fun c : {c // c ∈ A k.1} =>
@@ -204,7 +204,7 @@ theorem harmonic_osc_sum_tail (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hWne 
       exact le_ciSup (f := fun f => Y f h) (Set.finite_range _).bddAbove fstar
   
   have hint : ∫ h, ∑ k ∈ W, osc n z k (A k) h ∂(boxDGFF n) ≤ (W.card : ℝ) * oscMeanConst := by
-    rw [integral_finset_sum _ fun k hk => osc_integrable n z k (hA k hk)]
+    rw [integral_finsetSum _ fun k hk => osc_integrable n z k (hA k hk)]
     calc ∑ k ∈ W, ∫ h, osc n z k (A k) h ∂(boxDGFF n) ≤ ∑ _k ∈ W, oscMeanConst :=
           Finset.sum_le_sum fun k hk => integral_osc_le (hW k hk) (hA k hk) (hreg k hk)
       _ = (W.card : ℝ) * oscMeanConst := by rw [Finset.sum_const, nsmul_eq_mul]
@@ -225,18 +225,18 @@ theorem harmonic_osc_sum_tail (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hWne 
       rw [← Finset.sum_coe_sort W (fun k => incrK n z k (uf k) (vf k) h)]
       apply Finset.sum_congr rfl
       intro k _
-      simp only [uf, vf, dif_pos k.2]
+      simp only [uf, vf, dite_eq_left k.2]
       rfl
     rw [hXf]
     apply var_sum_scales_le n z W hW uf vf
-    · intro k hk; simp only [uf, dif_pos hk]; exact hreg k hk _ (f.2 ⟨k, hk⟩).1
-    · intro k hk; simp only [vf, dif_pos hk]; exact hreg k hk _ (f.2 ⟨k, hk⟩).2
+    · intro k hk; simp only [uf, dite_eq_left hk]; exact hreg k hk _ (f.2 ⟨k, hk⟩).1
+    · intro k hk; simp only [vf, dite_eq_left hk]; exact hreg k hk _ (f.2 ⟨k, hk⟩).2
   have hB := borellTIS_le hn hXG h0
     (Real.sqrt_nonneg _) hvar hu
   rw [Real.sq_sqrt hV0] at hB
   refine le_trans (measureReal_mono ?_ (measure_ne_top _ _)) hB
   intro h hh
-  simp only [Set.mem_setOf_eq] at hh ⊢
+  simp only [Set.mem_ofPred_eq] at hh ⊢
   rw [hsup h]
   have : ∫ ω', Finset.univ.sup' hn (X ω') ∂(boxDGFF n) =
       ∫ h, ∑ k ∈ W, osc n z k (A k) h ∂(boxDGFF n) := by
@@ -271,7 +271,7 @@ theorem harmonic_osc_count (δ : ℝ) (hδ : 0 < δ) :
   have hsub : {h | δ * K / 4 < ((W.filter fun k => C₂ < osc n z k (A k) h).card : ℝ)} ⊆
       {h | (W.card : ℝ) * oscMeanConst + a * K ≤ ∑ k ∈ W, osc n z k (A k) h} := by
     intro h hh
-    simp only [Set.mem_setOf_eq] at hh ⊢
+    simp only [Set.mem_ofPred_eq] at hh ⊢
     set F := W.filter fun k => C₂ < osc n z k (A k) h
     have h1 : (F.card : ℝ) * C₂ ≤ ∑ k ∈ F, osc n z k (A k) h := by
       have := Finset.card_nsmul_le_sum F (fun k => osc n z k (A k) h) C₂

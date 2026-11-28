@@ -71,7 +71,7 @@ theorem tendstoInMeasure_zero_of_forall_lt {E : Type*} [SeminormedAddCommGroup E
   have hle : ∀ i, μ''.real {ω | ε ≤ ‖Y i ω‖} ≤ μ''.real {ω | ε / 2 < ‖Y i ω‖} := by
     intro i
     refine measureReal_mono (fun ω hω => ?_)
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     linarith
   exact squeeze_zero (fun _ => measureReal_nonneg) hle hb
 
@@ -146,7 +146,7 @@ theorem tendsto_zero_pi_of_forall_tendsto_zero {q : ℕ} {Y : ι → Ω'' → Fi
   have hset : ∀ i, {ω : Ω'' | ε < ‖Y i ω‖} = ⋃ c : Fin q, {ω | ε < |Y i ω c|} := by
     intro i
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     constructor
     · intro hlt
       by_contra hc

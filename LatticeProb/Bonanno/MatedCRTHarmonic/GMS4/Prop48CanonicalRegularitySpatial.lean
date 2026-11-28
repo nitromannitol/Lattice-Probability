@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularitySpatial at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularitySpatial at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalSpatial
 
 /-!
@@ -85,7 +85,7 @@ theorem exists_prop48_regular_good_spatial
       ∀ᵐ ω ∂P, ω ∈ E →
         ∀ᵐ z ∂(volume.restrict (Metric.ball (0 : ℂ) ρ)),
           ω ∈ localEvent D hγ ε q ζ z := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   let G : Set Ω := GMS4b.prop45Event (GMS4b.l46tZeroConeCellModel D hγ)
     H (fun r z ω => HIG r z ω + U ω) ε ρ q ζ
   let L : Ω → ℂ → Prop := fun ω z =>
@@ -95,7 +95,7 @@ theorem exists_prop48_regular_good_spatial
         {p : Ω × ℂ | p.2 ∉ Metric.ball (0 : ℂ) ρ} ∪
           {p : Ω × ℂ | prop48LocalEventVersion D hγ ε q ζ p.1 p.2} := by
       ext p
-      simp only [L, Set.mem_setOf_eq, Set.mem_union]
+      simp only [L, Set.mem_ofPred_eq, Set.mem_union]
     rw [heq]
     exact (measurable_snd measurableSet_ball.compl).union
       (measurableSet_prop48LocalEventVersion D hγ hε.le q ζ)

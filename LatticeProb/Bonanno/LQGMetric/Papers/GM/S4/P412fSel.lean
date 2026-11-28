@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412fSel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412fSel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412fHit
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
@@ -45,11 +45,11 @@ theorem p412f_meas_select {Ω : Type} [MeasurableSpace Ω] (F : Ω → Set ℂ)
   have hm₁m : Measurable m₁ := measurable_of_Iio fun c => by
     have : m₁ ⁻¹' Iio c = {ω | (F ω ∩ {z : ℂ | z.re < c}).Nonempty} := by
       ext ω
-      simp only [mem_preimage, mem_Iio, mem_setOf_eq]
+      simp only [mem_preimage, mem_Iio, mem_ofPred_eq]
       constructor
       · intro h
         obtain ⟨z, hz, hzr⟩ := hm₁mem ω
-        exact ⟨z, hz, by simp only [mem_setOf_eq]; rw [hzr]; exact h⟩
+        exact ⟨z, hz, by simp only [mem_ofPred_eq]; rw [hzr]; exact h⟩
       · rintro ⟨z, hz, hzc⟩
         exact lt_of_le_of_lt (hm₁le ω z hz) hzc
     rw [this]; exact hhit _ (isOpen_lt Complex.continuous_re continuous_const)
@@ -103,7 +103,7 @@ theorem p412f_meas_select {Ω : Type} [MeasurableSpace Ω] (F : Ω → Set ℂ)
         ({ω | (q : ℝ) < m₁ ω + 1 / (n + 1)} ∩
           {ω | (F ω ∩ {z : ℂ | z.re < q ∧ z.im < d'}).Nonempty}) := by
       ext ω
-      simp only [mem_preimage, mem_Iio, mem_iUnion, mem_iInter, mem_inter_iff, mem_setOf_eq,
+      simp only [mem_preimage, mem_Iio, mem_iUnion, mem_iInter, mem_inter_iff, mem_ofPred_eq,
         exists_prop]
       exact hm₂lt ω d
     rw [this]
@@ -130,7 +130,7 @@ theorem p412f_hit_inter_closedBall {Ω : Type} [MeasurableSpace Ω] (F : Ω → 
       ⋃ p ∈ S, ⋃ r : ℚ, ⋃ (_ : 0 < (r : ℝ) ∧ closedBall p r ⊆ U), ⋂ n : ℕ,
         {ω | (F ω ∩ (ball p (r + 1 / (n + 1)) ∩ ball q (ρ + 1 / (n + 1)))).Nonempty} := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, mem_iInter, exists_prop]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_iInter, exists_prop]
     constructor
     · rintro ⟨x, ⟨hxF, hxq⟩, hxU⟩
       obtain ⟨δ, hδ, hδU⟩ := Metric.isOpen_iff.1 hU x hxU
@@ -175,7 +175,7 @@ theorem p412f_frontier_select_near {Ω : Type} (K : Ω → Set ℂ) (hKc : ∀ �
     (q : ℂ) (ρ : ℝ) :
     ∃ x : Ω → ℂ, Measurable[setSigma K] x ∧ ∀ ω, x ω ∈ frontier (K ω) ∧
       ((frontier (K ω) ∩ closedBall q ρ).Nonempty → x ω ∈ closedBall q ρ) := by
-  letI : MeasurableSpace Ω := setSigma K
+  let : MeasurableSpace Ω := setSigma K
   have hFc : ∀ ω, IsCompact (frontier (K ω)) := fun ω =>
     Metric.isCompact_of_isClosed_isBounded isClosed_frontier
       ((hKb ω).subset ((hKc ω).frontier_subset))
@@ -212,9 +212,9 @@ theorem p412f_frontier_select_near {Ω : Type} (K : Ω → Set ℂ) (hKc : ∀ �
   refine ⟨x, hxm, fun ω => ?_⟩
   have := hx ω
   by_cases h : ω ∈ A
-  · simp only [hF', if_pos h] at this
+  · simp only [hF', ite_eq_left h] at this
     exact ⟨this.1, fun _ => this.2⟩
-  · simp only [hF', if_neg h] at this
+  · simp only [hF', ite_eq_right h] at this
     exact ⟨this, fun h' => absurd h' h⟩
 
 end LQGMetric.GM

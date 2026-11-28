@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ClockMeshInputSample at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ClockMeshInputSample at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ClockMeshInput
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExactHoldingIntervalLength
 
@@ -213,7 +213,7 @@ theorem tendsto_measure_clockLag (F : IndexedCells V) (D : F.graph.Exhaustion)
         (D.levelSets (D.nz z)) (areaRate F)
         (Y := Prod.fst) (E := Prod.snd) measurable_fst measurable_snd) |>.inter ?_
     show MeasurableSet {ω : Existence.Sample V | ∀ a, 0 < ω.2 a}
-    rw [Set.setOf_forall]
+    rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun a =>
       measurableSet_lt measurable_const ((measurable_pi_apply a).comp measurable_snd)
   have hBmm : MeasurableSet Bm :=

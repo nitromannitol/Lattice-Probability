@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
@@ -201,17 +201,17 @@ theorem measurable_affineComp_joint : Measurable fun p : ℝ × Field => LQGMetr
       else 0 := by
     funext p
     by_cases h1 : 0 < p.1
-    · rw [if_pos h1, Real.exp_log h1]
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1, Real.exp_log h1]
+    · rw [ite_eq_right h1]
       by_cases h2 : p.1 < 0
-      · rw [if_pos h2, Real.exp_log (neg_pos.2 h2)]
+      · rw [ite_eq_left h2, Real.exp_log (neg_pos.2 h2)]
         congr 1
         ext x
         rw [testAffinePull_apply _ _ h2.ne, testAffinePull_apply _ _ (neg_pos.2 h2).ne']
         simp only [negTest, testPullCLE_apply, ContinuousLinearEquiv.coe_neg, sub_zero]
         congr 1
         simp [div_neg]
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         have h0 : p.1 = 0 := by linarith [not_lt.1 h1, not_lt.1 h2]
         rw [h0]
         simp [testAffinePull]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate3Norm at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.GM.S4.Iterate3Norm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -31,7 +31,7 @@ theorem gm_fieldSigma_eq_fieldSigma0On {Ω : Type} {h : Ω → DistC} {ψ₀ : T
     (hψ₀ : ∫ x, ψ₀ x = 1) (h0 : ∀ ω, h ω ψ₀ = 0) {V : Opens ℂ}
     (hV : tsupport (ψ₀ : ℂ → ℝ) ⊆ V) : fieldSigma h V = fieldSigma0On h V := by
   apply le_antisymm
-  · letI : MeasurableSpace Ω := fieldSigma0On h V
+  · let : MeasurableSpace Ω := fieldSigma0On h V
     have hm : Measurable fun ω => restrictTo V (h ω) := by
       refine measurable_distOn_iff.2 fun φ => ?_
       set ψ : TestC := TestFunction.monoCLM ℝ (n₁ := ⊤) (n₂ := ⊤) (Ω₁ := V) (Ω₂ := ⊤) φ
@@ -60,7 +60,7 @@ theorem gm_fieldSigma_eq_fieldSigma0On {Ω : Type} {h : Ω → DistC} {ψ₀ : T
         (X := fun _ : {ψ : TestC0 // tsupport (ψ.1 : ℂ → ℝ) ⊆ (V : Set ℂ)} => ℝ)
         ⟨⟨ψ', hint⟩, hsupp⟩).comp (comap_measurable _)
     exact hm.comap_le
-  · letI : MeasurableSpace Ω := fieldSigma h V
+  · let : MeasurableSpace Ω := fieldSigma h V
     have hm : Measurable fun ω (ψ : {ψ : TestC0 // tsupport (ψ.1 : ℂ → ℝ) ⊆ (V : Set ℂ)}) =>
         h ω ψ.1.1 :=
       measurable_pi_iff.2 fun ψ => measurable_pair_fieldSigma h ψ.1.1 ψ.2

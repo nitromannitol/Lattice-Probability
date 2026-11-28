@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8GffLoc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8GffLoc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8Couple
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Ratio
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyCont
@@ -76,7 +76,7 @@ theorem abs_locMollify_sub_le {V : Opens ℂ} {h hh hz : DistC} {c : ℝ}
   have hφV : tsupport (φ : ℂ → ℝ) ⊆ V := hsupp.trans hKV
   have e1 : h φ + c * ∫ w, φ w = hh φ + hz φ := by
     have := congrArg (fun d : DistC => d φ) hsum
-    simp only [addConst, addFun, ContinuousLinearMap.add_apply, ofCont_apply,
+    simp only [addConst, addFun, add_apply, ofCont_apply,
       ContinuousMap.const_apply] at this
     rw [← this, integral_mul_const, mul_comm]
   have e2 : hh φ = ∫ w, g w * φ w := by

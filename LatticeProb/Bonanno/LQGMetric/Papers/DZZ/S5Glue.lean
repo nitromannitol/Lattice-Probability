@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Glue at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5Glue at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32
 
 /-!
@@ -72,7 +72,7 @@ theorem tendsto_prob_gt_of_conc' {P : Measure Ω} {X : ℝ → Ω → ℝ} {χ c
   filter_upwards [eventually_Ioo_nhdsGT hδ₀, hE] with δ hδ hEδ
   have hL := log_inv_pos_of_mem hδ
   refine le_trans (measure_mono fun ω hω => ?_) (hP δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩)
-  simp only [mem_setOf_eq, mem_compl_iff, not_le] at hω ⊢
+  simp only [Set.mem_ofPred_eq, mem_compl_iff, not_le] at hω ⊢
   rw [div_lt_iff₀ hL] at hEδ
   have : ι' * Real.log δ⁻¹ ≤ ι / 2 * Real.log δ⁻¹ :=
     mul_le_mul_of_nonneg_right (min_le_left _ _) hL.le
@@ -98,7 +98,7 @@ theorem tendsto_prob_lt_of_conc' {P : Measure Ω} {X : ℝ → Ω → ℝ} {χ c
   filter_upwards [eventually_Ioo_nhdsGT hδ₀, hE] with δ hδ hEδ
   have hL := log_inv_pos_of_mem hδ
   refine le_trans (measure_mono fun ω hω => ?_) (hP δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩)
-  simp only [mem_setOf_eq, mem_compl_iff, not_le] at hω ⊢
+  simp only [Set.mem_ofPred_eq, mem_compl_iff, not_le] at hω ⊢
   rw [lt_div_iff₀ hL] at hEδ
   have : ι' * Real.log δ⁻¹ ≤ ι / 2 * Real.log δ⁻¹ :=
     mul_le_mul_of_nonneg_right (min_le_left _ _) hL.le
@@ -127,7 +127,7 @@ theorem dzz_lgd_lower_whp' {P : Measure Ω} {μ : Ω → Measure ℂ} {ξ χ : �
     (Eventually.of_forall fun _ => bot_le) ?_
   filter_upwards [self_mem_nhdsWithin] with δ hδ
   refine measure_mono (fun ω hω => ?_)
-  simp only [mem_setOf_eq, not_le] at hω ⊢
+  simp only [Set.mem_ofPred_eq, not_le] at hω ⊢
   have htop : lgdMinSet (μ ω) δ (A δ) (B δ) ≠ ⊤ := by
     intro h; rw [h] at hω; simp at hω
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp htop

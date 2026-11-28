@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ExactExponentialTimeChange at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ExactExponentialTimeChange at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.HoldingTimeChange
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.EnvironmentWalkDataProducer
 
@@ -200,7 +200,7 @@ theorem ae_hexact_of_clock_residuals (ν : Measure Env)
   intro n
   filter_upwards [hclock, hexactclock] with e hc hx
   intro hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   exact ae_isHomeomorphicTimeChange_areaPaths e D hG (hc hnt D hG hdat)
     (hx hnt D hG hdat) ⟨n, hn⟩
 

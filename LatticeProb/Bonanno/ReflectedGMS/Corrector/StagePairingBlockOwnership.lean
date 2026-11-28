@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StagePairingBlockOwnership at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StagePairingBlockOwnership at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PairingOwnershipInstance
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PatchLabelMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Environment.RootedBracketMeasurability
@@ -182,7 +182,7 @@ theorem measurableSet_labelOwner_eq_some (m : ℝ) (q : ℕ × ℕ) (c : SquareI
           patchLabelEvent c a) ∩ patchLabelEvent c b) ∩
         (boundaryLabelEvent c a ∩ boundaryLabelEvent c b)ᶜ := by
     ext ω
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff]
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_compl_iff]
     constructor
     · intro h
       by_cases ha : (ω.1.val.1 a).isSome

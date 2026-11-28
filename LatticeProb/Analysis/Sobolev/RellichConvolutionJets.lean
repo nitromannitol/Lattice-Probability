@@ -142,8 +142,8 @@ theorem exists_convReal_derivative_bound {d : ℕ} {D : Set (Space d)}
   have hK : IsCompact K := hρcs.isCompact.add hD.isCompact_closure
   let V := Metric.closedBall (0 : Fin k → Space d) 2
   have hV : IsCompact V := isCompact_closedBall 0 2
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
-  letI : CompactSpace V := isCompact_iff_compactSpace.mp hV
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let : CompactSpace V := isCompact_iff_compactSpace.mp hV
   let P := K × V
   let L := K - tsupport ρ
   have hL : IsCompact L := by

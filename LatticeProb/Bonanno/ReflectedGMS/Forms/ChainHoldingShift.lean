@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ChainHoldingShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ChainHoldingShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceDiscountedOccupation
 import Mathlib.Probability.Independence.InfinitePi
 
@@ -101,7 +101,7 @@ theorem holdingKernel_map_walkShift {w : S → ℝ} (hw : ∀ z, 0 < w z)
     (y : ℕ → S) :
     (holdingKernel w y).map (MarkovChain.walkShift 1) =
       holdingKernel w (MarkovChain.walkShift 1 y) := by
-  letI (n : ℕ) : IsProbabilityMeasure (expMeasure (w (y n))) :=
+  let (n : ℕ) : IsProbabilityMeasure (expMeasure (w (y n))) :=
     isProbabilityMeasure_expMeasure (hw (y n))
   rw [holdingKernel_apply hw, holdingKernel_apply hw,
     infinitePi_map_walkShift (fun n => expMeasure (w (y n))) 1]

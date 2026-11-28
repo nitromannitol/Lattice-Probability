@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Avoid at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Avoid at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2VisitGen
 
@@ -65,10 +65,10 @@ theorem visitProduct_avoidMult (A : Set V) [DecidablePred (· ∈ A)] (γ : Excu
     visitProduct (avoidMult A) γ = if ∀ j, γ.2 j ∉ A then 1 else 0 := by
   unfold visitProduct avoidMult
   by_cases h : ∀ j, γ.2 j ∉ A
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Finset.prod_eq_one fun j _ => by simp [h j]
-  · rw [if_neg h]
-    push_neg at h
+  · rw [ite_eq_right h]
+    push Not at h
     obtain ⟨j, hj⟩ := h
     exact Finset.prod_eq_zero (Finset.mem_univ j) (by simp [hj])
 
@@ -112,10 +112,10 @@ theorem hasSum_soupMass_avoid_set (hK : G.precision.PosDef) {t : ℝ} (ht : 0 �
       by_cases hγ : ∃ j, γ.2 j ∈ A
       · have : ¬ ∀ j, γ.2 j ∉ A := fun h' => by obtain ⟨j, hj⟩ := hγ; exact h' j hj
         rw [Set.indicator_of_mem (show γ ∈ {γ : Excursion V | ∃ j, γ.2 j ∈ A} from hγ),
-          if_neg this, sub_zero]
+          ite_eq_right this, sub_zero]
       · have : ∀ j, γ.2 j ∉ A := fun j hj => hγ ⟨j, hj⟩
         rw [Set.indicator_of_notMem (show γ ∉ {γ : Excursion V | ∃ j, γ.2 j ∈ A} from hγ),
-          if_pos this, sub_self]
+          ite_eq_left this, sub_self]
     rw [hfun]
     exact this
   rw [hsplit.tsum_eq] at h
@@ -148,7 +148,7 @@ theorem soupVisitCount_eq_zero_iff (s : Soup (Excursion V)) (x : V) :
   unfold soupVisitCount Excursion.visitCount
   rw [Finset.sum_eq_zero_iff]
   simp only [Finset.mem_univ, true_implies, Finset.card_eq_zero, Finset.filter_eq_empty_iff,
-    Set.mem_setOf_eq, Set.mem_singleton_iff, not_exists]
+    Set.mem_ofPred_eq, Set.mem_singleton_iff, not_exists]
 
  
 theorem hasSum_soupMass_visit_zero (hK : G.precision.PosDef) {t : ℝ} (ht : 0 ≤ t) (x : V) :
@@ -160,10 +160,10 @@ theorem hasSum_soupMass_visit_zero (hK : G.precision.PosDef) {t : ℝ} (ht : 0 �
   convert h using 1
   funext s
   by_cases hs : soupVisitCount s x = 0
-  · rw [if_pos hs, Set.indicator_of_mem (show s ∈ {s : Soup (Excursion V) |
+  · rw [ite_eq_left hs, Set.indicator_of_mem (show s ∈ {s : Soup (Excursion V) |
       ∀ i, (s.2 i) ∉ {γ : Excursion V | ∃ j, γ.2 j ∈ ({x} : Set V)}} from
       (soupVisitCount_eq_zero_iff s x).mp hs)]
-  · rw [if_neg hs, Set.indicator_of_notMem (show s ∉ {s : Soup (Excursion V) |
+  · rw [ite_eq_right hs, Set.indicator_of_notMem (show s ∉ {s : Soup (Excursion V) |
       ∀ i, (s.2 i) ∉ {γ : Excursion V | ∃ j, γ.2 j ∈ ({x} : Set V)}} from
       fun h' => hs ((soupVisitCount_eq_zero_iff s x).mpr h'))]
 

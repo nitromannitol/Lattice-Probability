@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianTaylorBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianTaylorBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianHessianGenerator
 
 /-!
@@ -19,13 +19,13 @@ lemma standardBrownianLaw_integrable_norm_sq {d : ℕ}
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ) (t : ℝ≥0) :
     Integrable (fun ω ↦ ‖ω t‖ ^ 2) μ := by
   simp_rw [EuclideanSpace.real_norm_sq_eq, pow_two]
-  exact integrable_finset_sum _ (fun i _ ↦ standardBrownianLaw_integrable_coordinate_mul hμ t i i)
+  exact integrable_finsetSum _ (fun i _ ↦ standardBrownianLaw_integrable_coordinate_mul hμ t i i)
 
 lemma standardBrownianLaw_integral_norm_sq {d : ℕ}
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ) (t : ℝ≥0) :
     (∫ ω, ‖ω t‖ ^ 2 ∂μ) = (d : ℝ) * (t : ℝ) := by
   simp_rw [EuclideanSpace.real_norm_sq_eq, pow_two]
-  rw [integral_finset_sum _ (fun i _ ↦ standardBrownianLaw_integrable_coordinate_mul hμ t i i)]
+  rw [integral_finsetSum _ (fun i _ ↦ standardBrownianLaw_integrable_coordinate_mul hμ t i i)]
   simp [standardBrownianLaw_integral_coordinate_mul hμ]
 
 lemma continuousLinearMap_eq_sum_euclidean_coordinates {d : ℕ}
@@ -44,7 +44,7 @@ lemma standardBrownianLaw_integrable_linear {d : ℕ}
       fun ω ↦ ∑ i, ω t i * L (EuclideanSpace.basisFun (Fin d) ℝ i) :=
     funext (fun ω ↦ continuousLinearMap_eq_sum_euclidean_coordinates L (ω t))
   rw [heq]
-  exact integrable_finset_sum _ (fun i _ ↦ ((hμ.2.1 i).integrable_eval t).mul_const _)
+  exact integrable_finsetSum _ (fun i _ ↦ ((hμ.2.1 i).integrable_eval t).mul_const _)
 
 lemma standardBrownianLaw_integral_linear {d : ℕ}
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ)
@@ -53,7 +53,7 @@ lemma standardBrownianLaw_integral_linear {d : ℕ}
       fun ω ↦ ∑ i, ω t i * L (EuclideanSpace.basisFun (Fin d) ℝ i) :=
     funext (fun ω ↦ continuousLinearMap_eq_sum_euclidean_coordinates L (ω t))
   rw [heq]
-  rw [integral_finset_sum _ (fun i _ ↦ ((hμ.2.1 i).integrable_eval t).mul_const _)]
+  rw [integral_finsetSum _ (fun i _ ↦ ((hμ.2.1 i).integrable_eval t).mul_const _)]
   apply Finset.sum_eq_zero
   intro i hi
   rw [integral_mul_const, (hμ.2.1 i).integral_eval t, zero_mul]
@@ -69,7 +69,7 @@ lemma standardBrownianLaw_integrable_hessian {d : ℕ}
           (ω t i * ω t j) :=
     funext (fun ω ↦ bilinear_eq_sum_euclidean_coordinates H (ω t) (ω t))
   rw [heq]
-  exact integrable_finset_sum _ (fun i _ ↦ integrable_finset_sum _ (fun j _ ↦
+  exact integrable_finsetSum _ (fun i _ ↦ integrable_finsetSum _ (fun j _ ↦
     (standardBrownianLaw_integrable_coordinate_mul hμ t i j).const_mul _))
 
 /-- The one-step Gaussian generator estimate for an actual Taylor remainder.
@@ -84,7 +84,7 @@ theorem standardBrownianLaw_taylor_expectation_bound {d : ℕ}
         fderiv ℝ (fderiv ℝ f) x y y| ≤ ε * ‖y‖ ^ 2 + C * ‖y‖ ^ 4) :
     |(∫ ω, f (x + ω t) ∂μ) - f x - (t : ℝ) / 2 * Δ f x| ≤
       ε * (d : ℝ) * (t : ℝ) + C * (3 * (d : ℝ) ^ 2 * (t : ℝ) ^ 2) := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   let R : BrownianPath d → ℝ := fun ω ↦ f (x + ω t) - f x -
     fderiv ℝ f x (ω t) - (1 / 2 : ℝ) * fderiv ℝ (fderiv ℝ f) x (ω t) (ω t)
   have hg : Integrable (fun ω : BrownianPath d ↦ ε * ‖ω t‖ ^ 2 + C * ‖ω t‖ ^ 4) μ :=

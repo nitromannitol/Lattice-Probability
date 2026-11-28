@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.UniformCorrectorSublinearity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.UniformCorrectorSublinearity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.LocalPatchLineBounds
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import Mathlib.Topology.Order.IntermediateValue
@@ -281,11 +281,11 @@ theorem exists_strict_bounds_of_isPreconnected {S P : Set ℝ} {u g : ℝ}
   have hs₂gt : u < s₂ := lt_of_le_of_ne hs₂u (Ne.symm hs₂ne)
   refine ⟨s₁, hs₁S, s₂, hs₂S, by linarith, fun p hp => ⟨?_, ?_⟩⟩
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hmem : s₁ ∈ Set.Icc p u := ⟨hcon, hs₁u⟩
     exact hPS s₁ hs₁S (hP.Icc_subset hp hu hmem)
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hmem : s₂ ∈ Set.Icc u p := ⟨hs₂u, hcon⟩
     exact hPS s₂ hs₂S (hP.Icc_subset hu hp hmem)
 

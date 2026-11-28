@@ -37,7 +37,7 @@ most `c`. -/
 theorem trunc_eq_of_le (X : ℕ → Ω → ℝ) (c : ℝ) {j k : ℕ} (hjk : j ≤ k) (ω : Ω)
     (h : sqSum X k ω ≤ c) : trunc X c j ω = X j ω := by
   unfold trunc
-  rw [if_pos ((sqSum_mono X ω hjk).trans h)]
+  rw [ite_eq_left ((sqSum_mono X ω hjk).trans h)]
 
 /-- If the squares of the first `n` terms sum to at most `c`, no term among the first `n` is
 truncated. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyPoint at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatMollifyPoint at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyVar
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyCont
@@ -90,7 +90,7 @@ lemma IsWholePlaneGFF.integral_sq (hh : IsWholePlaneGFF h P) (φ : TestC0) :
 /-- `E|⟨h,φ⟩| ≤ (logCov(φ,φ)/δ + δ)/2` for every `δ > 0` (AM–GM, avoids square roots). -/
 lemma IsWholePlaneGFF.integral_abs_le (hh : IsWholePlaneGFF h P) (φ : TestC0) {δ : ℝ}
     (hδ : 0 < δ) : ∫ ω, |h ω φ.1| ∂P ≤ (logCov φ.1 φ.1 / δ + δ) / 2 := by
-  haveI := hh.gaussian.isProbabilityMeasure
+  have := hh.gaussian.isProbabilityMeasure
   have hL2 := hh.memLp_two φ
   have hint : Integrable (fun ω => ((h ω φ.1) ^ 2 / δ + δ) / 2) P :=
     ((hL2.integrable_sq.div_const δ).add (integrable_const δ)).div_const 2
@@ -157,7 +157,7 @@ lemma abs_heatTrunc_succ_sub_le (s : ℝ) (hs : 0 < s) (z : ℂ) (r : ℝ) (hz :
       (2 * Real.pi * s)⁻¹ * Real.exp (s / 2 + r) * Real.exp (-(n : ℝ)) := by
   by_cases hw : ‖w‖ ≤ (n : ℝ) + 1
   · rw [heatTrunc_succ_sub_eq_zero s z n w hw, abs_zero]; positivity
-  push_neg at hw
+  push Not at hw
   simp only [heatTrunc_apply]
   have hp := heatKernel_nonneg s hs.le z w
   have hc : |(cutoff (n + 1) : ℂ → ℝ) w - (cutoff n : ℂ → ℝ) w| ≤ 1 := by

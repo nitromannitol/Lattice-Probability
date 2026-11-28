@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeas2 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeas2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint
@@ -152,8 +152,8 @@ theorem measurable_coneField {X : Ω → Field} (hX : Measurable X) {A : ℝ →
       X ω φ - ofFunC (radialFun (X ω)) φ +
         ofFunC (fun z => Q * (-Real.log ‖z‖) + A (-Real.log ‖z‖) ω) φ := by
     funext ω
-    simp only [coneField, lateralPartC, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.sub_apply]
+    simp only [coneField, lateralPartC, add_apply,
+      sub_apply]
   rw [e]
   exact (((LQGMetric.measurable_distOn_apply φ).comp hX).sub
     (measurable_ofFunC_apply (F := fun ω => radialFun (X ω)) hR φ)).add

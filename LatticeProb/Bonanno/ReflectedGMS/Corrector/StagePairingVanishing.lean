@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StagePairingVanishing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StagePairingVanishing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingBlockOwnership
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingProjection
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PairingTransportWeld
@@ -105,7 +105,7 @@ theorem phi_eq_cellCentroid_of_not_exists {V : Type*} (F : IndexedCells V) (D : 
     (h : ¬ ∃ f : V → Plane, IsBlockInterpolation F D k f) : phi F D k = cellCentroid F := by
   classical
   unfold phi
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- **The block interpolant is pinned to the centroid on its own skeleton, unconditionally.**
 For `k = 0` it *is* the centroid embedding; where the Dirichlet problem is unsolvable it is
@@ -118,7 +118,7 @@ theorem phi_eq_cellCentroid_on_own_skeleton {V : Type*} [Countable V] (F : Index
   · rw [h0, phi_zero]
   · by_cases hex : ∃ f : V → Plane, IsBlockInterpolation F D k f
     · have hspec := phi_spec_of_exists F D k hex
-      rw [IsBlockInterpolation, if_neg h0] at hspec
+      rw [IsBlockInterpolation, ite_eq_right h0] at hspec
       exact hspec.1 v hv
     · rw [phi_eq_cellCentroid_of_not_exists F D k hex]
 

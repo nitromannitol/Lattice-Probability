@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.ManyGoodL416 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.ManyGoodL416 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL422b
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
 
@@ -47,24 +47,24 @@ theorem gm_avoid_len_le_internal {D : ContMetric} {𝕫 z x : ℂ} {r : ℝ} {Q 
         (continuous_id.sub continuous_const |>.add continuous_const))).continuousOn)
       (hQc.mono (Icc_subset_Icc ht'.1 le_rfl))
   have hstart : Q' (t' - 1) = 𝕫 := by
-    simp only [hQ', if_pos ha, hφ0, Path.extend_zero]; rfl
+    simp only [hQ', ite_eq_left ha, hφ0, Path.extend_zero]; rfl
   have hend : Q' T = x := by
     by_cases hTt : T ≤ t'
     · have hTt' : T = t' := le_antisymm hTt ht'.2
-      simp only [hQ', if_pos hTt]
+      simp only [hQ', ite_eq_left hTt]
       rw [hTt', hmatch, ← hTt', hQT]
-    · simp only [hQ', if_neg hTt]; exact hQT
+    · simp only [hQ', ite_eq_right hTt]; exact hQT
   have hmaps : MapsTo Q' (Icc (t' - 1) T) (ball z r)ᶜ := by
     intro s hs
     by_cases hst : s ≤ t'
-    · simp only [hQ', if_pos hst]
+    · simp only [hQ', ite_eq_left hst]
       apply hV
       obtain ⟨u, hu⟩ : γ.1.extend (φ s) ∈ range γ.1 := by
         rw [← Path.extend_range]; exact mem_range_self _
       have h2 := γ.2 u
       rw [hu] at h2
       exact (D.mem_image_pt (z := D.unpt (γ.1.extend (φ s)))).1 h2
-    · simp only [hQ', if_neg hst]
+    · simp only [hQ', ite_eq_right hst]
       rcases lt_or_eq_of_le hs.2 with hsT | hsT
       · exact fun h => hQout s ⟨by linarith [ht'.1, not_le.1 hst], hsT⟩ (ball_subset_closedBall h)
       · rw [hsT, hQT]

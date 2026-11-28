@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S2.Bilip at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S2.Bilip at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.BilipLocal
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightA
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
@@ -200,7 +200,7 @@ lemma measurableSet_bilip {D D' : DistC → ContMetric} (hD : Measurable D) (hD'
       C⁻¹ * (D g).1 (u, v) ≤ (D' g).1 (u, v) ∧ (D' g).1 (u, v) ≤ C * (D g).1 (u, v)} =
       ⋂ p ∈ Q, {g | C⁻¹ * (D g).1 p ≤ (D' g).1 p ∧ (D' g).1 p ≤ C * (D g).1 p} := by
     ext g
-    simp only [mem_setOf_eq, mem_iInter]
+    simp only [mem_ofPred_eq, mem_iInter]
     constructor
     · intro h p _
       exact h p.1 p.2

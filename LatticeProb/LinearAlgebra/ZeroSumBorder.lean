@@ -40,19 +40,19 @@ theorem det_updateRow_single_of_row_sum_zero (L : Matrix ι ι R)
       have hj : j.val = r := j.prop
       have he : i = j := Subtype.ext (hi.trans hj.symm)
       simp only [Matrix.submatrix_apply, e, Equiv.sumCompl_apply_inl,
-        Matrix.fromBlocks_apply₁₁, Matrix.one_apply, he, if_true]
-      simp only [N, Matrix.updateCol_apply, hj, if_true, T, Matrix.updateRow_apply,
-        if_true, Pi.single_apply]
-      simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        Matrix.fromBlocks_apply₁₁, Matrix.one_apply, he, ite_true]
+      simp only [N, Matrix.updateCol_apply, hj, ite_true, T, Matrix.updateRow_apply,
+        ite_true, Pi.single_apply]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     · simp only [Matrix.submatrix_apply, e, Equiv.sumCompl_apply_inl,
         Equiv.sumCompl_apply_inr, Matrix.fromBlocks_apply₁₂, N,
-        Matrix.updateCol_apply, j.prop, if_false]
+        Matrix.updateCol_apply, j.prop, ite_false]
     · simp only [Matrix.submatrix_apply, e, Equiv.sumCompl_apply_inl,
         Equiv.sumCompl_apply_inr, Matrix.fromBlocks_apply₂₁, Matrix.zero_apply,
-        N, Matrix.updateCol_apply, j.prop, if_true, T, Matrix.updateRow_apply,
-        i.prop, if_false, hs]
+        N, Matrix.updateCol_apply, j.prop, ite_true, T, Matrix.updateRow_apply,
+        i.prop, ite_false, hs]
     · simp only [Matrix.submatrix_apply, e, Equiv.sumCompl_apply_inr,
-        Matrix.fromBlocks_apply₂₂, N, Matrix.updateCol_apply, j.prop, if_false,
+        Matrix.fromBlocks_apply₂₂, N, Matrix.updateCol_apply, j.prop, ite_false,
         T, Matrix.updateRow_apply, i.prop]
   calc
     T.det = N.det := hd.symm

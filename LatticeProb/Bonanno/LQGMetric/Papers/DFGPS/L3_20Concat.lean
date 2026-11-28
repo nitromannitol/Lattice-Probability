@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L3_20Concat at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L3_20Concat at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalOps
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -68,7 +68,7 @@ lemma catN_of_ge : ∀ (n : ℕ) (t : ℝ), brk n ≤ t → catN x γ n t = x n
   | 0, _, _ => rfl
   | n + 1, t, ht => by
     have hlt : brk n < t := by rw [brk_succ] at ht; have := pow_pos (by norm_num : (0:ℝ) < 1/2) (n+1); linarith
-    simp only [catN, if_neg (not_le.2 hlt)]
+    simp only [catN, ite_eq_right (not_le.2 hlt)]
     refine Path.extend_of_one_le _ ?_
     rw [brk_succ] at ht
     have h2 : (0 : ℝ) < 2 ^ (n + 1) := by positivity
@@ -98,7 +98,7 @@ lemma catN_stable {n : ℕ} {t : ℝ} (ht : t ≤ brk n) : ∀ m, n ≤ m → ca
   induction m, hm using Nat.le_induction with
   | base => rfl
   | succ m hnm ih =>
-    simp only [catN, if_pos (ht.trans (brk_mono hnm))]; exact ih
+    simp only [catN, ite_eq_left (ht.trans (brk_mono hnm))]; exact ih
 
 lemma edist_catN {n : ℕ} : ∀ m, n ≤ m → ∀ t, brk n ≤ t →
     edist (x n) (catN x γ m t) ≤ ∑ i ∈ Finset.Ico n m, pathLength (γ i) := by
@@ -130,7 +130,7 @@ lemma curveLength_catN : ∀ n, curveLength (catN x γ n) 0 1 ≤ ∑ i ∈ Fins
       ← curveLength_add _ (brk_nonneg n) (brk_lt_one n).le]
     refine add_le_add ?_ ?_
     · rw [curveLength_congr (Q := catN x γ n) (fun t ht => by
-        simp only [catN, if_pos ht.2])]
+        simp only [catN, ite_eq_left ht.2])]
       refine le_trans ?_ (curveLength_catN n)
       exact curveLength_mono _ le_rfl (brk_lt_one n).le
     · set φ : ℝ → ℝ := fun t => (2 : ℝ) ^ (n + 1) * (t - brk n)
@@ -161,13 +161,13 @@ def catL (u : X) (t : ℝ) : X := by
 lemma catL_eq (u : X) {n : ℕ} {t : ℝ} (ht : t ≤ brk n) : catL x γ u t = catN x γ n t := by
   classical
   have h : ∃ n, t ≤ brk n := ⟨n, ht⟩
-  simp only [catL, dif_pos h]
+  simp only [catL, dite_eq_left h]
   exact (catN_stable x γ (Nat.find_spec h) n (Nat.find_min' h ht)).symm
 
 lemma catL_one (u : X) : catL x γ u 1 = u := by
   classical
   have h : ¬ ∃ n, (1 : ℝ) ≤ brk n := fun ⟨n, hn⟩ => (brk_lt_one n).not_ge hn
-  simp only [catL, dif_neg h]
+  simp only [catL, dite_eq_right h]
 
 variable {x γ}
 
@@ -191,7 +191,7 @@ lemma edist_catN_catL (u : X) (hx : Tendsto x atTop (𝓝 u)) (n : ℕ) (t : ℝ
     rw [catL_eq x γ u hm']
     exact (edist_catN x γ (max m n) (le_max_right _ _) t ht.le).trans
       (htail _ (le_max_right _ _))
-  · have hL : catL x γ u t = u := by simp only [catL, dif_neg hex]
+  · have hL : catL x γ u t = u := by simp only [catL, dite_eq_right hex]
     rw [hL]
     have hlim : Tendsto (fun m => edist (x n) (x m)) atTop (𝓝 (edist (x n) u)) :=
       tendsto_const_nhds.edist hx
@@ -229,7 +229,7 @@ theorem internalEDist_le_tsum_of_paths {Y : Set X} {u : X} (hu : u ∈ Y)
     · obtain ⟨m, hm⟩ := hs1
       rw [catL_eq x γ u hm]
       exact catN_mem x γ hx0 hγY m s
-    · simp only [catL, dif_neg hs1]; exact hu
+    · simp only [catL, dite_eq_right hs1]; exact hu
   calc internalEDist Y (x 0) u = internalEDist Y (catL x γ u 0) (catL x γ u 1) := by rw [h0, h1]
     _ ≤ pathLength p := internalEDist_le_pathLength p hY
     _ = curveLength (catL x γ u) 0 1 := hp

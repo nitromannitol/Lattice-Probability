@@ -19,10 +19,10 @@ theorem det_eq_neg_one_pow_mul_det_submatrix_of_last_column {t : ℕ}
       (C.submatrix r.succAbove Fin.castSucc).det := by
   rw [det_succ_column C (Fin.last t)]
   rw [Finset.sum_eq_single r]
-  · rw [h, if_pos rfl, mul_one]
+  · rw [h, ite_eq_left rfl, mul_one]
     rw [Fin.succAbove_last, Fin.val_last]
   · intro x _ hxr
-    rw [h, if_neg hxr, mul_zero, zero_mul]
+    rw [h, ite_eq_right hxr, mul_zero, zero_mul]
   · intro hnot
     exact False.elim (hnot (Finset.mem_univ r))
 

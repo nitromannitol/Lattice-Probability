@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent4Ver at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Dimension.GMCIdent4Ver at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal and eLpNorm_one_eq_lintegral_enorm take the measurability hypothesis, now supplied. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent4Circ
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdentAbs
@@ -199,10 +199,10 @@ lemma exists_version_wnField (hW : IsWhiteNoise P' W) (μ : Measure ℂ) :
       (memLp_measKer_circle h.choose.2.1 h.choose.2.2)
     refine ⟨fun ω => Real.sqrt Real.pi * Y ω, hY.const_mul _, ?_⟩
     filter_upwards [hYe] with ω hω
-    simp only [GMCIdent3.wnField, circExt, dif_pos h, wnCircVec]
+    simp only [GMCIdent3.wnField, circExt, dite_eq_left h, wnCircVec]
     rw [hω]
   · exact ⟨fun _ => 0, measurable_const, Eventually.of_forall fun ω => by
-      simp only [GMCIdent3.wnField, circExt, dif_neg h]⟩
+      simp only [GMCIdent3.wnField, circExt, dite_eq_right h]⟩
 
 /-- a version of the white-noise field with `𝓖_∞`-measurable coordinates -/
 def wnFieldVer (hW : IsWhiteNoise P' W) (ω : Ω') : FieldSample := fun μ =>

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.SpatialMaximalInequality at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.SpatialMaximalInequality at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseRationalMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
@@ -215,7 +215,7 @@ theorem exists_originSelected_of_bounds {R : MarkedReRooting Ω} {ω : Ω}
   obtain ⟨k₁, hk₁⟩ := hgt
   have hle : k₀ ≤ k₁ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact absurd hk₀ (not_le.2 (lt_of_lt_of_le hk₁ (hmono.monotone hcon.le)))
   exact exists_originSelected _ _ _ hm hle hk₀ hk₁
 
@@ -259,7 +259,7 @@ theorem exists_param_originSelected_of {R : MarkedReRooting Ω} {ω : Ω}
   have hab : a < b := by
     rw [hka, hkb] at hlt
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     exact absurd (ENNReal.ofReal_le_ofReal hcon) (not_le.2 hlt)
   have hb0 : 0 < b := lt_of_le_of_lt ha0 hab
   have hlolt : (if 0 < a then Real.log a else Real.log b - 1) < Real.log b := by
@@ -278,7 +278,7 @@ theorem exists_param_originSelected_of {R : MarkedReRooting Ω} {ω : Ω}
       have hstep := Real.exp_lt_exp.2 hq1'
       rw [Real.exp_log hpos] at hstep
       exact hstep.le
-    · push_neg at hpos
+    · push Not at hpos
       exact le_trans hpos (Real.exp_pos _).le
   refine ⟨q, param_pos q, ?_, ?_⟩
   · show blockIndex (decode (R.env ω)) (R.grid ω) (originIndex k) ≤ ENNReal.ofReal (param q)
@@ -315,7 +315,7 @@ theorem blockLevel_mono_of_exists {R : MarkedReRooting Ω} {ω : Ω}
   obtain ⟨k', hk'⟩ := hex'
   rw [blockLevel_eq hmono hk, blockLevel_eq hmono hk']
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hstep : blockIndex (decode (R.env ω)) (R.grid ω) (originIndex (k' + 1))
       ≤ blockIndex (decode (R.env ω)) (R.grid ω) (originIndex k) :=
     hmono.monotone (by omega)
@@ -603,7 +603,7 @@ theorem measure_exists_originAverage_gt_le_of_chain (R : MarkedReRooting Ω) {μ
     exact hk
   refine ⟨q, ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hle' : ENNReal.ofReal |μ[F|𝒢 q] ω| ≤ ENNReal.ofReal t :=
     ENNReal.ofReal_le_ofReal hcon
   have hle'' : ENNReal.ofReal (μ[F|𝒢 q] ω) ≤ ENNReal.ofReal |μ[F|𝒢 q] ω| :=
@@ -732,7 +732,7 @@ theorem exists_rat_ballAverage (R : MarkedReRooting Ω) (F : Ω → ℝ) (ω : �
     rw [hIc] at hkey
     have hlt : lam * r ^ 2 < c := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact absurd (ENNReal.ofReal_le_ofReal hcon) (not_le.2 hkey)
     have hcpos : 0 < c := lt_of_le_of_lt (by positivity) hlt
     have hc0 : 0 ≤ c / lam := by positivity
@@ -1071,12 +1071,12 @@ theorem measure_ballMaximal_gt_le_of_originBound (R : MarkedReRooting Ω) {μ : 
     · have hset : S n =
           ballAverage R F ((Denumerable.ofNat ℚ n : ℚ) : ℝ) ⁻¹' Set.Ioi (ENNReal.ofReal lam) := by
         ext ω
-        simp only [hSdef, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_Ioi, hpos, true_and]
+        simp only [hSdef, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_Ioi, hpos, true_and]
       rw [hset]
       exact measurable_ballAverage henv _ measurableSet_Ioi
     · have hset : S n = (∅ : Set Ω) := by
         ext ω
-        simp only [hSdef, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+        simp only [hSdef, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
         intro hc
         exact absurd hc hpos
       rw [hset]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Main3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Main3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Main2
 
@@ -43,7 +43,7 @@ theorem lintegral_revHit_killed (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) 
           (fun s => g (fun i => (revHit (dpath σ (-μ) b ω) c).2 (s.toNNReal + u i))) s) ∂P
       = ENNReal.ofReal (occDens σ μ 0)
           * ∫⁻ z, chiKill b P σ μ c z * psiRev b P σ μ u U r g z := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have hTm : Measurable fun ω => hitLevel (dpath σ (-μ) b ω) (-c) :=
     measurable_hitLevel_dpath hb σ (-μ) (-c)
   have hU := measurable_uncurry_dpath_toNNReal hb σ (-μ)

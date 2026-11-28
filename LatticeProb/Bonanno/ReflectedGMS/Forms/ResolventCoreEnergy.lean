@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreSquareCompensation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreLinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinEnergy
@@ -56,7 +56,7 @@ theorem rawResolventCoreMartingale_stationary_increment_energy
     (∫ ω, (rawResolventCoreMartingale PF G m q t ω -
         rawResolventCoreMartingale PF G m q s ω) ^ 2 ∂reflectedSpeedLaw PF m) =
       ((t : ℝ) - (s : ℝ)) * (2 * G.Energy (countableResolventCoreFeature G m q)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hu := countableResolventCoreFeature_hasFiniteEnergy G m q
   have h2 := (rawResolventCoreMartingale_memLp_two h hG hm hmsum q
     (reflectedSpeedLaw PF m) t).sub

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J10 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J10 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1C
 import LatticeProb.Bonanno.LQGMetric.Blueprint.StoppingAE
 
@@ -86,7 +86,7 @@ theorem t39j10_isLocalSetDet_genAE {γ : ℝ} {D : DistC → ContMetric} {c : �
     obtain ⟨F, hF, hEF⟩ := conf21_trace_stop hD hh hlen 𝒜 hb hc hhit hsat hmono _ U hU hG
     refine ⟨F, hF, EventuallyEq.trans ?_ hEF⟩
     rw [hfl]
-    exact Filter.EventuallyEq.inter (Filter.EventuallyEq.refl _ _) (he₁.inter he₀.compl)
+    exact Filter.EventuallyEqSet.inter (Filter.EventuallyEq.refl _ _) (he₁.inter he₀.compl)
   have hae : {ω | 𝒜 (D (h ω)) (τ ω) ⊆ U} =ᵐ[P] ⋃ n : ℕ, {ω | 𝒜 (D (h ω)) (τn n ω) ⊆ U} := by
     filter_upwards [hlen, hpos] with ω hω hτω
     refine propext ⟨fun H => ?_, fun H => ?_⟩

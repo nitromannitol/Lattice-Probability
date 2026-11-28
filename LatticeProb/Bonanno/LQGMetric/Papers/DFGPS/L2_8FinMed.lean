@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinMed at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinMed at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8FinCmp
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8FinCross
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8GffLaw
@@ -133,7 +133,7 @@ theorem aEps_lambda_bounds {ξ : ℝ} {Ω' : Type} [MeasurableSpace Ω'] {P' : M
   -- positivity of `λ_ε`
   have hlam : 0 < lam := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have hall : Elow = univ := by
       ext ω
       simp only [Elow, mem_ofPred_eq, mem_univ, iff_true]
@@ -168,7 +168,7 @@ theorem aEps_lambda_bounds {ξ : ℝ} {Ω' : Type} [MeasurableSpace Ω'] {P' : M
   have hbdd : BddBelow {m : ℝ | (2 : ℝ≥0∞)⁻¹ ≤ normGFFLaw {h | lfppCrossIn ξ ε h ≤ m}} := by
     refine ⟨0, fun m hm => ?_⟩
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     have he : {h | lfppCrossIn ξ ε h ≤ m} = ∅ := by
       ext h; simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_le]
       exact lt_of_lt_of_le hneg (lfppCrossIn_nonneg ξ ε h)
@@ -180,7 +180,7 @@ theorem aEps_lambda_bounds {ξ : ℝ} {Ω' : Type} [MeasurableSpace Ω'] {P' : M
   have hlo : m₁ ≤ aEpsDF ξ ε := by
     refine le_csInf ⟨m₀, hm₀⟩ fun m hm => ?_
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hmeas : NullMeasurableSet {h | lfppCrossIn ξ ε h ≤ m} (P.map g) := by
       rw [← hlaw]
       exact nullMeasurableSet_le (aemeasurable_lfppCrossIn_normGFFLaw ξ ε hε) aemeasurable_const

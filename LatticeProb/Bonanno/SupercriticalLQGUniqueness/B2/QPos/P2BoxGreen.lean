@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GreenBounds
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipSum
 
@@ -79,7 +79,7 @@ theorem green_inr_ge_boundary (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) 
   have hM0 : (M : ℝ) ≠ 0 := by exact_mod_cast (show M ≠ 0 by omega)
   have hval : Γ.interpInd M {v} (Sum.inr (e, k)) = (M - (k.val + 1) : ℝ) / M := by
     rw [interpInd_inr, ht, hh]
-    simp only [ext_some, Finset.mem_singleton, if_true, ext_none]
+    simp only [ext_some, Finset.mem_singleton, ite_true, ext_none]
     field_simp
     ring
   rw [hval] at h

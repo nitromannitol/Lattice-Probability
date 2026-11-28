@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
@@ -266,7 +266,7 @@ theorem conf36_fatG_ball (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlaneGFF h P
   refine GM.gm_aeEventIn_iInter fun k => conf36_internalDiam_aeEventIn hD hh cc hr z _ _ _ _ ?_
   intro _ _ w hw
   have hC : confComp (confFree (p.δ * r) z r T) k ⊆ confFull (p.δ * r) z r :=
-    (confComp_subset k.2).trans diff_subset
+    (confComp_subset k.2).trans Set.sdiff_subset
   have hw' := confFatW_subset_annulus hε hεr z hC hw
   show dist w z < 5 * r
   rw [dist_eq_norm]; exact hw'.2

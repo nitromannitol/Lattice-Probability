@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Complex.JordanMapCurve at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Complex.JordanMapCurve at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMap
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
@@ -138,8 +138,8 @@ theorem jm_isPreconnected_diff_of_isJordanCurve {Γ : Set ℂ} (hΓ : IsJordanCu
       · rintro ⟨x, ⟨hx, hxp⟩, rfl⟩
         exact ⟨⟨x, hx, rfl⟩, fun h => hxp (hγi hx hp (mem_singleton_iff.1 h))⟩
     rw [he]
-    exact (jm_isPreconnected_sphere_diff hp).image _ (hγc.mono diff_subset)
-  · rw [diff_singleton_eq_self hq]
+    exact (jm_isPreconnected_sphere_diff hp).image _ (hγc.mono sdiff_subset)
+  · rw [sdiff_singleton_eq_self hq]
     exact jm_isPreconnected_sphere.image _ hγc
 
 /-- **J2 (generic, Jordan form; Carathéodory, Pommerenke 1992 Thm 2.6).** For `U ⊆ ℂ` open,

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Prop43cMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Prop43cMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Prop43cAsm
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Prop43bDense
 
@@ -87,7 +87,7 @@ theorem gm_P4_3_core (h22 : P2_2) (h35 : P3_5) (h55 : L5_5) (h52 : P5_2) (h38 : 
       (bumpFamAt S (U r) (fb r) (gb r) r (hdat r hr).1 z : Set TestC) z a b) else ∅
   have hEf : ∀ r (hr : S.ρ * r ∈ gR) z a b, Ef r z a b = constCore (frkE D D' sel cs Cs c₂ b₀
       (Real.exp (3 * S.Λ₀)) r (bumpFamAt S (U r) (fb r) (gb r) r (hdat r hr).1 z : Set TestC)
-      z a b) := fun r hr z a b => dif_pos hr
+      z a b) := fun r hr z a b => dite_eq_left hr
   have l0 : (![1 / 4, 2, 3, 4, 5] : Fin 5 → ℝ) 0 = 1 / 4 := rfl
   have l1 : (![1 / 4, 2, 3, 4, 5] : Fin 5 → ℝ) 1 = 2 := rfl
   have l2 : (![1 / 4, 2, 3, 4, 5] : Fin 5 → ℝ) 2 = 3 := rfl
@@ -106,7 +106,7 @@ theorem gm_P4_3_core (h22 : P2_2) (h35 : P3_5) (h55 : L5_5) (h52 : P5_2) (h38 : 
   · -- invariance of `𝔈`
     by_cases hr : S.ρ * r ∈ gR
     · rw [hEf r hr]; exact addConst_mem_constCore_iff _ g c
-    · simp only [Ef, dif_neg hr, mem_empty_iff_false]
+    · simp only [Ef, dite_eq_right hr, mem_empty_iff_false]
   · -- (1) density of radii (Prop 3.5 at an auxiliary whole-plane GFF)
     intro ε hε
     obtain ⟨Ω₀, _, P₀, h₀, hP₀, hh₀⟩ := GFFExist.exists_wholePlaneGFF

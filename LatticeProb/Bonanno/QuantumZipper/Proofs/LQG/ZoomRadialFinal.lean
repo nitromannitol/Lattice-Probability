@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.ZoomRadialFinal at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.ZoomRadialFinal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
@@ -76,7 +76,7 @@ theorem aemeasurable_wedgePath {α Q : ℝ} {A : ℝ → Ω → ℝ} (hA : IsWed
     · have heq : (fun ω => WedgeTrans.wA α Q B₀ B₀' t ω)
           = fun ω => √2 * B₀ t.toNNReal ω + (α - Q) * t := by
         funext ω
-        simp only [WedgeTrans.wA, wedgePath, if_pos ht]
+        simp only [WedgeTrans.wA, wedgePath, ite_eq_left ht]
       rw [heq]
       exact (((hB₀m.of_uncurry_left (x := t.toNNReal)).const_mul (√2)).add_const _)
     · have heq : (fun ω => WedgeTrans.wA α Q B₀ B₀' t ω)
@@ -84,7 +84,7 @@ theorem aemeasurable_wedgePath {α Q : ℝ} {A : ℝ → Ω → ℝ} (hA : IsWed
               - (α - Q) * s)).toNNReal ω - (α - Q) * (-t + lastZero (fun s : ℝ =>
                 √2 * B₀' s.toNNReal ω - (α - Q) * s)) := by
         funext ω
-        simp only [WedgeTrans.wA, wedgePath, if_neg ht]
+        simp only [WedgeTrans.wA, wedgePath, ite_eq_right ht]
       rw [heq]
       refine hYtJ.comp (measurable_id.prodMk ?_)
       exact (measurable_const.add hLm)
@@ -98,9 +98,9 @@ theorem aemeasurable_wedgePath {α Q : ℝ} {A : ℝ → Ω → ℝ} (hA : IsWed
   funext t
   rw [hAB ω t]
   by_cases ht : 0 ≤ t
-  · simp only [WedgeTrans.wA, wedgePath, if_pos ht]
+  · simp only [WedgeTrans.wA, wedgePath, ite_eq_left ht]
     rw [← h1 t.toNNReal]
-  · simp only [WedgeTrans.wA, wedgePath, if_neg ht, hYeq, h2']
+  · simp only [WedgeTrans.wA, wedgePath, ite_eq_right ht, hYeq, h2']
 
 /-! ## 6. Evaluating a path at a measurable time with countable range -/
 

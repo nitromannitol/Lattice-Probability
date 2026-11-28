@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryGridMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleL2MaximalEnvelope
@@ -134,7 +134,7 @@ private theorem stationaryGridPotential_increment_sq_integral_eq
   let R : ℕ → PF.Ω → ℝ := fun k ω =>
     (PF.X (stationaryGridTime δ k) ω).elim 0
       (unweight m (fullFormSemigroup G m δ (valueInclusion G m U)))
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hY2 : ∀ k, MemLp (Y k) 2 μ := fun k =>
     memLp_two_reflected_unweight_speedLaw h hG hm hmsum
       (valueInclusion G m U) (stationaryGridTime δ k)
@@ -242,7 +242,7 @@ theorem stationaryGridMartingale_sq_integral_le
   let M := stationaryGridMartingale PF G m U δ
   let Y := stationaryGridPotential PF G m U δ
   let F := stationaryGridFiltration PF δ
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hM : Martingale M F μ := stationaryGridMartingale_isMartingale
     h hG hm hmsum U δ
   have hM2 : ∀ k, MemLp (M k) 2 μ :=
@@ -308,7 +308,7 @@ theorem stationaryGridMartingale_maximal_sq_integral_le
         (fun k => |stationaryGridMartingale PF G m U δ k ω|)) ^ 2
         ∂reflectedSpeedLaw PF m) ≤
       32 * N * (δ : ℝ) * G.Energy (unweight m (valueInclusion G m U)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hmax := martingale_abs_discrete_maximal_integral_le
     (stationaryGridMartingale_isMartingale h hG hm hmsum U δ)
     (stationaryGridMartingale_memLp_two h hG hm hmsum U δ) N

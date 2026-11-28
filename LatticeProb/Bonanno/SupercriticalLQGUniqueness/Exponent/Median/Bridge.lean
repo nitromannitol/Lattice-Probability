@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Median.Bridge at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.Median.Bridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.HeatVersion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Inputs.Gaussian
@@ -40,7 +40,7 @@ theorem octave_crossing_cdf_bounds
           P {ω | rectLen ξ (fun z => phiVer W P ε 1 z ω) (rectAB 1 1) ≤
             ENNReal.ofReal (Real.exp (|ξ| * (B * Real.sqrt (m + 1 : ℝ)))) * a} +
             ENNReal.ofReal (1 / 8 : ℝ) := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   obtain ⟨B, hB, htail⟩ := Inputs.Gaussian.octave_sup_sqrt hW
   refine ⟨B, hB, ?_⟩
   intro m ε hε hεlo hεhi a
@@ -141,7 +141,7 @@ theorem map_lenN_eq
       (rectAB 1 1)).toReal ∈ S} =
     P₂ {ω | (rectLen ξ (fun z => phiVer V P₂ ((2 : ℝ)⁻¹ ^ m) 1 z ω)
       (rectAB 1 1)).toReal ∈ S}
-  simpa only [rectLen, Set.mem_setOf_eq] using he
+  simpa only [rectLen, Set.mem_ofPred_eq] using he
 
 theorem lambdaN_eq_of_whiteNoise
     {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₂]
@@ -162,7 +162,7 @@ theorem dyadic_quantile_sandwich
       ellN ξ W P m (ENNReal.ofReal (1 / 8 : ℝ)) ∧
     ellBarN ξ W P m (ENNReal.ofReal (1 / 8 : ℝ)) ≤
       Real.exp (K * Real.sqrt m) * lambdaN ξ W P m := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   dsimp
   let q : ℝ≥0∞ := ENNReal.ofReal (1 / 8 : ℝ)
   have hq0 : 0 < q := ENNReal.ofReal_pos.mpr (by norm_num)
@@ -281,7 +281,7 @@ theorem dyadic_crossing_quantile_cdf
       ENNReal.ofReal (ellN ξ W P m q)} ≤ q ∧
     1 - q ≤ P {ω | rectLen ξ (fun z => phiMN W P 0 m z ω) (rectAB 1 1) ≤
       ENNReal.ofReal (ellBarN ξ W P m q)} := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   have hv := isPhiVersion_phiMN hW (Nat.zero_le m)
   have hfin (ω : Ω) : rectLen ξ (fun z => phiMN W P 0 m z ω) (rectAB 1 1) ≠ ∞ :=
     rectLen_ne_top (rectAB 1 1) (by norm_num [rectAB])

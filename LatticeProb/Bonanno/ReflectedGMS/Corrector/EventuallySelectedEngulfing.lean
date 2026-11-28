@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.EventuallySelectedEngulfing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.EventuallySelectedEngulfing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
@@ -219,7 +219,7 @@ theorem measure_preimage_centredCyl (hlaw : UniformGridLaw ν) {δ : ℝ} (hδ0 
 theorem measure_compl_preimage_centredCyl_le (hlaw : UniformGridLaw ν) {δ : ℝ} (hδ0 : 0 ≤ δ)
     (k : ℤ) :
     ν ((gridCylinder k 0 ⁻¹' centredCyl δ)ᶜ) ≤ ENNReal.ofReal (4 * δ) := by
-  haveI : IsProbabilityMeasure ν := hlaw.1
+  have : IsProbabilityMeasure ν := hlaw.1
   by_cases hδ1 : δ ≤ 1 / 2
   · have hmeas : MeasurableSet (gridCylinder k 0 ⁻¹' centredCyl δ) :=
       DyadicGridLaw.measurable_gridCylinder k 0 (measurableSet_centredCyl δ)
@@ -227,7 +227,7 @@ theorem measure_compl_preimage_centredCyl_le (hlaw : UniformGridLaw ν) {δ : �
       tsub_le_iff_right, ← ENNReal.ofReal_add (by linarith) (sq_nonneg _), ← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal (by nlinarith [sq_nonneg δ])
   · have h1 : (1 : ℝ) < 4 * δ := by
-      push_neg at hδ1
+      push Not at hδ1
       linarith
     calc ν ((gridCylinder k 0 ⁻¹' centredCyl δ)ᶜ) ≤ 1 := prob_le_one
       _ = ENNReal.ofReal 1 := ENNReal.ofReal_one.symm
@@ -240,7 +240,7 @@ def EventuallyCentred (D : Grid) : Prop :=
 /-- **Almost every grid is eventually centred at every margin.**  Borel–Cantelli applied to
 the summable bound `4 N 2^{-k}`. -/
 theorem ae_eventuallyCentred (hlaw : UniformGridLaw ν) : ∀ᵐ D ∂ν, EventuallyCentred D := by
-  haveI : IsProbabilityMeasure ν := hlaw.1
+  have : IsProbabilityMeasure ν := hlaw.1
   have hfix : ∀ N : ℕ, ∀ᵐ D ∂ν, ∀ᶠ k : ℕ in atTop, D ∈ CentredAt (N : ℝ) (k : ℤ) := by
     intro N
     have hN : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
@@ -264,7 +264,7 @@ theorem ae_eventuallyCentred (hlaw : UniformGridLaw ν) : ∀ᵐ D ∂ν, Eventu
       have heq : {D : Grid | ¬ ∀ᶠ k : ℕ in atTop, D ∉ s k}
           = {D : Grid | ∃ᶠ k : ℕ in atTop, D ∈ s k} := by
         ext D
-        simp only [Set.mem_setOf_eq, Filter.not_eventually, not_not]
+        simp only [Set.mem_ofPred_eq, Filter.not_eventually, not_not]
       rw [heq]
       exact MeasureTheory.measure_setOfPred_frequently_eq_zero hsum
     filter_upwards [hae] with D hD
@@ -374,7 +374,7 @@ theorem eventually_exists_selected_engulfing (F : IndexedCells V) (hF : Geometry
   -- the level of `s` is at least `K`
   have hlev : (K : ℤ) ≤ s.1 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hphase : D.phase < 1 := D.phase_mem.2
     have hcast : ((s.1 : ℤ) : ℝ) ≤ (K : ℝ) - 1 := by
       have h1 : s.1 ≤ (K : ℤ) - 1 := by omega

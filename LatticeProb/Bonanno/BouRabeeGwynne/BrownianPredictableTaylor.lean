@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianPredictableTaylor at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianPredictableTaylor at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianPredictableMoments
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianTaylorBound
 
@@ -67,14 +67,14 @@ theorem standardBrownianLaw_predictable_taylor_bound {d : ℕ}
   let lin : BrownianPath d → ℝ := fun ω ↦ ∑ i, L i ω * (ω (t + s) i - ω t i)
   let quad : BrownianPath d → ℝ := fun ω ↦ ∑ i, ∑ j, H i j ω *
     ((ω (t + s) i - ω t i) * (ω (t + s) j - ω t j))
-  have hilin : Integrable lin μ := integrable_finset_sum _ (fun i _ ↦
+  have hilin : Integrable lin μ := integrable_finsetSum _ (fun i _ ↦
     standardBrownianLaw_integrable_predictable_linear hμ t s (hL i) (hiL i) i)
-  have hiquad : Integrable quad μ := integrable_finset_sum _ (fun i _ ↦
-    integrable_finset_sum _ (fun j _ ↦
+  have hiquad : Integrable quad μ := integrable_finsetSum _ (fun i _ ↦
+    integrable_finsetSum _ (fun j _ ↦
       standardBrownianLaw_integrable_predictable_quadratic hμ t s (hH i j) (hiH i j) i j))
   have hlinzero : (∫ ω, lin ω ∂μ) = 0 := by
     dsimp [lin]
-    rw [integral_finset_sum _ (fun i _ ↦
+    rw [integral_finsetSum _ (fun i _ ↦
       standardBrownianLaw_integrable_predictable_linear hμ t s (hL i) (hiL i) i)]
     apply Finset.sum_eq_zero
     intro i hi

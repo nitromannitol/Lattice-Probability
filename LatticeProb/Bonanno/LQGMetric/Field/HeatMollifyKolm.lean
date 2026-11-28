@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyKolm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatMollifyKolm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyLip
 import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.G1FMKolm5
@@ -227,7 +227,7 @@ theorem IsWholePlaneGFF.ae_eventually_gaussDiffProc_le (hh : IsWholePlaneGFF h P
     exact ENNReal.ofReal_ne_top
   filter_upwards [ae_eventually_notMem hBC] with ω hω
   filter_upwards [hω] with n hn q hq
-  simp only [mem_setOf_eq, not_exists, not_and, not_lt] at hn
+  simp only [mem_ofPred_eq, not_exists, not_and, not_lt] at hn
   have := hn q hq
   norm_num at this
   simpa [l] using this

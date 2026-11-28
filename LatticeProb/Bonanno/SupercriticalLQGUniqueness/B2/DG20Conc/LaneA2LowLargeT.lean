@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowThreshold
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2RateAbsorb
 
@@ -55,7 +55,7 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
   have hH : 36 ≤ H := le_max_left _ _
   refine ⟨H, C, c, hH, hC, hc, ?_⟩
   intro Ω _ P W hW m hm B hB T hT v z
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have h36 : 36 < T := hH.trans_lt hT
   obtain ⟨S, M, hS6, hM, hSsq, hlogS, heUp, heLow⟩ :=
     laneA2_split_parameter hξ h36

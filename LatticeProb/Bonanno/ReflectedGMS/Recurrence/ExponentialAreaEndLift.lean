@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ExponentialAreaEndLift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.ExponentialAreaEndLift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.QuenchedFormulation
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureCutoffBounds
 
@@ -126,7 +126,7 @@ theorem ae_exists_expLift_of_massTransport (ν : Measure Env)
             AvoidsSpatialInfinity (decode e) (fun t => Xexp t ω) := by
   filter_upwards [AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hν hFE hMax]
     with e hcute hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   obtain ⟨hmin, hrate, hwalk, -⟩ := hdat
   obtain ⟨r₀, C, hr₀, hC, ho, hDiam, hMass⟩ := hcute (zf.at e) ⟨n, hn⟩
   exact exists_expLift_of_logCutoff_hypotheses e zf hz D hG hwalk hrate ⟨n, hn⟩

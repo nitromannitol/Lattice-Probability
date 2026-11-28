@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableBlockMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
@@ -130,7 +130,7 @@ open Classical in
 theorem firstAnchorChain_eq_chainEnum_find {G : ReflectedWalk.ConductanceGraph V}
     {A : Set V} {x : V} (h : ∃ n : ℕ, IsAnchorChain G A x (chainEnum n)) :
     firstAnchorChain G A x = chainEnum (Nat.find h) :=
-  dif_pos h
+  dite_eq_left h
 
 /-- The enumerated form of the existence of an anchor chain. -/
 theorem exists_index_isAnchorChain {G : ReflectedWalk.ConductanceGraph V} {A : Set V}
@@ -167,9 +167,9 @@ variable {V : Type*} {Ω : Type*} [MeasurableSpace Ω]
 /-- A set defined by a condition not depending on the parameter is measurable. -/
 theorem measurableSet_const_prop (p : Prop) : MeasurableSet {_ω : Ω | p} := by
   by_cases h : p
-  · simp only [h, Set.setOf_true]
+  · simp only [h, Set.ofPred_true]
     exact MeasurableSet.univ
-  · simp only [h, Set.setOf_false]
+  · simp only [h, Set.ofPred_false]
     exact MeasurableSet.empty
 
 /-- **Fibres of a countably valued measurable map survive an arbitrary map.** -/
@@ -184,7 +184,7 @@ theorem measurableSet_fiber_comp {β γ : Type*} [Countable β] {F : Ω → β}
     · intro hω
       obtain ⟨b, hb⟩ := Set.mem_iUnion.1 hω
       have hb' : F ω = (b : β) := hb
-      rw [Set.mem_setOf_eq, hb']
+      rw [Set.mem_ofPred_eq, hb']
       exact b.2
   rw [hset]
   exact MeasurableSet.iUnion fun b => hF (b : β)
@@ -206,7 +206,7 @@ theorem measurableSet_fiber_comp₂ {β₁ β₂ γ : Type*} [Countable β₁] [
       obtain ⟨b, hb⟩ := Set.mem_iUnion.1 hω
       have hb1 : F₁ ω = (b : β₁ × β₂).1 := hb.1
       have hb2 : F₂ ω = (b : β₁ × β₂).2 := hb.2
-      rw [Set.mem_setOf_eq, hb1, hb2]
+      rw [Set.mem_ofPred_eq, hb1, hb2]
       exact b.2
   rw [hset]
   exact MeasurableSet.iUnion fun b => (h₁ _).inter (h₂ _)
@@ -235,7 +235,7 @@ theorem measurableSet_isChain {G : Ω → ReflectedWalk.ConductanceGraph V}
               = {ω : Ω | (0 : ℝ) < (G ω).c a b}
                 ∩ {ω : Ω | (b :: t').IsChain (G ω).toSimpleGraph.Adj} := by
             ext ω
-            simp only [Set.mem_setOf_eq, Set.mem_inter_iff, List.isChain_cons_cons,
+            simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, List.isChain_cons_cons,
               ReflectedWalk.ConductanceGraph.toSimpleGraph_adj]
           rw [hset]
           exact (measurableSet_lt measurable_const (hG a b)).inter ih
@@ -248,7 +248,7 @@ theorem measurableSet_isAnchorChain {G : Ω → ReflectedWalk.ConductanceGraph V
   by_cases hne : l = []
   · have hset : {ω : Ω | IsAnchorChain (G ω) (A ω) x l} = (∅ : Set Ω) := by
       ext ω
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨h, -⟩
       exact h hne
     rw [hset]
@@ -266,7 +266,7 @@ theorem measurableSet_isAnchorChain {G : Ω → ReflectedWalk.ConductanceGraph V
       exact (measurableSet_isChain hG l).inter (hA _)
     · have hset : {ω : Ω | IsAnchorChain (G ω) (A ω) x l} = (∅ : Set Ω) := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨hne', -, hh, -⟩
         exact hhead hh
       rw [hset]
@@ -348,7 +348,7 @@ theorem mem_seedFinset_self (x : V) : x ∈ (seedFinset (vertexIndex x) : Finset
   have hex : ∃ v : V, vertexIndex v = vertexIndex x := ⟨x, rfl⟩
   have hchoose : hex.choose = x := vertexIndex_injective hex.choose_spec
   simp only [seedFinset]
-  rw [dif_pos hex, Finset.mem_singleton]
+  rw [dite_eq_left hex, Finset.mem_singleton]
   exact hchoose.symm
 
 theorem mem_seedUpTo_self (x : V) : x ∈ (seedUpTo (vertexIndex x) : Finset V) :=
@@ -412,14 +412,14 @@ theorem measurableSet_biUnion_eq {H : Ω → V → Finset V}
   · intro t
     have hset : {ω : Ω | (∅ : Finset V).biUnion (H ω) = t} = {_ω : Ω | (∅ : Finset V) = t} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Finset.biUnion_empty]
+      simp only [Set.mem_ofPred_eq, Finset.biUnion_empty]
     rw [hset]
     exact measurableSet_const_prop _
   · intro a K' _ ih t
     have hset : {ω : Ω | (insert a K').biUnion (H ω) = t}
         = {ω : Ω | (fun s₁ s₂ : Finset V => s₁ ∪ s₂) (H ω a) (K'.biUnion (H ω)) = t} := by
       ext ω
-      simp only [Set.mem_setOf_eq, Finset.biUnion_insert]
+      simp only [Set.mem_ofPred_eq, Finset.biUnion_insert]
     rw [hset]
     exact measurableSet_fiber_comp₂ (hH a) ih (fun s₁ s₂ => s₁ ∪ s₂) t
 

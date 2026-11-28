@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.ProductRooting at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.ProductRooting at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.RootingShiftLimit
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.RootingMeasurable
 
@@ -44,7 +44,7 @@ theorem ae_normalizedRootingMap_eq_add_logRootingShift_prod
         ((hh.1.measurable.comp measurable_fst).prodMk measurable_snd)
     · exact (measurable_add_logRootingShift γ).comp
         ((hh.1.measurable.comp measurable_fst).prodMk measurable_snd)
-  haveI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hroot : ∀ᵐ z ∂ν, ∀ᵐ ω ∂P,
       addConst (h ω + logRootingShift γ z)
         (-circleAvg (h ω + logRootingShift γ z) 1 0) =

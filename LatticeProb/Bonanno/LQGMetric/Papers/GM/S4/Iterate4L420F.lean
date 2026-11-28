@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L420F at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L420F at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3L420
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Stop
 
@@ -57,7 +57,7 @@ theorem gm_stopLastExit_eq_of_pathK {d : ContMetric} {𝕫 𝕨 : ℂ} {η : C(u
   have hset : {t : ℝ | ∃ u : unitInterval, (u : ℝ) = t ∧ η u ∈ K} =
       (s / L) • {t : ℝ | ∃ u : unitInterval, (u : ℝ) = t ∧ Q u ∈ K} := by
     ext t
-    simp only [Set.mem_smul_set, mem_setOf_eq, smul_eq_mul]
+    simp only [Set.mem_smul_set, Set.mem_ofPred_eq, smul_eq_mul]
     constructor
     · rintro ⟨u, rfl, hu⟩
       have huL : (u : ℝ) * L ∈ Icc 0 L :=
@@ -201,7 +201,7 @@ theorem gm_Ef_piece_Fk [P.IsComplete] (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 :
     have e : A ∩ E =
         A ∩ ({ω | K ⊆ filledBall (D (h ω)) 𝕫 (s4T D h 𝕫 R.ℓ 𝕣 ε β (k + 1) ω)} ∩ E) := by
       ext ω
-      simp only [mem_inter_iff, mem_setOf_eq]
+      simp only [mem_inter_iff, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨hω, hE⟩
         exact ⟨hω, (hsub ω hω).trans (gm_filledBall_mono _ _ (gm_s4S_le_s4T hε (k + 1) ω)), hE⟩
@@ -278,13 +278,13 @@ theorem gm_zkF_pair_aeEventIn [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem
         (gmStabEv D h 𝕫 R.ℓ 𝕣 ε β k (R.lam 0) (R.lam 3) R.ν (p4Rads R 𝕣 ε) z r ∩
           gmFk D h R 𝕫 𝕨 𝕣 ε β k) := by
       ext ω
-      simp only [zkF, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]
+      simp only [zkF, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]
       tauto
     rw [e]
     exact gm_aeEventIn_inter H1 H2
   · have e : {ω | (z, r) ∈ zkF D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω} ∩ gmFk D h R 𝕫 𝕨 𝕣 ε β k = ∅ := by
       ext ω
-      simp only [mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false]
+      simp only [mem_inter_iff, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
       rintro ⟨⟨⟨-, -, hr', -⟩, -⟩, -⟩
       exact hr hr'
     rw [e]

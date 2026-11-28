@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4OscExpect at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4OscExpect at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4ScaleVariance
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4GaussianChaining
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4HarmonicGaussian
@@ -53,7 +53,7 @@ theorem integrable_iSup_fin {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   classical
   have hmeas : Measurable fun ω => ⨆ i, f i ω := Measurable.iSup hm
   have hsum : Integrable (fun ω => ∑ i, |f i ω|) μ :=
-    integrable_finset_sum _ fun i _ => (hf i).abs
+    integrable_finsetSum _ fun i _ => (hf i).abs
   refine hsum.mono' hmeas.aestronglyMeasurable (Filter.Eventually.of_forall fun ω => ?_)
   have hbdd : BddAbove (Set.range fun i => f i ω) := (Set.finite_range _).bddAbove
   obtain ⟨i₀⟩ := (inferInstance : Nonempty ι)
@@ -92,7 +92,7 @@ theorem integral_iSup_signed_le {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodS
     fun h => T (boxHarmonicFieldCLM n (boxInnerOuterEquiv n S) h)
   have hXapp : ∀ h i, X h i = σ * hfun n S h (e.symm i).1 := by
     intro h i
-    simp only [X, T, ContinuousLinearMap.pi_apply, ContinuousLinearMap.smul_apply,
+    simp only [X, T, ContinuousLinearMap.pi_apply, smul_apply,
       smul_eq_mul]
     rw [hfun_of_mem (hmemS i)]
     rfl
@@ -188,7 +188,7 @@ theorem integral_iSup_signed_le {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodS
 theorem integral_osc_le {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k)
     {A : Finset (DGFFSite n)} (hA : A.Nonempty) (hreg : ∀ c ∈ A, inReg n z k c) :
     ∫ h, osc n z k A h ∂(boxDGFF n) ≤ 120 * Real.sqrt 5 * Real.sqrt coarseVarConst := by
-  haveI : Nonempty {c // c ∈ A} := ⟨⟨hA.choose, hA.choose_spec⟩⟩
+  have : Nonempty {c // c ∈ A} := ⟨⟨hA.choose, hA.choose_spec⟩⟩
   have h1 := integral_iSup_signed_le hk hA hreg 1 (Or.inl rfl)
   have h2 := integral_iSup_signed_le hk hA hreg (-1) (Or.inr rfl)
   simp only [one_mul, neg_one_mul] at h1 h2

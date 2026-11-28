@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegSwap at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegSwap at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.SmoothingConvergence
 
@@ -28,10 +28,10 @@ theorem foldH_conj' (z : ℂ) : foldH (conj z) = foldH z := by
   unfold foldH
   simp only [Complex.conj_im, Complex.conj_conj]
   rcases lt_trichotomy z.im 0 with h | h | h
-  · rw [if_pos (by linarith), if_neg (by linarith)]
+  · rw [ite_eq_left (by linarith), ite_eq_right (by linarith)]
   · have hz : conj z = z := Complex.conj_eq_iff_im.2 h
-    rw [if_pos (by linarith), if_pos (by linarith), hz]
-  · rw [if_neg (by linarith), if_pos (by linarith)]
+    rw [ite_eq_left (by linarith), ite_eq_left (by linarith), hz]
+  · rw [ite_eq_right (by linarith), ite_eq_left (by linarith)]
 
 theorem circleMap_conj' (c : ℂ) (ρ φ : ℝ) :
     circleMap (conj c) ρ φ = conj (circleMap c ρ (-φ)) := by
@@ -141,7 +141,7 @@ theorem foldedCircle_bind_comm (w : ℂ) (r ρ : ℝ) :
   have hint : Integrable (Function.uncurry fun θ φ =>
       A.indicator (1 : ℂ → ℝ) (foldH (circleMap (circleMap w r θ) ρ φ)))
       ((volume.restrict (Ico 0 (2 * π))).prod (volume.restrict (Ico 0 (2 * π)))) := by
-    haveI : IsFiniteMeasure (volume.restrict (Ico (0 : ℝ) (2 * π))) := by
+    have : IsFiniteMeasure (volume.restrict (Ico (0 : ℝ) (2 * π))) := by
       rw [isFiniteMeasure_restrict]; exact measure_Ico_lt_top.ne
     exact Integrable.of_bound hm.aestronglyMeasurable 1 (ae_of_all _ fun p => by
       rw [Real.norm_eq_abs]; exact hM _)

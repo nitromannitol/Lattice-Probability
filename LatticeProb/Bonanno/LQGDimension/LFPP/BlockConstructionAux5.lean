@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.BlockConstructionAux5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux4
 
 /-!
@@ -69,7 +69,7 @@ theorem measurable_dec : ∀ k, Measurable (P.dec k)
         ⋂ i : Fin P.M, (fun Y : Tri → ℝ => fun q => Y (P.tau d.fst i q)) ⁻¹'
           (P.dec k ⁻¹' {d.snd i}) := by
       ext Y
-      simp only [mem_preimage, mem_singleton_iff, mem_inter_iff, mem_setOf_eq, mem_iInter]
+      simp only [mem_preimage, mem_singleton_iff, mem_inter_iff, mem_ofPred_eq, mem_iInter]
       rw [dec_succ, DT.ext_iff']
       simp only [DT.fst_mk, DT.snd_mk]
       constructor

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLFPPMetricMeas at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLFPPMetricMeas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInputs
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Mul
@@ -33,7 +33,7 @@ theorem laneC_measurable_lfppD
     (hYc : ∀ ω, Continuous fun z => Y z ω)
     (hYm : ∀ z, Measurable (Y z)) (ξ : ℝ) (z w : ℂ) :
     Measurable fun ω => lfppD ξ (fun x => Y x ω) z w := by
-  letI : Countable gaussRat := gaussRat_countable.to_subtype
+  let : Countable gaussRat := gaussRat_countable.to_subtype
   have hcost (N : ℕ) (q : Fin N → gaussRat) :
       Measurable fun ω => chainCost ξ (fun x => Y x ω) z w N q := by
     change Measurable fun ω =>

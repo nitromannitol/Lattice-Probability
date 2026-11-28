@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Complex.JordanMap at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Complex.JordanMap at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.RMTStep3
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.HoloLog
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.CaraBdrySurj
@@ -144,27 +144,27 @@ theorem jm_exists_closedDisc_extension {U : Set ℂ} (hUo : IsOpen U) (hUc : IsP
     have hw1 : w ≠ 1 := fun h => by
       rw [h, mem_ball_zero_iff, norm_one] at hw
       exact lt_irrefl _ hw
-    simp only [hφdef, if_neg hw1]
+    simp only [hφdef, ite_eq_right hw1]
     rw [hEq (cayleyInv_mem_H hw), Function.comp_apply, cayley_cayleyInv hw1]
   -- on the circle, `φ` is the boundary map composed with `w ↦ ∞ or Re (cayleyInv w)`
   set g : ℂ → OnePoint ℝ := fun w => if w = 1 then OnePoint.infty else ((cayleyInv w).re : ℝ)
     with hgdef
   have hsph : ∀ w ∈ sphere (0 : ℂ) 1, φ w = bdryMap F wInf (g w) := fun w hw => by
     by_cases hw1 : w = 1
-    · simp only [hφdef, hgdef, if_pos hw1]
+    · simp only [hφdef, hgdef, ite_eq_left hw1]
       rfl
-    · simp only [hφdef, hgdef, if_neg hw1]
+    · simp only [hφdef, hgdef, ite_eq_right hw1]
       show F (cayleyInv w) = F ((cayleyInv w).re : ℂ)
       rw [← jm_cayleyInv_real hw]
   have hginj : InjOn g (sphere (0 : ℂ) 1) := by
     intro w₁ h₁ w₂ h₂ h
     by_cases e₁ : w₁ = 1 <;> by_cases e₂ : w₂ = 1
     · rw [e₁, e₂]
-    · simp only [hgdef, if_pos e₁, if_neg e₂] at h
+    · simp only [hgdef, ite_eq_left e₁, ite_eq_right e₂] at h
       exact (OnePoint.infty_ne_coe _ h).elim
-    · simp only [hgdef, if_neg e₁, if_pos e₂] at h
+    · simp only [hgdef, ite_eq_right e₁, ite_eq_left e₂] at h
       exact (OnePoint.coe_ne_infty _ h).elim
-    · simp only [hgdef, if_neg e₁, if_neg e₂] at h
+    · simp only [hgdef, ite_eq_right e₁, ite_eq_right e₂] at h
       have hre : (cayleyInv w₁).re = (cayleyInv w₂).re := OnePoint.coe_injective h
       have hc : cayleyInv w₁ = cayleyInv w₂ := by
         rw [jm_cayleyInv_real h₁, jm_cayleyInv_real h₂, hre]
@@ -179,7 +179,7 @@ theorem jm_exists_closedDisc_extension {U : Set ℂ} (hUo : IsOpen U) (hUc : IsP
       fun x hx => cayleyInv_mem_Hbar hx.1
     by_cases hw1 : w = 1
     · subst hw1
-      rw [← continuousWithinAt_diff_self]
+      rw [← continuousWithinAt_sdiff_self]
       have ht : Tendsto cayleyInv (𝓝[closedBall (0 : ℂ) 1 \ {1}] 1)
           (Bornology.cobounded ℂ ⊓ 𝓟 Hbar) :=
         tendsto_inf.2 ⟨tendsto_cayleyInv_nhdsNE_one.mono_left
@@ -189,15 +189,15 @@ theorem jm_exists_closedDisc_extension {U : Set ℂ} (hUo : IsOpen U) (hUc : IsP
       show Tendsto φ _ (𝓝 (φ 1))
       rw [h1]
       refine (hFinf.comp ht).congr' (eventually_nhdsWithin_of_forall fun x hx => ?_)
-      simp only [Function.comp_apply, hφdef, if_neg (show x ≠ 1 from hx.2)]
+      simp only [Function.comp_apply, hφdef, ite_eq_right (show x ≠ 1 from hx.2)]
     · have hcont : ContinuousWithinAt (F ∘ cayleyInv) (closedBall (0 : ℂ) 1 \ {1}) w :=
         (hFc.continuousWithinAt (hmaps ⟨hw, hw1⟩)).comp
           ((continuousOn_cayleyInv.continuousAt
             (isOpen_ne.mem_nhds hw1)).continuousWithinAt) hmaps
       have hcont' : ContinuousWithinAt φ (closedBall (0 : ℂ) 1 \ {1}) w :=
-        hcont.congr (fun x hx => by simp only [Function.comp_apply, hφdef, if_neg (show x ≠ 1 from hx.2)])
-          (by simp only [Function.comp_apply, hφdef, if_neg hw1])
-      rw [diff_eq, continuousWithinAt_inter (isOpen_compl_singleton.mem_nhds hw1)] at hcont'
+        hcont.congr (fun x hx => by simp only [Function.comp_apply, hφdef, ite_eq_right (show x ≠ 1 from hx.2)])
+          (by simp only [Function.comp_apply, hφdef, ite_eq_right hw1])
+      rw [sdiff_eq, continuousWithinAt_inter (isOpen_compl_singleton.mem_nhds hw1)] at hcont'
       exact hcont'
   · -- injectivity on the closed disc
     intro w₁ h₁ w₂ h₂ h
@@ -233,7 +233,7 @@ theorem jm_exists_closedDisc_extension {U : Set ℂ} (hUo : IsOpen U) (hUc : IsP
       | coe x =>
         obtain ⟨hxs, hx1⟩ := jm_cayley_real x
         refine ⟨cayley x, hxs, ?_⟩
-        simp only [hφdef, if_neg hx1]
+        simp only [hφdef, ite_eq_right hx1]
         rw [cayleyInv_cayley (add_I_ne_zero_of_im_nonneg (by simp))]
         rfl
 

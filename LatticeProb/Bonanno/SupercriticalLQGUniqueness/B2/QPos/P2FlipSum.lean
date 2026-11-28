@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipSum at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Coupling
 
@@ -53,11 +53,11 @@ theorem ae_nonneg_expConvPow {r : ℝ} (hr : 0 < r) :
       rw [Measure.prod_prod, hexp, mul_zero]
     refine measure_mono_null ?_ (measure_union_null h1 h2)
     intro q hq
-    simp only [Set.mem_setOf_eq, not_le] at hq
-    simp only [Set.mem_union, Set.mem_prod, Set.mem_setOf_eq, not_le, Set.mem_univ, and_true,
+    simp only [Set.mem_ofPred_eq, not_le] at hq
+    simp only [Set.mem_union, Set.mem_prod, Set.mem_ofPred_eq, not_le, Set.mem_univ, and_true,
       true_and]
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     linarith [hcon.1, hcon.2]
 
 namespace EdgeGraph
@@ -118,7 +118,7 @@ theorem disSum_le_vertexTerms {u : ℝ} (hu : 0 ≤ u) (s : Soup (Excursion W)) 
       have hp : soupVisitCount s p ≠ 0 := ho
       show Real.exp _ ≤ (if soupVisitCount s p = 0 then 0 else
         Real.exp (-2 * Γ.cond e * (2 * L p + (φ p) ^ 2)))
-      rw [if_neg hp, Real.exp_le_exp]
+      rw [ite_eq_right hp, Real.exp_le_exp]
       have := WiredConductances.aMap_sq_ge (WithLp.toLp 2 L) φ p
       have hca : (ahat u a (some p)) = a p := rfl
       rw [hca]
@@ -247,7 +247,7 @@ theorem tsum_disSum_le (hK : Γ.toWired.precision.PosDef) {u : ℝ} (hu : 0 ≤ 
           ∂(Γ.toWired.holdingLaw s)) =
         ∫ L, ∑ e, (∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.tail e) ∂Γ.toWired.gff +
           ∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.head e) ∂Γ.toWired.gff) ∂(Γ.toWired.holdingLaw s) := by
-      rw [integral_finset_sum (Finset.univ : Finset E)
+      rw [integral_finsetSum (Finset.univ : Finset E)
         (f := fun e L => ∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.tail e) ∂Γ.toWired.gff +
           ∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.head e) ∂Γ.toWired.gff) (fun e _ =>
         (hint2 _ _ (Γ.cond_pos e).le).add (hint2 _ _ (Γ.cond_pos e).le))]
@@ -255,7 +255,7 @@ theorem tsum_disSum_le (hK : Γ.toWired.precision.PosDef) {u : ℝ} (hu : 0 ≤ 
       intro e _
       rw [integral_add (hint2 _ _ (Γ.cond_pos e).le) (hint2 _ _ (Γ.cond_pos e).le)]
     rw [hsum_eq]
-    refine integral_mono_ae hintD (integrable_finset_sum (Finset.univ : Finset E) fun e _ =>
+    refine integral_mono_ae hintD (integrable_finsetSum (Finset.univ : Finset E) fun e _ =>
       (hint2 _ _ (Γ.cond_pos e).le).add (hint2 _ _ (Γ.cond_pos e).le)) ?_
     filter_upwards [hLnn s] with L hL
     have hintDφ : Integrable (fun φ => Γ.disSum u s (WiredConductances.aMap (WithLp.toLp 2 L) φ))
@@ -266,7 +266,7 @@ theorem tsum_disSum_le (hK : Γ.toWired.precision.PosDef) {u : ℝ} (hu : 0 ≤ 
         ∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.head e) ∂Γ.toWired.gff) =
         ∫ φ, ∑ e, (vertexTerm (Γ.cond e) u s L φ (Γ.tail e) +
           vertexTerm (Γ.cond e) u s L φ (Γ.head e)) ∂Γ.toWired.gff := by
-      rw [integral_finset_sum (Finset.univ : Finset E)
+      rw [integral_finsetSum (Finset.univ : Finset E)
         (f := fun e φ => vertexTerm (Γ.cond e) u s L φ (Γ.tail e) +
           vertexTerm (Γ.cond e) u s L φ (Γ.head e)) (fun e _ =>
         (hint1 _ _ L hL (Γ.cond_pos e).le).add (hint1 _ _ L hL (Γ.cond_pos e).le))]
@@ -276,7 +276,7 @@ theorem tsum_disSum_le (hK : Γ.toWired.precision.PosDef) {u : ℝ} (hu : 0 ≤ 
     show _ ≤ ∑ e, (∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.tail e) ∂Γ.toWired.gff +
         ∫ φ, vertexTerm (Γ.cond e) u s L φ (Γ.head e) ∂Γ.toWired.gff)
     rw [hφ_eq]
-    exact integral_mono hintDφ (integrable_finset_sum (Finset.univ : Finset E) fun e _ =>
+    exact integral_mono hintDφ (integrable_finsetSum (Finset.univ : Finset E) fun e _ =>
       (hint1 _ _ L hL (Γ.cond_pos e).le).add (hint1 _ _ L hL (Γ.cond_pos e).le))
       (fun φ => Γ.disSum_le_vertexTerms hu s L φ)
   have hR : HasSum (fun s => Γ.toWired.soupMassAt (u ^ 2 / 2) s *

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.T12P2F at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.T12P2F at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P2E
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 
@@ -144,13 +144,13 @@ theorem measurable_contQ {X : Type*} [MeasurableSpace X] {u : X → ℕ → ℝ}
     have e : {x | IsLUCQ (u x)} = ⋂ R : ℕ, ⋂ m : ℕ, ⋃ j : ℕ, ⋂ a : ℕ, ⋂ b : ℕ,
         {x | (‖Qd a‖ ≤ R ∧ ‖Qd b‖ ≤ R ∧ dist (Qd a) (Qd b) < 1 / (j + 1)) →
           |u x a - u x b| ≤ 1 / (m + 1)} := by
-      ext x; simp only [IsLUCQ, mem_setOf_eq, mem_iInter, mem_iUnion, and_imp]
+      ext x; simp only [IsLUCQ, Set.mem_ofPred_eq, mem_iInter, mem_iUnion, and_imp]
     rw [e]
     refine .iInter fun R => .iInter fun m => .iUnion fun j => .iInter fun a => .iInter fun b => ?_
     by_cases hP : (‖Qd a‖ ≤ R ∧ ‖Qd b‖ ≤ R ∧ dist (Qd a) (Qd b) < 1 / (j + 1))
     · have e2 : {x | (‖Qd a‖ ≤ R ∧ ‖Qd b‖ ≤ R ∧ dist (Qd a) (Qd b) < 1 / (j + 1)) →
           |u x a - u x b| ≤ 1 / (m + 1)} = {x | |u x a - u x b| ≤ 1 / (m + 1)} := by
-        ext x; simp only [mem_setOf_eq]; exact ⟨fun h => h hP, fun h _ => h⟩
+        ext x; simp only [Set.mem_ofPred_eq]; exact ⟨fun h => h hP, fun h _ => h⟩
       rw [e2]
       exact measurableSet_le (continuous_abs.measurable.comp ((hu a).sub (hu b))) measurable_const
     · simp only [hP, false_implies, Set.ofPred_true]

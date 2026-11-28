@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.FlowCodingFrontier at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.FlowCodingFrontier at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowCodingKernel
 import LatticeProb.Bonanno.ReflectedGMS.Process.FlowCodingPositionExtension
 import LatticeProb.Bonanno.ReflectedGMS.Limit.FlowCodingDensity
@@ -112,7 +112,7 @@ theorem labelVertex_toENatLabel_map (e : Env) (o : Option (Vertex e.val)) :
   | none => exact labelVertex_top e
   | some v =>
     show labelVertex e ((v.val : ℕ) : ℕ∞) = some v
-    rw [labelVertex_natCast, dif_pos v.property]
+    rw [labelVertex_natCast, dite_eq_left v.property]
 
 /-- On the good set the read-off of the built configuration IS the forward walk. -/
 theorem readOff_build {z : CellField} {e : Env} {r : Vertex e.val}

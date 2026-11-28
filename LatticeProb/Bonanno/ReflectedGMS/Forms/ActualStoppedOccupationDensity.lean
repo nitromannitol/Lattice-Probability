@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ActualStoppedOccupationDensity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ActualStoppedOccupationDensity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationFormDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1TrajectoryOccupation
@@ -69,7 +69,7 @@ theorem actualStoppedOccupationMass_le
       apply integral_mono_of_nonneg (ae_of_all _ fun _ ↦ ENNReal.toReal_nonneg)
         (integrable_const _)
       filter_upwards [] with r
-      simpa only [setOf_and, inter_assoc] using
+      simpa only [ofPred_and, inter_assoc] using
         actualStoppedOccupation_probability_le h hG hm hmsum z x r.toNNReal
           {ω | ω ∈ B ∧ (r.toNNReal : WithTop ℝ≥0) < tau ω}
     _ = _ := by
@@ -154,9 +154,9 @@ theorem actualStoppedOccupationMass_eq_expected_occupation
     dsimp only [Function.uncurry, F]
     by_cases hp : p.2 ∈ B ∧ (p.1.toNNReal : WithTop ℝ≥0) < tau p.2 ∧
         Y p.1.toNNReal p.2 = some x
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       norm_num
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       norm_num
   calc
     actualStoppedOccupationMass PF z B tau s t x =
@@ -176,7 +176,7 @@ theorem actualStoppedOccupationMass_eq_expected_occupation
       dsimp only
       rw [hmeasure]
       change (PF.P z).real _ = ∫ ω, F r ω ∂PF.P z
-      simpa only [F, Set.indicator, Set.mem_setOf_eq, Pi.one_apply] using
+      simpa only [F, Set.indicator, Set.mem_ofPred_eq, Pi.one_apply] using
         (integral_indicator_one (μ := PF.P z) hsection).symm
     _ = ∫ ω, (∫ r : ℝ in Icc (s : ℝ) (t : ℝ), F r ω) ∂PF.P z :=
       integral_integral_swap hi

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.ConeRadial at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.LQGCoord.ConeRadial at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeTight
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.Radial
@@ -235,7 +235,7 @@ lemma abs_radialAvg_le (hr : RadialGood γ α X b b') {η : ℝ} (hη : 0 < η) 
 
 lemma coneProfile_eq (b b' : ℝ≥0 → ℝ) {w : ℂ} (hw0 : w ≠ 0) (hw1 : ‖w‖ < 1) :
     coneProfile γ α b b' w = b (-Real.log ‖w‖).toNNReal + α * -Real.log ‖w‖ := by
-  rw [coneProfile, coneRadial, if_pos (neg_log_pos hw0 hw1).le]
+  rw [coneProfile, coneRadial, ite_eq_left (neg_log_pos hw0 hw1).le]
 
 lemma abs_coneProfile_le (hr : RadialGood γ α X b b') {η : ℝ} (hη : 0 < η) :
     ∃ C, ∀ w : ℂ, w ≠ 0 → ‖w‖ < 1 →

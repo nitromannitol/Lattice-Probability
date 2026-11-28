@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.CopyDifferenceThreeGridSpace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.CopyDifferenceThreeGridSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace
 
 /-!
@@ -192,7 +192,7 @@ noncomputable def triDilate (s : ℝ) (ω : TriSpace) : TriSpace :=
   if hs : 0 < s then (auxDilate s ω.1, dilate s hs ω.2) else ω
 
 theorem triDilate_of_pos {s : ℝ} (hs : 0 < s) (ω : TriSpace) :
-    triDilate s ω = (auxDilate s ω.1, dilate s hs ω.2) := dif_pos hs
+    triDilate s ω = (auxDilate s ω.1, dilate s hs ω.2) := dite_eq_left hs
 
 /-- **The dilation action on the three-grid space.** -/
 noncomputable def triScale : ScaleAction triReRooting where

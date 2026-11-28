@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GreenSquareMem at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.GreenSquareMem at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable).
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquareCut
@@ -170,14 +170,14 @@ theorem gradFeat_sqMode_mem_gradClosure {a L : ℝ} (hL : 0 < L) (p : ℕ × ℕ
     refine mul_le_mul_of_nonneg_left ?_ hsq
     have hm1 : 0 ≤ 2 * M + 1 := by linarith
     split_ifs
-    · simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    · simp only [add_apply, smul_apply,
         Complex.reCLM_apply, Complex.imCLM_apply, Complex.one_re, Complex.one_im, smul_eq_mul,
         mul_one, mul_zero, add_zero, abs_mul]
       calc |cutMode a L (δ n) p.2 q.1.im| * |cutModeD a L (δ n) p.1 q.1.re|
           ≤ 1 * ((2 * M + 1) * (π * p.1 / L)) :=
             mul_le_mul (abs_cutMode_le _ _ _ _ _) (e1 _) (abs_nonneg _) zero_le_one
         _ ≤ _ := by nlinarith
-    · simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    · simp only [add_apply, smul_apply,
         Complex.reCLM_apply, Complex.imCLM_apply, Complex.I_re, Complex.I_im, smul_eq_mul,
         mul_one, mul_zero, zero_add, abs_mul]
       calc |cutMode a L (δ n) p.1 q.1.re| * |cutModeD a L (δ n) p.2 q.1.im|

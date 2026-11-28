@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm12.CharFun at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm12.CharFun at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Statements.Thm12
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.Regularization
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.Admissible
@@ -512,7 +512,7 @@ theorem Efun_congr {W W' : ℝ → ℝ} {T : ℝ} (h : revMap W T = revMap W' T)
 theorem revMap_of_not_mem {W : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T) {z : ℂ} (hz : ¬ 0 < z.im) :
     revMap W T z = 0 := by
   unfold revMap
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨u, hu⟩
   obtain ⟨h1, h2⟩ := hu.2 0 ⟨le_rfl, hT⟩
   rw [h2, intervalIntegral.integral_same] at h1

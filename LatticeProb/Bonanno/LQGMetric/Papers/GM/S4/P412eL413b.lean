@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eL413b at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412eL413b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eL413
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanBasic
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eAccess
@@ -68,7 +68,7 @@ theorem p412e_geod_after (hP : IsGeodesicL D P L 𝕫 y) (hs : 0 < s) (hsL : s <
   have hsub : P '' Ioc s L ⊆ (closure (ballM D 𝕫 s))ᶜ := by
     rintro _ ⟨u, hu, rfl⟩ h'
     have := gm_closure_ballM_subset D 𝕫 s h'
-    simp only [mem_setOf_eq] at this
+    simp only [mem_ofPred_eq] at this
     rw [gm_geodL_dist hP ⟨hs.le.trans hu.1.le, hu.2⟩] at this
     linarith [hu.1]
   have hconn : IsPreconnected (P '' Ioc s L) :=
@@ -116,7 +116,7 @@ theorem p412e_L413_build {Ω : Type} {D : DistC → ContMetric} {h : Ω → Dist
   have hd0 : 0 ≤ d := by have := hXd _ htX _ htX; rwa [sub_self, norm_zero] at this
   -- `t > s`
   have hst : s < t := by
-    by_contra hle; push_neg at hle
+    by_contra hle; push Not at hle
     rcases eq_or_lt_of_le hle with heq | hlt
     · exact hX₀K (heq ▸ htX) (hKc.frontier_subset (gm_geod_mem_frontier hP hs hsL hy))
     · exact hX₀K htX (p412e_geod_before hP htL hlt)

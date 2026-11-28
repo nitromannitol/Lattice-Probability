@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P28U1Lvl at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P28U1Lvl at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P28U1Mom
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P28U1Geo
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DiamSum
@@ -85,7 +85,7 @@ lemma len21_le_ZqG {f : ℂ → ℝ} {K q : ℕ} (hq : q ≠ 0) {ι : Type*} {J 
 lemma measurable_comap_ZqG {Ω' : Type*} (G : Ω' → ℂ → ℝ) (hGc : ∀ ω, Continuous (G ω))
     (K q : ℕ) {ι : Type*} (J : Finset ι) (j : ι → Circle × ℂ) :
     Measurable[MeasurableSpace.comap G inferInstance] (fun ω => ZqG ξ (G ω) K q J j) := by
-  letI : MeasurableSpace Ω' := MeasurableSpace.comap G inferInstance
+  let : MeasurableSpace Ω' := MeasurableSpace.comap G inferInstance
   have hm' : ∀ x, Measurable fun ω => G ω x :=
     fun x => (measurable_pi_apply x).comp (comap_measurable G)
   refine Measurable.pow_const (Finset.measurable_sum _ fun r _ => ?_) _

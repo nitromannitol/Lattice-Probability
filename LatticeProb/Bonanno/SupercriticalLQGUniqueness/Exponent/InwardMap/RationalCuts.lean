@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.InwardMap.RationalCuts at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.InwardMap.RationalCuts at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.InwardMap.AffineCost
 
@@ -35,7 +35,7 @@ def ratSegmentCuts (p q : ℚ × ℚ) : Finset ℚ :=
 theorem ratCrossing_spec (r x y : ℚ) (hxy : x ≠ y) :
     x + ratCrossing r x y * (y-x) = r := by
   unfold ratCrossing
-  rw [if_neg hxy]
+  rw [ite_eq_right hxy]
   have hden : y-x ≠ 0 := sub_ne_zero.mpr (Ne.symm hxy)
   field_simp
   ring
@@ -46,7 +46,7 @@ theorem ratAxisCuts_has_crossing (r x y t : ℚ)
   have heq : t = ratCrossing r x y := by
     have hden : y-x ≠ 0 := sub_ne_zero.mpr (Ne.symm hxy)
     unfold ratCrossing
-    rw [if_neg hxy]
+    rw [ite_eq_right hxy]
     apply (eq_div_iff hden).mpr
     linear_combination ht
   rw [heq]

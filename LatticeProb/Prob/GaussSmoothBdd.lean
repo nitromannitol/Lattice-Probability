@@ -2,6 +2,7 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/ConcentrationCov.lean.
+Later edits: an unused instance argument is omitted from one lemma.
 -/
 import LatticeProb.Prob.GaussProductRotation
 import LatticeProb.Prob.GaussSteinIBP
@@ -109,6 +110,7 @@ lemma rotPair_rotPair (θ : ℝ) (p : E × E) : rotPair θ (rotPair θ p) = p :=
   have h := Real.sin_sq_add_cos_sq θ
   ext <;> simp only [rotPair] <;> match_scalars <;> first | linear_combination h | ring
 
+omit [BorelSpace E] in
 /-- The integral of a function of the first coordinate under the product of two standard
 Gaussian measures is its integral under one standard Gaussian measure. -/
 lemma integral_prod_fst_stdGaussian {h : E → ℝ} (hh : Integrable h (stdGaussian E)) :

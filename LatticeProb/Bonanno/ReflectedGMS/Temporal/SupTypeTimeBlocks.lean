@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.SupTypeTimeBlocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.SupTypeTimeBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SupTypeTimeIndex
 
 /-!
@@ -70,16 +70,16 @@ variable {G : Set Ω} {θΩ SΩ : ℝ → Ω → Ω}
 
 theorem supBlock_of_not_mem {q : ℚ} {p : Ω × Grid} (hp : p.1 ∉ G) (s : ℝ) :
     supBlock hold G q p s = timeBlockAt p.2 ⌊q⌋ s := by
-  rw [supBlock, if_neg hp]
+  rw [supBlock, ite_eq_right hp]
 
 theorem supBlock_of_good {q : ℚ} {p : Ω × Grid} (hp : p.1 ∈ G) {s : ℝ}
     (hex : ∃ k : ℤ, GoodK hold q p.1 p.2 k s) :
     supBlock hold G q p s = timeBlockAt p.2 (selLevelK hold q p.1 p.2 s) s := by
-  rw [supBlock, if_pos hp, if_pos hex]
+  rw [supBlock, ite_eq_left hp, ite_eq_left hex]
 
 theorem supBlock_of_bad {q : ℚ} {p : Ω × Grid} (hp : p.1 ∈ G) {s : ℝ}
     (hex : ¬ ∃ k : ℤ, GoodK hold q p.1 p.2 k s) : supBlock hold G q p s = {s} := by
-  rw [supBlock, if_pos hp, if_neg hex]
+  rw [supBlock, ite_eq_left hp, ite_eq_right hex]
 
 /-! ### Lemmas not needing the holding data -/
 
@@ -190,7 +190,7 @@ theorem supBlock_shift {θ : ℝ → Ω × Grid → Ω × Grid}
       rw [supBlock_of_bad hold (p := (θΩ r ω, translate (timeVec r) D)) hω' hex',
         supBlock_of_bad hold (p := (ω, D)) hω hex]
       ext x
-      simp only [Set.mem_singleton_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_singleton_iff, Set.mem_ofPred_eq]
       exact ⟨fun h => by rw [h], fun h => by linarith⟩
   · have hω' : θΩ r ω ∉ G := fun h => hω ((hd.flow_mem r ω).1 h)
     rw [supBlock_of_not_mem hold (p := (θΩ r ω, translate (timeVec r) D)) hω',
@@ -274,7 +274,7 @@ theorem measurableSet_graph_supBlock (q : ℚ) :
     have hEq : {x : (Ω × Grid) × ℝ × ℝ | x.2.2 = x.2.1}
         = {x : (Ω × Grid) × ℝ × ℝ | x.2.2 ≤ x.2.1} ∩ {x : (Ω × Grid) × ℝ × ℝ | x.2.1 ≤ x.2.2} := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_inter_iff]
       exact ⟨fun h => ⟨h.le, h.ge⟩, fun h => le_antisymm h.1 h.2⟩
     rw [hEq]
     exact h1.inter h2
@@ -293,7 +293,7 @@ theorem measurableSet_graph_supBlock (q : ℚ) :
           ∩ ((fun x : (Ω × Grid) × ℝ × ℝ => (((x.1.2, x.2.1), x.2.2) : (Grid × ℝ) × ℝ)) ⁻¹'
             {z : (Grid × ℝ) × ℝ | z.2 ∈ timeBlockAt z.1.1 ⌊q⌋ z.1.2})) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_preimage, Set.mem_compl_iff, Set.mem_iInter]
     by_cases hx : x.1.1 ∈ G
     · by_cases hex : ∃ k : ℤ, GoodK hold q x.1.1 x.1.2 k x.2.1
@@ -415,13 +415,13 @@ theorem supSel_spec {p : Ω × Grid} (hp : p.1 ∈ G) (n : ℕ) :
     GoodK hold (supSel hold hd p n) p.1 p.2 n 0
       ∧ ¬ GoodK hold (supSel hold hd p n) p.1 p.2 ((n : ℤ) + 1) 0 := by
   unfold supSel
-  rw [dif_pos hp]
+  rw [dite_eq_left hp]
   exact Classical.choose_spec (exists_sel_rat hold hd hp p.2 n)
 
 theorem supSel_of_not_mem {p : Ω × Grid} (hp : p.1 ∉ G) (n : ℕ) :
     supSel hold hd p n = (n : ℚ) := by
   unfold supSel
-  rw [dif_neg hp]
+  rw [dite_eq_right hp]
 
 /-- **`selection_root`**: the level-`n` root block is the block at the selected parameter. -/
 theorem selection_root_supSel (n : ℕ) (p : Ω × Grid) :
@@ -447,7 +447,7 @@ theorem tendsto_supSel (p : Ω × Grid) : Tendsto (supSel hold hd p) atTop atTop
     obtain ⟨k₀, hk₀⟩ := eventually_not_goodK hold hd hp Q p.2
     refine eventually_atTop.2 ⟨k₀.toNat, fun n hn => ?_⟩
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hgood := (supSel_spec hold hd hp n).1
     have hk : k₀ ≤ (n : ℤ) := le_trans (Int.self_le_toNat k₀) (by exact_mod_cast hn)
     exact hk₀ n hk (hgood.mono_q hold hlt.le)

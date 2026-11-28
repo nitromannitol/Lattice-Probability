@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54G0 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54G0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D123
 
 /-!
@@ -171,7 +171,7 @@ lemma legConc_bound_of_wall {P : Measure Ω} {μ : Ω → Measure ℂ} {ξ : ℝ
   obtain ⟨δ₀, hδ₀, hδ₁⟩ := (hconc _ _ hadm hin).1 ι hι
   refine ⟨min δ₀ 1, lt_min hδ₀ one_pos, fun δ hδ hKδ => ?_⟩
   have h1 := hδ₁ δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩
-  have hB : legPairB u m K L δ = L δ := if_pos hKδ
+  have hB : legPairB u m K L δ = L δ := ite_eq_left hKδ
   simp only [hB] at h1
   simp only [legConc, hKδ]
   refine h1.trans (ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_exponent_ge hδ.1

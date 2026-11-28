@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P8Charge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P8Charge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P8Chord
 import Mathlib.Data.ZMod.Basic
 
@@ -43,7 +43,7 @@ lemma norm_cpt_sub_ge {N : ℕ} (hN : 0 < N) {u u' : ℤ × ℤ} (hcls : cls u =
     exact_mod_cast this
   have hbig : 8 ≤ |u.1 - u'.1| ∨ 8 ≤ |u.2 - u'.2| := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨k1, hk1⟩ := h1
     obtain ⟨k2, hk2⟩ := h2
     have e1 : k1 = 0 := by
@@ -94,7 +94,7 @@ theorem charge {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z w) {N :
   have hfar : ∀ u (hu : u ∈ T), 3 / (N : ℝ) ≤ ‖P 0 - cpt N u‖ ∨ 3 / (N : ℝ) ≤ ‖P 1 - cpt N u‖ := by
     intro u hu
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h := norm_add_le (P 1 - cpt N u) (cpt N u - P 0)
     rw [show P 1 - cpt N u + (cpt N u - P 0) = P 1 - P 0 by ring,
       norm_sub_rev (cpt N u) (P 0)] at h
@@ -113,7 +113,7 @@ theorem charge {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z w) {N :
   have hper : ∀ u ∈ T, ENNReal.ofReal (Real.exp (ξ * φ (cpt N u))) ≤
       ENNReal.ofReal (N * Real.exp (ξ * θ)) * ∫⁻ t in I u, F t := by
     intro u hu
-    simp only [I, dif_pos hu]
+    simp only [I, dite_eq_left hu]
     have hlow : ∀ t ∈ Ioo (a u hu) (b u hu),
         ENNReal.ofReal (Real.exp (ξ * φ (cpt N u) - ξ * θ)) * ENNReal.ofReal ‖deriv P t‖ ≤ F t := by
       intro t ht
@@ -152,9 +152,9 @@ theorem charge {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z w) {N :
   have hdisj : ∀ r : ZMod 8 × ZMod 8, Set.PairwiseDisjoint
       (↑(T.filter fun u => cls u = r) : Set (ℤ × ℤ)) I := by
     intro r u hu u' hu' hne
-    simp only [coe_filter, Set.mem_setOf_eq] at hu hu'
+    simp only [coe_filter, Set.mem_ofPred_eq] at hu hu'
     show Disjoint (I u) (I u')
-    simp only [I, dif_pos hu.1, dif_pos hu'.1]
+    simp only [I, dite_eq_left hu.1, dite_eq_left hu'.1]
     rw [Set.disjoint_left]
     intro t ht ht'
     have h1 := hin u hu.1 t ht

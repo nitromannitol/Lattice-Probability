@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StageDifferenceWeakMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StageDifferenceWeakMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SmallBlockResidualProducer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyConvergence
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyLocalControl
@@ -195,7 +195,7 @@ theorem ae_eventually_le_geometric_const {Ω : Type*} [MeasurableSpace Ω] (μ :
     exact SpecificEnergyLocalControl.tsum_const_mul_pow_ne_top hC hq
   have hsum : (∑' j : ℕ, μ {ω | ((2 : ℝ≥0∞)⁻¹) ^ (2 * j) < M j ω}) ≠ ∞ :=
     ne_top_of_le_ne_top hgeom (ENNReal.tsum_le_tsum htail)
-  simpa only [Set.mem_setOf_eq, not_lt] using MeasureTheory.ae_eventually_notMem hsum
+  simpa only [Set.mem_ofPred_eq, not_lt] using MeasureTheory.ae_eventually_notMem hsum
 
 /-! ### The tail bound along the geometric subsequence -/
 

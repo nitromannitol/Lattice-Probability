@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.AroundConcat
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.Inputs
 
@@ -87,7 +87,7 @@ theorem around_loop_of_four_admPaths
   have h01p : IsPiecewiseC1Path (concatPath P₀ P₁) (f₀ s₀) (f₁ t₁) := by
     exact isPiecewiseC1Path_concatPath hP₀ hP₁'
   have concat_one (P R : ℝ → ℂ) : concatPath P R 1 = R 1 := by
-    rw [concatPath, if_neg (by norm_num : ¬ (1 : ℝ) ≤ 1 / 2)]
+    rw [concatPath, ite_eq_right (by norm_num : ¬ (1 : ℝ) ≤ 1 / 2)]
     norm_num
   have h012 : (concatPath P₀ P₁) 1 = P₂ 0 := by
     rw [concat_one]

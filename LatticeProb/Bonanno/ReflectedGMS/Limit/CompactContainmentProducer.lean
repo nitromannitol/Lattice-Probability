@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CompactContainmentProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CompactContainmentProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ActualWindowModulus
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpatialInfinityAvoidance
 import LatticeProb.Bonanno.ReflectedGMS.Limit.SquareMartingaleMaximal
@@ -246,7 +246,7 @@ theorem exists_bound_norm_representative {V : Type*} (F : IndexedCells V)
   refine ⟨R₀, hR₀pos, fun v => ?_⟩
   by_cases hle : ‖zz v‖ ≤ R₀
   · exact le_max_of_le_left hle
-  · push_neg at hle
+  · push Not at hle
     have hHits : Hits F (Metric.closedBall (0 : Plane) ‖zz v‖) v :=
       ⟨zz v, hz v, by simp⟩
     have hbound := hR₀ ‖zz v‖ hle.le v hHits
@@ -367,7 +367,7 @@ theorem compactContainment_of_arrays (e : Env) [Nontrivial (Vertex e.val)]
       · exact Or.inr h1
       exfalso
       apply hω
-      push_neg at h0 h1
+      push Not at h0 h1
       intro s v hs hXs
       -- the rescaled time of `s`
       have hkey : ((ε n : ℝ)) ^ 2 * ((((ε n : ℝ)))⁻¹ ^ 2 * (H : ℝ)) = (H : ℝ) := by

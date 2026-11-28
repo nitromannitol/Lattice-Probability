@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolantSelectionSolvability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BlockInterpolantSelectionSolvability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PatchLabelMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedLevelEnergySolvability
@@ -111,11 +111,11 @@ noncomputable def maskGraph {V : Type*} (G : ReflectedWalk.ConductanceGraph V) (
 
 theorem maskGraph_c_of_mem {V : Type*} (G : ReflectedWalk.ConductanceGraph V) {T : Set V}
     {x y : V} (hx : x ∈ T) (hy : y ∈ T) : (maskGraph G T).c x y = G.c x y :=
-  if_pos ⟨hx, hy⟩
+  ite_eq_left ⟨hx, hy⟩
 
 theorem maskGraph_c_of_notMem {V : Type*} (G : ReflectedWalk.ConductanceGraph V) {T : Set V}
     {x : V} (hx : x ∉ T) (y : V) : (maskGraph G T).c x y = 0 :=
-  if_neg fun h => hx h.1
+  ite_eq_right fun h => hx h.1
 
 /-! ### Reachability transfers along a full embedding -/
 

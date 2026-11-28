@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoisePsiCmp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.WhiteNoisePsiCmp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoisePsiL4
 import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -80,7 +80,7 @@ lemma sq_phiKernel_sub_psiKernel_le {a : ℝ} (ha : 0 < a) (b : ℝ) (x : ℂ) (
       rw [hT, mul_one, sub_self]
       simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
       positivity
-    · push_neg at hy
+    · push Not at hy
       have hAw : A ≤ Q.tailWeight p.1 := by
         simp only [A, heatKernel, tailWeight]
         rw [show 2 * Real.pi * (p.1 / 2) = Real.pi * p.1 by ring,
