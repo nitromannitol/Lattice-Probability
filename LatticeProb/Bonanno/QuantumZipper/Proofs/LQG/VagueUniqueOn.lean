@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.VagueUniqueOn at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.VagueUniqueOn at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.LQG.Measures
 
 /-!
@@ -64,7 +64,7 @@ theorem qAreaMeasure_eq {γ : ℝ} {x : FieldSample} {μ : Measure ℂ}
     (hμ : IsVagueLimitOn H (areaApprox γ x) μ) : qAreaMeasure γ x = μ := by
   have hex : ∃ μ', IsVagueLimitOn H (areaApprox γ x) μ' := ⟨μ, hμ⟩
   unfold qAreaMeasure
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact isVagueLimitOn_unique isOpen_H hex.choose_spec hμ
 
 end QuantumZipper

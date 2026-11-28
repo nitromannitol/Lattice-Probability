@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.UncoveredFacts at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.UncoveredFacts at commit fdb5cad; only the module paths of local imports are changed; unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GenericLines
 import LatticeProb.Bonanno.ReflectedGMS.MeasureTheory.HausdorffPlane
 
@@ -40,6 +40,7 @@ theorem hausdorffMeasure_uncoveredSet (hF : Geometry F) : μH[1] (uncoveredSet F
 theorem volume_uncoveredSet (hF : Geometry F) : volume (uncoveredSet F) = 0 :=
   volume_eq_zero_of_hausdorffMeasure_one (hausdorffMeasure_uncoveredSet hF)
 
+omit [Countable V] in
 /-- A point outside the uncovered set lies in a cell. -/
 theorem exists_mem_cell_of_notMem_uncoveredSet {z : Plane} (hz : z ∉ uncoveredSet F) :
     ∃ v, z ∈ (F.cell v : Set Plane) := by
@@ -84,6 +85,7 @@ theorem volume_coordProj_uncoveredSet (hF : Geometry F) (i : Fin 2) :
     volume (coordProj i '' uncoveredSet F) = 0 :=
   volume_image_coordProj_eq_zero i (hausdorffMeasure_uncoveredSet hF)
 
+omit [Countable V] in
 /-- Off a Lebesgue-null set of offsets, an entire axis-parallel line is covered: every point of the
 plane whose `i`-th coordinate avoids the projected uncovered set lies in a cell. -/
 theorem exists_cell_of_coordProj_notMem {i : Fin 2} {z : Plane}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Local1D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Local1D at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Walk1D
 
  
@@ -141,7 +141,7 @@ theorem central_choose_lower (s : ℕ) (hs : 0 < s) (M : ℕ) (hM : 2 * M = s ^ 
             fun σ => psum σ t = v).card := by
       apply card_eq_sum_card_fiberwise
       intro σ hσ
-      simp only [coe_filter, Set.mem_setOf_eq, mem_univ, true_and] at hσ
+      simp only [coe_filter, Set.mem_ofPred_eq, mem_univ, true_and] at hσ
       simp only [coe_Icc, Set.mem_Icc]
       exact abs_le.mp hσ
     have hle : ∀ v ∈ Icc (-(2 * (s : ℤ))) (2 * s),

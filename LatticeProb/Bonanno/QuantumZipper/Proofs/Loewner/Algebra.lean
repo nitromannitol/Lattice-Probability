@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.Algebra at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.Algebra at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ReverseFlow
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardODE
 import LatticeProb.Bonanno.QuantumZipper.Blueprint.External
@@ -405,7 +405,7 @@ theorem fwdMap_reflect (W : ℝ → ℝ) (hW : Continuous W) {t : ℝ} (ht : 0 �
       have := isForwardSol_reflect hv
       rw [neg_neg, negconj_negconj] at this
       exact h ⟨_, this⟩
-    simp only [fwdMap, dif_neg h, dif_neg h', map_zero, neg_zero]
+    simp only [fwdMap, dite_eq_right h, dite_eq_right h', map_zero, neg_zero]
 
 /-- **A1(e).** Reflection of the forward hull. -/
 theorem mem_fwdHull_reflect_iff (W : ℝ → ℝ) {t : ℝ} (ht : 0 ≤ t) (z : ℂ) :

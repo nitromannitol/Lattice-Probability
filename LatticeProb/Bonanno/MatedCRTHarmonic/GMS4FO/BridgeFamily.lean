@@ -144,7 +144,7 @@ theorem mem_range_of_mem (hσ : c σ ∈ V) {s : ℝ} (hs : c (σ + relTime (μ.
     exact H.sweepStart_not_mem σ hσ hs
   · by_contra h
     push Not at h
-    rw [H.relTime_of_top_le σ h] at hs
+    rw [relTime_of_top_le σ h] at hs
     exact (H.relTime_top_spec σ hσ).2 hs
 
 /-! ### Local → global -/

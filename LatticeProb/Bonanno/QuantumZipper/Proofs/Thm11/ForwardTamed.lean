@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm11.ForwardTamed at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm11.ForwardTamed at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardHolo
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.ForwardFlow
 
@@ -185,7 +185,7 @@ theorem tamedUnc_eq_of_sol (hW : Continuous W) {c : ℝ} (hc : 0 < c) {T : ℝ} 
     (hV : ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt V (tf W c t (V t)) (Icc 0 T) t) :
     ∀ t ∈ Icc (0 : ℝ) T, tamedUnc W c a t = V t := by
   intro t ht
-  rw [tamedUnc, dif_pos ⟨hW, hc⟩]
+  rw [tamedUnc, dite_eq_left ⟨hW, hc⟩]
   obtain ⟨hv0, hvd⟩ := Classical.choose_spec (exists_tf_sol hW hc (le_max_right t 0) a)
   have hsub : Icc (0 : ℝ) t ⊆ Icc 0 (max t 0) := Icc_subset_Icc_right (le_max_left _ _)
   have hsubT : Icc (0 : ℝ) t ⊆ Icc 0 T := Icc_subset_Icc_right ht.2
@@ -197,7 +197,7 @@ theorem tamedUnc_eq_of_sol (hW : Continuous W) {c : ℝ} (hc : 0 < c) {T : ℝ} 
 
 theorem tamedUnc_zero (hW : Continuous W) {c : ℝ} (hc : 0 < c) (a : ℂ) :
     tamedUnc W c a 0 = a := by
-  rw [tamedUnc, dif_pos ⟨hW, hc⟩]
+  rw [tamedUnc, dite_eq_left ⟨hW, hc⟩]
   exact (Classical.choose_spec (exists_tf_sol hW hc (le_max_right 0 0) a)).1
 
 theorem tamedUnc_hasDerivWithinAt (hW : Continuous W) {c : ℝ} (hc : 0 < c) {T : ℝ}
@@ -499,7 +499,7 @@ theorem pos_of_deriv_pos_at_zeros {h : ℝ → ℝ} {T : ℝ} (hcont : Continuou
     (hd : ∀ t ∈ Icc (0 : ℝ) T, h t = 0 → ∃ d > 0, HasDerivWithinAt h d (Icc 0 T) t) :
     ∀ t ∈ Icc (0 : ℝ) T, 0 < h t := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set S := {t ∈ Icc (0 : ℝ) T | h t ≤ 0}
   have hSc : IsClosed S := hcont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic
   obtain ⟨t1, ht1, ht1'⟩ := hcon
@@ -508,7 +508,7 @@ theorem pos_of_deriv_pos_at_zeros {h : ℝ → ℝ} {T : ℝ} (hcont : Continuou
   set τ := sInf S
   have hτ : τ ∈ S := hSc.csInf_mem hSne hSb
   have hpos_before : ∀ s ∈ Icc (0 : ℝ) T, s < τ → 0 < h s := fun s hs hsτ => by
-    by_contra hh; push_neg at hh
+    by_contra hh; push Not at hh
     exact absurd (csInf_le hSb ⟨hs, hh⟩) (not_le.2 hsτ)
   have hτ0 : 0 < τ := by
     rcases hτ.1.1.lt_or_eq with h' | h'

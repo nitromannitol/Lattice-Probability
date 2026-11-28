@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.PolygonDixonCore at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.PolygonDixonCore at commit 31e7483; only the module paths of local imports are changed, one `simpa` becomes `simp`. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.PolygonDixonFubini
 import Mathlib.Topology.Algebra.ConstMulAction
 
@@ -184,7 +184,7 @@ theorem differentiableOn_walkIntegral_sec {U : Set ℂ} (hU : IsOpen U) {F : ℂ
     · exact continuousOn_slice_right
         ((continuousOn_sec hU hF).mono (Set.prod_mono hzw hpU)) hη
     · intro x hx
-      have hxne : x ≠ η := fun h => hx.2 (by simpa [h])
+      have hxne : x ≠ η := fun h => hx.2 (by simp [h])
       have hxU : x ∈ U := hzw (by
         rw [Rectangle, mem_reProdIm]
         exact ⟨mem_uIcc_of_mem_Ioo_minmax hx.1.1, mem_uIcc_of_mem_Ioo_minmax hx.1.2⟩)

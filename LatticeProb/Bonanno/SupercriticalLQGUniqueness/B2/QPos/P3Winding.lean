@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Winding at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Winding at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBox
 
@@ -98,7 +98,7 @@ theorem stepSum_telescope_closed (G : ℤ × ℤ → ℤ) {l : List (ℤ × ℤ)
   rw [stepSum_telescope]
   have : (a :: l').getLast (by simp) = a := by
     have h := hcl
-    rw [List.head?_cons, List.getLast?_eq_getLast (by simp)] at h
+    rw [List.head?_cons, List.getLast?_eq_some_getLast (by simp)] at h
     exact (Option.some_injective _ h).symm
   rw [this]; ring
 
@@ -150,7 +150,7 @@ theorem stepSum_seg (f : ℤ × ℤ → ℤ × ℤ → ℤ) (w : ℕ → ℤ × 
     rw [sum_range_succ, ← ih, seg_succ, stepSum_append_singleton f _ (seg_ne_nil w s d)]
     have hl : (seg w s d).getLast (seg_ne_nil w s d) = w (s + d) := by
       have := seg_getLast? w s d
-      rw [List.getLast?_eq_getLast (seg_ne_nil w s d)] at this
+      rw [List.getLast?_eq_some_getLast (seg_ne_nil w s d)] at this
       exact Option.some_injective _ this
     rw [hl]
     congr 3

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.LipschitzLocalExteriorBalls at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.LipschitzLocalExteriorBalls at commit fdb5cad; only the module paths of local imports are changed, two unused `ring` calls are removed. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.LipschitzChartExteriorBalls
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -31,7 +31,7 @@ theorem HasLipschitzBoundary.exists_local_exterior_balls {d : ℕ} {U : Set (Euc
   have hκ : 0 < κ := by dsimp only [κ]; positivity
   have hκfactor : ((K : ℝ) + 1) * κ = 1 / 2 := by
     dsimp only [κ]
-    field_simp [hKpos.ne'] <;> ring
+    field_simp [hKpos.ne']
   have hκhalf : κ ≤ 1 / 2 := by
     nlinarith [mul_nonneg K.coe_nonneg hκ.le]
   refine ⟨s, hs, κ, hκ, by linarith, ?_⟩
@@ -61,7 +61,7 @@ theorem HasLipschitzBoundary.exists_local_exterior_balls {d : ℕ} {U : Set (Euc
   have hsub : cylinderCoordinates (d := d) q (t - r) -
       cylinderCoordinates (d := d) q t = cylinderCoordinates (d := d) 0 (-r) := by
     ext i
-    cases i <;> simp [cylinderCoordinates, PiLp.sub_apply] <;> ring
+    cases i <;> simp [cylinderCoordinates, PiLp.sub_apply]
   have hnorm : ‖cylinderCoordinates (d := d) 0 (-r)‖ = r := by
     have hsq : ‖cylinderCoordinates (d := d) 0 (-r)‖ ^ 2 = r ^ 2 := by
       simpa using norm_cylinderCoordinates_sq (d := d) 0 (-r)

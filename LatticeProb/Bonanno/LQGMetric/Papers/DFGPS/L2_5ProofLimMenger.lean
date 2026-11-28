@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_5ProofLimMenger at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_5ProofLimMenger at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.Midpoint
 
 set_option autoImplicit false
@@ -116,7 +116,7 @@ theorem exists_lipschitz_curve_of_goodMid [CompleteSpace X] (G : X → X → Pro
   let mid : X → X → X := fun a b => if hab : G a b then (hmid a b hab).choose else a
   have hm : ∀ a b, G a b → dist a (mid a b) ≤ dist a b / 2 ∧ dist (mid a b) b ≤ dist a b / 2 ∧
       G a (mid a b) ∧ G (mid a b) b := fun a b hab => by
-    simp only [mid, dif_pos hab]; exact (hmid a b hab).choose_spec
+    simp only [mid, dite_eq_left hab]; exact (hmid a b hab).choose_spec
   set g := dyadicPts x y (fun _ => mid)
   have hg2 : ∀ n k, g (n + 1) (2 * k) = g n k := fun n k => dyadicPts_two_mul n k
   have hg21 : ∀ n k, g (n + 1) (2 * k + 1) = mid (g n k) (g n (k + 1)) := fun n k =>
@@ -128,7 +128,7 @@ theorem exists_lipschitz_curve_of_goodMid [CompleteSpace X] (G : X → X → Pro
     | zero =>
       intro k hk
       obtain rfl : k = 0 := by simpa using hk
-      simp only [g, dyadicPts, if_pos, pow_zero, div_one, zero_add, one_ne_zero, if_false]
+      simp only [g, dyadicPts, ite_eq_left, pow_zero, div_one, zero_add, one_ne_zero, ite_false]
       exact ⟨hxy, le_rfl⟩
     | succ n ih =>
       intro k hk
