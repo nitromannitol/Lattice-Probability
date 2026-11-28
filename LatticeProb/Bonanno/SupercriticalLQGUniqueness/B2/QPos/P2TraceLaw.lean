@@ -59,6 +59,7 @@ theorem mem_traceSet (γ : Excursion (SubV V E M)) (v : V) :
     v ∈ traceSet M γ ↔ ∃ j, γ.2 j = Sum.inl v := by
   simp [traceSet]
 
+omit [Fintype E] in
 theorem traceSet_subset_iff (γ : Excursion (SubV V E M)) (B : Finset V) :
     traceSet M γ ⊆ B ↔ ∀ j, γ.2 j ∉ (Sum.inl '' ((↑B : Set V)ᶜ) : Set (SubV V E M)) := by
   constructor

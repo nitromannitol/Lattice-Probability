@@ -89,9 +89,11 @@ theorem totalRate_pos (hK : G.precision.PosDef) (i : V) : 0 < G.totalRate i := b
   rw [← G.precision_diag]
   exact hK.diag_pos
 
+omit [DecidableEq V] in
 theorem killedTransition_nonneg (i j : V) : 0 ≤ G.killedTransition i j :=
   div_nonneg (G.edge_nonneg i j) (G.totalRate_nonneg i)
 
+omit [DecidableEq V] in
 theorem killedTransition_row_le (i : V) : ∑ j, G.killedTransition i j ≤ 1 := by
   unfold killedTransition
   rw [← Finset.sum_div]

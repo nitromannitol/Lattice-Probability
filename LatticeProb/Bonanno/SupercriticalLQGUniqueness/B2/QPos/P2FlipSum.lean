@@ -97,6 +97,7 @@ theorem vertexTerm_le_one {κ u : ℝ} (hκ : 0 ≤ κ) (s : Soup (Excursion W))
     · exact Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg (φ p), hL p])
 
 open Classical in
+omit [Fintype W] in
 theorem disSum_le_vertexTerms {u : ℝ} (hu : 0 ≤ u) (s : Soup (Excursion W)) (L : W → ℝ)
     (φ : EuclideanSpace ℝ W) :
     Γ.disSum u s (WiredConductances.aMap (WithLp.toLp 2 L) φ) ≤

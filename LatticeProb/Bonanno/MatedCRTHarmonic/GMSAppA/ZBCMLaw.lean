@@ -45,6 +45,7 @@ lemma tiltDensity_cmSigma {U : Opens ℂ} (hadm : ZBAdmissible U) {Z : Ω → Di
   simp only [comb, cmSigma, Finsupp.support_single _ one_ne_zero,
     Finset.sum_singleton, Finsupp.single_eq_same, one_mul]
 
+omit [IsProbabilityMeasure P] in
 /-- **Cameron–Martin, law form**: `∫ Ψ(z + T) dν_Z = ∫ Ψ(z) ρ(z) dν_Z`. -/
 theorem zbcm_lintegral {U : Opens ℂ} (hadm : ZBAdmissible U) (hne : (U : Set ℂ).Nonempty)
     {Z : Ω → DistOn U} (hZ : IsZeroBoundaryGFF U Z P) (f : zsSub (U : Set ℂ)) {T : DistOn U}

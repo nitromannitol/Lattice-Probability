@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.CaraR7 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.CaraR7 at commit fdb5cad; only the module paths of local imports are changed; calls drop the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CoreArc3e
 
@@ -65,8 +65,8 @@ theorem revExt_zero_eq_tip (hR3 : ExtExists) {W : ℝ → ℝ} (hW : Continuous 
   rw [hm] at hcomp
   -- the arc data of `γ`
   obtain ⟨τ, hτ0, hτT, -, hτm, hτK, -⟩ :=
-    CoreArc.loewnerSubhullsOfArc _ (WeldingConsistency.continuous_trev' hW hW0)
-      (WeldingConsistency.trev_zero' hW hW0) T hT γ hγc hγi hγ0 hγH
+    CoreArc.loewnerSubhullsOfArc _ (WeldingConsistency.continuous_trev' hW)
+      (WeldingConsistency.trev_zero' (W := W)) T hT γ hγc hγi hγ0 hγH
       (by rw [← WeldingConsistency.revHull_eq_fwdHull_trev hW hW0 hT, hK])
   have hTs : T - s ∈ Icc (0 : ℝ) T := ⟨by linarith, by linarith⟩
   have h0I : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, hT.le⟩

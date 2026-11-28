@@ -43,10 +43,12 @@ namespace EdgeGraph
 variable {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
   (Γ : EdgeGraph V E) (M : ℕ)
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem ext_subPos_zero (y : SubV V E M → ℝ) (e : E) :
     ext 0 y (Γ.subPos M e 0) = ext 0 (fun v => y (Sum.inl v)) (Γ.tail e) := by
   rw [Γ.subPos_zero]; cases Γ.tail e <;> rfl
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem ext_subPos_M (hM : 1 ≤ M) (y : SubV V E M → ℝ) (e : E) :
     ext 0 y (Γ.subPos M e M) = ext 0 (fun v => y (Sum.inl v)) (Γ.head e) := by
   rw [Γ.subPos_M M e hM]; cases Γ.head e <;> rfl

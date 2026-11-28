@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.SurrogateMatching at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.GMS4cO.SurrogateMatching at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section hypotheses are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Surrogate
 
@@ -54,20 +54,22 @@ namespace GoodStore
 variable (hG : GoodStore R c e x σ M)
 include hG
 
+omit hG in
 theorem inU_mem {n : ℕ} (hn : InU R n) : qOf n ∈ {q | GMS4c.ratPt q ∈ ball (0 : ℂ) R} := hn
 
 theorem len_pos {n : ℕ} (hn : InU R n) : 0 < M (qOf n) := by
   rw [hG.len _ hn]
-  linarith [hG.fam.lt _ (hG.inU_mem hn)]
+  linarith [hG.fam.lt _ (GoodStore.inU_mem hn)]
 
 theorem piece_rep_apply {n : ℕ} (hn : IsRep R σ M n) (t : ℝ) :
     piece R σ M n t = c (e (qOf n) + clampT (x (qOf n) - e (qOf n)) t) := by
   have hM := hG.len _ hn.1
-  have hle : 0 ≤ x (qOf n) - e (qOf n) := by linarith [hG.fam.lt _ (hG.inU_mem hn.1)]
+  have hle : 0 ≤ x (qOf n) - e (qOf n) := by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)]
   simp only [piece, ite_eq_left hn]
   change σ (qOf n) (clampT (M (qOf n)) t) = _
   rw [hG.seg _ hn.1, clampSeg_eq_clampT, hM, clampT_clampT hle]
 
+omit hG in
 theorem piece_dead_apply {n : ℕ} (hn : ¬ IsRep R σ M n) (t : ℝ) :
     piece R σ M n t = (R : ℂ) := by
   simp only [piece, ite_eq_right hn]
@@ -111,25 +113,27 @@ theorem norm_exit {q : ℚ × ℚ} (hq : GMS4c.ratPt q ∈ ball (0 : ℂ) R) : �
 
 theorem norm_piece_zero (n : ℕ) : ‖piece R σ M n 0‖ = R := by
   by_cases hn : IsRep R σ M n
-  · rw [hG.piece_rep_apply hn, clampT_of_nonpos (by linarith [hG.fam.lt _ (hG.inU_mem hn.1)])
+  · rw [hG.piece_rep_apply hn, clampT_of_nonpos (by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)])
       le_rfl, add_zero]
     exact hG.norm_entry hn.1
-  · rw [hG.piece_dead_apply hn, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hG.pos]
+  · rw [GoodStore.piece_dead_apply (R := R) (σ := σ) (M := M) hn, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hG.pos]
 
 theorem norm_piece_end (n : ℕ) : ‖piece R σ M n (pieceLen R σ M n)‖ = R := by
   by_cases hn : IsRep R σ M n
-  · have hle : 0 ≤ x (qOf n) - e (qOf n) := by linarith [hG.fam.lt _ (hG.inU_mem hn.1)]
+  · have hle : 0 ≤ x (qOf n) - e (qOf n) := by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)]
     rw [hG.piece_rep_apply hn, hG.pieceLen_rep hn, clampT_of_ge hle le_rfl,
       show e (qOf n) + (x (qOf n) - e (qOf n)) = x (qOf n) by ring]
     exact hG.norm_exit hn.1
-  · rw [hG.piece_dead_apply hn, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hG.pos]
+  · rw [GoodStore.piece_dead_apply (R := R) (σ := σ) (M := M) hn, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hG.pos]
 
 /-! ### The surrogate on its pieces -/
 
+omit hG in
 theorem cumT_odd (n : ℕ) : cumT (seqLen R σ M) (2 * n + 1) =
     cumT (seqLen R σ M) (2 * n) + pieceLen R σ M n := by
   rw [cumT_succ, seqLen_even]
 
+omit hG in
 theorem surrogate_on_piece {n : ℕ} {t : ℝ}
     (ht : t ∈ Icc (cumT (seqLen R σ M) (2 * n)) (cumT (seqLen R σ M) (2 * n + 1))) :
     surrogate R σ M t = piece R σ M n (t - cumT (seqLen R σ M) (2 * n)) := by
@@ -146,7 +150,7 @@ theorem surrogate_on_rep {n : ℕ} (hn : IsRep R σ M n) {t : ℝ}
     (ht : t ∈ Ioo (cumT (seqLen R σ M) (2 * n))
       (cumT (seqLen R σ M) (2 * n) + (x (qOf n) - e (qOf n)))) :
     surrogate R σ M t = c (e (qOf n) + (t - cumT (seqLen R σ M) (2 * n))) := by
-  rw [hG.surrogate_on_piece ⟨ht.1.le, by rw [hG.cumT_odd, hG.pieceLen_rep hn]; exact ht.2.le⟩,
+  rw [GoodStore.surrogate_on_piece (R := R) (σ := σ) (M := M) ⟨ht.1.le, by rw [GoodStore.cumT_odd (R := R) (σ := σ) (M := M), hG.pieceLen_rep hn]; exact ht.2.le⟩,
     hG.piece_rep_apply hn, clampT_of_mem ⟨by linarith [ht.1], by linarith [ht.2]⟩]
 
 /-- The surrogate is in `U` only on the open time ranges of representative pieces. -/
@@ -167,17 +171,17 @@ theorem surrogate_mem_U {t : ℝ} (ht : surrogate R σ M t ∈ ball (0 : ℂ) R)
   · rw [hkn] at h1 h2
     by_cases hn : IsRep R σ M n
     · refine ⟨n, hn, ?_⟩
-      have hpc := hG.surrogate_on_piece (n := n) ⟨h1, h2.le⟩
-      rw [hG.cumT_odd, hG.pieceLen_rep hn] at h2
+      have hpc := GoodStore.surrogate_on_piece (R := R) (σ := σ) (M := M) (n := n) ⟨h1, h2.le⟩
+      rw [GoodStore.cumT_odd (R := R) (σ := σ) (M := M), hG.pieceLen_rep hn] at h2
       rw [hpc, hG.piece_rep_apply hn] at hnorm
       rcases eq_or_lt_of_le h1 with heq | hlt
       · exfalso
-        rw [← heq, sub_self, clampT_of_nonpos (by linarith [hG.fam.lt _ (hG.inU_mem hn.1)])
+        rw [← heq, sub_self, clampT_of_nonpos (by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)])
           le_rfl, add_zero, hG.norm_entry hn.1] at hnorm
         exact lt_irrefl _ hnorm
       · exact ⟨hlt, h2⟩
     · exfalso
-      rw [hG.surrogate_on_piece (n := n) ⟨h1, h2.le⟩, hG.piece_dead_apply hn, Complex.norm_real,
+      rw [GoodStore.surrogate_on_piece (R := R) (σ := σ) (M := M) (n := n) ⟨h1, h2.le⟩, GoodStore.piece_dead_apply (R := R) (σ := σ) (M := M) hn, Complex.norm_real,
         Real.norm_eq_abs, abs_of_pos hG.pos] at hnorm
       exact lt_irrefl _ hnorm
   · exfalso
@@ -246,13 +250,13 @@ theorem range_unique {n n' : ℕ} (hn : IsRep R σ M n) (hn' : IsRep R σ M n') 
   · exfalso
     have h1 : cumT (seqLen R σ M) (2 * n + 1) < cumT (seqLen R σ M) (2 * n') :=
       hmono (by omega)
-    rw [hG.cumT_odd, hG.pieceLen_rep hn] at h1
+    rw [GoodStore.cumT_odd (R := R) (σ := σ) (M := M), hG.pieceLen_rep hn] at h1
     linarith [ht.2, ht'.1]
   · exact h
   · exfalso
     have h1 : cumT (seqLen R σ M) (2 * n' + 1) < cumT (seqLen R σ M) (2 * n) :=
       hmono (by omega)
-    rw [hG.cumT_odd, hG.pieceLen_rep hn'] at h1
+    rw [GoodStore.cumT_odd (R := R) (σ := σ) (M := M), hG.pieceLen_rep hn'] at h1
     linarith [ht'.2, ht.1]
 
 /-- The index of the representative piece containing a surrogate time spent in `U`. -/
@@ -345,15 +349,15 @@ theorem matching_s : IsUMatching (surrogate R σ M) c (ball (0 : ℂ) R) hG.τs 
         have hBU := hab B hB
         have hval : surrogate R σ M B = c (x (qOf n)) := by
           have hBI : B ∈ Icc (cumT (seqLen R σ M) (2 * n)) (cumT (seqLen R σ M) (2 * n + 1)) := by
-            rw [hG.cumT_odd, hG.pieceLen_rep hn]
-            exact ⟨by linarith [hG.fam.lt _ (hG.inU_mem hn.1)], le_rfl⟩
-          rw [hG.surrogate_on_piece hBI, hG.piece_rep_apply hn,
+            rw [GoodStore.cumT_odd (R := R) (σ := σ) (M := M), hG.pieceLen_rep hn]
+            exact ⟨by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)], le_rfl⟩
+          rw [GoodStore.surrogate_on_piece (R := R) (σ := σ) (M := M) hBI, hG.piece_rep_apply hn,
             show B - cumT (seqLen R σ M) (2 * n) = x (qOf n) - e (qOf n) by ring,
-            clampT_of_ge (by linarith [hG.fam.lt _ (hG.inU_mem hn.1)]) le_rfl]
+            clampT_of_ge (by linarith [hG.fam.lt _ (GoodStore.inU_mem hn.1)]) le_rfl]
           congr 1
           ring
         rw [hval] at hBU
-        exact hG.fam.exit_not_mem _ (hG.inU_mem hn.1) hBU
+        exact hG.fam.exit_not_mem _ (GoodStore.inU_mem hn.1) hBU
       refine ⟨e (qOf n) - cumT (seqLen R σ M) (2 * n), fun u hu => ?_⟩
       rw [hG.τs_eq hn (hab u hu) (hsub u hu)]
       ring
@@ -386,22 +390,22 @@ theorem isRootRep_iff (n : ℕ) :
   constructor
   · rintro ⟨hn, hzero⟩
     refine ⟨hn, ?_⟩
-    have hlt := hG.fam.lt _ (hG.inU_mem hn.1)
+    have hlt := hG.fam.lt _ (GoodStore.inU_mem hn.1)
     rw [hG.len _ hn.1, show (⇑(σ (qOf n)) : ℝ → ℂ) = clampSeg c (e (qOf n)) (x (qOf n)) from
       hG.seg _ hn.1, clampSeg_image_Icc_zero_of_ge hlt.le le_rfl] at hzero
     obtain ⟨u, hu, hcu⟩ := hzero
     have hu0 := huniq u hcu
     rw [hu0] at hu
     refine ⟨lt_of_le_of_ne hu.1 fun h => ?_, lt_of_le_of_ne hu.2 fun h => ?_⟩
-    · have := hG.fam.entry_not_mem _ (hG.inU_mem hn.1)
+    · have := hG.fam.entry_not_mem _ (GoodStore.inU_mem hn.1)
       rw [h] at this
       exact this (hG.root_mem_U hroot)
-    · have := hG.fam.exit_not_mem _ (hG.inU_mem hn.1)
+    · have := hG.fam.exit_not_mem _ (GoodStore.inU_mem hn.1)
       rw [← h] at this
       exact this (hG.root_mem_U hroot)
   · rintro ⟨hn, hzero⟩
     refine ⟨hn, ?_⟩
-    have hlt := hG.fam.lt _ (hG.inU_mem hn.1)
+    have hlt := hG.fam.lt _ (GoodStore.inU_mem hn.1)
     rw [hG.len _ hn.1, show (⇑(σ (qOf n)) : ℝ → ℂ) = clampSeg c (e (qOf n)) (x (qOf n)) from
       hG.seg _ hn.1, clampSeg_image_Icc_zero_of_ge hlt.le le_rfl]
     exact ⟨0, ⟨hzero.1.le, hzero.2.le⟩, hroot⟩

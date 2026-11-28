@@ -1028,6 +1028,7 @@ theorem measurable_outsideSigma {t r : ℝ} {μ ν : Measure ℂ} (hμ : IsAdmis
 
 theorem norm_self_sub_ofReal (t : ℝ) : ‖(t : ℂ) - t‖ = 0 := by simp
 
+omit [MeasurableSpace Ω] in
 theorem measurable_harmIncr_outside {t r r' : ℝ} (hr : 0 < r) (hr' : 0 < r') (hr'r : r' < r)
     (w : ℂ) : Measurable[outsideSigma X t r] (harmIncr X t r r' w) := by
   have h1 := norm_retr_sub_le (t := t) hr' w

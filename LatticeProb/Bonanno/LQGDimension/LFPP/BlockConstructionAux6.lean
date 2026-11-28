@@ -120,6 +120,7 @@ theorem Good.gram_rel (hP : P.Good) (k : ℕ) {β : Tri → E}
   gram_eq_add4 (P.Qs (k + 1)) β hβ _ _ _ _ _ (mem_qT a hi hp) (XS_subset k (mem_qX a hi hp))
     (mem_qY1 a hi hp) (mem_qC a hi hp) (mem_qY2 a hi hp) fun q' _ => hP.kap_rel k a hi p q'
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.field_rel (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q') (x : E)
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} (hp : p ∈ P.S k) :

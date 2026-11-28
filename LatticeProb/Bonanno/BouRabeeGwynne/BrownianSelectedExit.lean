@@ -45,6 +45,7 @@ lemma measurable_brownianSelectedNextExitTime (U : J → Set (Euc d))
     | some j => exact measurable_brownianNextExitTime (hU j) z hτ
   exact hm.comp (hchoice.prodMk measurable_id)
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSelectedNextExitTime_frozen (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d)
     {τ : BrownianPath d → ℝ≥0∞}

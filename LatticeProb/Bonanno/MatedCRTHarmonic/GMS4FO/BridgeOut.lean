@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4FO.BridgeOut at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
+   source module MatedCRTHarmonic.GMS4FO.BridgeOut at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section hypotheses are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.BridgeMain
 
 /-!
@@ -37,7 +37,7 @@ theorem sweep_add_of_global' (σ : ℝ) {a' L : ℝ} (hL : 0 ≤ L) (hsub : (c �
     sweep (μ.restrict V) c σ (ψ (a' + L) - σ) = sweep (μ.restrict V) c σ (ψ a' - σ) + L := by
   have h := H.sweep_sub_of_subset σ (u := ψ a' - σ) (u' := ψ (a' + L) - σ)
     (by linarith [ψ.monotone (show a' ≤ a' + L by linarith)])
-    (by rw [add_sub_cancel, add_sub_cancel, H.image_comp_Icc]; exact hsub)
+    (by rw [add_sub_cancel, add_sub_cancel, image_comp_Icc (c := c) (ψ := ψ)]; exact hsub)
   rw [add_sub_cancel, add_sub_cancel, ψ.symm_apply_apply, ψ.symm_apply_apply] at h
   linarith
 
@@ -48,11 +48,13 @@ variable {z : ℂ} (hz : z ∈ V) {ε : ℝ} (hε : 0 < ε)
   (hball : GMS4b.locBall ε (c ∘ ψ) (ψ.symm (GMS4b.hitTime c z)) ⊆ V)
 include hz hε hglob hball
 
+omit hz hglob hball in
 theorem window_subset_ball :
     GMS4b.locWindow ε (c ∘ ψ) (ψ.symm (GMS4b.hitTime c z)) ⊆
       GMS4b.locBall ε (c ∘ ψ) (ψ.symm (GMS4b.hitTime c z)) :=
   GMS4b.locWindow_subset_locBall (H.cont.comp ψ.continuous) hε.le
 
+omit H hz hε hglob hball in
 /-- The closed images of an outer-degree interval lie in the degree ball. -/
 theorem image_Icc_subset_ball_of_out {c' : ℝ → ℂ} {t₀ : ℝ} {a b : ℝ} (_hab : a < b)
     (hint : c' '' Ioo a b ⊆ interior (GMS4b.locBall ε c' t₀))
@@ -86,14 +88,14 @@ theorem locDegOut_le :
   have hBV : GMS4b.locBall ε (locCurve (μ.restrict V) c z) 0 ⊆ V := by rw [hBeq]; exact hball
   have hwin : GMS4b.locWindow ε (locCurve (μ.restrict V) c z) 0 ⊆
       GMS4b.locBall ε (locCurve (μ.restrict V) c z) 0 := by
-    rw [hBeq, hWeq]; exact H.window_subset_ball hz hε hglob hball
+    rw [hBeq, hWeq]; exact H.window_subset_ball hε
   set a' : Fin N → ℝ := fun i => ψ.symm (σ + relTime (μ.restrict V) c σ (a i))
   set b' : Fin N → ℝ := fun i => a' i + (b i - a i)
   have hsub : ∀ i, locCurve (μ.restrict V) c z '' Icc (a i) (b i) ⊆ V := fun i =>
-    (H.image_Icc_subset_ball_of_out hz hε hglob hball (hab.1 i) (hab.2.2 i).1 (hab.2.2 i).2
+    (BridgeHyp.image_Icc_subset_ball_of_out (hab.1 i) (hab.2.2 i).1 (hab.2.2 i).2
       hwin).trans hBV
   have heq : ∀ i, ∀ s ∈ Icc (a i) (b i), locCurve (μ.restrict V) c z s = (c ∘ ψ) (a' i + (s - a i)) :=
-    fun i => H.locCurve_image_of_local hz hε hglob hball (hab.1 i).le (hsub i)
+    fun i => H.locCurve_image_of_local hz (hab.1 i).le (hsub i)
   have hend : ∀ i, b' i = ψ.symm (σ + relTime (μ.restrict V) c σ (b i)) := by
     intro i
     have hV' : ∀ s ∈ Icc (a i) (b i), c (σ + relTime (μ.restrict V) c σ s) ∈ V :=
@@ -144,8 +146,8 @@ theorem le_locDegOut :
   have hsub : ∀ i, (c ∘ ψ) '' Icc (a' i) (a' i + (b' i - a' i)) ⊆ V := by
     intro i
     rw [show a' i + (b' i - a' i) = b' i by ring]
-    exact (H.image_Icc_subset_ball_of_out hz hε hglob hball (hab'.1 i) (hab'.2.2 i).1
-      (hab'.2.2 i).2 (H.window_subset_ball hz hε hglob hball)).trans hball
+    exact (BridgeHyp.image_Icc_subset_ball_of_out (hab'.1 i) (hab'.2.2 i).1
+      (hab'.2.2 i).2 (H.window_subset_ball hε)).trans hball
   have heq : ∀ i, ∀ s ∈ Icc (a i) (b i), locCurve (μ.restrict V) c z s = (c ∘ ψ) (a' i + (s - a i)) :=
     fun i s hs => H.locCurve_eq_of_global hz (by linarith [hab'.1 i]) (hsub i)
       (by simp only [a, b] at hs ⊢; constructor <;> linarith [hs.1, hs.2])

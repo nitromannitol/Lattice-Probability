@@ -110,7 +110,7 @@ theorem waypoint_connected_cell_subset_ball_of_avoiding_sphere
   obtain ⟨q, hqS, hq⟩ := hcross
   have hqsphere : q ∈ sphere z R := by
     rw [mem_sphere, dist_eq_norm]
-    simp [hq, norm_sub_rev]
+    simp [hq]
   exact (Set.disjoint_left.mp havoid) hqS hqsphere
 
 /-- A diameter estimate transfers a distance bound from one point of a cell to all its points. -/

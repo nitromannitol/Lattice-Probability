@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4FO.BridgeMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4FO.BridgeMain at commit fdb5cad; only the module paths of local imports are changed; unused section hypotheses are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.BridgeFamily
 
 /-!
@@ -33,6 +33,7 @@ namespace BridgeHyp
 variable {μ : Measure ℂ} {c : ℝ → ℂ} {ψ : ℝ ≃o ℝ} {V : Set ℂ} (H : BridgeHyp μ c ψ V)
 include H
 
+omit H in
 theorem image_comp_Icc (x y : ℝ) : c '' Icc (ψ x) (ψ y) = (c ∘ ψ) '' Icc x y := by
   rw [image_comp, OrderIso.image_Icc]
 
@@ -139,6 +140,7 @@ variable {z : ℂ} (hz : z ∈ V) {ε : ℝ} (hε : 0 < ε)
   (hball : GMS4b.locBall ε (c ∘ ψ) (ψ.symm (GMS4b.hitTime c z)) ⊆ V)
 include hz hε hglob hball
 
+omit hε hglob hball in
 /-- A local segment whose image is in `V` is the global segment of the same length. -/
 theorem locCurve_image_of_local {a b : ℝ} (hab : a ≤ b)
     (hV : locCurve (μ.restrict V) c z '' Icc a b ⊆ V) :
@@ -152,13 +154,14 @@ theorem locCurve_image_of_local {a b : ℝ} (hab : a ≤ b)
   rw [← H.psi_relTime_of_local σ hσ hab hV' hs]
   simp [locCurve, σ]
 
+omit hz hglob hball in
 theorem sweep_add_of_global {a' : ℝ} (hsub : (c ∘ ψ) '' Icc a' (a' + ε) ⊆ V) :
     sweep (μ.restrict V) c (GMS4b.hitTime c z) (ψ (a' + ε) - GMS4b.hitTime c z) =
       sweep (μ.restrict V) c (GMS4b.hitTime c z) (ψ a' - GMS4b.hitTime c z) + ε := by
   have h := H.sweep_sub_of_subset (GMS4b.hitTime c z)
     (u := ψ a' - GMS4b.hitTime c z) (u' := ψ (a' + ε) - GMS4b.hitTime c z)
     (by linarith [ψ.monotone (show a' ≤ a' + ε by linarith)])
-    (by rw [add_sub_cancel, add_sub_cancel, H.image_comp_Icc]; exact hsub)
+    (by rw [add_sub_cancel, add_sub_cancel, image_comp_Icc (c := c) (ψ := ψ)]; exact hsub)
   rw [add_sub_cancel, add_sub_cancel, ψ.symm_apply_apply, ψ.symm_apply_apply] at h
   linarith
 
@@ -175,7 +178,7 @@ theorem locDegIn_le :
       (c ∘ ψ) '' Icc (a' i) (a' i + ε) := by
     intro i
     have hsub := ((ha.2 i).1).trans hBV
-    have heq := H.locCurve_image_of_local hz hε hglob hball (show a i ≤ a i + ε by linarith) hsub
+    have heq := H.locCurve_image_of_local hz (show a i ≤ a i + ε by linarith) hsub
     ext w
     constructor
     · rintro ⟨s, hs, rfl⟩
@@ -235,11 +238,11 @@ theorem le_locDegIn :
       rcases le_or_le_of_disjoint_Ioo (by linarith) (by linarith) hd with h | h
       · refine disjoint_Ioo_of_le (Or.inl ?_)
         simp only [a]
-        rw [← H.sweep_add_of_global hz hε hglob hball (hsub i)]
+        rw [← H.sweep_add_of_global hε (hsub i)]
         exact H.sweep_mono σ (by linarith [ψ.monotone h])
       · refine disjoint_Ioo_of_le (Or.inr ?_)
         simp only [a]
-        rw [← H.sweep_add_of_global hz hε hglob hball (hsub j)]
+        rw [← H.sweep_add_of_global hε (hsub j)]
         exact H.sweep_mono σ (by linarith [ψ.monotone h])
     · rw [himg i, H.locBall_eq hz hε.le hglob, H.locWindow_eq hz hε.le hglob]
       exact ha'.2 i

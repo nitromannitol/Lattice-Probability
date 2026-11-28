@@ -49,12 +49,14 @@ theorem bind_kernel_apply {A : Set ℂ} (hA : MeasurableSet A) :
     (ν.bind Φ) A = ∫⁻ w, Φ w A ∂ν :=
   Measure.bind_apply hA Φ.measurable.aemeasurable
 
+omit [IsFiniteMeasure ν] in
 theorem bind_kernel_univ : (ν.bind Φ) Set.univ = ν Set.univ := by
   rw [bind_kernel_apply ν Φ MeasurableSet.univ]; simp
 
 theorem isFiniteMeasure_bind_kernel : IsFiniteMeasure (ν.bind Φ) :=
   ⟨by rw [bind_kernel_univ]; exact measure_lt_top _ _⟩
 
+omit [IsFiniteMeasure ν] [IsMarkovKernel Φ] in
 theorem bind_kernel_support {K : Set ℂ} (hνK : ν Kᶜ = 0) {R : ℝ}
     (hS : ∀ z ∈ K, Φ z (ballH R)ᶜ = 0) : (ν.bind Φ) (ballH R)ᶜ = 0 := by
   rw [bind_kernel_apply ν Φ (measurableSet_ballH R).compl]

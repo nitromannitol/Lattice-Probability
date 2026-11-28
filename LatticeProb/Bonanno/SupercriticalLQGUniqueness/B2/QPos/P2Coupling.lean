@@ -127,6 +127,7 @@ def disSum (u : ℝ) (s : Soup (Excursion W)) (a : EuclideanSpace ℝ W) : ℝ :
   ∑ e, (if VisOrB s (Γ.tail e) ∧ VisOrB s (Γ.head e) then Γ.disBound u a e else 0)
 
 open Classical in
+omit [Fintype W] in
 theorem disSum_nonneg (u : ℝ) (s : Soup (Excursion W)) (a : EuclideanSpace ℝ W) :
     0 ≤ Γ.disSum u s a :=
   Finset.sum_nonneg fun e _ => by split_ifs; exact Γ.disBound_nonneg u a e; exact le_rfl

@@ -1235,6 +1235,7 @@ theorem measurable_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I →
     Measurable (gaussFam X p i) :=
   (hX.measurable_coord _).sub (hX.measurable_coord _)
 
+omit [IsProbabilityMeasure P] in
 theorem memLp_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) (i : I) :
     MemLp (gaussFam X p i) 2 P :=
   ((isGaussianProcess_gaussFam hX p).hasGaussianLaw_eval i).memLp_two
@@ -1250,6 +1251,7 @@ theorem cov_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair)
   hX.covariance_eq (p i).1 (p j).1 (p i).2.1 (p i).2.2.1 (p i).2.2.2 (p j).2.1 (p j).2.2.1
     (p j).2.2.2
 
+omit [IsProbabilityMeasure P] in
 theorem measurable_gaussFam_pi (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) :
     Measurable (fun ω i => gaussFam X p i ω) :=
   measurable_pi_iff.2 fun i => measurable_gaussFam hX p i
@@ -1772,6 +1774,7 @@ section Assembly
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample}
 
+omit [IsProbabilityMeasure P] in
 /-- If every lateral coordinate at circles and densities is a.s. `X(Tμ) − X(rad(Tμ))`, the
 lateral coordinates are a.s. the Gaussian family `latPair T`. -/
 theorem latCoords_ae_eq (hX : IsFreeGFFModConstH X P) {Y : Ω → FieldSample}
@@ -1912,10 +1915,12 @@ theorem hY_X (hX : IsFreeGFFModConstH X P) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => X ω μ :=
   fun μ _ => hX.measurable_coord μ
 
+omit [IsProbabilityMeasure P] in
 theorem hY_rescale (hX : IsFreeGFFModConstH X P) (Q b : ℝ) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => rescale (X ω) Q b μ :=
   fun μ _ => (measurable_coordChange_apply (fun z => (b : ℂ) * z) Q μ).comp (measurable_X_pi hX)
 
+omit [IsProbabilityMeasure P] in
 theorem hY_reflect (hX : IsFreeGFFModConstH X P) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => RegClosure.reflectH (X ω) μ :=
   fun μ _ => (measurable_evalReg (μ.map fun z => -conj z)).comp (measurable_X_pi hX)

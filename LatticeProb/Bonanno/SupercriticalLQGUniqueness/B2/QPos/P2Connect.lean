@@ -191,6 +191,7 @@ def circEvent (Pc : Set (Finset W)) : Set (EuclideanSpace ℝ W) :=
 def SoupCirc (Pc : Set (Finset W)) (s : Soup (Excursion W)) : Prop :=
   ∃ c ∈ Pc, ∀ x ∈ c, soupVisitCount s x ≠ 0
 
+omit [Fintype W] in
 theorem edgeCond_ge_cond {e : E} {p q : W} (ht : Γ.tail e = some p) (hh : Γ.head e = some q) :
     Γ.cond e ≤ Γ.edgeCond p q := by
   unfold edgeCond
@@ -204,6 +205,7 @@ theorem edgeCond_ge_cond {e : E} {p q : W} (ht : Γ.tail e = some p) (hh : Γ.he
   have := mul_nonneg (ind_nonneg (Γ.tail e) q) (ind_nonneg (Γ.head e) p)
   nlinarith [Γ.cond_pos e]
 
+omit [Fintype W] in
 theorem bdryCond_ge_cond_tail {e : E} {p : W} (ht : Γ.tail e = some p) (hh : Γ.head e = none) :
     Γ.cond e ≤ Γ.bdryCond p := by
   unfold bdryCond
@@ -215,6 +217,7 @@ theorem bdryCond_ge_cond_tail {e : E} {p : W} (ht : Γ.tail e = some p) (hh : Γ
   refine le_trans ?_ (Finset.single_le_sum hnn (Finset.mem_univ e))
   simp [ind, ht, hh]
 
+omit [Fintype W] in
 theorem bdryCond_ge_cond_head {e : E} {p : W} (ht : Γ.tail e = none) (hh : Γ.head e = some p) :
     Γ.cond e ≤ Γ.bdryCond p := by
   unfold bdryCond
