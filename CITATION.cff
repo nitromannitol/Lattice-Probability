@@ -16,7 +16,7 @@ abstract: >-
   infrastructure, regular variation, and Jordan separation on the square
   lattice.  Results cited from the literature and not proved are taken as
   explicit hypotheses.  The library contains no sorry and no custom axiom; each
-  of the three Mathlib-only comparator challenges contains one intentional
+  of the five Mathlib-only comparator challenges contains one intentional
   statement-level sorry whose completed solution is checked separately.
 type: software
 authors:

@@ -22,8 +22,9 @@ project:
 
 # A library, not the formalization of one source.  Its theorems are standard
 # results of probability and potential theory, each cited in its docstring.
-# The sources listed are those of the three comparator-audited theorems and
-# the three repositories from which modules were adapted (see NOTICE).
+# The sources listed are that of Kingman's theorem, one of the five
+# comparator-audited theorems, and three repositories from which modules were
+# adapted (see NOTICE).
 sources:
   - title: "The ergodic theory of subadditive stochastic processes"
     authors:
@@ -104,23 +105,27 @@ status:
     property, the isonormal process, regular variation, and Jordan separation
     on the square lattice.  Five results from the literature are stated
     as propositions in LatticeProb/External/ and not proved (the Gaussian
-    logarithmic Sobolev inequality and its Herbst bound, polygonal
-    unicoherence, Janiszewski's theorem for polygonal sets, the
-    Rellich-Kondrachov embedding in negative Sobolev order); the theorems that
-    use them take them as explicit hypotheses, except the two polygonal
-    topology propositions, which no theorem here consumes.  A sixth proposition there,
-    PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4), is
-    stated for the formalizations that cite it and proved in
-    LatticeProb/External/PotentialKernelAsymptoticsProved.lean, and three more,
+    logarithmic Sobolev inequality, polygonal unicoherence, Janiszewski's
+    theorem for polygonal sets, the cubical toppling clusters of Fey-den Boer
+    and Redig, Theorem 4.1, and the radius bound of Fey, Levine and Peres,
+    Theorem 1.1); the theorems that use them take them as explicit hypotheses,
+    except the two polygonal topology propositions, which no theorem here
+    consumes.  The Herbst bound GaussianHerbstBound n, stated next to the
+    log-Sobolev inequality, is proved for every n
+    (LatticeProb.gaussianHerbstBound_all).  The other propositions there are
+    stated for the formalizations that cite them and proved:
+    PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4),
     FeyMeesterRedigLeastAction (Fey-Meester-Redig, Theorem 2.8),
-    CarneVaropoulos (Lyons-Peres, Theorem 13.4) and GreenNorms (Bou-Rabee and
-    Panagiotis, Section 3.1), likewise in
-    LatticeProb/External/*Proved.lean.  The principal theorems are
-    listed in the Contents subsection of "What is proved" in README.md and
-    their axioms printed by
-    LatticeProb/Meta/AxiomsAudit.lean; five of them are additionally restated
-    over a Mathlib-only vocabulary and checked by the Lean comparator
-    (LatticeProbAudit/).
+    CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
+    Panagiotis, Section 3.1) and BallGreenBounds in
+    LatticeProb/External/*Proved.lean, and RellichKondrachovNegSobolev, the
+    Rellich-Kondrachov embedding in negative Sobolev order, by
+    LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
+    (LatticeProb/Analysis/Sobolev/RellichConvolvedCompact.lean).  The principal
+    theorems are named, and their axioms printed, by
+    LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by area.  Five
+    of them are additionally restated over a Mathlib-only vocabulary and
+    checked by the Lean comparator (LatticeProbAudit/).
   sorry_count: 0
   sorry_count_scope: "the LatticeProb library"
   comparator_challenge_sorry_count: 5
@@ -238,7 +243,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian Herbst bound, from the logarithmic Sobolev inequality (LatticeProb.GaussianHerbstBound), taken as an explicit hypothesis"
+        - statement: "The Gaussian Herbst bound (LatticeProb.GaussianHerbstBound), taken as an explicit hypothesis; it is proved for every n by LatticeProb.gaussianHerbstBound_all, and LatticeProb.gaussian_lipschitz_concentration_unconditional has no such hypothesis"
           source: "Gross 1975 and Bakry-Emery 1985"
     - declaration: "LatticeProb.Sobolev.sobolevNormSq_add_le"
       file: "LatticeProb/Analysis/Sobolev/Additivity.lean"
@@ -272,7 +277,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "Rellich-Kondrachov compact embedding in negative Sobolev order (LatticeProb.External.RellichKondrachovNegSobolev), equivalent to the internal low-frequency finite-net statement"
+        - statement: "Rellich-Kondrachov compact embedding in negative Sobolev order (LatticeProb.External.RellichKondrachovNegSobolev), equivalent to the internal low-frequency finite-net statement; the embedding is proved by LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds"
           source: "Rellich 1930; Kondrachov 1945"
     - declaration: "LatticeProb.Sobolev.rkResidual_holds"
       file: "LatticeProb/Analysis/Sobolev/RellichEstimate.lean"
@@ -652,13 +657,23 @@ alignment:
       module: "LatticeProb.Walk.GreenNorms"
       status: "proved"
       note: "The proposition LatticeProb.External.GreenNorms by LatticeProb.External.greenNorms_holds."
-    - source: "The principal theorems listed in the Contents subsection of \"What is proved\" in README.md"
+    - source: "The principal theorems named in LatticeProb/Meta/AxiomsAudit.lean and described by area in README.md"
       lean: "LatticeProb.*"
       module: "LatticeProb.Meta.AxiomsAudit"
       status: "cataloged"
       note: "The principal-name audit is additional evidence; the full environment census binds current all-public coverage."
-    - source: "Cited results (Gaussian log-Sobolev and Herbst bound, polygonal unicoherence, Janiszewski, Rellich-Kondrachov in negative order)"
-      lean: "LatticeProb.GaussianLogSobolev, LatticeProb.GaussianHerbstBound, LatticeProb.PolygonalUnicoherence, LatticeProb.PolygonalJaniszewski, LatticeProb.External.RellichKondrachovNegSobolev"
+    - source: "Rellich 1930; Kondrachov 1945: the Rellich-Kondrachov compact embedding in negative Sobolev order"
+      lean: "LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds"
+      module: "LatticeProb.Analysis.Sobolev.RellichConvolvedCompact"
+      status: "proved"
+      note: "Proves the proposition LatticeProb.External.RellichKondrachovNegSobolev."
+    - source: "The Herbst bound for the standard Gaussian law on R^n"
+      lean: "LatticeProb.gaussianHerbstBound_all"
+      module: "LatticeProb.Prob.GaussianHerbstDischarge"
+      status: "proved"
+      note: "Proves LatticeProb.GaussianHerbstBound n for every n; the Gaussian concentration inequality LatticeProb.gaussian_lipschitz_concentration_unconditional uses no cited input."
+    - source: "Cited results (Gaussian log-Sobolev inequality, polygonal unicoherence, Janiszewski, Fey-den Boer-Redig Theorem 4.1, Fey-Levine-Peres Theorem 1.1)"
+      lean: "LatticeProb.GaussianLogSobolev, LatticeProb.PolygonalUnicoherence, LatticeProb.PolygonalJaniszewski, LatticeProb.External.FeyDenBoerRedigCubicalCluster, LatticeProb.External.FeyLevinePeresRadius"
       module: "LatticeProb.External"
       status: "assumed"
       note: "Explicit hypotheses of the theorems that use them; the two polygonal topology propositions are not currently consumed by any theorem here."
