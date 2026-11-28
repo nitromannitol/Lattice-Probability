@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GreenSquare2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.GreenSquare2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ lemma wvec_mem (hL : 0 < L) {σ : ℂ → ℝ} (hσm : Measurable σ) {C : ℝ}
     (hC : ∀ z, |σ z| ≤ C) (h0 : ∀ z ∉ sqOpen a L, σ z = 0) :
     wvec a L σ ∈ gradClosure (sqOpen a L) (zeroSpace (sqOpen a L)) :=
   (Submodule.isClosed_topologicalClosure _).mem_of_tendsto (hasSum_wvec hL hσm hC h0)
-    (Eventually.of_forall fun F => Submodule.sum_mem _ fun k _ =>
+    (Eventually.of_forall fun _F => Submodule.sum_mem _ fun k _ =>
       Submodule.smul_mem _ _ (modeE_mem hL k))
 
 /-- `⟪w_σ, ∇f⟫ = ∫ f σ` for `f ∈ C_c^∞(U)` (G1 + Parseval) -/

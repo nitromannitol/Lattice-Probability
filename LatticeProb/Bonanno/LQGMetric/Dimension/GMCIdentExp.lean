@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdentExp at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Dimension.GMCIdentExp at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_le_eLpNorm_of_exponent_le no longer takes the measurability argument. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdentWN
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
@@ -39,7 +39,7 @@ lemma memLp_exp_wn (hW : IsWhiteNoise P W) (a : ℝ) (g : WNSpace) :
   refine (memLp_two_iff_integrable_sq ((Real.measurable_exp.comp
     ((hW.measurable g).const_mul a)).aestronglyMeasurable)).2 ?_
   refine (integrable_exp_wn hW (2 * a) g).congr (Eventually.of_forall fun ω => ?_)
-  simp only [Function.comp_apply, Pi.pow_apply]; rw [sq, ← Real.exp_add]; ring_nf
+  simp only [Function.comp_apply]; rw [sq, ← Real.exp_add]; ring_nf
 
 lemma integral_sq_exp_sub_wn (hW : IsWhiteNoise P W) (a : ℝ) (g h : WNSpace) :
     ∫ ω, (Real.exp (a * W g ω) - Real.exp (a * W h ω)) ^ 2 ∂P = expGap a g h := by

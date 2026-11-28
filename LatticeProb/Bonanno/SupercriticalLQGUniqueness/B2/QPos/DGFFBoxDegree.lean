@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFWalkGreen
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxConnected
@@ -172,7 +172,7 @@ theorem box_killedTransition_apply (n : ℕ) (z w : DGFFSite n) :
   rw [WiredConductances.killedTransition, box_totalRate_eq]
   change (if latticeAdjacent z.1 w.1 then dgffConductance else 0) /
     (2 / Real.pi) = _
-  split_ifs <;> simp [dgffConductance] <;> field_simp <;> norm_num
+  split_ifs <;> simp [dgffConductance]; field_simp; norm_num
 
  
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2Exp at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2Exp at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2
 
 /-!
@@ -119,7 +119,7 @@ lemma LogCorr.integrable_gM_grid_rpow (n j : ℕ) {q : ℝ} (hq : 1 ≤ q) :
     exact gM_grid_rpow_le _ j hq ω
 
 /-- **a priori bound** at fixed scale, uniform in the grid level -/
-theorem LogCorr.integral_gM_grid_rpow_le_apriori (hβ : 0 ≤ β) (n j : ℕ) {q : ℝ} (hq : 1 ≤ q) :
+theorem LogCorr.integral_gM_grid_rpow_le_apriori (_hβ : 0 ≤ β) (n j : ℕ) {q : ℝ} (hq : 1 ≤ q) :
     ∫ ω, gM (Z n) P j (grid j) ω ^ q ∂P ≤ Real.exp (q * (q - 1) * (β * (n * Real.log 2) + c) / 2) := by
   have := hZ.isProb
   calc ∫ ω, gM (Z n) P j (grid j) ω ^ q ∂P

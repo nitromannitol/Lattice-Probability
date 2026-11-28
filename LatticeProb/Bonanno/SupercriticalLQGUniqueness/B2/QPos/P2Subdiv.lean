@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Subdiv at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Subdiv at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused instance arguments are omitted from some theorems.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph
 
@@ -32,17 +32,21 @@ def subPos (e : E) (p : ℕ) : Option (SubV V E M) :=
   else if h : p < M then some (Sum.inr (e, ⟨p - 1, by omega⟩))
   else (Γ.head e).map Sum.inl
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem subPos_zero (e : E) : Γ.subPos M e 0 = (Γ.tail e).map Sum.inl := by
   simp [subPos]
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem subPos_of_lt (e : E) {p : ℕ} (hp0 : p ≠ 0) (hpM : p < M) :
     Γ.subPos M e p = some (Sum.inr (e, ⟨p - 1, by omega⟩)) := by
   simp [subPos, hp0, hpM]
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem subPos_M (e : E) (hM : 1 ≤ M) : Γ.subPos M e M = (Γ.head e).map Sum.inl := by
   have : M ≠ 0 := by omega
   simp [subPos, this]
 
+omit [Fintype V] [Fintype E] in
 theorem subPos_eq_inr_iff {e e' : E} {k : Fin (M - 1)} {p : ℕ} (hp : p ≤ M) :
     Γ.subPos M e' p = some (Sum.inr (e, k)) ↔ e' = e ∧ p = k.val + 1 := by
   have hk := k.isLt
@@ -70,6 +74,7 @@ theorem subPos_eq_inr_iff {e e' : E} {k : Fin (M - 1)} {p : ℕ} (hp : p ≤ M) 
       · rintro ⟨_, h⟩
         omega
 
+omit [Fintype V] [Fintype E] in
 theorem subPos_eq_inl_iff {e : E} {v : V} {p : ℕ} (hp : p ≤ M) (hM : 2 ≤ M) :
     Γ.subPos M e p = some (Sum.inl v) ↔
       (p = 0 ∧ Γ.tail e = some v) ∨ (p = M ∧ Γ.head e = some v) := by
@@ -101,6 +106,7 @@ theorem subPos_eq_inl_iff {e : E} {v : V} {p : ℕ} (hp : p ≤ M) (hM : 2 ≤ M
         · omega
         · simp [h]
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem subPos_eq_none_iff {e : E} {p : ℕ} (hp : p ≤ M) (hM : 1 ≤ M) :
     Γ.subPos M e p = none ↔ (p = 0 ∧ Γ.tail e = none) ∨ (p = M ∧ Γ.head e = none) := by
   by_cases hp0 : p = 0
@@ -152,10 +158,12 @@ def interp (g : Option V → ℝ) : Option (SubV V E M) → ℝ
   | some (Sum.inl v) => g (some v)
   | some (Sum.inr (e, k)) => g (Γ.tail e) + ((k.val + 1 : ℝ) / M) * (g (Γ.head e) - g (Γ.tail e))
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem interp_map_inl (g : Option V → ℝ) (a : Option V) :
     Γ.interp M g (a.map Sum.inl) = g a := by
   cases a <;> rfl
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem interp_subPos (g : Option V → ℝ) (e : E) {p : ℕ} (hp : p ≤ M) (hM : 1 ≤ M) :
     Γ.interp M g (Γ.subPos M e p) =
       g (Γ.tail e) + ((p : ℝ) / M) * (g (Γ.head e) - g (Γ.tail e)) := by
@@ -214,11 +222,13 @@ theorem sum_fin_val_ite {j : ℕ} (hj : j < M) (c : ℝ) :
     simp [this]
   · simp
 
+omit [Fintype V] [Fintype E] in
 theorem ind_subPos_inr {e e' : E} {k : Fin (M - 1)} {p : ℕ} (hp : p ≤ M) :
     ind (Γ.subPos M e' p) (Sum.inr (e, k)) = if e' = e ∧ p = k.val + 1 then 1 else 0 := by
   unfold ind
   exact if_congr (Γ.subPos_eq_inr_iff M hp) rfl rfl
 
+omit [Fintype V] [Fintype E] in
 theorem ind_subPos_inl {e : E} {v : V} {p : ℕ} (hp : p ≤ M) (hM : 2 ≤ M) :
     ind (Γ.subPos M e p) (Sum.inl v) =
       if (p = 0 ∧ Γ.tail e = some v) ∨ (p = M ∧ Γ.head e = some v) then 1 else 0 := by
@@ -226,6 +236,7 @@ theorem ind_subPos_inl {e : E} {v : V} {p : ℕ} (hp : p ≤ M) (hM : 2 ≤ M) :
   exact if_congr (Γ.subPos_eq_inl_iff M hp hM) rfl rfl
 
  
+omit [Fintype V] in
 theorem lap_subdiv_interp_inr (hM : 2 ≤ M) (g : Option V → ℝ) (e : E) (k : Fin (M - 1)) :
     (Γ.subdiv M hM).lap (Γ.interp M g) (Sum.inr (e, k)) = 0 := by
   have hk := k.isLt
@@ -250,15 +261,15 @@ theorem lap_subdiv_interp_inr (hM : 2 ≤ M) (g : Option V → ℝ) (e : E) (k :
         have := h1.2; have := h.2; omega
       have h2' : ¬ (p.1 = e ∧ p.2.val + 1 = k.val + 1) := fun h => by
         have := h1.2; have := h.2; omega
-      rw [if_pos h1, if_pos h1, if_neg h2, if_neg h2', h1.1, h1.2]
+      rw [ite_eq_left h1, ite_eq_left h1, ite_eq_right h2, ite_eq_right h2', h1.1, h1.2]
       ring
     · by_cases h2 : p.1 = e ∧ p.2.val = k.val
       · have h2' : p.1 = e ∧ p.2.val + 1 = k.val + 1 := ⟨h2.1, by have := h2.2; omega⟩
-        rw [if_neg h1, if_neg h1, if_pos h2, if_pos h2', h2.1, h2.2]
+        rw [ite_eq_right h1, ite_eq_right h1, ite_eq_left h2, ite_eq_left h2', h2.1, h2.2]
         ring
       · have h2' : ¬ (p.1 = e ∧ p.2.val + 1 = k.val + 1) := fun h =>
           h2 ⟨h.1, by have := h.2; omega⟩
-        rw [if_neg h1, if_neg h1, if_neg h2, if_neg h2']
+        rw [ite_eq_right h1, ite_eq_right h1, ite_eq_right h2, ite_eq_right h2']
         ring
   rw [Finset.sum_congr rfl (fun p _ => hterm p), Finset.sum_add_distrib,
     sum_subEdge_ite M e (by omega : k.val + 1 < M),
@@ -271,6 +282,7 @@ theorem lap_subdiv_interp_inr (hM : 2 ≤ M) (g : Option V → ℝ) (e : E) (k :
   ring
 
  
+omit [Fintype V] in
 theorem lap_subdiv_interp_inl (hM : 2 ≤ M) (g : Option V → ℝ) (v : V) :
     (Γ.subdiv M hM).lap (Γ.interp M g) (Sum.inl v) = Γ.lap g v := by
   have hM1 : 1 ≤ M := by omega
@@ -293,40 +305,40 @@ theorem lap_subdiv_interp_inl (hM : 2 ≤ M) (g : Option V → ℝ) (v : V) :
     rw [hv]
     by_cases h0 : p.2.val = 0
     · have hne : p.2.val ≠ M - 1 := by omega
-      rw [if_pos h0, if_neg hne]
+      rw [ite_eq_left h0, ite_eq_right hne]
       have hc1 : ¬ ((p.2.val + 1 = 0 ∧ Γ.tail p.1 = some v) ∨
           (p.2.val + 1 = M ∧ Γ.head p.1 = some v)) := by
         rintro (⟨h, _⟩ | ⟨h, _⟩) <;> omega
-      rw [if_neg hc1, zero_mul, add_zero]
+      rw [ite_eq_right hc1, zero_mul, add_zero]
       simp only [h0, true_and, zero_add]
       by_cases ht : Γ.tail p.1 = some v
       · have : (Γ.tail p.1 = some v ∨ 0 = M ∧ Γ.head p.1 = some v) := Or.inl ht
-        rw [if_pos this]
+        rw [ite_eq_left this]
         unfold ind
-        rw [if_pos ht, Γ.interp_subPos M g p.1 (by omega) hM1, ht]
+        rw [ite_eq_left ht, Γ.interp_subPos M g p.1 (by omega) hM1, ht]
         field_simp
         ring
       · have : ¬ (Γ.tail p.1 = some v ∨ 0 = M ∧ Γ.head p.1 = some v) := by
           rintro (h | ⟨h, _⟩)
           · exact ht h
           · omega
-        rw [if_neg this]
+        rw [ite_eq_right this]
         unfold ind
-        rw [if_neg ht]
+        rw [ite_eq_right ht]
         ring
     · by_cases hlast : p.2.val = M - 1
-      · rw [if_neg h0, if_pos hlast]
+      · rw [ite_eq_right h0, ite_eq_left hlast]
         have hc0 : ¬ ((p.2.val = 0 ∧ Γ.tail p.1 = some v) ∨
             (p.2.val = M ∧ Γ.head p.1 = some v)) := by
           rintro (⟨h, _⟩ | ⟨h, _⟩) <;> omega
-        rw [if_neg hc0, zero_mul, zero_add, zero_add]
+        rw [ite_eq_right hc0, zero_mul, zero_add, zero_add]
         have hpM : p.2.val + 1 = M := by omega
         by_cases hh : Γ.head p.1 = some v
         · have : ((p.2.val + 1 = 0 ∧ Γ.tail p.1 = some v) ∨
               (p.2.val + 1 = M ∧ Γ.head p.1 = some v)) := Or.inr ⟨hpM, hh⟩
-          rw [if_pos this]
+          rw [ite_eq_left this]
           unfold ind
-          rw [if_pos hh, Γ.interp_subPos M g p.1 (by omega) hM1, hh]
+          rw [ite_eq_left hh, Γ.interp_subPos M g p.1 (by omega) hM1, hh]
           rw [show ((p.2.val : ℕ) : ℝ) = (M : ℝ) - 1 by
             rw [show p.2.val = M - 1 from hlast, Nat.cast_sub hM1]; simp]
           field_simp
@@ -336,18 +348,18 @@ theorem lap_subdiv_interp_inl (hM : 2 ≤ M) (g : Option V → ℝ) (v : V) :
             rintro (⟨h, _⟩ | ⟨_, h⟩)
             · omega
             · exact hh h
-          rw [if_neg this]
+          rw [ite_eq_right this]
           unfold ind
-          rw [if_neg hh]
+          rw [ite_eq_right hh]
           ring
-      · rw [if_neg h0, if_neg hlast]
+      · rw [ite_eq_right h0, ite_eq_right hlast]
         have hc0 : ¬ ((p.2.val = 0 ∧ Γ.tail p.1 = some v) ∨
             (p.2.val = M ∧ Γ.head p.1 = some v)) := by
           rintro (⟨h, _⟩ | ⟨h, _⟩) <;> omega
         have hc1 : ¬ ((p.2.val + 1 = 0 ∧ Γ.tail p.1 = some v) ∨
             (p.2.val + 1 = M ∧ Γ.head p.1 = some v)) := by
           rintro (⟨h, _⟩ | ⟨h, _⟩) <;> omega
-        rw [if_neg hc0, if_neg hc1]
+        rw [ite_eq_right hc0, ite_eq_right hc1]
         ring
   rw [Finset.sum_congr rfl (fun p _ => hterm p), Finset.sum_add_distrib, Fintype.sum_prod_type,
     Fintype.sum_prod_type, ← Finset.sum_add_distrib]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.ZBSFubG at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DGo.ZBSFubG at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable). -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistSFub2
 
@@ -90,7 +90,7 @@ include hW hYc hYm hYW
 omit hYc hYm in
 lemma memLp_Yg (x : ℂ) : MemLp (Y x) 2 P := (wn_memLp hW _).ae_eq (hYW x).symm
 
-omit hYc hYm in
+omit hW hYc hYm in
 lemma integral_Yg_mul (x : ℂ) {Z : Ω → ℝ} :
     ∫ ω, Y x ω * Z ω ∂P = ∫ ω, W (R x) ω * Z ω ∂P := by
   refine integral_congr_ae ?_
@@ -206,7 +206,7 @@ theorem ae_integral_d12_mul_eq_gen (φ : TestC) {T : WNSpace}
     intro g
     rw [hA, integral_Ag_mul hW hRb hYc hYm hYW φ (wn_memLp hW g)]
     have e : ∀ x, ∫ ω, Y x ω * W g ω ∂P = ⟪R x, g⟫ := fun x => by
-      rw [integral_Yg_mul hW hYW x, wn_integral_mul hW]
+      rw [integral_Yg_mul hYW x, wn_integral_mul hW]
     simp_rw [e]
     exact hRT g
   have hAA : ∫ ω, A ω * A ω ∂P = ⟪T, T⟫ := by
@@ -214,7 +214,7 @@ theorem ae_integral_d12_mul_eq_gen (φ : TestC) {T : WNSpace}
       integral_Ag_mul hW hRb hYc hYm hYW φ hAL
     rw [h1]
     have e : ∀ x, ∫ ω, Y x ω * A ω ∂P = ⟪R x, T⟫ := fun x => by
-      rw [integral_Yg_mul hW hYW]
+      rw [integral_Yg_mul hYW]
       calc ∫ ω, W (R x) ω * A ω ∂P = ∫ ω, A ω * W (R x) ω ∂P := by
             congr 1; funext ω; ring
         _ = _ := by rw [hAW, real_inner_comm]

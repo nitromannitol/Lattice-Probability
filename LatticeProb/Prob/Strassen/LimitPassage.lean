@@ -27,7 +27,7 @@ contained in `F N` for all large `N`. -/
 private theorem exists_finset_forall_subset_of_countable {S : Type} [Countable S] :
     ∃ F : ℕ → Finset S, ∀ G : Finset S, ∃ N0, ∀ N, N0 ≤ N → G ⊆ F N := by
   classical
-  letI := Encodable.ofCountable S
+  let := Encodable.ofCountable S
   refine ⟨fun N => (Finset.range N).preimage Encodable.encode
       (Encodable.encode_injective.injOn), ?_⟩
   intro G
@@ -59,7 +59,7 @@ private theorem isClosed_couplingSupport (S : Type) : IsClosed (couplingSupport 
 private theorem isClopen_of_mem_measurableCylinders {S : Type} (C : Set (S → Bool))
     (hC : C ∈ measurableCylinders (fun _ : S => Bool)) : IsClopen C := by
   obtain ⟨s, T, hT, rfl⟩ := (mem_measurableCylinders _).mp hC
-  haveI : DiscreteTopology (↥s → Bool) := Pi.discreteTopology
+  have : DiscreteTopology (↥s → Bool) := Pi.discreteTopology
   exact IsClopen.preimage (isClopen_discrete T) (Finset.continuous_restrict s)
 
 
@@ -116,7 +116,7 @@ private theorem map_fst_eq_of_forall_apply_prod_univ_eq {S : Type}
     [IsProbabilityMeasure π] (μ : Measure (S → Bool)) [IsProbabilityMeasure μ]
     (h : ∀ C ∈ measurableCylinders (fun _ : S => Bool), π (C ×ˢ Set.univ) = μ C) :
     π.map Prod.fst = μ := by
-  haveI : IsFiniteMeasure (π.map Prod.fst) := inferInstance
+  have : IsFiniteMeasure (π.map Prod.fst) := inferInstance
   refine ext_of_generate_finite (measurableCylinders (fun _ : S => Bool))
     generateFrom_measurableCylinders.symm isPiSystem_measurableCylinders ?_ ?_
   · intro C hC

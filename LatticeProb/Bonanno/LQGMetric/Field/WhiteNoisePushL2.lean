@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoisePushL2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Field.WhiteNoisePushL2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_eq_lintegral_rpow_enorm_toReal takes the measurability argument. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoisePush
 
@@ -37,7 +37,7 @@ variable {F : ℂ → ℂ} {U : Set ℂ}
 lemma measurableSet_image (hU : IsOpen U) (hF : DifferentiableOn ℂ F U) (hinj : InjOn F U) :
     MeasurableSet (F '' U) :=
   measurable_image_of_fderivWithin hU.measurableSet
-    (fun z hz => ((hF.differentiableAt (hU.mem_nhds hz)).restrictScalars ℝ).hasFDerivAt
+    (fun _z hz => ((hF.differentiableAt (hU.mem_nhds hz)).restrictScalars ℝ).hasFDerivAt
       |>.hasFDerivWithinAt) hinj
 
 lemma aemeasurable_comp_pushMap (hU : IsOpen U) (hF : DifferentiableOn ℂ F U) {β : Type*}

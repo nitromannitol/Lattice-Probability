@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.ZBBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.ZBBridge at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovHarm
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryExt
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryAffine
@@ -59,9 +59,11 @@ variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure
 /-- the pairing process `φ ↦ ⟨g, φ⟩` -/
 def zbPair (g : Ω → DistOn U) (φ : TestOn U) : Ω → ℝ := fun ω => g ω φ
 
+omit [IsProbabilityMeasure P] in
 lemma memLp_zbPair (hg : IsZeroBoundaryGFF U g P) (φ : TestOn U) : MemLp (zbPair g φ) 2 P :=
   (hg.process.gaussian.hasGaussianLaw_eval φ).memLp_two
 
+omit [IsProbabilityMeasure P] in
 lemma centered_zbPair (hg : IsZeroBoundaryGFF U g P) (φ : TestOn U) : P[zbPair g φ] = 0 :=
   hg.process.centered φ
 

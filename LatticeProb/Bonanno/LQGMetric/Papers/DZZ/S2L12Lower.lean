@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L12Lower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S2L12Lower at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L12Chain
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -148,7 +148,7 @@ theorem dzz_lemma212_lower_whp {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
     have := (tendsto_rpow_nhdsGT_zero one_pos).eventually (Iio_mem_nhds one_pos)
     filter_upwards [this] with δ h; simpa using h
   filter_upwards [e1, e2, e3, self_mem_nhdsWithin] with δ h1 h2 h3 hδ
-  simp only [mem_Iio, lt_min_iff] at h1 h2
+  simp only [lt_min_iff] at h1 h2
   rw [mem_Ioi] at hδ
   set s := δ ^ c₁ with hs
   have hs0 : 0 < s := by positivity

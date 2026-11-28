@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareGreen6 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatKernelSquareGreen6 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen5
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryLaw
@@ -111,7 +111,7 @@ lemma sum_gradVal_mul (f g : ℂ → ℝ) (z : ℂ) :
     rw [← mul_inv, Real.mul_self_sqrt (by positivity)]
   rw [Fin.sum_univ_two]
   simp only [gradVal, gradVec, gradInner]
-  simp only [Fin.isValue, ↓reduceIte, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, one_ne_zero]
+  simp only [Fin.isValue, ↓reduceIte, one_ne_zero]
   rw [← hc]
   ring
 

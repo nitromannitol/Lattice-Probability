@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedTrajectoryConditional at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedTrajectoryConditional at commit fdb5cad; only the module paths of local imports are changed, unused instance arguments are omitted from five lemmas. -/
 import LatticeProb.Bonanno.ReflectedWalk.StrongMarkov
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 
@@ -21,6 +21,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private lemma integrable_trajectoryTest (Φ : Trajectory V → ℝ) (C : ℝ)
     (hΦ : Measurable Φ) (hf : ∀ γ, ‖Φ γ‖ ≤ C) (z : V) (s : ℝ≥0) :
     Integrable (fun ω => Φ (shiftedPath PF.X s ω)) (PF.P z) := by
@@ -28,6 +29,7 @@ private lemma integrable_trajectoryTest (Φ : Trajectory V → ℝ) (C : ℝ)
     (hΦ.comp (measurable_shiftedPath PF.measurable_X s)).aestronglyMeasurable C
   exact Filter.Eventually.of_forall fun ω => hf _
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- On one vertex fibre at time `s`, property (iv) gives the exact restricted
 integral identity for every event in the natural filtration at `s`. -/
 theorem setIntegral_trajectoryFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
@@ -119,6 +121,7 @@ theorem setIntegral_trajectoryFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
     rw [Measure.restrict_apply hA]
   rw [← hleft, heq, hright]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma measurableSet_vertexFiber_naturalFiltration (s : ℝ≥0) (x : V) :
     MeasurableSet[PF.naturalFiltration s] {ω | PF.X s ω = some x} := by
   rw [ProcessFamily.naturalFiltration, naturalFiltration_apply]
@@ -129,6 +132,7 @@ lemma measurableSet_vertexFiber_naturalFiltration (s : ℝ≥0) (x : V) :
   ext ω
   simp [pastPath, i]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The conditional expectation identity localized to the fibre where the
 process is at a specified vertex at time `s`. -/
 theorem condExp_trajectoryFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
@@ -157,6 +161,7 @@ theorem condExp_trajectoryFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
     · exact (measurable_const.indicator hE).aestronglyMeasurable
   exact hchar.symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- For a bounded measurable trajectory test, the reflected walk satisfies the usual
 deterministic-time Markov conditional-expectation formula. -/
 theorem condExp_trajectory_test (h : IsReflectedWalk G w hmin PF) (z : V)

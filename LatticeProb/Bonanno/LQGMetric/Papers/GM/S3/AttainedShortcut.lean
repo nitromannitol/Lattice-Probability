@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.AttainedShortcut at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.AttainedShortcut at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulus
 import LatticeProb.Bonanno.LQGMetric.Metric.CurveLength
 
@@ -56,7 +56,7 @@ lemma ofReal_dist_le_len (D : ContMetric) {G : ℝ → ℂ} {a' b' u v : ℝ} (h
 /-- **GM.S3.8** (shortcut inequality, l. 1467–1477) -/
 theorem gm_S3_8 (D : ContMetric) {P : ℝ → ℂ} {L : ℝ} (hP : ContinuousOn P (Icc 0 L))
     (hgeo : ∀ s ∈ Icc 0 L, ∀ t ∈ Icc 0 L, D.1 (P s, P t) = |t - s|)
-    {w : ℂ} {α r A : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hA : 0 ≤ A)
+    {w : ℂ} {α r A : ℝ} (_hα : 0 < α) (hα1 : α ≤ 1) (hA : 0 ≤ A)
     {a' b' : ℝ} {G : ℝ → ℂ}
     (hGd : Disconnects (G '' Icc a' b') (sphere w (α * r)) (sphere w r))
     (hGl : D.len G a' b' ≤ ENNReal.ofReal A * setDist D (sphere w (α * r)) (sphere w r))

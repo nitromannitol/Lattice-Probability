@@ -33,9 +33,9 @@ theorem measurableSet_ball_subset_stopped_segment
     have h := ENNReal.measurable_toNNReal.comp hτ.measurable
     simpa only [Function.comp_def, ENNReal.toNNReal_coe] using h
   let f : Ω → C(ℝ, EuclideanSpace ℝ (Fin d)) := fun ω =>
-    ⟨fun t => stopPath X hc τ ω t.toNNReal,
-      (stopPath X hc τ ω).continuous.comp continuous_real_toNNReal⟩
-  have hs := measurable_stopPath hm hc hτ
+    ⟨fun t => stopPathProcess X hc τ ω t.toNNReal,
+      (stopPathProcess X hc τ ω).continuous.comp continuous_real_toNNReal⟩
+  have hs := measurable_stopPathProcess hm hc hτ
   have hf : Measurable[hτ.measurableSpace] f := by
     let _ : MeasurableSpace Ω := hτ.measurableSpace
     apply ContinuousMapBorel.ContinuousMap.measurable_iff_eval.2

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_6Cross at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_6Cross at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_6Chain
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Topology.Order.IntermediateValue
@@ -57,10 +57,10 @@ theorem lm_chain_det (D' : ContMetric) {C ε ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 <
     by_cases h : Ex s
     · have hh : s ∈ Icc (0 : ℝ) 1 ∧ Ex s := ⟨hs, h⟩
       have := Classical.choose_spec (hivt s hs h)
-      simp only [nx, dif_pos hh]
+      simp only [nx, dite_eq_left hh]
       exact ⟨this.1, fun _ => this.2⟩
     · have hh : ¬ (s ∈ Icc (0 : ℝ) 1 ∧ Ex s) := fun h' => h h'.2
-      simp only [nx, dif_neg hh]
+      simp only [nx, dite_eq_right hh]
       exact ⟨⟨le_rfl, hs.2⟩, fun h' => absurd h' h⟩
   let S : ℕ → ℝ := fun n => nx^[n] 0
   have hS0 : S 0 = 0 := rfl
@@ -79,7 +79,7 @@ theorem lm_chain_det (D' : ContMetric) {C ε ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 <
   have hstep : ∀ n, Ex (S n) → S n + η ≤ S (n + 1) := by
     intro n hE
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 := (hnx _ (hSI n)).2 hE
     rw [← hSs] at h1
     have hd : dist (S (n + 1)) (S n) < η := by
@@ -95,7 +95,7 @@ theorem lm_chain_det (D' : ContMetric) {C ε ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 <
     linarith
   have hstop : ∃ n, ¬ Ex (S n) := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have hlin : ∀ n : ℕ, (n : ℝ) * η ≤ S n := by
       intro n
       induction n with
@@ -108,7 +108,7 @@ theorem lm_chain_det (D' : ContMetric) {C ε ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 <
   let J := Nat.find hstop
   have hJ : ¬ Ex (S J) := Nat.find_spec hstop
   have hbefore : ∀ i < J, Ex (S i) := fun i hi => by
-    have := Nat.find_min hstop hi; push_neg at this; exact this
+    have := Nat.find_min hstop hi; push Not at this; exact this
   -- the chain data
   have hT : Monotone (fun n => ℓ (S n)) :=
     monotone_nat_of_le_succ fun n => hℓ (hSI n) (hSI (n + 1)) (hSle n)
@@ -130,7 +130,7 @@ theorem lm_chain_det (D' : ContMetric) {C ε ρ : ℝ} (hC : 0 ≤ C) (hρ : 0 <
   -- the endpoint
   have hend : ‖P (S J) - P 1‖ ≤ 2 * ε := by
     have h1 : ‖P 1 - W (S J)‖ < R (S J) := by
-      by_contra hc; push_neg at hc; exact hJ ⟨1, ⟨(hSI J).2, le_rfl⟩, hc⟩
+      by_contra hc; push Not at hc; exact hJ ⟨1, ⟨(hSI J).2, le_rfl⟩, hc⟩
     have h2 := hin _ (hSI J)
     have h3 := hRε _ (hSI J)
     calc ‖P (S J) - P 1‖ = ‖(P (S J) - W (S J)) - (P 1 - W (S J))‖ := by congr 1; ring

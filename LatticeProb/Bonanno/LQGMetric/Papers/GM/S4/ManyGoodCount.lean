@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.ManyGoodCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.ManyGoodCount at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Prob.BinomialGM
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -49,13 +49,13 @@ theorem gm_L4_15_step4 {μ : Measure Ω} [IsProbabilityMeasure μ] (K : ℕ) (A 
   have hA'm : ∀ k, MeasurableSet[ℱ (k + 1)] (A' k) := by
     intro k
     by_cases hk : k ≤ K
-    · simp only [hA', if_pos hk]; exact hA k hk
-    · simp only [hA', if_neg hk]; exact MeasurableSet.univ
+    · simp only [hA', ite_eq_left hk]; exact hA k hk
+    · simp only [hA', ite_eq_right hk]; exact MeasurableSet.univ
   have hq' : ∀ k, ∀ᵐ ω ∂μ, 1 - s ≤ μ[(A' k).indicator (fun _ => (1 : ℝ)) | ℱ k] ω := by
     intro k
     by_cases hk : k ≤ K
-    · simp only [hA', if_pos hk]; exact hq k hk
-    · simp only [hA', if_neg hk, indicator_univ]
+    · simp only [hA', ite_eq_left hk]; exact hq k hk
+    · simp only [hA', ite_eq_right hk, indicator_univ]
       rw [condExp_const (ℱ.le k)]
       exact Eventually.of_forall fun _ => by linarith
   have htail := gm_count_lower_tail ℱ A' hA'm hs hst ht hq' (K + 1)
@@ -66,7 +66,7 @@ theorem gm_L4_15_step4 {μ : Measure Ω} [IsProbabilityMeasure μ] (K : ℕ) (A 
     by_cases hB : ω ∈ Bad
     · exact Or.inl ⟨hE, hB⟩
     · right
-      simp only [mem_setOf_eq] at hω ⊢
+      simp only [mem_ofPred_eq] at hω ⊢
       have hle : ∑ k ∈ range (K + 1), (A' k).indicator (1 : Ω → ℝ) ω ≤
           (((range (K + 1)).filter (fun k => ω ∈ Good k)).card : ℝ) := by
         rw [Finset.card_filter, Nat.cast_sum]
@@ -74,7 +74,7 @@ theorem gm_L4_15_step4 {μ : Measure Ω} [IsProbabilityMeasure μ] (K : ℕ) (A 
         have hkK : k ≤ K := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
         by_cases hAk : ω ∈ A' k
         · have : ω ∈ Good k := by
-            have hAk' : ω ∈ A k := by simpa [hA', if_pos hkK] using hAk
+            have hAk' : ω ∈ A k := by simpa [hA', ite_eq_left hkK] using hAk
             exact hgood k hkK ⟨⟨hE, hB⟩, hAk'⟩
           simp [indicator_of_mem hAk, this]
         · simp only [indicator_of_notMem hAk]

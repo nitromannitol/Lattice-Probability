@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatKernelSquareFold at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.HeatKernelSquareFold at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareImg
 import Mathlib.Algebra.Order.ToIntervalMod
@@ -60,12 +60,12 @@ theorem lintegral_fold {a L : ℝ} (hL : 0 < L) (h : ℝ → ℝ≥0∞) :
     rw [e1, e2, ← Ioc_union_Ioc_eq_Ioc (b := a + 2 * n * L + L) (by linarith) (by linarith),
       lintegral_union measurableSet_Ioc (Ioc_disjoint_Ioc_of_le le_rfl)]
     congr 1
-    · rw [setLIntegral_Ioc_comp_add]; congr 2 <;> ring
+    · rw [setLIntegral_Ioc_comp_add]; congr 2; ring
     · have := setLIntegral_Ioc_comp_sub (fun w => h w) a (a + L) (2 * a + 2 * ((n + 1 : ℤ) : ℝ) * L)
       rw [show (fun w => h (2 * a - w + 2 * ((n + 1 : ℤ) : ℝ) * L)) =
         fun w => h (2 * a + 2 * ((n + 1 : ℤ) : ℝ) * L - w) by funext w; ring_nf, this,
         setLIntegral_congr Ico_ae_eq_Ioc]
-      congr 2 <;> push_cast <;> ring
+      congr 2; push_cast; ring
   rw [← setLIntegral_univ, ← iUnion_Ioc_add_zsmul h2L a,
     lintegral_iUnion (fun _ => measurableSet_Ioc) (pairwise_disjoint_Ioc_add_zsmul a (2 * L))]
   simp_rw [hcell]

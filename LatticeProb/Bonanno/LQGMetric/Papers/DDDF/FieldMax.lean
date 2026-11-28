@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.FieldMax at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.FieldMax at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldOsc
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseKernel
 import Mathlib.Analysis.Calculus.MeanValue
@@ -132,7 +132,7 @@ theorem prop2_tail : ∃ C : ℝ, 0 < C ∧
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
     refine measureReal_le_one.trans ?_
-    simp only [pow_zero, Nat.cast_zero, mul_zero, neg_mul, zero_div, neg_zero, Real.exp_zero,
+    simp only [pow_zero, Nat.cast_zero, mul_zero, zero_div, Real.exp_zero,
       mul_one]
     linarith [Real.sqrt_nonneg σ2]
   set a : ℝ := ((2 : ℝ) ^ n)⁻¹ with ha_def

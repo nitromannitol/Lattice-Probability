@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.ZLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.ZLimit at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.Blueprint.Draft.LFPPPlan
 
 /-!
@@ -138,13 +138,13 @@ lemma tsum_le_sum_add_tsum {f g : ℕ → ℝ} (N : ℕ) (hf0 : ∀ k, 0 ≤ f k
   have haux_sum : Summable aux := summable_of_ne_finset_zero (s := Finset.range N)
     (fun b hb => by
       simp only [Finset.mem_range, not_lt] at hb
-      simp only [haux_def, if_neg (not_lt.mpr hb)])
+      simp only [haux_def, ite_eq_right (not_lt.mpr hb)])
   have hle : ∀ k, f k ≤ aux k + g k := by
     intro k
     by_cases hk : k < N
-    · simp only [haux_def, if_pos hk]
+    · simp only [haux_def, ite_eq_left hk]
       linarith only [hg0 k]
-    · simp only [haux_def, if_neg hk, zero_add]
+    · simp only [haux_def, ite_eq_right hk, zero_add]
       exact htail k (not_lt.mp hk)
   have hsum : Summable f := Summable.of_nonneg_of_le hf0 hle (haux_sum.add hgsum)
   refine ⟨hsum, ?_⟩
@@ -152,9 +152,9 @@ lemma tsum_le_sum_add_tsum {f g : ℕ → ℝ} (N : ℕ) (hf0 : ∀ k, 0 ≤ f k
     have hHS : HasSum aux (∑ k ∈ Finset.range N, aux k) := hasSum_sum_of_ne_finset_zero
       (s := Finset.range N) (fun b hb => by
         simp only [Finset.mem_range, not_lt] at hb
-        simp only [haux_def, if_neg (not_lt.mpr hb)])
+        simp only [haux_def, ite_eq_right (not_lt.mpr hb)])
     rw [hHS.tsum_eq]
-    exact Finset.sum_congr rfl (fun k hk => by simp only [haux_def, if_pos (Finset.mem_range.mp hk)])
+    exact Finset.sum_congr rfl (fun k hk => by simp only [haux_def, ite_eq_left (Finset.mem_range.mp hk)])
   calc ∑' k, f k ≤ ∑' k, (aux k + g k) := hsum.tsum_le_tsum hle (haux_sum.add hgsum)
     _ = ∑' k, aux k + ∑' k, g k := (haux_sum.hasSum.add hgsum.hasSum).tsum_eq
     _ = ∑ k ∈ Finset.range N, f k + ∑' k, g k := by rw [haux_eq]
@@ -695,20 +695,20 @@ lemma tail_summable_and_eq {D : ℕ → ℝ} (hDsum : Summable D) (N : ℕ) :
   have hauxHead_sum : Summable auxHead := summable_of_ne_finset_zero (s := Finset.range N)
     (fun b hb => by
       simp only [Finset.mem_range, not_lt] at hb
-      simp only [hauxHead_def, if_neg (not_lt.mpr hb)])
+      simp only [hauxHead_def, ite_eq_right (not_lt.mpr hb)])
   have hauxHead_eq : ∑' k, auxHead k = ∑ k ∈ Finset.range N, D k := by
     have hHS : HasSum auxHead (∑ k ∈ Finset.range N, auxHead k) := hasSum_sum_of_ne_finset_zero
       (s := Finset.range N) (fun b hb => by
         simp only [Finset.mem_range, not_lt] at hb
-        simp only [hauxHead_def, if_neg (not_lt.mpr hb)])
+        simp only [hauxHead_def, ite_eq_right (not_lt.mpr hb)])
     rw [hHS.tsum_eq]
     exact Finset.sum_congr rfl
-      (fun k hk => by simp only [hauxHead_def, if_pos (Finset.mem_range.mp hk)])
+      (fun k hk => by simp only [hauxHead_def, ite_eq_left (Finset.mem_range.mp hk)])
   have heq : ∀ k, (if N ≤ k then D k else 0) = D k - auxHead k := by
     intro k
     by_cases hk : N ≤ k
-    · simp only [if_pos hk, hauxHead_def, if_neg (not_lt.mpr hk)]; ring
-    · simp only [if_neg hk, hauxHead_def, if_pos (not_le.mp hk)]; ring
+    · simp only [ite_eq_left hk, hauxHead_def, ite_eq_right (not_lt.mpr hk)]; ring
+    · simp only [ite_eq_right hk, hauxHead_def, ite_eq_left (not_le.mp hk)]; ring
   have heqfun : (fun k => if N ≤ k then D k else 0) = fun k => D k - auxHead k := funext heq
   refine ⟨by rw [heqfun]; exact hDsum.sub hauxHead_sum, ?_⟩
   rw [heqfun, (hDsum.hasSum.sub hauxHead_sum.hasSum).tsum_eq, hauxHead_eq]
@@ -731,7 +731,7 @@ lemma gFactor_eventually_one (M : ℕ) (c0 : ℝ) (hc0 : 0 < c0) (hM : 0 < M) (k
     calc δ^2*((k:ℝ)+1) ≤ |δ^2*((k:ℝ)+1)| := le_abs_self _
       _ < c0/(M:ℝ) := hδ
   filter_upwards [heventually] with δ hδ
-  simp only [Blueprint.Draft.gFactor, if_pos hδ.le]
+  simp only [Blueprint.Draft.gFactor, ite_eq_left hδ.le]
 
 end ZLimitAux
 
@@ -784,8 +784,8 @@ theorem zLimitBound : Blueprint.Draft.ZLimitBound := by
   have hDtail0 : ∀ k, 0 ≤ (if Ne ≤ k then Dser k else 0) := by
     intro k
     by_cases hk : Ne ≤ k
-    · rw [if_pos hk, hDser_def]; positivity
-    · simp [if_neg hk]
+    · rw [ite_eq_left hk, hDser_def]; positivity
+    · simp [ite_eq_right hk]
   -- pointwise eventually facts on range Ne
   have hEach : ∀ k ∈ Finset.range Ne, ∀ᶠ δ in 𝓝[>] (0:ℝ),
       mδ δ k ≤ min (A+C1) (C1*(n:ℝ)^(3/4:ℝ)*((k:ℝ)+1)^(1/4:ℝ) - k + C1) + θ ∧
@@ -843,7 +843,7 @@ theorem zLimitBound : Blueprint.Draft.ZLimitBound := by
     exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp_le) (by positivity)
   have htail_δ : ∀ k, Ne ≤ k → fδ k ≤ (if Ne ≤ k then Dser k else 0) := by
     intro k hk
-    rw [if_pos hk]
+    rw [ite_eq_left hk]
     exact hfδ_le_Dser k
   -- head bound: for k < Ne, fδ k ≤ exp(tθ) * (S's k-th summand)
   have hfδ_le_headS : ∀ k ∈ Finset.range Ne, fδ k ≤ Real.exp (t*θ) *

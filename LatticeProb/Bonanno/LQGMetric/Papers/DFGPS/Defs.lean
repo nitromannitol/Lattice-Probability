@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.Defs at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.Defs at commit fdb5cad; only the module paths of local imports are changed, a Mathlib import is replaced or added.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.DFGPSInputsDG
@@ -32,7 +32,7 @@ import Mathlib.Topology.MetricSpace.Polish
 import LatticeProb.Bonanno.LQGMetric.Blueprint.DFGPSScaling
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Data.Finset.Basic
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFDefs
 import LatticeProb.Bonanno.LQGMetric.Blueprint.DFGPSInputsLM

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.LFPP.LocalizedCont at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.LFPP.LocalizedCont at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.LFPP.Localized
 import LatticeProb.Bonanno.LQGMetric.LFPP.Length
 import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
@@ -62,7 +62,7 @@ theorem continuous_locTest (ε : ℝ) (hε : 0 < ε) : Continuous (locTest ε h�
     funext x; ext w; rfl
   have hB : Continuous fun x : B => locTest ε hε x.1 := by
     rw [he]; exact (ofSuppC K).continuous.comp hc
-  exact (continuousOn_iff_continuous_restrict.2 hB).continuousAt
+  exact (continuousOn_iff_continuous_domRestrict.2 hB).continuousAt
     (closedBall_mem_nhds z0 one_pos)
 
 /-- `ĥ*_ε` is continuous for every distribution `h`. -/

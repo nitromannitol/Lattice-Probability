@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.ManyGoodL416b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.ManyGoodL416b at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL416
 
 /-!
@@ -81,7 +81,7 @@ theorem gm_L4_16_of_439 (D : ContMetric) {𝕫 z x : ℂ} {ρ e 𝕣 χ' S t s' 
     {Q : ℝ → ℂ} {Y : Set ℂ} (he : 0 < e) (hρe : e < ρ) (h𝕣 : 0 < 𝕣) (hS : 0 < S) (ht : 0 ≤ t)
     (hB0 : 0 ≤ B) (hts' : t + B < s') (hfar : ρ < ‖𝕫 - z‖)
     (hcirc : ∀ u ∈ sphere z ρ, D.internal (Y \ closedBall z e) 𝕫 u ≤ ENNReal.ofReal (t + B))
-    (hr : 0 < r) (hre : r ≤ e) (hQ : IsAvoidGeod D 𝕫 z r x Q T) (hfin : D.len Q 0 T ≠ ⊤)
+    (_hr : 0 < r) (hre : r ≤ e) (hQ : IsAvoidGeod D 𝕫 z r x Q T) (hfin : D.len Q 0 T ≠ ⊤)
     (hχ' : 0 < χ') (hA : 0 < A)
     (hHolLow : ∀ u ∈ ballM D 𝕫 s', ∀ v ∈ ballM D 𝕫 s', ‖u - v‖ ≤ A →
       (‖u - v‖ / 𝕣) ^ χ' * S ≤ D.1 (u, v))

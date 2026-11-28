@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1PolarCont at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1PolarCont at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Polar
 
 set_option autoImplicit false
@@ -182,7 +182,7 @@ theorem lem2_1PolarDiff_of.{u} (HPt : Lem2_1PolarPoint.{u}) (HJ : Lem2_1HeatJoin
     obtain ⟨⟨ε, z⟩, hq⟩ := q
     have hε : 0 < ε := (mem_prod.1 hq).1
     filter_upwards [HPt P g H hg hH ε hε z] with ω hω
-    simp only [polarDiffLhs, dif_pos hε, polarDiffInt_eq _ hε]
+    simp only [polarDiffLhs, dite_eq_left hε, polarDiffInt_eq _ hε]
     exact hω
   have hA : ∀ n : ℕ, ∃ A : ℝ, 0 < A ∧ ∀ ζ : ℝ, 0 < ζ → ∀ᵐ ω ∂P, ∃ C : ℝ, ∀ r : ℝ, 0 < r →
       ∀ z ∈ ball (0 : ℂ) n,
@@ -205,12 +205,12 @@ theorem lem2_1PolarDiff_of.{u} (HPt : Lem2_1PolarPoint.{u}) (HJ : Lem2_1HeatJoin
   have hR : ContinuousOn (polarDiffInt fun r z => H r z ω) S :=
     continuousOn_polarDiffInt (hH.cont ω) hb
   have hL : ContinuousOn (polarDiffLhs (g ω)) S := hωJ.2.sub (lem2_1_cont (g ω))
-  have heq : (S.restrict (polarDiffLhs (g ω))) = S.restrict (polarDiffInt fun r z => H r z ω) :=
-    Continuous.ext_on hDd (continuousOn_iff_continuous_restrict.1 hL)
-      (continuousOn_iff_continuous_restrict.1 hR) fun q hq => hωD q hq
+  have heq : (S.domRestrict (polarDiffLhs (g ω))) = S.domRestrict (polarDiffInt fun r z => H r z ω) :=
+    Continuous.ext_on hDd (continuousOn_iff_continuous_domRestrict.1 hL)
+      (continuousOn_iff_continuous_domRestrict.1 hR) fun q hq => hωD q hq
   have e := congrFun heq ⟨(ε, z), ⟨hε, mem_univ _⟩⟩
   have e' : polarDiffLhs (g ω) (ε, z) = polarDiffInt (fun r z => H r z ω) (ε, z) := e
   rw [polarDiffInt_eq _ hε] at e'
-  simpa only [polarDiffLhs, dif_pos hε] using e'
+  simpa only [polarDiffLhs, dite_eq_left hε] using e'
 
 end LQGMetric.DFGPS

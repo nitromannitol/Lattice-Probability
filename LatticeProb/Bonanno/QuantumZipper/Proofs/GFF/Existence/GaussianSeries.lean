@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.Existence.GaussianSeries at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.Existence.GaussianSeries at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGDimension.Existence.AssemblyAux1
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
@@ -87,7 +87,7 @@ lemma gs_diff_eq (a : ℕ → ℝ) {n m : ℕ} (hnm : n ≤ m) (ω : ℕ → ℝ
   rw [Finset.sum_congr rfl (fun k _ => hsplit k), Finset.sum_add_distrib, gs_sum_range_ite hnm]
   ring
 
-lemma gs_diff_var_le (a : ℕ → ℝ) (ha : Summable fun k => a k ^ 2) {n m : ℕ} (hnm : n ≤ m) :
+lemma gs_diff_var_le (a : ℕ → ℝ) (ha : Summable fun k => a k ^ 2) {n m : ℕ} (_hnm : n ≤ m) :
     ∑ k ∈ Finset.range m, (if n ≤ k then a k else 0) ^ 2 ≤ ∑' k, a (k + n) ^ 2 := by
   have h1 : ∑ k ∈ Finset.range m, (if n ≤ k then a k else 0) ^ 2 =
       ∑ k ∈ Finset.Ico n m, a k ^ 2 := by

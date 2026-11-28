@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Metric.WeylConcat at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Metric.WeylConcat at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.WeylScaling
 
 /-!
@@ -59,8 +59,8 @@ theorem hasUnitSpeedOn_comp_add {F : ℝ → E} {a b : ℝ} (c : ℝ) (hF : HasU
   congr 1; ring
 
 theorem hasUnitSpeedOn_congr {F G : ℝ → E} {S : Set ℝ} (h : EqOn F G S)
-    (hG : HasUnitSpeedOn G S) : HasUnitSpeedOn F S := fun x hx y hy =>
-  (eVariationOn.eq_of_eqOn (fun t ht => h ht.1)).trans (hG hx hy)
+    (hG : HasUnitSpeedOn G S) : HasUnitSpeedOn F S := fun _x hx _y hy =>
+  (eVariationOn.eq_of_eqOn (fun _t ht => h ht.1)).trans (hG hx hy)
 
 /-- Variation bounded by an integral (partition definition of length). -/
 theorem eVariationOn_le_lintegral {F : ℝ → E} {G : ℝ → ℝ≥0∞} {a b : ℝ}

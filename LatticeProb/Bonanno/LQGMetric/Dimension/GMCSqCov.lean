@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCSqCov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCSqCov at commit 31e7483; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqKer
 
 /-!
@@ -42,8 +42,8 @@ lemma inSq_of_closedBall {z : ℂ} {r : ℝ} (hr : 0 < r) (hB : closedBall z r �
   obtain ⟨-, -, -, a3⟩ := h3
   obtain ⟨-, -, a4, -⟩ := h4
   simp only [Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero,
-    mul_one, sub_zero, zero_add, add_zero, neg_zero] at a1 a2 a3 a4
+    Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero,
+    mul_one, add_zero] at a1 a2 a3 a4
   exact ⟨by linarith, a1, by linarith, a3⟩
 
 lemma isAdmissibleH_circleUnif {z : ℂ} {r : ℝ} (hr : 0 < r) (hB : closedBall z r ⊆ openSquare) :

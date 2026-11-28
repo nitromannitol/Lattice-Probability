@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Glue at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.S6P26Glue at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, `<;>` becomes `;` where one goal remains, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S1Chain
 
 /-!
@@ -110,8 +110,8 @@ lemma meet_diag_up {y y' : ℤ × ℤ} {d d' : ℝ≥0∞} (D : SiteCirc ξ f y 
     (D' : SiteCirc ξ f y' d') (e1 : y'.1 = y.1 + 1) (e2 : y'.2 = y.2 + 1) :
     ∃ q, D.On q ∧ D'.On q := by
   obtain ⟨s, hs, t, ht, e⟩ := hv_meet (H := sT y) (V := sL y') rfl rfl
-    (by simp [sL]) (by simp [sT]) (by simp [sT, sL, e1]) (by simp [sT, sL, e1] <;> linarith)
-    (by simp [sT, sL, e2]) (by simp [sT, sL, e2] <;> linarith) D.hT D'.hL
+    (by simp [sL]) (by simp [sT]) (by simp [sT, sL, e1]) (by simp [sT, sL, e1]; linarith)
+    (by simp [sT, sL, e2]) (by simp [sT, sL, e2]; linarith) D.hT D'.hL
   exact ⟨D.T s, Or.inr (Or.inl ⟨s, hs, rfl⟩), Or.inr (Or.inr (Or.inl ⟨t, ht, e.symm⟩))⟩
 
 /-- circuits of diagonally adjacent sites `y' = y + (1, -1)` meet -/
@@ -119,16 +119,16 @@ lemma meet_diag_down {y y' : ℤ × ℤ} {d d' : ℝ≥0∞} (D : SiteCirc ξ f 
     (D' : SiteCirc ξ f y' d') (e1 : y'.1 = y.1 + 1) (e2 : y.2 = y'.2 + 1) :
     ∃ q, D.On q ∧ D'.On q := by
   obtain ⟨s, hs, t, ht, e⟩ := hv_meet (H := sB y) (V := sL y') rfl rfl
-    (by simp [sL]) (by simp [sB]) (by simp [sB, sL, e1]) (by simp [sB, sL, e1] <;> linarith)
-    (by simp [sB, sL, e2] <;> linarith) (by simp [sB, sL, e2] <;> linarith) D.hB D'.hL
+    (by simp [sL]) (by simp [sB]) (by simp [sB, sL, e1]) (by simp [sB, sL, e1]; linarith)
+    (by simp [sB, sL, e2]) (by simp [sB, sL, e2]; linarith) D.hB D'.hL
   exact ⟨D.B s, Or.inl ⟨s, hs, rfl⟩, Or.inr (Or.inr (Or.inl ⟨t, ht, e.symm⟩))⟩
 
 /-- two circuits around the same site meet -/
 lemma meet_same {y : ℤ × ℤ} {d d' : ℝ≥0∞} (D : SiteCirc ξ f y d) (D' : SiteCirc ξ f y d') :
     ∃ q, D.On q ∧ D'.On q := by
   obtain ⟨s, hs, t, ht, e⟩ := hv_meet (H := sT y) (V := sL y) rfl rfl
-    (by simp [sL]) (by simp [sT]) (by simp [sT, sL]) (by simp [sT, sL] <;> linarith)
-    (by simp [sT, sL] <;> linarith) (by simp [sT, sL] <;> linarith) D.hT D'.hL
+    (by simp [sL]) (by simp [sT]) (by simp [sT, sL]) (by simp [sT, sL]; linarith)
+    (by simp [sT, sL]; linarith) (by simp [sT, sL]; linarith) D.hT D'.hL
   exact ⟨D.T s, Or.inr (Or.inl ⟨s, hs, rfl⟩), Or.inr (Or.inr (Or.inl ⟨t, ht, e.symm⟩))⟩
 
 lemma meet_eq {y y' : ℤ × ℤ} {d d' : ℝ≥0∞} (D : SiteCirc ξ f y d) (D' : SiteCirc ξ f y' d')
@@ -153,7 +153,7 @@ lemma meet_adjK (C : SiteCirc ξ f z c) (C' : SiteCirc ξ f z' c') (h : PercAdjK
 
 end SiteCirc
 
-lemma clampZ_of_le {lo hi x : ℤ} (h : lo ≤ hi) (hx : x ≤ lo) : clampZ lo hi x = lo := by
+lemma clampZ_of_le {lo hi x : ℤ} (_h : lo ≤ hi) (hx : x ≤ lo) : clampZ lo hi x = lo := by
   unfold clampZ; omega
 
 lemma clampZ_of_ge {lo hi x : ℤ} (h : lo ≤ hi) (hx : hi ≤ x) : clampZ lo hi x = hi := by
@@ -177,10 +177,10 @@ lemma sub_clampB {N : ℕ} (hN : 3 ≤ N) (x : ℤ × ℤ) :
   have r3 : (1 : ℝ) ≤ (clampZ 1 ((N : ℤ) - 2) x.2 : ℝ) := by exact_mod_cast b1
   have r4 : (clampZ 1 ((N : ℤ) - 2) x.2 : ℝ) ≤ (N : ℝ) - 2 := by exact_mod_cast b2
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    exact sub_rectAB_of (by simp [sB, sT, sL, sR, clampB] <;> linarith)
-      (by simp [sB, sT, sL, sR, clampB] <;> linarith)
-      (by simp [sB, sT, sL, sR, clampB] <;> linarith)
-      (by simp [sB, sT, sL, sR, clampB] <;> linarith)
+    exact sub_rectAB_of (by simp [sB, sT, sL, sR, clampB]; linarith)
+      (by simp [sB, sT, sL, sR, clampB]; linarith)
+      (by simp [sB, sT, sL, sR, clampB]; linarith)
+      (by simp [sB, sT, sL, sR, clampB]; linarith)
 
 /-- **The gluing at unit scale**: a walk of blocks from `u` (with `u.1 ≤ 1`) to `v` (with
 `v.1 ≥ N - 2`) through `S`, `*`-steps, and circuits of cost `c x` around the clamped sites
