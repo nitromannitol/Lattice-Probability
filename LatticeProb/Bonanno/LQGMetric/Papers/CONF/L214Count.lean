@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L214Count at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L214Count at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Complex.CircleArcBall
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.KernelBasic
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Analysis.Pushforward
@@ -51,7 +51,7 @@ theorem confL214CountConst_pos : 0 < confL214CountConst := by
   have := confL214Kappa_pos
   unfold confL214CountConst; have := Real.pi_pos; positivity
 
-theorem ball_arcPt_subset {θ ℓ : ℝ} (hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1) :
+theorem ball_arcPt_subset {θ ℓ : ℝ} (_hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1) :
     ball (arcPt θ ℓ) ℓ ⊆ ball (0 : ℂ) 1 := by
   intro z hz
   rw [mem_ball_zero_iff]

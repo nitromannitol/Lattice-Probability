@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleRatioAlgebra at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleRatioAlgebra at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleTransfer
 
  
@@ -48,7 +48,7 @@ theorem dg20_scale_ratio_fine_first
 
 theorem dg20_scale_ratio_coarse_first
     {r q ζ α β m₁ m₂ : ℝ}
-    (hr : 0 < r) (hα : 0 < α) (hβ : 0 < β) (hm₂ : 0 < m₂)
+    (hr : 0 < r) (_hα : 0 < α) (_hβ : 0 < β) (hm₂ : 0 < m₂)
     (hlo : α * (r⁻¹) ^ (1 - q + ζ) * m₂ ≤ m₁)
     (hhi : m₁ ≤ β * (r⁻¹) ^ (1 - q - ζ) * m₂) :
     α * r ^ (q - ζ) ≤ r * m₁ / m₂ ∧
