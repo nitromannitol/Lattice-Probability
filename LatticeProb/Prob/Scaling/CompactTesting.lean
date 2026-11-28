@@ -4,6 +4,7 @@ and the resulting full-measure event making a countable family of weighted integ
 hold simultaneously for every continuous test coefficient.
 
 Moved from Parking-Sharpness.
+Later edits: letI is replaced by let.
 -/
 import LatticeProb.Prob.Scaling.SimultaneousTesting
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
@@ -32,8 +33,8 @@ theorem ae_forall_integral_mul_eq_zero
     (u : Ω → C(X, ℝ)) (J : T → C(X, ℝ)) {A : Ω → Prop}
     (heq : ∀ t, ∀ᵐ ω ∂Q, A ω → (∫ x, u ω x * J t x ∂μ) = 0) :
     ∀ᵐ ω ∂Q, A ω → ∀ t, (∫ x, u ω x * J t x ∂μ) = 0 := by
-  letI : TopologicalSpace T := TopologicalSpace.induced J inferInstance
-  letI : SecondCountableTopology T := secondCountableTopology_induced T C(X, ℝ) J
+  let : TopologicalSpace T := TopologicalSpace.induced J inferInstance
+  let : SecondCountableTopology T := secondCountableTopology_induced T C(X, ℝ) J
   have hJ : Continuous J := continuous_induced_dom
   apply ae_forall_eq_of_continuous (f := fun ω t => ∫ x, u ω x * J t x ∂μ)
     (g := fun _ _ => (0 : ℝ))

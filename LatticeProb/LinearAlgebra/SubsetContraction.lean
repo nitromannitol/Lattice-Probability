@@ -7,7 +7,7 @@ anticommutation identity gives the sharp square-sum contraction bound.
 -/
 
 import Mathlib.Data.Matrix.Block
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
 

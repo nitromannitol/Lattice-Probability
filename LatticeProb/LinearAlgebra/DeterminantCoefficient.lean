@@ -36,11 +36,11 @@ theorem det_X_add_C_coeff_one {n : ℕ}
   have hQ : Q.det = P.det := by
     apply Matrix.det_eq_of_forall_row_eq_smul_add_const
       (fun i => if i = 0 then 0 else -1) 0
-    · exact if_pos rfl
+    · exact ite_eq_left rfl
     · intro i j
       refine Fin.cases ?_ (fun i => ?_) i
       · simp only [Q, P, Fin.cases_zero, ite_true, zero_mul, add_zero]
-      · simp only [Q, P, Fin.cases_succ, Fin.succ_ne_zero, if_false, neg_one_mul,
+      · simp only [Q, P, Fin.cases_succ, Fin.succ_ne_zero, ite_false, neg_one_mul,
           map_sub]
         ring
   let N : Matrix (Fin n) (Fin (n + 1)) R :=
@@ -54,14 +54,14 @@ theorem det_X_add_C_coeff_one {n : ℕ}
     rw [← Matrix.det_transpose T, ← Matrix.det_transpose Q]
     apply Matrix.det_eq_of_forall_row_eq_smul_add_const
       (fun j => if j = 0 then 0 else -1) 0
-    · exact if_pos rfl
+    · exact ite_eq_left rfl
     · intro j i
       change T i j = Q i j + (if j = 0 then 0 else -1) * Q i 0
       refine Fin.cases ?_ (fun j => ?_) j
       · refine Fin.cases ?_ (fun i => ?_) i <;>
           simp only [T, Q, N, Fin.cases_zero, Fin.cases_succ, ite_true,
             zero_mul, add_zero]
-      · simp only [Fin.succ_ne_zero, if_false, neg_one_mul]
+      · simp only [Fin.succ_ne_zero, ite_false, neg_one_mul]
         refine Fin.cases ?_ (fun i => ?_) i <;>
           simp only [T, Q, N, Fin.cases_zero, Fin.cases_succ, map_sub, map_add] <;> ring
   have hminor (j : Fin (n + 1)) :
@@ -76,7 +76,7 @@ theorem det_X_add_C_coeff_one {n : ℕ}
     simp_rw [hminor]
     simp only [T, Fin.cases_zero, Fin.cases_succ, Fin.val_zero, pow_zero, one_mul,
       Polynomial.coeff_add, Polynomial.coeff_mul_C,
-      Polynomial.coeff_X, Polynomial.coeff_C, ite_true, if_neg (by decide : 1 ≠ 0),
+      Polynomial.coeff_X, Polynomial.coeff_C, ite_true, ite_eq_right (by decide : 1 ≠ 0),
       add_zero, one_mul]
     have hz : (∑ j : Fin n, (-1 : Polynomial R) ^ (j.succ : ℕ) *
         C (M 0 j.succ - M 0 0) * C ((N.submatrix id j.succ.succAbove).det)).coeff 1 = 0 := by
@@ -89,7 +89,7 @@ theorem det_X_add_C_coeff_one {n : ℕ}
             (N.submatrix id j.succ.succAbove).det) := by
         simp only [map_mul, map_pow, map_neg, map_one]
       rw [he, Polynomial.coeff_C]
-      exact if_neg (by decide : 1 ≠ 0)
+      exact ite_eq_right (by decide : 1 ≠ 0)
     rw [hz, add_zero]
     rfl
   exact (congrArg (fun p : Polynomial R => p.coeff 1) (hT.trans hQ)).symm.trans hcoeff
@@ -102,7 +102,7 @@ theorem det_X_add_C_coeff_one_add_row_add_column {k : ℕ}
     (Matrix.of (fun i j => (X : Polynomial R) + C (M i j + u i + v j))).det.coeff 1 =
       (Matrix.of (fun i j => (X : Polynomial R) + C (M i j))).det.coeff 1 := by
   cases k with
-  | zero => simp only [Matrix.det_fin_zero, Polynomial.coeff_one, one_ne_zero, if_false]
+  | zero => simp only [Matrix.det_fin_zero, Polynomial.coeff_one, one_ne_zero, ite_false]
   | succ n =>
     have h1 := det_X_add_C_coeff_one (fun i j => M i j + u i + v j)
     rw [h1, det_X_add_C_coeff_one M]
