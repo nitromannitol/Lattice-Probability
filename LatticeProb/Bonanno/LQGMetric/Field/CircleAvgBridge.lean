@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.CircleAvgBridge at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.CircleAvgBridge at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgKolm
 import LatticeProb.Bonanno.LQGDimension.LFPP.OscillationAux
 import Mathlib.Probability.BrownianMotion.Basic
@@ -58,7 +58,7 @@ lemma circCov_comm {r s : ℝ} (hr : 0 < r) (hs : 0 < s) (z w : ℂ) :
 lemma circLog_zero_one (x : ℂ) : circLog 0 1 x = Real.log (max ‖x‖ 1) := by
   rw [circLog_eq_log_max one_pos, zero_sub, norm_neg, max_comm]
 
-lemma gffCircleCov_eq_incCov {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) (z w : ℂ) :
+lemma gffCircleCov_eq_incCov {ε δ : ℝ} (_hε : 0 < ε) (hδ : 0 < δ) (z w : ℂ) :
     LQGDimension.gffCircleCov ε z δ w = incCov z ε 0 1 w δ 0 1 := by
   rw [LQGDimension.Osc37.gffCircleCov_eq_circleAverage]
   simp_rw [LQGDimension.Osc37.circleAverage_gffGreen hδ]

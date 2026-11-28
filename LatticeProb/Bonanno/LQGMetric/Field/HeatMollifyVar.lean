@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyVar at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.HeatMollifyVar at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Statement.GFF
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower3
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -104,7 +104,7 @@ theorem abs_logCov_le {φ ψ : ℂ → ℝ} {R M N : ℝ} (hR : 0 ≤ R) (hφ : 
           (integrableOn_const hBf.ne)) (integrable_logBallFun.comp_sub_left x),
           integral_indicator measurableSet_closedBall, setIntegral_const,
           integral_sub_left_eq_self logBallFun volume x, integral_logBallFun]
-        simp only [smul_eq_mul, measureReal_def, B, volume_closedBall_toReal R hR]
+        simp only [smul_eq_mul, measureReal_def, volume_closedBall_toReal R hR]
         rw [hA]; apply le_of_eq; ring
     · have hx' : R < ‖x‖ := by simpa [B] using hx
       simp [hφR x hx', indicator_of_notMem hx]
@@ -113,7 +113,7 @@ theorem abs_logCov_le {φ ψ : ℂ → ℝ} {R M N : ℝ} (hR : 0 ≤ R) (hφ : 
     ((integrable_indicator_iff measurableSet_closedBall).2 (integrableOn_const hBf.ne))
     (Eventually.of_forall hinner)
   rw [integral_indicator measurableSet_closedBall, setIntegral_const] at hout
-  simp only [smul_eq_mul, measureReal_def, B, volume_closedBall_toReal R hR] at hout
+  simp only [smul_eq_mul, measureReal_def, volume_closedBall_toReal R hR] at hout
   unfold logCov
   rw [← Real.norm_eq_abs]
   refine hout.trans (le_of_eq ?_)

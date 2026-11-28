@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eFin at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412eFin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eConcat
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
 import Mathlib.Analysis.Complex.Convex
@@ -84,7 +84,7 @@ theorem p412e_internal_ne_top {D : ContMetric} (hL : D.IsLength) {O : Set ℂ} (
   have hu0 : D.internal O u u = 0 := internalEDist_self (D.mem_image_pt.2 hu)
   simp only [f, hu0, ne_eq, decide_eq_decide] at hconst
   intro htop
-  exact hconst.1 (by simp [hu0]) htop
+  exact hconst.1 (by simp) htop
 
 /-- a path realising `D(u, w; U) < b`, as a curve `[0, 1] → ℂ` -/
 theorem p412e_path_of_lt {D : ContMetric} {U : Set ℂ} {u w : ℂ} {b : ℝ≥0∞}

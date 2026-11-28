@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovWeyl2Mv at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovWeyl2Mv at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovWeyl2Fam
 import LatticeProb.Bonanno.LQGMetric.Field.Measurable
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegHarm
@@ -71,7 +71,7 @@ lemma ballK2_sub : (ballK2 z₀ δ : Set ℂ) ⊆ V :=
 
 /-- the translation family `z ↦ rbump δ (· − proj z)` in `𝓓_{B̄(z₀, 2δ)}` -/
 def projFam (z : ℂ) : 𝓓^{⊤}_{ballK2 z₀ δ}(ℂ, ℝ) :=
-  transFam (contDiff_rbump δ) (fun y hy => rbump_eq_zero hδ.le hy)
+  transFam (contDiff_rbump δ) (fun _y hy => rbump_eq_zero hδ.le hy)
     (q := projB z₀ δ) (fun z => closedBall_sub_ballK2 (norm_projB_sub_le hδ z₀ z)) z
 
 /-- the localized candidate `u(z) = T(rbump δ (· − proj z))`, continuous on `ℂ` -/
@@ -80,7 +80,7 @@ def uLoc (z : ℂ) : ℝ :=
 
 lemma continuous_uLoc : Continuous (uLoc T hδ hB) :=
   (T.comp (TestFunction.ofSupportedInCLM ℝ (ballK2_sub hδ hB))).continuous.comp
-    (continuous_transFam (contDiff_rbump δ) (fun y hy => rbump_eq_zero hδ.le hy)
+    (continuous_transFam (contDiff_rbump δ) (fun _y hy => rbump_eq_zero hδ.le hy)
       (fun z => closedBall_sub_ballK2 (norm_projB_sub_le hδ z₀ z)) (continuous_projB z₀ δ))
 
 include hT in

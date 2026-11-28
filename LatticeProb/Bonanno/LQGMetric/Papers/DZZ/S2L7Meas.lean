@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Meas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S2L7Meas at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatMeas
 
 /-!
@@ -52,7 +52,7 @@ lemma ball_subset_ball_iff' {y c : ℂ} {ε r : ℝ} (hε : 0 < ε) :
           have hn' : ((‖y - c‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hn
           simp only [he, ite_eq_right hyc]
           push_cast
-          field_simp <;> ring
+          field_simp
         rw [this, norm_mul, Complex.norm_real, Real.norm_eq_abs,
           abs_of_nonneg (by positivity)]
         field_simp

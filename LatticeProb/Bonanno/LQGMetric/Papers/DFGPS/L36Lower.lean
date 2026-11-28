@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Lower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.DFGPS.L36Lower at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Graph
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.XiQBound
@@ -77,7 +77,7 @@ theorem exists_graphPath {ε : ℝ} (hε : 0 < ε) (hε4 : ε ≤ 1/4) :
     rw [hget, hget]
     left
     have : f i - f (i+1) = ((-ε : ℝ) : ℂ) := by
-      apply Complex.ext <;> simp [hf] <;> ring
+      apply Complex.ext <;> simp [hf]; ring
     rw [this, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_pos hε]
   · rw [List.head?_eq_getElem?, Option.mem_def, List.getElem?_eq_some_iff]
     exact ⟨by omega, hget 0 (by omega)⟩

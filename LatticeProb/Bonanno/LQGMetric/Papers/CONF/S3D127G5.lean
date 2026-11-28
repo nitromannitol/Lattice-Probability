@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127G5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D127G5 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127G2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127C1
 
@@ -49,7 +49,7 @@ lemma exp_neg_le_inv_G5 {y : ℝ} (hy : 0 < y) : Real.exp (-y) ≤ y⁻¹ := by
 
 /-- The far-field pointwise bound `p_h(y,w) (2d)^β ≤ (16 ρ^β/Λ) p_{2h}(y,w)` for
 `d = |w − y| > Λρ`, `h = ρ²`, `Λ ≥ 1`, `β ∈ (0, 1]`. -/
-lemma heat_far_le {ρ Λ β : ℝ} (hρ : 0 < ρ) (hΛ : 1 ≤ Λ) (hβ : 0 < β) (hβ1 : β ≤ 1) {y w : ℂ}
+lemma heat_far_le {ρ Λ β : ℝ} (hρ : 0 < ρ) (hΛ : 1 ≤ Λ) (_hβ : 0 < β) (hβ1 : β ≤ 1) {y w : ℂ}
     (hd : Λ * ρ < dist w y) :
     heatKernel (ρ ^ 2) y w * (2 * dist w y) ^ β ≤
       16 * ρ ^ β / Λ * heatKernel (2 * ρ ^ 2) y w := by

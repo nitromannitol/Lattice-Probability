@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.KilledHeatSqLim at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.KilledHeatSqLim at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqStop
 
@@ -271,7 +271,7 @@ theorem integral_stayGrid_sqMode (hB : IsPlanarBM B P) {a L : ℝ} (hL : 0 < L) 
       (fun n ↦ ((hstaym n).mul hφm).aestronglyMeasurable) (integrable_const _)
       (fun n ↦ ae_of_all _ fun ω ↦ ?_) (ae_of_all _ fun ω ↦ ?_)
     · rw [Real.norm_eq_abs, abs_mul]
-      exact mul_le_one₀ (abs_indicator_one_le _ _) (abs_nonneg _) (abs_sqMode_le _ _ _ _)
+      exact (mul_le_of_le_one_left (abs_nonneg _) (abs_indicator_one_le _ _)).trans (abs_sqMode_le _ _ _ _)
     · by_cases hω : ω ∈ stayGrid (sqOpen a L) B z t
       · have hn : ∀ n, ω ∈ stayUpTo (sqOpen a L) B z t n (2 ^ n + 1) :=
           fun n ↦ Set.mem_iInter.mp hω n

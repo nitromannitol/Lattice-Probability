@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.KahaneCore at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.KahaneCore at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.KahaneStein
 
 /-!
@@ -108,7 +108,7 @@ lemma continuous_kW (p : ι → ℝ) (u u' : ι → H) (θ : ℝ) :
 def kS (u u' : ι → H) : ℝ := ∑ i, (‖u i‖ + ‖u' i‖)
 
 lemma kS_nonneg (u u' : ι → H) : 0 ≤ kS u u' :=
-  Finset.sum_nonneg fun i _ => add_nonneg (norm_nonneg _) (norm_nonneg _)
+  Finset.sum_nonneg fun _i _ => add_nonneg (norm_nonneg _) (norm_nonneg _)
 
 lemma norm_le_kS_aux (a b : ℝ) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (i : ι) :
     ‖a • u i + b • u' i‖ ≤ kS u u' := by

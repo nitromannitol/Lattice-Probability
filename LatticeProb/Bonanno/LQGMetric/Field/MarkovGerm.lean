@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGerm at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGerm at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovZB
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovIndep
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
@@ -61,7 +61,7 @@ lemma circBump_eq_zero {n : ℕ} {y : ℂ}
 
 lemma tsupport_circBump_subset (n : ℕ) :
     tsupport (circBump n 0 1 : ℂ → ℝ) ⊆ cthickening ((2 : ℝ)⁻¹ ^ n) (sphere (0 : ℂ) 1) :=
-  closure_minimal (fun y hy => by_contra fun h' => hy (circBump_eq_zero h')) isClosed_cthickening
+  closure_minimal (fun _y hy => by_contra fun h' => hy (circBump_eq_zero h')) isClosed_cthickening
 
 /-- `χ − (∫χ) σₙ`, a mean-zero test function -/
 def meanZeroApprox (χ : TestC) (n : ℕ) : TestC0 :=
@@ -85,6 +85,7 @@ lemma tsupport_meanZeroApprox (χ : TestC) (n : ℕ) :
   exact (tsupport_smul_subset_right (fun _ : ℂ => ∫ x, χ x) (circBump n 0 1 : ℂ → ℝ)).trans
     (tsupport_circBump_subset n)
 
+omit [IsProbabilityMeasure P] in
 /-- under `h_1(0) = 0`, `⟨h, χ⟩ = lim ⟨h, χ − (∫χ)σₙ⟩` for all `χ`, almost surely -/
 lemma ae_tendsto_meanZeroApprox (hh : IsNormalizedWPGFF h P) :
     ∀ᵐ ω ∂P, ∀ χ : TestC, Tendsto (fun n => h ω (meanZeroApprox χ n).1) atTop (𝓝 (h ω χ)) := by
@@ -101,6 +102,7 @@ lemma exists_pow_cthickening_subset {O : Opens ℂ} (hO : sphere (0 : ℂ) 1 ⊆
   refine ⟨N, fun n hn => (cthickening_mono ?_ _).trans hsub⟩
   exact (pow_le_pow_of_le_one (by norm_num) (by norm_num) hn).trans hN.le
 
+omit [IsProbabilityMeasure P] in
 lemma measurable_eval (hh : IsWholePlaneGFF h P) (χ : TestC) : Measurable fun ω => h ω χ :=
   (measurable_evalDist χ).comp hh.measurable
 
@@ -108,10 +110,12 @@ lemma measurable_eval (hh : IsWholePlaneGFF h P) (χ : TestC) : Measurable fun �
 def vecJ (h : Ω → DistC) (O : Opens ℂ) (J : Finset (TestOn O)) (ω : Ω) : J → ℝ :=
   fun j => restrictTo O (h ω) j
 
+omit [IsProbabilityMeasure P] in
 lemma measurable_vecJ (hh : IsWholePlaneGFF h P) (O : Opens ℂ) (J : Finset (TestOn O)) :
     Measurable (vecJ h O J) :=
   measurable_pi_iff.2 fun j => measurable_eval hh (extC O j)
 
+omit [MeasurableSpace Ω] in
 lemma measurable_vecJ_fieldSigma (O : Opens ℂ) (J : Finset (TestOn O)) :
     Measurable[fieldSigma h O] (vecJ h O J) := by
   have h1 : Measurable[fieldSigma h O] fun ω => restrictTo O (h ω) := comap_measurable _
@@ -119,6 +123,7 @@ lemma measurable_vecJ_fieldSigma (O : Opens ℂ) (J : Finset (TestOn O)) :
     measurable_pi_iff.2 fun j => (measurable_pi_apply (j : TestOn O)).comp (measurable_distEval O)
   exact h2.comp h1
 
+omit [MeasurableSpace Ω] in
 lemma comap_eval_le (O : Opens ℂ) (φ : TestOn O) :
     MeasurableSpace.comap (fun ω => restrictTo O (h ω) φ) inferInstance ≤
       MeasurableSpace.comap (vecJ h O {φ}) inferInstance := by
@@ -127,6 +132,7 @@ lemma comap_eval_le (O : Opens ℂ) (φ : TestOn O) :
   rw [this, ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono (measurable_pi_apply _).comap_le
 
+omit [MeasurableSpace Ω] in
 lemma fieldSigma_eq_iSup (O : Opens ℂ) :
     fieldSigma h O = ⨆ J : Finset (TestOn O), MeasurableSpace.comap (vecJ h O J) inferInstance := by
   refine le_antisymm ?_ (iSup_le fun J => (measurable_vecJ_fieldSigma O J).comap_le)
@@ -139,6 +145,7 @@ lemma fieldSigma_eq_iSup (O : Opens ℂ) :
   exact (comap_eval_le O φ).trans (le_iSup (fun J : Finset (TestOn O) =>
     MeasurableSpace.comap (vecJ h O J) inferInstance) {φ})
 
+omit [MeasurableSpace Ω] in
 lemma comap_vecJ_mono (O : Opens ℂ) {J₁ J₂ : Finset (TestOn O)} (hJ : J₁ ⊆ J₂) :
     MeasurableSpace.comap (vecJ h O J₁) inferInstance ≤
       MeasurableSpace.comap (vecJ h O J₂) inferInstance := by

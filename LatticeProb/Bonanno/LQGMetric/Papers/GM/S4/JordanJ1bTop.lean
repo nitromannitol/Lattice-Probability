@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanJ1bTop at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.JordanJ1bTop at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `simpa` becomes `simp` where `simp` already closes the goal. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanJ1b
 
 /-!
@@ -93,7 +93,7 @@ theorem j1b_isClosed_cc {F : Set ℂ} (hF : IsClosed F) (p : ℂ) :
       (subset_closure (mem_connectedComponentIn hp))
       (closure_minimal (connectedComponentIn_subset _ _) hF) hy
   · rw [connectedComponentIn_eq_empty hp] at hy ⊢
-    simpa using hy
+    simp at hy
 
 /-- `K` is a continuum in the closed annulus `{r₁ ≤ |y − x| ≤ r₂}` meeting both circles. -/
 def j1bCrossing (x : ℂ) (r₁ r₂ : ℝ) (K : Set ℂ) : Prop :=

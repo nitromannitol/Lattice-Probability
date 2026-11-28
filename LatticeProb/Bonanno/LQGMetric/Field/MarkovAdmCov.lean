@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovAdmCov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovAdmCov at commit 31e7483; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovAdm
 
 set_option autoImplicit false
@@ -50,8 +50,6 @@ theorem inner_pairVec_cmIso_of_disjoint (hh : IsNormalizedWPGFF h P) {U : Opens 
       ⟪rieszVec U (zeroSpace U) (testMeasNeg (extZeroTest U φ).1), gradFeat U f.1⟫
     rw [pair_rieszVec hV hadm.1 hpos f.1 f.2,
       pair_rieszVec hV hadm.2 hpos f.1 f.2]
-    change _ = ∫ x, f.1 x ∂testMeasPos (extZeroTest U φ).1 -
-      ∫ x, f.1 x ∂testMeasNeg (extZeroTest U φ).1
     rw [integral_testMeas_sub hm hC f.2]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     change φ x * f.1 x = (U : Set ℂ).indicator φ x * f.1 x

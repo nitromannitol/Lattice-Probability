@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovNorm at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovNorm at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovExt
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -98,7 +98,7 @@ lemma pairVec_ae (hh : IsNormalizedWPGFF h P) (φ : TestC) :
 theorem pairVec_mem_gaussSpace (hh : IsNormalizedWPGFF h P) (φ : TestC) :
     pairVec hh φ ∈ gaussSpace (pairProc h) (memLp_pair hh.1) :=
   (Submodule.isClosed_topologicalClosure _).mem_of_tendsto (tendsto_pairVec hh φ)
-    (Eventually.of_forall fun n => toLp_mem_gaussSpace (memLp_pair hh.1) _)
+    (Eventually.of_forall fun _n => toLp_mem_gaussSpace (memLp_pair hh.1) _)
 
 /-- `E[⟨h, φ⟩ (h, f)_∇] = ∫ f φ` for `f ∈ C_c^∞(U)`, `U ∩ ∂𝔻 = ∅` -/
 theorem inner_pairVec_cmLin (hh : IsNormalizedWPGFF h P) {U : Opens ℂ}
@@ -169,8 +169,6 @@ theorem inner_pairVec_cmIso (hh : IsNormalizedWPGFF h P) {U : Opens ℂ}
       ⟪rieszVec U (zeroSpace U) (testMeasNeg (extZeroTest U φ).1), gradFeat U f.1⟫
     rw [pair_rieszVec hV hadm.1 hpos f.1 f.2,
       pair_rieszVec hV hadm.2 hpos f.1 f.2]
-    change _ = ∫ x, f.1 x ∂testMeasPos (extZeroTest U φ).1 -
-      ∫ x, f.1 x ∂testMeasNeg (extZeroTest U φ).1
     rw [integral_testMeas_sub hm hC f.2]
     refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     change φ x * f.1 x = (U : Set ℂ).indicator φ x * f.1 x
