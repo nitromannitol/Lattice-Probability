@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ReverseConditionalMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ReverseConditionalMaximal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Probability.Martingale.OptionalStopping
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 
@@ -74,7 +74,7 @@ theorem ofReal_mul_measure_exists_le_lt_abs_condExp_le {P : Measure Ω}
     have hidx : F (N - n) = ms n := by
       show ms (N - (N - n)) = ms n
       rw [Nat.sub_sub_self hn]
-    simp only [Set.mem_setOf_eq, hacoe]
+    simp only [Set.mem_ofPred_eq, hacoe]
     calc a ≤ |P[f | ms n] ω| := hlt.le
       _ = |P[f | F (N - n)] ω| := by rw [hidx]
       _ ≤ _ := Finset.le_sup' (fun k => |P[f | F k] ω|) hmem
@@ -108,7 +108,7 @@ theorem measure_exists_lt_abs_condExp_le {P : Measure Ω} [IsFiniteMeasure P]
   have hun : ⋃ N, {ω | ∃ n ≤ N, a < |P[f | ms n] ω|} =
       {ω | ∃ n, a < |P[f | ms n] ω|} := by
     ext ω
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     exact ⟨fun ⟨_, n, _, h⟩ => ⟨n, h⟩, fun ⟨n, h⟩ => ⟨n, n, le_rfl, h⟩⟩
   rw [← hun, hmono.measure_iUnion]
   refine iSup_le fun N => ?_

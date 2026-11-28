@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.IndexSet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedWalk.IndexSet at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Data.Finsupp.Lex
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Nat.Find
@@ -917,7 +917,7 @@ lemma Consistent.succ_spec (h : Consistent Gs Y) (hG : Monotone Gs) (hcov : ∀ 
   have hrep : ∃ j, addr Gs Y (Classical.choose hx) j = a :=
     ⟨_, addr_tm_of_level_le Gs Y ha hspec.1⟩
   unfold succ
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   refine ⟨realized_succAt Gs Y _ a, ?_, fun b hb => h.not_lt_lt_succAt Gs Y hG hrep hspec.2 hb⟩
   rw [succAt, lt_iff_tm_lt Gs Y hrep ⟨_, rfl⟩, tm_addr]
   exact Nat.lt_succ_self _
@@ -956,7 +956,7 @@ lemma Consistent.X_eq_of_inInterval (h : Consistent Gs Y) (hG : Monotone Gs)
     (hcov : ∀ x, ∃ n, x ∈ Gs n) {η : ℕ →₀ ℕ} {t : ℝ≥0} (hη : InInterval Gs Y w E η t) :
     X Gs Y w E t = some (Yxi Gs Y η) := by
   unfold X
-  rw [dif_pos ⟨η, hη⟩]
+  rw [dite_eq_left ⟨η, hη⟩]
   have hu := h.inInterval_unique Gs Y w E hG hcov
     (Classical.choose_spec (⟨η, hη⟩ : ∃ η, InInterval Gs Y w E η t)) hη
   exact congrArg (fun a => some (Yxi Gs Y a)) hu
@@ -1019,11 +1019,11 @@ lemma coarsen_succ_eq_step (S : Set V) (p : ℕ → V) (k : ℕ) :
     coarsen S p (k + 1) = step S (coarsen S p k) p := by
   rw [coarsen, step]
   by_cases h1 : p (coarsen S p k) ∈ S
-  · rw [if_pos h1, if_pos h1]
-  · rw [if_neg h1, if_neg h1]
+  · rw [ite_eq_left h1, ite_eq_left h1]
+  · rw [ite_eq_right h1, ite_eq_right h1]
     by_cases h2 : ∃ j, coarsen S p k < j ∧ p j ∈ S
-    · rw [dif_pos h2, find_next_of_exists h2]
-    · rw [dif_neg h2, find_next_of_not_exists h2]
+    · rw [dite_eq_left h2, find_next_of_exists h2]
+    · rw [dite_eq_right h2, find_next_of_not_exists h2]
 
 variable [MeasurableSpace V] {S : Set V}
 
@@ -1033,7 +1033,7 @@ lemma measurableSet_next (hS : MeasurableSet S) (m j : ℕ) :
       {_p : ℕ → V | m < j} ∩ ((fun p : ℕ → V => p j) ⁻¹' S ∪
         ⋂ i, ⋂ (_ : m < i), ((fun p : ℕ → V => p i) ⁻¹' S)ᶜ) := by
     ext p
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_union, Set.mem_preimage,
+    simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_union, Set.mem_preimage,
       Set.mem_iInter, Set.mem_compl_iff]
   rw [e]
   refine (MeasurableSet.const _).inter (((measurable_pi_apply j) hS).union ?_)

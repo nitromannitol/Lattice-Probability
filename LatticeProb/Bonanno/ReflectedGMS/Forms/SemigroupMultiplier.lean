@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupMultiplier at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SemigroupMultiplier at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
@@ -34,7 +34,7 @@ theorem continuous_k (t : ℝ≥0) : Continuous (k t) := by
   · rw [show k t = (fun x : ℝ =>
         Real.exp (t : ℝ) * expNegInvGlue (x / (t : ℝ))) by
       funext x
-      rw [k, if_neg ht]]
+      rw [k, ite_eq_right ht]]
     have hglue : Continuous expNegInvGlue :=
       (expNegInvGlue.contDiff (n := (⊤ : ℕ∞))).continuous
     exact continuous_const.mul
@@ -44,8 +44,8 @@ theorem continuous_k (t : ℝ≥0) : Continuous (k t) := by
 theorem k_eq_exp {t : ℝ≥0} {x : ℝ} (ht : 0 < t) (hx : 0 < x) :
     k t x = Real.exp ((t : ℝ) * (1 - 1 / x)) := by
   have htR : 0 < (t : ℝ) := by exact_mod_cast ht
-  rw [k, if_neg ht.ne', expNegInvGlue]
-  rw [if_neg (not_le.2 (div_pos hx htR))]
+  rw [k, ite_eq_right ht.ne', expNegInvGlue]
+  rw [ite_eq_right (not_le.2 (div_pos hx htR))]
   rw [← Real.exp_add]
   congr 1
   field_simp [htR.ne', hx.ne']
@@ -78,7 +78,7 @@ theorem k_add (s t : ℝ≥0) (x : ℝ) : k (s + t) x = k s x * k t x := by
 theorem k_nonneg (t : ℝ≥0) (x : ℝ) : 0 ≤ k t x := by
   by_cases ht : t = 0
   · simp [ht]
-  · rw [k, if_neg ht]
+  · rw [k, ite_eq_right ht]
     exact mul_nonneg (Real.exp_nonneg _) (expNegInvGlue.nonneg _)
 
 /-- On the spectral interval `[0, 1]`, the multiplier is at most one. -/
