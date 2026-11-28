@@ -13,7 +13,8 @@ namespace LatticeProb
 
 noncomputable local instance instBorelNonemptyCompactsCountableCompactImageMatching :
     MeasurableSpace (NonemptyCompacts ℂ) := borel _
-local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
+local instance instBorelSpaceNonemptyCompactsCountableCompactImageMatching :
+    BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- Exact image matching is measurable for measurable maps and compact cells. -/
 theorem measurableSet_compact_image_eq

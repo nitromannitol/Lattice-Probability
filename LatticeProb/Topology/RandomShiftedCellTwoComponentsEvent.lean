@@ -10,7 +10,8 @@ namespace LatticeProb
 
 noncomputable local instance instBorelNonemptyCompactsRandomShiftedCellTwoComponentsEvent :
     MeasurableSpace (NonemptyCompacts ℂ) := borel _
-local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
+local instance instBorelSpaceNonemptyCompactsRandomShiftedCellTwoComponentsEvent :
+    BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- Two distinct non-singleton components in the intersection of two random
 shifted cells form a null-measurable event. -/

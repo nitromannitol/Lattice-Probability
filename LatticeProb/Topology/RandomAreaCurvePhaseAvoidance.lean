@@ -14,7 +14,8 @@ namespace LatticeProb
 
 noncomputable local instance instBorelNonemptyCompactsRandomAreaCurvePhaseAvoidance :
     MeasurableSpace (NonemptyCompacts ℂ) := borel _
-local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
+local instance instBorelSpaceNonemptyCompactsRandomAreaCurvePhaseAvoidance :
+    BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- An independent atomless phase avoids every compact set in a countable
 family determined by the environment, simultaneously for all cell labels. -/

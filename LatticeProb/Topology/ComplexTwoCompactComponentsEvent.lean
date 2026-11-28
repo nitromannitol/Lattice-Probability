@@ -12,7 +12,8 @@ namespace LatticeProb
 
 noncomputable local instance instBorelNonemptyCompactsComplexTwoCompactComponentsEvent :
     MeasurableSpace (NonemptyCompacts ℂ) := borel _
-local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
+local instance instBorelSpaceNonemptyCompactsComplexTwoCompactComponentsEvent :
+    BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- A homeomorphism preserves the existence of two distinct non-singleton components. -/
 theorem exists_two_nonsubsingleton_components_image_iff

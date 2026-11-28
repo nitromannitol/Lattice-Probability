@@ -17,7 +17,7 @@ open Code ValidCodeSet
 
 noncomputable local instance instBorelCellCodedAdmissibleMeasurable :
     MeasurableSpace Cell := borel _
-local instance : BorelSpace Cell := ⟨rfl⟩
+local instance instBorelSpaceCellCodedAdmissibleMeasurable : BorelSpace Cell := ⟨rfl⟩
 
 /-- Exact image matching is measurable for measurable maps and compact cells. -/
 private theorem measurableSet_plane_compact_image_eq
