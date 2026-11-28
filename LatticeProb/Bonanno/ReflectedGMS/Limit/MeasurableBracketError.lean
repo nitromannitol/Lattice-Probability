@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.MeasurableBracketError at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.MeasurableBracketError at commit fdb5cad; only the module paths of local imports are changed; haveI and letI are replaced by have and let. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ContinuousTimeMaximal
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
@@ -68,7 +68,7 @@ theorem measurable_measurableUniformBracketError
     {B : ℝ≥0 → Ω → ℝ} (T : ℝ≥0) (v : ℝ)
     (hB : ∀ t, Measurable (B t)) :
     Measurable (measurableUniformBracketError B T v) := by
-  letI : Countable (compactBracketTimes T) :=
+  let : Countable (compactBracketTimes T) :=
     (compactBracketTimes_countable T).to_subtype
   apply ENNReal.measurable_toReal.comp
   apply Measurable.iSup

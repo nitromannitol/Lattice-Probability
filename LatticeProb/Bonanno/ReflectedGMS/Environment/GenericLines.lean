@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.GenericLines at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.GenericLines at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and haveI and letI are replaced by have and let. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.SingularGeometry
 import LatticeProb.Bonanno.ReflectedGMS.Environment.AELineConnectivity
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -107,7 +107,7 @@ theorem continuous_verticalPoint (x : ℝ) : Continuous (verticalPoint x) := by
 theorem horizontal_eq_image (a b y : ℝ) :
     horizontal a b y = horizontalPoint y '' Set.Icc a b := by
   ext z
-  simp only [horizontal, Set.mem_setOf_eq, Set.mem_image, Set.mem_Icc]
+  simp only [horizontal, Set.mem_ofPred_eq, Set.mem_image, Set.mem_Icc]
   constructor
   · rintro ⟨h1, h2, h3⟩
     refine ⟨z 0, ⟨h1, h2⟩, PiLp.ext fun i => ?_⟩
@@ -120,7 +120,7 @@ theorem horizontal_eq_image (a b y : ℝ) :
 theorem vertical_eq_image (x a b : ℝ) :
     vertical x a b = verticalPoint x '' Set.Icc a b := by
   ext z
-  simp only [vertical, Set.mem_setOf_eq, Set.mem_image, Set.mem_Icc]
+  simp only [vertical, Set.mem_ofPred_eq, Set.mem_image, Set.mem_Icc]
   constructor
   · rintro ⟨h1, h2, h3⟩
     refine ⟨z 1, ⟨h2, h3⟩, PiLp.ext fun i => ?_⟩
@@ -176,7 +176,7 @@ theorem segmentReachable_of_isPreconnected_of_avoids {F : IndexedCells V} (sw : 
     (havoid : ∀ z ∈ L, z ∉ sw.sing ∪ sw.vstar) :
     SegmentReachable F L := by
   classical
-  haveI hsubfin : Finite {v // v ∈ {v | Hits F L v}} := hfin.to_subtype
+  have hsubfin : Finite {v // v ∈ {v | Hits F L v}} := hfin.to_subtype
   show (F.graph.toSimpleGraph.induce {v | Hits F L v}).Preconnected
   intro u₀ w₀
   by_contra hnr

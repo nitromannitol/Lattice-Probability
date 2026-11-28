@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Topo.SectorOrder at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Topo.SectorOrder at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Topo.SectorRect
 
 set_option autoImplicit false
@@ -167,7 +167,7 @@ theorem crosser_dichotomy (hx : x₀ ≤ x₁) (hy : y₀ ≤ y₁) {L L' : Set 
   · have e := cc_eq_of_mem_closure hcl (hsub hzL') hzD
     exact hnD (by rw [hD, ← e]; exact hsub)
 
-theorem cc_subset_cc_of_side {L L' : Set ℂ} {a c : ℂ} (ha : a ∈ 𝐑 \ L) (haL' : a ∉ L')
+theorem cc_subset_cc_of_side {L L' : Set ℂ} {a c : ℂ} (ha : a ∈ 𝐑 \ L) (_haL' : a ∉ L')
     (hc : c ∈ 𝐑 \ L) (hca : c ∉ connectedComponentIn (𝐑 \ L) a)
     (hL' : L' ⊆ connectedComponentIn (𝐑 \ L) c) :
     connectedComponentIn (𝐑 \ L) a ⊆ connectedComponentIn (𝐑 \ L') a := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.LFPP.Localized at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.LFPP.Localized at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.LFPP.DistOn
 
 /-!
@@ -106,7 +106,7 @@ def locTest (ε : ℝ) (hε : 0 < ε) (z : ℂ) : TestC where
   contDiff' := ((contDiff_locBump ε hε).comp (contDiff_const.sub contDiff_id)).mul
     (contDiff_heatKernel_left _ z)
   hasCompactSupport' := (HasCompactSupport.intro (isCompact_closedBall z (Real.sqrt ε))
-    fun w hw => locBump_comp_eq_zero ε hε z hw).mul_right
+    fun _w hw => locBump_comp_eq_zero ε hε z hw).mul_right
   tsupport_subset' := subset_univ _
 
 theorem tsupport_locTest_subset (ε : ℝ) (hε : 0 < ε) (z : ℂ) :

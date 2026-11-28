@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleRatioAlgebra at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleRatioAlgebra at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleTransfer
 
  
@@ -17,9 +17,9 @@ theorem dg20_scale_ratio_fine_first
     β⁻¹ * r ^ (q + ζ) ≤ r * m₂ / m₁ ∧
       r * m₂ / m₁ ≤ α⁻¹ * r ^ (q - ζ) := by
   have hpHi : r ^ (q + ζ) * r ^ (1 - q - ζ) = r := by
-    convert dg20_rpow_complement hr (q + ζ) using 1 <;> ring
+    convert dg20_rpow_complement hr (q + ζ) using 1; ring
   have hpLo : r ^ (q - ζ) * r ^ (1 - q + ζ) = r := by
-    convert dg20_rpow_complement hr (q - ζ) using 1 <;> ring
+    convert dg20_rpow_complement hr (q - ζ) using 1; ring
   constructor
   · apply (le_div_iff₀ hm₁).2
     calc
@@ -48,15 +48,15 @@ theorem dg20_scale_ratio_fine_first
 
 theorem dg20_scale_ratio_coarse_first
     {r q ζ α β m₁ m₂ : ℝ}
-    (hr : 0 < r) (hα : 0 < α) (hβ : 0 < β) (hm₂ : 0 < m₂)
+    (hr : 0 < r) (_hα : 0 < α) (_hβ : 0 < β) (hm₂ : 0 < m₂)
     (hlo : α * (r⁻¹) ^ (1 - q + ζ) * m₂ ≤ m₁)
     (hhi : m₁ ≤ β * (r⁻¹) ^ (1 - q - ζ) * m₂) :
     α * r ^ (q - ζ) ≤ r * m₁ / m₂ ∧
       r * m₁ / m₂ ≤ β * r ^ (q + ζ) := by
   have hpLo : r * (r⁻¹) ^ (1 - q + ζ) = r ^ (q - ζ) := by
-    convert dg20_rpow_scale_inverse hr (1 - q + ζ) using 1 <;> ring
+    convert dg20_rpow_scale_inverse hr (1 - q + ζ) using 1; ring
   have hpHi : r * (r⁻¹) ^ (1 - q - ζ) = r ^ (q + ζ) := by
-    convert dg20_rpow_scale_inverse hr (1 - q - ζ) using 1 <;> ring
+    convert dg20_rpow_scale_inverse hr (1 - q - ζ) using 1; ring
   constructor
   · apply (le_div_iff₀ hm₂).2
     calc

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm11.NonSwallowing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm11.NonSwallowing at commit fdb5cad; only the module paths of local imports are changed, an unused section variable is omitted from four theorems and a deprecated name is replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm11.NonSwallowingLyap
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm11.ForwardClock
 import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.OptionalStopping
@@ -54,10 +54,12 @@ theorem bmFilt_le_past (hBm : ∀ r, Measurable (B r)) (t : ℝ≥0) :
       MeasurableSpace.comap (fun ω (r : Set.Iic t) => B r ω) MeasurableSpace.pi :=
   bmFiltration_le_comap_restrict t
 
+omit mΩ in
 theorem continuous_drive_ns (hBc : ∀ ω, Continuous fun t => B t ω) (κ : ℝ) (ω : Ω) :
     Continuous (drive κ B ω) :=
   continuous_const.mul ((hBc ω).comp continuous_real_toNNReal)
 
+omit mΩ in
 /-- The tamed one-point motion solves the additive-noise integral equation of `Dynkin`. -/
 theorem tamedZ_integralEq (hBc : ∀ ω, Continuous fun t => B t ω) {c : ℝ} (hc : 0 < c)
     (κ : ℝ) (a : ℂ) (ω : Ω) (t : ℝ≥0) :
@@ -200,17 +202,19 @@ theorem dynkin_stopped (hB : IsPreBrownianReal B P) (hBc : ∀ ω, Continuous (B
 
 /-! ### Hitting times of closed sets by continuous paths -/
 
+omit mΩ in
 theorem hittingBtwn_mem_of_isClosed {X : ℝ≥0 → Ω → ℂ} {S : Set ℂ} (hS : IsClosed S) {ω : Ω}
     (hc : Continuous (X · ω)) {T : ℝ≥0} (hex : ∃ j ∈ Icc 0 T, X j ω ∈ S) :
     X (hittingBtwn X S 0 T ω) ω ∈ S := by
   classical
   rw [hittingBtwn_def]
-  simp only [if_pos hex]
+  simp only [ite_eq_left hex]
   obtain ⟨j, hj, hjS⟩ := hex
   have hcl : IsClosed (Icc 0 T ∩ {i : ℝ≥0 | X i ω ∈ S}) :=
     isClosed_Icc.inter (hS.preimage hc)
   exact (hcl.csInf_mem ⟨j, hj, hjS⟩ ⟨0, fun _ h => h.1.1⟩).2
 
+omit mΩ in
 theorem mem_of_le_of_forall_lt {X : ℝ≥0 → Ω → ℂ} {K : Set ℂ} (hK : IsClosed K) {ω : Ω}
     (hc : Continuous (X · ω)) {τ : ℝ≥0} (h0 : X 0 ω ∈ K) (hlt : ∀ t < τ, X t ω ∈ K) :
     ∀ t ≤ τ, X t ω ∈ K := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L214Pull at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L214Pull at commit fdb5cad; only the module paths of local imports are changed; haveI and letI are replaced by have and let. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L214Sep
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L214Harm
 import LatticeProb.Bonanno.LQGMetric.Complex.CircleArcBall
@@ -48,7 +48,7 @@ theorem l214_pull {Φ : ℂ → ℂ} (hc : ContinuousOn Φ (closedBall 0 1))
   let ι : closedBall (0 : ℂ) 1 → ℂ := fun z => Φ z
   have hιc : Continuous ι := hc.comp_continuous continuous_subtype_val fun z => z.2
   have hιi : Function.Injective ι := fun z w h => Subtype.ext (hinj z.2 w.2 h)
-  haveI : CompactSpace (closedBall (0 : ℂ) 1) := isCompact_iff_compactSpace.1 (isCompact_closedBall 0 1)
+  have : CompactSpace (closedBall (0 : ℂ) 1) := isCompact_iff_compactSpace.1 (isCompact_closedBall 0 1)
   have hemb := (hιc.isClosedEmbedding hιi).isEmbedding
   let G' : unitInterval → closedBall (0 : ℂ) 1 := fun t => ⟨G t, hGB t⟩
   have hG'c : Continuous G' := by

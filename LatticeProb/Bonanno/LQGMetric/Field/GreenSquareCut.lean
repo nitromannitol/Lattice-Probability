@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GreenSquareCut at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.GreenSquareCut at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen6
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
@@ -86,7 +86,7 @@ lemma cutoff_nonneg (a L δ u : ℝ) : 0 ≤ cutoff a L δ u :=
   mul_nonneg (Real.smoothTransition.nonneg _) (Real.smoothTransition.nonneg _)
 
 lemma cutoff_le_one (a L δ u : ℝ) : cutoff a L δ u ≤ 1 :=
-  mul_le_one₀ (Real.smoothTransition.le_one _) (Real.smoothTransition.nonneg _)
+  (mul_le_of_le_one_left (Real.smoothTransition.nonneg _) (Real.smoothTransition.le_one _)).trans
     (Real.smoothTransition.le_one _)
 
 lemma cutoff_eq_zero {a L δ u : ℝ} (hδ : 0 < δ) (hu : u ≤ a + δ ∨ a + L - δ ≤ u) :

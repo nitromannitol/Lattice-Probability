@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GreenSquareMem at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Field.GreenSquareMem at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable).
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquareCut
@@ -44,7 +44,7 @@ lemma hasDerivAt_cutMode (a L δ : ℝ) (k : ℕ) (u : ℝ) :
 lemma abs_cutMode_le (a L δ : ℝ) (k : ℕ) (u : ℝ) : |cutMode a L δ k u| ≤ 1 := by
   unfold cutMode
   rw [abs_mul, abs_of_nonneg (cutoff_nonneg _ _ _ _)]
-  exact mul_le_one₀ (cutoff_le_one _ _ _ _) (abs_nonneg _) (abs_sinMode_le _ _ _ _)
+  exact (mul_le_of_le_one_left (abs_nonneg _) (cutoff_le_one _ _ _ _)).trans (abs_sinMode_le _ _ _ _)
 
 lemma abs_cutModeD_le {a L δ M : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (hM : ∀ t, |deriv Real.smoothTransition t| * (|t| + 1) ≤ M) (k : ℕ) (u : ℝ) :

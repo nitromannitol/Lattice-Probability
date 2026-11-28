@@ -248,21 +248,21 @@ private theorem restartPayoff_eq_stopped
     (g : ℝ → EuclideanSpace ℝ (Fin d) → ℝ) (ω : Ω)
     (hστ : σ ω ≤ τ ω) (hτH : τ ω ≤ H) :
     restartPayoff H ρ (fun p => g ((min H p.1 : ℝ≥0) : ℝ) p.2)
-      ((σ ω, stopPath B hc σ ω), restartPath B hc σ ω) =
+      ((σ ω, stopPathProcess B hc σ ω), restartPath B hc σ ω) =
     g ((H : ℝ) - σ ω) (B (σ ω) ω) - g ((H : ℝ) - τ ω) (B (τ ω) ω) := by
   have hsH : σ ω ≤ H := hστ.trans hτH
   have hpaste := pathMap_eq_pastePath B hc σ ω
-  have hdelay : restartDelay H ρ ((σ ω, stopPath B hc σ ω), restartPath B hc σ ω) =
+  have hdelay : restartDelay H ρ ((σ ω, stopPathProcess B hc σ ω), restartPath B hc σ ω) =
       τ ω - σ ω := by
     simp only [restartDelay, ← hpaste, ← hρ ω,
       min_eq_left (tsub_le_tsub_right hτH _)]
   have htime : σ ω + (τ ω - σ ω) = τ ω := add_tsub_cancel_of_le hστ
-  have hpos : pastePath (σ ω) (stopPath B hc σ ω) (restartPath B hc σ ω)
+  have hpos : pastePath (σ ω) (stopPathProcess B hc σ ω) (restartPath B hc σ ω)
       (τ ω) = B (τ ω) ω := by
     rw [← hpaste]
     rfl
-  have hstart : stopPath B hc σ ω (σ ω) = B (σ ω) ω := by
-    simp only [stopPath, ContinuousMap.coe_mk, min_self]
+  have hstart : stopPathProcess B hc σ ω (σ ω) = B (σ ω) ω := by
+    simp only [stopPathProcess, ContinuousMap.coe_mk, min_self]
   unfold restartPayoff
   simp only [hdelay, htime, hpos, hstart, min_eq_right (tsub_le_self),
     NNReal.coe_sub hsH, NNReal.coe_sub hτH]
@@ -325,11 +325,11 @@ theorem IsBrownianSpace.setIntegral_sub_le_of_restart_bound
   have hτH : ∀ ω, τ ω ≤ H := fun ω => NNReal.coe_le_coe.mp (hτT ω)
   obtain ⟨ρ, hρ, _, hρeq⟩ :=
     exists_pathStoppingTime_of_finite_range (B u) (hm u) (hc u) τ hτ hfin
-  let Y : Ω → ℝ≥0 × BrownianPath d := fun ω => (σ ω, stopPath (B u) (hc u) σ ω)
+  let Y : Ω → ℝ≥0 × BrownianPath d := fun ω => (σ ω, stopPathProcess (B u) (hc u) σ ω)
   let F : (ℝ≥0 × BrownianPath d) × BrownianPath d → ℝ :=
     restartPayoff H ρ (fun p => g ((min H p.1 : ℝ≥0) : ℝ) p.2)
   have hY : Measurable[hσ.measurableSpace] Y :=
-    (measurable_coe_nnreal_ennreal_iff.mp hσ.measurable).prodMk (measurable_stopPath (hm u) (hc u) hσ)
+    (measurable_coe_nnreal_ennreal_iff.mp hσ.measurable).prodMk (measurable_stopPathProcess (hm u) (hc u) hσ)
   have hEm : MeasurableSet E := hσ.measurableSpace_le E hE
   have hFm : Measurable F :=
     measurable_restartPayoff H (measurable_of_isStoppingTime hρ) (continuous_clampedPayoff H hg).measurable
@@ -358,9 +358,9 @@ theorem IsBrownianSpace.setIntegral_sub_le_of_restart_bound
       (∫ w, F (Y ω, w) ∂(P.map (restartPath (B u) (hc u) fun _ => 0))) ≤ S := by
     filter_upwards [hsec, ae_restrict_of_ae hZ, ae_restrict_mem hEm] with ω hi hz hω
     have hsH : σ ω ≤ H := (hστ ω hω).trans (hτH ω)
-    have hzZ : stopPath (B u) (hc u) σ ω (σ ω) ∈ Z := by
-      simpa only [stopPath, ContinuousMap.coe_mk, min_self] using hz hω
-    have hslaw := (hB u).map_restartPath_zero_eq (hB (stopPath (B u) (hc u) σ ω (σ ω)))
+    have hzZ : stopPathProcess (B u) (hc u) σ ω (σ ω) ∈ Z := by
+      simpa only [stopPathProcess, ContinuousMap.coe_mk, min_self] using hz hω
+    have hslaw := (hB u).map_restartPath_zero_eq (hB (stopPathProcess (B u) (hc u) σ ω (σ ω)))
       (hc u) (hc _)
     rw [hslaw] at hi ⊢
     apply restartPayoff_integral_le P _ (hm _) (hc _) H (σ ω) hsH _ (hB _) hρ g hg S

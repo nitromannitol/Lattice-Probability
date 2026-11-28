@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127A4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127A4 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127A3
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqOpen
 
@@ -207,7 +207,6 @@ theorem closed_identity (hB : IsPlanarBM B P) {Q : Set ℂ} (hQ : IsClosed Q)
       · rw [lt_div_iff₀ ht']
         have := hu.1
         rw [div_lt_iff₀ h2] at this
-        push_cast
         linarith
       · rw [div_le_iff₀ ht']
         have := hu.2
@@ -231,7 +230,7 @@ theorem closed_identity (hB : IsPlanarBM B P) {Q : Set ℂ} (hQ : IsClosed Q)
     simp_rw [e]
     rw [intervalIntegral.sum_integral_adjacent_intervals (a := fun k ↦ (gridT t n k : ℝ))
       (fun k _ ↦ hII n k)]
-    simp [gridT_pow, gridT]
+    simp [gridT]
   have hR : Tendsto (fun n ↦ ∫ u in (0 : ℝ)..t, Φ n u) atTop
       (𝓝 (∫ u in (0 : ℝ)..t, ∫ ω, (stayAll Q B z u.toNNReal).indicator 1 ω *
         Δ g (z + B u.toNNReal ω) ∂P)) := by

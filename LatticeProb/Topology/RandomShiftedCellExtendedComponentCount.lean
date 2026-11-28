@@ -8,8 +8,10 @@ open Set MeasureTheory TopologicalSpace
 
 namespace LatticeProb
 
-noncomputable local instance : MeasurableSpace (NonemptyCompacts ℂ) := borel _
-local instance : BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
+noncomputable local instance instBorelNonemptyCompactsRandomShiftedCellExtendedComponentCount :
+    MeasurableSpace (NonemptyCompacts ℂ) := borel _
+local instance instBorelSpaceNonemptyCompactsRandomShiftedCellExtendedComponentCount :
+    BorelSpace (NonemptyCompacts ℂ) := ⟨rfl⟩
 
 /-- The extended cardinalities of the non-singleton components of all shifted
 cell intersections form an almost everywhere measurable array. Infinite

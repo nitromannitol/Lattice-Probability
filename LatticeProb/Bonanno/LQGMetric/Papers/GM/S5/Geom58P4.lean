@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58P4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom58P4 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom58P3
 
 /-!
@@ -26,17 +26,17 @@ def pathFam (L Rt : Set ℂ) (n : ℕ) (S : ℕ → Set ℂ) : ℕ → Set ℂ
   | 0 => L
   | k + 1 => if k + 1 < n then S k else Rt
 
-lemma pathFam_cases {L Rt : Set ℂ} {n i : ℕ} {S : ℕ → Set ℂ} (hn : 0 < n) (hi : i ≤ n) :
+lemma pathFam_cases {L Rt : Set ℂ} {n i : ℕ} {S : ℕ → Set ℂ} (_hn : 0 < n) (hi : i ≤ n) :
     (i = 0 ∧ pathFam L Rt n S i = L) ∨ (∃ k, i = k + 1 ∧ k + 1 < n ∧ pathFam L Rt n S i = S k) ∨
       (i = n ∧ pathFam L Rt n S i = Rt) := by
   rcases i with _ | k
   · exact Or.inl ⟨rfl, rfl⟩
   · by_cases h : k + 1 < n
-    · exact Or.inr (Or.inl ⟨k, rfl, h, if_pos h⟩)
-    · exact Or.inr (Or.inr ⟨by omega, if_neg h⟩)
+    · exact Or.inr (Or.inl ⟨k, rfl, h, ite_eq_left h⟩)
+    · exact Or.inr (Or.inr ⟨by omega, ite_eq_right h⟩)
 
 lemma pathFam_n {L Rt : Set ℂ} {n : ℕ} {S : ℕ → Set ℂ} (hn : 0 < n) : pathFam L Rt n S n = Rt := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  exact if_neg (lt_irrefl _)
+  exact ite_eq_right (lt_irrefl _)
 
 end LQGMetric.GM

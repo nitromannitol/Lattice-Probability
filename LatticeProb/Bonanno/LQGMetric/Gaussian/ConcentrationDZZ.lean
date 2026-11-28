@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationDZZ at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Gaussian.ConcentrationDZZ at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `simpa` becomes `simp` where `simp` already closes the goal. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationLip
 
 set_option autoImplicit false
@@ -101,7 +101,7 @@ theorem dzz_lemma21_gram (c : ℝ) (hc : 0 < c) :
     rwa [one_mul] at this
   rcases eq_zero_or_pos σ with hσ | hσ
   · rw [hσ]
-    simpa using measureReal_le_one (μ := μ)
+    simp
   have hσ' : (0 : ℝ) < σ := hσ
   set m := ∫ z, d z ∂μ
   have hm0 : 0 ≤ m := integral_nonneg fun z => infDist_nonneg

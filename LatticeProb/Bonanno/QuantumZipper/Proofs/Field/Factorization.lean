@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Field.Factorization at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Field.Factorization at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.LQG.Surfaces
 import Mathlib.Logic.Equiv.List
 
@@ -51,8 +51,8 @@ theorem measurable_reconstruct : Measurable reconstruct := by
   refine measurable_pi_iff.2 fun μ => ?_
   unfold reconstruct
   by_cases h : ∃ i, foldedCircle (dyadicIndex i).1 (radius (dyadicIndex i).2) = μ
-  · simp only [dif_pos h]; exact measurable_pi_apply _
-  · simp only [dif_neg h]; exact measurable_const
+  · simp only [dite_eq_left h]; exact measurable_pi_apply _
+  · simp only [dite_eq_right h]; exact measurable_const
 
 open Classical in
 theorem reconstruct_coords_apply (x : FieldSample) (i : ℕ) :
@@ -61,7 +61,7 @@ theorem reconstruct_coords_apply (x : FieldSample) (i : ℕ) :
   have h : ∃ j, foldedCircle (dyadicIndex j).1 (radius (dyadicIndex j).2) =
       foldedCircle (dyadicIndex i).1 (radius (dyadicIndex i).2) := ⟨i, rfl⟩
   unfold reconstruct
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg x (Nat.find_spec h)
 
 /-- The key identity: `avgReg` only sees the recorded coordinates. -/

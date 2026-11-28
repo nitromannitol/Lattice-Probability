@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.DiscretePDE at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.DiscretePDE at commit fdb5cad; only the module paths of local imports are changed; simpa is replaced by simp. -/
 import Mathlib.Tactic.Ring
 import LatticeProb.Bonanno.BouRabeeGwynne.LocalRegion
 import LatticeProb.Bonanno.BouRabeeGwynne.FacetMeasure
@@ -55,7 +55,7 @@ lemma conductanceReal_pos_iff {v w : T.V} :
   constructor
   · intro h
     by_contra hvw
-    simpa [conductanceReal, hvw] using h
+    simp [conductanceReal, hvw] at h
   · exact T.conductanceReal_pos
 
 lemma conductanceReal_symm (v w : T.V) :

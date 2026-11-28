@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L7 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Var
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L6EtaVar
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Cont
@@ -99,6 +99,7 @@ lemma bandSet_subset (i : ℕ) : bandSet i ⊆ Ioi (((1 / 2 : ℝ) ^ i) ^ 2) := 
 def deltaKernel (i : ℕ) (x : ℂ) : WNSpace :=
   wndKernelL2 openSquare (bandSet i) x - etaKernelL2 (bandSet i) x
 
+omit [MeasurableSpace Ω] in
 lemma dzzDelta_eq (W : WNSpace → Ω → ℝ) (i : ℕ) (x : ℂ) :
     dzzDelta W i x = fun ω => wnField W openSquare (bandSet i) x ω - etaField W (bandSet i) x ω := by
   funext ω

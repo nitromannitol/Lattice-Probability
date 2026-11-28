@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.IterateCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.IterateCount at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Prob.BinomialGM
 
 /-!
@@ -48,14 +48,14 @@ theorem gm_sum_indicator_eq_card (A : ℕ → Set Ω) (n : ℕ) (ω : Ω) :
       (((range n).filter (fun k => ω ∈ A k)).card : ℝ) := by
   rw [Finset.card_filter]; push_cast
   refine sum_congr rfl fun k _ => ?_
-  by_cases h : ω ∈ A k <;> simp [Set.indicator_apply, h]
+  by_cases h : ω ∈ A k <;> simp [h]
 
 /-- the indicator sum is at most the number of indices -/
 theorem gm_sum_indicator_le (A : ℕ → Set Ω) (n : ℕ) (ω : Ω) :
     ∑ k ∈ range n, (A k).indicator (1 : Ω → ℝ) ω ≤ n := by
   calc ∑ k ∈ range n, (A k).indicator (1 : Ω → ℝ) ω ≤ ∑ _k ∈ range n, (1 : ℝ) :=
         sum_le_sum fun k _ => by
-          by_cases h : ω ∈ A k <;> simp [Set.indicator_apply, h]
+          by_cases h : ω ∈ A k <;> simp [h]
     _ = n := by simp
 
 /-- **GM Lemma 4.21 + Proposition 4.17, probabilistic core** (l. 2361–2433). -/
@@ -81,7 +81,7 @@ theorem gm_P4_17_core (ℱ : Filtration ℕ m0) {μ : Measure Ω} [IsProbability
   have hE' : ∀ k, MeasurableSet[ℱ (k + 1)] (E' k) := by
     intro k
     have : E' k = F k \ (ZF k ∩ F k) := by
-      ext ω; simp only [E', Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_diff]; tauto
+      ext ω; simp only [E', Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_sdiff]; tauto
     rw [this]; exact (hF k).diff (hZF k)
   -- the four exceptional events and the null set
   set A1 := Reg ∩ {ω | ∑ k ∈ range n, (ZE k).indicator 1 ω < (n : ℝ) - m₁ / 4}
@@ -165,11 +165,11 @@ theorem gm_P4_17_core (ℱ : Filtration ℕ m0) {μ : Measure Ω} [IsProbability
           have := (h5 k).2; linarith
         have hn : ¬ (1 - p / 2 ≤ μ[(E' k).indicator (fun _ => (1 : ℝ)) | ℱ k] ω) :=
           not_le.2 hlt
-        simp only [Set.indicator_apply, Set.mem_ofPred_eq, hn, hc, if_true, if_false,
+        simp only [Set.indicator_apply, Set.mem_ofPred_eq, hn, hc, ite_true, ite_false,
           Pi.one_apply]
         norm_num
       · by_cases hc' : 1 - p / 2 ≤ μ[(E' k).indicator (fun _ => (1 : ℝ)) | ℱ k] ω <;>
-          simp only [Set.indicator_apply, Set.mem_ofPred_eq, hc, hc', if_true, if_false,
+          simp only [Set.indicator_apply, Set.mem_ofPred_eq, hc, hc', ite_true, ite_false,
             Pi.one_apply] <;> norm_num
     have hj : (j : ℝ) ≤ n - ∑ k ∈ range n,
         {ω | 1 - p / 2 ≤ μ[(E' k).indicator (fun _ => (1 : ℝ)) | ℱ k] ω}.indicator

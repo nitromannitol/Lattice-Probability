@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.ExistRect at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.ExistRect at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistKernelL2
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
@@ -107,7 +107,7 @@ lemma rectInd_bddSupp (x : ℂ) : BddSupp (rectInd x) 1 (|x.re| + |x.im|) where
   meas := measurable_rectInd x
   bdd u := by
     rw [rectInd, abs_mul]
-    exact mul_le_one₀ (abs_sgnInd_le_one _ _) (abs_nonneg _) (abs_sgnInd_le_one _ _)
+    exact (mul_le_of_le_one_left (abs_nonneg _) (abs_sgnInd_le_one _ _)).trans (abs_sgnInd_le_one _ _)
   supp u hu := by
     have hu' : |x.re| + |x.im| < |u.re| + |u.im| :=
       hu.trans_le (Complex.norm_le_abs_re_add_abs_im u)

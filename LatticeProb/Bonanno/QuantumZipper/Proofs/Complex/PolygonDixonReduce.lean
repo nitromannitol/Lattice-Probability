@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.PolygonDixonReduce at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.PolygonDixonReduce at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.PolygonDixonBasic
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.PolygonWinding
 
@@ -156,9 +156,9 @@ theorem exists_notMem_carrier_wind_eq_zero (p : Polygon) (hcl : p.last = p.head)
 /-- **Dixon's theorem, reduced form.**  If the two-variable Cauchy kernel lemma holds, then the
 polygon integral of a holomorphic function over a closed polygon with vanishing winding number off
 `U` is zero. -/
-theorem walkIntegral_eq_zero_of_cauchyKernel {U : Set ℂ} (hU : IsOpen U) {f : ℂ → ℂ}
+theorem walkIntegral_eq_zero_of_cauchyKernel {U : Set ℂ} (_hU : IsOpen U) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f U) {p : Polygon} (hcl : p.last = p.head) (hpU : p.carrier ⊆ U)
-    (hw : ∀ a ∉ U, wind p a = 0)
+    (_hw : ∀ a ∉ U, wind p a = 0)
     (hkey : ∀ (F : ℂ → ℂ), DifferentiableOn ℂ F U → ∀ z : ℂ, z ∉ p.carrier → wind p z = 0 →
       walkIntegral (fun w => F w / (w - z)) p.head p.rest = 0) :
     walkIntegral f p.head p.rest = 0 := by

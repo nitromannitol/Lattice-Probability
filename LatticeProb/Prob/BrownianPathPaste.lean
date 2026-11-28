@@ -28,7 +28,7 @@ noncomputable def pastePath {d : ℕ} (s : ℝ≥0) (η w : BrownianPath d) : Br
   ⟨fun t => η (min t s) + (w (t - s) - w 0), by fun_prop⟩
 
 /-- The path of a motion with continuous paths stopped at the random time `σ`. -/
-noncomputable def stopPath {Ω : Type*} {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
+noncomputable def stopPathProcess {Ω : Type*} {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
     (hcont : ∀ ω, Continuous fun t => B t ω) (σ : Ω → ℝ≥0) (ω : Ω) : BrownianPath d :=
   ⟨fun t => B (min t (σ ω)) ω, (hcont ω).comp (continuous_id.min continuous_const)⟩
 
@@ -83,7 +83,7 @@ variable {Ω : Type*}
 the path restarted at `σ`. -/
 theorem pathMap_eq_pastePath (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
     (hcont : ∀ ω, Continuous fun t => B t ω) (σ : Ω → ℝ≥0) (ω : Ω) :
-    pathMap B hcont ω = pastePath (σ ω) (stopPath B hcont σ ω) (restartPath B hcont σ ω) := by
+    pathMap B hcont ω = pastePath (σ ω) (stopPathProcess B hcont σ ω) (restartPath B hcont σ ω) := by
   ext t : 1
   change B t ω = B (min (min t (σ ω)) (σ ω)) ω +
     ((B (σ ω + (t - σ ω)) ω - B (σ ω) ω) - (B (σ ω + 0) ω - B (σ ω) ω))
@@ -97,13 +97,13 @@ variable [MeasurableSpace Ω]
 /-- **The stopped path is settled by the past.** For a stopping time `σ` of the natural filtration
 of a motion with continuous paths, the path stopped at `σ` is measurable for the σ-algebra of the
 past at `σ`. -/
-theorem measurable_stopPath {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
+theorem measurable_stopPathProcess {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
     (hm : ∀ t, StronglyMeasurable (B t)) (hcont : ∀ ω, Continuous fun t => B t ω)
     {σ : Ω → ℝ≥0} (hσ : IsStoppingTime (natFiltration B hm) fun ω => (σ ω : ℝ≥0∞)) :
-    Measurable[hσ.measurableSpace] (stopPath B hcont σ) := by
+    Measurable[hσ.measurableSpace] (stopPathProcess B hcont σ) := by
   have hprog : IsStronglyProgressive (natFiltration B hm) B :=
     (stronglyAdapted_natFiltration B hm).isStronglyProgressive_of_continuous hcont
-  have heval : ∀ s : ℝ≥0, Measurable[hσ.measurableSpace] fun ω => stopPath B hcont σ ω s := by
+  have heval : ∀ s : ℝ≥0, Measurable[hσ.measurableSpace] fun ω => stopPathProcess B hcont σ ω s := by
     intro s
     have hπ : IsStoppingTime (natFiltration B hm) fun ω => min (σ ω : ℝ≥0∞) (s : ℝ≥0∞) :=
       hσ.min_const s
@@ -111,7 +111,7 @@ theorem measurable_stopPath {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
         fun ω => B (min (σ ω : ℝ≥0∞) (s : ℝ≥0∞)).untopA ω :=
       measurable_stoppedValue hprog hπ
     have h3 := h2.mono (hπ.measurableSpace_mono hσ fun ω => min_le_left _ _) le_rfl
-    have heq : (fun ω => stopPath B hcont σ ω s)
+    have heq : (fun ω => stopPathProcess B hcont σ ω s)
         = fun ω => B (min (σ ω : ℝ≥0∞) (s : ℝ≥0∞)).untopA ω := by
       funext ω
       change B (min s (σ ω)) ω = _

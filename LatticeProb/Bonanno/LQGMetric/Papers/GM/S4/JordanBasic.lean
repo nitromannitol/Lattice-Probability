@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.JordanBasic at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.JordanBasic at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
 import Mathlib.Analysis.Normed.Module.Connected
@@ -83,7 +83,7 @@ variable {D z s}
 
 /-- A point of `X := cl 𝓑_s` outside `X` whose component of `ℂ ∖ X` is bounded has an open
 neighbourhood (that component) inside `𝓑^•_s`. -/
-theorem jb_cc_subset (x : ℂ) (hx : x ∉ closure (ballM D z s))
+theorem jb_cc_subset (x : ℂ) (_hx : x ∉ closure (ballM D z s))
     (hb : Bornology.IsBounded (connectedComponentIn (closure (ballM D z s))ᶜ x)) :
     connectedComponentIn (closure (ballM D z s))ᶜ x ⊆ filledBall D z s := by
   intro y hy

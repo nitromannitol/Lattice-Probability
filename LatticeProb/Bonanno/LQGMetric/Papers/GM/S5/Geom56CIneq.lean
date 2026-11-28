@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom56CIneq at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom56CIneq at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom56CPaths
 
 /-!
@@ -49,7 +49,7 @@ lemma depth_sq {z u c e w : ℂ} (he : ‖e‖ = 1) :
 /-- the real inequality behind `depth_in`, `depth_in'` -/
 lemma depth_real {R s x y τ δ k τ₀ : ℝ} (hs : 0 < s) (hxy : x ^ 2 + y ^ 2 = R ^ 2) (hR : 0 ≤ R)
     (hx : 7 / 10 * R ≤ x) (hτ1 : τ₀ * s ≤ τ) (hτ2 : τ ≤ 100 * s) (hδ : |δ| ≤ 3 * s)
-    (hk : 0 ≤ k) (hkR : k * s ≤ R) (hτ₀ : 0 ≤ τ₀)
+    (_hk : 0 ≤ k) (_hkR : k * s ≤ R) (hτ₀ : 0 ≤ τ₀)
     (hmain : 2 * k * R * s + 10009 * s ^ 2 ≤ 2 * (7 / 10 * τ₀ - 3) * R * s + k ^ 2 * s ^ 2) :
     (x - τ) ^ 2 + (y - δ) ^ 2 ≤ (R - k * s) ^ 2 := by
   have hτ0 : 0 ≤ τ := le_trans (mul_nonneg hτ₀ hs.le) hτ1
