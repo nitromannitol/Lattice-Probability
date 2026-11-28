@@ -9,6 +9,7 @@ that identify such an infimum (attained at a witness natural, or `⊤` when
 there is none) and the arithmetic for combining a finite such time with a
 natural constant.  Paper-independent: none of the five statements below
 mentions a graph, a lattice, or a sandpile.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib
 
@@ -31,7 +32,7 @@ theorem sInf_coe_top {P : ℕ → Prop} (h : ¬ ∃ n : ℕ, P n) :
     sInf {t : ℕ∞ | ∃ m : ℕ, t = (m : ℕ∞) ∧ P m} = ⊤ := by
   have hempty : {t : ℕ∞ | ∃ m : ℕ, t = (m : ℕ∞) ∧ P m} = ∅ := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_exists, not_and]
     rintro m rfl hm
     exact h ⟨m, hm⟩
   rw [hempty, sInf_empty]

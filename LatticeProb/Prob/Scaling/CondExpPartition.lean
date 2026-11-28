@@ -10,6 +10,7 @@ conditional expectation of the whole sub-σ-algebra, for instance a martingale i
 range of summation is itself random but determined by the smaller σ-algebra.
 
 Moved from Parking-Sharpness.
+Later edits: haveI is replaced by have.
 -/
 import Mathlib
 
@@ -36,7 +37,7 @@ theorem condExp_of_countable_partition [IsProbabilityMeasure μ] (hm : m ≤ m�
         ∫ ω, S.indicator Φ ω ∂μ = ∫ ω, S.indicator g ω ∂μ) :
     μ[Φ | m] =ᵐ[μ] g := by
   classical
-  haveI : IsFiniteMeasure (μ.trim hm) := isFiniteMeasure_trim hm
+  have : IsFiniteMeasure (μ.trim hm) := isFiniteMeasure_trim hm
   refine (MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq hm hΦ
     (fun S _ _ => hgint.integrableOn) ?_ hgmeas.aestronglyMeasurable).symm
   intro S hS _

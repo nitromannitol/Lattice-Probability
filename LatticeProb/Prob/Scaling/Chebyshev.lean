@@ -7,6 +7,7 @@ The proof applies `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` at the squar
 converts the tail event `{a < |f|}` to `{a² ≤ f²}`; the whole argument uses Mathlib only.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib
 
@@ -25,7 +26,7 @@ theorem measure_gt_le_integral_sq_div_sq {Ω : Type} [MeasurableSpace Ω] (μ : 
   have hM := mul_meas_ge_le_integral_of_nonneg (ae_of_all μ fun ω => sq_nonneg (f ω)) hint (a ^ 2)
   have hsub : (μ {ω | a < |f ω|}) ≤ (μ {ω | a ^ 2 ≤ (f ω) ^ 2}) :=
     measure_mono fun ω hω => by
-      simp only [Set.mem_setOf_eq] at hω ⊢
+      simp only [Set.mem_ofPred_eq] at hω ⊢
       nlinarith [sq_abs (f ω)]
   have hfin : (μ {ω | a ^ 2 ≤ (f ω) ^ 2}) ≠ ⊤ := measure_ne_top _ _
   have hle : (μ {ω | a < |f ω|}).toReal ≤ (μ {ω | a ^ 2 ≤ (f ω) ^ 2}).toReal :=

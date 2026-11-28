@@ -201,7 +201,7 @@ theorem exists_sandpile_scale_bound (d N0 : ℕ) (A B E : ℝ) (hd : 2 ≤ d)
         = D * (n : ℝ) ^ 2 * B * ((Real.log P * (Real.log 2)⁻¹ + 1) * Real.log ((n : ℝ) + 1))
           + (2 * 2 - 2) * E * P ^ 2 * (Real.log 2)⁻¹ * ((n : ℝ) ^ 2 * Real.log ((n : ℝ) + 1)) := by
       ring
-    simp only [if_pos hd2, hdR, Real.rpow_eq_pow, Real.rpow_two]
+    simp only [ite_eq_left hd2, hdR, Real.rpow_eq_pow, Real.rpow_two]
     linarith [hT1a, hT1b, hT2, hT3, hC]
   · -- `d ≥ 3`: the polynomial rate
     have hCpos : 0 < D * B + (2 * (d : ℝ) - 2) * E * P ^ 2 := by
@@ -229,7 +229,7 @@ theorem exists_sandpile_scale_bound (d N0 : ℕ) (A B E : ℝ) (hd : 2 ≤ d)
     have hC : (D * B + (2 * (d : ℝ) - 2) * E * P ^ 2) * (n : ℝ) ^ d
         = D * (n : ℝ) ^ d * B + (2 * (d : ℝ) - 2) * E * (P ^ 2 * (n : ℝ) ^ d) := by
       ring
-    simp only [if_neg hd2, mul_one, Real.rpow_eq_pow, Real.rpow_natCast, Real.rpow_two]
+    simp only [ite_eq_right hd2, mul_one, Real.rpow_eq_pow, Real.rpow_natCast, Real.rpow_two]
     linarith [hT1, hT2, hC]
 
 end LatticeProb
