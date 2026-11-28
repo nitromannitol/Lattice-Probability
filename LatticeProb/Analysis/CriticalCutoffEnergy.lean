@@ -1,5 +1,5 @@
-import LatticeProb.Euclidean.Summability
-import LatticeProb.Euclidean.Estimates
+import LatticeProb.Lattice.Euclidean.Summability
+import LatticeProb.Lattice.Euclidean.Estimates
 
 /-!
 # Critical lattice cutoff energy

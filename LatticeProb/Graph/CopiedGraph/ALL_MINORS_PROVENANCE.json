@@ -29,7 +29,7 @@
   ],
   "modules": [
     {
-      "path": "LatticeProb/Data/Finset/SuccAbove.lean",
+      "path": "LatticeProb/Combinatorics/Finset/SuccAbove.lean",
       "sha256": "77339bfd326627e4f20e96a94678b4406e1d6cf53ec18459c91188209563d8b2"
     },
     {

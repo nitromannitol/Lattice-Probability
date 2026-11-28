@@ -9,7 +9,7 @@ and with `LatticeProb.box`, the sup-norm box already in `LatticeProb.Site`
 under a different name, as `LatticeProb.box d n`; this file uses the shared
 name).
 -/
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb
 

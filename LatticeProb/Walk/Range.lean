@@ -18,7 +18,7 @@ visiting it times the number of returns; summing over `z` makes the left side
 import LatticeProb.Walk.HitProb
 import LatticeProb.Prob.CountableMeasurable
 import LatticeProb.Walk.SRWDiag
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

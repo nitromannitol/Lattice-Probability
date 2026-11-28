@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DyadicSystemSquares
-import LatticeProb.Euclidean.CappedSquare
+import LatticeProb.Lattice.Euclidean.CappedSquare
 
 /-!
 # The largest square of bounded mass in a dyadic system of the plane

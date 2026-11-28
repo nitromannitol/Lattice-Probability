@@ -6,7 +6,7 @@ hole" (`parking.tex:1820-1823`) is the induction that combines the one-step
 identity `particleOdometer_succ` with the fact that no site carries an active
 particle and an unfilled hole.
 -/
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 
 noncomputable section
 

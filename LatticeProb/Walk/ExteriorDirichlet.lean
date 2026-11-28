@@ -16,7 +16,7 @@ import LatticeProb.Walk.HitProb
 import LatticeProb.Walk.SRWSup
 import LatticeProb.Network.MaximumPrinciple
 import LatticeProb.Graph.Zd
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

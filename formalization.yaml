@@ -249,13 +249,13 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.potentialKernelAsymptotics_holds"
-      file: "LatticeProb/External/PotentialKernelAsymptoticsProved.lean"
+      file: "LatticeProb/Walk/PotentialKernelAsymptoticsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyMeesterRedigLeastAction_holds"
-      file: "LatticeProb/External/FeyMeesterRedigLeastActionProved.lean"
+      file: "LatticeProb/Sandpile/FeyMeesterRedigLeastActionProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -267,7 +267,7 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.carneVaropoulos_holds"
-      file: "LatticeProb/External/CarneVaropoulosProved.lean"
+      file: "LatticeProb/Graph/CarneVaropoulosProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -279,13 +279,13 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.greenNorms_holds"
-      file: "LatticeProb/External/GreenNormsProved.lean"
+      file: "LatticeProb/Walk/GreenNormsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.ballGreenBounds_holds"
-      file: "LatticeProb/External/BallGreenBoundsProved.lean"
+      file: "LatticeProb/Walk/BallGreenBoundsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -401,7 +401,7 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Tsirelson-Ibragimov-Sudakov tail bound in the l2-Lipschitz form follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussianLogSobolev_holds"
-      file: "LatticeProb/External/GaussianLogSobolevProved.lean"
+      file: "LatticeProb/Prob/GaussianLogSobolevProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -425,19 +425,19 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
-      file: "LatticeProb/External/FeyDenBoerRedigCubicalClusterProved.lean"
+      file: "LatticeProb/Sandpile/FeyDenBoerRedigCubicalClusterProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyLevinePeresRadius_holds"
-      file: "LatticeProb/External/FeyLevinePeresRadiusProved.lean"
+      file: "LatticeProb/Sandpile/FeyLevinePeresRadiusProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.levinePeresShellBound_holds"
-      file: "LatticeProb/External/LevinePeresShellProved.lean"
+      file: "LatticeProb/Sandpile/LevinePeresShellProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""

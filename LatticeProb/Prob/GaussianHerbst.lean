@@ -10,7 +10,7 @@ standard Gaussians: it is one application of
 -/
 
 import LatticeProb.Prob.GaussianConcentration
-import LatticeProb.External.GaussianLogSobolev
+import LatticeProb.Prob.GaussianLogSobolev
 
 noncomputable section
 open MeasureTheory ProbabilityTheory

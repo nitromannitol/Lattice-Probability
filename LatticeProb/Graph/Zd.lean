@@ -6,7 +6,7 @@ degree `2d`, and the averaging operator is `LatticeProb.walkOp`.
 -/
 import LatticeProb.Graph.HeatBasic
 import LatticeProb.Graph.Green
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb.Graph.Zd
 

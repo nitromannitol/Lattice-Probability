@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DyadicCappedSquare
-import LatticeProb.Euclidean.CellMass
+import LatticeProb.Lattice.Euclidean.CellMass
 
 /-!
 # Covariance of the capped squares of the dyadic system under similarities

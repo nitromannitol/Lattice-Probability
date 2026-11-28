@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.ParentBlockDyadicCover
+import LatticeProb.Lattice.Euclidean.ParentBlockDyadicCover
 import LatticeProb.Prob.ParentBlockSelector
 
 /-!

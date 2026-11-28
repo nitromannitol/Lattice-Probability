@@ -1,6 +1,6 @@
 import LatticeProb.LQG.AnnulusEnergyBoundGMS
 import LatticeProb.Analysis.GridAnnulusCountRpow
-import LatticeProb.Probability.PolyHighProbUnionFamily
+import LatticeProb.Prob.PolyHighProbUnionFamily
 
 /-!
 # The energy bound for the logarithmic annulus function on every annulus of a polynomial grid

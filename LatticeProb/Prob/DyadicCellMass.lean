@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DyadicCappedSquare
-import LatticeProb.Euclidean.CellMass
+import LatticeProb.Lattice.Euclidean.CellMass
 
 /-!
 # The cell mass along the dyadic squares containing a point

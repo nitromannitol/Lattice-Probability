@@ -2,7 +2,7 @@ import LatticeProb.Analysis.Sobolev.RellichJetNets
 import LatticeProb.Analysis.Sobolev.RellichConvolutionJets
 import LatticeProb.Analysis.Sobolev.RellichMollificationClosed
 import LatticeProb.Analysis.Sobolev.Additivity
-import LatticeProb.External.RellichKondrachovNegSobolev
+import LatticeProb.Analysis.Sobolev.RellichKondrachovNegSobolev
 
 /-! # Rellich finite nets with genuine test-function centres
 

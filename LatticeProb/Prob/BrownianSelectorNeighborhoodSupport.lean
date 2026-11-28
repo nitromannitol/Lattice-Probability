@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorCommonNeighborhood
-import LatticeProb.Euclidean.ParentBlockExitGeometry
+import LatticeProb.Lattice.Euclidean.ParentBlockExitGeometry
 import LatticeProb.Bonanno.BouRabeeGwynne.HarmonicNearClosureBrownianExit
 
 /-! # Supported endpoints and common neighborhoods -/

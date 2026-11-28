@@ -1,6 +1,6 @@
 import LatticeProb.Prob.Kingman
 import LatticeProb.Prob.AkcogluKrengel
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedSimpArgs false

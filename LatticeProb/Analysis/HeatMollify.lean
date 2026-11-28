@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.WhiteNoise
+import LatticeProb.Prob.WhiteNoise
 
 /-!
 # Space-time mollification of weak solutions of the heat equation

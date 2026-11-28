@@ -1,4 +1,4 @@
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 import LatticeProb.Network.KilledGreen
 import LatticeProb.Graph.Zd
 import LatticeProb.Network.MaximumPrinciple

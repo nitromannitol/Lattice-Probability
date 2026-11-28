@@ -39,7 +39,7 @@ The exact missing Mathlib declaration is therefore the one-dimensional
 gradient-form Gaussian log-Sobolev inequality (Gross/Bakry–Émery), from which
 `GaussianLogSobolevOne` follows by `|∇ log h| ≤ C`.
 -/
-import LatticeProb.External.GaussianLogSobolev
+import LatticeProb.Prob.GaussianLogSobolev
 import LatticeProb.Prob.HerbstFromLSI
 
 noncomputable section

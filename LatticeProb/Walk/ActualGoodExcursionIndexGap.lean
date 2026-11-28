@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.GoodExcursionIndexGap
+import LatticeProb.Lattice.Euclidean.GoodExcursionIndexGap
 import LatticeProb.Walk.ActualSkeletonAbsorption
 
 /-! # Terminal indices of actual matched excursion skeletons -/

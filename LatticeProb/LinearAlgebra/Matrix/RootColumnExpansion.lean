@@ -2,7 +2,7 @@
 Determinant expansion along increasingly ordered final unit columns.
 -/
 
-import LatticeProb.Data.Finset.SuccAbove
+import LatticeProb.Combinatorics.Finset.SuccAbove
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 

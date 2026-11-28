@@ -1,7 +1,7 @@
 import LatticeProb.Walk.PhysicalInitialParentCollar
 import LatticeProb.Walk.PhysicalSelectedParentCollar
 import LatticeProb.Walk.CellWalkAbsorbedClock
-import LatticeProb.Euclidean.ParentBlockPlateauCollars
+import LatticeProb.Lattice.Euclidean.ParentBlockPlateauCollars
 
 /-! # Parent-block collars for absorbed physical walk clocks -/
 

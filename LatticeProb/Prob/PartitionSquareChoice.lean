@@ -1,5 +1,5 @@
 import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Square choices for endpoint partitions -/
 

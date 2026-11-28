@@ -20,7 +20,7 @@ compact set whose derivatives up to order `m` are bounded by `1` has
 No hypothesis of the paper is assumed here; the two results are unconditional.
 -/
 import LatticeProb.Analysis.Sobolev.Weight
-import LatticeProb.External.RellichKondrachovNegSobolev
+import LatticeProb.Analysis.Sobolev.RellichKondrachovNegSobolev
 
 open MeasureTheory
 open scoped ENNReal FourierTransform Topology Filter

@@ -1,4 +1,4 @@
-import LatticeProb.WhiteNoise
+import LatticeProb.Prob.WhiteNoise
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv

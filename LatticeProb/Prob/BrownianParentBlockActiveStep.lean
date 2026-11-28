@@ -1,6 +1,6 @@
 import LatticeProb.Prob.BrownianActiveClockExit
 import LatticeProb.Prob.BrownianActiveClockInterval
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-!
 # Parent-block geometry of active exit-clock steps

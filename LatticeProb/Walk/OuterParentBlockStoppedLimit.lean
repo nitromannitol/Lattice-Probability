@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 import LatticeProb.Walk.FixedBufferStoppedBallLimit
 
 /-! # Stopped path limits with an outer parent-block endpoint -/

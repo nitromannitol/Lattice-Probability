@@ -19,7 +19,7 @@ a Fekete-type lemma on this bound gives the limit.
 
 -/
 import LatticeProb.Prob.Kingman
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 open MeasureTheory Filter Topology
 

@@ -11,7 +11,7 @@ component lies in the unbounded component, which contains the exterior of a
 large disk; so the two-point form of Janiszewski's theorem applied to `p` and a
 far point gives the statement at a point.
 -/
-import LatticeProb.External.PolygonalTopology
+import LatticeProb.Topology.PolygonalTopology
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoJaniszewski
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoSep
 

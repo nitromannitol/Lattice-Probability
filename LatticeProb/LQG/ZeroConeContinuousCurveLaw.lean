@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ZeroConeActualMarkedLaw
-import LatticeProb.Probability.MapRestrictSubtype
+import LatticeProb.Prob.MapRestrictSubtype
 
 /-! # Scaling law of the zero-cone field and continuous curve -/
 

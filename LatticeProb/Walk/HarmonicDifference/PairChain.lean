@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 import LatticeProb.Graph.Boundary
 
 /-!

@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.Shell
+import LatticeProb.Lattice.Euclidean.Shell
 import LatticeProb.Analysis.IntegratedCutoffEnergy
 
 /-!

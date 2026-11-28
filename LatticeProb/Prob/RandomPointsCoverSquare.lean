@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Euclidean.ParentBlock
+import LatticeProb.Lattice.Euclidean.ParentBlock
 
 /-!
 # Independent uniform points cover a square at a fixed relative scale

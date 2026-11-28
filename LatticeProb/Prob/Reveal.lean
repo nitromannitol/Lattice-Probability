@@ -16,8 +16,8 @@ its mean is the product of the one-site means.  It supplies the exponential
 moment of a finite sum of counts.
 -/
 import LatticeProb.Prob.Splice
-import LatticeProb.Site
-import LatticeProb.IID
+import LatticeProb.Lattice.Site
+import LatticeProb.Prob.IID
 import LatticeProb.Prob.CountableMeasurable
 
 open MeasureTheory

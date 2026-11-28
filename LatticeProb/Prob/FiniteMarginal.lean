@@ -8,7 +8,7 @@ independent family along a finite injective family of indices gives exactly the
 finite product of the corresponding laws.  Nothing here needs the index type to
 be the lattice.
 -/
-import LatticeProb.IID
+import LatticeProb.Prob.IID
 
 noncomputable section
 

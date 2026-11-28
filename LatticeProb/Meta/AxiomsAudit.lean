@@ -142,7 +142,7 @@ import LatticeProb.Prob.BrownianIncrementMoments
 import LatticeProb.Prob.BrownianWeakMarkovPath
 import LatticeProb.Prob.BrownianFiniteStopping
 import LatticeProb.Prob.BrownianHessianTaylor
-import LatticeProb.External.FeyDenBoerRedigCubicalClusterProved
+import LatticeProb.Sandpile.FeyDenBoerRedigCubicalClusterProved
 import LatticeProb.Analysis.Elliptic.SupEstimateProved
 import LatticeProb.Analysis.Elliptic.HolderExtensionProved
 import LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved

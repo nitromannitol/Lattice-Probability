@@ -1,5 +1,5 @@
-import LatticeProb.Euclidean.ParentBlockChainConfinement
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockChainConfinement
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 import LatticeProb.Prob.BrownianChainInBall
 
 /-!

@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ActualGoodExcursionIndexGap
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Terminal indices for actual parent-block excursions -/
 
