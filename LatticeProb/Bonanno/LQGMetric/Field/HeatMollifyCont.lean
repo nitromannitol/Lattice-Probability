@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyCont at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatMollifyCont at commit 31e7483; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.LQGMetric.Statement.Field
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -93,7 +93,7 @@ lemma ofCont_apply_heat (f : C(ℂ, ℝ)) (φ : TestC) : ofCont f φ = ∫ w, φ
   rfl
 
 /-- The truncated pairings converge to the convolution whenever `p_s(z,·) f` is integrable. -/
-lemma tendsto_ofCont_heatTrunc (f : C(ℂ, ℝ)) (s : ℝ) (hs : 0 < s) (z : ℂ)
+lemma tendsto_ofCont_heatTrunc (f : C(ℂ, ℝ)) (s : ℝ) (_hs : 0 < s) (z : ℂ)
     (hf : Integrable (fun w => heatKernel s z w * f w)) :
     Tendsto (fun n : ℕ => ofCont f (heatTrunc s z n)) atTop
       (𝓝 (∫ w, heatKernel s z w * f w)) := by

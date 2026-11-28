@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.TwoRadius at commit 31e7483; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
+   source module QuantumZipper.Proofs.LQG.TwoRadius at commit 31e7483; only the module paths of local imports are changed, unused binder names are renamed and unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.TwoRadiusTilt
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Moments.Variance
@@ -154,7 +154,7 @@ lemma integral_trlG_sq_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHyp P S δ K W L
 
 omit [IsProbabilityMeasure P] in
 /-- Decorrelation of the good part beyond distance `δ`. -/
-lemma integral_trlG_mul_eq_zero (hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
+lemma integral_trlG_mul_eq_zero (_hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
     {t u : ℝ} (ht : t ∈ S) (hu : u ∈ S) (htu : δ ≤ |t - u|) :
     ∫ ω, trlG γ α f L w U Δ t ω * trlG γ α f L w U Δ u ω ∂P = 0 := by
   let g : ℝ × ℝ × ℝ → ℝ := fun q =>
@@ -235,7 +235,7 @@ lemma memLp_trlG (hγ : 0 ≤ γ) (hf : Measurable f) (h : TRLHyp P S δ K W L v
     _ = _ := by ring
 
 omit [IsProbabilityMeasure P] in
-lemma integrable_trlB (hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
+lemma integrable_trlB (_hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
     {t : ℝ} (ht : t ∈ S) : Integrable (trlB γ α f L w U Δ t) P := by
   have hind : IndepFun (badA γ α (L t) ∘ U t) (tiltY γ (w t) ∘ Δ t) P :=
     (h.indep t ht).symm.comp (measurable_badA γ α (L t)) (measurable_tiltY γ (w t))

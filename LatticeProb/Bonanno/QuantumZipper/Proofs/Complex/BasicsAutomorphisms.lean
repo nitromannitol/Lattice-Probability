@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.BasicsAutomorphisms at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.BasicsAutomorphisms at commit 31e7483; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsCayley
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
 import Mathlib.Analysis.Complex.Schwarz
@@ -124,7 +124,7 @@ theorem exists_realMobius_of_bijOn_H {f : ℂ → ℂ} (hf : DifferentiableOn �
   set T : ℂ → ℂ := fun w => ((q⁻¹ : ℝ) : ℂ) * w + ((-p / q : ℝ) : ℂ) with hT
   have hTbij : BijOn T H H := bijOn_affine_H (inv_pos.2 hq0)
   have hTI : T (f I) = I := by
-    apply Complex.ext <;> simp [hT, ← hp, ← hq] <;> field_simp <;> ring
+    apply Complex.ext <;> simp [hT, ← hp, ← hq] <;> field_simp; ring
   set φ : ℂ → ℂ := cayley ∘ T ∘ f ∘ cayleyInv with hφ
   have hB1 : ∀ w ∈ ball (0 : ℂ) 1, w ≠ 1 := by
     intro w hw h; subst h; simp at hw
