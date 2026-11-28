@@ -436,6 +436,7 @@ theorem measurable_pathExp (F : (ℕ → V) → ℝ) : Measurable (pathExp G F) 
   Measurable.of_discrete
 
 omit [DecidableEq V] in
+omit [MeasurableSingletonClass V] [Countable V] in
 theorem norm_pathExp_le {F : (ℕ → V) → ℝ} {CF : ℝ} (hFb : ∀ X, ‖F X‖ ≤ CF) (y : V) :
     ‖pathExp G F y‖ ≤ CF := by
   have := norm_integral_le_of_norm_le_const (μ := walkLaw G y) (C := CF)

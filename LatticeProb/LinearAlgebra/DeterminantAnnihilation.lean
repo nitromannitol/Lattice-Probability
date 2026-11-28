@@ -62,8 +62,8 @@ theorem finsetContract_determinantCoeff_eq_zero {n k : ℕ} (u : Fin n → ℝ)
         u i * (M.updateRow 0 (V i)).det := by
       rw [hrow]
       by_cases hi : i ∈ S
-      · rw [if_pos hi, det_cons_rows_zero_of_mem V S hS i hi, mul_zero]
-      · rw [if_neg hi, det_cons_rows_eq_insertionSign V S hS i hi]
+      · rw [ite_eq_left hi, det_cons_rows_zero_of_mem V S hS i hi, mul_zero]
+      · rw [ite_eq_right hi, det_cons_rows_eq_insertionSign V S hS i hi]
         rw [mul_assoc, mul_left_comm]
     rw [finsetContract]
     simp only [hcoeff]

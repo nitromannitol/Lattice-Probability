@@ -41,7 +41,7 @@ theorem weighted_exp_conc_mgf (θ₀ K₀ : ℝ) (hθ₀ : 0 < θ₀) :
                 C * lam ^ 2 * lTwoNorm ℓ ^ 2 := by
   refine ⟨θ₀ / 2, 16 / θ₀ ^ 2 * max K₀ 1, by linarith, by positivity, ?_⟩
   intro N ν hprob hmean hexp hK ℓ hℓ hne lam hlam
-  haveI := hprob
+  have := hprob
   have hid : Integrable id ν := integrable_id_of_exp_moment ν θ₀ hθ₀ hexp
   have hK' : ∫ z, Real.exp (θ₀ * |z|) ∂ν ≤ max K₀ 1 := le_trans hK (le_max_left _ _)
   have hSG : SubGaussianOn id (16 / θ₀ ^ 2 * max K₀ 1) (θ₀ / 2) ν :=
@@ -124,7 +124,7 @@ theorem weighted_exp_conc_exp (θ₀ K₀ : ℝ) (hθ₀ : 0 < θ₀) :
                 Real.exp (4 * (Real.exp K₀ * K₀) / (θ₀ - |lam| * lInfNorm ℓ) ^ 2 * lam ^ 2 *
                   lTwoNorm ℓ ^ 2) := by
   intro N ν hprob hexp hK F hFm ℓ hℓ hne hLip lam hlam
-  haveI := hprob
+  have := hprob
   have hL0 : 0 < lInfNorm ℓ := lInfNorm_pos ℓ hℓ hne
   have hnn : 0 ≤ |lam| * lInfNorm ℓ := mul_nonneg (abs_nonneg lam) hL0.le
   have hδ : 0 < θ₀ - |lam| * lInfNorm ℓ := by linarith
@@ -174,7 +174,7 @@ theorem weighted_exp_conc_tail (θ₀ K₀ : ℝ) (hθ₀ : 0 < θ₀) :
   refine ⟨min (1 / (4 * C₀)) (θ₀ / 4), 2, lt_min (by positivity) (by positivity),
     by norm_num, ?_⟩
   intro N ν hprob hexp hK' F hFm ℓ hℓ hne hLip r hr
-  haveI := hprob
+  have := hprob
   have hKle : ∫ z, Real.exp (θ₀ * |z|) ∂ν ≤ K := le_trans hK' (le_max_left _ _)
   have hL0 : 0 < lInfNorm ℓ := lInfNorm_pos ℓ hℓ hne
   have hL2 : 0 < lTwoNorm ℓ := lTwoNorm_pos ℓ hℓ hne
