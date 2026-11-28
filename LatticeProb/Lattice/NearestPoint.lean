@@ -8,6 +8,7 @@ and with `LatticeProb.box`, the sup-norm box already in `LatticeProb.Site`
 (the source repo's own `cent d n = {x | ∀ i, |x i| ≤ n}` is the same set,
 under a different name, as `LatticeProb.box d n`; this file uses the shared
 name).
+Later edits: deprecated lemma names are replaced.
 -/
 import LatticeProb.Site
 
@@ -71,7 +72,7 @@ lies in the box `LatticeProb.box d (n * (C + 1) + 1)`. -/
 theorem nearestSite_smul_mem_box (y : Fin d → ℝ) (C n : ℕ)
     (h : ∀ i, |y i| ≤ (C : ℝ)) :
     nearestSite ((n : ℝ) • y) ∈ box d (n * (C + 1) + 1) := by
-  simp only [box, Set.mem_setOf_eq]
+  simp only [box, Set.mem_ofPred_eq]
   intro i
   have hm : ∀ j, |((n : ℝ) • y) j| ≤ (((n : ℤ) * (C + 1) : ℤ) : ℝ) := by
     intro j

@@ -39,7 +39,7 @@ def orthantSet {m : ℕ} (h : Fin m → ℝ) : Set (Fin m → ℝ) := {y | ∀ j
 
 /-- The orthant is measurable. -/
 theorem measurableSet_orthant {m : ℕ} (h : Fin m → ℝ) : MeasurableSet (orthantSet h) := by
-  simp only [orthantSet, Set.setOf_forall]
+  simp only [orthantSet, Set.ofPred_forall]
   exact MeasurableSet.iInter fun j => measurableSet_le (measurable_pi_apply j) measurable_const
 
 /-- **The orthant mass** of `μ` at threshold `h`. -/

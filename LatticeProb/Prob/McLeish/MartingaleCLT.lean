@@ -59,7 +59,7 @@ theorem tendsto_measure_exists_abs_gt (P : Measure Ω) (X : ℕ → ℕ → Ω �
     (fun _ => zero_le) fun n => measure_mono ?_
   rintro ω ⟨k, hk, hlt⟩
   have hle := Finset.le_sup' (fun k => |X n k ω|) (Finset.mem_range.2 hk)
-  simp only [Set.mem_setOf_eq, Real.dist_eq, sub_zero]
+  simp only [Set.mem_ofPred_eq, Real.dist_eq, sub_zero]
   exact hlt.le.trans (hle.trans (le_abs_self _))
 
 /-- If the squared sums of a row converge in probability to `σsq` and `c = σsq + 1`, then the
@@ -76,7 +76,7 @@ theorem tendsto_measure_sum_ne_trunc (P : Measure Ω) (X : ℕ → ℕ → Ω �
       ∑ k ∈ Finset.range (t n), trunc (X n) c k ω} ⊆
       {ω | 1 ≤ dist (∑ k ∈ Finset.range (t n), X n k ω ^ 2) σsq} := by
     intro n ω hω
-    simp only [Set.mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     by_contra hcon
     apply hω
     have hlt : dist (∑ k ∈ Finset.range (t n), X n k ω ^ 2) σsq < 1 := not_le.mp hcon

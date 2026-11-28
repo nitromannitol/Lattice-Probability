@@ -40,9 +40,9 @@ private theorem forall_apply_ext_true_imp_of_le {S : Type} (F : Finset S) (ω ω
   have hle : ∀ t, ω t ≤ ω' t := (Pi.le_def.mp h)
   rw [ext] at hs ⊢
   by_cases hF : s ∈ F
-  · rw [dif_pos hF] at hs ⊢
+  · rw [dite_eq_left hF] at hs ⊢
     exact (Bool.le_iff_imp.mp (hle ⟨s, hF⟩)) hs
-  · rw [dif_neg hF] at hs
+  · rw [dite_eq_right hF] at hs
     exact absurd hs (by simp)
 
 
@@ -53,7 +53,7 @@ private theorem mem_cylinder_iff_ext_restrict_mem {S : Type} (F G : Finset S) (h
     (ω : S → Bool) : ω ∈ cylinder G T ↔ ext F (F.restrict ω) ∈ cylinder G T := by
   have h : G.restrict (ext F (F.restrict ω)) = G.restrict ω := funext fun i => by
     simp only [StrassenAux.ext, Finset.restrict_def]
-    exact dif_pos (hGF i.2)
+    exact dite_eq_left (hGF i.2)
   simp only [cylinder, Set.mem_preimage, h]
 
 
@@ -118,9 +118,9 @@ theorem cplMeasure_compl_couplingSupport_eq_zero {S : Type} [Countable S] (F : F
       intro s hs
       simp only [ext] at hs ⊢
       by_cases hF : s ∈ F
-      · rw [dif_pos hF] at hs ⊢
+      · rw [dite_eq_left hF] at hs ⊢
         exact Bool.le_iff_imp.mp (Pi.le_def.mp hle ⟨s, hF⟩) hs
-      · rw [dif_neg hF] at hs
+      · rw [dite_eq_right hF] at hs
         exact absurd hs (by simp)
     simp [Set.mem_compl_iff, hmem]
 
@@ -139,8 +139,8 @@ theorem cplMeasure_prod_univ_eq_sum_div {S : Type} (F : Finset S) (D : ℕ)
   apply Finset.sum_congr rfl
   intro x _
   by_cases hx : ext F x ∈ A
-  · simp only [hx, if_true, ENNReal.div_eq_inv_mul, ← Finset.mul_sum, ← Nat.cast_sum]
-  · simp only [hx, if_false, Finset.sum_const_zero]
+  · simp only [hx, ite_true, ENNReal.div_eq_inv_mul, ← Finset.mul_sum, ← Nat.cast_sum]
+  · simp only [hx, ite_false, Finset.sum_const_zero]
 
 
 /-- The second marginal of `cplMeasure F D k` on a measurable set `A` is a sum of row sums of `k`

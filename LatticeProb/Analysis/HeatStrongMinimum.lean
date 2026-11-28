@@ -195,7 +195,7 @@ theorem heat_strong_minimum (d : ℕ) (U : Set (ℝ × (Fin d → ℝ))) (hU : I
     push Not at hneg
     obtain ⟨tm, ym⟩ := pm
     obtain ⟨⟨hst, hts₀⟩, hym⟩ := hpmD
-    simp only [mem_setOf_eq] at hym
+    simp only [mem_ofPred_eq] at hym
     have hpmU : (tm, ym) ∈ U := hDU ⟨⟨hst, hts₀⟩, hym⟩
     rcases eq_or_lt_of_le hym with hqeq | hqlt
     · -- lateral boundary: `w = 0`
@@ -335,7 +335,7 @@ theorem heat_strong_minimum (d : ℕ) (U : Set (ℝ × (Fin d → ℝ))) (hU : I
   have h2 : z (s₀, x₀) < 0 := by
     simp only [hz_def, hw_def, hv0, hq_x₀, sub_zero, zero_sub, neg_lt_zero]
     positivity
-  simp only [mem_setOf_eq] at h1
+  simp only [mem_ofPred_eq] at h1
   linarith
 
 end LatticeProb.WhiteNoise

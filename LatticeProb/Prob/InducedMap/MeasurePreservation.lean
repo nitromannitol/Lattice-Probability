@@ -22,7 +22,7 @@ theorem measure_inter_setOf_retTime_eq_zero {μ : Measure Ω} [IsFiniteMeasure �
     μ (A ∩ {x | retTime T A x = 0}) = 0 := by
   have h : A ∩ {x | retTime T A x = 0} = {x | x ∈ A ∧ ∀ m ≥ 1, T^[m] x ∉ A} :=
     Set.ext fun x => by
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨hxA, h0⟩
         exact ⟨hxA, fun m hm => (retTime_eq_zero_iff T A x).mp h0 m (by omega)⟩
@@ -49,7 +49,7 @@ private theorem inter_preimage_inducedMap_eq_union (T : Ω → Ω) {A B : Set Ω
   apply Set.ext
   intro x
   simp only [inducedMap, Set.mem_inter_iff, Set.mem_preimage, Set.mem_union, Set.mem_iUnion,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · rintro ⟨hxA, hxB⟩
     by_cases h0 : retTime T A x = 0
@@ -70,7 +70,7 @@ private theorem inter_preimage_inducedMap_eq_union (T : Ω → Ω) {A B : Set Ω
       exact hxB
     · obtain ⟨k, hAk⟩ := h
       obtain ⟨hxA, hk⟩ := hAk
-      simp only [retSet, Set.mem_setOf_eq] at hk
+      simp only [retSet, Set.mem_ofPred_eq] at hk
       have hBk : T^[k+1] x ∈ B := hk.1
       have hret : retTime T A x = k + 1 :=
         (retTime_eq_iff T A x (Nat.succ_pos k)).mpr ⟨hBA hBk, hk.2⟩
@@ -86,10 +86,10 @@ private theorem pairwise_disjoint_inter_retSet (T : Ω → Ω) {A B : Set Ω} (h
   intro k l hkl
   rcases lt_or_gt_of_ne hkl with h | h
   · exact Set.disjoint_left.2 fun x hx1 hx2 => by
-      simp only [Set.mem_inter_iff, retSet, Set.mem_setOf_eq] at hx1 hx2
+      simp only [Set.mem_inter_iff, retSet, Set.mem_ofPred_eq] at hx1 hx2
       exact hx2.2.2 (k + 1) (Nat.succ_pos k) (Nat.succ_lt_succ h) (hBA hx1.2.1)
   · exact Set.disjoint_left.2 fun x hx1 hx2 => by
-      simp only [Set.mem_inter_iff, retSet, Set.mem_setOf_eq] at hx1 hx2
+      simp only [Set.mem_inter_iff, retSet, Set.mem_ofPred_eq] at hx1 hx2
       exact hx1.2.2 (l + 1) (Nat.succ_pos l) (Nat.succ_lt_succ h) (hBA hx2.2.1)
 
 /-- `μ (A ∩ inducedMap T A ⁻¹' B) = μ B`: the null piece of `inter_preimage_inducedMap_eq_union`
