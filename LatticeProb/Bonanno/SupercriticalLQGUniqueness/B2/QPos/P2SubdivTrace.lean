@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Avoid
 
@@ -138,7 +138,7 @@ theorem sum_bdryCond_subdiv_interp (hM : 2 ≤ M) (g : Option V → ℝ) (hg : g
   have hne := Γ.tail_ne_head e
   rcases ht : Γ.tail e with _ | v <;> rcases hh : Γ.head e with _ | w
   · exact absurd (ht.trans hh.symm) hne
-  all_goals simp only [hg, reduceCtorEq, ite_true, ite_false, if_true, if_false]
+  all_goals simp only [hg, reduceCtorEq, ite_true, ite_false, ite_true, ite_false]
   all_goals field_simp
   all_goals ring
 

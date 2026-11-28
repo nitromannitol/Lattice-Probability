@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4LocalGreen at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4LocalGreen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4HeatKernel
 
  
@@ -82,13 +82,13 @@ theorem green_le_far (U : Finset (ℤ × ℤ)) (z1 R : ℤ) (hU : ∀ c ∈ U, |
         · have h1 := killIter_pt_le_freeP U T c b
           have h2 := freeP_mul_le T c b
           unfold ind
-          rw [if_pos hc, mul_one, le_div_iff₀ (by positivity)]
+          rw [ite_eq_left hc, mul_one, le_div_iff₀ (by positivity)]
           have : (killOp U)^[T] (pt U b) c * (T + 1) ≤ freeP T c b * (T + 1) := by
             gcongr
           linarith
         · rw [killIter_pt_of_not_mem U T b hc]
           unfold ind
-          rw [if_neg hc, mul_zero]
+          rw [ite_eq_right hc, mul_zero]
       have h1 := killIter_le_alive U (s + T) hbd a
       have h2 := alive_anti U (Nat.le_add_right s T) a
       have h3 : (0 : ℝ) ≤ 1 / (T + 1 : ℝ) := by positivity

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockRealTimeShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClockRealTimeShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaTransitionReversibility
 import LatticeProb.Bonanno.ReflectedWalk.TransitionUniqueness
 
@@ -171,7 +171,7 @@ theorem measure_cyl_inter_shiftedPath (h : IsReflectedWalk G rate hmin PF) (x : 
     hpast.prodMk hshift
   have hcyl : cyl PF J τ g = pastPath PF.X t ⁻¹' S ∩ E := by
     ext ω
-    simp only [cyl, S, E, mem_setOf_eq, mem_inter_iff, mem_preimage, pastPath]
+    simp only [cyl, S, E, mem_ofPred_eq, mem_inter_iff, mem_preimage, pastPath]
     exact ⟨fun hω => ⟨fun i hi _ => hω i hi, hω j hj⟩, fun hω i hi => hω.1 i hi (hle i hi)⟩
   have hM := congrArg
     (fun μ : Measure ((Set.Iic t → Option V) × Trajectory V) => μ (S ×ˢ B))
@@ -183,7 +183,7 @@ theorem measure_cyl_inter_shiftedPath (h : IsReflectedWalk G rate hmin PF) (x : 
       {ω | PF.X t ω = some (g j)} = cyl PF J τ g ∩ shiftedPath PF.X (τ j) ⁻¹' B := by
     rw [hcyl]
     ext ω
-    simp only [E, mem_inter_iff, mem_preimage, mem_prod, mem_setOf_eq]
+    simp only [E, mem_inter_iff, mem_preimage, mem_prod, mem_ofPred_eq]
     tauto
   have hpre' : pastPath PF.X t ⁻¹' S ∩ {ω | PF.X t ω = some (g j)} = cyl PF J τ g :=
     hcyl.symm
@@ -199,7 +199,7 @@ theorem measure_cyl_split_min (h : IsReflectedWalk G rate hmin PF) (z : V)
   have hset : cyl PF J τ g = cyl PF {j} τ g ∩
       shiftedPath PF.X (τ j) ⁻¹' trajCyl J (fun i => τ i - τ j) g := by
     ext ω
-    simp only [cyl, trajCyl, mem_inter_iff, mem_setOf_eq, mem_preimage, shiftedPath,
+    simp only [cyl, trajCyl, mem_inter_iff, mem_ofPred_eq, mem_preimage, shiftedPath,
       Finset.mem_singleton, forall_eq]
     constructor
     · intro hω
@@ -313,7 +313,7 @@ theorem measure_fwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : �
     (fun i hi => Real.toNNReal_le_toNNReal (by linarith [hmle i hi]))]
   congr 2
   ext ω
-  simp only [cyl, fwdCyl, mem_setOf_eq]
+  simp only [cyl, fwdCyl, mem_ofPred_eq]
   refine forall₂_congr fun i hi => ?_
   rw [toNNReal_sub_tsub_toNNReal_sub_left hcm (hmle i hi)]
 
@@ -326,7 +326,7 @@ theorem measure_bwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : �
     (fun i hi => Real.toNNReal_le_toNNReal (by linarith [hMle i hi]))]
   congr 2
   ext ω
-  simp only [cyl, bwdCyl, mem_setOf_eq]
+  simp only [cyl, bwdCyl, mem_ofPred_eq]
   refine forall₂_congr fun i hi => ?_
   rw [toNNReal_sub_tsub_toNNReal_sub_right (hMle i hi) hMc]
 
@@ -384,7 +384,7 @@ theorem ofReal_mul_bwdCyl_eq (h : IsReflectedWalk G rate hmin PF) (w : V → ℝ
                 ((fun γ : Trajectory V => γ (m - a).toNNReal) ⁻¹' {some (g a)}) := by
             ext ω
             simp only [bwdCyl, cyl, Finset.mem_insert, forall_eq_or_imp, mem_inter_iff,
-              mem_setOf_eq, mem_preimage, shiftedPath, mem_singleton_iff]
+              mem_ofPred_eq, mem_preimage, shiftedPath, mem_singleton_iff]
             rw [toNNReal_sub_add_toNNReal_sub ham.le hmM]
             tauto
           have key := measure_cyl_inter_shiftedPath h (g M') J
@@ -405,10 +405,10 @@ theorem ofReal_mul_bwdCyl_eq (h : IsReflectedWalk G rate hmin PF) (w : V → ℝ
                 fwdCyl PF a J g ∩ {ω | PF.X 0 ω = some (g a)} := by
               ext ω
               simp only [fwdCyl, cyl, Finset.mem_insert, forall_eq_or_imp, mem_inter_iff,
-                mem_setOf_eq, sub_self, Real.toNNReal_zero]
+                mem_ofPred_eq, sub_self, Real.toNNReal_zero]
               tauto
             rw [hset, measure_inter_conull]
-            rw [compl_setOf]
+            rw [compl_ofPred]
             exact ae_iff.1 (h (g a)).1
           rw [h1, measure_fwdCyl_split h (g a) a J g hmJ hmle ham.le]
         rw [hL, hR]
@@ -449,19 +449,19 @@ theorem realCyl_eq_prod (PF : ProcessFamily V) (I : Finset ℝ) (g : ℝ → V) 
     realCyl PF I g = fwdCyl PF 0 (I.filter fun i => 0 ≤ i) g ×ˢ
       bwdCyl PF 0 (I.filter fun i => ¬ 0 ≤ i) g := by
   ext ω
-  simp only [realCyl, fwdCyl, bwdCyl, cyl, mem_setOf_eq, mem_prod, Finset.mem_filter,
+  simp only [realCyl, fwdCyl, bwdCyl, cyl, mem_ofPred_eq, mem_prod, Finset.mem_filter,
     sub_zero, zero_sub]
   constructor
   · intro hω
     refine ⟨fun i hi => ?_, fun i hi => ?_⟩
     · have hi' := hω i hi.1
-      simpa only [twoSidedReal, if_pos hi.2] using hi'
+      simpa only [twoSidedReal, ite_eq_left hi.2] using hi'
     · have hi' := hω i hi.1
-      simpa only [twoSidedReal, if_neg hi.2] using hi'
+      simpa only [twoSidedReal, ite_eq_right hi.2] using hi'
   · rintro ⟨h1, h2⟩ i hi
     by_cases hi0 : 0 ≤ i
-    · simpa only [twoSidedReal, if_pos hi0] using h1 i ⟨hi, hi0⟩
-    · simpa only [twoSidedReal, if_neg hi0] using h2 i ⟨hi, hi0⟩
+    · simpa only [twoSidedReal, ite_eq_left hi0] using h1 i ⟨hi, hi0⟩
+    · simpa only [twoSidedReal, ite_eq_right hi0] using h2 i ⟨hi, hi0⟩
 
 section TwoSidedLaw
 
@@ -524,7 +524,7 @@ theorem twoSidedSpeedLaw_realCyl (h : IsReflectedWalk G rate hmin PF) (w : V →
       have hset : shiftedPath PF.X (0 - M).toNNReal ⁻¹'
           trajCyl Ip (fun i => (i - 0).toNNReal) g = fwdCyl PF M Ip g := by
         ext ω
-        simp only [trajCyl, fwdCyl, cyl, mem_preimage, mem_setOf_eq, shiftedPath]
+        simp only [trajCyl, fwdCyl, cyl, mem_preimage, mem_ofPred_eq, shiftedPath]
         refine forall₂_congr fun i hi => ?_
         rw [toNNReal_sub_add_toNNReal_sub' hM0.le (Finset.mem_filter.1 hi).2]
       rw [← hset, measure_shiftedPath_preimage h (g M) _ (measurableSet_trajCyl _ _ _)]
@@ -537,7 +537,7 @@ theorem twoSidedSpeedLaw_realCyl (h : IsReflectedWalk G rate hmin PF) (w : V →
       have hset : fwdCyl PF m I g = fwdCyl PF m In g ∩
           shiftedPath PF.X (M - m).toNNReal ⁻¹' trajCyl Ip (fun i => (i - M).toNNReal) g := by
         ext ω
-        simp only [fwdCyl, cyl, trajCyl, mem_inter_iff, mem_setOf_eq, mem_preimage,
+        simp only [fwdCyl, cyl, trajCyl, mem_inter_iff, mem_ofPred_eq, mem_preimage,
           shiftedPath]
         constructor
         · intro hω
@@ -596,7 +596,7 @@ theorem twoSidedSpeedLaw_realCyl_singleton (h : IsReflectedWalk G rate hmin PF) 
     have hmeas : MeasurableSet {ω : PF.Ω | PF.X 0 ω = some x} :=
       PF.measurable_X 0 (measurableSet_singleton _)
     have hcompl : PF.P x {ω : PF.Ω | PF.X 0 ω = some x}ᶜ = 0 := by
-      rw [compl_setOf]
+      rw [compl_ofPred]
       exact ae_iff.1 (h x).1
     exact (prob_compl_eq_zero_iff hmeas).1 hcompl
   rw [hone, mul_one]
@@ -619,7 +619,7 @@ theorem twoSidedSpeedLaw_realCyl_shift (h : IsReflectedWalk G rate hmin PF) (w :
   have hset : {ω | ∀ i ∈ I, twoSidedReal PF ω (i + r) = some (g i)} =
       realCyl PF (I.image fun i => i + r) fun s => g (s - r) := by
     ext ω
-    simp only [realCyl, mem_setOf_eq, Finset.forall_mem_image, add_sub_cancel_right]
+    simp only [realCyl, mem_ofPred_eq, Finset.forall_mem_image, add_sub_cancel_right]
   rw [hset, twoSidedSpeedLaw_realCyl h w hrev (I.image fun i => i + r) (fun s => g (s - r))
       (m := m + r) (Finset.mem_image_of_mem (fun i => i + r) hm)
       (by
@@ -630,7 +630,7 @@ theorem twoSidedSpeedLaw_realCyl_shift (h : IsReflectedWalk G rate hmin PF) (w :
   simp only [add_sub_cancel_right]
   congr 2
   ext ω
-  simp only [fwdCyl, cyl, mem_setOf_eq, Finset.forall_mem_image, add_sub_cancel_right,
+  simp only [fwdCyl, cyl, mem_ofPred_eq, Finset.forall_mem_image, add_sub_cancel_right,
     add_sub_add_right_eq_sub]
 
 end TwoSidedLaw

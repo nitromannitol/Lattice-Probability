@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2GreenBounds at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2GreenBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen
 
@@ -92,7 +92,7 @@ theorem energy_indicator_le (A : Finset V) :
     apply Finset.sum_nonpos
     intro w hw
     have hvw : v ≠ w := (Finset.ne_of_mem_erase hw).symm
-    simp only [precision, hvw, if_false]
+    simp only [precision, hvw, ite_false]
     linarith [G.edge_nonneg v w]
   linarith
 

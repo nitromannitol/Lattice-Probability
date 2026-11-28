@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Rev at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Rev at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Dens
 
@@ -50,7 +50,7 @@ theorem psiR_eq (hb : GoodBM b P) (σ μ : ℝ) (r : ℝ≥0) (y : ℝ) :
 
 theorem measurable_psiR (hb : GoodBM b P) (σ μ : ℝ) (r : ℝ≥0) :
     Measurable (psiR b P σ μ r) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have h : psiR b P σ μ r = fun y =>
       ∫⁻ ω, (posSet r).indicator 1 (fun t => y + dpath σ (-μ) b ω t) ∂P :=
     funext (psiR_eq hb σ μ r)
@@ -64,7 +64,7 @@ theorem measurable_psiR (hb : GoodBM b P) (σ μ : ℝ) (r : ℝ≥0) :
 
 theorem measurable_chiKill (hb : GoodBM b P) (σ μ c : ℝ) :
     Measurable (chiKill b P σ μ c) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have h : chiKill b P σ μ c = fun z => ∫⁻ ω', posInd (fun t => z + dpath σ μ b ω' t)
       * hitPosInd c (fun t => z + dpath σ μ b ω' t) ∂P := funext (chiKill_eq hb σ μ c)
   rw [h]
@@ -77,7 +77,7 @@ theorem measurable_chiKill (hb : GoodBM b P) (σ μ c : ℝ) :
     ((measurable_posInd.comp hpm).mul ((measurable_hitPosInd c).comp hpm))
 
 theorem chiKill_ne_top (hb : GoodBM b P) (σ μ c z : ℝ) : chiKill b P σ μ c z ≠ ∞ := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   exact measure_ne_top _ _
 
 /-- **Reversal step** (blueprint W5(i), reversed side, last step: W2 on `[0, U]`). -/
@@ -133,7 +133,7 @@ theorem lintegral_chi_reversal (hb : GoodBM b P) (σ μ c : ℝ) {n : ℕ} (u : 
           (fun ω => g (fun i => y + dpath σ μ b ω (u i))
             * chiKill b P σ μ c (y + dpath σ μ b ω U)) ω ∂P) * psiR b P σ μ r y := by
       rw [← lintegral_mul_const' _ _ (by
-        haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+        have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
         exact measure_ne_top _ _)]
       refine lintegral_congr fun ω => ?_
       have hq : Continuous fun t => y + dpath σ μ b ω (U - t) :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SelectedSquareSimilarity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.SelectedSquareSimilarity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.DilatedSelectedBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DiameterBlockIndex
 
@@ -130,7 +130,7 @@ theorem positiveSimilarity_mem_square_squareMap_iff {s : ℝ} (hs : 0 < s) (u : 
       ↔ z ∈ (square D c).carrier := by
   have hz : ∀ i : Fin 2, positiveSimilarity s u z i = s * (z i - u i) := fun i => by
     simp [positiveSimilarity]
-  simp only [Rectangle.carrier, Set.mem_setOf_eq, hz, square_lower_squareMap hs u D c,
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq, hz, square_lower_squareMap hs u D c,
     square_upper_squareMap hs u D c]
   refine forall_congr' fun i => ?_
   constructor

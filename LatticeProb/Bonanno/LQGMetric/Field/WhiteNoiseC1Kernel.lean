@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoiseC1Kernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.WhiteNoiseC1Kernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseKernel
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -62,7 +62,7 @@ lemma hasFDerivAt_gk {s : ℝ} (hs : s ≠ 0) (v : ℂ) :
   have h2 := h1.exp.const_mul ((2 * Real.pi * s)⁻¹)
   refine h2.congr_fderiv ?_
   refine ContinuousLinearMap.ext (fun w : ℂ => ?_)
-  simp only [gk, ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul,
+  simp only [gk, smul_apply, innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul,
     Nat.cast_ofNat]
   field_simp
 
@@ -176,7 +176,7 @@ lemma gk_add_smul_sub {s : ℝ} (hs : s ≠ 0) (e v : ℂ) (h : ℝ) :
       simpa using this.const_add v
     have := (hasFDerivAt_gk hs (v + (r * h) • e)).comp_hasDerivAt r hl
     refine this.congr_deriv ?_
-    simp only [gkD, ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul,
+    simp only [gkD, smul_apply, innerSL_apply_apply, smul_eq_mul,
       inner_smul_right, real_inner_comm e]
     ring
   rw [← intervalIntegral.integral_const_mul, intervalIntegral.integral_eq_sub_of_hasDerivAt hd]

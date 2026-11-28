@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransfer
 import Mathlib.Util.AssertNoSorry
@@ -206,12 +206,12 @@ noncomputable def coordsEnv (d : EnvGeneral) (H : SingSpace) : EnvGeneral :=
 theorem coordsEnv_of_valid (d : EnvGeneral) (H : SingSpace) (h : ValidGeneral (coords H)) :
     coordsEnv d H = ⟨coords H, h⟩ := by
   classical
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem coordsEnv_of_not_valid (d : EnvGeneral) (H : SingSpace) (h : ¬ ValidGeneral (coords H)) :
     coordsEnv d H = d := by
   classical
-  exact dif_neg h
+  exact dite_eq_right h
 
 theorem measurable_coordsEnv (hmeas : Measurable coords)
     (hvalidB : MeasurableSet {r : RawCode | ValidGeneral r}) (d : EnvGeneral) :
@@ -221,8 +221,8 @@ theorem measurable_coordsEnv (hmeas : Measurable coords)
       fun H => if ValidGeneral (coords H) then coords H else d.val := by
     funext H
     by_cases h : ValidGeneral (coords H)
-    · rw [coordsEnv_of_valid d H h, if_pos h]
-    · rw [coordsEnv_of_not_valid d H h, if_neg h]
+    · rw [coordsEnv_of_valid d H h, ite_eq_left h]
+    · rw [coordsEnv_of_not_valid d H h, ite_eq_right h]
   have hm : Measurable fun H => (coordsEnv d H).val := by
     rw [hval]
     exact Measurable.ite (measurableSet_validCoordSet hmeas hvalidB) hmeas measurable_const
@@ -291,10 +291,10 @@ theorem coordsKernel_similarity
   rw [coordsKernel_apply, coordsKernel_apply]
   by_cases hH : ValidGeneral (coords H)
   · have hH' : ValidGeneral (coords H') := (hinv s u hs H H' hHH').1 hH
-    rw [if_pos hH, if_pos hH', coordsEnv_of_valid d H hH, coordsEnv_of_valid d H' hH']
+    rw [ite_eq_left hH, ite_eq_left hH', coordsEnv_of_valid d H hH, coordsEnv_of_valid d H' hH']
     exact T.covariant s u hs _ _ (hsim s u hs H H' hH hH' hHH') w₀ w₁
   · have hH' : ¬ ValidGeneral (coords H') := fun h => hH ((hinv s u hs H H' hHH').2 h)
-    rw [if_neg hH, if_neg hH', mul_zero]
+    rw [ite_eq_right hH, ite_eq_right hH', mul_zero]
 
 /-- Double integrals of a general kernel under `generalLaw` are double integrals of the lifted
 kernel under `μ`. -/
@@ -313,7 +313,7 @@ theorem lintegral_generalLaw_eq_coordsKernel {μ : Measure SingSpace} [IsProbabi
   refine lintegral_congr_ae ?_
   filter_upwards [ae_validGeneral_coords hmeas hvalidB hP] with H hH
   refine lintegral_congr fun w => ?_
-  rw [coordsKernel_apply, if_pos hH]
+  rw [coordsKernel_apply, ite_eq_left hH]
 
 /-- **Mass transport transfers** from the law on `C_sing` to the general-environment law of its
 coordinates. -/

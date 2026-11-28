@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingDef
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransferSplit
 import Mathlib.Util.AssertNoSorry
@@ -107,12 +107,12 @@ noncomputable def goodEnv (d : EnvGeneral) (H : GMSSpace) : EnvGeneral :=
 theorem goodEnv_of_lineConnected (d : EnvGeneral) (H : GMSSpace) (h : H.1.LineConnected) :
     goodEnv hvalid d H = ⟨H.1.code, hvalid H h⟩ := by
   classical
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem goodEnv_of_not_lineConnected (d : EnvGeneral) (H : GMSSpace) (h : ¬ H.1.LineConnected) :
     goodEnv hvalid d H = d := by
   classical
-  exact dif_neg h
+  exact dite_eq_right h
 
 theorem measurable_goodEnv (hmeas : Measurable codeMap)
     (hgood : MeasurableSet {H : GMSSpace | H.1.LineConnected}) (d : EnvGeneral) :
@@ -122,9 +122,9 @@ theorem measurable_goodEnv (hmeas : Measurable codeMap)
       fun H => if H.1.LineConnected then codeMap H else d.val := by
     funext H
     by_cases h : H.1.LineConnected
-    · rw [goodEnv_of_lineConnected hvalid d H h, if_pos h]
+    · rw [goodEnv_of_lineConnected hvalid d H h, ite_eq_left h]
       rfl
-    · rw [goodEnv_of_not_lineConnected hvalid d H h, if_neg h]
+    · rw [goodEnv_of_not_lineConnected hvalid d H h, ite_eq_right h]
   have hm : Measurable fun H => (goodEnv hvalid d H).val := by
     rw [hval]
     exact Measurable.ite hgood hmeas measurable_const
@@ -329,11 +329,11 @@ theorem liftKernel_similarity
   rw [liftKernel_apply, liftKernel_apply]
   by_cases hH : H.1.LineConnected
   · have hH' : H'.1.LineConnected := (hinv s u hs H H' hHH').1 hH
-    rw [if_pos hH, if_pos hH', goodEnv_of_lineConnected hvalid d H hH,
+    rw [ite_eq_left hH, ite_eq_left hH', goodEnv_of_lineConnected hvalid d H hH,
       goodEnv_of_lineConnected hvalid d H' hH']
     exact T.covariant s u hs _ _ (hsim s u hs H H' hH hH' hHH') w₀ w₁
   · have hH' : ¬ H'.1.LineConnected := fun h => hH ((hinv s u hs H H' hHH').2 h)
-    rw [if_neg hH, if_neg hH', mul_zero]
+    rw [ite_eq_right hH, ite_eq_right hH', mul_zero]
 
 /-- Double integrals of a general kernel under `generalLaw` are double integrals of the lifted
 kernel under `μ`. -/
@@ -351,7 +351,7 @@ theorem lintegral_generalLaw_eq_liftKernel {μ : Measure GMSSpace} [IsProbabilit
   refine lintegral_congr_ae ?_
   filter_upwards [(connectedAlongLines_iff μ).1 hL] with H hH
   refine lintegral_congr fun w => ?_
-  rw [liftKernel_apply, if_pos hH]
+  rw [liftKernel_apply, ite_eq_left hH]
 
 /-- **Mass transport transfers** from GMS's configuration law to the general-environment law. -/
 theorem massTransport_generalLaw {μ : Measure GMSSpace} [IsProbabilityMeasure μ]

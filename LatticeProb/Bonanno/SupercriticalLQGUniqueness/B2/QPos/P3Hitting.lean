@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Hitting at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Hitting at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3WalkMass
 
  
@@ -93,7 +93,7 @@ theorem hitLim_harmonic (y : DGFFSite n) (hy : y ∉ T) :
         fun K => ∑ y', (boxConductances n).killedTransition y y' * hitP n T K y' := by
       funext K; simp [hitP, hy]
     rw [this]
-    exact tendsto_finset_sum _ fun y' _ => (tendsto_hitP n T y').const_mul _
+    exact tendsto_finsetSum _ fun y' _ => (tendsto_hitP n T y').const_mul _
   exact tendsto_nhds_unique h1 h2
 
 theorem hitLim_nonneg (y : DGFFSite n) : 0 ≤ hitLim n T y :=

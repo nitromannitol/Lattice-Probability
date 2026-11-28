@@ -103,15 +103,15 @@ theorem ite_Ico_ceil_eq_sub_signedInterval (N : ℕ) {a b : ℝ} (hab : a ≤ b)
   by_cases ha : 0 ≤ a
   · have hb : 0 ≤ b := ha.trans hab
     have := hpos a ha
-    simp only [signOf, signedInterval, if_pos ha, if_pos hb, Finset.mem_Ico]
+    simp only [signOf, signedInterval, ite_eq_left ha, ite_eq_left hb, Finset.mem_Ico]
     split_ifs <;> first | omega | norm_num
   · have := hneg a (not_le.1 ha)
     by_cases hb : 0 ≤ b
     · have := hpos b hb
-      simp only [signOf, signedInterval, if_neg ha, if_pos hb, Finset.mem_Ico]
+      simp only [signOf, signedInterval, ite_eq_right ha, ite_eq_left hb, Finset.mem_Ico]
       split_ifs <;> first | omega | norm_num
     · have := hneg b (not_le.1 hb)
-      simp only [signOf, signedInterval, if_neg ha, if_neg hb, Finset.mem_Ico]
+      simp only [signOf, signedInterval, ite_eq_right ha, ite_eq_right hb, Finset.mem_Ico]
       split_ifs <;> first | omega | norm_num
 
 /-- The orthant box `∏ᵢ` of the integer intervals between `0` and `⌈N cᵢ⌉`. -/
@@ -138,8 +138,8 @@ theorem indicator_rectBox_eq_sum_signedBox (a b : Fin d → ℝ) (N : ℕ) (x : 
         ∏ i, (if x i ∈ Finset.Ico ⌈(N : ℝ) * a i⌉ ⌈(N : ℝ) * b i⌉ then (1 : ℝ) else 0) := by
       rw [Fintype.prod_boole]
       by_cases h : ∀ i, x i ∈ Finset.Ico ⌈(N : ℝ) * a i⌉ ⌈(N : ℝ) * b i⌉
-      · rw [if_pos h, if_pos (by simpa only [mem_rectBox] using h)]
-      · rw [if_neg h, if_neg (by simpa only [mem_rectBox] using h)]
+      · rw [ite_eq_left h, ite_eq_left (by simpa only [mem_rectBox] using h)]
+      · rw [ite_eq_right h, ite_eq_right (by simpa only [mem_rectBox] using h)]
     rw [h1]
     exact Finset.prod_congr rfl fun i _ => ite_Ico_ceil_eq_sub_signedInterval N (hab i) (x i)
   rw [hrect, Finset.prod_sub F G Finset.univ, Finset.powerset_univ]
@@ -160,8 +160,8 @@ theorem indicator_rectBox_eq_sum_signedBox (a b : Fin d → ℝ) (N : ℕ) (x : 
     rw [hc, Finset.prod_mul_distrib, Fintype.prod_boole]
     congr 1
     by_cases h : ∀ i, x i ∈ signedInterval N (corner a b S i)
-    · rw [if_pos h, if_pos (mem_signedBox.2 h)]
-    · rw [if_neg h, if_neg (fun hx => h (mem_signedBox.1 hx))]
+    · rw [ite_eq_left h, ite_eq_left (mem_signedBox.2 h)]
+    · rw [ite_eq_right h, ite_eq_right (fun hx => h (mem_signedBox.1 hx))]
   rw [mul_assoc, ← hfactor, hbox]
 
 /-- **The orthant decomposition of a rectangle sum.** -/
@@ -202,13 +202,13 @@ noncomputable def signedLength (c : Fin d → ℝ) (N : ℕ) (i : Fin d) : ℕ :
 
 theorem natCast_signedLength_of_neg {c : Fin d → ℝ} {i : Fin d} (hci : c i < 0) (N : ℕ) :
     ((signedLength c N i : ℕ) : ℤ) = -⌈(N : ℝ) * c i⌉ := by
-  rw [signedLength, if_neg (not_le.2 hci),
+  rw [signedLength, ite_eq_right (not_le.2 hci),
     Int.natCast_floor_eq_floor (mul_nonneg (Nat.cast_nonneg N) (neg_nonneg.2 hci.le)),
     mul_neg, Int.floor_neg]
 
 theorem natCast_signedLength_of_nonneg {c : Fin d → ℝ} {i : Fin d} (hci : 0 ≤ c i) (N : ℕ) :
     ((signedLength c N i : ℕ) : ℤ) = ⌈(N : ℝ) * c i⌉ := by
-  rw [signedLength, if_pos hci,
+  rw [signedLength, ite_eq_left hci,
     Int.toNat_of_nonneg (Int.ceil_nonneg (mul_nonneg (Nat.cast_nonneg N) hci))]
 
 /-- Reflecting the negative coordinates and shifting by `negShift c` maps the orthant box onto the
@@ -228,13 +228,13 @@ theorem sum_signedBox_eq_sum_intBox (c : Fin d → ℝ) (N : ℕ) (F : Site d �
     intro i
     have hxi := mem_signedBox.1 hx i
     by_cases hci : c i < 0
-    · simp only [signedInterval, if_neg (not_le.2 hci), Finset.mem_Ico] at hxi
-      simp only [Pi.sub_apply, flipSubset, negShift, (hP i).2 hci, if_true, hci,
+    · simp only [signedInterval, ite_eq_right (not_le.2 hci), Finset.mem_Ico] at hxi
+      simp only [Pi.sub_apply, flipSubset, negShift, (hP i).2 hci, ite_true, hci,
         natCast_signedLength_of_neg hci]
       omega
-    · simp only [signedInterval, if_pos (not_lt.1 hci), Finset.mem_Ico] at hxi
+    · simp only [signedInterval, ite_eq_left (not_lt.1 hci), Finset.mem_Ico] at hxi
       have hni : i ∉ negSet c := fun h => hci ((hP i).1 h)
-      simp only [Pi.sub_apply, flipSubset, negShift, hni, if_false, hci,
+      simp only [Pi.sub_apply, flipSubset, negShift, hni, ite_false, hci,
         natCast_signedLength_of_nonneg (not_lt.1 hci)]
       omega
   · intro y hy
@@ -244,13 +244,13 @@ theorem sum_signedBox_eq_sum_intBox (c : Fin d → ℝ) (N : ℕ) (F : Site d �
     have hyi := hy i
     by_cases hci : c i < 0
     · rw [natCast_signedLength_of_neg hci] at hyi
-      simp only [signedInterval, if_neg (not_le.2 hci), Finset.mem_Ico, flipSubset, negShift,
-        Pi.add_apply, (hP i).2 hci, if_true, hci]
+      simp only [signedInterval, ite_eq_right (not_le.2 hci), Finset.mem_Ico, flipSubset, negShift,
+        Pi.add_apply, (hP i).2 hci, ite_true, hci]
       omega
     · rw [natCast_signedLength_of_nonneg (not_lt.1 hci)] at hyi
       have hni : i ∉ negSet c := fun h => hci ((hP i).1 h)
-      simp only [signedInterval, if_pos (not_lt.1 hci), Finset.mem_Ico, flipSubset, negShift,
-        Pi.add_apply, hni, if_false, hci]
+      simp only [signedInterval, ite_eq_left (not_lt.1 hci), Finset.mem_Ico, flipSubset, negShift,
+        Pi.add_apply, hni, ite_false, hci]
       omega
   · intro x _
     simp only [sub_add_cancel, flipSubset_involutive]
@@ -272,7 +272,7 @@ theorem tendsto_signedLength {c : Fin d → ℝ} {i : Fin d} (hci : c i ≠ 0) :
     omega
   · have h1 := tendsto_ceil_toNat_atTop hpos
     refine h1.congr fun N => ?_
-    simp only [signedLength, if_pos hpos.le]
+    simp only [signedLength, ite_eq_left hpos.le]
 
 /-- The normalised orthant side lengths: `signedLength / N → |cᵢ|`. -/
 theorem tendsto_signedLength_div (c : Fin d → ℝ) (i : Fin d) :
@@ -280,12 +280,12 @@ theorem tendsto_signedLength_div (c : Fin d → ℝ) (i : Fin d) :
   by_cases hci : 0 ≤ c i
   · rw [abs_of_nonneg hci]
     refine (tendsto_ceil_toNat_div hci).congr fun N => ?_
-    simp only [signedLength, if_pos hci]
+    simp only [signedLength, ite_eq_left hci]
   · have hneg : 0 ≤ -c i := neg_nonneg.2 (not_le.1 hci).le
     rw [abs_of_neg (not_le.1 hci)]
     have h1 := (tendsto_nat_floor_mul_div_atTop hneg).comp tendsto_natCast_atTop_atTop
     refine h1.congr fun N => ?_
-    simp only [Function.comp_apply, signedLength, if_neg hci, mul_comm (-c i)]
+    simp only [Function.comp_apply, signedLength, ite_eq_right hci, mul_comm (-c i)]
 
 /-- **The orthant-box ergodic theorem.**  For an ergodic action, `d ≥ 1`, and any `c`, the
 normalised sums over `signedBox c N` converge a.e. to `(∏ᵢ |cᵢ|) ∫h`. -/
@@ -309,7 +309,7 @@ theorem ae_tendsto_signedBox {μ : Measure Ω} [IsProbabilityMeasure μ]
     filter_upwards with ω
     simp only [hemp, Finset.sum_empty, mul_zero, hprod, zero_mul]
     exact tendsto_const_nhds
-  push_neg at hzero
+  push Not at hzero
   obtain ⟨hτ', hadd', herg'⟩ := reflectActionS_props hτ hadd herg (negSet c)
   set τ' := reflectActionS τ (negSet c) with hτ'def
   have hbox := ae_tendsto_boxAvg_univ_integral hτ' hadd' herg' hd hh hM hb
@@ -317,7 +317,7 @@ theorem ae_tendsto_signedBox {μ : Measure Ω} [IsProbabilityMeasure μ]
   have hshift := (hτ' (negShift c)).quasiMeasurePreserving.ae hbox
   have hscale : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(d : ℝ)) *
       ∏ i, ((signedLength c N i : ℕ) : ℝ)) atTop (𝓝 (∏ i, |c i|)) := by
-    have hlim := tendsto_finset_prod Finset.univ fun i _ => tendsto_signedLength_div c i
+    have hlim := tendsto_finsetProd Finset.univ fun i _ => tendsto_signedLength_div c i
     refine hlim.congr' ?_
     filter_upwards with N
     rw [Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,

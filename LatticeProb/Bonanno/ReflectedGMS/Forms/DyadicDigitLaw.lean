@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicDigitLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicDigitLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.MeasureTheory.Measure.WithDensity
@@ -182,7 +182,7 @@ is a fair coin.  This is the missing probabilistic hypothesis of
 theorem map_shiftBit_unitMeasure :
     Measure.map shiftBit unitMeasure
       = unitMeasure.prod (PMF.uniformOfFintype (Fin 2)).toMeasure := by
-  haveI := isProbabilityMeasure_unitMeasure
+  have := isProbabilityMeasure_unitMeasure
   have hLHS : Measure.map shiftBit unitMeasure
       = (2 : ℝ≥0∞)⁻¹ • Measure.map (fun y : ℝ => (y, (0 : Fin 2))) unitMeasure
         + (2 : ℝ≥0∞)⁻¹ • Measure.map (fun y : ℝ => (y, (1 : Fin 2))) unitMeasure := by

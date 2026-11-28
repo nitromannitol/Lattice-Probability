@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.CanonicalSimilarityMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.CanonicalSimilarityMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CanonicalRelabel
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NullBoundaryRoots
 
@@ -326,7 +326,7 @@ theorem measurableSet_slotLabelEvent (n m : ℕ) : MeasurableSet (SlotLabelEvent
         ⋂ j : ℕ, {p : ActionDomain |
           j < n → rationalPoint j ∉ interior (imageCell m p : Set Plane)} := by
     ext p
-    simp only [SlotLabelEvent, mem_setOf_eq, mem_inter_iff, mem_iInter]
+    simp only [SlotLabelEvent, mem_ofPred_eq, mem_inter_iff, mem_iInter]
     constructor
     · rintro ⟨hsome, hhitn, hlt⟩
       exact ⟨⟨hsome, hhitn⟩, fun j hj => hlt j hj⟩
@@ -339,14 +339,14 @@ theorem measurableSet_slotLabelEvent (n m : ℕ) : MeasurableSet (SlotLabelEvent
         j < n → rationalPoint j ∉ interior (imageCell m p : Set Plane)}
         = {p : ActionDomain | rationalPoint j ∈ interior (imageCell m p : Set Plane)}ᶜ := by
       ext p
-      simp only [mem_setOf_eq, mem_compl_iff]
+      simp only [mem_ofPred_eq, mem_compl_iff]
       exact ⟨fun h => h hj, fun h _ => h⟩
     rw [hset]
     exact (hhit j).compl
   · have hset : {p : ActionDomain |
         j < n → rationalPoint j ∉ interior (imageCell m p : Set Plane)} = univ := by
       ext p
-      simp only [mem_setOf_eq, mem_univ, iff_true]
+      simp only [mem_ofPred_eq, mem_univ, iff_true]
       exact fun h => absurd h hj
     rw [hset]
     exact MeasurableSet.univ
@@ -512,7 +512,7 @@ theorem measurable_targetConductance (n m : ℕ) :
     · obtain ⟨j, hjmem⟩ := hex
       refine targetConductance_eq_zero_right p.1.property n (fun w hw => ?_)
       exact hp (j, w.val) ⟨hjmem, ⟨w.property, hw⟩⟩
-    · push_neg at hex
+    · push Not at hex
       refine targetConductance_eq_zero_left p.1.property (fun v hv => ?_) m
       exact hex v.val ⟨v.property, hv⟩
 

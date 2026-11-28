@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.PsiSupTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.PsiSupTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.FerniqueDZZ
 
 /-!
@@ -50,8 +50,8 @@ theorem tail_iSup_abs_box {x₀ : ℂ} {b : ℝ} (hb : 0 < b) {G : ℂ → Ω �
     P.real {ω | ferniqueCF * √(A * b) + u ≤ ⨆ v : ferniqueBox x₀ b, |G v ω|} ≤
       2 * exp (-u ^ 2 / (2 * σ ^ 2)) := by
   set B := ferniqueBox x₀ b
-  haveI : CompactSpace B := isCompact_iff_compactSpace.1 (isCompact_ferniqueBox x₀ b)
-  haveI : Nonempty B := ⟨⟨x₀, mem_ferniqueBox_self hb.le⟩⟩
+  have : CompactSpace B := isCompact_iff_compactSpace.1 (isCompact_ferniqueBox x₀ b)
+  have : Nonempty B := ⟨⟨x₀, mem_ferniqueBox_self hb.le⟩⟩
   set κ : ℝ := √(A * b)
   have hκ : 0 < κ := Real.sqrt_pos.mpr (mul_pos hA hb)
   have hκ2 : κ ^ 2 = A * b := Real.sq_sqrt (mul_pos hA hb).le
@@ -118,7 +118,7 @@ lemma exists_mem_grid {n : ℕ} (hn : 0 < n) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t 
   · refine ⟨⟨⌊t * n⌋₊, h⟩, ?_, ?_⟩
     · rw [div_le_iff₀ hn']; exact Nat.floor_le (by positivity)
     · rw [← add_div, le_div_iff₀ hn']; exact (Nat.lt_floor_add_one _).le
-  · push_neg at h
+  · push Not at h
     have h1 : (n : ℝ) ≤ t * n := by
       have := Nat.floor_le (show 0 ≤ t * n by positivity)
       have h2 : ((n : ℕ) : ℝ) ≤ (⌊t * n⌋₊ : ℝ) := Nat.cast_le.mpr h

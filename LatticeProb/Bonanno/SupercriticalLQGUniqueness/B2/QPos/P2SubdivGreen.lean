@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Subdiv
@@ -95,7 +95,7 @@ theorem subdiv_posDef (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) :
   · 
     have hex : ∃ e k, y (Sum.inr (e, k)) ≠ 0 := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       apply hy
       funext x
       rcases x with v | ⟨e, k⟩
@@ -129,7 +129,7 @@ theorem subdiv_posDef (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) :
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega))
         (fun _ _ _ => sq_nonneg _)
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have : ∑ k' ∈ Finset.range (k.val + 1),
         (ext 0 y (Γ.subPos M e k') - ext 0 y (Γ.subPos M e (k' + 1))) ^ 2 ≤ 0 :=
       le_trans hsub hle

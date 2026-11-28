@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SpecificEnergyLocalControl at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.SpecificEnergyLocalControl at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.BracketSpecificEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.LocalPatchLineBounds
@@ -198,7 +198,7 @@ theorem tsum_cellEnergy_le_setLIntegral (F : IndexedCells V) (hF : Geometry F)
     rw [hsingle]
     have hroot : rootAt F z = some v₀.1 := (rootAt_eq_some_iff F hF z v₀.1).2 ⟨hz, hv₀⟩
     simp [rootedSpecificEnergyDensity, hroot]
-  · push_neg at hex
+  · push Not at hex
     have hzero : ∀ v : A, Set.indicator (interior (F.cell v.1 : Set Plane))
         (fun _ => specificEnergyDensity F Φ v.1) z = 0 :=
       fun v => Set.indicator_of_notMem (hex v) _

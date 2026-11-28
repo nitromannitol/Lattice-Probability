@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Green at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Green at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4WalkOps
 
@@ -43,7 +43,7 @@ theorem pt_le_ind (U : Finset (ℤ × ℤ)) (b c : ℤ × ℤ) : pt U b c ≤ in
 
 theorem pt_of_not_mem {U : Finset (ℤ × ℤ)} {b c : ℤ × ℤ} (hc : c ∉ U) : pt U b c = 0 := by
   unfold pt
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨rfl, h⟩
   exact hc h
 
@@ -97,7 +97,7 @@ theorem green_of_not_mem_right {U : Finset (ℤ × ℤ)} (a : ℤ × ℤ) {b : �
   have hpt : pt U b = fun _ => 0 := by
     funext c
     unfold pt
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro ⟨_, h⟩
     exact hb h
   have h0 : ∀ t, (killOp U)^[t] (fun _ : ℤ × ℤ => (0 : ℝ)) a = 0 := by
@@ -174,8 +174,8 @@ theorem killIter_shift (U : Finset (ℤ × ℤ)) (z : ℤ × ℤ) (t : ℕ) (f :
         congr 1
         funext e
         by_cases he : e - z ∈ U
-        · rw [if_pos (mem_shiftSet.mpr he), if_pos he]
-        · rw [if_neg (fun h => he (mem_shiftSet.mp h)), if_neg he]
+        · rw [ite_eq_left (mem_shiftSet.mpr he), ite_eq_left he]
+        · rw [ite_eq_right (fun h => he (mem_shiftSet.mp h)), ite_eq_right he]
       · have hd' : d ∉ shiftSet U z := fun h => hd (mem_shiftSet.mp h)
         rw [killOp_of_not_mem hd', killOp_of_not_mem hd]
     rw [hK]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Chi at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Chi at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Hat
 
@@ -44,7 +44,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {b : ℝ≥0 �
 theorem chiKill_toReal_mul (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c z : ℝ} (hc : 0 < c)
     (hz : 0 < z) (hzc : z ≠ c) :
     (chiKill b P σ μ c z).toReal * occDens σ μ 0 = occDens σ μ (c - z) - occDens σ μ (-z) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   set A := {ω | ∃ t : ℝ≥0, dpath σ μ b ω t = c - z} with hAdef
   set B := {ω | ∃ t : ℝ≥0, dpath σ μ b ω t = -z} with hBdef
   have hBm : MeasurableSet B := measurableSet_exists_dpath_eq hb σ μ (-z)
@@ -53,7 +53,7 @@ theorem chiKill_toReal_mul (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c z 
     ext ω
     have hw := continuous_dpath hb σ μ ω
     have hw0 := dpath_zero hb σ μ ω
-    simp only [hAdef, hBdef, mem_setOf_eq, mem_diff]
+    simp only [hAdef, hBdef, mem_ofPred_eq, mem_sdiff]
     constructor
     · rintro ⟨h1, t, -, ht⟩
       exact ⟨⟨t, by linarith⟩, fun ⟨s, hs⟩ => by have := h1 s; linarith⟩
@@ -68,7 +68,7 @@ theorem chiKill_toReal_mul (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c z 
   · -- `z < c`: the level `c - z > 0` is hit almost surely
     have hA : P Aᶜ = 0 := ae_iff.1 (ae_exists_eq_level hb hσ hμ (by linarith : 0 < c - z))
     have hset : A \ B = Bᶜ \ Aᶜ := by
-      ext ω; simp only [mem_diff, mem_compl_iff, not_not]; tauto
+      ext ω; simp only [mem_sdiff, mem_compl_iff, not_not]; tauto
     rw [hset, measureReal_def, measure_sdiff_null hA, ← measureReal_def,
       probReal_compl_eq_one_sub hBm, hPB, occDens_nonneg_const hσ hμ (c - z) (by linarith)]
     field_simp

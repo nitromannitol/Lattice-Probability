@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L45DetJ at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L45DetJ at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
 
 /-!
@@ -150,7 +150,7 @@ theorem gm_circle_closure_ne {A B : Set ℂ} (hAs : A ⊆ sphere 0 1) (hBs : B �
     rw [disjoint_left]
     rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, he⟩
     exact disjoint_left.1 hd hz (gm_cut_injOn hq1 (hBq hw) (hAq hz) he ▸ hw)
-  · push_neg at hq
+  · push Not at hq
     have hb1 : ‖b‖ = 1 := by simpa using hBs hb
     have hAb : A ⊆ sphere 0 1 \ {b} := fun z hz =>
       ⟨hAs hz, fun h => disjoint_left.1 hd hz (h ▸ hb)⟩
@@ -194,9 +194,9 @@ theorem gm_jordan_closure_ne {Γ A B : Set ℂ} (hΓ : JordanMap.IsJordanCurve �
     (hBn : B.Nonempty) (hd : Disjoint A B) : closure A ≠ closure B := by
   intro hcl
   obtain ⟨γ, hc, hinj, himg⟩ := hΓ
-  haveI : CompactSpace (sphere (0 : ℂ) 1) := isCompact_iff_compactSpace.1 (isCompact_sphere 0 1)
+  have : CompactSpace (sphere (0 : ℂ) 1) := isCompact_iff_compactSpace.1 (isCompact_sphere 0 1)
   let φ : sphere (0 : ℂ) 1 → ℂ := fun x => γ x
-  have hφc : Continuous φ := hc.restrict
+  have hφc : Continuous φ := hc.domRestrict
   have hφi : Function.Injective φ := fun x y h => Subtype.ext (hinj x.2 y.2 h)
   have hφ := hφc.isClosedEmbedding hφi
   have hval : IsClosedEmbedding (Subtype.val : sphere (0 : ℂ) 1 → ℂ) :=

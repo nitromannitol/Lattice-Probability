@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3L33 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3L33 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFResults
 import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Measure.Prod
@@ -72,7 +72,7 @@ theorem condFKG_freeze {W : Ω → β} {X : Ω → α} (hW : Measurable W) (hX :
     ext ω; simp
   have e2 : W ⁻¹' B ∩ {ω | (W ω, X ω) ∈ SF} ∩ X ⁻¹' SG =
       {ω | (W ω, X ω) ∈ (B ×ˢ SG) ∩ SF} := by
-    ext ω; simp only [mem_inter_iff, mem_preimage, mem_setOf_eq, mem_prod]; tauto
+    ext ω; simp only [mem_inter_iff, mem_preimage, mem_ofPred_eq, mem_prod]; tauto
   rw [e2, e1, measure_pair_eq_lintegral hW hX hind ((hB.prod MeasurableSet.univ).inter hSF),
     measure_pair_eq_lintegral hW hX hind ((hB.prod hSG).inter hSF), ← Measure.map_apply hX hSG,
     ← lintegral_const_mul' _ _ (measure_ne_top _ _)]

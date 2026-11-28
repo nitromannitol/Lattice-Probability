@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TraceDiscountedOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TraceDiscountedOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceRenewal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DiscountedTraceStep
 import LatticeProb.Bonanno.ReflectedWalk.ContinuousTimeChain
@@ -46,7 +46,7 @@ theorem lintegral_expMeasure_holdingReward {r alpha : ℝ}
     (hr : 0 < r) (halpha : 0 < alpha) :
     (∫⁻ t : ℝ, finiteTraceHoldingReward alpha t ∂expMeasure r) =
       ENNReal.ofReal (1 / (r + alpha)) := by
-  letI : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
+  let : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
   change (∫⁻ t : ℝ, ENNReal.ofReal (1 / alpha) *
     (1 - finiteTraceHoldingDiscount alpha t) ∂expMeasure r) = _
   change (∫⁻ t : ℝ, ENNReal.ofReal (1 / alpha) *
@@ -101,7 +101,7 @@ theorem lintegral_holdingKernel_holdingReward
     {alpha : ℝ} (halpha : 0 < alpha) :
     (∫⁻ t : ℕ → ℝ, finiteTraceHoldingReward alpha (t n) ∂holdingKernel w y) =
       ENNReal.ofReal (1 / (w (y n) + alpha)) := by
-  letI (i : ℕ) : IsProbabilityMeasure (expMeasure (w (y i))) :=
+  let (i : ℕ) : IsProbabilityMeasure (expMeasure (w (y i))) :=
     isProbabilityMeasure_expMeasure (hw (y i))
   rw [holdingKernel_apply hw y]
   rw [← lintegral_map (measurable_finiteTraceHoldingReward alpha)

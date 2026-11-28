@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W0 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeTranslation
@@ -41,7 +41,7 @@ theorem lastZero_eq_lastPass {g : ℝ → ℝ} {w : ℝ≥0 → ℝ} (hgw : ∀ 
   rw [lastPass, NNReal.coe_sSup, lastZero]
   congr 1
   ext s
-  simp only [mem_setOf_eq, mem_image]
+  simp only [mem_ofPred_eq, mem_image]
   constructor
   · rintro ⟨hs, h⟩
     exact ⟨s.toNNReal, by rw [← hgw s hs, h], Real.coe_toNNReal s hs⟩
@@ -54,7 +54,7 @@ theorem hitTime_eq_hitLevel {g : ℝ → ℝ} {w : ℝ≥0 → ℝ} (hgw : ∀ s
   rw [hitLevel, NNReal.coe_sInf]
   have hgc : Continuous (fun s : ℝ => w s.toNNReal) := hw.comp continuous_real_toNNReal
   have hS : {t | 0 ≤ t ∧ g t ≤ -c} = {t | 0 ≤ t ∧ w t.toNNReal ≤ -c} := by
-    ext t; simp only [mem_setOf_eq]
+    ext t; simp only [mem_ofPred_eq]
     exact ⟨fun ⟨h1, h2⟩ => ⟨h1, hgw t h1 ▸ h2⟩, fun ⟨h1, h2⟩ => ⟨h1, (hgw t h1).symm ▸ h2⟩⟩
   rw [hS]
   by_cases hne : ∃ s, 0 ≤ s ∧ (fun s : ℝ => w s.toNNReal) s ≤ -c
@@ -67,12 +67,12 @@ theorem hitTime_eq_hitLevel {g : ℝ → ℝ} {w : ℝ≥0 → ℝ} (hgw : ∀ s
       exact hTle t t.2 (by rw [Real.toNNReal_coe]; exact le_of_eq ht)
     show T = _
     rw [IsLeast.csInf_eq ⟨hmem, hlow⟩]
-  · push_neg at hne
+  · push Not at hne
     have h1 : {t : ℝ | 0 ≤ t ∧ w t.toNNReal ≤ -c} = ∅ := by
-      ext t; simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_and, not_le]
+      ext t; simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_and, not_le]
       exact hne t
     have h2 : ((↑) : ℝ≥0 → ℝ) '' {t | w t = -c} = ∅ := by
-      ext x; simp only [mem_image, mem_setOf_eq, mem_empty_iff_false, iff_false, not_exists,
+      ext x; simp only [mem_image, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_exists,
         not_and]
       intro t ht _
       have := hne t t.2
@@ -100,9 +100,9 @@ theorem zp_eq_glued {σ μ c : ℝ} (hc : 0 < c) {B B' : ℝ≥0 → ℝ} (hB : 
   set T := hitLevel (fun t => σ * B t + -μ * t) (-c)
   set L0 := lastPass (fun t => σ * B' t + μ * t) 0
   by_cases h : u ≤ T
-  · rw [if_pos (NNReal.coe_le_coe.2 h), if_pos h, ← NNReal.coe_sub h, Real.toNNReal_coe]
+  · rw [ite_eq_left (NNReal.coe_le_coe.2 h), ite_eq_left h, ← NNReal.coe_sub h, Real.toNNReal_coe]
     ring
-  · rw [if_neg (fun h' => h (NNReal.coe_le_coe.1 h')), if_neg h]
+  · rw [ite_eq_right (fun h' => h (NNReal.coe_le_coe.1 h')), ite_eq_right h]
     have e : (u : ℝ) - T + L0 = ((L0 + (u - T) : ℝ≥0) : ℝ) := by
       rw [NNReal.coe_add, NNReal.coe_sub (le_of_lt (not_le.1 h))]; ring
     rw [e, Real.toNNReal_coe]; ring
@@ -195,30 +195,30 @@ theorem williamsDrift_of_good
   set b1' : ℝ≥0 → Ω → ℝ := fun s ω => if ω ∈ G' then Bt' s ω else 0 with hb1'
   have hbeq : ∀ᵐ ω ∂P, ∀ s, b s ω = b1 s ω := by
     filter_upwards [hGae, hBtB] with ω hω h s
-    simp only [hb1, if_pos hω, h s]
+    simp only [hb1, ite_eq_left hω, h s]
   have hb'eq : ∀ᵐ ω ∂P, ∀ s, b' s ω = b1' s ω := by
     filter_upwards [hG'ae, hBt'B] with ω hω h s
-    simp only [hb1', if_pos hω, h s]
+    simp only [hb1', ite_eq_left hω, h s]
   have hc1 : ∀ ω, Continuous (b1 · ω) := by
     intro ω
     by_cases hω : ω ∈ G
-    · simp only [hb1, if_pos hω]; exact hBtc ω
-    · simp only [hb1, if_neg hω]; exact continuous_const.mul NNReal.continuous_coe
+    · simp only [hb1, ite_eq_left hω]; exact hBtc ω
+    · simp only [hb1, ite_eq_right hω]; exact continuous_const.mul NNReal.continuous_coe
   have hc1' : ∀ ω, Continuous (b1' · ω) := by
     intro ω
     by_cases hω : ω ∈ G'
-    · simp only [hb1', if_pos hω]; exact hBt'c ω
-    · simp only [hb1', if_neg hω]; exact continuous_const
+    · simp only [hb1', ite_eq_left hω]; exact hBt'c ω
+    · simp only [hb1', ite_eq_right hω]; exact continuous_const
   have hz1 : ∀ ω, b1 0 ω = 0 := by
     intro ω
     by_cases hω : ω ∈ G
-    · simp only [hb1, if_pos hω]; exact hω.1
-    · simp [hb1, if_neg hω]
+    · simp only [hb1, ite_eq_left hω]; exact hω.1
+    · simp [hb1, ite_eq_right hω]
   have hz1' : ∀ ω, b1' 0 ω = 0 := by
     intro ω
     by_cases hω : ω ∈ G'
-    · simp only [hb1', if_pos hω]; exact hω
-    · simp [hb1', if_neg hω]
+    · simp only [hb1', ite_eq_left hω]; exact hω
+    · simp [hb1', ite_eq_right hω]
   have hgood : GoodBM b1 P :=
     ⟨hb.toIsPreBrownianReal.congr fun s => hbeq.mono fun ω h => h s,
       fun t => Measurable.ite hGm (hBtmt t) measurable_const, hc1, hz1⟩
@@ -240,10 +240,10 @@ theorem williamsDrift_of_good
     by_cases hω : ω ∈ G
     · obtain ⟨n, hn⟩ := hω.2
       refine exists_eq_of_le hcont h0 hc (t := n) ?_
-      simp only [dpath, hb1, if_pos hω, NNReal.coe_natCast]
+      simp only [dpath, hb1, ite_eq_left hω, NNReal.coe_natCast]
       linarith
     · refine exists_eq_of_le hcont h0 hc (t := 1) ?_
-      simp only [dpath, hb1, if_neg hω, NNReal.coe_one, mul_one]
+      simp only [dpath, hb1, ite_eq_right hω, NNReal.coe_one, mul_one]
       field_simp
       linarith
   have hmain := H μ σ c hμ hσ hc P b1 b1' hgood hgood' hind1 hhit

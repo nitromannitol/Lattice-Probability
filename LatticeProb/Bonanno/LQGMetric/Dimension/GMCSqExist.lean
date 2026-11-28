@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCSqExist at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCSqExist at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqRate
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCBall
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueOpenExist
@@ -154,7 +154,7 @@ theorem ae_isVagueLimitOn_qAreaMeasureOn_openSquare (hX : IsZeroBoundaryGFFOn op
       (qAreaMeasureOn γ (X ω) openSquare) := by
   filter_upwards [ae_exists_isVagueLimitOn_openSquare hX hγ hγ2] with ω h
   unfold qAreaMeasureOn
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 end LQGMetric

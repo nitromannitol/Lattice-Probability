@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L6FinalTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.L6FinalTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L6FinalBox
 
 /-!
@@ -110,7 +110,7 @@ theorem exists_version_tail {K : Set ℂ} (hK : IsCompact K) {r : ℝ} (hr : 0 <
   have hYeq : ∀ ω ∈ Gd, ∀ i : t, ∀ x ∈ B i, Y x ω = Ys i x ω := by
     intro ω hω i x hx
     have h : ω ∈ Gd ∧ ∃ i : t, x ∈ B i := ⟨hω, i, hx⟩
-    simp only [Y, dif_pos h]
+    simp only [Y, dite_eq_left h]
     exact hω _ _ x ⟨h.2.choose_spec, hx⟩
   refine ⟨Y, fun x hx => ?_, fun ω => ?_, fun u hu => ?_⟩
   · obtain ⟨i, hi⟩ := mem_iUnion.1 (hKB hx)
@@ -121,7 +121,7 @@ theorem exists_version_tail {K : Set ℂ} (hK : IsCompact K) {r : ℝ} (hr : 0 <
         (fun i => (isCompact_ferniqueBox _ _).isClosed) fun i => ?_).mono hKB
       exact (hYc i ω).continuousOn.congr fun x hx => hYeq ω hω i x hx
     · have e : (fun x => Y x ω) = fun _ => 0 := by
-        funext x; simp only [Y]; exact dif_neg (fun h => hω h.1)
+        funext x; simp only [Y]; exact dite_eq_right (fun h => hω h.1)
       rw [e]; exact continuousOn_const
   · rcases lt_or_ge u (2 * a) with hua | hua
     · refine (prob_le_one).trans ?_

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Metric.WeylConcat at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Metric.WeylConcat at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.WeylScaling
 
 /-!
@@ -132,7 +132,7 @@ theorem weylScaleOn_le_add_of_paths {x y z : ℂ} {L₁ L₂ : ℝ} {P Q : ℝ �
       ∫⁻ t in Icc 0 L₂, ENNReal.ofReal (Real.exp (ξ * f (Q t))) := by
   set R : ℝ → ℂ := fun t => if t ≤ L₁ then P t else Q (t + -L₁) with hR
   have hR1 : EqOn (D.pt ∘ R) (D.pt ∘ P) (Icc 0 L₁) := fun t ht => by
-    simp only [Function.comp_apply, hR, if_pos ht.2]
+    simp only [Function.comp_apply, hR, ite_eq_left ht.2]
   have hR2 : EqOn R (Q ∘ fun t => t + -L₁) (Icc L₁ (L₁ + L₂)) := fun t ht => by
     rcases ht.1.eq_or_lt with h | h
     · subst h; simp [hR, hP1, hQ0]
@@ -150,8 +150,8 @@ theorem weylScaleOn_le_add_of_paths {x y z : ℂ} {L₁ L₂ : ℝ} {P Q : ℝ �
   have hRU : ∀ t ∈ Icc 0 (L₁ + L₂), R t ∈ U := by
     intro t ht
     by_cases h : t ≤ L₁
-    · simp only [hR, if_pos h]; exact hPU t ⟨ht.1, h⟩
-    · simp only [hR, if_neg h]
+    · simp only [hR, ite_eq_left h]; exact hPU t ⟨ht.1, h⟩
+    · simp only [hR, ite_eq_right h]
       exact hQU _ ⟨by linarith [not_le.1 h], by linarith [ht.2]⟩
   refine (weylScaleOn_le (add_nonneg hL₁ hL₂) (continuousOn_of_hasUnitSpeedOn hu) hu hR0 hRL
     hRU).trans_eq ?_
@@ -159,7 +159,7 @@ theorem weylScaleOn_le_add_of_paths {x y z : ℂ} {L₁ L₂ : ℝ} {P Q : ℝ �
     lintegral_union measurableSet_Ioc
       (Set.disjoint_left.2 fun t h1 h2 => not_le.2 h2.1 h1.2)]
   congr 1
-  · exact setLIntegral_congr_fun measurableSet_Icc fun t ht => by simp only [hR, if_pos ht.2]
+  · exact setLIntegral_congr_fun measurableSet_Icc fun t ht => by simp only [hR, ite_eq_left ht.2]
   · rw [setLIntegral_congr Ioc_ae_eq_Icc, setLIntegral_congr_fun measurableSet_Icc
       (g := fun t => ENNReal.ofReal (Real.exp (ξ * f (Q (t + -L₁)))))
       (fun t ht => by simp only [hR2 ht, Function.comp_apply]),

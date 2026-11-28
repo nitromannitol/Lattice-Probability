@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryReflectedLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryReflectedLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationarySpeedMeasure
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 
@@ -33,7 +33,7 @@ noncomputable def reflectedSpeedLaw (PF : ProcessFamily V) (m : V → ℝ) : Mea
 
 theorem reflectedSpeedLaw_isFinite (PF : ProcessFamily V) (m : V → ℝ)
     (hmsum : Summable m) : IsFiniteMeasure (reflectedSpeedLaw PF m) := by
-  letI := vertexSpeedMeasure_isFinite m hmsum
+  let := vertexSpeedMeasure_isFinite m hmsum
   unfold reflectedSpeedLaw
   infer_instance
 

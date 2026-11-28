@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.PsiDecomp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.PsiDecomp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiField
 
 /-!
@@ -79,7 +79,7 @@ theorem ae_phiMN_sub_psiMN_eq_sum (hW : IsWhiteNoise P W) (Q : PsiParams) :
     ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω).sub
       ((isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le n)).cont ω)
   have hg : Continuous fun x => ∑ m ∈ Finset.range n, deltaM Q W P m x ω :=
-    continuous_finset_sum _ fun m _ => continuous_deltaM hW Q m ω
+    continuous_finsetSum _ fun m _ => continuous_deltaM hW Q m ω
   intro x
   exact congrFun (Continuous.ext_on hsd hf hg fun y hy => hω n ⟨y, hy⟩) x
 

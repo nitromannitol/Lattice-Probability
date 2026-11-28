@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Var at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L7Var at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Trunc
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L5
 
@@ -185,7 +185,7 @@ lemma variance_dzzDelta_succ_le (hW : IsWhiteNoise P W) (j : ℕ) (v : ℂ) :
   set I := Ioo ((1 / 4 : ℝ) ^ (j + 1)) ((1 / 4 : ℝ) ^ j)
   have e : dzzDelta W (j + 1) v = fun ω => wnField W openSquare I v ω - etaField W I v ω := by
     funext ω
-    simp only [dzzDelta, Nat.add_one_ne_zero, if_false, tildeH, eta, Nat.add_sub_cancel, I]
+    simp only [dzzDelta, Nat.add_one_ne_zero, ite_false, tildeH, eta, Nat.add_sub_cancel, I]
     rw [← pow_mul, ← pow_mul, mul_comm (j + 1), mul_comm j, pow_mul, pow_mul]
     norm_num
   rw [e]

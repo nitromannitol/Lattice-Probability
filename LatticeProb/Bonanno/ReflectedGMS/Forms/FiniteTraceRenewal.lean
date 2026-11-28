@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceRenewal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTraceRenewal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceTransition
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ParameterizedResolvent
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventEquation
@@ -241,7 +241,7 @@ theorem finiteTraceRenewal_unique
         G.inducedTransProb hG A x.1 y.1 * v y) :
     u = v := by
   classical
-  letI : Nonempty {x // x ∈ A} :=
+  let : Nonempty {x // x ∈ A} :=
     ⟨⟨hA.choose, hA.choose_spec⟩⟩
   let d : {x // x ∈ A} → ℝ := fun x => u x - v x
   obtain ⟨x, hx, hxmax⟩ := Finset.exists_max_image Finset.univ (fun z => |d z|)

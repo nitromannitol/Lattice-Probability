@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.Upstream.BrownianMotion.Continuity.KolmogorovChentsov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.Upstream.BrownianMotion.Continuity.KolmogorovChentsov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 /-
 Copyright (c) 2025 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -981,7 +981,7 @@ lemma exists_modification_holder''' {C : ℕ → Set T} {c : ℕ → ℝ≥0∞}
     by_cases hω : ω ∈ A ∩ ⋂ n, A' n
     swap
     · unfold Y
-      simp_rw [if_neg hω]
+      simp_rw [ite_eq_right hω]
       simp [HolderOnWith]
     obtain ⟨C', hC'⟩ := hZ_holder (nt t) β₀ hβ₀_pos hβ₀_lt ω
     refine ⟨C', ?_⟩
@@ -1011,7 +1011,7 @@ lemma exists_modification_holder''' {C : ℕ → Set T} {c : ℕ → ℝ≥0∞}
       simp only [Set.mem_inter_iff, Set.mem_iInter] at hω
       simp only [indicatorProcess_apply] at hZC_eq
       convert hZC_eq ω
-      rw [if_pos]
+      rw [ite_eq_left]
       exact hω.2 _
     · simp
 

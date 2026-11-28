@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4HeatKernel at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P4HeatKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Green
 
@@ -138,21 +138,21 @@ theorem cnt_add_le (t₁ t₂ : ℕ) (m : ℤ) (r : ℝ) (hr : 2 * r ≤ |(m : �
     by_cases h : psum σ t₁ + psum τ t₂ = m
     · have hB : psum τ t₂ = m - psum σ t₁ := by omega
       have hA : psum σ t₁ = m - psum τ t₂ := by omega
-      rw [if_pos h, if_pos hB, if_pos hA, mul_one, mul_one]
+      rw [ite_eq_left h, ite_eq_left hB, ite_eq_left hA, mul_one, mul_one]
       have hor : r ≤ |(psum σ t₁ : ℝ)| ∨ r ≤ |(psum τ t₂ : ℝ)| := by
         by_contra hc
-        push_neg at hc
+        push Not at hc
         have : |(m : ℝ)| ≤ |(psum σ t₁ : ℝ)| + |(psum τ t₂ : ℝ)| := by
           rw [← h]; push_cast; exact abs_add_le _ _
         linarith
       rcases hor with h1 | h1
-      · rw [if_pos h1]
+      · rw [ite_eq_left h1]
         have := ite_nonneg_one (r ≤ |(psum τ t₂ : ℝ)|)
         linarith
-      · rw [if_pos h1]
+      · rw [ite_eq_left h1]
         have := ite_nonneg_one (r ≤ |(psum σ t₁ : ℝ)|)
         linarith
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply add_nonneg <;> apply mul_nonneg <;> exact ite_nonneg_one _
   have hsum := Finset.sum_le_sum fun σ (_ : σ ∈ univ) =>
     Finset.sum_le_sum fun τ (_ : τ ∈ univ) => hpt σ τ
@@ -374,7 +374,7 @@ theorem freeP_mul_sq_le (t : ℕ) (a b : ℤ × ℤ) (r : ℝ) (hr0 : 0 < r)
     have e2 : ((b.2 - a.2 : ℤ) : ℝ) = ((u : ℝ) - v) / 2 := by
       simp only [u, v]; push_cast; ring
     by_contra hc
-    push_neg at hc
+    push Not at hc
     rcases hr with hr | hr
     · rw [e1] at hr
       have := abs_add_le (u : ℝ) v

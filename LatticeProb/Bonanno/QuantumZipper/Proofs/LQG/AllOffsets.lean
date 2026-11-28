@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AllOffsets at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.AllOffsets at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Opens of namespaces with no copied declaration are removed (BdryVague, GaussTK). -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsetsModulus
@@ -193,7 +193,7 @@ theorem lintegral_sup_level_le [IsProbabilityMeasure P] (hX : IsFreeGFFModConstH
     have hael : ∀ l ∈ Finset.range (2 ^ m + 1), AEMeasurable (fun ω =>
         ENNReal.ofReal |bA γ X R g (dpt m l * ε) ω - Lf γ X R g ω|) P := fun l hl =>
       (continuous_abs.measurable.comp_aemeasurable (hCg k _ (hmem l hl)).1).ennreal_ofReal
-    rw [lintegral_finset_sum' _ hael]
+    rw [lintegral_finsetSum' _ hael]
     refine (Finset.sum_le_sum fun l hl => (hCg k _ (hmem l hl)).2).trans (le_of_eq ?_)
     have hC0 : 0 ≤ (2 : ℝ) ^ m + 1 := by positivity
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ENNReal.ofReal_mul hC0,

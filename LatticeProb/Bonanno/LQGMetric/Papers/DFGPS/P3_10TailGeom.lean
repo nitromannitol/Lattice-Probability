@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P3_10TailGeom at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.P3_10TailGeom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T1_5Chain
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
@@ -118,7 +118,7 @@ lemma dyIdx_lt {𝕣 : ℝ} (h𝕣 : 0 < 𝕣) (n : ℕ) {x : ℝ} (hx : 0 ≤ x
   have h := (dyIdx_bounds h𝕣 n hx).1
   have h2n : (0 : ℝ) < 2 ^ n := by positivity
   have : (dyIdx 𝕣 n x : ℝ) < 2 ^ n := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have : (2 : ℝ) ^ n * (𝕣 / 2 ^ n) ≤ (dyIdx 𝕣 n x : ℝ) * (𝕣 / 2 ^ n) :=
       mul_le_mul_of_nonneg_right hc (by positivity)
     rw [mul_div_cancel₀ _ h2n.ne'] at this; linarith

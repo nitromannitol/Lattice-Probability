@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ContinuousBracketLocalization at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ContinuousBracketLocalization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketEnvelope
 import Mathlib.Probability.Process.HittingTime
 import Mathlib.Topology.Order.IntermediateValue
@@ -23,12 +23,12 @@ theorem continuous_monotone_bracket_hitting_le_iff
   · intro hh
     have hex : ∃ j : ℝ≥0, 0 ≤ j ∧ B j ω ∈ Ici K := by
       by_contra h
-      simp only [hittingAfter, if_neg h] at hh
+      simp only [hittingAfter, ite_eq_right h] at hh
       exact WithTop.coe_ne_top (top_unique hh)
     have hclosed : IsClosed {s : ℝ≥0 | 0 ≤ s ∧ B s ω ∈ Ici K} :=
       isClosed_Ici.inter (isClosed_Ici.preimage hc)
     have hmem := hclosed.csInf_mem hex (OrderBot.bddBelow _)
-    rw [hittingAfter, if_pos hex] at hh
+    rw [hittingAfter, ite_eq_left hex] at hh
     exact hmem.2.trans (hm (WithTop.coe_le_coe.mp hh))
   · intro ht
     exact hittingAfter_le_of_mem (show (0 : ℝ≥0) ≤ t from bot_le) ht
@@ -55,7 +55,7 @@ theorem isStoppingTime_continuous_diagonal_bracket_hitting
       exact fun hs => hs.2 (hω.mp hs.1)
     have hshape : {ω | ¬ω ∉ S \ A} = S \ A := by
       ext ω
-      simp only [Set.mem_setOf_eq, not_not]
+      simp only [Set.mem_ofPred_eq, not_not]
     rw [← hshape]
     exact ae_iff.mp hnot
   have hAS : P (A \ S) = 0 := by
@@ -64,12 +64,12 @@ theorem isStoppingTime_continuous_diagonal_bracket_hitting
       exact fun hs => hs.2 (hω.mpr hs.1)
     have hshape : {ω | ¬ω ∉ A \ S} = A \ S := by
       ext ω
-      simp only [Set.mem_setOf_eq, not_not]
+      simp only [Set.mem_ofPred_eq, not_not]
     rw [← hshape]
     exact ae_iff.mp hnot
   have hset : S = (A \ (A \ S)) ∪ (S \ A) := by
     ext ω
-    simp only [Set.mem_diff, Set.mem_union]
+    simp only [Set.mem_sdiff, Set.mem_union]
     tauto
   change MeasurableSet[F t] S
   rw [hset]

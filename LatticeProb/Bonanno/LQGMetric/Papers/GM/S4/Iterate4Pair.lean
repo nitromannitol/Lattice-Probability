@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4Pair at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.GM.S4.Iterate4Pair at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3Gt1
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.IterateT42
@@ -115,7 +115,7 @@ theorem gm_exists_T42Radii {D : DistC → ContMetric} {sel : ℂ → ℂ → Dis
   have H1 := H.2.2.2.2.1
   refine ⟨fun _ ε => if hε : ε ∈ Ioc (0 : ℝ) ε₀ then Classical.choose (H1 ε hε) else fun _ => 0,
     fun ε hε => ?_⟩
-  simp only [dif_pos hε]
+  simp only [dite_eq_left hε]
   exact Classical.choose_spec (H1 ε hε)
 
 /-- **packet E** (D89b): the per-pair statement and the union bound over the grid pairs give

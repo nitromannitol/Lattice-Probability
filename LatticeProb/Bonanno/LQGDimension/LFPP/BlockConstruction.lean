@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstruction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.BlockConstruction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux6
 
 /-!
@@ -199,7 +199,7 @@ theorem mem_U_of_near {v : ℂ} {s' : ℝ} (hs' : s' ∈ Icc (0 : ℝ) 1) {c : �
     have := Complex.abs_im_le_norm (v - s')
     simpa using this
   refine ⟨?_, ?_⟩
-  · simp only [U, mem_setOf_eq]
+  · simp only [U, mem_ofPred_eq]
     constructor
     · have : |v.re| ≤ |v.re - s'| + |s'| := by
         calc |v.re| = |(v.re - s') + s'| := by ring_nf

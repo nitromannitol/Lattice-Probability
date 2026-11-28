@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistFieldOsc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistFieldOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistGradientEvent
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenObs
 
@@ -30,7 +30,7 @@ theorem pt_dist_field_osc_tail (V : Set ℂ)
   obtain ⟨C, σ2, hC, hσ2, htail⟩ := pt_dist_grad_bounded_tail V hV
   refine ⟨C, σ2, hC, hσ2, ?_⟩
   intro Ω _ P W hW k t ht
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hpn : ((2 : ℝ) ^ k)⁻¹ ≤ 1 :=
     inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
   obtain ⟨Y, -, hYae, _, hYc, -⟩ :=

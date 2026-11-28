@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.CurveGeometry at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTInput.CurveGeometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import Mathlib
@@ -235,7 +235,7 @@ private theorem ae_exists_segmentBallEvent
     {R : ℝ} (hR : 0 < R) {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) :
     ∀ᵐ ω ∂P, ∃ n : ℕ,
       SegmentsContainBalls (ηL ω) R r (1 / ((n : ℝ) + 2)) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨C, hC⟩ := D.segmentsContainBalls R hR r hr 1
   let ε : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 2)
   let bad : Set Ω := {ω | ∀ n, ¬ SegmentsContainBalls (ηL ω) R r (ε n)}

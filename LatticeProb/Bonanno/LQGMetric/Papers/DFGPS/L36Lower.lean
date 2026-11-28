@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Lower at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36Lower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Graph
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.XiQBound
@@ -124,7 +124,7 @@ theorem graphLFPP_ge {ε : ℝ} (hε : 0 < ε) (hε4 : ε ≤ 1/4) (φ : ℂ →
     A / (Real.sqrt 2 * ε * Real.exp (ξ * LQGDimension.Blueprint.Draft.osc φ (8 * ε))) ≤
       graphLFPP ξ ε φ (leftVerts ε 1) (rightVerts ε 1) (rS 1) := by
   obtain ⟨L₀, hL₀, h0, h1⟩ := exists_graphPath hε hε4
-  haveI : Nonempty {L : List ℂ // IsGraphPath ε (rS 1) L ∧ (∃ x ∈ L.head?, x ∈ leftVerts ε 1) ∧
+  have : Nonempty {L : List ℂ // IsGraphPath ε (rS 1) L ∧ (∃ x ∈ L.head?, x ∈ leftVerts ε 1) ∧
       ∃ y ∈ L.getLast?, y ∈ rightVerts ε 1} := ⟨⟨L₀, hL₀, h0, h1⟩⟩
   have hc : 0 < Real.sqrt 2 * ε * Real.exp (ξ * LQGDimension.Blueprint.Draft.osc φ (8 * ε)) := by
     have : 0 < Real.sqrt 2 := Real.sqrt_pos.2 (by norm_num)
@@ -195,9 +195,9 @@ theorem lem3_6_lower_one (hKU : DGThm1_5KU) {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : �
     by_contra hc
     simp only [mem_union, not_or] at hc
     obtain ⟨⟨hAω, hBω⟩, hNω⟩ := hc
-    simp only [A, mem_setOf_eq, not_not] at hAω
-    simp only [B, mem_setOf_eq, not_lt] at hBω
-    simp only [hN, mem_setOf_eq, not_not] at hNω
+    simp only [A, mem_ofPred_eq, not_not] at hAω
+    simp only [B, mem_ofPred_eq, not_lt] at hBω
+    simp only [hN, mem_ofPred_eq, not_not] at hNω
     apply hω
     rw [hNω.1, mul_zero, Real.exp_zero, mul_one]
     have hcongr : graphLFPP ξ δ (fun x => circleAvg (h ω) δ x) (leftVerts δ 1) (rightVerts δ 1)

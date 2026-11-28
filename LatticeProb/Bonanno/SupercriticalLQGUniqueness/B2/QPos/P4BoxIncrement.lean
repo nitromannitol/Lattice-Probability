@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4BoxIncrement at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4BoxIncrement at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Telescope
 
  
@@ -50,11 +50,11 @@ theorem green_le_tele (z : ℤ × ℤ) (ℓ : ℕ) (hℓ : 2 ≤ ℓ) (i : ℕ) 
       · rw [le_abs']; right; nlinarith
     by_cases h1 : |c.1 - z.1| < 4 ^ i * (8 * ℓ)
     · have h2 : ¬ |c.2 - z.2| < 4 ^ i * (8 * ℓ) := fun h => hc ⟨h1, h⟩
-      push_neg at h2
+      push Not at h2
       right
       have := key c.2 a.2 z.2 h2 ha.2
       exact_mod_cast this
-    · push_neg at h1
+    · push Not at h1
       left
       have := key c.1 a.1 z.1 h1 ha.1
       exact_mod_cast this

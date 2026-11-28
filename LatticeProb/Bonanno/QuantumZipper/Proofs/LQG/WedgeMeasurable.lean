@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.WedgeMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.GoodMeasurable
 import LatticeProb.Bonanno.QuantumZipper.LQG.Wedge
 import Mathlib.Probability.BrownianMotion.Basic
@@ -109,7 +109,7 @@ theorem measurable_scaleG (γ : ℝ) : Measurable (scaleG γ) :=
 theorem scaleG_coords {γ : ℝ} {x : FieldSample} (hx : IsLQGGood γ x) :
     scaleG γ (coords x) = scaleParam γ x := by
   have hx' : IsLQGGood γ (reconstruct (coords x)) := (GoodSample.isLQGGood_iff_reconstruct γ x).2 hx
-  simp only [scaleG, if_pos hx']
+  simp only [scaleG, ite_eq_left hx']
   exact scaleParam_congr (avgReg_reconstruct_coords x) γ
 
 /-- **Conditional measurability of canonical data.** -/
@@ -153,7 +153,7 @@ theorem zeroIn_iff {g : ℝ → ℝ} (hg : Continuous g) {a b : ℝ} (hab : a < 
     obtain ⟨m, hm⟩ := exists_nat_one_div_lt hpos
     obtain ⟨q, hq1, hq2, hq3⟩ := h m
     have := hmin (show (q : ℝ) ∈ Icc a b from ⟨hq1, hq2⟩)
-    simp only [mem_setOf_eq, Function.comp] at this
+    simp only [mem_ofPred_eq, Function.comp] at this
     linarith
 
 theorem measurable_zeroIn {Ω : Type*} [MeasurableSpace Ω] {f : Ω → ℝ → ℝ}
@@ -179,7 +179,7 @@ theorem bddAbove_zeros_iff {g : ℝ → ℝ} :
   · rintro ⟨N, hN⟩
     refine ⟨N, fun s hs => ?_⟩
     by_contra h
-    push_neg at h
+    push Not at h
     refine hN ⌈s⌉₊ ⟨s, ⟨h.le, ?_⟩, hs.2⟩
     have := Nat.le_ceil s
     have : (0 : ℝ) ≤ N := N.cast_nonneg
@@ -227,12 +227,12 @@ theorem measurable_lastZero {Ω : Type*} [MeasurableSpace Ω] {f : Ω → ℝ �
       simp only [mem_preimage, mem_Ioi, mem_univ, iff_true]
       exact hc0.trans_le (Real.sSup_nonneg fun s hs => hs.1)
     rw [e]; exact MeasurableSet.univ
-  · push_neg at hc0
+  · push Not at hc0
     have e : (fun ω => lastZero (f ω)) ⁻¹' Ioi c =
         {ω | (∃ N : ℕ, ∀ n : ℕ, ¬ ZeroIn (f ω) N (N + n + 1)) ∧
           ∃ n : ℕ, ZeroIn (f ω) (c + 1 / ((n : ℝ) + 1)) (c + 1 / ((n : ℝ) + 1) + n + 1)} := by
       ext ω
-      simp only [mem_preimage, mem_Ioi, mem_setOf_eq]
+      simp only [mem_preimage, mem_Ioi, mem_ofPred_eq]
       rw [lt_lastZero_iff hc0, bddAbove_zeros_iff, exists_zero_gt_iff hc0]
     rw [e]
     refine measurableSet_setOfPred.2 ((Measurable.exists fun N => Measurable.forall fun n =>
@@ -389,7 +389,7 @@ theorem aemeasurable_coords_wedgeField {Ω : Type*} [MeasurableSpace Ω] {P : Me
   have hae : ∀ᵐ ω ∂P, ω ∈ G ∩ G' := by
     rw [ae_iff]
     refine measure_mono_null (fun ω hω => ?_) (measure_union_null hG0 hG'0)
-    simp only [mem_setOf_eq, mem_inter_iff, not_and_or] at hω
+    simp only [mem_ofPred_eq, mem_inter_iff, not_and_or] at hω
     rcases hω with h | h
     · exact Or.inl h
     · exact Or.inr h

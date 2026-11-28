@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteDirichletEnergyLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteDirichletEnergyLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteDirichletMinimizers
 
 /-!
@@ -80,7 +80,7 @@ noncomputable def restrictedEnergy (S : Set V) (f : V → ℝ) : ℝ :=
 /-- Every function has finite energy on a finite level. -/
 theorem hasFiniteEnergy_restrict_finset (K : Finset V) (f : V → ℝ) :
     (restrictGraph G (↑K : Set V)).HasFiniteEnergy (fun x : (↑K : Set V) => f ↑x) := by
-  haveI := K.finite_toSet.to_subtype
+  have := K.finite_toSet.to_subtype
   exact Summable.of_finite
 
 /-- **Restricting to a smaller vertex set decreases the energy.** -/
@@ -215,12 +215,12 @@ theorem tendsto_levelEnergy_of_tendsto_pointwise (hA : BoundaryAnchored G A)
   -- each level block of the limit is controlled by the supremum of the level energies
   have hlevel_g : ∀ m : ℕ, restrictedEnergy G (↑(L m)) g ≤ M := by
     intro m
-    haveI : Fintype (↑(L m) : Set V) := (L m).finite_toSet.fintype
+    have : Fintype (↑(L m) : Set V) := (L m).finite_toSet.fintype
     have hlim : Tendsto (fun n => restrictedEnergy G (↑(L m)) (F n)) atTop
         (𝓝 (restrictedEnergy G (↑(L m)) g)) := by
       simp only [restrictedEnergy, ReflectedWalk.ConductanceGraph.Energy, tsum_fintype,
         ReflectedWalk.ConductanceGraph.gradSq]
-      refine Tendsto.div_const (tendsto_finset_sum _ fun q _ => ?_) 2
+      refine Tendsto.div_const (tendsto_finsetSum _ fun q _ => ?_) 2
       exact (((hg ((q.2 : V))).sub (hg ((q.1 : V)))).pow 2).const_mul _
     refine le_of_tendsto hlim ?_
     filter_upwards [eventually_ge_atTop m] with n hn

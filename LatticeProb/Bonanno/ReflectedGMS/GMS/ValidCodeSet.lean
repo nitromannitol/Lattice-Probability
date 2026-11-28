@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.ValidCodeSet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.ValidCodeSet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransferGMS
 import Mathlib.Util.AssertNoSorry
 
@@ -115,7 +115,7 @@ theorem isClosed_setOf_inter_nonempty :
   have heq : {p : CompactCell × CompactCell | ((p.1 : Set Plane) ∩ p.2).Nonempty} =
       {p : CompactCell × CompactCell | Disjoint (p.1 : Set Plane) p.2}ᶜ := by
     ext p
-    simp only [mem_setOf_eq, mem_compl_iff, not_disjoint_iff_nonempty_inter]
+    simp only [mem_ofPred_eq, mem_compl_iff, not_disjoint_iff_nonempty_inter]
   rw [heq]
   exact TopologicalSpace.NonemptyCompacts.isOpen_setOfPred_disjoint_coe.isClosed_compl
 
@@ -315,7 +315,7 @@ noncomputable def cellLabel (r : RawCode) (K : Cell) : ℕ :=
 theorem slot_cellLabel {r : RawCode} {K : Cell} (h : ∃ n, r.1 n = some K) :
     r.1 (cellLabel r K) = some K := by
   unfold cellLabel
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem IsGoodCode.cellLabel_eq {r : RawCode} (hr : IsGoodCode r) {n : ℕ} {K : Cell}
@@ -341,14 +341,14 @@ theorem decodeConfig_c_of_not {r : RawCode} {K K' : Cell}
     (h : ¬ ((∃ n, r.1 n = some K) ∧ ∃ m, r.1 m = some K')) : (decodeConfig r).c K K' = 0 := by
   show decodeCond r K K' = 0
   unfold decodeCond
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem decodeConfig_c_of_mem {r : RawCode} {K K' : Cell}
     (h : (∃ n, r.1 n = some K) ∧ ∃ m, r.1 m = some K') :
     (decodeConfig r).c K K' = r.2 (cellLabel r K) (cellLabel r K') := by
   show decodeCond r K K' = _
   unfold decodeCond
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem IsGoodCode.decodeConfig_c {r : RawCode} (hr : IsGoodCode r) {n m : ℕ} {K K' : Cell}
     (hn : r.1 n = some K) (hm : r.1 m = some K') : (decodeConfig r).c K K' = r.2 n m := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.ContinuousExitProperties at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.ContinuousExitProperties at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
 import Mathlib.Topology.Order.Monotone
 import Mathlib.Topology.Order.DenselyOrdered
@@ -64,7 +64,7 @@ theorem continuousExitTime_mem_frontier (hU : IsOpen U)
     apply pos_iff_ne_zero.mpr
     intro htzero
     exact hout (by simpa only [htzero] using hstart)
-  letI : NeBot (𝓝[<] t) := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
+  let : NeBot (𝓝[<] t) := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
   have hlimit : Tendsto (fun s : ℝ≥0 ↦ z + ω s) (𝓝[<] t) (𝓝 (z + ω t)) :=
     (continuous_const.add ω.continuous).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hinside : ∀ᶠ s in 𝓝[<] t, z + ω s ∈ U := by

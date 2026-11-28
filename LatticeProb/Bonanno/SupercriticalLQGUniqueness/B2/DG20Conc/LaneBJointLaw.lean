@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBJointLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBJointLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseLaw
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiField
 
@@ -24,8 +24,8 @@ theorem laneB_map_whiteNoise_eq
     (W : WNSpace → Ω → ℝ) (V : WNSpace → Ω' → ℝ)
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P' V) :
     P.map (fun ω f => W f ω) = P'.map (fun ω f => V f ω) := by
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
-  letI : IsProbabilityMeasure P' := hV.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P' := hV.isProbabilityMeasure
   refine map_eq_of_forall_finset'
     (measurable_pi_iff.mpr hW.measurable).aemeasurable
     (measurable_pi_iff.mpr hV.measurable).aemeasurable fun I => ?_

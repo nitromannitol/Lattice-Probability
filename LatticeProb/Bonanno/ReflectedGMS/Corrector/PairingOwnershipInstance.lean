@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.PairingOwnershipInstance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.PairingOwnershipInstance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.OwnedFieldPairingTransport
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedProjectionProducers
 
@@ -168,11 +168,11 @@ theorem activeEdge_of_activeOwner_eq_some (F : IndexedCells V) (D : Grid) (m : �
   classical
   unfold activeOwner at h
   by_cases hex : ∃ t : SquareIndex, ActiveEdge F D m t p
-  · rw [dif_pos hex] at h
+  · rw [dite_eq_left hex] at h
     have hs : hex.choose = s := Option.some.inj h
     rw [← hs]
     exact hex.choose_spec
-  · rw [dif_neg hex] at h
+  · rw [dite_eq_right hex] at h
     exact absurd h (by simp)
 
 theorem activeOwner_eq_some_of_activeEdge (F : IndexedCells V)
@@ -182,7 +182,7 @@ theorem activeOwner_eq_some_of_activeEdge (F : IndexedCells V)
   classical
   have hex : ∃ t : SquareIndex, ActiveEdge F D m t p := ⟨s, h⟩
   unfold activeOwner
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact congrArg some (activeEdge_unique F hcell D m hex.choose_spec h)
 
 theorem not_activeEdge_of_activeOwner_eq_none (F : IndexedCells V) (D : Grid) (m : ℝ)
@@ -192,7 +192,7 @@ theorem not_activeEdge_of_activeOwner_eq_none (F : IndexedCells V) (D : Grid) (m
   intro hs
   have hex : ∃ t : SquareIndex, ActiveEdge F D m t p := ⟨s, hs⟩
   unfold activeOwner at h
-  rw [dif_pos hex] at h
+  rw [dite_eq_left hex] at h
   exact absurd h (by simp)
 
 /-- Active edges are unoriented. -/
@@ -302,19 +302,19 @@ theorem labelOwner_pair (R : MarkedReRooting Ω) (m : ℝ) (ω : Ω) (a b : ℕ)
     labelOwner R m ω (a, b)
       = activeOwner (decode (R.env ω)) (R.grid ω) m (⟨a, ha⟩, ⟨b, hb⟩) := by
   unfold labelOwner
-  rw [dif_pos ha, dif_pos hb]
+  rw [dite_eq_left ha, dite_eq_left hb]
 
 theorem labelOwner_eq_none_of_fst (R : MarkedReRooting Ω) (m : ℝ) (ω : Ω) {a : ℕ}
     (ha : ¬ ((R.env ω).val.1 a).isSome) (b : ℕ) : labelOwner R m ω (a, b) = none := by
   unfold labelOwner
-  rw [dif_neg ha]
+  rw [dite_eq_right ha]
 
 theorem labelOwner_eq_none_of_snd (R : MarkedReRooting Ω) (m : ℝ) (ω : Ω) (a : ℕ) {b : ℕ}
     (hb : ¬ ((R.env ω).val.1 b).isSome) : labelOwner R m ω (a, b) = none := by
   unfold labelOwner
   by_cases ha : ((R.env ω).val.1 a).isSome
-  · rw [dif_pos ha, dif_neg hb]
-  · rw [dif_neg ha]
+  · rw [dite_eq_left ha, dite_eq_right hb]
+  · rw [dite_eq_right ha]
 
 theorem labelOwner_symm (R : MarkedReRooting Ω) (m : ℝ) (ω : Ω) (p : ℕ × ℕ) :
     labelOwner R m ω (p.2, p.1) = labelOwner R m ω p := by

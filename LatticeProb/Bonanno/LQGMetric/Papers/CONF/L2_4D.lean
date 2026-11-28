@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L2_4D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L2_4D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_4C
 
 /-!
@@ -80,7 +80,7 @@ theorem side_approx
     have h2 : e n < 1 / ((n : ℝ) + 1) := by
       simp only [he]; linarith [show (0 : ℝ) < 1 / ((n : ℝ) + 1) by positivity]
     rw [abs_lt] at h1
-    cases left <;> simp only [sideSeq, Bool.false_eq_true, if_true, if_false] at h1 ⊢ <;> linarith
+    cases left <;> simp only [sideSeq, Bool.false_eq_true, ite_true, ite_false] at h1 ⊢ <;> linarith
   obtain ⟨ψ, Q'', hψ, hconv⟩ := exists_subseq_supDist hbc hs.le hGs
   have hrψ : Tendsto (fun n => r (ψ n)) atTop (𝓝 t₀) := hrT.comp hψ.tendsto_atTop
   have hyψ : Tendsto (fun n => φ (r (ψ n))) atTop (𝓝 y) := ht₀ ▸ (hφ.1.tendsto t₀).comp hrψ

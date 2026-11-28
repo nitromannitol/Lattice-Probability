@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.GoodSample at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.GoodSample at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularClosure
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Field.Factorization
@@ -144,7 +144,7 @@ theorem gs_tluo_smooth_continuous {φ : ℂ → ℝ} (hφ : ContinuousOn φ Hbar
   have hp2 : 0 < p.2 := hp.2.2
   rw [abs_of_pos hp2] at this
   have := hp.1
-  simp only [ht_def, mem_setOf_eq] at this
+  simp only [ht_def, mem_ofPred_eq] at this
   linarith
 
 /-- Adding a deterministic function continuous on `Hbar` preserves regularity. -/

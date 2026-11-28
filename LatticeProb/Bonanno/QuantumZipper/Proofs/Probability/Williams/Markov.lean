@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.Markov at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.Markov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Reversal
@@ -104,7 +104,7 @@ theorem lintegral_pair_eq [IsFiniteMeasure P] {α β : Type*} [MeasurableSpace �
     {f : Ω → α} {g : Ω → β} (hf : Measurable f) (hg : Measurable g) (hind : IndepFun f g P)
     {Φ : α → β → ℝ≥0∞} (hΦ : Measurable (Function.uncurry Φ)) :
     ∫⁻ ω, Φ (f ω) (g ω) ∂P = ∫⁻ ω, ∫⁻ ω', Φ (f ω) (g ω') ∂P ∂P := by
-  haveI : IsFiniteMeasure (P.map g) := Measure.isFiniteMeasure_map P g
+  have : IsFiniteMeasure (P.map g) := Measure.isFiniteMeasure_map P g
   have hΦm : Measurable fun p : α × β => Φ p.1 p.2 := hΦ
   have hpairm : Measurable fun ω => (f ω, g ω) := hf.prod hg
   have hmap := hind.map_prod_eq_prod_map_map hf.aemeasurable hg.aemeasurable
@@ -164,7 +164,7 @@ theorem markov_fixed (hb : GoodBM b P) (σ μ : ℝ) (l : ℝ≥0)
         (fun u => dpath σ μ b ω (l + u) - dpath σ μ b ω l) ∂P
       = ∫⁻ ω, A (fun t => dpath σ μ b ω (min t l))
           * ∫⁻ ω', G (dpath σ μ b ω l) (dpath σ μ b ω') ∂P ∂P := by
-  haveI : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hb.pre.isGaussianProcess.isProbabilityMeasure
   have hle : pastFilt b hb.meas l ≤ mΩ := (pastFilt b hb.meas).le' l
   -- the stopped past and the value at `l` are measurable for the past of `b` up to `l`
   have hstopped : Measurable[pastFilt b hb.meas l]

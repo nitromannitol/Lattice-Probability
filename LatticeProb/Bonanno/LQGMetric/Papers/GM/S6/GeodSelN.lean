@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S6.GeodSelN at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S6.GeodSelN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
 import LatticeProb.Bonanno.LQGMetric.Meas.Geod
 import LatticeProb.Bonanno.LQGMetric.Metric.WeylLQG
@@ -87,7 +87,7 @@ theorem lawPsi_ae_unique (hMQ : MQThm1_2Weak) {γ : ℝ} (hγ : 0 < γ)
     have hid : IsWholePlaneGFF id lawPsi := by rw [hmap]; exact isWholePlaneGFF_id_map hψ
     filter_upwards [hMQ γ hγ hγ2 D c hD lawPsi id hid a b hab] with g hg
     exact hg
-  · have h0 : normGFFLaw = 0 := by classical exact dif_neg hex
+  · have h0 : normGFFLaw = 0 := by classical exact dite_eq_right hex
     simp [lawPsi, h0]
 
 /-- `IsGeod01` is unchanged when the metric is multiplied by a constant `κ > 0` -/

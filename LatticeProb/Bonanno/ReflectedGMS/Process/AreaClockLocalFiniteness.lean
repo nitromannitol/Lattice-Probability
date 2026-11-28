@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockLocalFiniteness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClockLocalFiniteness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.LocalAreaSummability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnClockCompatibility
@@ -152,7 +152,7 @@ theorem lintegral_localAreaClockDensity_vertexSpeedMeasure
       apply tsum_congr
       intro v
       by_cases hv : Hits F (Metric.closedBall (0 : Plane) R) v
-      · simp only [localAreaClockDensity, hv, if_pos, areaClockDensity]
+      · simp only [localAreaClockDensity, hv, ite_eq_left, areaClockDensity]
         rw [← ENNReal.ofReal_mul (div_nonneg
           (StatementIngredients.cellArea_pos F hF v).le (hm v).le)]
         congr 1
@@ -204,7 +204,7 @@ theorem lintegral_dyadicWeightedOccupationClock_reflectedSpeedLaw
     (∫⁻ ω, dyadicWeightedOccupationClock PF q t ω
       ∂reflectedSpeedLaw PF m) =
       ENNReal.ofReal (t : ℝ) * (∫⁻ v, q v ∂vertexSpeedMeasure m) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let H : PF.Ω → ℝ → ℝ≥0∞ := fun ω r ↦
     (Icc (0 : ℝ) (t : ℝ)).indicator
       (fun r ↦ (dyadicLimit PF.X (Real.toNNReal r) ω).elim 0 q) r

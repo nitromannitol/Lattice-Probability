@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W4Pos at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W4Pos at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.OccupationHit2
 
@@ -67,7 +67,7 @@ theorem mem_posSet_iff {w : ℝ≥0 → ℝ} (hw : Continuous w) (r : ℝ≥0) :
     have hpos : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := by positivity
     obtain ⟨q, hq⟩ := exists_rat_near hw ht hpos
     have h1 := mem_iInter.1 hn q
-    simp only [mem_setOf_eq] at h1
+    simp only [mem_ofPred_eq] at h1
     have := (abs_lt.1 hq).2
     linarith
   · intro h
@@ -76,7 +76,7 @@ theorem mem_posSet_iff {w : ℝ≥0 → ℝ} (hw : Continuous w) (r : ℝ≥0) :
     have hm : 0 < w t0 := h t0 ht0.2
     obtain ⟨n, hn⟩ := exists_nat_one_div_lt hm
     refine mem_iUnion.2 ⟨n, mem_iInter.2 fun q => ?_⟩
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     have h2 : w t0 ≤ w (min (Real.toNNReal q) r) :=
       hmin ⟨zero_le, min_le_right _ _⟩
     rw [one_div] at hn
@@ -103,7 +103,7 @@ theorem mem_zeroSet_iff {w : ℝ≥0 → ℝ} (hw : Continuous w) :
     refine le_of_forall_pos_lt_add fun ε hε => ?_
     obtain ⟨j, hj⟩ := exists_nat_one_div_lt hε
     obtain ⟨q, hq⟩ := mem_iUnion.1 (mem_iInter.1 hk j)
-    simp only [mem_setOf_eq] at hq
+    simp only [mem_ofPred_eq] at hq
     have h2 : |w t0| ≤ |w (min (Real.toNNReal q) (k : ℝ≥0))| :=
       hmin ⟨zero_le, min_le_right _ _⟩
     rw [one_div] at hj
@@ -114,7 +114,7 @@ theorem mem_zeroSet_iff {w : ℝ≥0 → ℝ} (hw : Continuous w) :
     have hpos : (0 : ℝ) < ((j : ℝ) + 1)⁻¹ := by positivity
     obtain ⟨q, hq⟩ := exists_rat_near hw (show t ≤ (k : ℝ≥0) by exact_mod_cast hk) hpos
     refine mem_iUnion.2 ⟨q, ?_⟩
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     rwa [ht, sub_zero] at hq
 
 end QuantumZipper.Williams

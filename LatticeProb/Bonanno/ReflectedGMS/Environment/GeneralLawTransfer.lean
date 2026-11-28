@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.GeneralLawTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.GeneralLawTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralLaws
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CodeGeneralValid
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicLawIngredients
@@ -63,7 +63,7 @@ theorem measurableSet_finiteRows : MeasurableSet {r : RawCode | FiniteRows r} :=
   have hset : {r : RawCode | FiniteRows r} =
       ⋂ n : ℕ, ⋃ N : ℕ, ⋂ m : ℕ, {r : RawCode | r.2 n m = 0 ∨ m ≤ N} := by
     ext r
-    simp only [mem_setOf_eq, mem_iInter, mem_iUnion]
+    simp only [mem_ofPred_eq, mem_iInter, mem_iUnion]
     refine forall_congr' fun n => ?_
     constructor
     · intro h
@@ -165,7 +165,7 @@ noncomputable def envOfFiniteRowsOr (d : Env) (e : EnvGeneral) : Env :=
 theorem envOfFiniteRowsOr_of_finiteRows (d : Env) (e : EnvGeneral) (h : FiniteRows e.val) :
     envOfFiniteRowsOr hA d e = envOfFiniteRows hA e h := by
   classical
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem measurable_envOfFiniteRowsOr (d : Env) : Measurable (envOfFiniteRowsOr hA d) := by
   classical
@@ -173,11 +173,11 @@ theorem measurable_envOfFiniteRowsOr (d : Env) : Measurable (envOfFiniteRowsOr h
       fun e => if FiniteRows e.val then e.val else d.val := by
     funext e
     by_cases h : FiniteRows e.val
-    · rw [envOfFiniteRowsOr_of_finiteRows hA d e h, if_pos h]
+    · rw [envOfFiniteRowsOr_of_finiteRows hA d e h, ite_eq_left h]
       rfl
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       show (dite (FiniteRows e.val) (fun h => envOfFiniteRows hA e h) fun _ => d).val = d.val
-      rw [dif_neg h]
+      rw [dite_eq_right h]
   have hm : Measurable fun e : EnvGeneral => (envOfFiniteRowsOr hA d e).val := by
     rw [hval]
     exact Measurable.ite measurableSet_finiteRows_envGeneral measurable_subtype_coe
@@ -227,7 +227,7 @@ theorem lintegral_validLaw_eq (hfin : ∀ᵐ e ∂generalLaw P hP, FiniteRows e.
           ∂generalLaw P hP := by
         refine lintegral_congr_ae ?_
         filter_upwards [hfin] with e he
-        rw [dif_pos he, hgG']
+        rw [dite_eq_left he, hgG']
         rfl
 
 /-! ### Mass transport -/
@@ -245,13 +245,13 @@ theorem extendedKernelFun_of_finiteRows (e : EnvGeneral) (h : FiniteRows e.val) 
     extendedKernelFun hA T d (e, w, z) = T.toFun (envOfFiniteRows hA e h, w, z) := by
   classical
   show (if FiniteRows e.val then T.toFun (envOfFiniteRowsOr hA d e, w, z) else 0) = _
-  rw [if_pos h, envOfFiniteRowsOr_of_finiteRows hA d e h]
+  rw [ite_eq_left h, envOfFiniteRowsOr_of_finiteRows hA d e h]
 
 theorem extendedKernelFun_of_not_finiteRows (e : EnvGeneral) (h : ¬ FiniteRows e.val)
     (w z : Plane) : extendedKernelFun hA T d (e, w, z) = 0 := by
   classical
   show (if FiniteRows e.val then T.toFun (envOfFiniteRowsOr hA d e, w, z) else 0) = _
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem measurable_extendedKernelFun : Measurable (extendedKernelFun hA T d) := by
   classical
@@ -297,9 +297,9 @@ theorem massTransport_validLaw (hfin : ∀ᵐ e ∂generalLaw P hP, FiniteRows e
         else 0 := by
     intro e
     by_cases he : FiniteRows e.val
-    · rw [dif_pos he]
+    · rw [dite_eq_left he]
       exact lintegral_congr fun z => extendedKernelFun_of_finiteRows hA T d e he 0 z
-    · rw [dif_neg he]
+    · rw [dite_eq_right he]
       calc (∫⁻ z : Plane, (extendedKernel hA T d).toFun (e, 0, z) ∂volume)
           = ∫⁻ _z : Plane, (0 : ℝ≥0∞) ∂volume :=
             lintegral_congr fun z => extendedKernelFun_of_not_finiteRows hA T d e he 0 z
@@ -310,9 +310,9 @@ theorem massTransport_validLaw (hfin : ∀ᵐ e ∂generalLaw P hP, FiniteRows e
         else 0 := by
     intro e
     by_cases he : FiniteRows e.val
-    · rw [dif_pos he]
+    · rw [dite_eq_left he]
       exact lintegral_congr fun z => extendedKernelFun_of_finiteRows hA T d e he z 0
-    · rw [dif_neg he]
+    · rw [dite_eq_right he]
       calc (∫⁻ z : Plane, (extendedKernel hA T d).toFun (e, z, 0) ∂volume)
           = ∫⁻ _z : Plane, (0 : ℝ≥0∞) ∂volume :=
             lintegral_congr fun z => extendedKernelFun_of_not_finiteRows hA T d e he z 0
@@ -386,9 +386,9 @@ theorem finiteEnergyMoment_validLaw (hfin : ∀ᵐ e ∂generalLaw P hP, FiniteR
     RootedFiniteEnergyDensityMeasurable.measurable_rootedFiniteEnergyDensity_zero]
   refine lt_of_le_of_lt (lintegral_mono fun e => ?_) hFE
   by_cases he : FiniteRows e.val
-  · rw [dif_pos he]
+  · rw [dite_eq_left he]
     exact rootedFiniteEnergyDensity_decode_le e (hA e.val e.property he) 0
-  · rw [dif_neg he]
+  · rw [dite_eq_right he]
     exact zero_le ..
 
 /-! ### Ergodicity -/

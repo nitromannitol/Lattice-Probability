@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGermVerPot at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGermVerPot at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer
 
 /-!
@@ -90,7 +90,7 @@ lemma norm_fderiv_mul_sq {χ u : ℂ → ℝ} {z : ℂ} (hχ : DifferentiableAt 
       rw [h1', Pi.mul_apply])
   rw [norm_fderiv_sq_eq_gradInner, norm_fderiv_sq_eq_gradInner, gradInner, gradInner, gradInner,
     h1, h2]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul', Pi.smul_apply, smul_eq_mul]
+  simp only [add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- the test function `C_c^∞(ℂ) ∋ f` -/

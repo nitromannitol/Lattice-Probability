@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W4Cond at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W4Cond at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W4Main
 
@@ -31,7 +31,7 @@ theorem lintegral_shift_postLast_of_ae (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0
         (∫⁻ ω, {ω | ∀ t, 0 < y + dpath σ μ b ω t}.indicator
             (fun ω => F (fun u => y + dpath σ μ b ω u)) ω ∂P)
           * P {ω | ∀ t ≤ r, 0 < y + dpath σ (-μ) b ω t} := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have hcY : ∀ ω, Continuous fun t => dpath σ μ b ω t := continuous_dpath hb σ μ
   have hY0 := dpath_zero hb σ μ
   have hcYa : ∀ (c : ℝ) ω, Continuous fun t => c + dpath σ μ b ω t :=
@@ -159,7 +159,7 @@ theorem lintegral_shift_postLast_of_ae (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0
         have hS : {ω | ∀ t ≤ r, 0 < y + dpath σ (-μ) b ω t}
             = (fun ω => fun t : ℝ≥0 => y + dpath σ (-μ) b ω (r - t)) ⁻¹' posAllSet := by
           ext ω
-          simp only [mem_setOf_eq, mem_preimage]
+          simp only [mem_ofPred_eq, mem_preimage]
           rw [mem_posAllSet_iff (hcX ω)]
           constructor
           · intro h t; exact h _ tsub_le_self

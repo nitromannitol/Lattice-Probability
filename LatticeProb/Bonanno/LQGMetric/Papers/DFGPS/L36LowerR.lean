@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36LowerR at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36LowerR at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Scale
 
@@ -34,7 +34,7 @@ instance countable_adm (ε : ℝ) (U A B : Set ℂ) :
     have : gridPts ε = range fun ab : ℤ × ℤ => (⟨ab.1 * ε, ab.2 * ε⟩ : ℂ) := by
       ext w; simp [gridPts, eq_comm]
     rw [this]; exact countable_range _
-  haveI := hG.to_subtype
+  have := hG.to_subtype
   let f : {L : List ℂ // IsGraphPath ε U L ∧ (∃ x ∈ L.head?, x ∈ A) ∧
       ∃ y ∈ L.getLast?, y ∈ B} → List (gridPts ε) :=
     fun L => L.1.attach.map fun x => ⟨x.1, (L.2.1.2.1 x.1 x.2).2⟩
@@ -116,10 +116,10 @@ theorem prob_scale_le {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProba
     by_contra hcon
     simp only [mem_union, not_or, mem_preimage] at hcon
     obtain ⟨hEω, hNω⟩ := hcon
-    simp only [hN, mem_setOf_eq, not_not] at hNω
+    simp only [hN, mem_ofPred_eq, not_not] at hNω
     apply hEω
-    simp only [hEdef, mem_setOf_eq, hNω.1, mul_zero, Real.exp_zero]
-    simp only [mem_setOf_eq] at hω
+    simp only [hEdef, mem_ofPred_eq, hNω.1, mul_zero, Real.exp_zero]
+    simp only [mem_ofPred_eq] at hω
     rw [graphLFPP_scale h𝕣] at hω
     have hcongr : graphLFPP ξ δ (fun x => circleAvg (h ω) (δ * 𝕣) ((𝕣 : ℂ) * x))
         (leftVerts δ 1) (rightVerts δ 1) (rS 1) =
@@ -151,7 +151,7 @@ theorem lem3_6_lower (hKU : DGThm1_5KU) {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 
   have hS : MeasurableSet {p : ℝ × ℝ | ¬ δ ^ a * p.1 ≤ p.2} :=
     (measurableSet_le (measurable_const.mul measurable_fst) measurable_snd).compl
   refine (prob_scale_le P h hh (xiGamma γ) hδ.1 h𝕣 _ hS fun t ht x y hxy => ?_).trans (H1 δ hδ)
-  simp only [mem_setOf_eq] at hxy ⊢
+  simp only [mem_ofPred_eq] at hxy ⊢
   intro hle; apply hxy
   calc δ ^ a * (t * x) = t * (δ ^ a * x) := by ring
     _ ≤ t * y := mul_le_mul_of_nonneg_left hle ht.le
@@ -174,7 +174,7 @@ theorem lem3_6_upper_of_one {γ : ℝ}
   have hS : MeasurableSet {p : ℝ × ℝ | ¬ p.2 ≤ δ ^ b * p.1} :=
     (measurableSet_le measurable_snd (measurable_const.mul measurable_fst)).compl
   refine (prob_scale_le P h hh (xiGamma γ) hδ.1 h𝕣 _ hS fun t ht x y hxy => ?_).trans (H1 δ hδ)
-  simp only [mem_setOf_eq] at hxy ⊢
+  simp only [mem_ofPred_eq] at hxy ⊢
   intro hle; apply hxy
   calc t * y ≤ t * (δ ^ b * x) := mul_le_mul_of_nonneg_left hle ht.le
     _ = δ ^ b * (t * x) := by ring

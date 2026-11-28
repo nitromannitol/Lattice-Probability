@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Dens at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Dens at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Kill
 
@@ -76,7 +76,7 @@ theorem lintegral_occ_neg_drift_dens (hσ : 0 < σ) (hμ : 0 < μ) {Φ : ℝ →
 theorem occDens_neg_le (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) (y : ℝ) :
     occDens σ μ y ≤ occDens σ μ 0 := by
   rcases lt_or_ge y 0 with hy | hy
-  · haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  · have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
     obtain ⟨hC, hP⟩ := prob_hit_neg hb hσ hμ hy
     have h1 : P.real {ω | ∃ t, dpath σ μ b ω t = y} ≤ 1 := measureReal_le_one
     rw [hP, div_le_one hC] at h1
@@ -125,7 +125,7 @@ theorem lintegral_killed_occ (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c 
     · simp [hΦ0 z hz0]
     · have hχ := chiKill_toReal_mul hb hσ hμ hc hz0 hz
       have hχfin : chiKill b P σ μ c z ≠ ∞ := by
-        haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+        have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
         exact measure_ne_top _ _
       have hdz : occDens σ μ (c - z) = (chiKill b P σ μ c z).toReal * C + occDens σ μ (-z) := by
         rw [hχ]; ring

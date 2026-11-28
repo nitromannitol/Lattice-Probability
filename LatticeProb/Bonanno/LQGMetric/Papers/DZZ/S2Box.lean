@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2Box at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2Box at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.FerniqueDZZ
 
 /-!
@@ -112,7 +112,7 @@ lemma exists_fin_mem_Icc {s y : ℝ} (hs : 0 < s) {m : ℕ} (hm : 0 < m) (hy0 : 
       have := Nat.lt_floor_add_one (y / (s / m))
       rw [div_lt_iff₀ hh] at this
       linarith
-  · push_neg at hk
+  · push Not at hk
     refine ⟨⟨m - 1, Nat.sub_lt hm one_pos⟩, ?_, ?_⟩
     · simp only
       rw [Nat.cast_sub (Nat.one_le_iff_ne_zero.2 hm.ne'), Nat.cast_one]

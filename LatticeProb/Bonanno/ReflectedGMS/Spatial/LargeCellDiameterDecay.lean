@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.LargeCellDiameterDecay at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.LargeCellDiameterDecay at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
@@ -133,7 +133,7 @@ theorem mem_cellScaledNeighborhood_transformCell_iff (k s : ℝ) (u : Plane) (hs
       ↔ z ∈ cellScaledNeighborhood k K := by
   have hcoe : ((transformCell s u hs K : CompactCell) : Set Plane)
       = positiveSimilarity s u '' (K : Set Plane) := coe_transformCell s u hs K
-  simp only [cellScaledNeighborhood, mem_setOf_eq, hcoe,
+  simp only [cellScaledNeighborhood, mem_ofPred_eq, hcoe,
     infDist_image_positiveSimilarity s u hs, diam_image_positiveSimilarity s u hs]
   constructor
   · intro h
@@ -329,7 +329,7 @@ theorem scaledNeighborhoodTransport_eq_tsum_vertex (k : ℝ) (e : Env) (w z : Pl
         refine absurd (show (fun n : ℕ => slotScaledNeighborhoodTransport k (e.val.1 n) w z) n
           = 0 from ?_) hn
         simp [slotScaledNeighborhoodTransport, hcase]
-    | some K => simp [mem_setOf_eq, hcase]
+    | some K => simp [mem_ofPred_eq, hcase]
   have hterm : ∀ v : Vertex e.val,
       slotScaledNeighborhoodTransport k (e.val.1 v.val) w z
         = cellScaledNeighborhoodTransport k ((decode e).cell v) w z := by
@@ -624,7 +624,7 @@ theorem lintegral_scaledNearCellCount_le_rootedFiniteEnergyMoment {k : ℝ} (hk 
       ≤ ∫⁻ e : Env, ENNReal.ofReal ((k + 1) ^ 2) * volume (Metric.ball (0 : Plane) 1) *
           RootDensities.rootedFiniteEnergyDensity (decode e) 0 ∂ν := by
         refine lintegral_mono fun e => ?_
-        haveI : Nontrivial (Vertex e.val) :=
+        have : Nontrivial (Vertex e.val) :=
           nontrivial_of_geometry (decode e) (decode_geometry e)
         refine le_trans (rootedScaledNeighborhoodAreaRatio_le hk _ _) ?_
         exact mul_le_mul' le_rfl
@@ -640,7 +640,7 @@ theorem finite_of_scaledNearCellCount_ne_top (k : ℝ) (F : IndexedCells V) (z :
     {v : V | z ∈ cellScaledNeighborhood k (F.cell v)}.Finite := by
   by_contra hcon
   have hinf : {v : V | z ∈ cellScaledNeighborhood k (F.cell v)}.Infinite := hcon
-  haveI : Infinite {v : V | z ∈ cellScaledNeighborhood k (F.cell v)} := hinf.to_subtype
+  have : Infinite {v : V | z ∈ cellScaledNeighborhood k (F.cell v)} := hinf.to_subtype
   have hsupp : Function.support
       (fun v : V =>
         Set.indicator (cellScaledNeighborhood k (F.cell v)) (fun _ => (1 : ℝ≥0∞)) z)
@@ -735,7 +735,7 @@ theorem exists_maxDiamHittingBall_bound (F : IndexedCells V) {k ε : ℝ} (hk : 
         (fun i _ => zero_le) (hfin.mem_toFinset.mpr hmem)
     · refine le_sup_of_le_right (ENNReal.ofReal_le_ofReal ?_)
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       exact hmem (mem_cellScaledNeighborhood_zero_of_hits F hk hkε hR hv hlt.le)
 
 /-- `D_R < ∞`: only finitely many cells meeting a bounded patch are large. -/
@@ -830,7 +830,7 @@ theorem maxCellDiameter_le_maxDiamHittingBall (F : IndexedCells V)
     DyadicApproximation.maxCellDiameter F D s ≤ maxDiamHittingBall F R := by
   refine iSup_le ?_
   rintro ⟨v, hv⟩
-  simp only [StatementIngredients.patchVertices, Set.mem_setOf_eq, Hits] at hv
+  simp only [StatementIngredients.patchVertices, Set.mem_ofPred_eq, Hits] at hv
   obtain ⟨z, hz1, hz2⟩ := hv
   exact le_iSup (fun w : {v : V // Hits F (Metric.closedBall (0 : Plane) R) v} =>
     ENNReal.ofReal (Metric.diam (F.cell w.1 : Set Plane))) ⟨v, ⟨z, hz1, hsub hz2⟩⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J2b at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J2b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J2
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
 
@@ -75,7 +75,7 @@ theorem t39j_cutAvoid_meas (L : ℕ) (c : ℝ) {w : Set ℂ → ℂ} (hw : Measu
   have heq : {Γ | ∀ p ∈ t39jCut L Γ, c < dist (w Γ) p} =
       ⋂ j ∈ Finset.range L, ({Γ | t39jValid j Γ}ᶜ ∪ {Γ | c < dist (w Γ) (t39jPt j Γ)}) := by
     ext Γ
-    simp only [t39jCut, mem_setOf_eq, mem_iInter, Finset.mem_range, mem_union, mem_compl_iff]
+    simp only [t39jCut, mem_ofPred_eq, mem_iInter, Finset.mem_range, mem_union, mem_compl_iff]
     constructor
     · intro h j hj
       by_cases hv : t39jValid j Γ
@@ -106,7 +106,7 @@ theorem t39j_reach_meas (L : ℕ) (η ε δ : ℝ) (n : ℕ) (v v' : ℚ × ℚ)
           {Γ | t39jGood L η δ Γ (t39jRq u)} ∩ {Γ | t39jGood L η δ Γ (t39jRq v')} ∩
           {_Γ | dist (t39jRq u) (t39jRq v') + 2 * δ < ε}) := by
       ext Γ
-      simp only [t39jReach, mem_setOf_eq, mem_iUnion, mem_inter_iff]
+      simp only [t39jReach, mem_ofPred_eq, mem_iUnion, mem_inter_iff]
       constructor
       · rintro ⟨w, hw, hg, hg', hd⟩
         obtain ⟨u, rfl⟩ := hg.1
@@ -129,7 +129,7 @@ theorem t39j_chain_meas (L : ℕ) (η ε δ : ℝ) (E₁ E₂ : Set ℂ → ℂ 
         {Γ | t39jGood L η δ Γ (t39jRq v')} ∩ {Γ | E₁ Γ (t39jRq v)} ∩ {Γ | E₂ Γ (t39jRq v')} ∩
         {Γ | t39jReach L η ε δ Γ n (t39jRq v) (t39jRq v')}) := by
     ext Γ
-    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff]
     constructor
     · rintro ⟨w, w', n, hg, hg', h1, h2, hr⟩
       obtain ⟨v, rfl⟩ := hg.1
@@ -150,7 +150,7 @@ theorem t39j_rc_meas (L : ℕ) {x y : Set ℂ → ℂ} (hx : Measurable[effrosSi
       ⋃ δ : ℚ, ⋃ (_ : 0 < δ), {Γ | ∃ w w' : ℂ, ∃ n : ℕ, t39jGood L η δ Γ w ∧
         t39jGood L η δ Γ w' ∧ dist (x Γ) w + δ < ε ∧ dist w' (y Γ) + δ < ε ∧
           t39jReach L η ε δ Γ n w w'} := by
-    ext Γ; simp only [t39jRC, mem_setOf_eq, mem_iUnion, mem_iInter, exists_prop]
+    ext Γ; simp only [t39jRC, mem_ofPred_eq, mem_iUnion, mem_iInter, exists_prop]
   rw [heq]
   refine MeasurableSet.iUnion fun η => MeasurableSet.iUnion fun _ => MeasurableSet.iInter fun ε =>
     MeasurableSet.iInter fun _ => MeasurableSet.iUnion fun δ => MeasurableSet.iUnion fun _ =>
@@ -171,7 +171,7 @@ theorem t39j_hitF_meas (L : ℕ) {x : Set ℂ → ℂ} (hx : Measurable[effrosSi
         {Γ | ∃ w w' : ℂ, ∃ n : ℕ, t39jGood L η δ Γ w ∧ t39jGood L η δ Γ w' ∧
           dist (x Γ) w + δ < ε ∧ dist w' (t39jBc j) + δ < t39jBr j + ε ∧
             t39jReach L η ε δ Γ n w w'} := by
-    ext Γ; simp only [t39jHitF, mem_setOf_eq, mem_iUnion, mem_iInter, exists_prop]
+    ext Γ; simp only [t39jHitF, mem_ofPred_eq, mem_iUnion, mem_iInter, exists_prop]
   rw [heq]
   refine MeasurableSet.iUnion fun j => MeasurableSet.iUnion fun _ => MeasurableSet.iUnion fun η =>
     MeasurableSet.iUnion fun _ => MeasurableSet.iInter fun ε => MeasurableSet.iInter fun _ =>

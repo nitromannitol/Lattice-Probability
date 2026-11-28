@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.GMSTopologyBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.GMSTopologyBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.GMSTopologyTriangle
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -137,7 +137,7 @@ theorem dCCIntegrand_le_restrictionDist {H H'' : CellConfig} {r : ℝ} (hr : 0 �
   have hcapH : CellConfigOps.capped H n (ball 0 r) =
       some (CellConfigOps.restrictConfig H (ball 0 r)) := by
     unfold CellConfigOps.capped
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
   rw [hcapH]
   cases hcap : CellConfigOps.capped H'' n (ball (0 : Plane) r) with
   | none =>
@@ -361,10 +361,10 @@ theorem restrictionDist_le_of_admissible {H H'' : CellConfig} {ρ η γ r : ℝ}
   unfold CellConfigOps.capped
   by_cases hn : (H.restrict (window q r)).encard ≤ n
   · have hn'' : (H''.restrict (window q r)).encard ≤ n := by rw [henc]; exact hn
-    rw [if_pos hn, if_pos hn'']
+    rw [ite_eq_left hn, ite_eq_left hn'']
     exact (min_le_right _ _).trans ((iInf₂_le f hmatch).trans (hwd.trans hfd.le))
   · have hn'' : ¬ (H''.restrict (window q r)).encard ≤ n := by rw [henc]; exact hn
-    rw [if_neg hn, if_neg hn'']
+    rw [ite_eq_right hn, ite_eq_right hn'']
     exact zero_le
 
 /-- **The `(j,N)` term of `d_sing` is small when `d^CC` is small**, near a configuration with
@@ -574,7 +574,7 @@ theorem exists_dCC_lt_imp_dSing_lt {H : CellConfig}
   -- the finitely many leading terms
   have hS : Tendsto (fun H'' => ∑ p ∈ T, weight p * termIntegral H H'' p)
       (Filter.comap (fun H'' => CellConfig.dCC H H'') (𝓝 0)) (𝓝 0) := by
-    have h := tendsto_finset_sum T fun p _ =>
+    have h := tendsto_finsetSum T fun p _ =>
       ENNReal.Tendsto.const_mul (tendsto_termIntegral hfin p) (Or.inr (weight_ne_top p))
     have h0 : ∑ p ∈ T, weight p * (0 : ℝ≥0∞) = 0 := by simp
     rwa [h0] at h

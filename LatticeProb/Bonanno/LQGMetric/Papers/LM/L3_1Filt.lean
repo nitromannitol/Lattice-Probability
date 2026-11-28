@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1Filt at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1Filt at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepShift
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -45,7 +45,7 @@ def augSigma (P : @Measure Ω m0) (m : MeasurableSpace Ω) : MeasurableSpace Ω 
   measurableSet_iUnion f hf := by
     choose hf t ht hft using hf
     exact ⟨@MeasurableSet.iUnion _ _ m0 _ _ hf, ⋃ i, t i, MeasurableSet.iUnion ht,
-      EventuallyEq.countable_iUnion hft⟩
+      Filter.EventuallyEqSet.countable_iUnion hft⟩
 
 lemma augSigma_le (P : @Measure Ω m0) (m : MeasurableSpace Ω) : augSigma P m ≤ m0 :=
   fun _ hs => hs.1

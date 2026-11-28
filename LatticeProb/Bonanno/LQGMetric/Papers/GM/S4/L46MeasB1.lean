@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L46MeasB1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L46MeasB1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasDet
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanBasic
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.SetupStop
@@ -71,7 +71,7 @@ theorem gm_notMem_filledBall_iff (d : ContMetric) (𝕫 z : ℂ) (t : ℝ) :
     have hZp : IsPathConnected Z := hZo.isConnected_iff_isPathConnected.1 hZc
     obtain ⟨w, hwZ, hwn⟩ : ∃ w ∈ Z, (n : ℝ) ≤ ‖w‖ := by
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       exact hub ((isBounded_closedBall (x := (0 : ℂ)) (r := n)).subset fun w hw => by
         rw [mem_closedBall, dist_zero_right]; exact (hcon w hw).le)
     have hj := hZp.joinedIn z (mem_connectedComponentIn hzC) w hwZ
@@ -87,7 +87,7 @@ theorem gm_notMem_filledBall_iff (d : ContMetric) (𝕫 z : ℂ) (t : ℝ) :
     · exact Or.inl hi
     · refine Or.inr fun s => ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hmem : qd i ∈ cthickening δ (range η) :=
         mem_cthickening_of_dist_le (qd i) (η s) δ _ ⟨s, rfl⟩
           (by rw [dist_eq_norm, ← norm_neg, neg_sub]; linarith)
@@ -176,7 +176,7 @@ theorem gm_measurable_infDist_ballM (𝕫 z : ℂ) :
       · exact le_top
     · rintro _ ⟨hy, i, rfl⟩
       refine iInf_le_of_le i ?_
-      exact (if_pos hy).le
+      exact (ite_eq_left hy).le
   have hm : Measurable fun p : ContMetric × ℝ =>
       ⨅ i, if p.1.1 (𝕫, qd i) < p.2 then edist z (qd i) else (⊤ : ℝ≥0∞) :=
     Measurable.iInf fun i => Measurable.ite

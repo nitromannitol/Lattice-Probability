@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7Kernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P7Kernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7DST
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFModel
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree
@@ -132,7 +132,7 @@ lemma qker_diag_nonneg (N : ℕ) (hN : 0 < N) (t : ℝ) (a : ℤ) : 0 ≤ qker N
   have : 0 ≤ (N : ℝ) * qker N t a a := by
     rw [h]; exact sum_nonneg fun k _ => mul_nonneg (Real.exp_pos _).le (sq_nonneg _)
   by_contra hneg
-  push_neg at hneg
+  push Not at hneg
   have := mul_neg_of_pos_of_neg hN' hneg
   linarith
 
@@ -142,7 +142,7 @@ lemma qker_diag_le_one (N : ℕ) (hN : 0 < N) {t : ℝ} (ht : 0 ≤ t) {a : ℤ}
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have h := mul_qker_diag N hN t a
   have hc := dsin_complete N hN ha ha
-  simp only [if_true] at hc
+  simp only [ite_true] at hc
   have hle : ∑ k ∈ modes N, Real.exp (-t * mu N k) * dsin N k a ^ 2 ≤
       ∑ k ∈ modes N, dsin N k a * dsin N k a := by
     refine sum_le_sum fun k _ => ?_
@@ -310,12 +310,12 @@ lemma precision_mul_dsin (n : ℕ) (v : DGFFSite n) {k l : ℤ} :
     · subst hvw
       have hrate := box_totalRate_eq n v
       simp only [WiredConductances.totalRate] at hrate
-      simp only [WiredConductances.precision, if_true, not_latticeAdjacent_self, if_false]
+      simp only [WiredConductances.precision, ite_true, not_latticeAdjacent_self, ite_false]
       rw [hrate]; ring
-    · simp only [WiredConductances.precision, hvw, if_false, boxConductances]
+    · simp only [WiredConductances.precision, hvw, ite_false, boxConductances]
       split_ifs <;> ring
   rw [sum_congr rfl fun w _ => hsplit w, sum_sub_distrib, ← mul_sum]
-  simp only [sum_ite_eq, mem_univ, if_true]
+  simp only [sum_ite_eq, mem_univ, ite_true]
   have hadj := sum_adjacent_eq n v (fun w => if latticeAdjacent v.1 w then f w else 0)
     (fun w hw => by split_ifs with h; exact hf0 w hw h; rfl)
   have hadj' : ∑ w : DGFFSite n, (if latticeAdjacent v.1 w.1 then (1 : ℝ) else 0) * f w.1 =
@@ -323,7 +323,7 @@ lemma precision_mul_dsin (n : ℕ) (v : DGFFSite n) {k l : ℤ} :
         (if latticeAdjacent v.1 w.1 then f w.1 else 0) := by
     refine sum_congr rfl fun w _ => by split_ifs <;> ring
   rw [hadj', hadj]
-  simp only [latticeAdjacent, true_or, or_true, if_true, and_self]
+  simp only [latticeAdjacent, true_or, or_true, ite_true, and_self]
   simp only [hfdef]
   have e1 := dsin_add_one_add_sub_one N k v.1.1
   have e2 := dsin_add_one_add_sub_one N l v.1.2

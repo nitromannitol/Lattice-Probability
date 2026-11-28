@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolantExistence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BlockInterpolantExistence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedProjectionProducers
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VectorTraceMinimizer
 
@@ -97,7 +97,7 @@ theorem glue_of_not_exists (F : IndexedCells V) (D : Grid) (m : ℝ)
     (h : ¬ ∃ s : SquareIndex, Selected F D m s ∧ v ∈ patchVertices F (square D s)) :
     glue F D m g v = cellCentroid F v := by
   simp only [glue]
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- **The glued field agrees with every patch field on that patch.**  If two distinct
 selected squares both meet the cell of `v`, then `v` lies on the spatial boundary of both,
@@ -113,7 +113,7 @@ theorem glue_eq_of_mem_patch (F : IndexedCells V)
   have h : ∃ t : SquareIndex, Selected F D m t ∧ v ∈ patchVertices F (square D t) :=
     ⟨s, hs, hv⟩
   simp only [glue]
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨ht, hvt⟩ := h.choose_spec
   by_cases hst : h.choose = s
   · rw [hst]
@@ -186,7 +186,7 @@ theorem exists_isBlockInterpolation (F : IndexedCells V)
     · exact ⟨cellCentroid F, fun h => absurd h hs⟩
   choose g hg using hmin'
   refine ⟨glue F D (m : ℝ) g, ?_⟩
-  rw [IsBlockInterpolation, if_neg hm]
+  rw [IsBlockInterpolation, ite_eq_right hm]
   exact ⟨fun v hv => glue_eq_centroid_of_mem_skeleton F hcell D (m : ℝ) hg hv,
     fun s hs => centroidTraceMinimizer_glue F hcell D (m : ℝ) hg hs⟩
 

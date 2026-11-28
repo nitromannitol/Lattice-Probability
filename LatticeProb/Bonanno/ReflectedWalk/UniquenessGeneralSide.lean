@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.UniquenessGeneralSide at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedWalk.UniquenessGeneralSide at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessSkeleton
 import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
 import LatticeProb.Bonanno.ReflectedWalk.TransitionUniqueness
@@ -2275,7 +2275,7 @@ omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 lemma measurableSet_generateFrom_iUnion {α : Type*} {C : Set (Set α)} {ι : Sort*} [Countable ι]
     {f : ι → Set α} (hf : ∀ i, f i ∈ C) :
     MeasurableSet[MeasurableSpace.generateFrom C] (⋃ i, f i) := by
-  letI : MeasurableSpace α := MeasurableSpace.generateFrom C
+  let : MeasurableSpace α := MeasurableSpace.generateFrom C
   exact MeasurableSet.iUnion fun i => MeasurableSpace.measurableSet_generateFrom (hf i)
 
 omit [MeasurableSingletonClass V] in
@@ -2286,7 +2286,7 @@ lemma prod_le_of_coords (m : MeasurableSpace ((ℕ → V) × (ℕ → ℝ)))
     (h2 : ∀ (j : ℕ) (W : Set ℝ), MeasurableSet W →
       MeasurableSet[m] {p : (ℕ → V) × (ℕ → ℝ) | p.2 j ∈ W}) :
     (Prod.instMeasurableSpace : MeasurableSpace ((ℕ → V) × (ℕ → ℝ))) ≤ m := by
-  letI : MeasurableSpace ((ℕ → V) × (ℕ → ℝ)) := m
+  let : MeasurableSpace ((ℕ → V) × (ℕ → ℝ)) := m
   have hfst : Measurable (Prod.fst : (ℕ → V) × (ℕ → ℝ) → (ℕ → V)) := by
     apply Measurable.of_eval
     intro j
@@ -2385,7 +2385,7 @@ theorem map_embeddedPairOf (h : IsReflectedWalk G w hmin 𝓧)
     exact ((mem_definedAt_iff Gn k ω).1 (hω k)).2
   have hpairm : AEMeasurable (embeddedPairOf 𝓧.X Gn v₀) (𝓧.P z) :=
     aemeasurable_embeddedPairOf 𝓧.measurable_X (h z).2.2.1 (hR z) Gn v₀ hdef
-  haveI hfin : IsFiniteMeasure ((𝓧.P z).map (embeddedPairOf 𝓧.X Gn v₀)) := by
+  have hfin : IsFiniteMeasure ((𝓧.P z).map (embeddedPairOf 𝓧.X Gn v₀)) := by
     constructor
     rw [Measure.map_apply_of_aemeasurable hpairm MeasurableSet.univ, Set.preimage_univ]
     exact measure_lt_top _ _
@@ -2432,7 +2432,7 @@ theorem map_embeddedPairOf (h : IsReflectedWalk G w hmin 𝓧)
         holdingKernel w y (Set.pi (↑(Finset.range m)) B) =
           ∏ i ∈ Finset.range m, ProbabilityTheory.expMeasure (w (g i)) (B i) := by
       intro y hy
-      haveI : ∀ i : ℕ, IsProbabilityMeasure (ProbabilityTheory.expMeasure (w (y i))) :=
+      have : ∀ i : ℕ, IsProbabilityMeasure (ProbabilityTheory.expMeasure (w (y i))) :=
         fun i => ProbabilityTheory.isProbabilityMeasure_expMeasure (hw (y i))
       rw [holdingKernel_apply hw y, Measure.infinitePi_pi _ fun j _ => hB j]
       refine Finset.prod_congr rfl fun i hi => ?_

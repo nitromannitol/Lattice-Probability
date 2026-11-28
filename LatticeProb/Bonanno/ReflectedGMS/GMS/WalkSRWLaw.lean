@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WalkSRWLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.WalkSRWLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.MeasureTheory.Constructions.Projective
@@ -359,7 +359,7 @@ theorem coe_interpolatedWalk (hpos : ∀ K, 0 < H.holding K) (hunb : H.JumpTimes
     ((H.continuous_interpolatedPath hpos hunb).comp
       (NNReal.continuous_coe.div_const ((ε : ℝ) ^ 2))).const_smul (ε : ℝ)
   unfold interpolatedWalk
-  rw [dif_pos hc]
+  rw [dite_eq_left hc]
   rfl
 
 end Deterministic

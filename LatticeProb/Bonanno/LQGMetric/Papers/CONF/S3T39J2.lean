@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412fSel
 import Mathlib.Data.Rat.Denumerable
 
@@ -85,7 +85,7 @@ theorem t39j_hit_closure_compact {K : Set ℂ} (hK : IsCompact K) :
   have heq : {Γ : Set ℂ | (closure Γ ∩ K).Nonempty} =
       ⋂ n : ℕ, {Γ | (Γ ∩ thickening (1 / ((n : ℝ) + 1)) K).Nonempty} := by
     ext Γ
-    simp only [mem_setOf_eq, mem_iInter]
+    simp only [mem_ofPred_eq, mem_iInter]
     constructor
     · rintro ⟨x, hxc, hxK⟩ n
       obtain ⟨y, hyB, hyΓ⟩ := mem_closure_iff.1 hxc _ isOpen_ball
@@ -113,7 +113,7 @@ theorem t39j_hit_closure_compact_open {K U : Set ℂ} (hK : IsCompact K) (hU : I
   have heq : {Γ : Set ℂ | (closure Γ ∩ K ∩ U).Nonempty} =
       ⋃ j : ℕ, ⋃ (_ : t39jBall j ⊆ U), {Γ | (closure Γ ∩ (K ∩ t39jBall j)).Nonempty} := by
     ext Γ
-    simp only [mem_setOf_eq, mem_iUnion, exists_prop]
+    simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
     constructor
     · rintro ⟨x, ⟨hxc, hxK⟩, hxU⟩
       obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hU x hxU
@@ -150,7 +150,7 @@ theorem t39j_selSet_exists (j : ℕ) :
         ({Γ | t39jValid j Γ} ∩ {Γ | (closure Γ ∩ t39jBall j ∩ U).Nonempty}) ∪
           ({Γ | t39jValid j Γ}ᶜ ∩ {_Γ | t39jBc j ∈ U}) := by
       ext Γ
-      simp only [t39jSelSet, mem_setOf_eq, mem_union, mem_inter_iff, mem_compl_iff]
+      simp only [t39jSelSet, mem_ofPred_eq, mem_union, mem_inter_iff, mem_compl_iff]
       split_ifs with h
       · simp [h]
       · simp [h, singleton_inter_nonempty]
@@ -167,7 +167,7 @@ theorem t39jPt_meas (j : ℕ) : Measurable[effrosSigma] (t39jPt j) :=
 theorem t39jPt_mem {j : ℕ} {Γ : Set ℂ} (h : t39jValid j Γ) :
     t39jPt j Γ ∈ closure Γ ∩ t39jBall j := by
   have := (Classical.choose_spec (t39j_selSet_exists j)).2 Γ
-  unfold t39jSelSet at this; rw [if_pos h] at this; exact this
+  unfold t39jSelSet at this; rw [ite_eq_left h] at this; exact this
 
 /-- **density**: near every point of `closure Γ` there is a valid selected point, inside any
 prescribed ball -/

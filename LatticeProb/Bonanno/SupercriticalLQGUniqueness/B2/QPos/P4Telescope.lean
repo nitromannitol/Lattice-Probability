@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Telescope at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Telescope at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Gradient
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4LocalGreen
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge
@@ -100,16 +100,16 @@ theorem green_diff_le (U' V Vb : Finset (ℤ × ℤ)) (hVU' : V ⊆ U') (hVVb : 
     have hab : a ∈ Vb := hVVb ha
     have haw : a ≠ w := fun h => hw (h ▸ ha)
     have e := green_eq (hVU' ha) w
-    have hpt : pt U' w a = 0 := by unfold pt; rw [if_neg (fun h => haw h.1)]
+    have hpt : pt U' w a = 0 := by unfold pt; rw [ite_eq_right (fun h => haw h.1)]
     rw [hpt, zero_add] at e
-    simp only [hHdef, if_pos hab]
+    simp only [hHdef, ite_eq_left hab]
     rw [e]
     unfold avg
     congr 1
     apply Finset.sum_congr rfl
     intro s _
     dsimp only
-    rw [if_pos (hVb a ha s)]
+    rw [ite_eq_left (hVb a ha s)]
   have hM0 : 0 ≤ M := (green_nonneg U' x w).trans (hM x (hVVb hx))
   have hglob : ∀ c, |H c| ≤ M := by
     intro c
@@ -118,8 +118,8 @@ theorem green_diff_le (U' V Vb : Finset (ℤ × ℤ)) (hVU' : V ⊆ U') (hVVb : 
     · rw [abs_of_nonneg (green_nonneg U' c w)]; exact hM c hc
     · rw [abs_zero]; exact hM0
   have hgrad := harmonic_diff_sqrt V hharm hglob d hd1 hd2 m hm hbx hby
-  have hHx : H x = green U' x w := by simp only [hHdef, if_pos (hVVb hx)]
-  have hHy : H y = green U' y w := by simp only [hHdef, if_pos (hVVb hy)]
+  have hHx : H x = green U' x w := by simp only [hHdef, ite_eq_left (hVVb hx)]
+  have hHy : H y = green U' y w := by simp only [hHdef, ite_eq_left (hVVb hy)]
   rw [← hHx, ← hHy]
   exact hgrad
 

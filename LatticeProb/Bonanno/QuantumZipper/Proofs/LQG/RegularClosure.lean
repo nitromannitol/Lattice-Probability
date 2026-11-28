@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.RegularClosure at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.RegularClosure at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSampleDefs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
@@ -136,7 +136,7 @@ theorem integral_fc_foldH {g : ℂ → ℝ} (hg : ContinuousOn g Hbar) (v : ℂ)
     ∫ u, g u ∂foldedCircle (foldH v) s = ∫ u, g u ∂foldedCircle v s := by
   by_cases hv : v ∈ Hbar
   · rw [foldH_of_mem' hv]
-  have hfv : foldH v = conj v := by simp only [foldH]; exact if_neg hv
+  have hfv : foldH v = conj v := by simp only [foldH]; exact ite_eq_right hv
   rw [hfv, integral_fc_eq hg, integral_fc_eq hg]
   congr 1
   set f : ℝ → ℝ := fun θ => g (foldH (circleMap v s θ)) with hf
@@ -206,7 +206,7 @@ theorem continuousOn_integral_fc {P : Type*} [TopologicalSpace P] {S : Set P}
     fun p hp => integral_fc_eq (hHp p hp) _ _
   refine ContinuousOn.congr ?_ e
   refine continuousOn_const.mul ?_
-  rw [continuousOn_iff_continuous_restrict] at hc hr ⊢
+  rw [continuousOn_iff_continuous_domRestrict] at hc hr ⊢
   have hcm : Continuous fun q : S × ℝ => circleMap (c q.1) (r q.1) q.2 := by
     simp only [circleMap]
     exact (hc.comp continuous_fst).add (((Complex.continuous_ofReal.comp (hr.comp
@@ -556,7 +556,7 @@ theorem tluo_smooth_continuous {φ : ℂ → ℝ} (hφ : ContinuousOn φ Hbar) :
   have hp2 : 0 < p.2 := hp.2.2
   rw [abs_of_pos hp2] at this
   have := hp.1
-  simp only [ht_def, mem_setOf_eq] at this
+  simp only [ht_def, mem_ofPred_eq] at this
   linarith
 
 /-- Adding a deterministic function continuous on `Hbar` preserves regularity. -/

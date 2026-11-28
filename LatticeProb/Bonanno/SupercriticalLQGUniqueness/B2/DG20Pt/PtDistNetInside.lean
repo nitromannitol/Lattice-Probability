@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistNetInside at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistNetInside at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistNet
 
  
@@ -35,7 +35,7 @@ theorem exists_pt_dist_net_inside (V : Set ℂ) (hV : Bornology.IsBounded V) :
     have hrep (x : ℂ) (hx : x ∈ G) : rep x ∈ V ∧ dist (rep x) x < q := by
       have h : ∃ z ∈ V, dist z x < q := (Finset.mem_filter.mp hx).2
       dsimp [rep]
-      rw [dif_pos h]
+      rw [dite_eq_left h]
       exact Classical.choose_spec h
     have hcard : F.card ≤ 4 * C * 4 ^ k := by
       calc

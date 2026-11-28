@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GreenSquare at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.GreenSquare at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen7
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquareMem
@@ -49,7 +49,7 @@ lemma eq_zero_of_notMem_range_shift {F : ℕ × ℕ → ℝ} {a L : ℝ} {ρ : �
     (hF : ∀ p, ∃ c, F p = c * sqCoef a L ρ p) (p : ℕ × ℕ) (hp : p ∉ range shift) : F p = 0 := by
   have h : p.1 = 0 ∨ p.2 = 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hp ⟨(p.1 - 1, p.2 - 1), Prod.ext (by simp [shift]; omega) (by simp [shift]; omega)⟩
   obtain ⟨c, hc⟩ := hF p
   rw [hc, sqCoef_eq_zero h, mul_zero]

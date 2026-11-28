@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoisePushL2 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.WhiteNoisePushL2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_eq_lintegral_rpow_enorm_toReal takes the measurability argument. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoisePush
 
@@ -167,7 +167,7 @@ lemma coeFn_pushL2 (hU : IsOpen U) (hF : DifferentiableOn ℂ F U) (hinj : InjOn
     (pushL2 F U g : ℝ × ℂ → ℝ) =ᵐ[volume] pushFunOf F U g := by
   have h : IsOpen U ∧ DifferentiableOn ℂ F U ∧ InjOn F U ∧ ∀ y ∈ U, deriv F y ≠ 0 :=
     ⟨hU, hF, hinj, hd⟩
-  rw [pushL2, dite_cond_eq_true (eq_true h)]
+  rw [pushL2, dite_eq_left_of_eq_true (eq_true h)]
   exact (MemLp.coeFn_toLp _).trans
     (pushFunOf_congr hU hF hinj hd (Lp.aestronglyMeasurable g).ae_eq_mk.symm)
 

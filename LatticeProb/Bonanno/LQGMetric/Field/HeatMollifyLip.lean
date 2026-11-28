@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyLip at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatMollifyLip at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyPoint
 import LatticeProb.Bonanno.LQGMetric.Field.Measurable
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegKolm
@@ -164,7 +164,7 @@ lemma abs_heatDiff_sub_le (s : ℝ) (hs : 0 < s) (r : ℝ) (hr : 0 ≤ r) (z z' 
     simp only [*, sub_zero, abs_zero]
     have := heatLipConst_nonneg s r hs hr
     positivity
-  push_neg at hw
+  push Not at hw
   rw [heatDiff_apply, heatDiff_apply, ← sub_mul, abs_mul]
   have hc : |(cutoff (n + 1) : ℂ → ℝ) w - (cutoff n : ℂ → ℝ) w| ≤ 1 := by
     have := (cutoff (n + 1)).nonneg (x := w); have := (cutoff (n + 1)).le_one (x := w)

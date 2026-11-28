@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1PolarSwap at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1PolarSwap at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarCont
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyPoint
 
@@ -133,27 +133,27 @@ theorem ae_tendsto_heatTrunc_sub_radTrunc (hg : IsWholePlaneGFF g P) {s : ℝ} (
   have hb : ∀ (k : ℕ) (w : ℂ), |φ k w| ≤ K0 * Real.exp c * Real.exp (-(k : ℝ)) := by
     intro k w
     by_cases hk : c ≤ k
-    · simp only [φ, if_pos hk]
+    · simp only [φ, ite_eq_left hk]
       refine (abs_heatTrunc_sub_radTrunc_le s hs z (k - c) w).trans (le_of_eq ?_)
       show K0 * Real.exp (-((k - c : ℕ) : ℝ)) = _
       rw [Nat.cast_sub hk, mul_assoc K0, ← Real.exp_add]
       congr 2; ring
-    · simp only [φ, if_neg hk]
+    · simp only [φ, ite_eq_right hk]
       show |(0 : ℝ)| ≤ _
       rw [abs_zero]; positivity
   have hsupp : ∀ (k : ℕ) (w : ℂ), (k : ℝ) + 3 ≤ ‖w‖ → φ k w = 0 := by
     intro k w hw
     by_cases hk : c ≤ k
-    · simp only [φ, if_pos hk]
+    · simp only [φ, ite_eq_left hk]
       refine heatTrunc_sub_radTrunc_eq_zero s z (k - c) w ?_
       rw [Nat.cast_sub hk]; linarith
-    · simp only [φ, if_neg hk]; rfl
+    · simp only [φ, ite_eq_right hk]; rfl
   filter_upwards [hg.ae_summable_abs_of_decay φ hK hb hsupp] with ω hω
   have h0 : Tendsto (fun k => |g ω (φ k)|) atTop (𝓝 0) := hω.tendsto_atTop_zero
   have h1 : Tendsto (fun k => g ω (φ k)) atTop (𝓝 0) :=
     (tendsto_zero_iff_abs_tendsto_zero _).2 h0
   have h2 := (tendsto_add_atTop_iff_nat c).2 h1
   refine h2.congr fun n => ?_
-  simp only [φ, if_pos (Nat.le_add_left c n), Nat.add_sub_cancel, map_sub]
+  simp only [φ, ite_eq_left (Nat.le_add_left c n), Nat.add_sub_cancel, map_sub]
 
 end LQGMetric.DFGPS

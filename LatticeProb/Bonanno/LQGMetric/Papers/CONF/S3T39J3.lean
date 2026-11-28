@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412eArcs
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J2
 
@@ -61,7 +61,7 @@ theorem t39j_jordan_split {Γ : Set ℂ} (hΓ : JordanMap.IsJordanCurve Γ) {x y
     rw [hBe]; exact union_subset subset_closure (by
       rintro z (rfl | rfl); exacts [hxcB, hycB]))
   have hA₀eq : A \ {x, y} = A₀ := by
-    rw [hAe]; ext z; simp only [mem_diff, mem_union, mem_insert_iff, mem_singleton_iff]
+    rw [hAe]; ext z; simp only [Set.mem_sdiff, mem_union, mem_insert_iff, mem_singleton_iff]
     constructor
     · rintro ⟨h | h | h, hn⟩
       · exact h
@@ -69,7 +69,7 @@ theorem t39j_jordan_split {Γ : Set ℂ} (hΓ : JordanMap.IsJordanCurve Γ) {x y
       · exact absurd (Or.inr h) hn
     · intro h; exact ⟨Or.inl h, by rintro (rfl | rfl); exacts [hxA₀ h, hyA₀ h]⟩
   have hB₀eq : B \ {x, y} = B₀ := by
-    rw [hBe]; ext z; simp only [mem_diff, mem_union, mem_insert_iff, mem_singleton_iff]
+    rw [hBe]; ext z; simp only [Set.mem_sdiff, mem_union, mem_insert_iff, mem_singleton_iff]
     constructor
     · rintro ⟨h | h | h, hn⟩
       · exact h
@@ -155,9 +155,9 @@ theorem t39j_pieces_aux {f : ℝ → ℂ} {I : Set ℝ} (hI : I.OrdConnected) (h
     · rintro K (⟨J, hJ, rfl⟩ | ⟨J, hJ, rfl⟩)
       · exact ⟨(hoc J hJ).1, inter_subset_left.trans (h𝒥 J hJ).2⟩
       · exact ⟨(hoc J hJ).2, inter_subset_left.trans (h𝒥 J hJ).2⟩
-    · rw [Finset.coe_insert, insert_eq, union_comm ({q} : Set ℂ) (↑P), ← diff_diff, heq]
+    · rw [Finset.coe_insert, insert_eq, union_comm ({q} : Set ℂ) (↑P), ← sdiff_sdiff, heq]
       ext z
-      simp only [mem_diff, mem_iUnion, mem_image, mem_union, mem_singleton_iff, exists_prop]
+      simp only [Set.mem_sdiff, mem_iUnion, mem_image, mem_union, mem_singleton_iff, exists_prop]
       constructor
       · rintro ⟨⟨J, hJ, t, htJ, rfl⟩, hq⟩
         have htI := (h𝒥 J hJ).2 htJ
@@ -171,7 +171,7 @@ theorem t39j_pieces_aux {f : ℝ → ℂ} {I : Set ℝ} (hI : I.OrdConnected) (h
               rfl⟩
           · exact ⟨R J, Or.inr ⟨J, hJ, rfl⟩, t, ⟨htJ, fun s' hs' h' => huniq s' hs' h' ▸ h⟩,
               rfl⟩
-        · push_neg at hex
+        · push Not at hex
           exact ⟨L J, Or.inl ⟨J, hJ, rfl⟩, t, ⟨htJ, fun s' hs' h' => absurd h' (hex s' hs')⟩,
             rfl⟩
       · rintro ⟨K, (⟨J, hJ, rfl⟩ | ⟨J, hJ, rfl⟩), t, ht, rfl⟩

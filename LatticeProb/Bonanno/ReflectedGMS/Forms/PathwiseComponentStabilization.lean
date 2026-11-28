@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PathwiseComponentStabilization at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.PathwiseComponentStabilization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CutFreeComponentStabilization
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteCutPathEndExtension
 
@@ -32,7 +32,7 @@ theorem ae_targetReturn_no_component_switch
       stoppedValue PF.X (targetReturnTime PF.X A (n + 1)) ω = some y →
       x ∈ C → y ∉ K → y ∈ C := by
   classical
-  haveI : Countable (G.toSimpleGraph.ComponentCompl (K : Set V)) := by
+  have : Countable (G.toSimpleGraph.ComponentCompl (K : Set V)) := by
     unfold SimpleGraph.ComponentCompl SimpleGraph.ConnectedComponent
     infer_instance
   have hpair : ∀ᵐ ω ∂PF.P z, ∀ n (C : G.toSimpleGraph.ComponentCompl (K : Set V))
@@ -54,7 +54,7 @@ theorem ae_targetReturn_no_component_switch
                 G hG hA hKA C hxA hyA hxC hyK hyC] at hm
               have hzero : PF.P z {ω | ω ∈ stopEvent PF.X (targetReturnTime PF.X A n) x ∧
                   ω ∈ stopEvent PF.X (targetReturnTime PF.X A (n + 1)) y} = 0 := by
-                simpa [targetReturnTime, stopEvent, Set.setOf_and] using hm
+                simpa [targetReturnTime, stopEvent, Set.ofPred_and] using hm
               have hae : ∀ᵐ ω ∂PF.P z,
                   ¬ (ω ∈ stopEvent PF.X (targetReturnTime PF.X A n) x ∧
                     ω ∈ stopEvent PF.X (targetReturnTime PF.X A (n + 1)) y) := by

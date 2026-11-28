@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127G4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127G4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127G2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Cont
 
@@ -118,7 +118,7 @@ theorem coarseKer_holder_of_survDecay {U : Set ℂ} (hU : IsOpen U) {c : ℂ} {R
           have : 1 ≤ max (K1 ^ 2) 1 * d ^ (β / 4) :=
             one_le_mul_of_one_le_of_one_le (le_max_right _ _) hdp
           nlinarith
-  push_neg at hd1
+  push Not at hd1
   -- near points
   set τ₁ : ℝ≥0 := (t / 8 * d ^ (1 / 2 : ℝ)).toNNReal with hτ₁
   set τ₂ : ℝ≥0 := (t / 8).toNNReal with hτ₂

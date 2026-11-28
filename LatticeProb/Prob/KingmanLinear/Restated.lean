@@ -34,7 +34,7 @@ private theorem measurable_iterate_of_measurable_index {T : Ω → Ω} (hT : Mea
   intro s hs
   have h : (fun x => T^[r x] x) ⁻¹' s = ⋃ n : ℕ, ({x | r x = n} ∩ (T^[n]) ⁻¹' s) := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hx; exact ⟨r x, rfl, hx⟩
     · rintro ⟨n, hn, hx⟩; simpa [hn] using hx
@@ -72,7 +72,7 @@ private theorem retTime_pos_of_frequently_mem {T : Ω → Ω} {A : Set Ω} {x : 
     rcases (frequently_atTop.1 hx) 1 with ⟨b, hb, hbA⟩
     exact ⟨b, hb, hbA⟩
   unfold retTime
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact (Nat.find_pos h).2 (fun h0 => absurd h0.1 (lt_irrefl 0))
 
 omit [MeasurableSpace Ω] in

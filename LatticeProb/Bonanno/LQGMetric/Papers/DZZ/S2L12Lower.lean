@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L12Lower at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L12Lower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L12Chain
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
@@ -77,7 +77,7 @@ theorem prob_grid_light_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     refine mem_biUnion (x := (i, j)) ?_ ?_
     · simp only [F, Finset.coe_product, Finset.coe_Icc, mem_prod, mem_Icc]
       exact ⟨abs_le.1 hi, abs_le.1 hj⟩
-    · simp only [E, hd, if_true]; exact hm
+    · simp only [E, hd, ite_true]; exact hm
   have hE : ∀ q ∈ F, P (E q) ≤ ENNReal.ofReal (C * t ^ p * s ^ (-A)) := by
     intro q _
     simp only [E]
@@ -99,7 +99,7 @@ theorem prob_grid_light_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   rw [Finset.sum_const, nsmul_eq_mul, ← hcard]
   by_cases hC : 0 ≤ C * t ^ p * s ^ (-A)
   · rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
-  · push_neg at hC
+  · push Not at hC
     rw [ENNReal.ofReal_of_nonpos hC.le, mul_zero]; exact zero_le
 
 lemma tendsto_rpow_nhdsGT_zero {a : ℝ} (ha : 0 < a) :
@@ -158,7 +158,7 @@ theorem dzz_lemma212_lower_whp {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω
         μ ω (ball ⟨i * s, j * s⟩ s) ≤ ENNReal.ofReal (δ ^ 2)} := by
     intro ω hω
     by_contra hcon
-    simp only [mem_setOf_eq, not_exists, not_and, not_le] at hcon
+    simp only [mem_ofPred_eq, not_exists, not_and, not_le] at hcon
     have hmass := large_ball_heavy_of_grid (μ := μ ω) (δ := δ) (R := R) (u := u) hs0 hcon
     have hge := lgdDZZ_ge_of_large_balls_heavy (μ := μ ω) (δ := δ) (r := 4 * s)
       (by positivity) hR.le hRv (fun c ρ hρ hne => hmass c ρ hρ hne)

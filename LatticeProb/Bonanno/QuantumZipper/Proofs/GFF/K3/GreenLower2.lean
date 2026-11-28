@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.GreenLower2 at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.GreenLower2 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower1
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.ZeroRegularization
 
@@ -317,7 +317,7 @@ theorem exists_σε_close {μ : Measure ℂ} (hμ : IsAdmissibleH μ) {δ : ℝ}
       have hg1 : Measurable fun p : ℂ × ℂ => greenH p.1 p.2 := measurable_greenH
       have hg3 := (continuous_cε (e k)).measurable
       fun_prop
-    haveI : SFinite (σε μ (e k)) := by unfold σε; infer_instance
+    have : SFinite (σε μ (e k)) := by unfold σε; infer_instance
     calc ∫⁻ a, ∫⁻ b, ENNReal.ofReal (greenH a b) ∂σε μ (e k) ∂σε μ (e k)
         = ∫⁻ a, ∫⁻ y, Kε (e k) a (cε (e k) y) ∂μ ∂σε μ (e k) :=
           lintegral_congr fun a => by

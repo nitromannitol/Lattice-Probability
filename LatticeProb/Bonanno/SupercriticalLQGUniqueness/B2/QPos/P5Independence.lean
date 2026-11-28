@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Independence at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Independence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Nested
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFDistance
@@ -144,7 +144,7 @@ theorem nested_iIndepSet (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hW : ∀ k
           (fun h => (boxResidualField n (boxInnerOuterEquiv n (scaleSites n z k)) h).1) ⁻¹'
             ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (scaleEquiv hkW)) ⁻¹' B k) := by
         unfold scaleEvent
-        rw [dif_pos hk]
+        rw [dite_eq_left hk]
         rfl
       
       have hdet : ExtDet (scaleSites n z k) (⋂ j ∈ s, scaleEvent n z W hW B j) := by
@@ -166,7 +166,7 @@ theorem nested_iIndepSet (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hW : ∀ k
         (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (scaleEquiv hkW)).continuous.measurable (hBm k hk)
       rw [hT, hEk, hind.measure_inter_preimage_eq_mul _ _ hBm' hTm, ← hEk, ← hT, ih]
     · have hEk : scaleEvent n z W hW B k = Set.univ := by
-        unfold scaleEvent; rw [dif_neg hk]
+        unfold scaleEvent; rw [dite_eq_right hk]
       rw [hEk, Set.univ_inter, measure_univ, one_mul, ih]
 
 end SupercriticalLQGUniqueness.B2.QPos.P5

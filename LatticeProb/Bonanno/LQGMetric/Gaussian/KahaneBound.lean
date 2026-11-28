@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.KahaneBound at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.KahaneBound at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.KahaneCore
 
 /-!
@@ -43,7 +43,7 @@ variable {F F' F'' : ℝ → ℝ} {C : ℝ} {k : ℕ}
 
 lemma KahaneFun.C_nonneg (h : KahaneFun F F' F'' C k) : 0 ≤ C := by
   by_contra hC
-  push_neg at hC
+  push Not at hC
   have h1 := (abs_nonneg _).trans (h.growth 1 one_pos)
   have h2 : C * ((1 : ℝ) + 1⁻¹) ^ k < 0 := mul_neg_of_neg_of_pos hC (by positivity)
   linarith

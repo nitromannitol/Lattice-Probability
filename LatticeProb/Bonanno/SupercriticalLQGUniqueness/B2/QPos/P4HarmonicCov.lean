@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4HarmonicCov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4HarmonicCov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4CoarseVariance
 
  
@@ -40,10 +40,10 @@ def resid (n : ℕ) (S : Finset (DGFFSite n)) (h : EuclideanSpace ℝ (DGFFSite 
 
 theorem hfun_of_mem {n : ℕ} {S : Finset (DGFFSite n)} {c : DGFFSite n} (hc : c ∈ S)
     (h : EuclideanSpace ℝ (DGFFSite n)) :
-    hfun n S h c = boxHarmonicField n (boxInnerOuterEquiv n S) h ⟨c, hc⟩ := dif_pos hc
+    hfun n S h c = boxHarmonicField n (boxInnerOuterEquiv n S) h ⟨c, hc⟩ := dite_eq_left hc
 
 theorem hfun_of_not_mem {n : ℕ} {S : Finset (DGFFSite n)} {c : DGFFSite n} (hc : c ∉ S)
-    (h : EuclideanSpace ℝ (DGFFSite n)) : hfun n S h c = h c := dif_neg hc
+    (h : EuclideanSpace ℝ (DGFFSite n)) : hfun n S h c = h c := dite_eq_right hc
 
 theorem hfun_add_resid (n : ℕ) (S : Finset (DGFFSite n)) (h : EuclideanSpace ℝ (DGFFSite n))
     (c : DGFFSite n) : h c = hfun n S h c + resid n S h c := by
@@ -80,7 +80,7 @@ theorem hfun_eq_sum (n : ℕ) (S : Finset (DGFFSite n)) {c : DGFFSite n} (hc : c
       (fun c' => (if hc' : c' ∉ S then M ⟨c, hc⟩ ⟨c', hc'⟩ else 0) * h c')]
     apply Finset.sum_congr rfl
     intro o _
-    rw [dif_pos o.2]
+    rw [dite_eq_left o.2]
   rw [hsub, Finset.sum_filter]
   rw [show ∑ c' : DGFFSite n, (if hc' : c' ∉ S then -M ⟨c, hc⟩ ⟨c', hc'⟩ else 0) * h c' =
       -∑ c' : DGFFSite n, (if c' ∉ S then (if hc' : c' ∉ S then M ⟨c, hc⟩ ⟨c', hc'⟩ else 0) *
@@ -89,8 +89,8 @@ theorem hfun_eq_sum (n : ℕ) (S : Finset (DGFFSite n)) {c : DGFFSite n} (hc : c
     apply Finset.sum_congr rfl
     intro c' _
     by_cases hc' : c' ∉ S
-    · rw [dif_pos hc', if_pos hc', dif_pos hc']; ring
-    · rw [dif_neg hc', if_neg hc']; ring]
+    · rw [dite_eq_left hc', ite_eq_left hc', dite_eq_left hc']; ring
+    · rw [dite_eq_right hc', ite_eq_right hc']; ring]
   ring
 
 theorem eval_memLp (n : ℕ) (c : DGFFSite n) :
@@ -140,7 +140,7 @@ theorem resid_cov_ext_zero (n : ℕ) (S : Finset (DGFFSite n)) {c : DGFFSite n} 
   · have h0 := boxResidualField_cross_covariance n (boxInnerOuterEquiv n S) ⟨c, hc⟩ ⟨c', hc'⟩
     have e1 : (fun h : EuclideanSpace ℝ (DGFFSite n) => resid n S h c) =
         fun h => (boxResidualField n (boxInnerOuterEquiv n S) h).1 ⟨c, hc⟩ := by
-      funext h; unfold resid; rw [dif_pos hc]
+      funext h; unfold resid; rw [dite_eq_left hc]
     have e2 : (fun h : EuclideanSpace ℝ (DGFFSite n) => h c') =
         fun h => (boxResidualField n (boxInnerOuterEquiv n S) h).2 ⟨c', hc'⟩ := by
       funext h; rw [boxResidualField_apply_right, boxSplitField_apply_right]; rfl
@@ -188,7 +188,7 @@ theorem covariance_le_sqrt {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   · 
     have hc : c ≤ 0 := by
       by_contra hcpos
-      push_neg at hcpos
+      push Not at hcpos
       have := hq ((a + 1) / (2 * c))
       rw [← hb0] at this
       have : 2 * ((a + 1) / (2 * c)) * c = a + 1 := by field_simp

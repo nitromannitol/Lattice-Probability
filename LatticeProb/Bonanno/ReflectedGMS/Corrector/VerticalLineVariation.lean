@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.VerticalLineVariation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.VerticalLineVariation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GoodLineOscillation
 
 /-!
@@ -56,7 +56,7 @@ content of the transfer. -/
 theorem planeSwap_preimage_horizontal (a b y : ℝ) :
     planeSwap ⁻¹' (horizontal a b y) = vertical y a b := by
   ext z
-  simp only [Set.mem_preimage, horizontal, vertical, Set.mem_setOf_eq,
+  simp only [Set.mem_preimage, horizontal, vertical, Set.mem_ofPred_eq,
     planeSwap_apply_zero, planeSwap_apply_one]
   tauto
 

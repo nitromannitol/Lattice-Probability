@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L5Bridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L5Bridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatRefl3
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSupp
 import LatticeProb.Bonanno.LQGMetric.Statement.Dimension
@@ -134,7 +134,7 @@ theorem measureReal_square_diff_le {t : ℝ≥0} (ht : t ≠ 0) {u : ℂ} (hu : 
   set X := stdBridge t
   have hX : IsPlanarBridge t X P2 := isPlanarBridge_stdBridge ht
   have hY := isPlanarBridge_neg hX
-  haveI := hX.gauss.isProbabilityMeasure
+  have := hX.gauss.isProbabilityMeasure
   set Eu := bridgeEvent openSquare t u u X
   set Ev := bridgeEvent openSquare t u v X
   set dr := |v.re - u.re|
@@ -150,7 +150,7 @@ theorem measureReal_square_diff_le {t : ℝ≥0} (ht : t ≠ 0) {u : ℂ} (hu : 
       (bandEvent t (fun s ω => -X s ω) false (u.re - dr) u.re ∪
       bandEvent t (fun s ω => -X s ω) true (u.im - di) u.im) := by
     rintro ω ⟨hEu, hEv⟩
-    simp only [Eu, Ev, bridgeEvent, mem_setOf_eq, not_forall] at hEu hEv
+    simp only [Eu, Ev, bridgeEvent, mem_ofPred_eq, not_forall] at hEu hEv
     obtain ⟨s, hs, hsV⟩ := hEv
     have hr0 : 0 ≤ (s : ℝ) / t := by positivity
     have hr1 : (s : ℝ) / t ≤ 1 := div_le_one_of_le₀ (by exact_mod_cast hs) ht'.le
@@ -162,19 +162,19 @@ theorem measureReal_square_diff_le {t : ℝ≥0} (ht : t ≠ 0) {u : ℂ} (hu : 
         0 < u.im + (X s' ω).im ∧ u.im + (X s' ω).im < 1 := by
       intro s' hs'
       have h := hEu s' hs'
-      simp only [openSquare, mem_setOf_eq, bridgePath_re, bridgePath_im, sub_self, mul_zero,
+      simp only [openSquare, mem_ofPred_eq, bridgePath_re, bridgePath_im, sub_self, mul_zero,
         add_zero] at h
       exact h
-    simp only [openSquare, mem_setOf_eq, bridgePath_re, bridgePath_im] at hsV
+    simp only [openSquare, mem_ofPred_eq, bridgePath_re, bridgePath_im] at hsV
     have hcases : ¬ (0 < u.re + (s : ℝ) / t * (v.re - u.re) + (X s ω).re) ∨
         ¬ (u.re + (s : ℝ) / t * (v.re - u.re) + (X s ω).re < 1) ∨
         ¬ (0 < u.im + (s : ℝ) / t * (v.im - u.im) + (X s ω).im) ∨
         ¬ (u.im + (s : ℝ) / t * (v.im - u.im) + (X s ω).im < 1) := by tauto
-    simp only [bandEvent, mem_union, mem_diff, mem_setOf_eq, coordProc_false, coordProc_true,
+    simp only [bandEvent, mem_union, Set.mem_sdiff, mem_ofPred_eq, coordProc_false, coordProc_true,
       not_exists, not_and, not_lt, Complex.neg_re, Complex.neg_im]
     obtain ⟨hre1, hre2⟩ := abs_le.mp hre
     obtain ⟨him1, him2⟩ := abs_le.mp him
-    rcases hcases with h | h | h | h <;> push_neg at h
+    rcases hcases with h | h | h | h <;> push Not at h
     · refine Or.inr (Or.inl ⟨⟨s, hs, by linarith⟩, fun s' hs' => ?_⟩)
       linarith [(hU s' hs').1]
     · refine Or.inl (Or.inl ⟨⟨s, hs, by linarith⟩, fun s' hs' => ?_⟩)
@@ -218,7 +218,7 @@ theorem bridgeStay_sub_le {t : ℝ≥0} (ht : t ≠ 0) (u v : ℂ) :
     have : 0 ≤ 12 * ‖u - v‖ / Real.sqrt t := by positivity
     linarith [bridgeStay_nonneg openSquare t u v]
   rw [not_not] at hu
-  haveI := (isPlanarBridge_stdBridge ht).gauss.isProbabilityMeasure
+  have := (isPlanarBridge_stdBridge ht).gauss.isProbabilityMeasure
   have h := measureReal_le_diff_add P2 (bridgeEvent openSquare t u u (stdBridge t))
     (bridgeEvent openSquare t u v (stdBridge t))
   have h2 := measureReal_square_diff_le ht hu v

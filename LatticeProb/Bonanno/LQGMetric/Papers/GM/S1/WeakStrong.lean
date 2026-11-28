@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S1.WeakStrong at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S1.WeakStrong at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Dilate
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Eq115
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgKolm
@@ -75,11 +75,11 @@ lemma false_of_ge {c : ℝ} (hc : 1 < c) (hZ : AEMeasurable Z P)
     let B : ℕ → Set Ω := fun N => ⋃ n, {ω | Zn (n + N) ω ≤ t / c}
     have hB : Antitone B := fun N M hNM => iUnion_subset fun n =>
       subset_iUnion_of_subset (n + (M - N)) fun ω hω => by
-        simpa only [mem_setOf_eq, show n + (M - N) + N = n + M by omega] using hω
+        simpa only [mem_ofPred_eq, show n + (M - N) + N = n + M by omega] using hω
     have h1 : ∀ N, P {ω | Z ω ≤ t} ≤ P (B N) := fun N => by
       rw [← prob_le_eq_of_law hZ (hZn N) (hlaw N)]
       refine measure_mono fun ω hω => mem_iUnion.2 ⟨0, ?_⟩
-      simp only [mem_setOf_eq, zero_add] at hω ⊢
+      simp only [mem_ofPred_eq, zero_add] at hω ⊢
       by_cases h0 : 0 ≤ Zn N ω
       · rw [le_div_iff₀ hc0]; nlinarith [hk N]
       · linarith [div_nonneg ht hc0.le]
@@ -87,7 +87,7 @@ lemma false_of_ge {c : ℝ} (hc : 1 < c) (hZ : AEMeasurable Z P)
       .iUnion fun n => nullMeasurableSet_le (hZn _) aemeasurable_const) ⟨0, measure_ne_top _ _⟩
     refine (le_iInf h1).trans (hI ▸ measure_mono_ae ?_)
     filter_upwards [hlim] with ω hω hmem
-    simp only [mem_iInter, mem_iUnion, mem_setOf_eq, B] at hmem
+    simp only [mem_iInter, mem_iUnion, mem_ofPred_eq, B] at hmem
     show Z ω ≤ t / c
     by_contra hgt
     obtain ⟨N, hN⟩ := eventually_atTop.1 (hω.eventually (lt_mem_nhds (not_le.1 hgt)))
@@ -112,12 +112,12 @@ lemma false_of_le {c : ℝ} (hc0 : 0 < c) (hc : c < 1) (hZ : AEMeasurable Z P)
     let C : ℕ → Set Ω := fun N => ⋂ n, {ω | Zn (n + N) ω ≤ t / c}
     have hC : Monotone C := fun N M hNM => subset_iInter fun n =>
       iInter_subset_of_subset (n + (M - N)) fun ω hω => by
-        simpa only [mem_setOf_eq, show n + (M - N) + N = n + M by omega] using hω
+        simpa only [mem_ofPred_eq, show n + (M - N) + N = n + M by omega] using hω
     have h1 : ∀ N, P (C N) ≤ P {ω | Z ω ≤ t} := fun N => by
       rw [← prob_le_eq_of_law hZ (hZn N) (hlaw N)]
       refine measure_mono fun ω hω => ?_
       have hω := mem_iInter.1 hω 0
-      simp only [mem_setOf_eq, zero_add] at hω ⊢
+      simp only [mem_ofPred_eq, zero_add] at hω ⊢
       by_cases h0 : 0 ≤ Zn N ω
       · rw [le_div_iff₀ hc0] at hω; nlinarith [hk N]
       · nlinarith [(hk N).1]
@@ -277,7 +277,7 @@ theorem gm_s1_11 (hγ : 0 < γ) (hγ2 : γ < 2) (h19 : Blueprint.GMWeakUniquenes
   · choose kf hkf using fun b (hb : 0 < b) => gm_s1_9 hγ hγ2 h19 hD hb
     let K : ℝ → ℝ := fun b => if hb : 0 < b then kf b hb else 1
     have hK : ∀ b (hb : 0 < b), 0 < K b ∧ EqSmulAS (dilateMetric b hb D) D (K b) :=
-      fun b hb => by simp only [K, dif_pos hb]; exact hkf b hb
+      fun b hb => by simp only [K, dite_eq_left hb]; exact hkf b hb
     have hmul : ∀ b₁ b₂, 0 < b₁ → 0 < b₂ → K (b₁ * b₂) = K b₁ * K b₂ := by
       intro b₁ b₂ h₁ h₂
       refine gm_s1_9_unique hex (hK _ (mul_pos h₁ h₂)).2 ?_

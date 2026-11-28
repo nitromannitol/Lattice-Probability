@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.ActualDyadicTemporalBlocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.ActualDyadicTemporalBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicGridTranslation
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks
 
@@ -216,7 +216,7 @@ theorem timeBlockAt_subset_succ (D : Grid) (k : ℤ) (s : ℝ) :
 
 theorem timeBlockAt_subset_of_le (D : Grid) {k l : ℤ} (hkl : k ≤ l) (s : ℝ) :
     timeBlockAt D k s ⊆ timeBlockAt D l s := by
-  induction l, hkl using Int.le_induction with
+  induction l, hkl using Int.leInduction with
   | base => exact subset_rfl
   | succ l _ ih => exact ih.trans (timeBlockAt_subset_succ D l s)
 

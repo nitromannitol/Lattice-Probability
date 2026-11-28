@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SpecificEnergyRedistribution at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.SpecificEnergyRedistribution at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
@@ -237,10 +237,10 @@ noncomputable def labelCell (e : Env) (n : ℕ) : Set Plane :=
 
 theorem labelCell_of_isSome (e : Env) {n : ℕ} (h : (e.val.1 n).isSome) :
     labelCell e n = (((decode e).cell ⟨n, h⟩ : CompactCell) : Set Plane) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem labelCell_of_not_isSome (e : Env) {n : ℕ} (h : ¬ (e.val.1 n).isSome) :
-    labelCell e n = ∅ := dif_neg h
+    labelCell e n = ∅ := dite_eq_right h
 
 theorem volume_labelCell_pos (e : Env) {n : ℕ} (h : (e.val.1 n).isSome) :
     0 < volume (labelCell e n) := by
@@ -291,11 +291,11 @@ theorem mem_interior_labelCell_originLabel (e : Env) {n : ℕ} (h : originLabel 
   classical
   unfold originLabel at h
   by_cases hex : ∃ k : ℕ, (0 : Plane) ∈ interior (labelCell e k)
-  · rw [dif_pos hex] at h
+  · rw [dite_eq_left hex] at h
     have hn : hex.choose = n := Option.some.inj h
     rw [← hn]
     exact hex.choose_spec
-  · rw [dif_neg hex] at h
+  · rw [dite_eq_right hex] at h
     exact absurd h (by simp)
 
 theorem originLabel_eq_some_of_mem_interior (e : Env) {n : ℕ}
@@ -303,7 +303,7 @@ theorem originLabel_eq_some_of_mem_interior (e : Env) {n : ℕ}
   classical
   have hex : ∃ k : ℕ, (0 : Plane) ∈ interior (labelCell e k) := ⟨n, h⟩
   unfold originLabel
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact congrArg some (eq_of_mem_interior_labelCell e hex.choose_spec h)
 
 theorem not_mem_interior_labelCell_of_originLabel_eq_none (e : Env)

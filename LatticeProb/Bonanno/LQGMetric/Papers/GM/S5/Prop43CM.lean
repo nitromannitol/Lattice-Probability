@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Prop43CM at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Prop43CM at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.EventDefs
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
@@ -59,7 +59,7 @@ theorem measure_subTest_le_cm (hh : IsWholePlaneGFF h P) (φ : TestC)
     P {ω | pair0 (subTest (h ω) φ) ∈ S} ≤ ENNReal.ofReal Λ * P {ω | pair0 (h ω) ∈ S} := by
   have e1 : {ω | pair0 (subTest (h ω) φ) ∈ S} =
       (fun ω => pair0 (addFun (h ω) (testCont (-φ)))) ⁻¹' S := by
-    ext ω; simp only [mem_setOf_eq, mem_preimage, subTest_eq_addFun_neg_cm]
+    ext ω; simp only [mem_ofPred_eq, mem_preimage, subTest_eq_addFun_neg_cm]
   have e2 : {ω | pair0 (h ω) ∈ S} = (fun ω => pair0 (h ω)) ⁻¹' S := rfl
   rw [e1, e2, ← Measure.map_apply (measurable_pair0_addFun hh (-φ)) hS,
     ← Measure.map_apply (measurable_pair0_comp hh) hS]
@@ -98,7 +98,7 @@ theorem measure_inter_le_cm (hh : IsWholePlaneGFF h P) (G : Finset TestC) (φc :
   have hpart : B ∩ {ω | pair0 (h ω) ∈ CT} =
       ⋃ φ ∈ G, (fun ω => pair0 (h ω)) ⁻¹' (C φ ∩ CT) := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, mem_iUnion, mem_preimage, exists_prop]
+    simp only [mem_inter_iff, mem_ofPred_eq, mem_iUnion, mem_preimage, exists_prop]
     constructor
     · rintro ⟨hB, hT⟩
       refine ⟨φc ω, hφcG ω, ?_, hT⟩

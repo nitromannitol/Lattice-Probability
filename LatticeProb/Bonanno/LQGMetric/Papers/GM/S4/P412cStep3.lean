@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412cStep3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412cStep3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412cLC
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412bL414
 
@@ -45,7 +45,7 @@ theorem p412c_exit {K A : Set ℂ} {u : ℂ} {P : ℝ → ℂ} {a b : ℝ} (hab 
     (hP : ContinuousOn P (Icc a b)) (hPK : ∀ t ∈ Ioc a b, P t ∉ K)
     (hPb : P b ∉ connectedComponentIn (A ∪ K)ᶜ u) : ∃ t ∈ Icc a b, P t ∈ closure A := by
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hxA : P a ∉ closure A := hno a (left_mem_Icc.2 hab.le)
   set S := P '' Ioc a b
   have hSc : IsPreconnected S :=

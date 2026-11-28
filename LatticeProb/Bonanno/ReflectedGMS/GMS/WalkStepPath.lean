@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WalkStepPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.WalkStepPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialEnds
 import Mathlib.Util.AssertNoSorry
@@ -225,7 +225,7 @@ theorem stepTime_eq_exitSeq {X : ℝ≥0 → Ω → Option V} {Gn : Finset V} {�
       stoppedValue_congr ih'
     show nextStep X Gn (stepTime X Gn i) ω = exitAfter X (exitSeq X i) ω
     unfold nextStep exitAfter
-    rw [if_pos (by rw [hsv]; exact hmem), hsv]
+    rw [ite_eq_left (by rw [hsv]; exact hmem), hsv]
     exact hitAfter_congr ih'
 
 /-- **The cylinder events of the jump chain are the skeleton's cylinder events** when the finite set

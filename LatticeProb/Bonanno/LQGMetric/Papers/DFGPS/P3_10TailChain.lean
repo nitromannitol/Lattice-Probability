@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P3_10TailChain at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.P3_10TailChain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P3_10TailGeom
 
@@ -38,7 +38,7 @@ lemma internal_comm' (D : ContMetric) (Y : Set ℂ) (u v : ℂ) :
 
 lemma isOpen_rS (𝕣 : ℝ) (h𝕣 : 0 < 𝕣) : IsOpen (rS 𝕣) := by
   have : rS 𝕣 = {z : ℂ | 0 < z.re} ∩ {z | z.re < 𝕣} ∩ {z | 0 < z.im} ∩ {z | z.im < 𝕣} := by
-    ext z; rw [mem_rS_iff h𝕣]; simp only [mem_inter_iff, mem_setOf_eq]; tauto
+    ext z; rw [mem_rS_iff h𝕣]; simp only [mem_inter_iff, mem_ofPred_eq]; tauto
   rw [this]
   refine (((isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt Complex.continuous_re continuous_const)).inter

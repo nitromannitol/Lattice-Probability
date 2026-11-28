@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.HoldingTimeChange at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.HoldingTimeChange at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClocks
 import LatticeProb.Bonanno.ReflectedWalk.PathProperties
 
@@ -176,7 +176,7 @@ theorem exists_inOpenInterval_between {E : (ℕ →₀ ℕ) → ℝ} (hcd : Chai
   have hlt : s.toReal < t.toReal := (ENNReal.toReal_lt_toReal hs ht).2 hst
   have htpos : 0 < t.toReal := lt_of_le_of_lt ENNReal.toReal_nonneg hlt
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : Ioo s.toReal t.toReal ⊆
       {r : ℝ | 0 < r ∧ ¬ PathProperties.InOpenInterval Gs Y w E (ENNReal.ofReal r)} := by
     intro r hr
@@ -295,9 +295,9 @@ theorem clock_of_inInterval (hcd : ChainData Gs Y w) (hd₁ : ClockData Gs Y w E
   refine tsum_congr fun a => ?_
   by_cases hae : a = η
   · subst hae
-    rw [if_pos rfl,
+    rw [ite_eq_left rfl,
       Set.indicator_of_notMem (show a ∉ below Gs Y a from fun hb => lt_irrefl _ hb.2)]
-  · rw [if_neg hae]
+  · rw [ite_eq_right hae]
     by_cases hr : Realized Gs Y a
     · rw [Set.indicator_of_mem (show a ∈ realizedSet Gs Y from hr)]
       by_cases hlt : toLex a < toLex η
@@ -447,7 +447,7 @@ theorem clock_clock (hcd : ChainData Gs Y w) (hd₁ : ClockData Gs Y w E₁)
     rw [clock_of_inInterval hcd hd₁ hd₂ hIz, hsub, ← mul_assoc,
       ofReal_ratio_mul_ofReal_ratio hd₁ hd₂ η, one_mul,
       add_tsub_cancel_of_le hI.2.1]
-  · push_neg at hex
+  · push Not at hex
     have hgz : ∀ η, ¬ InInterval Gs Y w E₂ η (clock Gs Y w E₂ E₁ y) :=
       clock_notMem hcd hd₂ hd₁ hy hex
     have hSy : ∀ b ∈ {a : ℕ →₀ ℕ | Realized Gs Y a ∧

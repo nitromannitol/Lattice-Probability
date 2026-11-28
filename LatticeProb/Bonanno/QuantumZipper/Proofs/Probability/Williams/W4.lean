@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W4 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W4Trans
 
@@ -41,7 +41,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {b : ℝ≥0 �
 /-- **Transience.** Almost surely the zero set of `Y = dpath σ μ b` is bounded (`σ, μ > 0`). -/
 theorem ae_bddAbove_zeros (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) :
     ∀ᵐ ω ∂P, BddAbove {t | dpath σ μ b ω t = 0} := by
-  haveI := isProbabilityMeasure_of_goodBM hb
+  have := isProbabilityMeasure_of_goodBM hb
   set W : Set ℝ := Set.Icc (-1) 1 with hW
   set K : ℝ≥0∞ := ENNReal.ofReal μ + (occ σ μ (Set.Ioc (-1) 0))⁻¹ with hKdef
   have hK : K ≠ ⊤ := ENNReal.add_ne_top.2
@@ -82,7 +82,7 @@ theorem ae_bddAbove_zeros (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) :
     have hS : {ω | ∃ t, (n : ℝ≥0) ≤ t ∧ dpath σ μ b ω t = 0}
         = (fun ω => fun u : ℝ≥0 => dpath σ μ b ω (n + u)) ⁻¹' zeroSet := by
       ext ω
-      simp only [mem_setOf_eq, mem_preimage]
+      simp only [mem_ofPred_eq, mem_preimage]
       rw [mem_zeroSet_iff (show Continuous fun u : ℝ≥0 => dpath σ μ b ω (n + u) from
         (hcY ω).comp (continuous_const.add continuous_id))]
       constructor
@@ -160,7 +160,7 @@ theorem ae_bddAbove_zeros (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) :
   rw [ae_iff]
   refine measure_mono_null ?_ hZ
   intro ω hω
-  simp only [mem_setOf_eq] at hω
+  simp only [mem_ofPred_eq] at hω
   refine mem_iInter.2 fun n => ?_
   rw [not_bddAbove_iff] at hω
   obtain ⟨t, ht, hnt⟩ := hω n

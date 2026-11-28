@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupEnergyBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SemigroupEnergyBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.RealSemigroup
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreDensity
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
@@ -63,9 +63,9 @@ private theorem resolventLift_semigroup_energy_bound
           fullFormSemigroup G m t (valueInclusion G m (oneResolventLift G m f))⟫_ℝ ≤
       (t : ℝ) * G.Energy
         (unweight m (valueInclusion G m (oneResolventLift G m f))) := by
-  letI cfcComplex := IsStarNormal.instContinuousFunctionalCalculus
+  let cfcComplex := IsStarNormal.instContinuousFunctionalCalculus
     (A := ComplexL2 V →L[ℂ] ComplexL2 V)
-  letI cfcReal := IsSelfAdjoint.instContinuousFunctionalCalculus
+  let cfcReal := IsSelfAdjoint.instContinuousFunctionalCalculus
     (A := ComplexL2 V →L[ℂ] ComplexL2 V)
   let R := complexOneResolvent G m
   let S := fullFormSemigroupComplex G m t
@@ -140,9 +140,9 @@ private theorem resolventLift_semigroup_energy_bound
       hscale, hright]
   rw [hqop] at hip
   dsimp only [R, S, z] at hip
-  simp only [Algebra.algebraMap_eq_smul_one, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.smul_apply, one_apply_eq_self,
-    ContinuousLinearMap.mul_apply, complexOneResolvent_ofReal,
+  simp only [Algebra.algebraMap_eq_smul_one, sub_apply,
+    smul_apply, one_apply_eq_self,
+    mul_apply_eq_comp, complexOneResolvent_ofReal,
     fullFormSemigroupComplex_ofReal, ofReal_inner, Complex.ofReal_re,
     inner_sub_right, inner_smul_real_right, inner_smul_left, map_sub, map_smul,
     real_inner_self_eq_norm_sq] at hip

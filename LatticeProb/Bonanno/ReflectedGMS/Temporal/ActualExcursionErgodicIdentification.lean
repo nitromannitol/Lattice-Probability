@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.ActualExcursionErgodicIdentification at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.ActualExcursionErgodicIdentification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnRecursion
 
 /-! # Actual whole-cycle regeneration at a vertex
@@ -187,9 +187,9 @@ theorem aemeasurableSetStopped_killedPathAt
     · have hs' : (s : WithTop ℝ≥0) < g ω := by rw [← hgω]; exact hs
       have hst : s ≤ t :=
         le_of_lt (WithTop.coe_lt_coe.mp (lt_of_lt_of_le hs hle))
-      rw [if_pos hs, if_pos hs', min_eq_left hst]
+      rw [ite_eq_left hs, ite_eq_left hs', min_eq_left hst]
     · have hs' : ¬ (s : WithTop ℝ≥0) < g ω := by rw [← hgω]; exact hs
-      rw [if_neg hs, if_neg hs']
+      rw [ite_eq_right hs, ite_eq_right hs']
   refine ⟨Φ ⁻¹' B ∩ Gt, MeasurableSet.inter (hΦm hB) hGt, Filter.eventuallyEqSet_iff.2 ?_⟩
   filter_upwards [hge, Filter.eventuallyEqSet_iff.1 hGte] with ω h1 h2
   constructor
@@ -274,14 +274,14 @@ theorem measure_killedPathAt_inter_futureAt (h : IsReflectedWalk G w hmin PF)
         {ω | futureAt PF.X (firstReturnTime PF.X v) ω ∈ B}) := by
     refine measure_congr (Filter.eventuallyEqSet_iff.2 ?_)
     filter_upwards [hfull] with ω hω
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_ofPred_eq]
     tauto
   have e2 : PF.P v ({ω | killedPathAt PF.X (firstReturnTime PF.X v) ω ∈ A} ∩
         stopEvent PF.X (firstReturnTime PF.X v) v)
       = PF.P v {ω | killedPathAt PF.X (firstReturnTime PF.X v) ω ∈ A} := by
     refine measure_congr (Filter.eventuallyEqSet_iff.2 ?_)
     filter_upwards [hfull] with ω hω
-    simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
     tauto
   rw [e1, e2] at hSM
   exact hSM

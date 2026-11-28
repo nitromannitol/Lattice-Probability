@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.UnzipInvariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Zipper.UnzipInvariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Statements.Thm15
 import LatticeProb.Bonanno.QuantumZipper.Statements.Thm12
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.CharFun
@@ -86,7 +86,7 @@ theorem fwdMapInv_eq_revMap_timeRev (W : ℝ → ℝ) (hW : Continuous W) (hW0 :
     ⟨revMap V t w, ⟨hmem, h2⟩, fun y hy =>
       FwdHolo.injOn_fwdMap hW ht hy.1 hmem (hy.2.trans h2.symm)⟩
   unfold fwdMapInv
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact hex.unique hex.choose_spec.1 ⟨hmem, h2⟩
 
 /-- Coordinate changes by maps agreeing on `ℍ` agree on measures concentrated on `ℍ`. -/
@@ -510,7 +510,7 @@ theorem indepFun_of_past_future {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Mea
       MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi := by
     have h : @Measurable Ω _ (MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi) _
         (fun ω (u : Set.Iic τ) => B₁ u ω) := by
-      letI : MeasurableSpace Ω := MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi
+      let : MeasurableSpace Ω := MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi
       exact measurable_pi_iff.2 fun u =>
         (measurable_pi_apply u.1).comp (comap_measurable (pathOf B₁))
     exact h.comap_le
@@ -518,7 +518,7 @@ theorem indepFun_of_past_future {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Mea
       MeasurableSpace.pi ≤ MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi := by
     have h : @Measurable Ω _ (MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi) _
         (fun ω (s : ℝ≥0) => B₁ (τ + s) ω - B₁ τ ω) := by
-      letI : MeasurableSpace Ω := MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi
+      let : MeasurableSpace Ω := MeasurableSpace.comap (pathOf B₁) MeasurableSpace.pi
       exact measurable_pi_iff.2 fun s =>
         ((measurable_pi_apply (τ + s)).comp (comap_measurable (pathOf B₁))).sub
           ((measurable_pi_apply τ).comp (comap_measurable (pathOf B₁)))
@@ -656,7 +656,7 @@ theorem unzip_invariance (h12 : theorem1_2) (κ : ℝ) (hκ : 0 < κ) {Ω : Type
   -- (b) independence of the unzipped field and the future driver
   have hgP : Measurable[MeasurableSpace.comap (fun ω (u : Set.Iic t.toNNReal) => B₁ u ω)
       MeasurableSpace.pi] g := by
-    letI : MeasurableSpace Ω :=
+    let : MeasurableSpace Ω :=
       MeasurableSpace.comap (fun ω (u : Set.Iic t.toNNReal) => B₁ u ω) MeasurableSpace.pi
     have hpast : ∀ u : ℝ≥0, u ≤ t.toNNReal → Measurable (B₁ u) := fun u hu =>
       (measurable_pi_apply (⟨u, hu⟩ : Set.Iic t.toNNReal)).comp
@@ -669,7 +669,7 @@ theorem unzip_invariance (h12 : theorem1_2) (κ : ℝ) (hκ : 0 < κ) {Ω : Type
       ((hpast _ le_rfl).const_mul 2)
   have hF₁P : Measurable[MeasurableSpace.comap (fun ω (u : Set.Iic t.toNNReal) => B₁ u ω)
       MeasurableSpace.pi ⊔ MeasurableSpace.comap X MeasurableSpace.pi] F₁ := by
-    letI : MeasurableSpace Ω :=
+    let : MeasurableSpace Ω :=
       MeasurableSpace.comap (fun ω (u : Set.Iic t.toNNReal) => B₁ u ω) MeasurableSpace.pi ⊔
         MeasurableSpace.comap X MeasurableSpace.pi
     have hpair : Measurable fun ω => (g ω, X ω) :=
@@ -681,7 +681,7 @@ theorem unzip_invariance (h12 : theorem1_2) (κ : ℝ) (hκ : 0 < κ) {Ω : Type
     exact key
   have hG₁F : Measurable[MeasurableSpace.comap
       (fun ω (s : ℝ≥0) => B₁ (t.toNNReal + s) ω - B₁ t.toNNReal ω) MeasurableSpace.pi] G₁ := by
-    letI : MeasurableSpace Ω := MeasurableSpace.comap
+    let : MeasurableSpace Ω := MeasurableSpace.comap
       (fun ω (s : ℝ≥0) => B₁ (t.toNNReal + s) ω - B₁ t.toNNReal ω) MeasurableSpace.pi
     rw [hG₁]
     exact measurable_pi_iff.2 fun s =>

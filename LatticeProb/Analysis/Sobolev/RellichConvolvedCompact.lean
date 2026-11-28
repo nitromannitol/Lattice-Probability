@@ -106,7 +106,7 @@ theorem rellichKondrachovNegSobolev_holds :
   obtain ⟨T, hTsub, hTfin, hTnet⟩ :=
     exists_finite_convReal_sobolev_net hD.2.1 hρsm hρcs s s₀ hq
   let S := {φ : Space d → ℝ | IsTestFn D φ ∧ sobolevNormSq d s φ ≤ 1}
-  letI : Fintype T := hTfin.fintype
+  let : Fintype T := hTfin.fintype
   have hpre : ∀ g : T, ∃ φ : Space d → ℝ, φ ∈ S ∧ convReal φ ρ = g.val :=
     fun g => hTsub g.property
   choose pick hpickS hpick using hpre
