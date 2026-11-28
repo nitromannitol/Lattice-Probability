@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCSqRate at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCSqRate at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqTRL
 
 /-!
@@ -82,12 +82,13 @@ theorem integrable_fDens_sq (hX : IsZeroBoundaryGFFOn openSquare X P) {s : ℝ} 
         (by positivity) ((abs_nonneg _).trans (hM z))
 
 omit [IsProbabilityMeasure P] in
+omit [MeasurableSpace Ω] in
 theorem integral_areaApprox_sq (γ : ℝ) (j : ℕ) {S : Set ℂ} (hSH : S ⊆ H)
     {f : ℂ → ℝ} (hfS : ∀ z ∉ S, f z = 0) (ω : Ω) :
     ∫ z, f z ∂(areaApprox γ (X ω) j) = ∫ z in S, f z * sDens γ X j z ω :=
   AreaExist.integral_areaApprox_eq γ _ j hSH hfS
 
-lemma sqIn_subset_H {s : ℝ} (hs : 0 < s) : sqIn s ⊆ H := fun z hz =>
+lemma sqIn_subset_H {s : ℝ} (hs : 0 < s) : sqIn s ⊆ H := fun _z hz =>
   (sqIn_subset_openSquare hs hz).2.2.1
 
 theorem integrable_integral_areaApprox_sq (hX : IsZeroBoundaryGFFOn openSquare X P) {s : ℝ}

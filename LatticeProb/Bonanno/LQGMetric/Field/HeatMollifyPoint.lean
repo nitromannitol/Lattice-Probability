@@ -1,6 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyPoint at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Field.HeatMollifyPoint at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added.
    Declarations, examples and checks that the copied results do not use are omitted. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyVar
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyCont
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
@@ -119,7 +120,7 @@ lemma ae_summable_of_summable_integral_abs {X : ℕ → Ω → ℝ}
     simp_rw [this]
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => integral_nonneg fun _ => abs_nonneg _) hs]
     exact ENNReal.ofReal_ne_top
-  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum fun n =>
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum fun n =>
     (hX n).abs.aemeasurable.ennreal_ofReal) hlin] with ω hω
   have h1 : (∑' n, ((|X n ω|).toNNReal : ENNReal)) ≠ ⊤ := by
     simpa [ENNReal.ofReal] using hω.ne

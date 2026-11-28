@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.DFLem71Sym at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.DFLem71Sym at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.DFLem71Loc
 
 /-!
@@ -42,7 +42,7 @@ theorem dfl71Grid_mem {L : ℝ} (hL : 0 ≤ L) {N : ℕ} (hN : 0 < N) {i : ℕ} 
   nlinarith
 
 theorem dfl71_sym {D D' : ContMetric} (hD' : D'.IsLength) {Dref : ℂ × ℂ → ℝ} {ξ M : ℝ}
-    {g g' F : C(ℂ, ℝ)} (hF : ∀ z, |F z| ≤ M) {r' ε θ δ d₁ ω : ℝ} (hε : 0 ≤ ε) (hω : 0 < ω)
+    {g g' F : C(ℂ, ℝ)} (hF : ∀ z, |F z| ≤ M) {r' ε θ δ d₁ ω : ℝ} (hε : 0 ≤ ε) (_hω : 0 < ω)
     (hω1 : ω ≤ 1)
     (hDD : ∀ u ∈ closedBall (0 : ℂ) (r' + 1), ∀ v ∈ closedBall (0 : ℂ) (r' + 1),
       |D.1 (u, v) - Dref (u, v)| ≤ ε)

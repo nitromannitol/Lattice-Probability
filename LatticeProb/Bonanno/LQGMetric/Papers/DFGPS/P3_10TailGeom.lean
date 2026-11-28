@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P3_10TailGeom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.DFGPS.P3_10TailGeom at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T1_5Chain
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
@@ -84,7 +84,7 @@ lemma meet_in {s : ℝ} (hs : 0 < s) {w : ℂ} {e : ℝ} (he0 : 0 ≤ e) (he1 : 
     (by rw [hV.2.2.1]; nlinarith) hV.2.2.2.1
 
 lemma meet_child {s : ℝ} (hs : 0 < s) {w : ℂ} {α β : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
-    (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) {H V : ℝ → ℂ} {L L' : ℝ} (hH : HCr D Y s w (β / 2) H L)
+    (_hβ0 : 0 ≤ β) (_hβ1 : β ≤ 1) {H V : ℝ → ℂ} {L L' : ℝ} (hH : HCr D Y s w (β / 2) H L)
     (hV : VCr D Y (s / 2) (w + ⟨s / 2 * α, s / 2 * β⟩) V L') :
     ∃ t ∈ Icc (0 : ℝ) 1, ∃ t' ∈ Icc (0 : ℝ) 1, H t = V t' := by
   obtain ⟨hVc, hV0, hV1, hVm, -⟩ := hV

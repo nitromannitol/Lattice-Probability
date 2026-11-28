@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovZB at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovZB at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGauss
 import LatticeProb.Bonanno.LQGMetric.Field.Green
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
@@ -65,6 +65,7 @@ def zsSub (U : Set ℂ) : Submodule ℝ (ℂ → ℝ) where
   zero_mem' := (isDNSpace_zeroSpace U).zero_mem
   smul_mem' a f hf := (isDNSpace_zeroSpace U).smul_mem a f hf
 
+omit [IsProbabilityMeasure P] in
 lemma memLp_pair (hh : IsWholePlaneGFF h P) (ψ : TestC0) : MemLp (pairProc h ψ) 2 P :=
   ((gaussian_pairProc hh).hasGaussianLaw_eval ψ).memLp_two
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationLip at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationLip at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, unused tactics and simp arguments are removed, and `simpa` becomes `simp` where `simp` already closes the goal. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationMollify
 
 set_option autoImplicit false
@@ -53,13 +53,16 @@ theorem integrable_of_lipschitz (hF : LipschitzWith L F) : Integrable F (stdGaus
 /-- The truncations `max (min F m) (-m)`. -/
 def truncFun (F : E → ℝ) (m : ℕ) (x : E) : ℝ := max (min (F x) m) (-(m : ℝ))
 
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma lipschitzWith_truncFun (hF : LipschitzWith L F) (m : ℕ) : LipschitzWith L (truncFun F m) :=
   (hF.min_const _).max_const _
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma abs_truncFun_le_nat (m : ℕ) (x : E) : |truncFun F m x| ≤ m := by
   have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   exact abs_le.2 ⟨le_max_right _ _, max_le (min_le_right _ _) (by linarith)⟩
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma abs_truncFun_le (m : ℕ) (x : E) : |truncFun F m x| ≤ |F x| := by
   have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have h1 := neg_abs_le (F x)
@@ -68,6 +71,7 @@ lemma abs_truncFun_le (m : ℕ) (x : E) : |truncFun F m x| ≤ |F x| := by
   refine abs_le.2 ⟨le_max_of_le_left (le_min h1 (by linarith)), max_le ((min_le_left _ _).trans h2)
     (by linarith)⟩
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma tendsto_truncFun (x : E) : Tendsto (fun m => truncFun F m x) atTop (𝓝 (F x)) := by
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [eventually_ge_atTop ⌈|F x|⌉₊] with m hm
@@ -146,7 +150,7 @@ theorem tail_le_of_lipschitz (hF : LipschitzWith L F) {u : ℝ} (hu : 0 ≤ u) :
       exp (-u ^ 2 / (2 * (L : ℝ) ^ 2)) := by
   rcases eq_zero_or_pos L with hL | hL
   · rw [hL]
-    simpa using measureReal_le_one (μ := stdGaussian E)
+    simp
   · have hL' : (0 : ℝ) < L := hL
     have ht : 0 ≤ u / (L : ℝ) ^ 2 := by positivity
     refine (measure_ge_le_exp_mul_mgf u ht (integrable_exp_of_lipschitz hF _)).trans ?_
@@ -166,7 +170,6 @@ theorem lowerTail_le_of_lipschitz (hF : LipschitzWith L F) {u : ℝ} (hu : 0 ≤
   rw [integral_neg] at h
   convert h using 3
   ext x
-  change _ ≤ _ ↔ _ ≤ _
   constructor <;> intro hx <;> linarith
 
 end GaussConc

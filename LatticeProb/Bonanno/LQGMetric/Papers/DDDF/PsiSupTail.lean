@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.PsiSupTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.PsiSupTail at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.FerniqueDZZ
 
 /-!
@@ -37,7 +37,7 @@ namespace SupTail
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-lemma iSup_mul_left {T : Type*} [Nonempty T] {f : T → ℝ} (hf : BddAbove (range f)) {κ : ℝ}
+lemma iSup_mul_left {T : Type*} [Nonempty T] {f : T → ℝ} (_hf : BddAbove (range f)) {κ : ℝ}
     (hκ : 0 ≤ κ) : ⨆ t, κ * f t = κ * ⨆ t, f t :=
   (Real.mul_iSup_of_nonneg hκ f).symm
 

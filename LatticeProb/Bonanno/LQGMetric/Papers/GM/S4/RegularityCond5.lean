@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.RegularityCond5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.RegularityCond5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Regularity
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.DeterministicScale
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightLaw
@@ -97,7 +97,7 @@ theorem gm_c5_point {s₁ s₂ pt cc a : ℝ}
   refine (measure_mono_ae ?_).trans HB
   filter_upwards [hall] with ω hω hno
   by_contra hcount
-  simp only [mem_ofPred_eq, not_lt] at hcount
+  simp only [not_lt] at hcount
   have hpos : (0 : ℝ) < countOcc E N ω := by
     have : (1 : ℝ) ≤ N := by exact_mod_cast hN
     linarith

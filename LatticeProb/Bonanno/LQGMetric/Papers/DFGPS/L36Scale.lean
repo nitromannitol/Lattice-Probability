@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Lower
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Dilate
@@ -177,6 +177,6 @@ theorem graphLFPP_add_const (ξ ε c : ℝ) (φ : ℂ → ℝ) (A B U : Set ℂ)
   rw [← List.sum_map_mul_left]
   congr 1
   exact List.map_congr_left fun x _ => by
-    simp only [Function.comp_apply, mul_add, Real.exp_add]; ring
+    simp only [mul_add, Real.exp_add]; ring
 
 end LQGMetric.DFGPS.L36

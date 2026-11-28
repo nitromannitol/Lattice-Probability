@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L6VarL at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.L6VarL at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L6VarH
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiField
 
@@ -59,6 +59,7 @@ lemma coeFn_lKer (h : ConfHyp F U) {δ : ℝ} (hδ : 0 < δ) (x : ℂ) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
+omit [MeasurableSpace Ω] in
 lemma phiL_eq (h : ConfHyp F U) (W W' : WNSpace → Ω → ℝ) (δ : ℝ) (x : ℂ) (ω : Ω) :
     phiL h W W' δ x ω = Real.sqrt Real.pi * (W (lKer F U δ x) ω + W' (gKer h δ x) ω) := rfl
 

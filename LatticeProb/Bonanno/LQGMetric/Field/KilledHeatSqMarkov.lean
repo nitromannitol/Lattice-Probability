@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.KilledHeatSqMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Field.KilledHeatSqMarkov at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatDens
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen2
@@ -125,7 +125,7 @@ lemma hasLaw_inc (hB : IsPlanarBM B P) {s t : ℝ≥0} (hst : s ≤ t) (b : Bool
   simp only [Sum.elim_inr] at h2
   change P.map (fun ω ↦ incVec B s t ω b) = _ at h2
   have h3 := cov_inc_inc hB hst b b
-  simp only [incVec, ite_eq_left rfl] at h3 hm
+  simp only [incVec] at h3 hm
   rw [h2, h1, ← covariance_self hm, h3, ite_eq_left trivial]
   first
   | rw [Real.toNNReal_coe]

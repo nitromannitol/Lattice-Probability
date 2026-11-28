@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_7V2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.LM.T1_7V2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and `rwa` is written as `rw` followed by `assumption`. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_7E1
 
 /-!
@@ -37,6 +37,7 @@ namespace LQGMetric.LM
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace E]
 
+omit [Fintype ι] in
 /-- the resampled coordinates `update y i (y' i)` -/
 lemma t17v_measurable_update (i : ι) :
     Measurable fun q : (ι → E) × (ι → E) => Function.update q.1 i (q.2 i) := by
@@ -65,14 +66,14 @@ theorem t17v_update_law (μ : ι → Measure E) [∀ j, IsProbabilityMeasure (μ
       refine ⟨fun j => ?_, fun j => ?_⟩
       · by_cases hj : j = i
         · subst hj; simp
-        · have := h j; rwa [Function.update_of_ne hj] at this ⊢
+        · have := h j; rw [Function.update_of_ne hj] at this ⊢; assumption
       · by_cases hj : j = i
-        · subst hj; have := h j; rwa [Function.update_self] at this ⊢
+        · subst hj; have := h j; rw [Function.update_self] at this ⊢; assumption
         · simp [Function.update_of_ne hj]
     · rintro ⟨h1, h2⟩ j
       by_cases hj : j = i
-      · subst hj; have := h2 j; rwa [Function.update_self] at this ⊢
-      · have := h1 j; rwa [Function.update_of_ne hj] at this ⊢
+      · subst hj; have := h2 j; rw [Function.update_self] at this ⊢; assumption
+      · have := h1 j; rw [Function.update_of_ne hj] at this ⊢; assumption
   have hs1 : ∀ j, MeasurableSet (s1 j) := fun j => by
     by_cases hj : j = i
     · subst hj; simp [s1]

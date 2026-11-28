@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.FerniqueFinite at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Gaussian.FerniqueFinite at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.SupTailBorell
 import LatticeProb.Bonanno.LQGDimension.Gaussian.ChainingBox
@@ -116,7 +116,7 @@ theorem integral_iSup_family_le {X : T → Ω → ℝ} (hX : IsGaussianProcess X
     (p : T → Fin d → ℝ) {L a : ℝ} (hL : 0 ≤ L) (hp : ∀ i j, ‖p (t i) - p (t j)‖ ≤ a)
     (hv : ∀ i j, ∫ ω, (X (t i) ω - X (t j) ω) ^ 2 ∂P ≤ L ^ 2 * ‖p (t i) - p (t j)‖) :
     ∫ ω, ⨆ i, X (t i) ω ∂P ≤ 20 * √5 * L * √((d + 1) * a) :=
-  integral_iSup_finVec_le hn (hasGaussianLaw_finVec hX t) (fun i => h0 _) (fun i => p (t i))
+  integral_iSup_finVec_le hn (hasGaussianLaw_finVec hX t) (fun _i => h0 _) (fun i => p (t i))
     hL hp hv
 
 end SupTail

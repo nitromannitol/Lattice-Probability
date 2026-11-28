@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.LocCI at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.LocCI at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_19CI
 import LatticeProb.Bonanno.LQGMetric.Meas.Internal
 
@@ -87,11 +87,13 @@ variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
 def chainSigma (D : Ω → ContMetric) (W : Set ℂ) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω (u v : ℂ) => (D ω).chainInf W u v) inferInstance
 
+omit mΩ in
 theorem measurable_chainFn {M : MeasurableSpace Ω} {D : Ω → ContMetric} (hD : Measurable[M] D)
     (W : Set ℂ) : Measurable[M] fun ω (u v : ℂ) => (D ω).chainInf W u v :=
-  measurable_pi_iff.2 fun u => measurable_pi_iff.2 fun v =>
+  measurable_pi_iff.2 fun _u => measurable_pi_iff.2 fun _v =>
     (ContMetric.measurable_chainInf W).comp (hD.prodMk (measurable_const.prodMk measurable_const))
 
+omit mΩ in
 theorem chainSigma_le_comap (D : Ω → ContMetric) (W : Set ℂ) :
     chainSigma D W ≤ MeasurableSpace.comap D inferInstance :=
   (measurable_chainFn (comap_measurable D) W).comap_le

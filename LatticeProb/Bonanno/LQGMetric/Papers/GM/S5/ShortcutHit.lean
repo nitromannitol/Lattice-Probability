@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.ShortcutHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S5.ShortcutHit at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.EventDefs
 
 /-!
@@ -43,7 +43,7 @@ lemma setDist_le_m2m (D : ContMetric) {A B : Set ℂ} {a b : ℂ} (ha : a ∈ A)
   exact this
 
 /-- intermediate values of `‖Q‖` along a path on `[0,1]` -/
-lemma exists_norm_eq_m2m (Q : C(unitInterval, ℂ)) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1)
+lemma exists_norm_eq_m2m (Q : C(unitInterval, ℂ)) {a b : ℝ} (_ha : 0 ≤ a) (hab : a ≤ b) (_hb : b ≤ 1)
     {c : ℝ} (hc : c ∈ uIcc ‖Q (projIcc 0 1 zero_le_one a)‖ ‖Q (projIcc 0 1 zero_le_one b)‖) :
     ∃ t ∈ Icc a b, ‖Q (projIcc 0 1 zero_le_one t)‖ = c := by
   have hcont : Continuous fun t : ℝ => ‖Q (projIcc 0 1 zero_le_one t)‖ :=

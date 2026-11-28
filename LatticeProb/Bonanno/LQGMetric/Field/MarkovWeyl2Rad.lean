@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovWeyl2Rad at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.MarkovWeyl2Rad at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovWeyl2Pot
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovHarm
 
@@ -121,7 +121,7 @@ lemma rbump_nonneg (r : ℝ) (y : ℂ) : 0 ≤ rbump r y :=
 /-- the translated mollifier `rbump s (· − z)` as a test function on `V` -/
 def rbTest {V : Opens ℂ} {z : ℂ} {s : ℝ} (hs : 0 < s) (hV : closedBall z s ⊆ V) : TestOn V :=
   ofBall ((contDiff_rbump s).comp (contDiff_id.sub contDiff_const))
-    (fun x hx => rbump_eq_zero hs.le hx) hV
+    (fun _x hx => rbump_eq_zero hs.le hx) hV
 
 @[simp] lemma rbTest_apply {V : Opens ℂ} {z : ℂ} {s : ℝ} (hs : 0 < s) (hV : closedBall z s ⊆ V)
     (x : ℂ) : rbTest hs hV x = rbump s (x - z) := rfl

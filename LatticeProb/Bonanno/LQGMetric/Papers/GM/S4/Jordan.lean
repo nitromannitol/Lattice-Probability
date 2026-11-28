@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Jordan at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Jordan at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanPunct
 
 /-!
@@ -56,7 +56,7 @@ theorem jo_inv_sub_norm {p q z : ℂ} (hp : p ≠ z) (hq : q ≠ z) :
     (mul_ne_zero (norm_ne_zero_iff.2 hp') (norm_ne_zero_iff.2 hq')),
     show q - z - (p - z) = q - p by ring, norm_sub_rev]
 
-theorem jo_inv_left {x z : ℂ} (hx : x ≠ z) : z + (x - z)⁻¹⁻¹ = x := by
+theorem jo_inv_left {x z : ℂ} (_hx : x ≠ z) : z + (x - z)⁻¹⁻¹ = x := by
   rw [inv_inv]; ring
 
 theorem jo_inv_right {w z : ℂ} : (z + w⁻¹ - z)⁻¹ = w := by
@@ -179,7 +179,7 @@ theorem jo_isPreconnected_omega (hs : 0 < s) (hbd : Bornology.IsBounded (ballM D
   exact hI.union' ⟨w₀, ⟨z + w₀⁻¹, hfar w₀ hw₀ hw₀n, jo_inv_right⟩, mem_ball_zero_iff.2 hw₀n⟩
     isPreconnected_ball
 
-theorem jo_compl_omega (hs : 0 < s) :
+theorem jo_compl_omega (_hs : 0 < s) :
     (jordanOmega D z s)ᶜ = (fun x => (x - z)⁻¹) '' (filledBall D z s \ {z}) := by
   ext w
   simp only [jordanOmega, mem_compl_iff, mem_union, mem_ofPred_eq, mem_singleton_iff, not_or,

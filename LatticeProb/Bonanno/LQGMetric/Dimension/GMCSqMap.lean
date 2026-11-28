@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCSqMap at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCSqMap at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCCircle
 import LatticeProb.Bonanno.LQGMetric.Field.GreenFnSquare
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.KernelForm
@@ -78,7 +78,7 @@ lemma sqQuot_mul {x y : ℂ} (hx : x ∈ openSquare) (hy : y ∈ openSquare) :
   rw [smul_eq_mul, add_sub_cancel] at h
   exact h
 
-lemma sqQuot_self {x : ℂ} (hx : x ∈ openSquare) : sqQuot x x = deriv sqMap x := by
+lemma sqQuot_self {x : ℂ} (_hx : x ∈ openSquare) : sqQuot x x = deriv sqMap x := by
   simp [sqQuot]
 
 lemma sqQuot_ne_zero {x y : ℂ} (hx : x ∈ openSquare) (hy : y ∈ openSquare) : sqQuot x y ≠ 0 := by
@@ -91,7 +91,7 @@ lemma sqQuot_ne_zero {x y : ℂ} (hx : x ∈ openSquare) (hy : y ∈ openSquare)
 
 /-- joint continuity of the difference quotient on a compact convex subset -/
 lemma continuousOn_sqQuot {K : Set ℂ} (hKU : K ⊆ openSquare) (hKc : Convex ℝ K)
-    (hKk : IsCompact K) : ContinuousOn (fun p : ℂ × ℂ => sqQuot p.1 p.2) (K ×ˢ K) := by
+    (_hKk : IsCompact K) : ContinuousOn (fun p : ℂ × ℂ => sqQuot p.1 p.2) (K ×ˢ K) := by
   -- the integrand is continuous on the compact set `K × K × [0,1]`, extend by a clamp
   set g : (ℂ × ℂ) × ℝ → ℂ := fun q => deriv sqMap (q.1.2 + (max 0 (min 1 q.2)) • (q.1.1 - q.1.2))
   have hseg : ∀ q : (ℂ × ℂ) × ℝ, q.1 ∈ K ×ˢ K →

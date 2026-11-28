@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.KilledHeatSqOpen at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.KilledHeatSqOpen at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqLim
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen6
@@ -135,8 +135,7 @@ lemma add_smul_mem_sqOpen {a L : ℝ} {z y : ℂ} (hz : z ∈ sqOpen a L) (hy : 
     {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) : z + (c : ℂ) * y ∈ sqOpen a L := by
   obtain ⟨h1, h2, h3, h4⟩ := hz
   obtain ⟨g1, g2, g3, g4⟩ := hy
-  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
-    Complex.ofReal_im, zero_mul, sub_zero, add_zero] at g1 g2 g3 g4 ⊢
+  simp only [Complex.add_re, Complex.add_im,] at g1 g2 g3 g4 ⊢
   have hc := sub_pos.2 hc1
   have hre : (z + (c : ℂ) * y).re = z.re + c * y.re := by simp
   have him : (z + (c : ℂ) * y).im = z.im + c * y.im := by simp

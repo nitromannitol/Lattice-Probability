@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P22Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DG.S3P22Main at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P22Det
 
 set_option autoImplicit false
@@ -179,7 +179,7 @@ theorem p322_good (H : DGP322Hyp μ ε U S T a A L ξ Mx φ) {m : ℕ} {q c : �
     · rw [Finset.sum_range_succ']
       simp only [show ∀ j : ℕ, (j + 1 + 1 = 0) = False from fun j => by simp,
         show ∀ j : ℕ, (j + 1 = 0) = False from fun j => by simp, ite_false, ite_true,
-        Nat.add_sub_cancel, show (0 + 1 = 0) = False by simp, hV0]
+        Nat.add_sub_cancel, hV0]
       have hcast : ((l' - l + 1 : ℕ) : ℝ) = (l' : ℝ) - l + 1 := by
         rw [Nat.cast_add, Nat.cast_sub hl'.1, Nat.cast_one]
       have hll'R : (l : ℝ) + 1 ≤ l' := by exact_mod_cast hll'

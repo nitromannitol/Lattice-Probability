@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.KilledHeatSqStop at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.KilledHeatSqStop at commit fdb5cad; only the module paths of local imports are changed, `simpa` becomes `simp` where `simp` already closes the goal. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqMarkov
 import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareCK2
 
@@ -143,7 +143,7 @@ lemma ae_zero (hB : IsPlanarBM B P) : ∀ᵐ ω ∂P, B 0 ω = 0 := by
     have hL := hasLaw_coordProc hB b 0
     have hd : P.map (coordProc B (b, 0)) = Measure.dirac 0 := by
       rw [hL.map_eq]
-      simpa using gaussianReal_zero_var (0 : ℝ)
+      simp
     have : ∀ᵐ x ∂(P.map (coordProc B (b, 0))), x = 0 := by
       rw [hd]
       exact (ae_dirac_iff (measurableSet_singleton (0 : ℝ))).mpr rfl

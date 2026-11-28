@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.LocEquiv at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.LM.LocEquiv at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocCI
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -181,6 +181,7 @@ theorem measurable_of_eq_iInf {Ω' : Type} [MeasurableSpace Ω'] (f : Ω' → �
   rw [e]
   exact Measurable.iInf fun n => (measurable_pi_apply v).comp ((measurable_pi_apply u).comp (hg n))
 
+omit mΩ in
 theorem famSigma_le_iSup_exhaust (D : Ω → ContMetric) {V : Set ℂ} (hV : IsOpen V)
     (hne : Vᶜ.Nonempty) :
     famSigma (internalFam D) V ≤ ⨆ n : ℕ, famSigma (internalFam D) (exhaustO V n) :=
