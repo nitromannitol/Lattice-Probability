@@ -210,7 +210,7 @@ theorem lintegral_hatKill_eq_revKill (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 <
   rw [lintegral_map hg hφ₁, lintegral_map hg hφ₂, ← lintegral_indicator hS₁,
     ← lintegral_indicator hS₂] at h
   convert h using 2 with ω ω
-  · simp only [hatKill, indicator, Set.mem_ofPred_eq]
-  · simp only [revKill, revHit, indicator, Set.mem_ofPred_eq]
+  · simp only [hatKill, indicator, mem_setOf_eq]
+  · simp only [revKill, revHit, indicator, mem_setOf_eq]
 
 end QuantumZipper.Williams
