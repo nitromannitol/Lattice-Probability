@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGDimension.LFPP.BlockConstructionAux5 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux4
 
 /-!
@@ -37,7 +37,7 @@ theorem measurable_rcW {α : Type*} [MeasurableSpace α] (N : ℕ) (z : List ℂ
   exact measurable_const.mul (Finset.measurable_sum _ fun q _ => hG _)
 
 theorem measurable_comp_tri (τ : Tri → Tri) : Measurable fun Y : Tri → ℝ => fun q => Y (τ q) :=
-  Measurable.of_eval fun q => measurable_pi_apply _
+  Measurable.of_eval fun _q => measurable_pi_apply _
 
 theorem measurable_exp_eval (ξ : ℝ) (q : Tri) :
     Measurable fun Y : Tri → ℝ => Real.exp (ξ * Y q) :=
@@ -135,7 +135,7 @@ theorem occ_eq (k : ℕ) (p : ℂ) (Y : Tri → ℝ) :
 theorem measurable_occ (k : ℕ) (p : ℂ) : Measurable (P.occ k p) :=
   measurable_of_dec (Φ := fun d Y => rcW P.N (P.polyOf k d)
     (dlt p fun z => Real.exp (P.ξ * Y (P.eps k, P.ρ, z))))
-    fun d => measurable_rcW _ _ fun w => measurable_dlt_exp _ _ _ w
+    fun _d => measurable_rcW _ _ fun w => measurable_dlt_exp _ _ _ w
 
 theorem Good.occ_loc (hP : P.Good) (k : ℕ) (p : ℂ) : IsLoc (P.Qs k) (P.occ k p) := by
   intro Y Y' h
@@ -155,7 +155,7 @@ def Lb (P : BParams) (k : ℕ) (p : ℂ) : ℝ :=
 theorem rcW_le_Lb (k : ℕ) (p : ℂ) (d : DT P.K P.M k) :
     rcW P.N (P.polyOf k d) (dlt p fun _ => 1) ≤ P.Lb k p :=
   Finset.single_le_sum (f := fun d => rcW P.N (P.polyOf k d) (dlt p fun _ => 1))
-    (fun d _ => rcW_nonneg _ _ (dlt_one_nonneg p)) (Finset.mem_univ d)
+    (fun _d _ => rcW_nonneg _ _ (dlt_one_nonneg p)) (Finset.mem_univ d)
 
 theorem occ_le (k : ℕ) (p : ℂ) (Y : Tri → ℝ) :
     P.occ k p Y ≤ P.Lb k p * Real.exp (P.ξ * Y (P.eps k, P.ρ, p)) := by

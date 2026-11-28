@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2PathSum at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2PathSum at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed for Lean v4.35: in hasSum_excursionWeight, the last bullet `· simp` after `convert this using 1` is removed (the newer `convert` already closes that goal). -/
@@ -76,6 +76,7 @@ namespace WiredConductances
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : WiredConductances V)
 
+omit [DecidableEq V] in
 theorem totalRate_nonneg (i : V) : 0 ≤ G.totalRate i := by
   unfold totalRate
   exact add_nonneg (G.boundary_nonneg i)

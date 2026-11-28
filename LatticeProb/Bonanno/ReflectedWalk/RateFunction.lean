@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.RateFunction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedWalk.RateFunction at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedWalk.Coupling
 import LatticeProb.Bonanno.ReflectedWalk.Recurrence
 import Mathlib.Probability.BorelCantelli
@@ -576,7 +576,7 @@ theorem jointLaw_ae_tsum_holding_addr_zero_eq_top (n₀ : ℕ) {z : V} (hz : z �
       ∑' k, holding (E.levelSets n₀) p.1 w p.2 (addr (E.levelSets n₀) p.1 0 k) = ⊤ := by
   have hmeas : MeasurableSet {p : (ℕ → ℕ → V) × ((ℕ →₀ ℕ) → ℝ) |
       ∑' k, holding (E.levelSets n₀) p.1 w p.2 (addr (E.levelSets n₀) p.1 0 k) = ⊤} := by
-    refine (Measurable.ennreal_tsum fun k => ?_) (measurableSet_singleton ⊤)
+    refine (Measurable.tsum fun k => ?_) (measurableSet_singleton ⊤)
     simp only [addr_zero, holding]
     exact ENNReal.measurable_ofReal.comp (((measurable_pi_apply _).comp measurable_snd).div
       ((measurable_of_countable w).comp

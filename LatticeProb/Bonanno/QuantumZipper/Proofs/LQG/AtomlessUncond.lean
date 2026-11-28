@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AtomlessUncond at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.LQG.AtomlessUncond at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.LogSingularity
@@ -128,7 +128,7 @@ end CutC
 theorem integrable_of_finite_tsupport {μ : Measure ℂ} {h : ℂ → ℝ} (hh : Continuous h)
     (hhc : HasCompactSupport h) (hfin : μ (tsupport h) < ⊤) : Integrable h μ :=
   integrable_of_tsupport (U := tsupport h)
-    (fun K _ hK => (measure_mono hK).trans_lt hfin) hh hhc subset_rfl
+    (fun _K _ hK => (measure_mono hK).trans_lt hfin) hh hhc subset_rfl
 
 /-- The limit has mass at most `ε` near `z` if the approximations eventually do. -/
 theorem measure_closedBall_le_of_tight {U : Set ℂ} {z : ℂ} {νs : ℕ → Measure ℂ} {μ : Measure ℂ}
@@ -158,7 +158,7 @@ theorem measure_closedBall_le_of_tight {U : Set ℂ} {z : ℂ} {νs : ℕ → Me
     intro j w
     by_cases hw : dist w z < δ
     · rw [indicator_of_mem (Metric.mem_ball.2 hw), Pi.one_apply, ENNReal.ofReal_le_one]
-      exact mul_le_one₀ trapC_le_one cutC_nonneg cutC_le_one
+      exact (mul_le_mul_of_nonneg_right trapC_le_one cutC_nonneg).trans ((one_mul _).trans_le cutC_le_one)
     · simp only [hhdef, trapC_eq_zero hδ (not_lt.1 hw), zero_mul, ENNReal.ofReal_zero]
       exact zero_le
   have hj : ∀ j, ∫⁻ w, ENNReal.ofReal (h j w) ∂μ ≤ ε := by
@@ -525,7 +525,7 @@ theorem ae_tsum_ne_top_of_moments [IsProbabilityMeasure P] {T : ℕ → Ω → �
       ((summable_nat_add_iff n₀).2 husum)]
     exact ENNReal.mul_ne_top hC ENNReal.ofReal_ne_top
   have hlt : ∀ᵐ ω ∂P, ∑' n, (w (n + n₀) * T (n + n₀) ω) ^ p < ⊤ := by
-    refine ae_lt_top' (AEMeasurable.ennreal_tsum fun n => (hmeas n).aemeasurable) ?_
+    refine ae_lt_top' (AEMeasurable.tsum fun n => (hmeas n).aemeasurable) ?_
     rw [lintegral_tsum fun n => (hmeas n).aemeasurable]
     exact hsumE
   filter_upwards [hlt] with ω hω

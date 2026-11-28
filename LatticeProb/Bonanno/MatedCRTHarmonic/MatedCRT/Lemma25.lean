@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.Lemma25 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.MatedCRT.Lemma25 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.GraphMeasurability
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.LocalFiniteness
 import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.Deg
@@ -422,7 +422,7 @@ theorem lemma25Degree_eq_graph_deg {ε : ℝ} {ω : Path2} {x : ℤ}
     ext d
     change G.dsrc d = x ↔ d ∈ G.outDarts x
     simp only [LFMultigraph.outDarts, Finset.mem_filter, Finset.mem_product,
-      Finset.mem_univ, true_and, and_true, Set.Finite.mem_toFinset]
+      Finset.mem_univ, and_true, Set.Finite.mem_toFinset]
     constructor
     · intro hd
       have hi : d.1 ∈ {e | G.src e = x ∨ G.tgt e = x} := by

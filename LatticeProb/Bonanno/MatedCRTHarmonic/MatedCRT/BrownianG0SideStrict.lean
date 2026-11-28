@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianG0SideStrict at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MatedCRT.BrownianG0SideStrict at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0NearZero
@@ -153,10 +153,10 @@ private theorem ae_sideStrict_pair {γ : ℝ} {μ : Measure Path2}
       constructor <;> linarith [ht'.1, ht'.2]
     have hss' : IsMinOn (MatedCRTHarmonic.MoTPort.BMLocalMin.path (shiftedCoordinate i a) ω)
         (Icc (0 : ℝ) (c - a)) (s - a) := by
-      convert hss using 1 <;> ring
+      convert hss using 1; ring
     have htt' : IsMinOn (MatedCRTHarmonic.MoTPort.BMLocalMin.path (shiftedCoordinate i a) ω)
         (Icc (0 : ℝ) (c - a)) (t - a) := by
-      convert htt using 1 <;> ring
+      convert htt using 1; ring
     have hst : s - a = t - a := hU₁ (s - a) hsShift (t - a) htShift hss' htt'
     have hsEq : s = b := by
       have hsle : s ≤ b := hs.2
@@ -242,10 +242,10 @@ private theorem ae_sideStrict_pair {γ : ℝ} {μ : Measure Path2}
       constructor <;> linarith [ht'.1, ht'.2]
     have hss' : IsMinOn (MatedCRTHarmonic.MoTPort.BMLocalMin.path (shiftedCoordinate i b) ω)
         (Icc (0 : ℝ) (d - b)) (s - b) := by
-      convert hss using 1 <;> ring
+      convert hss using 1; ring
     have htt' : IsMinOn (MatedCRTHarmonic.MoTPort.BMLocalMin.path (shiftedCoordinate i b) ω)
         (Icc (0 : ℝ) (d - b)) (t - b) := by
-      convert htt using 1 <;> ring
+      convert htt using 1; ring
     have hst : s - b = t - b := hU₂ (s - b) hsShift (t - b) htShift hss' htt'
     have htEq : t = c := by
       have htle : t ≥ c := ht.1

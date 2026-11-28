@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AreaExistence at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.AreaExistence at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistenceTRL
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.GaussianToolkit
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
@@ -202,7 +202,7 @@ theorem fcPairCov_incr_incr_far_int {z u : ℂ} {ε ε' δ δ' : ℝ} (hε : 0 <
 theorem indepFun_incr_bullet1_int (hX : IsFreeGFFModConstH X P) {z u : ℂ} {ε ε' r δ δ' R : ℝ}
     (hε : 0 < ε) (hεε' : ε ≤ ε') (hε'z : ε' ≤ z.im) (hr : 0 < r) (hru : r ≤ u.im)
     (hδ : 0 < δ) (hδδ' : δ ≤ δ') (hδ'u : δ' ≤ u.im)
-    (hR : ‖z‖ + ε' ≤ R) (hu : ‖u‖ + r ≤ R) (htu : ε' + max r δ' ≤ ‖z - u‖) :
+    (hR : ‖z‖ + ε' ≤ R) (_hu : ‖u‖ + r ≤ R) (htu : ε' + max r δ' ≤ ‖z - u‖) :
     IndepFun (fun ω (_ : Unit) => fcPairVal X (z, ε, z, ε') ω)
       (fun ω (i : Fin 3) => fcPairVal X
         (![(z, ε', 0, R), (u, r, 0, R), (u, δ, u, δ')] i) ω) P := by
@@ -325,6 +325,7 @@ section Integrability
 
 variable [IsProbabilityMeasure P]
 
+omit [IsProbabilityMeasure P] in
 theorem integral_exp_aU (hX : IsFreeGFFModConstH X P) {R d : ℝ} {S : Set ℂ} (hd1 : 2 * d ≤ 1)
     (hSR : ∀ z ∈ S, ‖z‖ + 1 ≤ R) (hSd : ∀ z ∈ S, d ≤ z.im) {k : ℕ} (hk : radius k ≤ d)
     {z : ℂ} (hz : z ∈ S) (c : ℝ) :
@@ -379,6 +380,7 @@ theorem integrable_fDensA (hX : IsFreeGFFModConstH X P) {R d : ℝ} {S : Set ℂ
       exact mul_le_mul (hM z) (mul_le_mul_of_nonneg_left (exp_le_exp.2 hv) hr.le)
         (by positivity) ((abs_nonneg _).trans (hM z))
 
+omit [MeasurableSpace Ω] in
 theorem integral_areaApprox_aZ (γ : ℝ) (R : ℝ) (j : ℕ) {S : Set ℂ} (hSH : S ⊆ H)
     {f : ℂ → ℝ} (hfS : ∀ z ∉ S, f z = 0) (ω : Ω) :
     ∫ z, f z ∂(areaApprox γ (aZ X R ω) j) = ∫ z in S, f z * aDens γ X R j z ω :=

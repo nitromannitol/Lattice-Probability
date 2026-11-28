@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4FO.BridgeOut at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4FO.BridgeOut at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.BridgeMain
 
 /-!
@@ -54,7 +54,7 @@ theorem window_subset_ball :
   GMS4b.locWindow_subset_locBall (H.cont.comp ψ.continuous) hε.le
 
 /-- The closed images of an outer-degree interval lie in the degree ball. -/
-theorem image_Icc_subset_ball_of_out {c' : ℝ → ℂ} {t₀ : ℝ} {a b : ℝ} (hab : a < b)
+theorem image_Icc_subset_ball_of_out {c' : ℝ → ℂ} {t₀ : ℝ} {a b : ℝ} (_hab : a < b)
     (hint : c' '' Ioo a b ⊆ interior (GMS4b.locBall ε c' t₀))
     (hend : (c' a ∈ frontier (GMS4b.locBall ε c' t₀) ∧ c' b ∈ GMS4b.locWindow ε c' t₀) ∨
       (c' b ∈ frontier (GMS4b.locBall ε c' t₀) ∧ c' a ∈ GMS4b.locWindow ε c' t₀))

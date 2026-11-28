@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2RayKnight at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2RayKnight at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2LocalTime
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GaussQuad
@@ -114,6 +114,7 @@ abbrev gff : Measure (EuclideanSpace ℝ V) := multivariateGaussian 0 G.precisio
 def shiftSqHalf (w : ℝ) (φ : EuclideanSpace ℝ V) : EuclideanSpace ℝ V :=
   WithLp.toLp 2 fun v => (φ v + w) ^ 2 / 2
 
+omit [Fintype V] [DecidableEq V] in
 theorem continuous_shiftSqHalf (w : ℝ) : Continuous (shiftSqHalf (V := V) w) := by
   unfold shiftSqHalf
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun v => ?_)
@@ -174,6 +175,7 @@ theorem rayKnight (hK : G.precision.PosDef) (u : ℝ) :
 def sqrtTwice (x : EuclideanSpace ℝ V) : EuclideanSpace ℝ V :=
   WithLp.toLp 2 fun v => Real.sqrt (2 * x v)
 
+omit [Fintype V] [DecidableEq V] in
 theorem continuous_sqrtTwice : Continuous (sqrtTwice (V := V)) := by
   unfold sqrtTwice
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun v => ?_)

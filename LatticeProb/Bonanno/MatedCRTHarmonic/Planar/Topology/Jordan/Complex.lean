@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.Planar.Topology.Jordan.Complex at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.Planar.Topology.Jordan.Complex at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Jordan.Summary
 import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
@@ -64,7 +64,7 @@ theorem jordan_curve_components_complex {Γ : Set ℂ} (hΓ : LQGMetric.JordanMa
   obtain ⟨y₁, hy₁, y₀, hy₀, hb, hu, hdisj, hunion, hfr₁, hfr₀⟩ :=
     jordan_curve_components r hcont hinj
   refine ⟨h y₁, hmem y₁ hy₁, h y₀, hmem y₀ hy₀, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hcc y₁ hy₁, hh]; exact L.symm.lipschitz.isBounded_image hb
+  · rw [hcc y₁ hy₁, hh]; exact L.symm.lipschitzWith.isBounded_image hb
   · rw [hcc y₀ hy₀, hh]
     exact fun hb' => hu ((L.symm.isometry.antilipschitzWith.isBounded_preimage hb').subset
       (subset_preimage_image _ _))

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.RegularSample at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.RegularSample at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularClosure
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.Admissible
@@ -39,7 +39,7 @@ Verbatim generalization of `integral_circleAvg_ae_eq_bind` (which is stated for 
 
 theorem integral_fcAvg_ae_eq_bind_real
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    {X : Ω → FieldSample} (hX : IsFreeGFFModConstH X P) {r : ℝ} (hr : 0 < r) {z₀ : ℂ} (hz₀ : z₀ ∈ Hbar)
+    {X : Ω → FieldSample} (hX : IsFreeGFFModConstH X P) {r : ℝ} (hr : 0 < r) {z₀ : ℂ} (_hz₀ : z₀ ∈ Hbar)
     {Y : ℂ → Ω → ℝ} (hYc : ∀ ω, ContinuousOn (fun z => Y z ω) Hbar)
     (hY : ∀ z ∈ Hbar, (fun ω => Y z ω) =ᵐ[P]
       fun ω => X ω (foldedCircle z r) - X ω (foldedCircle z₀ r))

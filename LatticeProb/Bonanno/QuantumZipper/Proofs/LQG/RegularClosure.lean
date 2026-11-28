@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.RegularClosure at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.LQG.RegularClosure at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSampleDefs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
@@ -499,7 +499,7 @@ theorem norm_circleMap_le' (c : ℂ) (r θ : ℝ) : ‖circleMap c r θ‖ ≤ �
 theorem continuousOn_integral_fc_fun {φ : ℂ → ℝ} (hφ : ContinuousOn φ Hbar) :
     ContinuousOn (fun q : ℂ × ℝ => ∫ v, φ v ∂foldedCircle q.1 q.2) univ :=
   continuousOn_integral_fc (P := ℂ × ℝ) (S := univ) (H := fun _ v => φ v)
-    (c := fun q => q.1) (r := fun q => q.2) (hφ.comp continuousOn_snd fun q hq => hq.2)
+    (c := fun q => q.1) (r := fun q => q.2) (hφ.comp continuousOn_snd fun _q hq => hq.2)
     continuousOn_fst continuousOn_snd
 
 /-- Vanishing circle smoothing of a function continuous on `Hbar`, locally uniformly. -/

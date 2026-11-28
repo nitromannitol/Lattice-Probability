@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianTaylorBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module BouRabeeGwynne.BrownianTaylorBound at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianHessianGenerator
 
 /-!
@@ -78,7 +78,7 @@ compact neighborhood used in the stopped harmonic argument. -/
 theorem standardBrownianLaw_taylor_expectation_bound {d : ℕ}
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ)
     (t : ℝ≥0) {f : Euc d → ℝ} (hf : Continuous f) (x : Euc d)
-    {ε C : ℝ} (hε : 0 ≤ ε) (hC : 0 ≤ C)
+    {ε C : ℝ} (_hε : 0 ≤ ε) (hC : 0 ≤ C)
     (hR : ∀ y : Euc d,
       |f (x + y) - f x - fderiv ℝ f x y - (1 / 2 : ℝ) *
         fderiv ℝ (fderiv ℝ f) x y y| ≤ ε * ‖y‖ ^ 2 + C * ‖y‖ ^ 4) :

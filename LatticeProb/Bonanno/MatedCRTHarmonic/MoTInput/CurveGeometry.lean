@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.CurveGeometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MoTInput.CurveGeometry at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import Mathlib
@@ -442,8 +442,8 @@ segment-ball input supplies nonempty interiors. -/
 def cellularEmbeddingOfCurve {ω : Path2} {ηL η : C(ℝ, ℂ)}
     (hlocal : IsLocallyFinite 1 ω) (P : RouteM.Peanosphere ω η)
     (hside : RouteM.SideStrict 1 ω) (hη0 : η 0 = 0)
-    {φ : ℝ ≃o ℝ} (hη : ∀ t, η t = ηL (φ t))
-    (hvol : ∀ s t : ℝ, s ≤ t → volume (ηL '' Icc s t) = ENNReal.ofReal (t - s))
+    {φ : ℝ ≃o ℝ} (_hη : ∀ t, η t = ηL (φ t))
+    (_hvol : ∀ s t : ℝ, s ≤ t → volume (ηL '' Icc s t) = ENNReal.ofReal (t - s))
     (hinterior : ∀ x : ℤ, (interior (η '' Icc ((x : ℝ) - 1) x)).Nonempty)
     (hnull : ∀ x y : ℤ, x ≠ y →
       volume ((η '' Icc ((x : ℝ) - 1) x) ∩ (η '' Icc ((y : ℝ) - 1) y)) = 0) :
@@ -501,7 +501,7 @@ theorem locallyFinite_curve_cellsAt {η : C(ℝ, ℂ)} {ε : ℝ} (hε : 0 < ε)
     have hhi : (x : ℝ) ≤ N := by
       have hdiv : (x : ℝ) - 1 ≤ t / ε := (le_div_iff₀ hε).2 (by simpa [mul_comm] using ht.1)
       have hquot : t / ε < R' / ε := (div_lt_div_of_pos_right htR'.2 hε)
-      have hN' : R' / ε + 1 < (N : ℝ) := by push_cast at hN ⊢; linarith
+      have hN' : R' / ε + 1 < (N : ℝ) := by linarith
       linarith
     exact ⟨by exact_mod_cast hlo, by exact_mod_cast hhi⟩
   exact ⟨ball z 1, Metric.ball_mem_nhds z one_pos, hfinite⟩
@@ -558,7 +558,7 @@ def cellularEmbeddingOfCurveAt {ω : Path2} {η : C(ℝ, ℂ)} {ε : ℝ} (hε :
     rw [← hη0]
     refine ⟨0, ?_, rfl⟩
     constructor
-    · simp only [Int.cast_zero, zero_sub, Int.cast_one, mul_neg]
+    · simp only [Int.cast_zero, zero_sub, mul_neg]
       nlinarith [hε.le]
     · simp
 

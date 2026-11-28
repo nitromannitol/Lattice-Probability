@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Events at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Events at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Radii
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CircuitMeasurable
@@ -107,8 +107,8 @@ def axisPath (n : ℕ) (σ : ℤ) (hσ : σ = 1 ∨ σ = -1) : List (DGFFSite n)
       have h1 : ((dgffInnerRadius n : ℤ) + 1 + i) ≤ (2 : ℤ) ^ n - 1 := by omega
       have h0 : (0 : ℤ) ≤ (dgffInnerRadius n : ℤ) + 1 + i := by positivity
       rcases hσ with rfl | rfl
-      · simp only [one_mul, Prod.fst, Prod.snd]; omega
-      · simp only [neg_one_mul, Prod.fst, Prod.snd]; omega⟩
+      · simp only [one_mul]; omega
+      · simp only [neg_one_mul]; omega⟩
 
 theorem axisPath_crossing (n : ℕ) (hn : 4 ≤ n) (σ : ℤ) (hσ : σ = 1 ∨ σ = -1) :
     IsDGFFAnnulusPath n (axisPath n σ hσ) := by

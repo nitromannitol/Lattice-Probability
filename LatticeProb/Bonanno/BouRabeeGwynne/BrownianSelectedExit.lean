@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianSelectedExit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module BouRabeeGwynne.BrownianSelectedExit at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianNextExit
 
 /-! The next genuine exit for a domain selected from the observed history.
@@ -20,6 +20,7 @@ noncomputable def brownianSelectedNextExitTime (U : J → Set (Euc d)) (z : Euc 
   | none => τ ω
   | some j => brownianNextExitTime (U j) z τ ω
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 lemma le_brownianSelectedNextExitTime (U : J → Set (Euc d)) (z : Euc d)
     (τ : BrownianPath d → ℝ≥0∞) (choice : BrownianPath d → Option J) (ω : BrownianPath d) :
     τ ω ≤ brownianSelectedNextExitTime U z τ choice ω := by
@@ -88,6 +89,7 @@ theorem isStoppingTime_brownianSelectedNextExitTime (U : J → Set (Euc d))
   rw [brownianSelectedNextExitTime_frozen U hU z hτ hchoice]
   split_ifs <;> simp_all
 
+omit [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem standardBrownianLaw_ae_finiteSelectedNextExit (hd : 1 ≤ d)
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ)
     (U : J → Set (Euc d)) (hU : ∀ j, IsOpen (U j))

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegFubini at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegFubini at commit 31e7483; only the module paths of local imports are changed; unused section instances are omitted and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSample
 
 /-!
@@ -34,16 +34,17 @@ section BindKernel
 variable (ν : Measure ℂ) [IsFiniteMeasure ν] (Φ : ProbabilityTheory.Kernel ℂ ℂ)
   [IsMarkovKernel Φ]
 
+omit [IsFiniteMeasure ν] [IsMarkovKernel Φ] in
 theorem integral_bind_kernel {F : ℂ → ℝ} (hF : Integrable F (ν.bind Φ)) :
     Integrable (fun w => ∫ x, F x ∂Φ w) ν ∧
       ∫ x, F x ∂(ν.bind Φ) = ∫ w, ∫ x, F x ∂Φ w ∂ν := by
   change Integrable F (Φ ∘ₘ ν) at hF
-  change Integrable (fun w => ∫ x, F x ∂Φ w) ν ∧ ∫ x, F x ∂(Φ ∘ₘ ν) = ∫ w, ∫ x, F x ∂Φ w ∂ν
   rw [Measure.comp_eq_comp_const_apply] at hF ⊢
   refine ⟨?_, ?_⟩
   · simpa using hF.integral_comp
   · rw [ProbabilityTheory.Kernel.integral_comp hF]; simp
 
+omit [IsFiniteMeasure ν] [IsMarkovKernel Φ] in
 theorem bind_kernel_apply {A : Set ℂ} (hA : MeasurableSet A) :
     (ν.bind Φ) A = ∫⁻ w, Φ w A ∂ν :=
   Measure.bind_apply hA Φ.measurable.aemeasurable
@@ -60,6 +61,7 @@ theorem bind_kernel_support {K : Set ℂ} (hνK : ν Kᶜ = 0) {R : ℝ}
   have hae : ∀ᵐ w ∂ν, w ∈ K := mem_ae_iff.mpr hνK
   rw [lintegral_congr_ae (hae.mono fun w hw => hS w hw), lintegral_zero]
 
+omit [IsFiniteMeasure ν] [IsMarkovKernel Φ] in
 theorem bind_kernel_pot {K : Set ℂ} (hνK : ν Kᶜ = 0) {C : ℝ≥0∞}
     (hC : ∀ z ∈ K, ∀ y, ∫⁻ x, ENNReal.ofReal (-Real.log ‖x - y‖) ∂Φ z ≤ C) (y : ℂ) :
     ∫⁻ x, ENNReal.ofReal (-Real.log ‖x - y‖) ∂(ν.bind Φ) ≤ ν Set.univ * C := by

@@ -61,7 +61,7 @@ theorem hasDerivAt_hgt_circle (u : Plane) (θ : ℝ) :
     (Real.cos θ * u 0 + Real.sin θ * u 1) θ
   have h := ((Real.hasDerivAt_sin θ).const_mul (u 0)).sub
     ((Real.hasDerivAt_cos θ).const_mul (u 1))
-  convert h using 1 <;> first | rfl | ring
+  convert h using 1; first | rfl | ring
 
 /-- Against an incident edge, the circle's determinant derivative is the
 edge's radial pairing at the original endpoint. -/
@@ -73,7 +73,7 @@ theorem hasDerivAt_det_circle (v : Plane) (θ : ℝ) :
     (v 0 * Real.cos θ + v 1 * Real.sin θ) θ
   have h := ((Real.hasDerivAt_sin θ).const_mul (v 0)).sub
     ((Real.hasDerivAt_cos θ).const_mul (v 1))
-  convert h using 1 <;> first | rfl | ring
+  convert h using 1; first | rfl | ring
 
 /-- The two ray-frame coordinates recover the original determinant. -/
 theorem det_eq_frame {u : Plane} (hu : Plane.IsDirection u) (v w : Plane) :

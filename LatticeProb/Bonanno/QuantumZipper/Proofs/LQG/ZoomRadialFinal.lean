@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.ZoomRadialFinal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.LQG.ZoomRadialFinal at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused section instances are omitted.
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
@@ -54,6 +54,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 
 /-! ## 5. A nice version of a Brownian motion, and step (i) -/
 
+omit [IsProbabilityMeasure P] in
 /-- The wedge-path process of a wedge process is a.e. strongly measurable as a path. -/
 theorem aemeasurable_wedgePath {α Q : ℝ} {A : ℝ → Ω → ℝ} (hA : IsWedgeProcess α Q A P) :
     AEMeasurable (fun ω => fun t => A t ω) P := by
@@ -100,7 +101,7 @@ theorem aemeasurable_wedgePath {α Q : ℝ} {A : ℝ → Ω → ℝ} (hA : IsWed
   by_cases ht : 0 ≤ t
   · simp only [WedgeTrans.wA, wedgePath, ite_eq_left ht]
     rw [← h1 t.toNNReal]
-  · simp only [WedgeTrans.wA, wedgePath, ite_eq_right ht, hYeq, h2']
+  · simp only [WedgeTrans.wA, wedgePath, ite_eq_right ht, h2']
 
 /-! ## 6. Evaluating a path at a measurable time with countable range -/
 

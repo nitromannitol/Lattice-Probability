@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.RTHmpBC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.Thm18.RTHmpBC at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Zipper.SWCoreN2Main
 
 set_option autoImplicit false
@@ -40,7 +40,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 theorem hmp_box_bound {d : ℕ} {Z : (Fin d → ℝ) → Ω → ℝ} {D : Set (Fin d → ℝ)}
     (hD : D.Countable) (hG : IsGaussianProcess Z P) (hc : ∀ θ, ∫ ω, Z θ ω ∂P = 0)
     (hZm : ∀ θ, Measurable (Z θ)) {V₁ L β r η : ℝ} (hβ : 0 < β)
-    (hβ1 : β ≤ 1) (hL : 0 ≤ L) (hr : 0 < r) (hr1 : r ≤ 1)
+    (hβ1 : β ≤ 1) (hL : 0 ≤ L) (hr : 0 < r) (_hr1 : r ≤ 1)
     (hvar : ∀ θ ∈ D, Var[Z θ; P] ≤ V₁)
     (hmod : ∀ θ ∈ D, ∀ θ' ∈ D, ‖θ - θ'‖ ≤ r ^ 2 →
       Var[fun ω => Z θ ω - Z θ' ω; P] ≤ L ^ 2 * (‖θ - θ'‖ / r) ^ β)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.UniquenessGeneralSide at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedWalk.UniquenessGeneralSide at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessSkeleton
 import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
 import LatticeProb.Bonanno.ReflectedWalk.TransitionUniqueness
@@ -279,7 +279,7 @@ lemma le_dhit {S : Set (Option V)} {f : Trajectory V} {c : WithTop ℝ≥0}
 
 lemma dhit_mono {S S' : Set (Option V)} (hSS' : S' ⊆ S) (f : Trajectory V) :
     dhit S f ≤ dhit S' f :=
-  le_dhit fun d hd hfd => dhit_le_of_mem hd (hSS' hfd)
+  le_dhit fun _d hd hfd => dhit_le_of_mem hd (hSS' hfd)
 
 /-- At a right-regular trajectory the measurable surrogate is the hitting time. -/
 lemma dhit_eq_hittingAfter {S : Set (Option V)} (hS : AdmissibleTarget S) {f : Trajectory V}
@@ -485,7 +485,7 @@ finite set, by the uniqueness clause of Proposition 1.3. -/
 lemma EnergyMinimizer.eq_energyMin (hmin : G.EnergyMinimizer) (hG : G.toSimpleGraph.Connected)
     {A : Finset V} (hA : A.Nonempty) (φ : V → ℝ) : hmin A φ = G.energyMin hG A φ :=
   G.energyMin_unique hG hA φ (hmin.hasFiniteEnergy hA φ) (hmin.eqOn hA φ)
-    fun g hg hgA => hmin.le_energy hA φ hg hgA
+    fun _g hg hgA => hmin.le_energy hA φ hg hgA
 
 /-- Harmonic measure on `A` gives no mass outside `A` (Definition 1.5: `h_{1_y} ≡ 0` when
 `1_y|_A = 0`). -/
@@ -522,7 +522,7 @@ theorem measure_stoppedValue_hittingTime (h : IsReflectedWalk G w hmin 𝓧)
   have hSeq : {ω | stoppedValue 𝓧.X (hittingTime 𝓧.X A) ω = some y} =ᵐ[𝓧.P x] S := by
     refine Filter.eventuallyEqSet_iff.2 ?_
     filter_upwards [hZ.ae_eq_mk] with ω hω
-    simp only [Set.mem_ofPred_eq, hSdef, Set.mem_preimage, Set.mem_singleton_iff, hω]
+    simp only [hSdef, Set.mem_preimage, Set.mem_singleton_iff, hω]
   have hintEq : (fun ω => (stoppedValue 𝓧.X (hittingTime 𝓧.X A) ω).elim 0 (G.indic y))
       =ᵐ[𝓧.P x] Set.indicator S (fun _ => (1 : ℝ)) := by
     filter_upwards [hZ.ae_eq_mk] with ω hω
@@ -555,6 +555,7 @@ lemma measure_exitTime_eq_top (h : IsReflectedWalk G w hmin 𝓧) (x : V) :
     iff_false]
   exact WithTop.coe_ne_top
 
+omit [Countable V] in
 /-- **Property (iii) as a law at time `0`** (Section 3.4, "the random variables `X̃_{tⁿ_{j+1}}`
 and `Tⁿ_j` are conditionally independent … the conditional law of `Tⁿ_j` is exponential with
 parameter `w(x)` … the conditional law of `X̃_{tⁿ_{j+1}}` is given by a step of the random walk
@@ -583,7 +584,7 @@ theorem measure_stepTime_one_of_mem (h : IsReflectedWalk G w hmin 𝓧) {Gn : Fi
     have hsv : stoppedValue 𝓧.X (stepTime 𝓧.X Gn 1) ω =
         stoppedValue 𝓧.X (exitTime 𝓧.X x) ω := by
       simp only [stoppedValue, hω]
-    simp only [Set.mem_ofPred_eq, hω, hsv, Set.mem_inter_iff, Set.mem_preimage,
+    simp only [hω, hsv, Set.mem_inter_iff, Set.mem_preimage,
       Set.mem_singleton_iff, hωfin, ne_eq, not_false_eq_true, true_and]
   rw [measure_congr hset, hindep.measure_inter_preimage_eq_mul _ _ hI
     (measurableSet_option {some y})]
@@ -618,7 +619,7 @@ theorem measure_stepTime_one_of_notMem (h : IsReflectedWalk G w hmin 𝓧)
     have hsv : stoppedValue 𝓧.X (stepTime 𝓧.X Gn 1) ω =
         stoppedValue 𝓧.X (hittingTime 𝓧.X Gn) ω := by
       simp only [stoppedValue, hω]
-    simp only [Set.mem_ofPred_eq, hω, hsv, Set.mem_univ, hωfin, ne_eq, not_false_eq_true, true_and]
+    simp only [hω, hsv, Set.mem_univ, hωfin, ne_eq, not_false_eq_true, true_and]
   rw [measure_congr hset, measure_stoppedValue_hittingTime h hG x hR hGn y]
 
 end OneStep
@@ -661,7 +662,7 @@ theorem law_nextEvent (h : IsReflectedWalk G w hmin 𝓧) (x : V)
     rfl
   have hiff := mem_nextEvent_futureAt_iff hω Gn I y (stepTime_zero_apply (X := 𝓧.X) Gn ω)
   rw [hfut] at hiff
-  simp only [Set.mem_preimage, Set.mem_ofPred_eq]
+  simp only [Set.mem_preimage]
   rw [hiff, show nextStep 𝓧.X Gn (stepTime 𝓧.X Gn 0) = stepTime 𝓧.X Gn 1 from rfl,
     stepTime_zero_apply]
   simp
@@ -701,6 +702,7 @@ theorem measure_stopEvent_succ (h : IsReflectedWalk G w hmin 𝓧) (z : V)
     rw [mem_nextEvent_futureAt_iff hω Gn I y ha.symm] at hnext'
     exact hnext'
 
+omit [Countable V] in
 /-- The exponential law of property (iii) is a probability law on `[0,∞]`. -/
 lemma map_toWithTop_expMeasure_univ (h : IsReflectedWalk G w hmin 𝓧) (x : V) :
     ((ProbabilityTheory.expMeasure (w x)).map toWithTop) (Set.univ : Set (WithTop ℝ≥0)) = 1 := by
@@ -767,7 +769,7 @@ theorem measure_stopEvent_succ_transProb (h : IsReflectedWalk G w hmin 𝓧)
     rw [map_toWithTop_expMeasure_univ h x, one_mul] at hmain
     rw [G.transProb_of_mem hG hx y, ← hmain]
     refine congrArg _ (Set.ext fun ω => ?_)
-    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_univ, true_and]
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
     tauto
   · rw [measure_stopEvent_succ_of_notMem h hG z hR hGn j hx hF y]
     by_cases hy : y ∈ Gn

@@ -1,12 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.WedgeLawRef at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Zipper.WedgeLawRef at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsets
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.LocalRule
 import LatticeProb.Bonanno.QuantumZipper.LQG.Local
 import LatticeProb.Bonanno.QuantumZipper.Field.CoordsFull

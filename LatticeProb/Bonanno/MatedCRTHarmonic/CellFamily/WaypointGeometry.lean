@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.CellFamily.WaypointGeometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.CellFamily.WaypointGeometry at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.Interfaces
 import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.StrongMarkov
@@ -110,7 +110,7 @@ theorem waypoint_connected_cell_subset_ball_of_avoiding_sphere
   obtain ⟨q, hqS, hq⟩ := hcross
   have hqsphere : q ∈ sphere z R := by
     rw [mem_sphere, dist_eq_norm]
-    simpa [hq, norm_sub_rev] using (show ‖q - z‖ = R from hq)
+    simp [hq, norm_sub_rev]
   exact (Set.disjoint_left.mp havoid) hqS hqsphere
 
 /-- A diameter estimate transfers a distance bound from one point of a cell to all its points. -/
@@ -219,7 +219,7 @@ each endpoint; the endpoint cell is close to both adjacent template pieces. -/
 theorem waypoint_isTemplateWalk_of_stage_confinement
     {E : Type*} {G : LFMultigraph ℤ E} {o : ℤ} (H : CellularEmbedding G o)
     (z : ℂ) (r ϑ r₀ : ℝ) (X : ℕ → ℤ) (m n : ℕ) (τ : ℕ → ℕ) (w : ℕ → ℂ)
-    (hr : 0 < r) (hr₀ : 0 ≤ r₀) (hr₀small : r₀ ≤ r / 1000)
+    (hr : 0 < r) (_hr₀ : 0 ≤ r₀) (hr₀small : r₀ ≤ r / 1000)
     (hm : 50 ≤ m) (hmpos : 0 < m) (hmvariation : 29 * r / (m : ℝ) ≤ r₀ / 4)
     (hτ0 : τ 0 = 0) (hτstrict : ∀ i, τ i < τ (i + 1)) (hn : τ m = n)
     (hadj : ∀ j < n, G.adj.Adj (X j) (X (j + 1)))
@@ -301,7 +301,7 @@ theorem waypoint_isTemplateWalk_of_stage_confinement
   have hβmono : Monotone β := hpMono
   have hov : ∀ j < n, α (j + 1) ≤ β j := by
     intro j hj
-    simp [α, β, Nat.succ_ne_zero]
+    simp [α, β]
   have hparamBounds : ∀ j ≤ n, 0 ≤ α j ∧ α j ≤ β j ∧ β j ≤ 1 ∧ β j - α j ≤ 1 / 50 := by
     intro j hj
     by_cases hj0 : j = 0
@@ -408,7 +408,7 @@ theorem waypoint_isTemplateWalk_of_stage_confinement
         calc
           _ = ‖(q - w i) + (w i - CellularEmbedding.movedTemplate z r ϑ ((i : ℝ) / m)) +
               (CellularEmbedding.movedTemplate z r ϑ ((i : ℝ) / m) -
-                CellularEmbedding.movedTemplate z r ϑ s)‖ := by congr 1 <;> abel
+                CellularEmbedding.movedTemplate z r ϑ s)‖ := by congr 1; abel
           _ ≤ ‖(q - w i) + (w i - CellularEmbedding.movedTemplate z r ϑ ((i : ℝ) / m))‖ +
               ‖CellularEmbedding.movedTemplate z r ϑ ((i : ℝ) / m) -
                 CellularEmbedding.movedTemplate z r ϑ s‖ := norm_add_le _ _

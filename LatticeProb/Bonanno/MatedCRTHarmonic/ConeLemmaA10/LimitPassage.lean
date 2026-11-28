@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.LimitPassage at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.LimitPassage at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed, unused binders are renamed and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
@@ -69,7 +69,7 @@ theorem circleAverage_logPot_zero_one (ψ : TestC) :
         (LQGMetric.DGo.HeatDir.integral_abs_log_circle_le one_pos (0 : ℂ) w)
   have hswap := integral_integral_swap (f := fun w θ => F (w, θ)) hFi
   rw [Real.circleAverage_def]
-  simp only [smul_eq_mul, circleMap_zero_radius]
+  simp only [smul_eq_mul]
   change (2 * Real.pi)⁻¹ * ∫ θ in (0 : ℝ)..2 * Real.pi,
       (∫ y, -Real.log ‖circleMap 0 1 θ - y‖ * ψ y) = _
   rw [show (fun θ => ∫ y, -Real.log ‖circleMap 0 1 θ - y‖ * ψ y) =
@@ -83,7 +83,7 @@ theorem circleAverage_logPot_zero_one (ψ : TestC) :
   simp only [F, integral_const_mul]
   rw [← integral_const_mul]
   refine integral_congr_ae (ae_of_all _ fun w => ?_)
-  simp only [F]
+  simp only
   dsimp [μθ]
   rw [← intervalIntegral.integral_of_le Real.two_pi_pos.le]
   change (2 * Real.pi)⁻¹ * (ψ w *
@@ -106,7 +106,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → DistC}
 /-- At fixed positive circle radius, the covariance shift converges as the smooth mollifier is
 removed. The limit is expressed using the smooth logarithmic potential of the test function. -/
 theorem tendsto_finiteCircle_covShift (hh : IsNormalizedWPGFF h P) (γ : ℝ) (ψ : TestC0)
-    (z : ℂ) {ε : ℝ} (hε : 0 < ε) :
+    (z : ℂ) {ε : ℝ} (_hε : 0 < ε) :
     Tendsto (fun n => γ * logCov ψ.1 (finiteCircleIndex n z ε).1) atTop
       (𝓝 (γ * (Real.circleAverage (MarkovGermVer.logPot ψ.1) z ε -
         Real.circleAverage (MarkovGermVer.logPot ψ.1) 0 1))) := by
@@ -177,7 +177,7 @@ theorem tendsto_circle_covShift_logRootingShift (γ : ℝ) (z : ℂ) (ψ : TestC
         Real.circleAverage (MarkovGermVer.logPot φ) 0 1)) (𝓝 0)
       (𝓝 (logRootingShift γ z φ))
   rw [htarget]
-  convert ht.const_mul γ using 1 <;> ring
+  convert ht.const_mul γ using 1
 
 end MatedCRTHarmonic.ConeLemmaA10
 

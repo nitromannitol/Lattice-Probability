@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.BubbleHardy at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.BubbleHardy at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.Polar
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
@@ -245,7 +245,7 @@ integrable (both come from the same Fubini computation, so they are proved toget
 Own elementary proof: translate `p` to `0`, use `Complex.integral_comp_polarCoord_symm`, then
 Fubini (`setIntegral_prod`) and `Integrable.integral_prod_left`. -/
 theorem annulus_polar_integral {F : ℂ → ℝ} (hFm : Measurable F) (p : ℂ)
-    {r R C : ℝ} (hr : 0 < r) (hrR : r < R) (hC : 0 ≤ C)
+    {r R C : ℝ} (hr : 0 < r) (hrR : r < R) (_hC : 0 ≤ C)
     (hFb : ∀ x, r < ‖x - p‖ → ‖F x‖ ≤ C) :
     (∫ x in {x : ℂ | r < ‖x - p‖ ∧ ‖x - p‖ < R}, F x
         = ∫ ρ in r..R, ρ * ∫ θ in (-π)..π, F (circleMap p ρ θ)) ∧

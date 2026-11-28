@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Subdiv
@@ -142,6 +142,7 @@ theorem subdiv_posDef (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) :
  
 def interpVec (y : V → ℝ) : SubV V E M → ℝ := fun x => Γ.interp M (ext 0 y) (some x)
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem ext_interpVec (y : V → ℝ) : ext 0 (Γ.interpVec M y) = Γ.interp M (ext 0 y) := by
   funext x
   cases x with
@@ -176,7 +177,7 @@ theorem green_subdiv_inl (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) (v w 
     rw [Γ.precision_subdiv_mulVec_interpVec M hM y x]
     rcases x with u | ⟨e, k⟩
     · simp only [hy, Pi.single_apply, Sum.inl.injEq]
-    · simp [Pi.single_apply]
+    · simp
   have hcol : Γ.interpVec M y = (Γ.subdiv M hM).toWired.green *ᵥ Pi.single (Sum.inl w) 1 := by
     rw [← hsol, Matrix.mulVec_mulVec, (Γ.subdiv M hM).toWired.green_mul_precision hKM,
       Matrix.one_mulVec]

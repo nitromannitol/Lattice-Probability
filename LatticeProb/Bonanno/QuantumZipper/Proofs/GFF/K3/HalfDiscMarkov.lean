@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.HalfDiscPoisson
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
@@ -278,7 +278,7 @@ theorem norm_le_of_mem_sphere_k3 {t r : ℝ} {x : ℂ} (hx : x ∈ sphere (t : �
 
 theorem halfDiscPoisson_ballH_compl {t r : ℝ} (hr : 0 < r) (z : ℂ) {R : ℝ} (hR : |t| + r ≤ R) :
     halfDiscPoisson t r z (ballH R)ᶜ = 0 :=
-  measure_mono_null (Set.compl_subset_compl.2 fun x hx =>
+  measure_mono_null (Set.compl_subset_compl.2 fun _x hx =>
     ⟨mem_closedBall_zero_iff.2 ((norm_le_of_mem_sphere_k3 hx.1).trans hR), hx.2⟩)
     (halfDiscPoisson_compl_eq_zero hr z)
 
@@ -468,7 +468,7 @@ theorem norm_foldH_sub_foldH_le (z w : ℂ) : ‖foldH z - foldH w‖ ≤ ‖z -
   rw [sq_norm_eq_k3, sq_norm_eq_k3, CircleFubini.foldH_eq_mk, CircleFubini.foldH_eq_mk]
   simp only [Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im, Complex.mul_re,
     Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
-    zero_mul, sub_zero, add_zero, mul_one, zero_add]
+    sub_zero, add_zero, mul_one, zero_add]
   have h2 := pow_le_pow_left₀ (abs_nonneg _) (abs_abs_sub_abs_le_abs_sub z.im w.im) 2
   rw [sq_abs, sq_abs] at h2
   linarith
@@ -1016,6 +1016,7 @@ def harmIncr (X : Ω → FieldSample) (t r r' : ℝ) : ℂ → Ω → ℝ :=
 def harmH (X : Ω → FieldSample) (t r r' : ℝ) : Ω → ℂ → ℝ :=
   fun ω z => kolY (harmIncr X t r r') (foldH z) ω
 
+omit [MeasurableSpace Ω] in
 theorem measurable_outsideSigma {t r : ℝ} {μ ν : Measure ℂ} (hμ : IsAdmissibleH μ)
     (hν : IsAdmissibleH ν) (hm : μ Set.univ = ν Set.univ) (hμB : μ (ball (t : ℂ) r) = 0)
     (hνB : ν (ball (t : ℂ) r) = 0) :
@@ -1187,7 +1188,7 @@ theorem integral_markovZ (hX : IsFreeGFFModConstH X P) {t r : ℝ} (hr : 0 < r) 
   hX.centered _ _ hμ.1 (hμ.bal_spec hr).1 (hμ.bal_spec hr).2
 
 /-- Support and potential data of a local measure (and of its balayage) in a common `ballH R`. -/
-theorem local_data {t r : ℝ} (hr : 0 < r) {μ : Measure ℂ} (hμ : IsLocalH t r μ) :
+theorem local_data {t r : ℝ} (_hr : 0 < r) {μ : Measure ℂ} (hμ : IsLocalH t r μ) :
     ∃ r' < r, μ (closedBall (t : ℂ) r')ᶜ = 0 ∧ ∃ R, |t| + r ≤ R ∧ μ (ballH R)ᶜ = 0 := by
   obtain ⟨hA, r', hr'r, hμr⟩ := hμ
   obtain ⟨R, hR⟩ := exists_ballH_of_admissible hA

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2TraceLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2TraceLaw at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace
 
@@ -54,6 +54,7 @@ variable {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
 def traceSet (γ : Excursion (SubV V E M)) : Finset V :=
   Finset.univ.filter fun v => ∃ j, γ.2 j = Sum.inl v
 
+omit [Fintype E] in
 theorem mem_traceSet (γ : Excursion (SubV V E M)) (v : V) :
     v ∈ traceSet M γ ↔ ∃ j, γ.2 j = Sum.inl v := by
   simp [traceSet]

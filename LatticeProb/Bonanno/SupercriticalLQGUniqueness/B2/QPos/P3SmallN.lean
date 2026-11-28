@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3SmallN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3SmallN at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Energy
 
  
@@ -31,7 +31,7 @@ def sqWalk (R r : ℤ) (t : ℕ) : ℤ × ℤ :=
   else if (t : ℤ) ≤ R - r + 7 * r then (-r + (t - (R - r) - 5 * r), -r)
   else (r, -r + (t - (R - r) - 7 * r))
 
-theorem sqWalk_adj (R r : ℤ) (hr : 1 ≤ r) (hrR : r ≤ R) (t : ℕ) :
+theorem sqWalk_adj (R r : ℤ) (hr : 1 ≤ r) (_hrR : r ≤ R) (t : ℕ) :
     latticeAdjacent (sqWalk R r t) (sqWalk R r (t + 1)) := by
   unfold sqWalk
   push_cast
@@ -108,7 +108,7 @@ theorem sqWalk_shell (t : ℕ) (h1 : R - r ≤ (t : ℤ)) (h2 : (t : ℤ) ≤ R 
 
 theorem sqWalk_side1 (t : ℕ) (h1 : R - r ≤ (t : ℤ)) (h2 : (t : ℤ) ≤ R - r + r) :
     (sqWalk R r t).1 = r := by
-  unfold sqWalk; split_ifs <;> simp only <;> omega
+  unfold sqWalk; split_ifs <;> simp only; omega
 
 theorem sqWalk_side2 (t : ℕ) (h1 : R - r + r ≤ (t : ℤ)) (h2 : (t : ℤ) ≤ R - r + 3 * r) :
     (sqWalk R r t).2 = r := by
@@ -127,13 +127,13 @@ theorem sqWalk_side5 (t : ℕ) (h1 : R - r + 7 * r ≤ (t : ℤ)) (h2 : (t : ℤ
   unfold sqWalk; split_ifs <;> simp only <;> omega
 
 theorem sqWalk_start (t : ℕ) (h : (t : ℤ) = R - r) : sqWalk R r t = (r, 0) := by
-  unfold sqWalk; rw [ite_eq_left (by omega)]; ext <;> simp <;> omega
+  unfold sqWalk; rw [ite_eq_left (by omega)]; ext <;> simp; omega
 
 theorem sqWalk_end (t : ℕ) (h : (t : ℤ) = R - r + 8 * r) : sqWalk R r t = (r, 0) := by
   unfold sqWalk
   rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
     ite_eq_right (by omega)]
-  ext <;> simp <;> omega
+  ext <;> simp; omega
 
 end SqWalk
 

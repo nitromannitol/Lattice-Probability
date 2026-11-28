@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Green at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Green at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4WalkOps
 
@@ -156,7 +156,6 @@ theorem avg_shift (f : ℤ × ℤ → ℝ) (z c : ℤ × ℤ) :
   congr 1
   apply Finset.sum_congr rfl
   intro s _
-  congr 1
   abel
 
 theorem killIter_shift (U : Finset (ℤ × ℤ)) (z : ℤ × ℤ) (t : ℕ) (f : ℤ × ℤ → ℝ) (c : ℤ × ℤ) :
