@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.GaussianIncrementBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.GaussianIncrementBounds at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianMoments
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
@@ -29,7 +29,7 @@ lemma gaussianReal_lintegral_abs_fourth (v : ℝ≥0) :
   simp_rw [habs]
   rw [← ofReal_integral_eq_lintegral_ofReal (gaussianReal_integrable_fourth_power v)
     (Filter.Eventually.of_forall fun x ↦ by positivity), gaussianReal_fourth_moment]
-  simp [ENNReal.ofReal_mul, ENNReal.ofReal_pow, NNReal.coe_nonneg]
+  simp [ENNReal.ofReal_mul, ENNReal.ofReal_pow]
 
 lemma hasLaw_gaussian_lintegral_abs_fourth {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {v : ℝ≥0}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GreedyOscillationModulus at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.GreedyOscillationModulus at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GreedyOscillationStops
 
 /-!
@@ -126,7 +126,7 @@ theorem abs_sub_le_four_mul_of_greedyOscillationStop_eq_horizon
   have hqpos : 0 < q := by
     by_contra h
     have hq0 : q = 0 := Nat.eq_zero_of_not_pos h
-    simpa [hq0] using hqright
+    simp [hq0] at hqright
   let k := q - 1
   have hkq : k + 1 = q := by simp [k, Nat.sub_add_cancel hqpos]
   have hkleft : greedyOscillationStop X ε N k ω ≤ i := by

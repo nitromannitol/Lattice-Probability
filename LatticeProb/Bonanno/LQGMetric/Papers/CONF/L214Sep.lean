@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L214Sep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L214Sep at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L214SepMob
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.LWFarSideCross
 import Mathlib.Topology.Connected.LocallyPathConnected
@@ -86,7 +86,7 @@ theorem l214_sep {W : Set ℂ} (hWo : IsOpen W) (hWc : IsPreconnected W)
     isClosed_Icc.inter (isClosed_le continuous_const (continuous_norm.comp γ.continuous_extend))
   have h1S : (1 : ℝ) ∈ S := by
     rw [hS]; refine ⟨⟨zero_le_one, le_rfl⟩, ?_⟩
-    simp only [mem_setOf_eq, Path.extend_one, (hA q hq).1, le_refl]
+    simp only [mem_ofPred_eq, Path.extend_one, (hA q hq).1, le_refl]
   have hSbdd : BddBelow S := ⟨0, fun t ht => ht.1.1⟩
   set ts := sInf S with hts_def
   have hts : ts ∈ S := hSc.csInf_mem ⟨1, h1S⟩ hSbdd
@@ -98,14 +98,14 @@ theorem l214_sep {W : Set ℂ} (hWo : IsOpen W) (hWc : IsPreconnected W)
   have hts0 : 0 < ts := by
     rcases hts.1.1.lt_or_eq with h | h
     · exact h
-    · exfalso; have := hts.2; simp only [mem_setOf_eq] at this
+    · exfalso; have := hts.2; simp only [mem_ofPred_eq] at this
       rw [← h, Path.extend_zero, norm_zero] at this; linarith
   set q' := γ.extend ts with hq'_def
   have hq'Γ : q' ∈ range γ := by rw [← γ.extend_range]; exact mem_range_self _
   have hq'A : q' ∈ A := by
     have e := Path.extend_apply γ hts.1
     rcases hγ ⟨ts, hts.1⟩ with h | h
-    · exfalso; have := hts.2; simp only [mem_setOf_eq] at this; rw [e] at this; linarith
+    · exfalso; have := hts.2; simp only [mem_ofPred_eq] at this; rw [e] at this; linarith
     · rw [hq'_def, e]; exact h
   obtain ⟨hq'1, hq'im, haq, hbq⟩ := hA q' hq'A
   have hq'0 : q' ≠ 0 := by intro h; rw [h, norm_zero] at hq'1; exact zero_ne_one hq'1

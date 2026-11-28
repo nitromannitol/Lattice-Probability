@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.ReverseODE at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.ReverseODE at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Loewner.Reverse
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -421,7 +421,7 @@ theorem isReverseSol_unique (W : ℝ → ℝ) (hW : Continuous W) (z : ℂ) (T :
     intro y₁ hy₁ y₂ hy₂
     show dist ((-2 : ℂ) / (y₁ - (W t : ℂ))) ((-2 : ℂ) / (y₂ - (W t : ℂ)))
         ≤ (2 / z.im ^ 2) * dist y₁ y₂
-    simp only [hsdef, Set.mem_setOf_eq] at hy₁ hy₂
+    simp only [hsdef, Set.mem_ofPred_eq] at hy₁ hy₂
     rw [dist_eq_norm, dist_eq_norm]
     have him1 : (y₁ - (W t : ℂ)).im = y₁.im := by simp
     have him2 : (y₂ - (W t : ℂ)).im = y₂.im := by simp
@@ -478,7 +478,7 @@ theorem revMap_eq (W : ℝ → ℝ) (hW : Continuous W) (z : ℂ) {T t : ℝ} (h
   have hres : IsReverseSol W z t u := isReverseSol_restrict W z h ht0 htT
   have hex : ∃ u', IsReverseSol W z t u' := ⟨u, hres⟩
   show (if h : ∃ u', IsReverseSol W z t u' then (Classical.choose h) t else 0) = u t
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have huniq := isReverseSol_unique W hW z t ht0 (Classical.choose_spec hex) hres
   exact huniq ⟨ht0, le_refl t⟩
 
