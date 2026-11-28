@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanLimitAux4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.RecordMeanLimitAux4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanLimitAux2
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanLimitAux3
 
@@ -38,13 +38,13 @@ lemma getD_map_range (Z : ℕ → ℂ) {m i : ℕ} (hi : i < m) : ((List.range m
 lemma prm_lt (M : ℕ) (δ : ℝ) (x y : ℂ) (L : List ℂ) (i : Fin (M + 4)) (h : i.val < M) :
     prm M δ ([x, y], L) i = (rot x y (L.getD i.val 0)).im / (δ * ‖y - x‖) := by
   unfold prm
-  rw [if_pos h]
+  rw [ite_eq_left h]
   rfl
 
 lemma prm_ge (M : ℕ) (δ : ℝ) (x y : ℂ) (L : List ℂ) (i : Fin (M + 4)) (h : ¬ i.val < M) :
     |prm M δ ([x, y], L) i| ≤ max (‖x / (δ : ℂ)‖) (‖(y - 1) / (δ : ℂ)‖) := by
   unfold prm
-  rw [if_neg h]
+  rw [ite_eq_right h]
   have g0 : ([x, y] : List ℂ).getD 0 0 = x := rfl
   have g1 : ([x, y] : List ℂ).getD 1 0 = y := rfl
   simp only [g0, g1]
@@ -58,11 +58,11 @@ lemma p0Of_prm (M : ℕ) (δ : ℝ) (x y : ℂ) (L : List ℂ) :
     p0Of M (prm M δ ([x, y], L)) = x / (δ : ℂ) := by
   have h1 : prm M δ ([x, y], L) ⟨M, by omega⟩ = (x / (δ : ℂ)).re := by
     unfold prm
-    rw [if_neg (lt_irrefl M), if_pos rfl]
+    rw [ite_eq_right (lt_irrefl M), ite_eq_left rfl]
     rfl
   have h2 : prm M δ ([x, y], L) ⟨M + 1, by omega⟩ = (x / (δ : ℂ)).im := by
     unfold prm
-    rw [if_neg (by dsimp only; omega), if_neg (by dsimp only; omega), if_pos rfl]
+    rw [ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega), ite_eq_left rfl]
     rfl
   unfold p0Of
   rw [h1, h2]
@@ -72,11 +72,11 @@ lemma p1Of_prm (M : ℕ) (δ : ℝ) (x y : ℂ) (L : List ℂ) :
     p1Of M (prm M δ ([x, y], L)) = (y - 1) / (δ : ℂ) := by
   have h1 : prm M δ ([x, y], L) ⟨M + 2, by omega⟩ = ((y - 1) / (δ : ℂ)).re := by
     unfold prm
-    rw [if_neg (by dsimp only; omega), if_neg (by dsimp only; omega), if_neg (by dsimp only; omega), if_pos rfl]
+    rw [ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega), ite_eq_left rfl]
     rfl
   have h2 : prm M δ ([x, y], L) ⟨M + 3, by omega⟩ = ((y - 1) / (δ : ℂ)).im := by
     unfold prm
-    rw [if_neg (by dsimp only; omega), if_neg (by dsimp only; omega), if_neg (by dsimp only; omega), if_neg (by dsimp only; omega)]
+    rw [ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega), ite_eq_right (by dsimp only; omega)]
     rfl
   unfold p1Of
   rw [h1, h2]

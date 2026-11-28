@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GraphBallReach at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GraphBallReach at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import Mathlib.Combinatorics.SimpleGraph.Metric
 
@@ -80,19 +80,19 @@ theorem reach_le_one (c : ℕ → ℕ → ℝ) (k : ℕ) : ∀ n n' : ℕ, reach
 /-- Every slot reaches itself in any number of steps. -/
 theorem one_le_reach_self (c : ℕ → ℕ → ℝ) (k n : ℕ) : 1 ≤ reach c k n n := by
   induction k with
-  | zero => rw [reach_zero, if_pos rfl]
+  | zero => rw [reach_zero, ite_eq_left rfl]
   | succ k ih => rw [reach_succ]; exact le_max_of_le_left ih
 
 /-- A slot with no positive conductance at all reaches nothing but itself. -/
 theorem reach_eq_zero_of_row_zero (c : ℕ → ℕ → ℝ) {n : ℕ} (hc : ∀ x, c n x = 0) (k : ℕ)
     {n' : ℕ} (hne : n ≠ n') : reach c k n n' = 0 := by
   induction k with
-  | zero => rw [reach_zero, if_neg hne]
+  | zero => rw [reach_zero, ite_eq_right hne]
   | succ k ih =>
       have hsup : (⨆ x : ℕ, if 0 < c n x then reach c k x n' else 0) = 0 := by
         refine le_antisymm (iSup_le fun x => ?_) zero_le
         have hx : ¬ (0 < c n x) := by rw [hc x]; exact lt_irrefl 0
-        rw [if_neg hx]
+        rw [ite_eq_right hx]
       rw [reach_succ, ih, hsup, max_self]
 
 /-- The environment form: an absent slot reaches nothing but itself. -/
@@ -125,7 +125,7 @@ theorem one_le_reach_of_walk (e : Env) {v v' : Vertex e.val}
           calc (1 : ℝ≥0∞)
               ≤ reach e.val.2 k b.val d.val := hb
             _ = (if 0 < e.val.2 a.val b.val then reach e.val.2 k b.val d.val else 0) :=
-                (if_pos hpos).symm
+                (ite_eq_left hpos).symm
             _ ≤ ⨆ x : ℕ, if 0 < e.val.2 a.val x then reach e.val.2 k x d.val else 0 :=
                 le_iSup (fun x : ℕ =>
                   if 0 < e.val.2 a.val x then reach e.val.2 k x d.val else 0) b.val
@@ -190,12 +190,12 @@ theorem reach_relabel {s : ℝ} {u : Plane} {hs : 0 < s} {e e' : Env}
       intro v v'
       rw [reach_zero, reach_zero]
       by_cases hvv : v = v'
-      · rw [hvv, if_pos rfl, if_pos rfl]
+      · rw [hvv, ite_eq_left rfl, ite_eq_left rfl]
       · have h1 : ¬ ((rel v).val = (rel v').val) := by
           intro hval
           exact hvv (rel.injective (Subtype.ext hval))
         have h2 : ¬ (v.val = v'.val) := fun hval => hvv (Subtype.ext hval)
-        rw [if_neg h1, if_neg h2]
+        rw [ite_eq_right h1, ite_eq_right h2]
   | succ k ih =>
       intro v v'
       have hadm' : AdmissibleConductance e'.val := e'.property.choose
@@ -208,13 +208,13 @@ theorem reach_relabel {s : ℝ} {u : Plane} {hs : 0 < s} {e e' : Env}
             then reach e'.val.2 k y.val (rel v').val else 0 := by
         refine iSup_slot_eq_iSup_vertex e' _ fun x hx => ?_
         have hzero : e'.val.2 (rel v).val x = 0 := hadm'.absent (rel v).val x (Or.inr hx)
-        rw [if_neg (by rw [hzero]; exact lt_irrefl 0)]
+        rw [ite_eq_right (by rw [hzero]; exact lt_irrefl 0)]
       have hsup : (⨆ x : ℕ, if 0 < e.val.2 v.val x then reach e.val.2 k x v'.val else 0)
           = ⨆ w : Vertex e.val, if 0 < e.val.2 v.val w.val
             then reach e.val.2 k w.val v'.val else 0 := by
         refine iSup_slot_eq_iSup_vertex e _ fun x hx => ?_
         have hzero : e.val.2 v.val x = 0 := hadm.absent v.val x (Or.inr hx)
-        rw [if_neg (by rw [hzero]; exact lt_irrefl 0)]
+        rw [ite_eq_right (by rw [hzero]; exact lt_irrefl 0)]
       have hreindex : (⨆ y : Vertex e'.val, if 0 < e'.val.2 (rel v).val y.val
             then reach e'.val.2 k y.val (rel v').val else 0)
           = ⨆ w : Vertex e.val, if 0 < e.val.2 v.val w.val

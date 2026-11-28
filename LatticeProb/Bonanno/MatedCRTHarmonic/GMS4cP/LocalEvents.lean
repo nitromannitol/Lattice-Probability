@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cP.LocalEvents at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4cP.LocalEvents at commit fdb5cad; only the module paths of local imports are changed, an unused `ring_nf` is removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cP.Excursions
 
 /-!
@@ -270,7 +270,7 @@ theorem innerAt_and_not_escBad_iff (hc : Continuous c) {S : Set ℂ} {ε : ℝ} 
     · intro i j hij hlij
       have hshift := disjoint_Ioo_shift (d := -e (lab i)) (ha.1 i j hij)
       simp only [b, hlij] at hshift ⊢
-      convert hshift using 2 <;> ring_nf
+      convert hshift using 2
     · intro i j hlij heq
       apply hlij
       have hseg : clampSeg c (e (lab i)) (x (lab i)) = clampSeg c (e (lab j)) (x (lab j)) := by

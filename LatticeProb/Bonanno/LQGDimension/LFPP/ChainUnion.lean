@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.ChainUnion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.ChainUnion at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and `letI` becomes `let`. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.ChainUnionAux
 
 /-!
@@ -34,7 +34,7 @@ open Blueprint.Draft ChainUnion
 theorem chainUnionBound_of (hP1 : SegCombLaw) : ChainUnionBound := by
   refine ⟨π ^ 2 / 8, by positivity, ?_⟩
   intro Ω _ P h hG ε hε δ hδ RS N m v hNroot hNnext hpos hmean hvar t ht hsum l
-  letI : Fintype RS.Rec := RS.fintype
+  let : Fintype RS.Rec := RS.fintype
   set Z := chainZ N m v (π ^ 2 / 8) t with hZdef
   set β : ℝ := (Real.log Z + 1) / t * l with hβ
   -- the case `l = 0`: the event is empty
@@ -82,12 +82,12 @@ theorem chainUnionBound_of (hP1 : SegCombLaw) : ChainUnionBound := by
     let c' : ℕ → Config := fun i => if hi : i < l then c ⟨i, hi⟩ else c ⟨0, hl⟩
     have hc' : ∀ i < l, c' i ∈ RS.family (r i) := by
       intro i hi
-      have e1 : c' i = c ⟨i, hi⟩ := dif_pos hi
+      have e1 : c' i = c ⟨i, hi⟩ := dite_eq_left hi
       rw [e1, hrρ ⟨i, hi⟩]
       exact hc ⟨i, hi⟩
     have := hvar l r c' hr hc'
     simp only [Finset.sum_range] at this
-    have e2 : ∀ i : Fin l, c' i = c i := fun i => dif_pos i.2
+    have e2 : ∀ i : Fin l, c' i = c i := fun i => dite_eq_left i.2
     simp only [e2, hrρ] at this
     exact this
   -- step 3: the chain events are bounded by the weights `exp(-tβ) Π a(kᵢ)`
@@ -118,9 +118,9 @@ theorem chainUnionBound_of (hP1 : SegCombLaw) : ChainUnionBound := by
           exact hr.1 h0
         · rw [← hrρ ⟨i, by omega⟩, ← hrρ ⟨i + 1, hi⟩]
           exact hr.2 i hi
-      rw [if_pos hQ]
-      exact le_of_eq (if_pos hρ)
-    · rw [if_neg hρ]
+      rw [ite_eq_left hQ]
+      exact le_of_eq (ite_eq_left hρ)
+    · rw [ite_eq_right hρ]
       split_ifs
       · exact Finset.prod_nonneg fun i _ => ha0 _
       · exact le_rfl

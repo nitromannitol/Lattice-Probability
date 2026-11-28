@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58T3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom58T3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom58P4
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event4RadEnd
 
@@ -153,9 +153,9 @@ theorem window_paths {δ r R c T' : ℝ} {n : ℕ} (hr : 0 < r) (hR : 0 < R) (hR
       · exact ⟨h1, by linarith⟩
       all_goals
         first
-        | (rw [Set.mem_setOf_eq, norm_polPt (by linarith [hs.1])]
+        | (rw [Set.mem_ofPred_eq, norm_polPt (by linarith [hs.1])]
            exact ⟨by linarith [hs.1], by linarith [hs.2]⟩)
-        | (rw [Set.mem_setOf_eq, norm_polPt (by linarith)]; constructor <;> linarith)
+        | (rw [Set.mem_ofPred_eq, norm_polPt (by linarith)]; constructor <;> linarith)
     · refine ⟨isCompact_stair _ _ _, isConnected_stair hR.le (h7 k), fun q hq => ?_⟩
       have := hsn k hk1 q hq
       exact ⟨this.1, by linarith [this.2]⟩
@@ -165,7 +165,7 @@ theorem window_paths {δ r R c T' : ℝ} {n : ℕ} (hr : 0 < r) (hR : 0 < R) (hR
         ⟨s, hs, φ, -, rfl⟩
       · exact ⟨h1, by linarith⟩
       all_goals
-        rw [Set.mem_setOf_eq, norm_polPt (by linarith [hs.1])]
+        rw [Set.mem_ofPred_eq, norm_polPt (by linarith [hs.1])]
         exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
   · show x ∈ legL r R c θx
     rw [hxθ]; exact Or.inr (mem_radSet_of (by linarith) le_rfl)
@@ -173,18 +173,18 @@ theorem window_paths {δ r R c T' : ℝ} {n : ℕ} (hr : 0 < r) (hR : 0 < R) (hR
   · intro j hj
     constructor
     · rcases j with _ | k
-      · refine Or.inl (Or.inl (Or.inl (Or.inl (mem_hSeg.2 ⟨?_, ?_, ?_⟩)))) <;> simp [winPt] <;>
+      · refine Or.inl (Or.inl (Or.inl (Or.inl (mem_hSeg.2 ⟨?_, ?_, ?_⟩)))) <;> simp [winPt];
           linarith
       · show _ ∈ (if k + 1 < n then _ else _)
-        rw [if_pos hj]; exact right_mem_stair hR.le (h7 k)
+        rw [ite_eq_left hj]; exact right_mem_stair hR.le (h7 k)
     · show _ ∈ (if j + 1 < n then _ else _)
       by_cases hj1 : j + 1 < n
-      · rw [if_pos hj1]; exact left_mem_stair hR.le _ _
-      · rw [if_neg hj1]
+      · rw [ite_eq_left hj1]; exact left_mem_stair hR.le _ _
+      · rw [ite_eq_right hj1]
         have e : n - 1 = j := by omega
         rw [e] at hT'def
         subst hT'def
-        refine Or.inl (Or.inl (Or.inl (Or.inl (mem_hSeg.2 ⟨?_, ?_, ?_⟩)))) <;> simp [winPt] <;>
+        refine Or.inl (Or.inl (Or.inl (Or.inl (mem_hSeg.2 ⟨?_, ?_, ?_⟩)))) <;> simp [winPt];
           linarith
   · intro i hi i' hi' hne
     wlog hlt : i < i' generalizing i i'

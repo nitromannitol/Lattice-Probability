@@ -144,7 +144,7 @@ theorem rpow_sum_upper_bound (d : ℕ) (hd : 1 ≤ d) :
         linarith
       exact mul_pos hS h1
     · intro ε hε
-      rw [if_pos hlt, scaled_sum_eq hε.1]
+      rw [ite_eq_left hlt, scaled_sum_eq hε.1]
       have hsum := unitBallIndices_rpow_sum_le hd hα hε.1
       have hT := sum_rpow_Icc_le_unified hβ ⌊1 / ε⌋₊
       have hβγ : (d : ℝ) - 1 - α + 1 = (d : ℝ) - α := by ring
@@ -175,7 +175,7 @@ theorem rpow_sum_upper_bound (d : ℕ) (hd : 1 ≤ d) :
     have hnlt : ¬ α < (d : ℝ) := not_lt.mpr heq.ge
     refine ⟨shellConstant d, hS, ?_⟩
     intro ε hε
-    rw [if_neg hnlt, if_pos heq, scaled_sum_eq hε.1]
+    rw [ite_eq_right hnlt, ite_eq_left heq, scaled_sum_eq hε.1]
     have hγ0 : (d : ℝ) - α = 0 := by rw [heq, sub_self]
     rw [hγ0, Real.rpow_zero, one_mul]
     have hsum := unitBallIndices_rpow_sum_le hd hα hε.1
@@ -207,7 +207,7 @@ theorem rpow_sum_upper_bound (d : ℕ) (hd : 1 ≤ d) :
       linarith
     refine ⟨shellConstant d * M + 1, hCpos, ?_⟩
     intro ε hε
-    rw [if_neg hnlt, if_neg hneq, scaled_sum_eq hε.1]
+    rw [ite_eq_right hnlt, ite_eq_right hneq, scaled_sum_eq hε.1]
     have hsum := unitBallIndices_rpow_sum_le hd hα hε.1
     have hT := sum_rpow_Icc_le_tsum hβ ⌊1 / ε⌋₊
     rw [← hMdef] at hT
