@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerativeInvarianceReduction
 import Mathlib.Probability.Independence.ZeroOne
 
@@ -98,6 +98,7 @@ theorem cycleCoord_succ (ρ : X → X) (C : X → Cyc) (k : ℕ) :
   show C (ρ^[k + 1] x) = C (ρ^[k] (ρ x))
   rw [Function.iterate_succ_apply]
 
+omit mX in
 theorem cycleSigma_succ (ρ : X → X) (C : X → Cyc) (k : ℕ) :
     cycleSigma ρ C (k + 1) = (cycleSigma ρ C k).comap ρ := by
   rw [cycleSigma, cycleSigma, MeasurableSpace.comap_comp, cycleCoord_succ]

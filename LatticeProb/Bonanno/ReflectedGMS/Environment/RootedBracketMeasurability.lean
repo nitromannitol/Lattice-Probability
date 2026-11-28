@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.RootedBracketMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.RootedBracketMeasurability at commit fdb5cad; only the module paths of local imports are changed, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicLawIngredients
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NullBoundaryRoots
 
@@ -89,7 +89,6 @@ theorem measurable_slotCellAt (n : ℕ) : Measurable fun e : Env => slotCellAt e
 theorem continuous_planeCoord (i : Fin 2) : Continuous fun y : Plane => y i := by
   first
     | exact PiLp.continuous_apply _ _ i
-    | fun_prop
 
 /-! ## The bracket density at a code label -/
 

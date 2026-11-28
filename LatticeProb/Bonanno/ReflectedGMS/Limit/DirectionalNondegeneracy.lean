@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DirectionalNondegeneracy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.DirectionalNondegeneracy at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicLawIngredients
@@ -103,7 +103,7 @@ theorem dirPairing_eq_inner (ξ : Fin 2 → ℝ) (y : Plane) :
     dirPairing ξ y = ⟪directionVector ξ, y⟫_ℝ := by
   simp only [dirPairing, PiLp.inner_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Real.inner_apply, mul_comm]
+  simp [mul_comm]
 
 theorem abs_dirPairing_le (ξ : Fin 2 → ℝ) (y : Plane) :
     |dirPairing ξ y| ≤ ‖directionVector ξ‖ * ‖y‖ := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.RootedFiniteEnergyDensityMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.RootedFiniteEnergyDensityMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NullBoundaryRoots
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 
@@ -66,11 +66,11 @@ noncomputable def slotResistanceMass (e : Env) (n : ℕ) : ℝ≥0∞ :=
 
 theorem measurable_slotConductanceMass (n : ℕ) :
     Measurable fun e : Env => slotConductanceMass e n :=
-  Measurable.ennreal_tsum fun m => (measurable_conductance_env n m).ennreal_ofReal
+  Measurable.tsum fun m => (measurable_conductance_env n m).ennreal_ofReal
 
 theorem measurable_slotResistanceMass (n : ℕ) :
     Measurable fun e : Env => slotResistanceMass e n :=
-  Measurable.ennreal_tsum fun m => (measurable_conductance_env n m).inv.ennreal_ofReal
+  Measurable.tsum fun m => (measurable_conductance_env n m).inv.ennreal_ofReal
 
 theorem slotConductanceMass_of_absent (e : Env) {n : ℕ} (hn : e.val.1 n = none) :
     slotConductanceMass e n = 0 := by
@@ -203,7 +203,7 @@ noncomputable def slotDensitySum (q : Env × Plane) : ℝ≥0∞ :=
   ∑' n : ℕ, slotTerm q n
 
 theorem measurable_slotDensitySum : Measurable slotDensitySum :=
-  Measurable.ennreal_tsum measurable_slotTerm
+  Measurable.tsum measurable_slotTerm
 
 /-- The boundary mask as a subset of the product space. -/
 def maskSet : Set (Env × Plane) :=
