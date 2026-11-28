@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Griffiths at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Griffiths at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib
 
@@ -43,6 +43,7 @@ variable {W : Type*} [Fintype W] [DecidableEq W]
  
 def spinMono (n : W → ℕ) (s : W → Bool) : ℝ := ∏ i, spin (s i) ^ n i
 
+omit [DecidableEq W] in
 theorem spinMono_mul (n m : W → ℕ) (s : W → Bool) :
     spinMono n s * spinMono m s = spinMono (n + m) s := by
   simp only [spinMono, ← Finset.prod_mul_distrib, Pi.add_apply, pow_add]
@@ -59,6 +60,7 @@ theorem sum_spinMono_nonneg (n : W → ℕ) : 0 ≤ ∑ s : W → Bool, spinMono
   · rw [he.neg_one_pow]; norm_num
   · rw [ho.neg_one_pow]; norm_num
 
+omit [DecidableEq W] in
 theorem spinMono_mul_prod {K : Type*} (n₀ : W → ℕ) (m : K → W → ℕ) (s : W → Bool)
     (T : Finset K) :
     spinMono n₀ s * ∏ k ∈ T, spinMono (m k) s = spinMono (n₀ + ∑ k ∈ T, m k) s := by
@@ -99,6 +101,7 @@ theorem sum_spinMono_mul_prod_nonneg {K : Type*} [Fintype K] (n₀ : W → ℕ)
 def isingWeight (h : W → ℝ) (J : W → W → ℝ) (s : W → Bool) : ℝ :=
   Real.exp (∑ i, h i * spin (s i) + (1 / 2 : ℝ) * ∑ i, ∑ j, J i j * (spin (s i) * spin (s j)))
 
+omit [DecidableEq W] in
 theorem isingWeight_pos (h : W → ℝ) (J : W → W → ℝ) (s : W → Bool) :
     0 < isingWeight h J s := Real.exp_pos _
 
@@ -107,7 +110,7 @@ theorem spinMono_single (i : W) (s : W → Bool) : spinMono (Pi.single i 1) s = 
   rw [Finset.prod_eq_single i]
   · simp
   · intro j _ hj
-    simp [Pi.single_apply, hj]
+    simp [hj]
   · simp
 
 theorem spinMono_pair (i j : W) (s : W → Bool) :
@@ -215,10 +218,10 @@ theorem isingWeight_dropPair (h : W → ℝ) (J : W → W → ℝ) (hJs : ∀ i 
       intro i j
       by_cases h1 : i = v ∧ j = w
       · have h2 : ¬ (i = w ∧ j = v) := fun h2 => hvw (h1.1.symm.trans h2.1)
-        rw [if_pos (Or.inl h1), if_pos h1, if_neg h2, add_zero]
+        rw [ite_eq_left (Or.inl h1), ite_eq_left h1, ite_eq_right h2, add_zero]
       · by_cases h2 : i = w ∧ j = v
-        · rw [if_pos (Or.inr h2), if_neg h1, if_pos h2, zero_add]
-        · rw [if_neg (not_or.mpr ⟨h1, h2⟩), if_neg h1, if_neg h2, add_zero]
+        · rw [ite_eq_left (Or.inr h2), ite_eq_right h1, ite_eq_left h2, zero_add]
+        · rw [ite_eq_right (not_or.mpr ⟨h1, h2⟩), ite_eq_right h1, ite_eq_right h2, add_zero]
     have hsingle : ∀ a b : W, ∑ i, ∑ j, (if i = a ∧ j = b then
         J i j * (spin (s i) * spin (s j)) else (0 : ℝ)) = J a b * (spin (s a) * spin (s b)) := by
       intro a b
@@ -256,8 +259,8 @@ theorem isingProb_disagree_le (h : W → ℝ) (J : W → W → ℝ) (hh : ∀ i,
       apply Finset.sum_congr rfl
       intro s _
       by_cases hs : s v = s w
-      · rw [if_pos hs, if_pos hs, hs, spin_mul_self]; ring
-      · rw [if_neg hs, if_neg hs]
+      · rw [ite_eq_left hs, ite_eq_left hs, hs, spin_mul_self]; ring
+      · rw [ite_eq_right hs, ite_eq_right hs]
         have : spin (s v) * spin (s w) = -1 := by
           cases hv : s v <;> cases hw : s w <;> simp_all [spin]
         rw [this]; ring
@@ -269,8 +272,8 @@ theorem isingProb_disagree_le (h : W → ℝ) (J : W → W → ℝ) (hh : ∀ i,
     intro s _
     rw [isingWeight_dropPair h J hJs hvw, ← hJ'def]
     by_cases hs : s v = s w
-    · rw [if_pos hs, if_pos hs, hs, spin_mul_self]; ring
-    · rw [if_neg hs, if_neg hs]
+    · rw [ite_eq_left hs, ite_eq_left hs, hs, spin_mul_self]; ring
+    · rw [ite_eq_right hs, ite_eq_right hs]
       have : spin (s v) * spin (s w) = -1 := by
         cases hv : s v <;> cases hw : s w <;> simp_all [spin]
       rw [this]; ring
@@ -281,7 +284,7 @@ theorem isingProb_disagree_le (h : W → ℝ) (J : W → W → ℝ) (hh : ∀ i,
     intro s _
     by_cases hs : s v = s w
     · simp [hs]
-    · rw [if_neg hs, if_neg hs, isingWeight_dropPair h J hJs hvw, ← hJ'def]
+    · rw [ite_eq_right hs, ite_eq_right hs, isingWeight_dropPair h J hJs hvw, ← hJ'def]
       have : spin (s v) * spin (s w) = -1 := by
         cases hv : s v <;> cases hw : s w <;> simp_all [spin]
       rw [this, mul_neg_one]

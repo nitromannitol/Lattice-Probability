@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.TwoRadius at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.TwoRadius at commit 31e7483; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.TwoRadiusTilt
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Moments.Variance
@@ -48,6 +48,7 @@ noncomputable def trlB (γ α : ℝ) (f L : ℝ → ℝ) (w : ℝ → ℝ≥0) (
     (ω : Ω) : ℝ :=
   f t * badA γ α (L t) (U t ω) * tiltY γ (w t) (Δ t ω)
 
+omit [MeasurableSpace Ω] in
 lemma trlD_eq (γ α : ℝ) (f L : ℝ → ℝ) (w : ℝ → ℝ≥0) (U Δ : ℝ → Ω → ℝ) (t : ℝ) (ω : Ω) :
     trlD γ f L w U Δ t ω = trlG γ α f L w U Δ t ω + trlB γ α f L w U Δ t ω := by
   unfold trlD trlG trlB
@@ -109,6 +110,7 @@ lemma abs_le_half_one_add_sq (a : ℝ) : |a| ≤ (1 + a ^ 2) / 2 := by
 
 variable [IsProbabilityMeasure P]
 
+omit [IsProbabilityMeasure P] in
 /-- One-point second moment of the good part. -/
 lemma integral_trlG_sq_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHyp P S δ K W L v w U Δ)
     {t : ℝ} (ht : t ∈ S) (hM : |f t| ≤ M) :
@@ -150,6 +152,7 @@ lemma integral_trlG_sq_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHyp P S δ K W L
         exact mul_le_mul hf2 (mul_le_mul (hYb.trans hYb') hAb i2 (by positivity))
           (mul_nonneg i1 i2) (sq_nonneg _)
 
+omit [IsProbabilityMeasure P] in
 /-- Decorrelation of the good part beyond distance `δ`. -/
 lemma integral_trlG_mul_eq_zero (hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
     {t u : ℝ} (ht : t ∈ S) (hu : u ∈ S) (htu : δ ≤ |t - u|) :
@@ -175,6 +178,7 @@ lemma integral_trlG_mul_eq_zero (hf : Measurable f) (h : TRLHyp P S δ K W L v w
     _ = (∫ ω, tiltY γ (w t) (Δ t ω) ∂P) * ∫ ω, g (U t ω, U u ω, Δ u ω) ∂P := h1
     _ = 0 := by rw [hY, zero_mul]
 
+omit [IsProbabilityMeasure P] in
 /-- One-point `L¹` bound of the bad part. -/
 lemma integral_abs_trlB_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHyp P S δ K W L v w U Δ)
     {t : ℝ} (ht : t ∈ S) (hM : |f t| ≤ M) :
@@ -210,6 +214,7 @@ lemma integral_abs_trlB_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHyp P S δ K W 
         exact mul_le_mul hM (mul_le_mul hYb hAb i2 (by norm_num)) (mul_nonneg i1 i2)
           ((abs_nonneg _).trans hM)
 
+omit [IsProbabilityMeasure P] in
 lemma memLp_trlG (hγ : 0 ≤ γ) (hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
     {t : ℝ} (ht : t ∈ S) : MemLp (trlG γ α f L w U Δ t) 2 P := by
   rw [memLp_two_iff_integrable_sq (measurable_trlG_t hf h t).aestronglyMeasurable]
@@ -229,6 +234,7 @@ lemma memLp_trlG (hγ : 0 ≤ γ) (hf : Measurable f) (h : TRLHyp P S δ K W L v
           (sq_nonneg _)) (sq_nonneg _)
     _ = _ := by ring
 
+omit [IsProbabilityMeasure P] in
 lemma integrable_trlB (hf : Measurable f) (h : TRLHyp P S δ K W L v w U Δ)
     {t : ℝ} (ht : t ∈ S) : Integrable (trlB γ α f L w U Δ t) P := by
   have hind : IndepFun (badA γ α (L t) ∘ U t) (tiltY γ (w t) ∘ Δ t) P :=

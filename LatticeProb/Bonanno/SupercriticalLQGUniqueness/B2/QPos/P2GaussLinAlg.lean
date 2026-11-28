@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussLinAlg at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2GaussLinAlg at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed and unused section instance arguments are omitted. -/
 import Mathlib
 
  
@@ -36,6 +36,7 @@ theorem cfcSqrt_mul_self {S : Matrix V V ℝ} (hS : S.PosSemidef) :
   CFC.sqrt_mul_sqrt_self S hS.nonneg
 
  
+omit [DecidableEq V] in
 theorem dotProduct_mulVec_symm {R : Type*} [CommSemiring R] (A : Matrix V V R) (hA : Aᵀ = A)
     (x y : V → R) : (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := by
   rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hA, dotProduct_comm]
@@ -107,7 +108,7 @@ theorem sum_theta_sq (c : V → ℝ) :
     simp only [x, Matrix.mulVec_sum, Matrix.mulVec_smul, S_mulVec_e, smul_smul]
   rw [hSx]
   simp only [x, sum_dotProduct, dotProduct_sum, smul_dotProduct, dotProduct_smul,
-    e_orthonormal, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
+    e_orthonormal, smul_eq_mul, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   apply Finset.sum_congr rfl
   intro i _

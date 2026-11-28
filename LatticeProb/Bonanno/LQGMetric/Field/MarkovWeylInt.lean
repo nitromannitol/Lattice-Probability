@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovWeylInt at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovWeylInt at commit 31e7483; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgIntegral
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
@@ -39,6 +39,7 @@ variable {K : Compacts ℂ} {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
 
 omit [OpensMeasurableSpace X] [PseudoMetrizableSpace X] [SecondCountableTopology X]
   [IsFiniteMeasure μ] in
+omit [TopologicalSpace X] in
 lemma integral_comp_lie_m {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
     (e : E ≃ₗᵢ[ℝ] G) (f : X → E) : ∫ θ, e (f θ) ∂μ = e (∫ θ, f θ ∂μ) :=
@@ -49,6 +50,7 @@ def mDeriv (F : X → 𝓓^{⊤}_{K}(ℂ, ℝ)) (i : ℕ) (y : ℂ) :
     ContinuousMultilinearMap ℝ (fun _ : Fin i => ℂ) ℝ :=
   ∫ θ, iteratedFDeriv ℝ i (F θ) y ∂μ
 
+omit [MeasurableSpace X] [OpensMeasurableSpace X] [PseudoMetrizableSpace X] [SecondCountableTopology X] in
 lemma continuous_iteratedFDeriv_fam (hF : Continuous F) (i : ℕ) (y : ℂ) :
     Continuous fun θ => iteratedFDeriv ℝ i (F θ) y := by
   have := ((BoundedContinuousFunction.evalCLM ℝ y).continuous.comp
@@ -56,6 +58,7 @@ lemma continuous_iteratedFDeriv_fam (hF : Continuous F) (i : ℕ) (y : ℂ) :
   refine this.congr fun θ => ?_
   simp
 
+omit [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [PseudoMetrizableSpace X] [SecondCountableTopology X] in
 lemma norm_iteratedFDeriv_fam_le {i : ℕ} {B : ℝ}
     (hB : ∀ θ, ‖ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ i (F θ)‖ ≤ B) (θ : X) (y : ℂ) :
     ‖iteratedFDeriv ℝ i (F θ) y‖ ≤ B := by
@@ -63,6 +66,7 @@ lemma norm_iteratedFDeriv_fam_le {i : ℕ} {B : ℝ}
   have := (ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ i (F θ)).norm_coe_le_norm y
   simpa [ContDiffMapSupportedIn.structureMapCLM_top_apply] using this
 
+omit [PseudoMetrizableSpace X] in
 lemma integrable_iteratedFDeriv_fam (hF : Continuous F)
     (hB : ∀ i, ∃ B, ∀ θ, ‖ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ i (F θ)‖ ≤ B)
     (i : ℕ) (y : ℂ) : Integrable (fun θ => iteratedFDeriv ℝ i (F θ) y) μ := by
@@ -70,6 +74,7 @@ lemma integrable_iteratedFDeriv_fam (hF : Continuous F)
   exact Integrable.of_bound (continuous_iteratedFDeriv_fam hF i y).aestronglyMeasurable B
     (Eventually.of_forall fun θ => norm_iteratedFDeriv_fam_le hB θ y)
 
+omit [PseudoMetrizableSpace X] in
 lemma hasFDerivAt_mDeriv (hF : Continuous F)
     (hB : ∀ i, ∃ B, ∀ θ, ‖ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ i (F θ)‖ ≤ B)
     (i : ℕ) (y₀ : ℂ) :
@@ -98,6 +103,7 @@ lemma hasFDerivAt_mDeriv (hF : Continuous F)
       exact_mod_cast ENat.natCast_lt_top i
     exact (((F θ).contDiff.differentiable_iteratedFDeriv hlt).differentiableAt).hasFDerivAt
 
+omit [PseudoMetrizableSpace X] in
 lemma iteratedFDeriv_mFun (hF : Continuous F)
     (hB : ∀ i, ∃ B, ∀ θ, ‖ContDiffMapSupportedIn.structureMapCLM ℝ ⊤ i (F θ)‖ ≤ B) (i : ℕ) :
     iteratedFDeriv ℝ i (fun y => ∫ θ, F θ y ∂μ) = mDeriv μ F i := by
@@ -125,6 +131,7 @@ lemma iteratedFDeriv_mFun (hF : Continuous F)
       (fun θ => iteratedFDeriv ℝ (i + 1) (F θ) y), LinearIsometryEquiv.symm_apply_apply]
     rfl
 
+omit [PseudoMetrizableSpace X] in
 /-- **Integral of a bounded continuous family in `𝓓_K`.** The pointwise integral is in `𝓓_K`
 and every continuous linear functional commutes with the integral. -/
 theorem exists_testIntegral_measure (hF : Continuous F)

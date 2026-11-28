@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SignDecomp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SignDecomp at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed, unused binder names are renamed and unused section instance arguments are omitted. -/
 import Mathlib
 
  
@@ -37,7 +37,7 @@ def signKernel (ρ : EuclideanSpace ℝ W → ℝ) (a : EuclideanSpace ℝ W) (s
 
 theorem signKernel_nonneg {ρ : EuclideanSpace ℝ W → ℝ} (hρ : ∀ z, 0 < ρ z) (a : EuclideanSpace ℝ W)
     (s : W → Bool) : 0 ≤ signKernel ρ a s :=
-  div_nonneg (hρ _).le (Finset.sum_nonneg fun s' _ => (hρ _).le)
+  div_nonneg (hρ _).le (Finset.sum_nonneg fun _ _ => (hρ _).le)
 
 theorem sum_signKernel {ρ : EuclideanSpace ℝ W → ℝ} (hρ : ∀ z, 0 < ρ z) (a : EuclideanSpace ℝ W) :
     ∑ s, signKernel ρ a s = 1 := by
@@ -49,6 +49,7 @@ def reflE (r : W → Bool) : EuclideanSpace ℝ W ≃ₗᵢ[ℝ] EuclideanSpace 
   LinearIsometryEquiv.piLpCongrRight 2 fun v =>
     if r v then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ
 
+omit [DecidableEq W] in
 theorem reflE_apply (r : W → Bool) (z : EuclideanSpace ℝ W) : reflE r z = signApply r z := by
   unfold reflE signApply
   rw [LinearIsometryEquiv.piLpCongrRight_apply]
@@ -56,6 +57,7 @@ theorem reflE_apply (r : W → Bool) (z : EuclideanSpace ℝ W) : reflE r z = si
   funext v
   by_cases h : r v <;> simp [h]
 
+omit [Fintype W] [DecidableEq W] in
 theorem absE_signApply (r : W → Bool) (z : EuclideanSpace ℝ W) :
     absE (signApply r z) = absE z := by
   unfold absE signApply
@@ -66,12 +68,13 @@ theorem absE_signApply (r : W → Bool) (z : EuclideanSpace ℝ W) :
  
 def relSign (z : EuclideanSpace ℝ W) (r : W → Bool) : W → Bool := fun v => xor (r v) (decide (z v < 0))
 
+omit [Fintype W] [DecidableEq W] in
 theorem signApply_relSign (z : EuclideanSpace ℝ W) (r : W → Bool) :
     signApply (relSign z r) (absE z) = signApply r z := by
   unfold signApply relSign absE
   congr 1
   funext v
-  simp only [WithLp.ofLp_toLp]
+  simp only []
   by_cases hz : z v < 0
   · rw [abs_of_neg hz]
     by_cases h : r v <;> simp [h, hz]
@@ -92,15 +95,18 @@ theorem sum_reflect_eq (z : EuclideanSpace ℝ W) (G : EuclideanSpace ℝ W → 
   intro r _
   rw [show (relSignEquiv z) r = relSign z r from rfl, signApply_relSign]
 
+omit [DecidableEq W] in
 theorem continuous_signApply (s : W → Bool) : Continuous (signApply (W := W) s) := by
   rw [show signApply (W := W) s = ⇑(reflE s) from funext fun z => (reflE_apply s z).symm]
   exact (reflE s).continuous
 
+omit [Fintype W] [DecidableEq W] in
 theorem continuous_absE : Continuous (absE (W := W)) := by
   unfold absE
   exact (PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun v => (PiLp.continuous_apply 2 _ v).abs)
 
+omit [DecidableEq W] in
 theorem integrable_comp_signApply {g : EuclideanSpace ℝ W → ℝ} (hg : Integrable g)
     (r : W → Bool) : Integrable (fun z => g (signApply r z)) := by
   have h := ((reflE r).measurePreserving.integrable_comp_emb

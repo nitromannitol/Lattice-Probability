@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Complex.PolygonDixonBasic at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Complex.PolygonDixonBasic at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.Polygon
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -59,7 +59,7 @@ theorem clm_eq_smul_one (L : ℂ →L[ℂ] ℂ) (c : ℂ) (hL : L 1 = c) :
     L = c • (1 : ℂ →L[ℂ] ℂ) :=
   ContinuousLinearMap.ext fun w => by
     have h1 : (c • (1 : ℂ →L[ℂ] ℂ)) w = c * w := by
-      rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply, smul_eq_mul]
+      rw [smul_apply, one_apply_eq_self, smul_eq_mul]
     rw [h1]
     conv_lhs => rw [show w = w • (1 : ℂ) by simp]
     rw [map_smul, hL, smul_eq_mul, mul_comm]
@@ -93,7 +93,7 @@ theorem exists_strict_sec_bound {U : Set ℂ} (hU : IsOpen U) {f : ℂ → ℂ}
     rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
     exact ⟨hz, hw⟩
   have hb := hbound hmem
-  simpa only [ContinuousLinearMap.smul_apply, smul_eq_mul, ContinuousLinearMap.one_apply]
+  simpa only [smul_apply, smul_eq_mul, one_apply_eq_self]
     using hb
 
 /-! ## Joint continuity of the difference quotient -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.G3SchemeCI at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm18.G3SchemeCI at commit 31e7483; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.G3Core
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
@@ -209,7 +209,7 @@ theorem condExp_sup_eq_withDensity [IsProbabilityMeasure P] (h𝒜 : 𝒜 ≤ m�
   have key : ∀ S, MeasurableSet[𝒜 ⊔ 𝒪] S → ∫ x in S, g x ∂Q = ∫ x in S, f x ∂Q := by
     intro S hS
     have hS0 : MeasurableSet[m₀] S := hsup S hS
-    letI : MeasurableSpace Ω := m₀
+    let : MeasurableSpace Ω := m₀
     rw [hQ, setIntegral_withDensity_eq_setIntegral_smul hw0 _ hS0,
       setIntegral_withDensity_eq_setIntegral_smul hw0 _ hS0]
     simp only [NNReal.smul_def, smul_eq_mul]
