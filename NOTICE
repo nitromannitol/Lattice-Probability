@@ -130,6 +130,21 @@ to this library: CircleAvgVersion, CircleBumpRadial, CirclePairing, CircleParame
 LQGMeasureFieldMeasurableAmbient, RadialPointIntegrals, RadialPointRotation, WholePlaneCov, WholePlaneLateral. Apart from
 Mathlib, they build only on the copied modules, on one another, and on the original modules
 LatticeProb.Analysis.RotationalAverage and LatticeProb.Analysis.DistributionalLaplacian.
+The following modules under LatticeProb/Bonanno/ReflectedGMS/GMS/ are original to this library: AnnulusGoodHit,
+BadStartFractionErgodic, CappedHitBound, CellNetworkHitBound, CenteredLabelPath, CompactOffsetExitLaw,
+CurvePrefixDistance, DirichletRampEnergy, ExitPointClock, ExitPointRegularity, GoodCellCurveLaw, GoodPathStart,
+GoodPathStartOrigin, GoodStartDensity, GoodStartEvent, GoodStartMeasurable, GoodStartTransfer,
+HarmonicMeasureContinuity, LabelTimedPath, Lemma314LexMin, Lemma314LexMinAssembly, Lemma314Statement,
+NetworkHarmonicExtension, OriginExitLaw, OriginParentBlock, ParentBlockSmallCells, PathCurveLevyProkhorov,
+PathIncrementBound, RepresentativePathBridge, ScaledPathLevyProkhorov, SquareBoundaryCells, SquareExitRegularity,
+SquareRadiusChoice, SuperharmonicHitBound, Theorem310, Theorem310Statement, TimedStepCurveLaw,
+TranslatedBrownianCurveBound, UniformSquareExitLaws, UniformStartBadFraction, UniformStartWindow, WalkExitLawSeparation,
+WalkLeavesBoundedSets, WalkSimilarityCovariance, WalkTailCoupling, WindowBadArea, WindowDiamSqDegreeSum,
+WindowHitGoodCell. The other modules of that directory (CodeMeasurable, CodeMeasurableLocal, CodingDef, CodingValid,
+GeomTopTransfer, HypothesisTransfer, HypothesisTransferGMS, HypothesisTransferSplit, InterpolatedConvergence,
+LineConnectedMeasurable, LineConnectedPoint, Theorem116, Theorem116Statement, ValidCodeSet, WalkIdentification,
+WalkJumpChainLaw, WalkSRWLaw, WalkStepPath, WeakConvergenceTransfer) are copied from the same repository at commit
+fdb5cad, from its directory ReflectedGMS/GMS, and name their source module in their header.
 Further modules of LatticeProb/Bonanno/ are copied from the same repository at commit fdb5cad (its Lean sources are those
 of 31e7483e), from its directories BouRabeeGwynne, HigherDimLFPP, LQGDimension, LQGMetric, MatedCRTHarmonic, MeshOnly, QuantumZipper and
 SupercriticalLQGUniqueness. Where only some declarations of a source file
