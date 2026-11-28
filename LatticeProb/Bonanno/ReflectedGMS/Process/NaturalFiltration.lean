@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.NaturalFiltration at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.NaturalFiltration at commit fdb5cad; only the module paths of local imports are changed, the attribute instance_reducible is added to class-valued definitions. -/
 import Mathlib.Probability.Process.Filtration
 import Mathlib.MeasureTheory.Measure.NullMeasurable
 
@@ -12,6 +12,7 @@ open scoped NNReal
 namespace ReflectedGMS.ProcessFiltration
 
 /-- All subsets of null events in the original sample law. -/
+@[instance_reducible]
 def nullEventSigma {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) :
     MeasurableSpace (NullMeasurableSpace Ω P) :=
   MeasurableSpace.generateFrom {s : Set Ω | P s = 0}

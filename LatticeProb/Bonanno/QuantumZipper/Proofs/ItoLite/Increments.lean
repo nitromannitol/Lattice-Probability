@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.ItoLite.Increments at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
+   source module QuantumZipper.Proofs.ItoLite.Increments at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted and the attribute instance_reducible is added to class-valued definitions. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMMoments
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
@@ -25,6 +25,7 @@ namespace QuantumZipper
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
 
 /-- The natural filtration of `B`: `𝓕_t = ⨆ s ≤ t, σ(B s)`. -/
+@[instance_reducible]
 def bmFiltration (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) : MeasurableSpace Ω :=
   ⨆ s, ⨆ (_ : s ≤ t), (inferInstance : MeasurableSpace ℝ).comap (B s)
 
