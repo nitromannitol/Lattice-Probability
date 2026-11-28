@@ -22,8 +22,9 @@ project:
 
 # A library, not the formalization of one source.  Its theorems are standard
 # results of probability and potential theory, each cited in its docstring.
-# The sources listed are those of the three comparator-audited theorems and
-# the three repositories from which modules were adapted (see NOTICE).
+# The sources listed are that of Kingman's theorem, one of the five
+# comparator-audited theorems, and three repositories from which modules were
+# adapted (see NOTICE).
 sources:
   - title: "The ergodic theory of subadditive stochastic processes"
     authors:
@@ -103,28 +104,28 @@ status:
     Kolmogorov-Chentsov theorem, Brownian motion on R^d and its strong Markov
     property, the isonormal process, regular variation, and Jordan separation
     on the square lattice.  Five results from the literature are stated
-    as propositions in LatticeProb/External/ (the Gaussian logarithmic
-    Sobolev inequality and its Herbst bound, polygonal unicoherence,
-    Janiszewski's theorem for polygonal sets, the Rellich-Kondrachov
-    embedding in negative Sobolev order), and all five are proved
-    (LatticeProb.gaussianLogSobolev_holds,
-    LatticeProb.gaussianHerbstBound_all, LatticeProb.polygonalJaniszewski,
-    LatticeProb.polygonalUnicoherence,
-    LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), so the theorems
-    stated with one of them as a hypothesis hold without it.  A sixth
-    proposition there,
-    PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4), is
-    stated for the formalizations that cite it and proved in
-    LatticeProb/External/PotentialKernelAsymptoticsProved.lean, and three more,
+    as propositions in LatticeProb/External/ and not proved (the Gaussian
+    logarithmic Sobolev inequality, polygonal unicoherence, Janiszewski's
+    theorem for polygonal sets, the cubical toppling clusters of Fey-den Boer
+    and Redig, Theorem 4.1, and the radius bound of Fey, Levine and Peres,
+    Theorem 1.1); the theorems that use them take them as explicit hypotheses,
+    except the two polygonal topology propositions, which no theorem here
+    consumes.  The Herbst bound GaussianHerbstBound n, stated next to the
+    log-Sobolev inequality, is proved for every n
+    (LatticeProb.gaussianHerbstBound_all).  The other propositions there are
+    stated for the formalizations that cite them and proved:
+    PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4),
     FeyMeesterRedigLeastAction (Fey-Meester-Redig, Theorem 2.8),
-    CarneVaropoulos (Lyons-Peres, Theorem 13.4) and GreenNorms (Bou-Rabee and
-    Panagiotis, Section 3.1), likewise in
-    LatticeProb/External/*Proved.lean.  The principal theorems are
-    listed in the Contents subsection of "What is proved" in README.md and
-    their axioms printed by
-    LatticeProb/Meta/AxiomsAudit.lean; five of them are additionally restated
-    over a Mathlib-only vocabulary and checked by the Lean comparator
-    (LatticeProbAudit/).
+    CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
+    Panagiotis, Section 3.1) and BallGreenBounds in
+    LatticeProb/External/*Proved.lean, and RellichKondrachovNegSobolev, the
+    Rellich-Kondrachov embedding in negative Sobolev order, by
+    LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
+    (LatticeProb/Analysis/Sobolev/RellichConvolvedCompact.lean).  The principal
+    theorems are named, and their axioms printed, by
+    LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by area.  Five
+    of them are additionally restated over a Mathlib-only vocabulary and
+    checked by the Lean comparator (LatticeProbAudit/).
   sorry_count: 0
   sorry_count_scope: "the LatticeProb library"
   comparator_challenge_sorry_count: 5
@@ -182,32 +183,8 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
-    - declaration: "LatticeProb.gaussianLogSobolevOne_holds"
-      file: "LatticeProb/External/GaussianLogSobolevProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.gaussianLogSobolevTensorStep_holds"
-      file: "LatticeProb/External/GaussianLogSobolevProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
     - declaration: "LatticeProb.External.feyMeesterRedigLeastAction_holds"
       file: "LatticeProb/External/FeyMeesterRedigLeastActionProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
-      file: "LatticeProb/External/FeyDenBoerRedigCubicalClusterProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sandpile.fdbr_parallel_terminal_unconditional"
-      file: "LatticeProb/External/FeyDenBoerRedigCubicalClusterProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -266,7 +243,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "The Gaussian Herbst bound, from the logarithmic Sobolev inequality (LatticeProb.GaussianHerbstBound), taken as an explicit hypothesis"
+        - statement: "The Gaussian Herbst bound (LatticeProb.GaussianHerbstBound), taken as an explicit hypothesis; it is proved for every n by LatticeProb.gaussianHerbstBound_all, and LatticeProb.gaussian_lipschitz_concentration_unconditional has no such hypothesis"
           source: "Gross 1975 and Bakry-Emery 1985"
     - declaration: "LatticeProb.Sobolev.sobolevNormSq_add_le"
       file: "LatticeProb/Analysis/Sobolev/Additivity.lean"
@@ -300,7 +277,7 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies:
-        - statement: "Rellich-Kondrachov compact embedding in negative Sobolev order (LatticeProb.External.RellichKondrachovNegSobolev), equivalent to the internal low-frequency finite-net statement"
+        - statement: "Rellich-Kondrachov compact embedding in negative Sobolev order (LatticeProb.External.RellichKondrachovNegSobolev), equivalent to the internal low-frequency finite-net statement; the embedding is proved by LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds"
           source: "Rellich 1930; Kondrachov 1945"
     - declaration: "LatticeProb.Sobolev.rkResidual_holds"
       file: "LatticeProb/Analysis/Sobolev/RellichEstimate.lean"
@@ -310,150 +287,6 @@ status:
       literature_dependencies: []
     - declaration: "LatticeProb.Sobolev.rk_finite_net_of_Cm_net"
       file: "LatticeProb/Analysis/Sobolev/RellichNet.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds"
-      file: "LatticeProb/Analysis/Sobolev/RellichConvolvedCompact.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.negSobolevNorm_le_finset_sup_add_unconditional"
-      file: "LatticeProb/Analysis/Sobolev/RellichCompactProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.tight_transfer_unconditional"
-      file: "LatticeProb/Analysis/Sobolev/RellichCompactProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.bandLimitedPrecompact_holds"
-      file: "LatticeProb/Analysis/Sobolev/BandLimitedProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.rkLowFreqNet_holds"
-      file: "LatticeProb/Analysis/Sobolev/BandLimitedProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.bandLimitedTranslationContinuous_holds"
-      file: "LatticeProb/Analysis/Sobolev/BandLimitedProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.frechetKolmogorovMollifiedCompact_holds"
-      file: "LatticeProb/Analysis/Sobolev/ConvolutionJetsIntegrable.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.sobolevMollificationEstimate_holds"
-      file: "LatticeProb/Analysis/Sobolev/FrechetKolmogorovMollifyProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.frechetKolmogorovMollify_holds"
-      file: "LatticeProb/Analysis/Sobolev/FrechetKolmogorovMollifyProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.Sobolev.frechetKolmogorovH_holds"
-      file: "LatticeProb/Analysis/Sobolev/FrechetKolmogorovMollifyProved.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.anchoredBoxErgodic_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/AnchoredBoxErgodicHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.rectangleErgodic_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/AnchoredBoxErgodicHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.anchoredBoxMean_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/AnchoredBoxErgodicHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.anchoredBoxMaximalCentred_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/AnchoredBoxMaximalHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.rectangleErgodicAll_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/RectangleErgodicAllHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.krengelLpBall_holds"
-      file: "LatticeProb/Prob/AkcogluKrengelAE/KrengelLpBallHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.brownianMotionExists_holds"
-      file: "LatticeProb/Prob/BrownianMotionExistsHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.rescaledBallMassUniformStepLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.wholePlaneScaledBallMassStepLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.lqgMeasureNonatomicAllLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.liouvilleBallMassBoundStepLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.lqgVolumeGrowthAllScalesStmtLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.lqgMeasureFullSupportStmtLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: ""
-      literature_dependencies: []
-    - declaration: "LatticeProb.LQG.lqgMeasureSquarePositiveLP_holds"
-      file: "LatticeProb/LQG/LQGMeasureChainHolds.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -814,11 +647,6 @@ alignment:
       module: "LatticeProb.External.FeyMeesterRedigLeastActionProved"
       status: "proved"
       note: "From LatticeProb.Sandpile.le_of_isLegalToppling_of_eventually_eq, for legal toppling procedures in discrete time."
-    - source: "Fey-den Boer and Redig, Limiting shapes for deterministic centrally seeded growth models, arXiv:math/0702450v2, Theorem 4.1: the cubical toppled support on the background 2d - 2 and its lower radius"
-      lean: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
-      module: "LatticeProb.External.FeyDenBoerRedigCubicalClusterProved"
-      status: "proved"
-      note: "The proposition LatticeProb.External.FeyDenBoerRedigCubicalCluster, witnessed by the parallel odometer (LatticeProb.Sandpile.FdBR: stabilization, cube support, radius bound); LatticeProb.Sandpile.fdbr_parallel_terminal_unconditional is its consequence without the hypothesis."
     - source: "Carne (1985), Varopoulos (1985); Lyons-Peres, Probability on Trees and Networks, Theorem 13.4: the Carne-Varopoulos bound"
       lean: "LatticeProb.Graph.walkLaw_eval_le_carneVaropoulos"
       module: "LatticeProb.Graph.CarneVaropoulos"
@@ -829,61 +657,26 @@ alignment:
       module: "LatticeProb.Walk.GreenNorms"
       status: "proved"
       note: "The proposition LatticeProb.External.GreenNorms by LatticeProb.External.greenNorms_holds."
-    - source: "The principal theorems listed in the Contents subsection of \"What is proved\" in README.md"
+    - source: "The principal theorems named in LatticeProb/Meta/AxiomsAudit.lean and described by area in README.md"
       lean: "LatticeProb.*"
       module: "LatticeProb.Meta.AxiomsAudit"
       status: "cataloged"
       note: "The principal-name audit is additional evidence; the full environment census binds current all-public coverage."
-    - source: "Janiszewski's theorem at a point (Newman, Elements of the Topology of Plane Sets of Points, Chapter V, Theorem 9.3; Burckel, Classical Analysis in the Complex Plane, Exercise 4.37(ii))"
-      lean: "LatticeProb.polygonalJaniszewski"
-      module: "LatticeProb.Topology.PolygonalJaniszewskiProved"
-      status: "proved"
-      note: "The proposition LatticeProb.PolygonalJaniszewski, for any compact plane sets with preconnected intersection (LatticeProb.not_separates_union), from QuantumZipper.CA.Topo.janiszewski."
-    - source: "Unicoherence of the plane for polygonal sets (Newman, Elements of the Topology of Plane Sets of Points, Chapter VI; Mohar and Thomassen, Graphs on Surfaces, Chapter 2)"
-      lean: "LatticeProb.polygonalUnicoherence"
-      module: "LatticeProb.Topology.PolygonalUnicoherenceProved"
-      status: "proved"
-      note: "The proposition LatticeProb.PolygonalUnicoherence, for any closed connected plane set (LatticeProb.isPreconnected_frontier_connectedComponentIn_compl), from LatticeProb.Topology.isConnected_frontier_of_mem_connectedComponentsIn_compl."
-    - source: "Gaussian logarithmic Sobolev inequality (Gross, Logarithmic Sobolev inequalities, Amer. J. Math. 97 (1975); Bakry and Emery, Diffusions hypercontractives, 1985), in the Herbst form for densities with Lipschitz logarithm"
-      lean: "LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianLogSobolevL2_holds"
-      module: "LatticeProb.External.GaussianLogSobolevProved"
-      status: "proved"
-      note: "The propositions LatticeProb.GaussianLogSobolev n and LatticeProb.GaussianLogSobolevL2 n for every n, from the sharp exponential-tilt inequality LatticeProb.GaussLSI.integral_mul_log_le_of_gradient (semigroup argument along the Mehler interpolation), the C1 approximation LatticeProb.lipschitzLogApprox, and its Lipschitz form LatticeProb.GaussLSI.integral_exp_mul_le_of_lipschitz."
-    - source: "Rellich-Kondrachov compact embedding in negative Sobolev order (Rellich 1930; Kondrachov 1945)"
+    - source: "Rellich 1930; Kondrachov 1945: the Rellich-Kondrachov compact embedding in negative Sobolev order"
       lean: "LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds"
       module: "LatticeProb.Analysis.Sobolev.RellichConvolvedCompact"
       status: "proved"
-      note: "The proposition LatticeProb.External.RellichKondrachovNegSobolev, for every bounded domain and all real orders s0 < s, with test-function centres; its consumers hold without it in LatticeProb.Analysis.Sobolev.RellichCompactProved."
-    - source: "Frechet-Kolmogorov compactness theorem (Kolmogorov 1931; M. Riesz 1933), in the Sobolev space H^s through the Fourier transform"
-      lean: "LatticeProb.Sobolev.frechetKolmogorovH_holds"
-      module: "LatticeProb.Analysis.Sobolev.FrechetKolmogorovMollifyProved"
+      note: "Proves the proposition LatticeProb.External.RellichKondrachovNegSobolev."
+    - source: "The Herbst bound for the standard Gaussian law on R^n"
+      lean: "LatticeProb.gaussianHerbstBound_all"
+      module: "LatticeProb.Prob.GaussianHerbstDischarge"
       status: "proved"
-      note: "The proposition LatticeProb.Sobolev.FrechetKolmogorovH, from the mollification step LatticeProb.Sobolev.frechetKolmogorovMollify_holds and the mollified compactness LatticeProb.Sobolev.frechetKolmogorovMollifiedCompact_holds."
-    - source: "Multiparameter pointwise ergodic theorem for Z^d actions along boxes (Wiener 1939; Dunford 1951; Zygmund 1951)"
-      lean: "LatticeProb.anchoredBoxErgodic_holds"
-      module: "LatticeProb.Prob.AkcogluKrengelAE.AnchoredBoxErgodicHolds"
-      status: "proved"
-      note: "The proposition LatticeProb.AnchoredBoxErgodic, for anchored boxes prod_i [0, ceil(N c_i)) and bounded measurable functions on an ergodic probability space; LatticeProb.rectangleErgodic_holds gives the rectangle form LatticeProb.RectangleErgodic, and LatticeProb.anchoredBoxMean_holds the L^p mean form."
-    - source: "L^p maximal inequality for Z^d actions along boxes, p > 1 (Wiener 1939; Dunford 1951; Zygmund 1951)"
-      lean: "LatticeProb.anchoredBoxMaximalCentred_holds"
-      module: "LatticeProb.Prob.AkcogluKrengelAE.AnchoredBoxMaximalHolds"
-      status: "proved"
-      note: "The proposition LatticeProb.AnchoredBoxMaximalCentred for p > 1, from the one-parameter maximal theorem LatticeProb.birkhoffLpMaximal applied once per coordinate (LatticeProb.exists_lintegral_iSup_boxAvg_rpow_le)."
-    - source: "Multiparameter pointwise ergodic theorem for Z^d actions along rectangles with arbitrary corners"
-      lean: "LatticeProb.rectangleErgodicAll_holds"
-      module: "LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodicAllHolds"
-      status: "proved"
-      note: "The propositions LatticeProb.RectangleErgodicAll and LatticeProb.RectangleErgodicFull (rectangles prod_i [ceil(N a_i), ceil(N b_i)) for every a <= b), from the box ergodic theorem along arbitrary side lengths LatticeProb.ae_tendsto_boxAvg_univ_integral, the orthant decomposition and the reflected actions."
-    - source: "L^p maximal inequality for Z^d actions along l1 balls, p > 1 (Wiener 1939; Krengel, Ergodic Theorems, 1985)"
-      lean: "LatticeProb.krengelLpBall_holds"
-      module: "LatticeProb.Prob.AkcogluKrengelAE.KrengelLpBallHolds"
-      status: "proved"
-      note: "The proposition LatticeProb.KrengelLpBall d for every d, with a constant depending only on d and p: the l1-ball average is at most (2d)^d times the largest of the 2^d orthant-box averages (LatticeProb.l1BallMax_le_orthantBoxMax), each orthant box is a box along a reflected action at a shifted point (LatticeProb.avg_orthantBox_eq), and the box maximal inequality LatticeProb.lintegral_iSup_boxAvg_rpow_le_uniform bounds each term."
-    - source: "Existence of standard real Brownian motion (Wiener 1923)"
-      lean: "LatticeProb.brownianMotionExists_holds"
-      module: "LatticeProb.Prob.BrownianMotionExistsHolds"
-      status: "proved"
-      note: "The proposition QuantumZipper.NonVacuity.BrownianMotionExists, the hypothesis of QuantumZipper.NonVacuity.exists_BM_indep_freeGFF, exists_BM_indep_zeroGFF and exists_wedge_indep_BM: the Gaussian-series process with covariance min s t on (N -> R, LQGDimension.ExistAsm.stdP) has a modification with continuous paths by the dyadic Kolmogorov theorem (QuantumZipper.BMExist.exists_isBrownianReal_stdP)."
+      note: "Proves LatticeProb.GaussianHerbstBound n for every n; the Gaussian concentration inequality LatticeProb.gaussian_lipschitz_concentration_unconditional uses no cited input."
+    - source: "Cited results (Gaussian log-Sobolev inequality, polygonal unicoherence, Janiszewski, Fey-den Boer-Redig Theorem 4.1, Fey-Levine-Peres Theorem 1.1)"
+      lean: "LatticeProb.GaussianLogSobolev, LatticeProb.PolygonalUnicoherence, LatticeProb.PolygonalJaniszewski, LatticeProb.External.FeyDenBoerRedigCubicalCluster, LatticeProb.External.FeyLevinePeresRadius"
+      module: "LatticeProb.External"
+      status: "assumed"
+      note: "Explicit hypotheses of the theorems that use them; the two polygonal topology propositions are not currently consumed by any theorem here."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, Lake, and leanprover/comparator.  Modules are
