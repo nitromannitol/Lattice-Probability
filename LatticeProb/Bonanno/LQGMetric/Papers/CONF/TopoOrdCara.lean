@@ -143,7 +143,7 @@ theorem to_compl_omega :
     (toOmega K z)ᶜ = (fun x => (x - z)⁻¹) '' (K \ {z}) := by
   ext w
   simp only [toOmega, mem_compl_iff, mem_union, mem_ofPred_eq, mem_singleton_iff, not_or,
-    not_not, mem_image, mem_sdiff]
+    not_not, mem_image, Set.mem_sdiff]
   constructor
   · rintro ⟨hK, hw0⟩
     refine ⟨z + w⁻¹, ⟨hK, fun e => hw0 ?_⟩, GM.jo_inv_right⟩
@@ -237,7 +237,7 @@ theorem to_isPreconnected_punct (r : ℝ) : IsPreconnected (ball z r \ {z}) := b
   have he : ball z r \ {z} = (fun p : ℝ × ℝ => z + (p.1 : ℂ) * Complex.exp ((p.2 : ℂ) *
       Complex.I)) '' (Ioo 0 r ×ˢ univ) := by
     ext x
-    simp only [mem_sdiff, mem_ball, mem_singleton_iff, mem_image, mem_prod, mem_Ioo, mem_univ,
+    simp only [Set.mem_sdiff, mem_ball, mem_singleton_iff, mem_image, mem_prod, mem_Ioo, mem_univ,
       and_true, Prod.exists, dist_eq_norm]
     constructor
     · rintro ⟨hx, hxz⟩

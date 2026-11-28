@@ -53,7 +53,7 @@ theorem chiKill_toReal_mul (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c z 
     ext ω
     have hw := continuous_dpath hb σ μ ω
     have hw0 := dpath_zero hb σ μ ω
-    simp only [hAdef, hBdef, mem_ofPred_eq, mem_sdiff]
+    simp only [hAdef, hBdef, mem_ofPred_eq, Set.mem_sdiff]
     constructor
     · rintro ⟨h1, t, -, ht⟩
       exact ⟨⟨t, by linarith⟩, fun ⟨s, hs⟩ => by have := h1 s; linarith⟩
@@ -68,7 +68,7 @@ theorem chiKill_toReal_mul (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c z 
   · -- `z < c`: the level `c - z > 0` is hit almost surely
     have hA : P Aᶜ = 0 := ae_iff.1 (ae_exists_eq_level hb hσ hμ (by linarith : 0 < c - z))
     have hset : A \ B = Bᶜ \ Aᶜ := by
-      ext ω; simp only [mem_sdiff, mem_compl_iff, not_not]; tauto
+      ext ω; simp only [Set.mem_sdiff, mem_compl_iff, not_not]; tauto
     rw [hset, measureReal_def, measure_sdiff_null hA, ← measureReal_def,
       probReal_compl_eq_one_sub hBm, hPB, occDens_nonneg_const hσ hμ (c - z) (by linarith)]
     field_simp
