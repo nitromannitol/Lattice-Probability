@@ -10,7 +10,9 @@ source file's own import, `Sandpile.Support.SubExponential`, is a full
 duplicate of `LatticeProb.Prob.SubGaussian` (identical declaration set,
 verified directly): every fact this file needs from it
 (`subGaussianOn_of_exp_moment`, `integrable_id_of_exp_moment`) is already in
-the library under that name.
+the library under that name. The bound by the half-line masses is named
+`lintegral_exp_neg_le_tsum_Iic` here, since `LatticeProb.lintegral_exp_neg_le` is the bound of
+`LatticeProb.Prob.LaplaceNegMoment`.
 -/
 import LatticeProb.Prob.SubGaussian
 
@@ -78,7 +80,7 @@ theorem exists_young_absorb (γ ε : ℝ) (hγ : 1 < γ) (hε : 0 < ε) :
 
 /-- The Laplace transform of the negated variable, bounded by the constant and
 the series of half-line masses. -/
-theorem lintegral_exp_neg_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (T μ : ℝ)
+theorem lintegral_exp_neg_le_tsum_Iic (ν : Measure ℝ) [IsProbabilityMeasure ν] (T μ : ℝ)
     (hT : 0 ≤ T) (hμ : 0 ≤ μ) :
     ∫⁻ z, ENNReal.ofReal (Real.exp (-(μ * z))) ∂ν ≤
       ENNReal.ofReal (Real.exp (μ * T)) +
@@ -225,7 +227,7 @@ theorem exists_mgf_neg_large (ν : Measure ℝ) [IsProbabilityMeasure ν]
   -- the ENNReal chain
   have hlint : ∫⁻ z, ENNReal.ofReal (Real.exp (-(μ * z))) ∂ν ≤
       ENNReal.ofReal (Real.exp ((B + Real.log (1 + C₁ * S)) * μ ^ q)) := by
-    refine le_trans (lintegral_exp_neg_le ν T μ hT0 hμ0) ?_
+    refine le_trans (lintegral_exp_neg_le_tsum_Iic ν T μ hT0 hμ0) ?_
     have hstep : ∀ k : ℕ,
         ENNReal.ofReal (Real.exp (μ * (T + (k : ℝ) + 1))) * ν (Set.Iic (-(T + (k : ℝ)))) ≤
           ENNReal.ofReal (Real.exp (μ * (T + (k : ℝ) + 1)) *
