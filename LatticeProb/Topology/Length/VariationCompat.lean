@@ -1,5 +1,6 @@
 /-
 Adapted from Mathlib's `Mathlib/Topology/EMetricSpace/BoundedVariation.lean` (commit 06535612), which is not in the Mathlib version LP pins.
+Later edits: a deprecated lemma is replaced, two uses of `simpa` become `simp` and an unused simp argument is removed.
 Copyright (c) 2022 Sébastien Gouëzel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sébastien Gouëzel
@@ -33,7 +34,7 @@ variable {α : Type*} [LinearOrder α] {E : Type*} [PseudoEMetricSpace E]
 theorem eVariationOn_pair (f : α → E) (a b : α) :
     eVariationOn f {a, b} = edist (f a) (f b) := by
   wlog hab : a ≤ b generalizing a b
-  · simpa [edist_comm, pair_comm] using this b a (le_of_not_ge hab)
+  · simp [edist_comm, pair_comm]
   · apply le_antisymm _ (eVariationOn.edist_le f (by simp) (by simp))
     simp only [eVariationOn.eVariationOn_eq_strictMonoOn, iSup_le_iff]
     rintro ⟨n, u, hmono, hi⟩
@@ -52,7 +53,7 @@ theorem monotoneOn_eVariationOn_eq {f : α → ℝ} {s : Set α} {a b : α} (hf 
     eVariationOn f (s ∩ Icc a b) = ENNReal.ofReal (f b - f a) := by
   rcases le_or_gt a b with hab | hab
   · have hle : eVariationOn f (s ∩ Icc a b) ≤ ENNReal.ofReal (f b - f a) :=
-      MonotoneOn.eVariationOn_le hf ha hb
+      (MonotoneOn.eVariationOn_eq hf ha hb).le
     have hfin : BoundedVariationOn f (s ∩ Icc a b) := (hle.trans_lt ENNReal.ofReal_lt_top).ne
     have hb' : b ∈ s ∩ Icc a b := ⟨hb, hab, le_rfl⟩
     have ha' : a ∈ s ∩ Icc a b := ⟨ha, le_rfl, hab⟩
@@ -67,7 +68,7 @@ theorem eVariationOn_image_range_of_monotone (f : α → E) {u : ℕ → α} (hu
   | zero => simp [Iic]
   | succ n ih =>
     rw [(by grind : u '' Iic (n + 1) = u '' Iic n ∪ {u n, u (n + 1)}), eVariationOn.union f]
-    · simp [Finset.sum_range_succ, ih, eVariationOn_pair]
+    · simp [Finset.sum_range_succ, ih]
     · refine ⟨⟨n, by simp, rfl⟩, ?_⟩
       rintro _ ⟨m, hm, rfl⟩
       exact hu (mem_Iic.1 hm)
@@ -81,7 +82,7 @@ theorem eVariationOn_id {a b : ℝ} {s : Set ℝ} (ha : a ∈ s) (hb : b ∈ s) 
 /-- The variation of the identity on `Icc a b` is `b - a`. -/
 @[simp]
 theorem eVariationOn_id_Icc (a b : ℝ) : eVariationOn id (Icc a b) = ENNReal.ofReal (b - a) := by
-  simpa using eVariationOn_id (s := univ) (mem_univ a) (mem_univ b)
+  simp
 
 end Variation
 

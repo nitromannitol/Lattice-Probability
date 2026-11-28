@@ -6,6 +6,7 @@ coordinate derivatives.  These are analytic primitives, stated for a bare
 `Fintype ι`, with no reference to any model.
 
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/SoftMaximum.lean`.
+Later edits: a deprecated lemma name is replaced.
 -/
 import Mathlib
 
@@ -222,7 +223,7 @@ theorem iteratedFDeriv_three_softMaximum [DecidableEq ι] {β : ℝ} (hβ : β �
           ((if z 2 = z 0 then 1 else 0) - softWeight β x (z 0)) -
           softWeight β x (z 1) * ((if z 1 = z 0 then 1 else 0) - softWeight β x (z 0))) := by
   have hd := (contDiff_softMaximum (ι := ι) β).differentiable_iteratedFDeriv
-    (m := 2) (WithTop.coe_lt_coe.mpr (ENat.coe_lt_top 2))
+    (m := 2) (WithTop.coe_lt_coe.mpr (ENat.natCast_lt_top 2))
   rw [(hd x).iteratedFDeriv_succ_apply_left']
   change fderiv ℝ (fun y => iteratedFDeriv ℝ 2 (softMaximum β) y
     (fun j => Pi.single ((Fin.tail z) j) 1)) x (Pi.single (z 0) 1) = _
