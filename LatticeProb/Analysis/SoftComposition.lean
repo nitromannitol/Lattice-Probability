@@ -5,6 +5,7 @@ stay at most `1`, and second- and third-derivative sums grow at most linearly
 and quadratically with the number of composition layers.
 
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/SoftComposition.lean`.
+Later edits: deprecated lemma names are replaced.
 -/
 import LatticeProb.Analysis.SoftMaximum
 
@@ -70,7 +71,7 @@ theorem iteratedFDeriv_three_coordPartial {f : (V → ℝ) → ℝ}
     iteratedFDeriv ℝ 3 f x (fun j => Pi.single (z j) 1) =
       coordPartial (coordPartial (coordPartial f (z 2)) (z 1)) (z 0) x := by
   have hd := hf.differentiable_iteratedFDeriv (m := 2)
-    (WithTop.coe_lt_coe.mpr (ENat.coe_lt_top 2))
+    (WithTop.coe_lt_coe.mpr (ENat.natCast_lt_top 2))
   rw [(hd x).iteratedFDeriv_succ_apply_left']
   change fderiv ℝ (fun y => iteratedFDeriv ℝ 2 f y
     (fun j => Pi.single ((Fin.tail z) j) 1)) x (Pi.single (z 0) 1) = _

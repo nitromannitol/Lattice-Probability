@@ -86,7 +86,7 @@ theorem orthonormal_append {m k : ℕ} {v : Fin m → V} {w : Fin k → V}
         have he := congrArg Fin.val h
         simp only [Fin.val_castAdd, Fin.val_natAdd] at he
         omega
-      simp only [Fin.append_left, Fin.append_right, hcross, if_neg hij]
+      simp only [Fin.append_left, Fin.append_right, hcross, ite_eq_right hij]
   | right i =>
     cases j using Fin.addCases with
     | left j =>
@@ -96,7 +96,7 @@ theorem orthonormal_append {m k : ℕ} {v : Fin m → V} {w : Fin k → V}
         have he := congrArg Fin.val h
         simp only [Fin.val_castAdd, Fin.val_natAdd] at he
         omega
-      rw [if_neg hij]
+      rw [ite_eq_right hij]
     | right j => simp only [Fin.append_right, orthonormal_iff_ite.mp hw,
         Fin.natAdd_inj]
 

@@ -24,7 +24,7 @@ theorem retTime_eq_iff (T : Ω → Ω) (A : Set Ω) (x : Ω) {n : ℕ} (hn : 0 <
   classical
   unfold retTime
   by_cases h : ∃ n, 0 < n ∧ T^[n] x ∈ A
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     constructor
     · intro heq
       refine ⟨?_, fun j hj0 hjn hmem => ?_⟩
@@ -33,7 +33,7 @@ theorem retTime_eq_iff (T : Ω → Ω) (A : Set Ω) (x : Ω) {n : ℕ} (hn : 0 <
         omega
     · rintro ⟨hmem, hmin⟩
       exact (Nat.find_eq_iff h).mpr ⟨⟨hn, hmem⟩, fun m hm hpm => hmin m hpm.1 hm hpm.2⟩
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     constructor
     · intro h0; omega
     · rintro ⟨hmem, _⟩
@@ -47,12 +47,12 @@ theorem retTime_eq_zero_iff (T : Ω → Ω) (A : Set Ω) (x : Ω) :
   constructor
   · intro h0 n hn hmem
     have h : ∃ m, 0 < m ∧ T^[m] x ∈ A := ⟨n, hn, hmem⟩
-    rw [retTime, dif_pos h] at h0
+    rw [retTime, dite_eq_left h] at h0
     have := (Nat.find_spec h).1
     omega
   · intro hA
     rw [retTime]
-    exact dif_neg (by rintro ⟨n, hn, hmem⟩; exact hA n hn hmem)
+    exact dite_eq_right (by rintro ⟨n, hn, hmem⟩; exact hA n hn hmem)
 
 omit [MeasurableSpace Ω] in
 /-- If `x` returns to `A`, its first-return point `inducedMap T A x` lies in `A`. -/
@@ -71,7 +71,7 @@ theorem measurableSet_setOf_iterate_mem {T : Ω → Ω} (hT : Measurable T) {A :
 private theorem measurableSet_setOf_forall_iterate_notMem (T : Ω → Ω) (hT : Measurable T)
     (A : Set Ω) (hA : MeasurableSet A) :
     MeasurableSet {x : Ω | ∀ m, 0 < m → T^[m] x ∉ A} := by
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   refine MeasurableSet.iInter (fun m => ?_)
   rcases Nat.eq_zero_or_pos m with hm | hm
   · subst hm; simp
@@ -83,7 +83,7 @@ private theorem measurableSet_setOf_forall_iterate_notMem (T : Ω → Ω) (hT : 
 private theorem measurableSet_setOf_forall_lt_iterate_notMem (T : Ω → Ω) (hT : Measurable T)
     (A : Set Ω) (hA : MeasurableSet A) (n : ℕ) :
     MeasurableSet {x : Ω | ∀ j, 0 < j → j < n → T^[j] x ∉ A} := by
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   refine MeasurableSet.iInter (fun j => ?_)
   by_cases hj : 0 < j ∧ j < n
   · rw [show {x : Ω | 0 < j → j < n → T^[j] x ∉ A} = {x : Ω | T^[j] x ∉ A} from
@@ -91,7 +91,7 @@ private theorem measurableSet_setOf_forall_lt_iterate_notMem (T : Ω → Ω) (hT
     exact (hA.preimage (hT.iterate j)).compl
   · rw [show {x : Ω | 0 < j → j < n → T^[j] x ∉ A} = Set.univ from
       Set.ext (fun x => by
-        simp only [Set.mem_setOf_eq, Set.mem_univ]
+        simp only [Set.mem_ofPred_eq, Set.mem_univ]
         exact ⟨fun _ => trivial, fun _ h1 h2 => absurd ⟨h1, h2⟩ hj⟩)]
     exact MeasurableSet.univ
 

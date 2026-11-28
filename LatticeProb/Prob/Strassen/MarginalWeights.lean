@@ -26,7 +26,7 @@ noncomputable def wt {S : Type} (μ : Measure (S → Bool)) (F : Finset S) (y : 
 /-- The preimage of a set under the restriction map `F.restrict` is measurable. -/
 theorem measurableSet_preimage_restrict {S : Type} (F : Finset S) (T : Set (F → Bool)) :
     MeasurableSet (F.restrict ⁻¹' T : Set (S → Bool)) := by
-  haveI : DiscreteMeasurableSpace (F → Bool) := inferInstance
+  have : DiscreteMeasurableSpace (F → Bool) := inferInstance
   exact (MeasurableSet.of_discrete (α := F → Bool)).preimage (Finset.measurable_restrict F)
 
 

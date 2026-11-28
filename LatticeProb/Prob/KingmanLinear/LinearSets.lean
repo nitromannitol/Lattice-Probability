@@ -17,7 +17,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 /-- The set `linSet g C k` of points obeying the linear bound `g n x ≤ C n + k` is measurable. -/
 theorem measurableSet_linSet {g : ℕ → Ω → ℝ} (hgm : ∀ n, Measurable (g n)) (C : ℝ) (k : ℕ) :
     MeasurableSet (linSet g C k) := by
-  simp only [linSet, setOf_forall]
+  simp only [linSet, ofPred_forall]
   exact MeasurableSet.iInter fun n => measurableSet_le (hgm n) measurable_const
 
 
@@ -29,7 +29,7 @@ theorem ae_exists_mem_linSet_of_linear_bound {μ : Measure Ω} {g : ℕ → Ω �
   filter_upwards [hlin] with x hx
   obtain ⟨K, hK⟩ := hx
   refine ⟨⌈K⌉₊, ?_⟩
-  simp only [linSet, Set.mem_setOf_eq]
+  simp only [linSet, Set.mem_ofPred_eq]
   intro n
   linarith [hK n, Nat.le_ceil K]
 

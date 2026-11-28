@@ -57,7 +57,7 @@ theorem det_groundInverseExtension_differences_mul_det {n : ℕ}
   have hAd : A.det = (A.submatrix Fin.succ Fin.succ).det := by
     rw [Matrix.det_succ_row_zero]
     simp only [hrow, mul_ite, mul_one, mul_zero, ite_mul, zero_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, Fin.val_zero, pow_zero,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true, Fin.val_zero, pow_zero,
       one_mul, Fin.succAbove_zero]
   have hminor : A.submatrix Fin.succ Fin.succ =
       (Matrix.of fun i j : Fin n =>
@@ -67,7 +67,7 @@ theorem det_groundInverseExtension_differences_mul_det {n : ℕ}
     have he : e (Sum.inr j.succ) ≠ r := by
       intro h
       exact Fin.succ_ne_zero j (Sum.inr.inj (e.injective h))
-    simp only [A, Matrix.submatrix, T, hinv, he, if_false,
+    simp only [A, Matrix.submatrix, T, hinv, he, ite_false,
       Matrix.transpose_apply, Matrix.of_apply]
   have hcomp : T.submatrix (fun i : m => e (Sum.inl i))
       (fun j : m => f (Sum.inl j)) =

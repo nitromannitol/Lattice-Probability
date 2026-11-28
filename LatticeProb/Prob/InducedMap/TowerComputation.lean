@@ -22,26 +22,26 @@ theorem measurableSet_retSet_avoidSet {T : Ω → Ω} (hT : Measurable T) {A B :
     MeasurableSet (retSet T A B n) ∧ MeasurableSet (avoidSet T A B n) := by
   refine ⟨?_, ?_⟩
   · show MeasurableSet {x : Ω | T^[n] x ∈ B ∧ ∀ j, 0 < j → j < n → T^[j] x ∉ A}
-    rw [setOf_and]
+    rw [ofPred_and]
     refine MeasurableSet.inter (hB.preimage (hT.iterate n)) ?_
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter fun j => by
       by_cases hj : 0 < j ∧ j < n
       · convert (hA.preimage (hT.iterate j)).compl using 1
-        ext x; simp only [Set.mem_setOf_eq]; exact ⟨fun hf => hf hj.1 hj.2, fun hf _ _ => hf⟩
+        ext x; simp only [Set.mem_ofPred_eq]; exact ⟨fun hf => hf hj.1 hj.2, fun hf _ _ => hf⟩
       · convert MeasurableSet.univ using 1
-        ext x; simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        ext x; simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact fun h1 h2 => absurd ⟨h1, h2⟩ hj
   · show MeasurableSet {x : Ω | T^[n] x ∈ B ∧ ∀ j, j < n → T^[j] x ∉ A}
-    rw [setOf_and]
+    rw [ofPred_and]
     refine MeasurableSet.inter (hB.preimage (hT.iterate n)) ?_
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact MeasurableSet.iInter fun j => by
       by_cases hj : j < n
       · convert (hA.preimage (hT.iterate j)).compl using 1
-        ext x; simp only [Set.mem_setOf_eq]; exact ⟨fun hf => hf hj, fun hf _ => hf⟩
+        ext x; simp only [Set.mem_ofPred_eq]; exact ⟨fun hf => hf hj, fun hf _ => hf⟩
       · convert MeasurableSet.univ using 1
-        ext x; simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+        ext x; simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
         exact fun h1 => absurd h1 hj
 
 omit [MeasurableSpace Ω] in
@@ -89,7 +89,7 @@ omit [MeasurableSpace Ω] in
 private theorem preimage_avoidSet_eq_union (T : Ω → Ω) (A B : Set Ω) (n : ℕ) :
     T ⁻¹' avoidSet T A B n = (A ∩ retSet T A B (n + 1)) ∪ avoidSet T A B (n + 1) := by
   ext x
-  simp only [mem_preimage, mem_union, mem_inter_iff, retSet, avoidSet, mem_setOf_eq]
+  simp only [mem_preimage, mem_union, mem_inter_iff, retSet, avoidSet, mem_ofPred_eq]
   rw [iterate_succ_apply_shift]
   rw [forall_lt_iterate_comp_notMem_iff, forall_lt_succ_iterate_notMem_iff]
   by_cases h : x ∈ A <;> simp [h]
@@ -137,7 +137,7 @@ private theorem pairwise_disjoint_avoidSet (T : Ω → Ω) {A B : Set Ω} (hBA :
   show Disjoint (avoidSet T A B m) (avoidSet T A B n)
   rw [Set.disjoint_left]
   intro x hm hn
-  simp only [avoidSet, mem_setOf_eq] at hm hn
+  simp only [avoidSet, mem_ofPred_eq] at hm hn
   rcases lt_or_gt_of_ne hmn with hlt | hgt
   · exact hn.2 m hlt (hBA hm.1)
   · exact hm.2 n hgt (hBA hn.1)
