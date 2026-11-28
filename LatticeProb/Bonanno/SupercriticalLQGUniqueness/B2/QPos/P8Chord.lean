@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P8Chord at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P8Chord at commit fdb5cad; only the module paths of local imports are changed, `push_neg` becomes `push Not` and an unused hypothesis name is prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenBasic
 
  
@@ -54,7 +54,7 @@ theorem ofReal_chord_le_sub {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Pat
 
 
 theorem exit_interval {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z w) {c : ℂ}
-    {r₁ r₂ : ℝ} (hr : r₁ < r₂) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hcs : ‖P s - c‖ ≤ r₁)
+    {r₁ r₂ : ℝ} (_hr : r₁ < r₂) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hcs : ‖P s - c‖ ≤ r₁)
     (hfar : r₂ ≤ ‖P 0 - c‖ ∨ r₂ ≤ ‖P 1 - c‖) :
     ∃ a b : ℝ, 0 ≤ a ∧ a ≤ b ∧ b ≤ 1 ∧ (∀ t ∈ Ioo a b, ‖P t - c‖ < r₂) ∧
       r₂ - r₁ ≤ ‖P b - P a‖ := by
@@ -73,7 +73,7 @@ theorem exit_interval {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z 
     have haD : a ∈ D := hDc.csSup_mem hDne hDb
     refine ⟨a, s, haD.1.1, haD.1.2, hs.2, fun t ht => ?_, ?_⟩
     · by_contra hge
-      push_neg at hge
+      push Not at hge
       have htD : t ∈ D := ⟨⟨le_trans haD.1.1 ht.1.le, ht.2.le⟩, hge⟩
       have := le_csSup hDb htD
       linarith [ht.1]
@@ -92,7 +92,7 @@ theorem exit_interval {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z 
     have hbD : b ∈ D := hDc.csInf_mem hDne hDb
     refine ⟨s, b, hs.1, hbD.1.1, hbD.1.2, fun t ht => ?_, ?_⟩
     · by_contra hge
-      push_neg at hge
+      push Not at hge
       have htD : t ∈ D := ⟨⟨ht.1.le, le_trans ht.2.le hbD.1.2⟩, hge⟩
       have := csInf_le hDb htD
       linarith [ht.2]

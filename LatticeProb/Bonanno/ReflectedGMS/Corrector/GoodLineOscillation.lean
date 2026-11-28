@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GoodLineOscillation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GoodLineOscillation at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.LineVariation
 import Mathlib.Combinatorics.SimpleGraph.Paths
 
@@ -66,10 +66,10 @@ theorem edgeGradAbs_swap (G : ReflectedWalk.ConductanceGraph V) (f : V → ℝ) 
     edgeGradAbs G f p.swap = edgeGradAbs G f p := by
   by_cases hadj : G.Adj p.1 p.2
   · have hadj' : G.Adj p.swap.1 p.swap.2 := G.adj_symm hadj
-    rw [edgeGradAbs, edgeGradAbs, if_pos hadj, if_pos hadj']
+    rw [edgeGradAbs, edgeGradAbs, ite_eq_left hadj, ite_eq_left hadj']
     simp [abs_sub_comm]
   · have hadj' : ¬ G.Adj p.swap.1 p.swap.2 := fun h => hadj (G.adj_symm h)
-    rw [edgeGradAbs, edgeGradAbs, if_neg hadj, if_neg hadj']
+    rw [edgeGradAbs, edgeGradAbs, ite_eq_right hadj, ite_eq_right hadj']
 
 /-- The line edge term does not depend on the orientation of the pair; this is why the
 ordered-pair sum defining `horizontalLineVariation` counts each edge twice. -/
@@ -109,7 +109,7 @@ theorem two_mul_sum_darts_le_tsum_horizontalLineEdgeTerm (F : IndexedCells V) (f
     have h2 : Hits F (horizontal a b y) d.toProd.2 :=
       hhit _ (q.dart_snd_mem_support_of_mem_darts hd)
     simp only [hT, Function.comp_apply]
-    rw [horizontalLineEdgeTerm_apply, if_pos ⟨hadj, h1, h2⟩]
+    rw [horizontalLineEdgeTerm_apply, ite_eq_left ⟨hadj, h1, h2⟩]
   have hDsum : ∑ p ∈ D, T p
       = (q.darts.map fun d : F.graph.toSimpleGraph.Dart =>
           ENNReal.ofReal |f d.toProd.2 - f d.toProd.1|).sum := by
