@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianLawUniqueness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianLawUniqueness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianWeakMarkov
 import Mathlib.MeasureTheory.Constructions.Projective
 
@@ -47,7 +47,7 @@ private lemma measurableSpace_brownianPath_eq_comap {d : ℕ} :
   refine iSup_le fun t ↦ ?_
   have heval : Measurable[MeasurableSpace.comap raw inferInstance]
       (fun ω : BrownianPath d ↦ ω t) := by
-    letI : MeasurableSpace (BrownianPath d) := MeasurableSpace.comap raw inferInstance
+    let : MeasurableSpace (BrownianPath d) := MeasurableSpace.comap raw inferInstance
     have hcoords : Measurable (fun (ω : BrownianPath d) (i : Fin d) ↦ ω t i) :=
       (show Measurable (fun (b : Fin d → ℝ≥0 → ℝ) (i : Fin d) ↦ b i t) by
         fun_prop).comp (comap_measurable raw)
@@ -76,11 +76,11 @@ theorem standardBrownianLaw_unique {d : ℕ} {μ ν : Measure (BrownianPath d)}
 lemma standardBrownianLaw_shift {d : ℕ} {μ : Measure (BrownianPath d)}
     (hμ : IsStandardBrownianLaw μ) (t : ℝ≥0) :
     IsStandardBrownianLaw (μ.map (shiftedBrownianPath t)) := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   have hprob : IsProbabilityMeasure (μ.map (shiftedBrownianPath t)) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_shiftedBrownianPath t).aemeasurable).mpr
       inferInstance
-  letI := hprob
+  let := hprob
   refine ⟨hprob, fun i ↦ ?_, ?_⟩
   · refine { toIsPreBrownianReal := ?_, cont := ?_ }
     · constructor

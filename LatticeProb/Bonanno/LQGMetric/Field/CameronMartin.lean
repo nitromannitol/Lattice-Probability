@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.CameronMartin at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.CameronMartin at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.Green
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.CameronMartin
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -76,7 +76,7 @@ lemma measurable_pair0 : Measurable pair0 :=
 lemma pair0_addFun (g : DistC) (φ : TestC) (ψ : TestC0) :
     pair0 (addFun g (testCont φ)) ψ = pair0 g ψ + ∫ x, ψ.1 x * φ x := by
   simp only [pair0, addFun, ofCont]
-  rw [ContinuousLinearMap.add_apply,
+  rw [add_apply,
     Distribution.ofFun_apply ((testCont φ).continuous.locallyIntegrable.locallyIntegrableOn _)]
   rfl
 

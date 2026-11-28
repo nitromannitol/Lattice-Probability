@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.UniqueCellCovariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.UniqueCellCovariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedFiniteEnergyDensityMeasurable
 import Mathlib.Util.AssertNoSorry
@@ -113,7 +113,7 @@ theorem originConstant_eq_of_originUniqueCell {Φ : CellField} {e : Env} {n : �
   unfold originConstant
   rcases Nat.find_spec (exists_originCellSelector e) with hk | hk
   · have hkn := hn.2.2 _ hk.1 hk.2.1
-    rw [originCellValue, if_pos hk, hkn]
+    rw [originCellValue, ite_eq_left hk, hkn]
   · exact absurd ⟨n, hn⟩ hk
 
 /-! ### The renormalized field -/
@@ -129,7 +129,7 @@ noncomputable def renormalizedField (Φ : CellField) : CellField where
 theorem renormalizedField_at (Φ : CellField) (e : Env) (v : Vertex e.val) :
     (renormalizedField Φ).at e v = Φ.at e v - originConstant Φ e := by
   show (if (e.val.1 v.val).isSome then Φ.value e v.val - originConstant Φ e else 0) = _
-  rw [if_pos v.property]
+  rw [ite_eq_left v.property]
   rfl
 
 /-- Gradients are unchanged in every environment. -/

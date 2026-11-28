@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.ExistFTC at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.ExistFTC at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistDist
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
@@ -33,8 +33,8 @@ lemma integral_deriv_mul_sgnInd {f f' : ℝ → ℝ} (hd : ∀ t, HasDerivAt f (
       funext t
       rw [sgnInd_of_pos hb]
       by_cases ht : b ≤ t
-      · rw [if_pos ht, indicator_of_mem (show t ∈ Ici b from ht), mul_one]
-      · rw [if_neg ht, indicator_of_notMem (show t ∉ Ici b from ht), mul_zero]
+      · rw [ite_eq_left ht, indicator_of_mem (show t ∈ Ici b from ht), mul_one]
+      · rw [ite_eq_right ht, indicator_of_notMem (show t ∉ Ici b from ht), mul_zero]
     rw [e, integral_indicator measurableSet_Ici, integral_Ici_eq_integral_Ioi]
     have htend : Tendsto f atTop (𝓝 0) := by
       refine tendsto_const_nhds.congr' ?_
@@ -46,8 +46,8 @@ lemma integral_deriv_mul_sgnInd {f f' : ℝ → ℝ} (hd : ∀ t, HasDerivAt f (
       funext t
       rw [sgnInd_of_nonpos hb]
       by_cases ht : t < b
-      · rw [if_pos ht, indicator_of_mem (show t ∈ Iio b from ht)]; ring
-      · rw [if_neg ht, indicator_of_notMem (show t ∉ Iio b from ht)]; ring
+      · rw [ite_eq_left ht, indicator_of_mem (show t ∈ Iio b from ht)]; ring
+      · rw [ite_eq_right ht, indicator_of_notMem (show t ∉ Iio b from ht)]; ring
     rw [e, integral_neg, integral_indicator measurableSet_Iio, ← integral_Iic_eq_integral_Iio]
     have htend : Tendsto f atBot (𝓝 0) := by
       refine tendsto_const_nhds.congr' ?_

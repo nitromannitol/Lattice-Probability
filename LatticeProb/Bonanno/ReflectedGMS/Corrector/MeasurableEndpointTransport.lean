@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableEndpointTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MeasurableEndpointTransport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyRedistribution
 
 /-!
@@ -167,10 +167,10 @@ noncomputable def slotCellSet (o : Option CompactCell) : Set Plane :=
   if o.isSome then ((o.getD Spatial.referenceCell : CompactCell) : Set Plane) else ∅
 
 theorem slotCellSet_of_isSome {o : Option CompactCell} (h : o.isSome) :
-    slotCellSet o = ((o.getD Spatial.referenceCell : CompactCell) : Set Plane) := if_pos h
+    slotCellSet o = ((o.getD Spatial.referenceCell : CompactCell) : Set Plane) := ite_eq_left h
 
 theorem slotCellSet_of_not_isSome {o : Option CompactCell} (h : ¬ o.isSome) :
-    slotCellSet o = ∅ := if_neg h
+    slotCellSet o = ∅ := ite_eq_right h
 
 theorem option_get_eq_getD (o : Option CompactCell) (h : o.isSome) :
     o.get h = o.getD Spatial.referenceCell := by

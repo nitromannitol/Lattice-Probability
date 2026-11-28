@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianPathFreezing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianPathFreezing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitRestart
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteStopping
 
@@ -76,7 +76,7 @@ theorem isStoppingTime_of_frozen_events {d : ℕ}
       τ ω ≤ (t : ℝ≥0∞)) :
     IsStoppingTime (brownianNaturalFiltration d) τ := by
   intro t
-  letI : MeasurableSpace (BrownianPath d) := brownianNaturalFiltration d t
+  let : MeasurableSpace (BrownianPath d) := brownianNaturalFiltration d t
   have hm : MeasurableSet {ω | τ (frozenBrownianPath t ω) ≤ (t : ℝ≥0∞)} :=
     measurableSet_le (hτ.comp (measurable_frozenBrownianPath t)) measurable_const
   change MeasurableSet[brownianNaturalFiltration d t] {ω | τ ω ≤ (t : ℝ≥0∞)}
@@ -113,7 +113,7 @@ theorem measurable_frozenBrownianPath_stopping {d : ℕ}
     funext ω
     by_cases h : τ ω = ∞
     · simp [h]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       change ω (min s (τ ω).toNNReal) = ω (min s (τ ω).untopA)
       rw [← ENNReal.coe_toNNReal h]
       rfl

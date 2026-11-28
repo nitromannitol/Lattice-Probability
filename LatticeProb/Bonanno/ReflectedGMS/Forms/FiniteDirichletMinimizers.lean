@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteDirichletMinimizers at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteDirichletMinimizers at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VectorTraceMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.AnchoredEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Graph.Restriction
@@ -164,12 +164,12 @@ at `x`. -/
 theorem dirichletForm_vertexIndicator [Finite V] (f : V → ℝ) (x : V) :
     G.dirichletForm f (vertexIndicator x) = -∑' y, G.lapTerm f x y := by
   classical
-  haveI : Fintype V := Fintype.ofFinite V
+  have : Fintype V := Fintype.ofFinite V
   have hind : ∀ y : V, vertexIndicator x y = if y = x then (1 : ℝ) else 0 := by
     intro y
     by_cases h : y = x
-    · rw [if_pos h, h, vertexIndicator_self]
-    · rw [if_neg h, vertexIndicator_eq_zero h]
+    · rw [ite_eq_left h, h, vertexIndicator_self]
+    · rw [ite_eq_right h, vertexIndicator_eq_zero h]
   have key : ∀ p : V × V, G.gradProd f (vertexIndicator x) p =
       (if p.2 = x then G.c p.1 p.2 * (f p.2 - f p.1) else 0) -
         (if p.1 = x then G.c p.1 p.2 * (f p.2 - f p.1) else 0) := by

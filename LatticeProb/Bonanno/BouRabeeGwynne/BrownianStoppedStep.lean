@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppedStep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianStoppedStep at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianPredictableTaylor
 import LatticeProb.Bonanno.BouRabeeGwynne.HessianTaylorRemainder
 
@@ -37,7 +37,7 @@ theorem standardBrownianLaw_stopped_harmonic_step_bound {d : ℕ}
       |∫ ω, A.indicator (fun ω ↦ f (X ω + (ω (t + s) - ω t)) - f (X ω)) ω ∂μ| ≤
         ε * (d : ℝ) * (s : ℝ) + C * (s : ℝ) ^ 2 := by
   classical
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   obtain ⟨C, hC, hR⟩ := uniform_taylor_remainder_of_contDiff_compactSupport hf hsupp hε
   refine ⟨C * (3 * (d : ℝ) ^ 2), by positivity, fun t s X A hX hA hAX ↦ ?_⟩
   have hXall : Measurable X := hX.mono ((brownianNaturalFiltration d).le t) le_rfl

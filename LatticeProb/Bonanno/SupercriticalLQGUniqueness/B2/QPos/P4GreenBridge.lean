@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Green
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4CoarseCovariance
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree
@@ -101,8 +101,8 @@ theorem green_lap_eq (V : Finset (ℤ × ℤ)) {a b : ℤ × ℤ} (ha : a ∈ V)
   have hpt : pt V b a = if a = b then 1 else 0 := by
     unfold pt
     by_cases hab : a = b
-    · rw [if_pos ⟨hab, hb⟩, if_pos hab]
-    · rw [if_neg (fun h => hab h.1), if_neg hab]
+    · rw [ite_eq_left ⟨hab, hb⟩, ite_eq_left hab]
+    · rw [ite_eq_right (fun h => hab h.1), ite_eq_right hab]
   unfold avg at h2
   convert (show green V a b - (1 / 4 : ℝ) *
       ∑ c ∈ V, (if latticeAdjacent a c then green V c b else 0) = pt V b a by
@@ -137,17 +137,17 @@ theorem innerBlock_mul_green (n : ℕ) (S : Finset (DGFFSite n)) :
     have hiff : (i.1 = c.1) ↔ (i.1.1 = c.1.1) := Subtype.ext_iff
     by_cases h1 : i.1.1 = c.1.1
     · have h1' : i.1 = c.1 := hiff.mpr h1
-      rw [if_pos h1', if_pos h1]
+      rw [ite_eq_left h1', ite_eq_left h1]
       split_ifs <;> field_simp <;> ring
     · have h1' : ¬ i.1 = c.1 := fun h => h1 (hiff.mp h)
-      rw [if_neg h1', if_neg h1]
+      rw [ite_eq_right h1', ite_eq_right h1]
       split_ifs <;> field_simp <;> ring
   simp_rw [hrw]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
   rw [sum_inner_eq n S (fun c => if i.1.1 = c then green (innerSet n S) c j.1.1 else 0),
     sum_inner_eq n S (fun c => if latticeAdjacent i.1.1 c then
       green (innerSet n S) c j.1.1 else 0)]
-  rw [Finset.sum_ite_eq (innerSet n S) i.1.1, if_pos (mem_innerSet_of_mem i.2)]
+  rw [Finset.sum_ite_eq (innerSet n S) i.1.1, ite_eq_left (mem_innerSet_of_mem i.2)]
   rw [green_lap_eq _ (mem_innerSet_of_mem i.2) (mem_innerSet_of_mem j.2)]
   rw [Matrix.one_apply]
   have hiff : (i = j) ↔ (i.1.1 = j.1.1) := by
@@ -155,8 +155,8 @@ theorem innerBlock_mul_green (n : ℕ) (S : Finset (DGFFSite n)) :
     · rintro rfl; rfl
     · intro h; exact Subtype.ext (Subtype.ext h)
   by_cases h : i = j
-  · rw [if_pos h, if_pos (hiff.mp h)]
-  · rw [if_neg h, if_neg (fun h' => h (hiff.mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
 
 theorem innerBlock_inv_eq_green (n : ℕ) (S : Finset (DGFFSite n))
     (i j : {z : DGFFSite n // z ∈ S}) :
@@ -185,21 +185,21 @@ theorem precision_mul_green (n : ℕ) :
     have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
     have hiff : (a = c) ↔ (a.1 = c.1) := Subtype.ext_iff
     by_cases h1 : a.1 = c.1
-    · rw [if_pos (hiff.mpr h1), if_pos h1]
+    · rw [ite_eq_left (hiff.mpr h1), ite_eq_left h1]
       split_ifs <;> field_simp <;> ring
-    · rw [if_neg (fun h => h1 (hiff.mp h)), if_neg h1]
+    · rw [ite_eq_right (fun h => h1 (hiff.mp h)), ite_eq_right h1]
       split_ifs <;> field_simp <;> ring
   simp_rw [hrw]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
   rw [sum_site_eq n (fun c => if a.1 = c then green (interiorSites n) c b.1 else 0),
     sum_site_eq n (fun c => if latticeAdjacent a.1 c then
       green (interiorSites n) c b.1 else 0)]
-  rw [Finset.sum_ite_eq (interiorSites n) a.1, if_pos a.2]
+  rw [Finset.sum_ite_eq (interiorSites n) a.1, ite_eq_left a.2]
   rw [green_lap_eq _ a.2 b.2, Matrix.one_apply]
   have hiff : (a = b) ↔ (a.1 = b.1) := Subtype.ext_iff
   by_cases h : a = b
-  · rw [if_pos h, if_pos (hiff.mp h)]
-  · rw [if_neg h, if_neg (fun h' => h (hiff.mpr h'))]
+  · rw [ite_eq_left h, ite_eq_left (hiff.mp h)]
+  · rw [ite_eq_right h, ite_eq_right (fun h' => h (hiff.mpr h'))]
 
 theorem precision_inv_eq_green (n : ℕ) (a b : DGFFSite n) :
     (boxConductances n).precision⁻¹ a b =

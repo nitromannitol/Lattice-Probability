@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcB at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcB at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcA
 import LatticeProb.Bonanno.LQGMetric.Prob.Median
 
@@ -90,7 +90,7 @@ theorem dev_median_le : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSp
           push Not at hcon
           have h1 := hlip' _ hA x' hx'.1 hcon
           have h2 := hYF' ω hN hA
-          simp only [mem_setOf_eq] at hω
+          simp only [mem_ofPred_eq] at hω
           rw [h2] at hω
           have h3 := hx'.2
           have := le_abs_self (F' (G ω) - F' x')
@@ -104,19 +104,19 @@ theorem dev_median_le : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSp
     have : P.real {ω | G ω ∉ 𝒜} ≤ ε := hε
     linarith
   have hup := side Y F m hm1 (fun ω hN hA => by
-    simp only [Nb, mem_setOf_eq, not_not] at hN; exact hN hA) hlip
+    simp only [Nb, mem_ofPred_eq, not_not] at hN; exact hN hA) hlip
   have hlow := side (fun ω => -Y ω) (fun x => -F x) (-m) (by
       refine hm2.trans_eq ?_; congr 1; ext ω; simp)
     (fun ω hN hA => by
       have : Y ω = F (G ω) := by
-        simp only [Nb, mem_setOf_eq, not_not] at hN; exact hN hA
+        simp only [Nb, mem_ofPred_eq, not_not] at hN; exact hN hA
       simp [this])
     (fun x hx x' hx' hxx => by
       have := hlip x hx x' hx' hxx
       rw [show -F x - -F x' = -(F x - F x') by ring, abs_neg]; exact this)
   have hsub : {ω | τ < |Y ω - m|} ⊆ {ω | m + τ < Y ω} ∪ {ω | -m + τ < -Y ω} := by
     intro ω hω
-    simp only [mem_setOf_eq, mem_union] at hω ⊢
+    simp only [mem_ofPred_eq, mem_union] at hω ⊢
     rcases lt_abs.1 hω with h | h
     · left; linarith
     · right; linarith
@@ -143,9 +143,9 @@ theorem abs_integral_sub_median_le {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     have hS : 2⁻¹ ≤ P.real {ω | m ^ 2 ≤ Y ω ^ 2} := by
       rcases le_total 0 m with h | h
       · refine hm2.trans (measureReal_mono fun ω hω => ?_)
-        simp only [mem_setOf_eq] at hω ⊢; nlinarith
+        simp only [mem_ofPred_eq] at hω ⊢; nlinarith
       · refine hm1.trans (measureReal_mono fun ω hω => ?_)
-        simp only [mem_setOf_eq] at hω ⊢; nlinarith
+        simp only [mem_ofPred_eq] at hω ⊢; nlinarith
     have hmk := mul_meas_ge_le_integral_of_nonneg (Eventually.of_forall fun ω => sq_nonneg (Y ω))
       hY2 (m ^ 2)
     nlinarith [sq_nonneg m]
@@ -165,7 +165,7 @@ theorem abs_integral_sub_median_le {Ω : Type*} [MeasurableSpace Ω] {P : Measur
       linarith
     · rw [indicator_of_notMem hω]
       have : ω ∉ B := fun h => hω (subset_toMeasurable P B h)
-      simp only [B, mem_setOf_eq, not_lt] at this
+      simp only [B, mem_ofPred_eq, not_lt] at this
       linarith
   have hint : Integrable (fun ω => τ + Y ω ^ 2 / M + m ^ 2 / M + 2 * M * B'.indicator 1 ω) P :=
     (((integrable_const τ).add (hY2.div_const M)).add (integrable_const _)).add

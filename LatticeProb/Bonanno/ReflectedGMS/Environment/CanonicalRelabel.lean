@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Environment.CanonicalRelabel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Environment.CanonicalRelabel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CanonicalUniqueness
 import LatticeProb.Bonanno.ReflectedGMS.Environment.SingularWitnessFacts
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
@@ -272,7 +272,7 @@ theorem preimage_positiveSimilarity_horizontal (s : ℝ) (u : Plane) (hs : 0 < s
   ext z
   have hz0 : positiveSimilarity s u z 0 = s * (z 0 - u 0) := by simp [positiveSimilarity]
   have hz1 : positiveSimilarity s u z 1 = s * (z 1 - u 1) := by simp [positiveSimilarity]
-  simp only [Set.mem_preimage, horizontal, Set.mem_setOf_eq, hz0, hz1,
+  simp only [Set.mem_preimage, horizontal, Set.mem_ofPred_eq, hz0, hz1,
     le_positiveScale_iff hs, positiveScale_le_iff hs, positiveScale_eq_iff hs]
 
 theorem preimage_positiveSimilarity_vertical (s : ℝ) (u : Plane) (hs : 0 < s) (x a b : ℝ) :
@@ -281,7 +281,7 @@ theorem preimage_positiveSimilarity_vertical (s : ℝ) (u : Plane) (hs : 0 < s) 
   ext z
   have hz0 : positiveSimilarity s u z 0 = s * (z 0 - u 0) := by simp [positiveSimilarity]
   have hz1 : positiveSimilarity s u z 1 = s * (z 1 - u 1) := by simp [positiveSimilarity]
-  simp only [Set.mem_preimage, vertical, Set.mem_setOf_eq, hz0, hz1,
+  simp only [Set.mem_preimage, vertical, Set.mem_ofPred_eq, hz0, hz1,
     le_positiveScale_iff hs, positiveScale_le_iff hs, positiveScale_eq_iff hs]
 
 theorem hits_transformIndexedCells {V : Type*} (s : ℝ) (u : Plane) (hs : 0 < s)
@@ -402,7 +402,7 @@ noncomputable def canonicalVertex (F : IndexedCells V) (hG : Geometry F) (n : �
 
 theorem canonicalVertex_canonicalLabel (F : IndexedCells V) (hG : Geometry F) (v : V) :
     canonicalVertex F hG (canonicalLabel F hG v) = v := by
-  haveI := hG.nonempty_vertex
+  have := hG.nonempty_vertex
   exact Function.leftInverse_invFun (canonicalLabel_injective F hG) v
 
 /-- Transformed cells placed at their own canonical labels; other slots absent. -/
@@ -445,13 +445,13 @@ theorem canonicalConductance_eq_zero_left (F : IndexedCells V) (hG : Geometry F)
     (hn : ¬ canonicalLabel F hG (canonicalVertex F hG n) = n) (m : ℕ) :
     canonicalConductance F hG n m = 0 := by
   unfold canonicalConductance
-  rw [if_neg (fun h => hn h.1)]
+  rw [ite_eq_right (fun h => hn h.1)]
 
 theorem canonicalConductance_eq_zero_right (F : IndexedCells V) (hG : Geometry F) (n : ℕ)
     {m : ℕ} (hm : ¬ canonicalLabel F hG (canonicalVertex F hG m) = m) :
     canonicalConductance F hG n m = 0 := by
   unfold canonicalConductance
-  rw [if_neg (fun h => hm h.2)]
+  rw [ite_eq_right (fun h => hm h.2)]
 
 theorem not_canonicalLabel_of_canonicalSlots_none (F : IndexedCells V) (hG : Geometry F)
     {n : ℕ} (h : canonicalSlots F hG n = none) :
@@ -507,7 +507,7 @@ theorem admissible_canonicalCode (F : IndexedCells V) (hG : Geometry F) :
       intro hzero
       apply hval
       unfold canonicalConductance
-      rw [if_pos ⟨hn, hcond⟩]
+      rw [ite_eq_left ⟨hn, hcond⟩]
       exact hzero
     · have hzero : ∀ m : ℕ, canonicalConductance F hG n m = 0 :=
         fun m => canonicalConductance_eq_zero_left F hG hn m

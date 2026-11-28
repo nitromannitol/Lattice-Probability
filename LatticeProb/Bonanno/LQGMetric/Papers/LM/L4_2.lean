@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L4_2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L4_2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_6Main
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulus
 
@@ -132,7 +132,7 @@ theorem lmLem4_2_of_tail {p : ℝ} (H : LMLem4_1Tail p) : LMLem4_2 p := by
         refine mem_cthickening_of_dist_le _ z 1 K hz ?_
         rw [dist_eq_norm, ← norm_neg, neg_sub]; linarith
       refine mem_biUnion (x := m) (Finset.mem_coe.2 (Finset.mem_product.2 ⟨hre2, him2⟩)) ?_
-      simp only [hF, if_pos hK'm, mem_ofPred_eq]
+      simp only [hF, ite_eq_left hK'm, mem_ofPred_eq]
       intro j hj hgood
       have hj1 := (Finset.mem_Icc.1 hj).1
       have hjM := (Finset.mem_Icc.1 hj).2

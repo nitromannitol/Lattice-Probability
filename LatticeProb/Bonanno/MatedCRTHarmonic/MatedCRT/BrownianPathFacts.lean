@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianPathFacts at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.MatedCRT.BrownianPathFacts at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianLaw
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.TailTrivial
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.OccupationHit2
@@ -132,7 +132,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
   let A := unboundedBelowInt B
   have hAmeas : MeasurableSet A := by
     unfold A unboundedBelowInt
-    simp only [Set.setOf_forall, Set.setOf_exists, Set.setOf_and]
+    simp only [Set.ofPred_forall, Set.ofPred_exists, Set.ofPred_and]
     measurability
   have hAtail : MeasurableSet[QuantumZipper.TailTrivial.tailFar B] A := by
     apply (MeasurableSpace.measurableSet_iInf).2
@@ -147,7 +147,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
     have hEq : A = {ω | ∀ m : ℕ, ∀ k : ℕ, ∃ n : ℕ,
         max k ⌈(s : ℝ)⌉₊ ≤ n ∧ B n ω < -(m : ℝ)} := by
       ext ω
-      simp only [A, unboundedBelowInt, Set.mem_setOf_eq]
+      simp only [A, unboundedBelowInt, Set.mem_ofPred_eq]
       constructor
       · intro h m k
         obtain ⟨n, hn, hv⟩ := h m (max k ⌈(s : ℝ)⌉₊)
@@ -156,7 +156,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
         obtain ⟨n, hn, hv⟩ := h m k
         exact ⟨n, (le_trans (le_max_left _ _) hn), hv⟩
     rw [hEq]
-    simp only [Set.setOf_forall, Set.setOf_exists, Set.setOf_and]
+    simp only [Set.ofPred_forall, Set.ofPred_exists, Set.ofPred_and]
     refine MeasurableSet.iInter fun m => MeasurableSet.iInter fun k =>
       MeasurableSet.iUnion fun n => ?_
     by_cases hn : max k ⌈(s : ℝ)⌉₊ ≤ n
@@ -169,9 +169,9 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
         change MeasurableSet[MeasurableSpace.comap F inferInstance]
           ((fun ω => B n ω) ⁻¹' Iio (-(m : ℝ)))
         exact measurableSet_preimage (hcoord n hsn) measurableSet_Iio
-      simpa [hn, Set.setOf_and] using hmeas
-    · simp [hn, Set.setOf_and]
-  letI : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+      simpa [hn, Set.ofPred_and] using hmeas
+    · simp [hn, Set.ofPred_and]
+  let : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   let c : ℝ≥0∞ := gaussianReal 0 1 (Iio (-1 : ℝ))
   have htriv := QuantumZipper.TailTrivial.isTrivialSigma_tailFar hB hBm
   have hzeroone := htriv A hAtail
@@ -210,7 +210,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
               rw [(hB.hasLaw_eval (n : ℝ≥0)).map_eq]
     have hsub : {ω | B n ω < -(m : ℝ)} ⊆ T m k := by
       intro ω hw
-      simp only [T, Set.mem_iUnion, Set.mem_setOf_eq]
+      simp only [T, Set.mem_iUnion, Set.mem_ofPred_eq]
       exact ⟨n, hkn, hw⟩
     exact hprob.trans (measure_mono hsub)
   have hTanti (m : ℕ) : Antitone (T m) := by
@@ -231,7 +231,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
     simp only [U, Set.mem_iInter] at hω ⊢
     intro k
     have hk := hω k
-    simp only [T, Set.mem_iUnion, Set.mem_setOf_eq] at hk ⊢
+    simp only [T, Set.mem_iUnion, Set.mem_ofPred_eq] at hk ⊢
     rcases hk with ⟨n, hn⟩
     have hcast : (m₁ : ℝ) ≤ m₂ := by exact_mod_cast hle
     exact ⟨n, hn.1, by linarith⟩

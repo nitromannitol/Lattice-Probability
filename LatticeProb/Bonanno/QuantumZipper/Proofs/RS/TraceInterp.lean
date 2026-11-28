@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.TraceInterp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.RS.TraceInterp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.KoebeLoewnerTime
 
 /-!
@@ -49,7 +49,7 @@ theorem exists_dyadic_level {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) :
   rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
   · rw [h0]; norm_num; exact hy1
   · have hnot := Nat.find_min hex (show Nat.find hex - 1 < Nat.find hex by omega)
-    push_neg at hnot
+    push Not at hnot
     rw [show Nat.find hex - 1 + 1 = Nat.find hex by omega] at hnot
     have e : ∀ m : ℕ, ((2 : ℝ) ^ m)⁻¹ = 2 * ((2 : ℝ) ^ (m + 1))⁻¹ := fun m => by
       rw [pow_succ]; field_simp

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.LocNest at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.LocNest at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocEquiv
 
 /-!
@@ -122,7 +122,7 @@ theorem nestStep_le_chainStep (D : ContMetric) (hD : D.IsLength) (hW : W₁ ⊆ 
       refine (Metric.infEDist_le_edist_of_mem ?_).trans (edist_le_internalEDist _ _ _)
       exact D.mem_compl_image_pt.2 (nestT_subset W₁ W₂ hz).2
     unfold nestStep
-    rw [if_pos (show D.internal W₂ x y < _ from he ▸ h.trans_le hbd), he]
+    rw [ite_eq_left (show D.internal W₂ x y < _ from he ▸ h.trans_le hbd), he]
   · exact le_top
 
 /-- an admissible `ρ`-step bounds `D(x, y; W₁)` -/

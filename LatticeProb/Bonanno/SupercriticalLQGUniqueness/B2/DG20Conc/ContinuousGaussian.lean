@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.ContinuousGaussian at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.ContinuousGaussian at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L23CondField
 
  
@@ -68,7 +68,7 @@ theorem continuous_gaussian_log_cross_variance_le {ξ s : ℝ} (hs : 0 ≤ s)
     MemLp (fun ω => L23.logLen ξ (fun x => V x + Y x ω)) 2 P ∧
       Var[fun ω => L23.logLen ξ (fun x => V x + Y x ω); P] ≤ ξ ^ 2 * s := by
   have : IsProbabilityMeasure P := (hY.hasGaussianLaw (L23.grid 0)).isProbabilityMeasure
-  letI : IsProbabilityMeasure P := this
+  let : IsProbabilityMeasure P := this
   have hm : ∀ k, Measurable fun ω =>
       L23.discLogLen ξ k (fun c => V c + Y c ω) := by
     intro k

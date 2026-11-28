@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.GMSTopologyTriangle at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.GMSTopologyTriangle at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.CoordsMeasurable
 import Mathlib.Util.AssertNoSorry
 
@@ -97,13 +97,13 @@ theorem capped_eq_of_cutRestrict_eq {H : CellConfig} {n : ℕ} {W W' : Set Plane
   unfold cutRestrict at h
   unfold CellConfigOps.capped
   by_cases h₁ : (H.restrict W).encard ≤ n <;> by_cases h₂ : (H.restrict W').encard ≤ n
-  · rw [if_pos h₁, if_pos h₂] at h
-    rw [if_pos h₁, if_pos h₂, restrictConfig_congr (WithTop.coe_injective h)]
-  · rw [if_pos h₁, if_neg h₂] at h
+  · rw [ite_eq_left h₁, ite_eq_left h₂] at h
+    rw [ite_eq_left h₁, ite_eq_left h₂, restrictConfig_congr (WithTop.coe_injective h)]
+  · rw [ite_eq_left h₁, ite_eq_right h₂] at h
     exact absurd h WithTop.coe_ne_top
-  · rw [if_neg h₁, if_pos h₂] at h
+  · rw [ite_eq_right h₁, ite_eq_left h₂] at h
     exact absurd h.symm WithTop.coe_ne_top
-  · rw [if_neg h₁, if_neg h₂]
+  · rw [ite_eq_right h₁, ite_eq_right h₂]
 
 theorem monotone_cutRestrict (H : CellConfig) (n : ℕ) (q : RatTuple) :
     Monotone fun r => cutRestrict H n (window q r) := by
@@ -112,12 +112,12 @@ theorem monotone_cutRestrict (H : CellConfig) (n : ℕ) (q : RatTuple) :
   simp only [cutRestrict]
   by_cases h₁ : (H.restrict (window q r)).encard ≤ n <;>
     by_cases h₂ : (H.restrict (window q r')).encard ≤ n
-  · rw [if_pos h₁, if_pos h₂]
+  · rw [ite_eq_left h₁, ite_eq_left h₂]
     exact WithTop.coe_le_coe.2 hsub
-  · rw [if_pos h₁, if_neg h₂]
+  · rw [ite_eq_left h₁, ite_eq_right h₂]
     exact le_top
   · exact absurd ((encard_le_encard hsub).trans h₂) h₁
-  · rw [if_neg h₁, if_neg h₂]
+  · rw [ite_eq_right h₁, ite_eq_right h₂]
 
 theorem countable_range_cutRestrict (H : CellConfig) (n : ℕ) (q : RatTuple) :
     (range fun r => cutRestrict H n (window q r)).Countable := by
@@ -133,9 +133,9 @@ theorem countable_range_cutRestrict (H : CellConfig) (n : ℕ) (q : RatTuple) :
   rintro _ ⟨r, rfl⟩
   simp only [cutRestrict]
   by_cases h : (H.restrict (window q r)).encard ≤ n
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact mem_insert_of_mem _ ⟨_, ⟨r, rfl, finite_of_encard_le_coe h, h⟩, rfl⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact mem_insert _ _
 
 /-- **Measurability of the integrand of `d_sing`** in the radius, for arbitrary configurations

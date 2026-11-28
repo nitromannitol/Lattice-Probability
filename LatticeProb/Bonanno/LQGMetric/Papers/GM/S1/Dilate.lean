@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S1.Dilate at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S1.Dilate at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.StrongWeak
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
 import Mathlib.MeasureTheory.Measure.DiracProba
@@ -59,12 +59,12 @@ lemma affineComp_ofCont {r : ℝ} (hr : 0 < r) (z : ℂ) (f : C(ℂ, ℝ)) :
 lemma affineComp_add (r : ℝ) (z : ℂ) (g k : DistC) :
     affineComp r z (g + k) = affineComp r z g + affineComp r z k := by
   refine DFunLike.ext _ _ fun φ => ?_
-  simp only [GFFInv.affineComp_apply, ContinuousLinearMap.add_apply, mul_add]
+  simp only [GFFInv.affineComp_apply, add_apply, mul_add]
 
 lemma affineComp_sub (r : ℝ) (z : ℂ) (g k : DistC) :
     affineComp r z (g - k) = affineComp r z g - affineComp r z k := by
   refine DFunLike.ext _ _ fun φ => ?_
-  simp only [GFFInv.affineComp_apply, ContinuousLinearMap.sub_apply, mul_sub]
+  simp only [GFFInv.affineComp_apply, sub_apply, mul_sub]
 
 lemma affineComp_addFun {r : ℝ} (hr : 0 < r) (z : ℂ) (g : DistC) (f : C(ℂ, ℝ)) :
     affineComp r z (addFun g f) = addFun (affineComp r z g) (f.comp (affinePt r z)) := by

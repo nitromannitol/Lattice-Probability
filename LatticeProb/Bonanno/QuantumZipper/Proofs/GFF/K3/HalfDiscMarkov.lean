@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.HalfDiscPoisson
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
@@ -741,11 +741,11 @@ theorem measurable_kolY [MeasurableSpace Ω] {Z : ℂ → Ω → ℝ} (hZ : ∀ 
   rw [tendsto_pi_nhds]; intro ω
   by_cases hG : kGood Z ω
   · simp only [Set.indicator_of_mem (show ω ∈ {ω | kGood Z ω} from hG)]
-    rw [kolY, if_pos hG]
+    rw [kolY, ite_eq_left hG]
     obtain ⟨N, hN⟩ := hG R
     exact CircleCont.tendsto_of_good (f := fun z => Z z ω) hR hN
   · simp only [Set.indicator_of_notMem (show ω ∉ {ω | kGood Z ω} from hG)]
-    rw [kolY, if_neg hG]
+    rw [kolY, ite_eq_right hG]
     exact tendsto_const_nhds
 
 theorem kolY_spec [MeasurableSpace Ω] {P : Measure Ω} {Z : ℂ → Ω → ℝ}
@@ -753,11 +753,11 @@ theorem kolY_spec [MeasurableSpace Ω] {P : Measure Ω} {Z : ℂ → Ω → ℝ}
     (∀ ω, ContinuousOn (fun z => kolY Z z ω) Hbar) ∧ (∀ z ∈ Hbar, kolY Z z =ᵐ[P] Z z) := by
   refine ⟨fun ω => ?_, fun z hz => ?_⟩
   · by_cases h : kGood Z ω
-    · simp only [kolY, if_pos h]; exact CircleCont.continuousOn_of_good h
-    · simp only [kolY, if_neg h]; exact continuousOn_const
+    · simp only [kolY, ite_eq_left h]; exact CircleCont.continuousOn_of_good h
+    · simp only [kolY, ite_eq_right h]; exact continuousOn_const
   · filter_upwards [CircleCont.ae_good hZ hK hmom, CircleCont.ae_tendsto_at hZ hK hmom hz]
       with ω hG ht
-    rw [kolY, if_pos (show kGood Z ω from hG)]
+    rw [kolY, ite_eq_left (show kGood Z ω from hG)]
     exact ht.limUnder_eq
 
 end Kolmogorov

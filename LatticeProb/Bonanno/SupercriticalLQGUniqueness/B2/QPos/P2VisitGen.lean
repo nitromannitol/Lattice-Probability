@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2VisitGen at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2VisitGen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2LocalTime
 
@@ -145,7 +145,7 @@ theorem hasSum_soupMass_pow_visit (hK : G.precision.PosDef) {t : ℝ} (ht : 0 �
     rw [G.precision_mulVec_rankOne hK x β w]
     by_cases hw : w = x
     · subst hw
-      simp only [if_true, mul_one]
+      simp only [ite_true, mul_one]
       have : G.totalRate w * (1 / r - 1) = α := by
         rw [hαdef]; field_simp
       rw [this]

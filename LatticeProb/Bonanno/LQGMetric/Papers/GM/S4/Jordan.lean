@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Jordan at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Jordan at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.JordanPunct
 
 /-!
@@ -106,7 +106,7 @@ theorem jo_near (hs : 0 < s) :
 theorem jo_omega_eq (hs : 0 < s) :
     jordanOmega D z s = (fun x => (x - z)⁻¹) '' (filledBall D z s)ᶜ ∪ {0} := by
   ext w
-  simp only [jordanOmega, mem_union, mem_setOf_eq, mem_image, mem_compl_iff]
+  simp only [jordanOmega, mem_union, mem_ofPred_eq, mem_image, mem_compl_iff]
   constructor
   · rintro (h | h)
     · exact Or.inl ⟨z + w⁻¹, h, jo_inv_right⟩
@@ -122,7 +122,7 @@ theorem jo_isOpen_omega (hs : 0 < s) (hbd : Bornology.IsBounded (ballM D z s)) :
   obtain ⟨δ, hδ, hfar⟩ := jo_far (D := D) (z := z) (s := s) hbd
   have he : jordanOmega D z s = ({0}ᶜ ∩ (fun w => z + w⁻¹) ⁻¹' (filledBall D z s)ᶜ) ∪ ball 0 δ := by
     ext w
-    simp only [jordanOmega, mem_union, mem_setOf_eq, mem_inter_iff, mem_compl_iff,
+    simp only [jordanOmega, mem_union, mem_ofPred_eq, mem_inter_iff, mem_compl_iff,
       mem_singleton_iff, mem_preimage, mem_ball_zero_iff]
     constructor
     · rintro (h | h)
@@ -182,8 +182,8 @@ theorem jo_isPreconnected_omega (hs : 0 < s) (hbd : Bornology.IsBounded (ballM D
 theorem jo_compl_omega (hs : 0 < s) :
     (jordanOmega D z s)ᶜ = (fun x => (x - z)⁻¹) '' (filledBall D z s \ {z}) := by
   ext w
-  simp only [jordanOmega, mem_compl_iff, mem_union, mem_setOf_eq, mem_singleton_iff, not_or,
-    not_not, mem_image, mem_diff]
+  simp only [jordanOmega, mem_compl_iff, mem_union, mem_ofPred_eq, mem_singleton_iff, not_or,
+    not_not, mem_image, Set.mem_sdiff]
   constructor
   · rintro ⟨hK, hw0⟩
     refine ⟨z + w⁻¹, ⟨hK, fun e => hw0 ?_⟩, jo_inv_right⟩
@@ -309,7 +309,7 @@ theorem jo_ulc (hs : 0 < s) (hbd : Bornology.IsBounded (ballM D z s))
   have h4 : 0 ≤ dist (u - z)⁻¹ (v - z)⁻¹ := dist_nonneg
   have hr2 : 0 < r ^ 2 := by positivity
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 /-- **J1c transported**: `ι(Γ) ∖ {q}` is preconnected. -/
@@ -332,7 +332,7 @@ theorem jo_cut (hs : 0 < s) (hL : D.IsLength) (hbd : Bornology.IsBounded (ballM 
       exact (jo_inv_left fun e : x = z => hzΓ (e ▸ hx)).symm
   rw [he]
   exact (jb_isPreconnected_frontier_diff hs hL hbd _).image _
-    ((jo_continuousOn_iota _ hzΓ).mono diff_subset)
+    ((jo_continuousOn_iota _ hzΓ).mono sdiff_subset)
 
 /-- **J1 = GM.S-Jordan** (GPS arXiv:2010.07889 Lemma 2.4 for filled balls; MS Prop 2.1):
 for a continuous length metric `D` with bounded balls around `z` and `s > 0`, if

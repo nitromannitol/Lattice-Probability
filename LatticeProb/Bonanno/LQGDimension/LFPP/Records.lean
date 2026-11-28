@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.Records at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.Records at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordsAux4
 
 /-!
@@ -315,7 +315,7 @@ theorem recordAssignment : Blueprint.Draft.RecordAssignment := by
     if h : j < v.length then ⟨recOf n δ T γ (v.take j) (v.take (j + 1)), hmem j h⟩
     else ⟨recOf n δ T γ (v.take 0) (v.take 1), hmem 0 hlen⟩
   have hr : ∀ j (h : j < v.length),
-      r j = ⟨recOf n δ T γ (v.take j) (v.take (j + 1)), hmem j h⟩ := fun j h => dif_pos h
+      r j = ⟨recOf n δ T γ (v.take j) (v.take (j + 1)), hmem j h⟩ := fun j h => dite_eq_left h
   refine ⟨r, cf, ⟨?_, ?_⟩, ?_⟩
   · intro _
     rw [hr 0 hlen]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.BubbleTransfer at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.BubbleTransfer at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.BubbleCutoff
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.BubbleHardy
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.DualNorm
@@ -198,7 +198,7 @@ lemma bubbleTransfer_integral_abs_sq_le {f : ℂ → ℝ} (hcont : Continuous f)
     (hC : ∀ x, ‖f x‖ ≤ C) {p : ℂ} {R : ℝ} (hR : 0 < R) :
     (∫ x in Metric.ball p R, |f x|) ^ 2 ≤
       (R ^ 2 * Real.pi) * ∫ x in Metric.ball p R, f x ^ 2 := by
-  haveI : IsFiniteMeasure (volume.restrict (Metric.ball p R)) :=
+  have : IsFiniteMeasure (volume.restrict (Metric.ball p R)) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact bubbleTransfer_volume_ball_lt_top p R⟩
   have hvol : (volume (Metric.ball p R)).toReal = R ^ 2 * Real.pi := by
     rw [Complex.volume_ball, ENNReal.toReal_mul, ENNReal.toReal_pow,

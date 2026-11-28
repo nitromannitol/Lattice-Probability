@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4ScaleVariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4ScaleVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4HarmonicCov
 
  
@@ -206,7 +206,7 @@ theorem sum_pow_dist_le (W : Finset ℕ) (j : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr
         rw [Finset.mem_filter] at hk
         rw [show j - k = 0 by omega, add_zero]
       · intro a ha b hb hab
-        rw [Finset.coe_filter, Set.mem_setOf_eq] at ha hb
+        rw [Finset.coe_filter, Set.mem_ofPred_eq] at ha hb
         simp only at hab
         omega
     rw [e]
@@ -220,7 +220,7 @@ theorem sum_pow_dist_le (W : Finset ℕ) (j : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr
         rw [Finset.mem_filter] at hk
         rw [show k - j = 0 by omega, zero_add]
       · intro a ha b hb hab
-        rw [Finset.coe_filter, Set.mem_setOf_eq] at ha hb
+        rw [Finset.coe_filter, Set.mem_ofPred_eq] at ha hb
         simp only at hab
         omega
     rw [e]

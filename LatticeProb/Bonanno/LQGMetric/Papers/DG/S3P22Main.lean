@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P22Main at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P22Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P22Det
 
 set_option autoImplicit false
@@ -141,14 +141,14 @@ theorem p322_good (H : DGP322Hyp μ ε U S T a A L ξ Mx φ) {m : ℕ} {q c : �
       · by_cases hj0 : j = 0
         · subst hj0; simpa [v] using hx
         · have hb := (hch (l - 1 + j) (by omega)).2.1
-          simp only [v, hj0, if_false, show j ≠ l' - l + 1 by omega]
+          simp only [v, hj0, ite_false, show j ≠ l' - l + 1 by omega]
           exact hb
       · by_cases hjl : j + 1 = l' - l + 1
-        · simp only [v, hjl, show l' - l + 1 ≠ 0 by omega, if_false, if_true]
+        · simp only [v, hjl, show l' - l + 1 ≠ 0 by omega, ite_false, ite_true]
           have : l - 1 + j = l' - 1 := by omega
           rw [this]; exact hyball
         · have hb := (hch (l - 1 + j) (by omega)).2.2
-          simp only [v, show j + 1 ≠ 0 by omega, hjl, if_false]
+          simp only [v, show j + 1 ≠ 0 by omega, hjl, ite_false]
           rwa [show l - 1 + (j + 1) = l - 1 + j + 1 by omega]
     set Kc : ℝ := ((l' - l + 1 : ℕ) : ℝ) / L with hKc
     have hK0 : ∀ v ∈ T i, Real.exp (ξ * φ v) ≤ Kc := by
@@ -171,14 +171,14 @@ theorem p322_good (H : DGP322Hyp μ ε U S T a A L ξ Mx φ) {m : ℕ} {q c : �
     · intro j hj s hs
       rcases j with _ | j
       · have hseg := segAff_mem_segment (fun j => if j = 0 then x else V (j - 1)) 0 hs
-        simp only [if_true, show (0 + 1 = 0) = False by simp, if_false, Nat.add_sub_cancel,
+        simp only [ite_true, show (0 + 1 = 0) = False by simp, ite_false, Nat.add_sub_cancel,
           hV0] at hseg ⊢
         exact hK0 _ ((H.conv i).segment_subset hxT hyT hseg)
       · have := hVK j (by omega) s hs
         simpa [segAff] using this
     · rw [Finset.sum_range_succ']
       simp only [show ∀ j : ℕ, (j + 1 + 1 = 0) = False from fun j => by simp,
-        show ∀ j : ℕ, (j + 1 = 0) = False from fun j => by simp, if_false, if_true,
+        show ∀ j : ℕ, (j + 1 = 0) = False from fun j => by simp, ite_false, ite_true,
         Nat.add_sub_cancel, show (0 + 1 = 0) = False by simp, hV0]
       have hcast : ((l' - l + 1 : ℕ) : ℝ) = (l' : ℝ) - l + 1 := by
         rw [Nat.cast_add, Nat.cast_sub hl'.1, Nat.cast_one]
@@ -208,11 +208,11 @@ theorem p322_good (H : DGP322Hyp μ ε U S T a A L ξ Mx φ) {m : ℕ} {q c : �
       have hj0 : j = 0 := by omega
       subst hj0
       have hseg := segAff_mem_segment (fun j => if j = 0 then x else q m) 0 hs
-      simp only [if_true, show (0 + 1 = 0) = False by simp, if_false] at hseg ⊢
+      simp only [ite_true, show (0 + 1 = 0) = False by simp, ite_false] at hseg ⊢
       have hv := H.max i _ ((H.conv i).segment_subset hxT hwT hseg)
       exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hv H.xi_nonneg)
-    · simp only [Finset.range_one, Finset.sum_singleton, if_true,
-        show (0 + 1 = 0) = False by simp, if_false]
+    · simp only [Finset.range_one, Finset.sum_singleton, ite_true,
+        show (0 + 1 = 0) = False by simp, ite_false]
       have hxy : ‖q m - x‖ ≤ A := H.diam i _ hwT _ hxT
       have h2 : 0 ≤ A * (2 * ((m : ℝ) + 1 - l) / L) := by
         apply mul_nonneg hA; apply div_nonneg _ hLpos.le; linarith

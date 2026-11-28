@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockContinuity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClockContinuity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockLocalFiniteness
 
 /-!
@@ -223,7 +223,7 @@ theorem ae_areaClockPathDensity_ne_zero (F : IndexedCells V) (hF : Geometry F)
   rw [ae_restrict_iff' measurableSet_Ioc, ae_iff]
   refine measure_mono_null ?_ hnull
   intro r hr
-  simp only [Set.mem_setOf_eq, Classical.not_imp, not_not] at hr
+  simp only [Set.mem_ofPred_eq, Classical.not_imp, not_not] at hr
   obtain ⟨hrI, hr0⟩ := hr
   refine ⟨⟨s.coe_nonneg.trans hrI.1.le, hrI.2⟩, ?_⟩
   by_contra hx

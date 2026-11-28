@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7SupBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P7SupBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Compare2D
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldMax
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenObs
@@ -32,14 +32,14 @@ lemma cKer_pos : 0 < cKer := by
 lemma tail_of_norm_le (hW : IsWhiteNoise P W) (f : WNSpace) {C : ℝ} (hC : 0 < C)
     (hf : ‖f‖ ^ 2 ≤ C) {y : ℝ} (hy : 0 < y) :
     P {ω | y ≤ |W f ω|} ≤ ENNReal.ofReal (2 * Real.exp (-y ^ 2 / (2 * C))) := by
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   by_cases h0 : ‖f‖ = 0
   · have hz : f = 0 := norm_eq_zero.mp h0
     have hae := hW.ae_eq_zero_of_norm_eq_zero (fun _ : Unit => f) (fun _ => 1) (by simp [hz])
     have hnull : P {ω | y ≤ |W f ω|} = 0 := by
       refine measure_mono_null ?_ (ae_iff.mp hae)
       intro ω hω
-      simp only [Set.mem_setOf_eq, Fintype.univ_unit, Finset.sum_singleton, one_mul,
+      simp only [Set.mem_ofPred_eq, Fintype.univ_unit, Finset.sum_singleton, one_mul,
         Pi.zero_apply] at hω ⊢
       intro h; rw [h, abs_zero] at hω; linarith
     rw [hnull]; exact zero_le
@@ -79,7 +79,7 @@ lemma site_tail (hW : IsWhiteNoise P W) {n : ℕ} (hn : 4 ≤ n) (v : DGFFSite n
             W (![fKerL2 n v - Real.sqrt π • k, fKerL2 n v, k] i) ω) = 0}) := by
     intro ω hω
     by_contra hnot
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not, not_le] at hnot hω
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not, not_le] at hnot hω
     obtain ⟨h1, h2, h3⟩ := hnot
     simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at h3
@@ -185,7 +185,7 @@ theorem tendsto_dgff_phi_sup (hW : IsWhiteNoise P W) {δ : ℝ} (hδ : 0 < δ) :
       · refine (measure_mono fun ω hω => hω.2.2).trans (site_tail hW hn v hv.1 hv.2 hy)
       · have : {ω | |(v.1.1 : ℝ)| ≤ 4 / 5 * Nn n ∧ |(v.1.2 : ℝ)| ≤ 4 / 5 * Nn n ∧
             δ * n < |W (fKerL2 n v) ω - phiMN W P 0 n (siteZ n v) ω|} = ∅ := by
-          ext ω; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          ext ω; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           intro h; exact hv ⟨h.1, h.2.1⟩
         rw [this, measure_empty]; exact zero_le
     calc _ ≤ P (⋃ v : DGFFSite n, {ω | |(v.1.1 : ℝ)| ≤ 4 / 5 * Nn n ∧

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.KolmN at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Probability.KolmN at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegKolm
 
 /-!
@@ -169,15 +169,15 @@ theorem exists_continuous_modification_N' (hθ0 : 0 < θ) (hθ1 : θ < 1)
     limUnder atTop (fun n => Z (rndD n q) ω) else 0, ?_, ?_, ?_⟩
   · intro ω
     by_cases h : ∀ R : ℕ, ∃ N, ∀ j ≥ N, GoodG θ (fun q => Z q ω) R j
-    · simp only [if_pos h]; exact continuous_of_good_G hθ0 hθ1 h
-    · simp only [if_neg h]; exact continuous_const
+    · simp only [ite_eq_left h]; exact continuous_of_good_G hθ0 hθ1 h
+    · simp only [ite_eq_right h]; exact continuous_const
   · intro q
     filter_upwards [ae_good_N hθ0 hZ ha hρ hmom,
       ae_tendsto_at_N hθ0 hθ1 hZ ha hr1 hmom q] with ω hG ht
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     exact ht.limUnder_eq
   · filter_upwards [ae_good_N hθ0 hZ ha hρ hmom] with ω hG q
-    simp only [if_pos hG]
+    simp only [ite_eq_left hG]
     obtain ⟨R, hR⟩ := exists_nat_ge ‖q‖
     obtain ⟨N, hN⟩ := hG R
     exact tendsto_of_good_G hθ0 hθ1 (mem_boxD_of_norm hR) hN

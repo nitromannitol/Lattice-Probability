@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegPush at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegPush at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegSwap
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegLog
@@ -224,7 +224,7 @@ theorem LogBounded.integrable_bind {G : ℂ → ℝ} (hG : LogBounded G) (w : �
       have huR : ‖u‖ ≤ R := by linarith
       have h1 := hA u huH huR
       have h2 := abs_log_im_le huH huR
-      rw [← ofReal_norm_eq_enorm, Real.norm_eq_abs]
+      rw [← ofReal_norm, Real.norm_eq_abs]
       calc ENNReal.ofReal |G u| ≤ ENNReal.ofReal (A + max (Real.log (1 / |u.im|)) 0 +
             max (Real.log R) 0) := ENNReal.ofReal_le_ofReal (by linarith)
         _ = _ := by

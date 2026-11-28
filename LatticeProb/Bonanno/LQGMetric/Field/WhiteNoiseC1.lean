@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoiseC1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.WhiteNoiseC1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseC1Proc
 
 /-!
@@ -61,7 +61,7 @@ theorem hasFDerivAt_of_diffQuot {y : ℂ → ℝ} {d₁ d₂ : ℂ → ℝ → �
     rw [hw]
     have a1 := h₂ (x + w.re • (1 : ℂ)) w.im
     have a2 := h₁ x w.re
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    simp only [add_apply, smul_apply,
       Complex.reCLM_apply, Complex.imCLM_apply, smul_eq_mul]
     linarith
   rw [e, Real.norm_eq_abs]

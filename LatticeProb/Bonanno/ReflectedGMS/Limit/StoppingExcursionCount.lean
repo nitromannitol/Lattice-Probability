@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.StoppingExcursionCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.StoppingExcursionCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppingIncrementProbability
 
 set_option autoImplicit false
@@ -66,7 +66,7 @@ theorem bounded_stopping_sq_increment_integral_sum
             exact (hpair k).2.2
       _ = ∫ ω, ∑ k ∈ Finset.range r,
           (stoppedValue B (σ (k + 1)) ω - stoppedValue B (σ k) ω) ∂P := by
-            rw [integral_finset_sum]
+            rw [integral_finsetSum]
             intro k hk
             exact (hpair k).2.1
       _ = _ := integral_congr_ae (Eventually.of_forall htel)

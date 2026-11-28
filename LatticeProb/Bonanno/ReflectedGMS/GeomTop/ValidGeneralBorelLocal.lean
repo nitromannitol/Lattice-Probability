@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.ValidGeneralBorelLocal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.ValidGeneralBorelLocal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.ValidGeneralBorelStar
 import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralLaws
@@ -312,7 +312,7 @@ theorem pointConnOn_iff {r : RawCode} (h : RawAdmissible r) {O : Set Plane} (hO 
       (pointLabelIso h z).preconnected_iff.1 hpt
     rw [← hz] at hpre
     obtain ⟨n, hn⟩ := hne
-    haveI : Nonempty (S : Set ℕ) := ⟨⟨n, Finset.mem_coe.2 hn⟩⟩
+    have : Nonempty (S : Set ℕ) := ⟨⟨n, Finset.mem_coe.2 hn⟩⟩
     exact (SimpleGraph.connected_iff _).2 ⟨hpre, inferInstance⟩
 
 /-! ## The combined condition -/

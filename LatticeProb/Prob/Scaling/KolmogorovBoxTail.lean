@@ -57,7 +57,7 @@ theorem exists_good_bound_of_moment_bound {k : ℕ} {Ω : Type} [MeasurableSpace
       = {ω | ∃ u ∈ Set.Icc (a n) (b n), Bd n < |X u ω|} := by
     intro n
     ext ω
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_forall, not_le]
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall, not_le]
     tauto
   have hstep : ∀ n, Q ({ω | ∀ u ∈ Set.Icc (a n) (b n), |X u ω| ≤ Bd n})ᶜ ≤ ENNReal.ofReal (ε n) := by
     intro n

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Energy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Energy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Hitting
 
  
@@ -71,7 +71,7 @@ theorem boundary_ge_of_right (n : ℕ) (z : DGFFSite n) (hz : z.1.1 = interiorRa
     dgffConductance ≤ (boxConductances n).boundary z := by
   change dgffConductance ≤ boxBoundaryConductance n z
   unfold boxBoundaryConductance
-  rw [if_pos hz]
+  rw [ite_eq_left hz]
   have hc := dgffConductance_pos
   have : (0 : ℝ) ≤ (if z.1.1 = -interiorRadius n then 1 else 0) +
       (if z.1.2 = -interiorRadius n then 1 else 0) + (if z.1.2 = interiorRadius n then 1 else 0) := by
@@ -81,7 +81,7 @@ theorem boundary_ge_of_right (n : ℕ) (z : DGFFSite n) (hz : z.1.1 = interiorRa
 theorem edge_of_adjacent (n : ℕ) (z w : DGFFSite n) (h : latticeAdjacent z.1 w.1) :
     (boxConductances n).edge z w = dgffConductance := by
   change (if latticeAdjacent z.1 w.1 then dgffConductance else 0) = _
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
  
 

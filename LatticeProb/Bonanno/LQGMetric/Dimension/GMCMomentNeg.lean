@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentNeg at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentNeg at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2Main
 
 /-!
@@ -154,7 +154,7 @@ theorem LogCorr.integral_gM_neg_le (hZ : LogCorr Z P β c) (hβ : 0 ≤ β) {q :
       have := mul_le_mul_of_nonneg_left h hN.le
       rwa [← mul_assoc, mul_inv_cancel₀ hN.ne', one_mul] at this
     refine (Real.rpow_le_rpow_of_nonpos (by positivity) h2 hq).trans_eq ?_
-    rw [Real.mul_rpow hN.le hprod.le, ← Real.finset_prod_rpow _ _ fun u _ =>
+    rw [Real.mul_rpow hN.le hprod.le, ← Real.finsetProd_rpow _ _ fun u _ =>
       Real.rpow_nonneg (hApos _).le _]
     congr 1
     refine prod_congr rfl fun u _ => ?_

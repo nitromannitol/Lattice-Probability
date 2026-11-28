@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeTranslation at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.WedgeTranslation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeRestriction
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeMeasurable
@@ -81,19 +81,19 @@ def glue (p : (ℝ≥0 → ℝ) × (ℝ≥0 → ℝ)) (t : ℝ) : ℝ :=
 theorem measurable_glue : Measurable glue := by
   refine measurable_pi_iff.2 fun t => ?_
   by_cases ht : 0 ≤ t
-  · simp only [glue, if_pos ht]; exact (measurable_pi_apply _).comp measurable_fst
-  · simp only [glue, if_neg ht]; exact (measurable_pi_apply _).comp measurable_snd
+  · simp only [glue, ite_eq_left ht]; exact (measurable_pi_apply _).comp measurable_fst
+  · simp only [glue, ite_eq_right ht]; exact (measurable_pi_apply _).comp measurable_snd
 
 /-! ## 3. The natural filtration of `(b|[0,t], b')` -/
 
 theorem meas_comap_eval {ι β : Type*} [MeasurableSpace β] {Ω : Type*} (F : Ω → ι → β) (i : ι) :
     Measurable[MeasurableSpace.comap F MeasurableSpace.pi] (fun ω => F ω i) := by
-  letI := MeasurableSpace.comap F MeasurableSpace.pi
+  let := MeasurableSpace.comap F MeasurableSpace.pi
   exact (measurable_pi_apply i).comp (comap_measurable F)
 
 theorem meas_pi_of {Ω ι β : Type*} [MeasurableSpace β] (m : MeasurableSpace Ω)
     (F : Ω → ι → β) (h : ∀ i, Measurable[m] fun ω => F ω i) : Measurable[m] F := by
-  letI := m
+  let := m
   exact measurable_pi_iff.2 h
 
 section Good
@@ -147,7 +147,7 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
   -- the two halves of the wedge path
   have hApos : ∀ ω t, 0 ≤ t → wA α Q b b' t ω = X t ω := by
     intro ω t ht
-    simp only [wA, wedgePath, if_pos ht, hX]
+    simp only [wA, wedgePath, ite_eq_left ht, hX]
     ring
   have hYeq : ∀ ω, (fun s : ℝ => √2 * b' s.toNNReal ω - (α - Q) * s) = Yt ω := fun ω =>
     funext fun s => by simp only [hYt]; ring
@@ -155,14 +155,14 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
     intro ω t ht
     have e : wA α Q b b' t ω = (fun s : ℝ => √2 * b' s.toNNReal ω - (α - Q) * s)
         (-t + lastZero (fun s : ℝ => √2 * b' s.toNNReal ω - (α - Q) * s)) := by
-      simp only [wA, wedgePath, if_neg (not_le.2 ht)]
+      simp only [wA, wedgePath, ite_eq_right (not_le.2 ht)]
     rw [e, hYeq ω]
   have hT : ∀ ω, hitTime (fun t => wA α Q b b' t ω) c = Tc ω := by
     intro ω
     simp only [hitTime, hTc]
     congr 1
     ext t
-    simp only [mem_setOf_eq]
+    simp only [mem_ofPred_eq]
     constructor
     · rintro ⟨h0, h⟩; exact ⟨h0, by rwa [hApos ω t h0] at h⟩
     · rintro ⟨h0, h⟩; exact ⟨h0, by rwa [hApos ω t h0]⟩
@@ -191,7 +191,7 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
       (isClosed_Iic (a := -c)) (u + 1) u
     convert hh using 1
     ext ω
-    simp only [mem_setOf_eq, WithTop.coe_le_coe]
+    simp only [mem_ofPred_eq, WithTop.coe_le_coe]
     constructor
     · intro h
       refine (hittingBtwn_le_of_mem zero_le (h.trans (le_add_of_nonneg_right zero_le)) ?_).trans h
@@ -240,7 +240,7 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
     have h := hstop.measurableSet_le' s
     convert h using 1
     ext ω
-    simp only [mem_preimage, mem_Iic, mem_setOf_eq, WithTop.coe_le_coe]
+    simp only [mem_preimage, mem_Iic, mem_ofPred_eq, WithTop.coe_le_coe]
   have hTcT : Measurable[hstop.measurableSpace] Tc := by
     have : Tc = fun ω => ((Tn ω : ℝ≥0) : ℝ) := funext fun ω => (hTn ω).symm
     rw [this]; exact measurable_coe_nnreal_real.comp hTnT
@@ -314,10 +314,10 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
       glue ((fun s : ℝ≥0 => X s ω), fun u : ℝ≥0 => Yh u ω) := by
     intro ω; funext t
     by_cases ht : 0 ≤ t
-    · simp only [glue, if_pos ht, Real.coe_toNNReal _ ht]
+    · simp only [glue, ite_eq_left ht, Real.coe_toNNReal _ ht]
       exact hApos ω t ht
     · have ht' : 0 ≤ -t := by linarith
-      simp only [glue, if_neg ht, Real.coe_toNNReal _ ht']
+      simp only [glue, ite_eq_right ht, Real.coe_toNNReal _ ht']
       exact hAneg ω t (not_le.1 ht)
   have hA'P : ∀ ω, (fun t => wA α Q b b' (hitTime (fun t => wA α Q b b' t ω) c + t) ω + c) =
       glue ((fun s : ℝ≥0 => √2 * StrongMarkov.smShift b Tn s ω - (Q - α) * s),
@@ -326,19 +326,19 @@ theorem translation_good (hW : WilliamsDriftDecomposition) {α Q c : ℝ} (hαQ 
     rw [hT ω]
     obtain ⟨h0, hXT, -⟩ := hspec ω
     by_cases ht : 0 ≤ t
-    · simp only [glue, if_pos ht]
+    · simp only [glue, ite_eq_left ht]
       rw [hApos ω _ (by linarith)]
       have e1 : (Tc ω + t).toNNReal = Tn ω + t.toNNReal := Real.toNNReal_add h0 ht
       have hXT' : √2 * b (Tn ω) ω - (Q - α) * Tc ω = -c := hXT
       simp only [hX, StrongMarkov.smShift, e1, Real.coe_toNNReal _ ht]
       linarith
     · have hu0 : 0 < -t := by linarith
-      simp only [glue, if_neg ht, Real.coe_toNNReal _ hu0.le, hZp]
+      simp only [glue, ite_eq_right ht, Real.coe_toNNReal _ hu0.le, hZp]
       by_cases hut : -t ≤ Tc ω
-      · rw [if_pos hut, hApos ω _ (by linarith)]
+      · rw [ite_eq_left hut, hApos ω _ (by linarith)]
         congr 2
         ring
-      · rw [if_neg hut, hAneg ω _ (by linarith)]
+      · rw [ite_eq_right hut, hAneg ω _ (by linarith)]
         rw [add_comm]
         congr 2
         ring
@@ -414,8 +414,8 @@ theorem ae_exists_below {W : ℝ≥0 → Ω → ℝ} (hW : IsPreBrownianReal W P
     have ha0 : 0 < a := by positivity
     have hsub : E ⊆ {ω | a ≤ |W n ω - P[W n]|} := by
       intro ω hω
-      simp only [hE, mem_setOf_eq, not_exists, not_lt] at hω
-      simp only [mem_setOf_eq, hW.integral_eval, sub_zero, NNReal.coe_natCast]
+      simp only [hE, mem_ofPred_eq, not_exists, not_lt] at hω
+      simp only [mem_ofPred_eq, hW.integral_eval, sub_zero, NNReal.coe_natCast]
       have h1 := hω n
       have h2 : a ≤ W n ω := by
         rw [ha, div_le_iff₀ (by positivity)]
@@ -488,16 +488,16 @@ theorem wedge_translation (hW : WilliamsDriftDecomposition) {Ω : Type} [Measura
   have hbc : ∀ ω, Continuous (b · ω) := by
     intro ω
     by_cases hω : ω ∈ G
-    · simp only [hbdef, if_pos hω]; exact hBtc ω
-    · simp only [hbdef, if_neg hω]; exact continuous_const.mul NNReal.continuous_coe
+    · simp only [hbdef, ite_eq_left hω]; exact hBtc ω
+    · simp only [hbdef, ite_eq_right hω]; exact continuous_const.mul NNReal.continuous_coe
   have hb0 : ∀ ω, b 0 ω = 0 := by
     intro ω
     by_cases hω : ω ∈ G
-    · simp only [hbdef, if_pos hω]; exact hω.1
-    · simp [hbdef, if_neg hω]
+    · simp only [hbdef, ite_eq_left hω]; exact hω.1
+    · simp [hbdef, ite_eq_right hω]
   have hbBt : ∀ᵐ ω ∂P, ∀ s, b s ω = B s ω := by
     filter_upwards [hGae, hBtB] with ω hω h s
-    simp only [hbdef, if_pos hω, h s]
+    simp only [hbdef, ite_eq_left hω, h s]
   have hbpre : IsPreBrownianReal b P :=
     hB.toIsPreBrownianReal.congr fun s => hbBt.mono fun ω h => (h s).symm
   have hind : IndepFun (pathOf b) (pathOf Bt') P := by
@@ -511,12 +511,12 @@ theorem wedge_translation (hW : WilliamsDriftDecomposition) {Ω : Type} [Measura
     by_cases hω : ω ∈ G
     · obtain ⟨n, hn⟩ := hω.2
       refine ⟨n, n.cast_nonneg, ?_⟩
-      simp only [wA, wedgePath, if_pos (Nat.cast_nonneg n : (0 : ℝ) ≤ n), hbdef, if_pos hω]
+      simp only [wA, wedgePath, ite_eq_left (Nat.cast_nonneg n : (0 : ℝ) ≤ n), hbdef, ite_eq_left hω]
       have : ((n : ℝ)).toNNReal = (n : ℝ≥0) := by simp
       rw [this]
       linarith
     · refine ⟨1, zero_le_one, ?_⟩
-      simp only [wA, wedgePath, if_pos (zero_le_one : (0 : ℝ) ≤ 1), hbdef, if_neg hω,
+      simp only [wA, wedgePath, ite_eq_left (zero_le_one : (0 : ℝ) ≤ 1), hbdef, ite_eq_right hω,
         Real.toNNReal_one, NNReal.coe_one, mul_one]
       have h2 : √2 * √2 = (2 : ℝ) := Real.mul_self_sqrt (by norm_num)
       nlinarith

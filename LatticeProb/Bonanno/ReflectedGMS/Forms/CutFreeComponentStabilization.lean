@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CutFreeComponentStabilization at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CutFreeComponentStabilization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceTransition
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedEnergyAlgebra
 import LatticeProb.Bonanno.ReflectedGMS.Forms.HilbertEnergySpace
@@ -72,7 +72,7 @@ theorem energyMin_eq_zero_on_component
     · simpa [hvC, f] using G.energyMin_eqOn hG hA φ hv
   have huniq := G.energyMin_unique hG hA φ hfin heq
     (fun g hg hgA => hE.trans (G.energyMin_le_energy hG hA φ hg hgA))
-  simpa only [if_pos hx] using (congrFun huniq x).symm
+  simpa only [ite_eq_left hx] using (congrFun huniq x).symm
 
 /-- Harmonic measure cannot cross a retained finite cut to a different
 complementary component. -/

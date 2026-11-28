@@ -37,7 +37,7 @@ private theorem integral_norm_le_sqrt_volume_mul_sqrt_sq {d : ℕ} {f : Space d 
     ∫ ξ in Metric.ball (0 : Space d) (2 * Λ), ‖f ξ‖
       ≤ Real.sqrt ((volume (Metric.ball (0 : Space d) (2 * Λ))).toReal)
         * Real.sqrt (∫ ξ, ‖f ξ‖ ^ 2) := by
-  haveI hfin : IsFiniteMeasure (volume.restrict (Metric.ball (0 : Space d) (2 * Λ))) := by
+  have hfin : IsFiniteMeasure (volume.restrict (Metric.ball (0 : Space d) (2 * Λ))) := by
     rw [isFiniteMeasure_iff]
     simp only [Measure.restrict_apply_univ]
     exact measure_ball_lt_top

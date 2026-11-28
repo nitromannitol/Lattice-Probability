@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppedSum at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianStoppedSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedStep
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppingApprox
 
@@ -23,10 +23,10 @@ lemma sum_stopped_differences (g : ℕ → ℝ) (m k : ℕ) :
   | succ m ih =>
     rw [Finset.sum_range_succ, ih]
     by_cases h : m < k
-    · rw [if_pos h, Nat.min_eq_left h.le, Nat.min_eq_left (Nat.succ_le_of_lt h)]
+    · rw [ite_eq_left h, Nat.min_eq_left h.le, Nat.min_eq_left (Nat.succ_le_of_lt h)]
       ring
     · have hk : k ≤ m := Nat.le_of_not_gt h
-      rw [if_neg h, Nat.min_eq_right hk, Nat.min_eq_right (hk.trans (Nat.le_succ m))]
+      rw [ite_eq_right h, Nat.min_eq_right hk, Nat.min_eq_right (hk.trans (Nat.le_succ m))]
       ring
 
 lemma dyadic_stopped_difference_eq_sum {Ω : Type*}
@@ -53,7 +53,7 @@ lemma measurableSet_before_nnreal_stopping {d : ℕ} {σ : BrownianPath d → �
   have h := (hσ t).compl
   change MeasurableSet[brownianNaturalFiltration d t]
     ({ω : BrownianPath d | (σ ω : ℝ≥0∞) ≤ (t : ℝ≥0∞)}ᶜ) at h
-  simpa only [compl_setOf, not_le, ENNReal.coe_lt_coe] using h
+  simpa only [compl_ofPred, not_le, ENNReal.coe_lt_coe] using h
 
 /-- Summing the proved one-step bounds up to an actual bounded stopping time.
 The constant is uniform over the stopping time, starting point, and dyadic mesh. -/
@@ -97,11 +97,11 @@ theorem standardBrownianLaw_dyadic_stopped_harmonic_bound {d : ℕ}
       by_cases hω : t < σ ω
       · rw [indicator_of_mem (show ω ∈ {ω | t < σ ω} from hω)]
         dsimp [D]
-        rw [if_pos hω, ← htime]
+        rw [ite_eq_left hω, ← htime]
         congr 2
         abel
       · rw [indicator_of_notMem (show ω ∉ {ω | t < σ ω} from hω)]
-        exact (if_neg hω).symm
+        exact (ite_eq_right hω).symm
     rw [heq] at h
     exact h
   have heq : (fun ω ↦ f (z + ω (dyadicStoppingTime σ n ω)) - f (z + ω 0)) =
@@ -109,8 +109,8 @@ theorem standardBrownianLaw_dyadic_stopped_harmonic_bound {d : ℕ}
     funext ω
     exact dyadic_stopped_difference_eq_sum (fun ω t ↦ f (z + ω t)) σ hN n ω
   rw [heq]
-  refine ⟨integrable_finset_sum _ (fun j _ ↦ (hD j).1), ?_⟩
-  rw [integral_finset_sum _ (fun j _ ↦ (hD j).1)]
+  refine ⟨integrable_finsetSum _ (fun j _ ↦ (hD j).1), ?_⟩
+  rw [integral_finsetSum _ (fun j _ ↦ (hD j).1)]
   calc
     |∑ j ∈ Finset.range ⌈N * (2 : ℝ≥0) ^ n⌉₊, ∫ ω, D j ω ∂μ| ≤
         ∑ j ∈ Finset.range ⌈N * (2 : ℝ≥0) ^ n⌉₊, |∫ ω, D j ω ∂μ| :=

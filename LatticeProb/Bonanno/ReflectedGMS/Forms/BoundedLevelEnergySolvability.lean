@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.BoundedLevelEnergySolvability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.BoundedLevelEnergySolvability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence
 
 /-!
@@ -203,12 +203,12 @@ theorem exists_finiteEnergy_trace_of_levelEnergy_le [Countable V] (hA : Boundary
     exact (htrace (φ n) a ha (hmono (hn.trans hφ.le_apply) hn₀)).symm
   have hlevel_g : ∀ m : ℕ, restrictedEnergy G (↑(L m) : Set V) g ≤ C := by
     intro m
-    haveI : Fintype (↑(L m) : Set V) := (L m).finite_toSet.fintype
+    have : Fintype (↑(L m) : Set V) := (L m).finite_toSet.fintype
     have hlim : Tendsto (fun n => restrictedEnergy G (↑(L m) : Set V) (F (φ n))) atTop
         (𝓝 (restrictedEnergy G (↑(L m) : Set V) g)) := by
       simp only [restrictedEnergy, ReflectedWalk.ConductanceGraph.Energy, tsum_fintype,
         ReflectedWalk.ConductanceGraph.gradSq]
-      refine Tendsto.div_const (tendsto_finset_sum _ fun q _ => ?_) 2
+      refine Tendsto.div_const (tendsto_finsetSum _ fun q _ => ?_) 2
       exact (((hg ((q.2 : V))).sub (hg ((q.1 : V)))).pow 2).const_mul _
     refine le_of_tendsto hlim ?_
     filter_upwards [eventually_ge_atTop m] with n hn

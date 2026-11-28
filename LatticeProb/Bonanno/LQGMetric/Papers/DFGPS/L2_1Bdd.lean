@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1Bdd at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1Bdd at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.LFPP.Localized
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyCont
 import LatticeProb.Bonanno.LQGMetric.Statement.GFF
@@ -117,7 +117,7 @@ lemma heatMollify_add_ofCont (g : DistC) (f : C(ℂ, ℝ)) (M : ℝ) (hM : ∀ w
   have hf := tendsto_ofCont_heatTrunc f _ hs z (integrable_heatKernel_mul_of_bdd f M hM _ hs z)
   have hsum : Tendsto (fun n : ℕ => (g + ofCont f) (heatTrunc (ε ^ 2 / 2) z n)) atTop
       (𝓝 (L + ∫ w, heatKernel (ε ^ 2 / 2) z w * f w)) := by
-    simpa only [ContinuousLinearMap.add_apply] using hg.add hf
+    simpa only [add_apply] using hg.add hf
   unfold heatMollify
   rw [hsum.limUnder_eq, hg.limUnder_eq, hf.limUnder_eq]
 

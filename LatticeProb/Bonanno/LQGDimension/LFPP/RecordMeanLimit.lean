@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.RecordMeanLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanLimitAux1
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanLimitAux4
 import LatticeProb.Bonanno.LQGDimension.LFPP.Lemma33
@@ -141,9 +141,9 @@ theorem recordMeanLimit_of (hL32c : Blueprint.Draft.ConstrainedCovLimit)
         obtain ⟨-, -, h3, h4, -⟩ := hKmem p (hF hp)
         exact ccomb_mass_nondeg hδ h1 (h3.trans hρ64) (h4.trans hρ64)
       refine psdOn_congr F (psdOn_smul F hpsd (inv_nonneg.2 hδ.le)) fun p _ q _ => ?_
-      simp only [Cdel, if_pos h1]
+      simp only [Cdel, ite_eq_left h1]
     · refine psdOn_congr F (psdOn_zero F) fun p _ q _ => ?_
-      simp only [Cdel, if_neg h1]
+      simp only [Cdel, ite_eq_right h1]
   -- (b) positive semidefiniteness of the limit kernel
   have hb : ∀ F : Finset (Fin (16 ^ n + 4) → ℝ), ↑F ⊆ Kset n k B ρ → PSDOn F (Clim n) :=
     fun F _ => psdOn_zDiffCov F (fun p => fOf n p)
@@ -160,7 +160,7 @@ theorem recordMeanLimit_of (hL32c : Blueprint.Draft.ConstrainedCovLimit)
     obtain ⟨m1, b1, r1, s1, -⟩ := hKmem p hp
     obtain ⟨m2, b2, r2, s2, -⟩ := hKmem q hq
     refine ⟨?_, by simp only [sub_self, abs_zero]; exact hθ'.le⟩
-    simp only [Cdel, if_pos hδ1.2.le, Clim, ccomb]
+    simp only [Cdel, ite_eq_left hδ1.2.le, Clim, ccomb]
     exact (hδ _ m1 _ m2 _ _ _ _ b1 b2 r1 s1 r2 s2).1
   -- (d) uniform modulus
   set L : ℝ := 5 * max Lmod 0 with hLdef
@@ -178,7 +178,7 @@ theorem recordMeanLimit_of (hL32c : Blueprint.Draft.ConstrainedCovLimit)
     have hexp := MeanTransfer.logCov_sub_sub (ccomb n δ p) (ccomb n δ q)
     have lhs : Cdel n δ p p - 2 * Cdel n δ p q + Cdel n δ q q =
         δ⁻¹ * ((ccomb n δ p).sub (ccomb n δ q)).logCov ((ccomb n δ p).sub (ccomb n δ q)) := by
-      simp only [Cdel, if_pos hδ1.2.le]
+      simp only [Cdel, ite_eq_left hδ1.2.le]
       rw [hexp, hcomm]
       ring
     rw [lhs]
@@ -256,7 +256,7 @@ theorem recordMeanLimit_of (hL32c : Blueprint.Draft.ConstrainedCovLimit)
   have hcov : ∀ c ∈ F, ∀ c' ∈ F, δ⁻¹ * (cfgComb c).logCov (cfgComb c') =
       Cdel n δ (prm (16 ^ n) δ c) (prm (16 ^ n) δ c') := by
     intro c hc c' hc'
-    simp only [Cdel, if_pos hδ1.2.le, ccomb, (hspec c hc).2.2.2, (hspec c' hc').2.2.2]
+    simp only [Cdel, ite_eq_left hδ1.2.le, ccomb, (hspec c hc).2.2.2, (hspec c' hc').2.2.2]
   have hFK : ↑(F.image (prm (16 ^ n) δ)) ⊆ Kset n k B ρ := by
     intro p hp
     obtain ⟨c, hc, rfl⟩ := Finset.mem_image.1 hp

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J3c at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J3c at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J3b
 
 set_option autoImplicit false
@@ -63,14 +63,14 @@ def t39jArcs (m : ℕ) (i : Fin m) (Γ : Set ℂ) : Set ℂ := t39jArcL (t39jLev
 theorem t39j_ne_meas (i j : ℕ) :
     MeasurableSet[effrosSigma] {Γ | t39jPt i Γ ≠ t39jPt j Γ} := by
   have : {Γ | t39jPt i Γ ≠ t39jPt j Γ} = {Γ | 0 < dist (t39jPt i Γ) (t39jPt j Γ)} := by
-    ext Γ; simp only [mem_setOf_eq, dist_pos]
+    ext Γ; simp only [mem_ofPred_eq, dist_pos]
   rw [this]; exact measurableSet_lt measurable_const ((t39jPt_meas i).dist (t39jPt_meas j))
 
 theorem t39j_free_meas (L j : ℕ) : MeasurableSet[effrosSigma] {Γ | t39jFree L j Γ} := by
   have : {Γ | t39jFree L j Γ} = {Γ | t39jValid j Γ} ∩
       {Γ | ∀ p ∈ t39jCut L Γ, (0 : ℝ) < dist (t39jPt j Γ) p} := by
     ext Γ
-    simp only [t39jFree, mem_setOf_eq, mem_inter_iff, dist_pos, and_congr_right_iff]
+    simp only [t39jFree, mem_ofPred_eq, mem_inter_iff, dist_pos, and_congr_right_iff]
     exact fun _ => ⟨fun h p hp hpe => h (hpe ▸ hp), fun h hp => h _ hp rfl⟩
   rw [this]; exact (t39jValid_meas j).inter (t39j_cutAvoid_meas L 0 (t39jPt_meas j))
 
@@ -82,7 +82,7 @@ theorem t39j_Q_meas (L m : ℕ) : MeasurableSet[effrosSigma] {Γ | t39jQ L m Γ}
   have : {Γ | t39jQ L m Γ} = ⋂ j, ({Γ | t39jFree L j Γ}ᶜ ∪ ⋃ i ∈ Finset.range m,
       {Γ | t39jFree L i Γ ∧ t39jRC L Γ (t39jPt i Γ) (t39jPt j Γ)}) := by
     ext Γ
-    simp only [t39jQ, mem_setOf_eq, mem_iInter, mem_union, mem_compl_iff, mem_iUnion,
+    simp only [t39jQ, mem_ofPred_eq, mem_iInter, mem_union, mem_compl_iff, mem_iUnion,
       Finset.mem_range, exists_prop]
     exact forall_congr' fun j => imp_iff_not_or
   rw [this]
@@ -111,7 +111,7 @@ theorem t39j_first_meas (i : ℕ) : MeasurableSet[effrosSigma] {Γ | t39jFirst i
   have : {Γ | t39jFirst i Γ} = ⋂ i' ∈ Finset.range i,
       ({Γ | t39jValid i' Γ}ᶜ ∪ {Γ | t39jPt i' Γ ≠ t39jPt i Γ}) := by
     ext Γ
-    simp only [t39jFirst, mem_setOf_eq, mem_iInter, mem_union, mem_compl_iff, Finset.mem_range]
+    simp only [t39jFirst, mem_ofPred_eq, mem_iInter, mem_union, mem_compl_iff, Finset.mem_range]
     exact forall₂_congr fun _ _ => imp_iff_not_or
   rw [this]
   exact Finset.measurableSet_biInter _ fun i' _ => (t39jValid_meas i').compl.union
@@ -121,7 +121,7 @@ theorem t39j_new_meas (L i : ℕ) : MeasurableSet[effrosSigma] {Γ | t39jNew L i
   have : {Γ | t39jNew L i Γ} = {Γ | t39jFree L i Γ} ∩ ⋂ i' ∈ Finset.range i,
       {Γ | t39jFree L i' Γ ∧ t39jRC L Γ (t39jPt i' Γ) (t39jPt i Γ)}ᶜ := by
     ext Γ
-    simp only [t39jNew, mem_setOf_eq, mem_inter_iff, mem_iInter, mem_compl_iff,
+    simp only [t39jNew, mem_ofPred_eq, mem_inter_iff, mem_iInter, mem_compl_iff,
       Finset.mem_range]
   rw [this]
   exact (t39j_free_meas L i).inter
@@ -153,7 +153,7 @@ theorem t39j_arcs_meas (m : ℕ) (i : Fin m) {U : Set ℂ} (hU : IsOpen U) :
   have : {Γ | (t39jArcs m i Γ ∩ U).Nonempty} = ⋃ L ∈ Finset.range (m + 1),
       (t39jLev m ⁻¹' {L} ∩ {Γ | (t39jArcL L i Γ ∩ U).Nonempty}) := by
     ext Γ
-    simp only [t39jArcs, mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_preimage,
+    simp only [t39jArcs, mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_preimage,
       mem_singleton_iff, Finset.mem_range, exists_prop]
     constructor
     · intro h; exact ⟨_, Nat.lt_succ_of_le (t39j_lev_le m Γ), rfl, h⟩

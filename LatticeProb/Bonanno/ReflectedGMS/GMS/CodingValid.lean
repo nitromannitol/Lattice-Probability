@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.CodingValid at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.CodingValid at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingDef
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CodeGeneralValid
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralGMSSpecialization
@@ -74,14 +74,14 @@ theorem slot_eq_some_iff (hH : H.IsCellConfiguration) {n : ℕ} {K : Cell} :
   constructor
   · intro hs
     by_cases h : ∃ K ∈ H.cells, Code.LeastInteriorLabel K n
-    · rw [dif_pos h] at hs
+    · rw [dite_eq_left h] at hs
       obtain rfl := Option.some_inj.mp hs
       exact h.choose_spec
-    · rw [dif_neg h] at hs
+    · rw [dite_eq_right h] at hs
       cases hs
   · rintro ⟨hK, hl⟩
     have h : ∃ K ∈ H.cells, Code.LeastInteriorLabel K n := ⟨K, hK, hl⟩
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact congrArg some (eq_of_leastInteriorLabel hH h.choose_spec.1 hK h.choose_spec.2 hl)
 
 /-- A slot is empty exactly when no cell has that least label. -/

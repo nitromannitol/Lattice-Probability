@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.EnvironmentWalkDataProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.EnvironmentWalkDataProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.QuenchedFormulation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CanonicalFastFormProcess
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
@@ -209,7 +209,7 @@ theorem ae_environmentWalkData_of_ae_areaClockAdmissible (ν : Measure Env)
       ∃ (D : (decode e).graph.Exhaustion)
         (hG : (decode e).graph.toSimpleGraph.Connected), EnvironmentWalkData e D hG := by
   filter_upwards [hadm] with e he
-  letI := nontrivial_vertex e
+  let := nontrivial_vertex e
   obtain ⟨D, hD⟩ := he
   exact ⟨nontrivial_vertex e, D, decode_connected e,
     environmentWalkData_of_areaClockReachesLevelZeroIndices e D (decode_connected e) hD⟩

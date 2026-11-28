@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L24Psi at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DDDF.L24Psi at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable). -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L23
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiProp5
@@ -140,7 +140,7 @@ theorem integral_sq_sub_le (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ) :
     (ENNReal.ofReal_le_ofReal ?_))
   · show ENNReal.ofReal x ≤ _
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     -- `X < x` so `|A − B| ≤ |ξ| x`
     obtain ⟨c', hc'0, hc'x, hc'⟩ : ∃ c', 0 ≤ c' ∧ c' < x ∧
         ¬ ENNReal.ofReal c' < XAB (fun n y => phiMN W P 0 n y ω)

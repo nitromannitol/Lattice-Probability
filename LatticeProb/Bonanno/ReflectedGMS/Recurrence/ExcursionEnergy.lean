@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ExcursionEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.ExcursionEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTargetOrthogonality
 import LatticeProb.Bonanno.ReflectedWalk.HarmonicMeasure
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
@@ -41,10 +41,10 @@ and equals `1` everywhere else, and its energy is `π(o)`. -/
 noncomputable def unitOffPoint {V : Type*} (o : V) : V → ℝ := fun v => if v = o then 0 else 1
 
 @[simp] theorem unitOffPoint_self {V : Type*} (o : V) : unitOffPoint o o = 0 := by
-  unfold unitOffPoint; exact if_pos rfl
+  unfold unitOffPoint; exact ite_eq_left rfl
 
 theorem unitOffPoint_of_ne {V : Type*} {o v : V} (h : v ≠ o) : unitOffPoint o v = 1 := by
-  unfold unitOffPoint; exact if_neg h
+  unfold unitOffPoint; exact ite_eq_right h
 
 section Analysis
 
@@ -238,11 +238,11 @@ noncomputable def targetIndicator {V : Type*} (F : Finset V) : V → ℝ :=
 
 theorem targetIndicator_of_mem {V : Type*} {F : Finset V} {v : V} (h : v ∈ F) :
     targetIndicator F v = 1 := by
-  unfold targetIndicator; exact if_pos h
+  unfold targetIndicator; exact ite_eq_left h
 
 theorem targetIndicator_of_notMem {V : Type*} {F : Finset V} {v : V} (h : v ∉ F) :
     targetIndicator F v = 0 := by
-  unfold targetIndicator; exact if_neg h
+  unfold targetIndicator; exact ite_eq_right h
 
 theorem targetIndicator_nonneg {V : Type*} (F : Finset V) (v : V) :
     0 ≤ targetIndicator F v := by
@@ -311,7 +311,7 @@ theorem measure_postDepartureHit_eq [Nontrivial V] (h : IsReflectedWalk G w hmin
     rw [Set.univ_inter, ← hval v]
     refine measure_congr (Filter.eventuallyEqSet_iff.2 ?_)
     filter_upwards [hfinτ] with ω hωfin
-    simp only [stopEvent, Set.mem_setOf_eq, Set.mem_ofPred_eq, hωfin, ne_eq,
+    simp only [stopEvent, Set.mem_ofPred_eq, Set.mem_ofPred_eq, hωfin, ne_eq,
       not_false_eq_true, true_and]
   have hdec : {ω | postDepartureHitTime 𝓧 o A ω ≠ ⊤ ∧
       stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω = some y} =ᵐ[𝓧.P o]
@@ -329,7 +329,7 @@ theorem measure_postDepartureHit_eq [Nontrivial V] (h : IsReflectedWalk G w hmin
     have hsv : stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω =
         stoppedValue 𝓧.X (hittingAfter 𝓧.X (some '' (A : Set V)) a) ω := by
       simp only [stoppedValue, hpd]
-    simp only [Set.mem_setOf_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_preimage, Set.mem_univ, true_and, hiff, hpd, hsv]
     constructor
     · rintro ⟨hne', hsvy⟩
@@ -382,7 +382,7 @@ theorem nullMeasurableSet_postDepartureHit [Nontrivial V] (h : IsReflectedWalk G
     have hsv : stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω =
         stoppedValue 𝓧.X (hittingAfter 𝓧.X (some '' (A : Set V)) a) ω := by
       simp only [stoppedValue, hpd]
-    simp only [Set.mem_setOf_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [Set.mem_ofPred_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_preimage, Set.mem_univ, true_and, hiff, hpd, hsv]
     constructor
     · rintro ⟨hne', hsvy⟩
@@ -408,7 +408,7 @@ theorem pi_mul_measure_departureHitsTarget_eq_energy (h : IsReflectedWalk G w hm
     G.pi o * (𝓧.P o (departureHitsTarget 𝓧 o A F)).toReal =
       G.Energy (G.energyMin hG A (targetIndicator F)) := by
   obtain ⟨y₀, hy₀⟩ := hFne
-  haveI : Nontrivial V := ⟨⟨y₀, o, fun hy => hoF (hy ▸ hy₀)⟩⟩
+  have : Nontrivial V := ⟨⟨y₀, o, fun hy => hoF (hy ▸ hy₀)⟩⟩
   have hA : A.Nonempty := ⟨o, hoA⟩
   have hπ : 0 < G.pi o := G.pi_pos_of_connected hG o
   have hπ0 : G.pi o ≠ 0 := ne_of_gt hπ
@@ -432,7 +432,7 @@ theorem pi_mul_measure_departureHitsTarget_eq_energy (h : IsReflectedWalk G w hm
       ⋃ y ∈ F, {ω | postDepartureHitTime 𝓧 o A ω ≠ ⊤ ∧
         stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω = some y} := by
     ext ω
-    simp only [departureHitsTarget, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [departureHitsTarget, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
     tauto
   have hmeas : 𝓧.P o (departureHitsTarget 𝓧 o A F) =
       ∑ y ∈ F, 𝓧.P o {ω | postDepartureHitTime 𝓧 o A ω ≠ ⊤ ∧
@@ -498,7 +498,7 @@ theorem measure_departureHitsTarget_le_energy_div (h : IsReflectedWalk G w hmin 
     {f : V → ℝ} (hf : G.HasFiniteEnergy f) (hfo : f o = 0) (hfF : ∀ y ∈ F, f y = 1) :
     (𝓧.P o (departureHitsTarget 𝓧 o A F)).toReal ≤ G.Energy f / G.pi o := by
   obtain ⟨y₀, hy₀⟩ := hFne
-  haveI : Nontrivial V := ⟨⟨y₀, o, fun hy => hoF (hy ▸ hy₀)⟩⟩
+  have : Nontrivial V := ⟨⟨y₀, o, fun hy => hoF (hy ▸ hy₀)⟩⟩
   have hA : A.Nonempty := ⟨o, hoA⟩
   have hπ : 0 < G.pi o := G.pi_pos_of_connected hG o
   have hfA : Set.EqOn f (targetIndicator F) ↑A := by

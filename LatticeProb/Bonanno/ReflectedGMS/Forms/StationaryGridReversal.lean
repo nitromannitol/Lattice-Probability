@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridReversal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryGridReversal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryFiniteGridLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationarySpeedMeasure
 import Mathlib.Probability.Kernel.Invariance
@@ -100,7 +100,7 @@ theorem reflectedSpeedLaw_reflectedGridEvent_reverse
     reflectedSpeedLaw PF m (reflectedGridEvent PF δ n v) =
       reflectedSpeedLaw PF m
         (reflectedGridEvent PF δ n (fun i => v (n - i))) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   apply (ENNReal.toReal_eq_toReal_iff'
     (measure_ne_top (reflectedSpeedLaw PF m) _) (measure_ne_top (reflectedSpeedLaw PF m) _)).mp
   rw [← measureReal_def, ← measureReal_def,
@@ -161,7 +161,7 @@ theorem reflectedSpeedLaw_map_reflectedGridPath_reverse
         (reflectedSpeedLaw_position_none h hG hm hmsum _),
       measure_mono_null hreverse
         (reflectedSpeedLaw_position_none h hG hm hmsum _)]
-  · push_neg at hnone
+  · push Not at hnone
     let default : V := Classical.choice (inferInstance : Nonempty V)
     let v : ℕ → V := fun i =>
       if hi : i < n + 1 then (q ⟨i, hi⟩).getD default else default
@@ -174,7 +174,7 @@ theorem reflectedSpeedLaw_map_reflectedGridPath_reverse
         reflectedGridPath PF δ n ⁻¹' {q} = reflectedGridEvent PF δ n v := by
       ext ω
       simp only [Set.mem_preimage, Set.mem_singleton_iff, reflectedGridEvent,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro hw i hi
         have hil : i < n + 1 := Finset.mem_range.mp hi
@@ -188,7 +188,7 @@ theorem reflectedSpeedLaw_map_reflectedGridPath_reverse
           reflectedGridEvent PF δ n (fun i => v (n - i)) := by
       ext ω
       simp only [Set.mem_preimage, Set.mem_singleton_iff, reflectedGridEvent,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       constructor
       · intro hw j hj
         have hjle : j ≤ n := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CovarianceRootPropagation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CovarianceRootPropagation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 
@@ -105,7 +105,7 @@ theorem mem_scaledCellNeighborhood_transformCell_iff (r s : ℝ) (u : Plane) (hs
       = positiveSimilarity s u '' (K : Set Plane) := coe_transformCell s u hs K
   have hrw : r * (s * Metric.diam (K : Set Plane))
       = s * (r * Metric.diam (K : Set Plane)) := by ring
-  simp only [scaledCellNeighborhood, mem_setOf_eq, hcoe,
+  simp only [scaledCellNeighborhood, mem_ofPred_eq, hcoe,
     infDist_image_positiveSimilarity s u hs, diam_image_positiveSimilarity s u hs, hrw]
   exact ⟨fun h => le_of_mul_le_mul_left h hs, fun h => mul_le_mul_of_nonneg_left h hs.le⟩
 
@@ -359,7 +359,7 @@ theorem markedPatchTransport_eq_tsum_vertex (B : CovariantCellProperty) (r : ℝ
         refine absurd (show (fun n : ℕ =>
           markIndicator B n e * slotPatchTransport r (e.val.1 n) w z) n = 0 from ?_) hn
         simp [slotPatchTransport, hcase]
-    | some K => simp [mem_setOf_eq, hcase]
+    | some K => simp [mem_ofPred_eq, hcase]
   have hterm : ∀ v : Vertex e.val,
       markIndicator B v.val e * slotPatchTransport r (e.val.1 v.val) w z
         = markIndicator B v.val e * cellPatchTransport r ((decode e).cell v) w z := by
@@ -608,7 +608,7 @@ theorem measurable_labelDirectionalGradient (Φ : CellField) (ξ : Fin 2 → ℝ
     Measurable fun e : Env => labelDirectionalGradient Φ ξ e n m := by
   have hcont : Continuous fun y : Plane => dirPairing ξ y := by
     simp only [dirPairing]
-    refine continuous_finset_sum _ fun i _ => continuous_const.mul ?_
+    refine continuous_finsetSum _ fun i _ => continuous_const.mul ?_
     first
       | exact PiLp.continuous_apply _ _ i
       | fun_prop

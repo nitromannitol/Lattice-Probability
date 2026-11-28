@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3AroundPath at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P3AroundPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Circuit
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CircuitInput
@@ -88,13 +88,13 @@ theorem mem_dropLast_of_closed {l : List (ℤ × ℤ)} (hcl : IsClosed l) (hne :
   · exact hv
   · simp at hv
     obtain ⟨hne', h1⟩ := hcl
-    rw [List.getLast?_eq_getLast hne'] at h1
+    rw [List.getLast?_eq_some_getLast hne'] at h1
     have h2 : l.head? = l.dropLast.head? := by
       conv_lhs => rw [← hdl]
       rw [List.head?_append]
-      obtain ⟨a, ha⟩ : ∃ a, l.dropLast.head? = some a := ⟨_, List.head?_eq_head hne⟩
+      obtain ⟨a, ha⟩ : ∃ a, l.dropLast.head? = some a := ⟨_, List.head?_eq_some_head hne⟩
       rw [ha]; rfl
-    rw [h2, List.head?_eq_head hne] at h1
+    rw [h2, List.head?_eq_some_head hne] at h1
     have := Option.some_injective _ h1
     rw [hv, ← this]
     exact List.head_mem hne
@@ -158,7 +158,7 @@ theorem aroundPath_of_loop_gen (n : ℕ) (ρ₁ ρ₂ : ℤ) (h1 : (dgffInnerRad
       have h := congrArg (Option.map Subtype.val) hqb
       rw [← List.getLast?_map] at h
       simp only [List.map_cons, Option.map_some] at h
-      rw [List.getLast?_eq_getLast (by simp)] at h
+      rw [List.getLast?_eq_some_getLast (by simp)] at h
       exact Option.some_injective _ h
     have hra' : (latticeRadius a.1 : ℤ) = dgffInnerRadius n + 1 := by exact_mod_cast hra
     have hrb' : (latticeRadius b.1 : ℤ) = dgffOuterRadius n := by exact_mod_cast hrb

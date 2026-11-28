@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.BlockConstructionAux6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux5
 
 /-!
@@ -163,9 +163,9 @@ theorem bcs_amin_eq (k : ℕ) (Y : Tri → ℝ) :
     intro a
     unfold Aφ
     by_cases h : amin (P.bcs k (P.Mw k) Y) = a
-    · rw [if_pos h, bcs_eq]
+    · rw [ite_eq_left h, bcs_eq]
       simp [h]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       simp [h]
   rw [Finset.sum_congr rfl fun a _ => this a, Finset.sum_ite_eq]
   simp
@@ -206,9 +206,9 @@ theorem Good.RC_succ_eq (hP : P.Good) (k : ℕ) (Y : Tri → ℝ)
     unfold Aφ
     rw [← ha0]
     by_cases h : a0 = a
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       simp [h]
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       simp [h]
   rw [Finset.sum_congr rfl fun a _ => this a, Finset.sum_ite_eq]
   simp

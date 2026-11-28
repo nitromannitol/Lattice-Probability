@@ -93,7 +93,7 @@ theorem norm_iteratedFDeriv_fourierInv_le_setIntegral {d : ℕ} (ψ : 𝓢(Space
     funext y
     rw [SchwartzMap.fourierInv_coe ψ, Real.fourierInv_eq]
     simp only [VectorFourier.fourierIntegral, ContinuousLinearMap.toLinearMap₁₂_apply,
-      neg_apply, innerSL_apply_apply, neg_neg, LinearMap.comp_apply, ContinuousLinearMap.coeLMₛₗ, ContinuousLinearMap.coe_coe, ContinuousLinearMap.coe_neg, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.neg_apply]
+      neg_apply, innerSL_apply_apply, neg_neg, LinearMap.comp_apply, ContinuousLinearMap.coeLMₛₗ, ContinuousLinearMap.coe_coe, ContinuousLinearMap.toLinearMap_neg, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.neg_apply]
   rw [hfun]
   rw [VectorFourier.iteratedFDeriv_fourierIntegral
     (L := (-(innerSL ℝ) : Space d →L⋆[ℝ] Space d →L[ℝ] ℝ)) (f := fun ξ => ψ ξ)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.BlockConstructionAux4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux3
 
 /-!
@@ -68,7 +68,7 @@ theorem measurableSet_amin_eq {α : Type*} [MeasurableSpace α] {K : ℕ} (G : F
   have : {x | amin (fun a => G a x) = a0} =
       {x | ∀ c, G a0 x ≤ G c x} ∩ ⋂ b, ({x | ∀ c, G b x ≤ G c x}ᶜ ∪ {_x | a0 ≤ b}) := by
     ext x
-    simp only [mem_setOf_eq, amin_eq_iff, mem_inter_iff, mem_iInter, mem_union, mem_compl_iff]
+    simp only [mem_ofPred_eq, amin_eq_iff, mem_inter_iff, mem_iInter, mem_union, mem_compl_iff]
     constructor
     · rintro ⟨h1, h2⟩
       refine ⟨h1, fun b => ?_⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.TopoOrdChart2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.TopoOrdChart2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.TopoOrdChart
 
 /-!
@@ -41,7 +41,7 @@ theorem IsChart.continuousOn_preimage (hL : IsChart K z L) {p q : ℝ → ℂ} {
   set S : Set ℂ := closedBall 0 (B + C) ∩ {ζ | 0 ≤ ζ.re} with hS
   have hSc : IsCompact S := (isCompact_closedBall _ _).inter_right
     (isClosed_le continuous_const Complex.continuous_re)
-  haveI : CompactSpace S := isCompact_iff_compactSpace.1 hSc
+  have : CompactSpace S := isCompact_iff_compactSpace.1 hSc
   have hqS : ∀ t ∈ Icc a b, q t ∈ S := by
     intro t ht
     obtain ⟨h0, he⟩ := hq t ht
@@ -60,11 +60,11 @@ theorem IsChart.continuousOn_preimage (hL : IsChart K z L) {p q : ℝ → ℂ} {
   let q' : Icc a b → S := fun t => ⟨q t, hqS t t.2⟩
   have hq' : Continuous q' := by
     rw [hemb.isInducing.continuous_iff]
-    have : e ∘ q' = (Icc a b).restrict p := by
+    have : e ∘ q' = (Icc a b).domRestrict p := by
       funext t; exact (hq t t.2).2
     rw [this]
-    exact hp.restrict
-  rw [continuousOn_iff_continuous_restrict]
+    exact hp.domRestrict
+  rw [continuousOn_iff_continuous_domRestrict]
   exact continuous_subtype_val.comp hq'
 
 /-- the log-lift of a positive Jordan lift -/

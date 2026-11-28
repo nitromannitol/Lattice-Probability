@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.HypothesisTransferSplit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.HypothesisTransferSplit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralLaws
 import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralNullBoundaries
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
@@ -175,7 +175,7 @@ theorem zero_mem_boundaryMask_iff (r : RawCode) (h : RawAdmissible r) :
   have hR : r ∈ rawMask ↔
       (∃ n, (r.1 n).isSome ∧ (0 : Plane) ∈ frontier (rawSlotCell r n : Set Plane)) ∨
         ¬ ∃ n, (r.1 n).isSome ∧ (0 : Plane) ∈ (rawSlotCell r n : Set Plane) := by
-    simp only [rawMask, mem_union, mem_iUnion, mem_compl_iff, mem_inter_iff, mem_setOf_eq]
+    simp only [rawMask, mem_union, mem_iUnion, mem_compl_iff, mem_inter_iff, mem_ofPred_eq]
   rw [hL, hR]
   exact or_congr (exists_vertex_iff r fun K => (0 : Plane) ∈ frontier (K : Set Plane))
     (not_congr (exists_vertex_iff r fun K => (0 : Plane) ∈ (K : Set Plane)))
@@ -217,7 +217,7 @@ theorem rootedRowEnergyDensity_config {φ : ℝ → ℝ} (hφ0 : φ 0 = 0) (e : 
   by_cases hz : (0 : Plane) ∈ RootDensities.boundaryMask (config e).cellsOnly
   · have hr : e.val ∈ rawMask := hmask.1 hz
     rw [rootedRowEnergyDensity, RootDensities.rootAt_eq_none_of_mem_boundaryMask _ hz,
-      rawRootedRowDensity, if_pos hr]
+      rawRootedRowDensity, ite_eq_left hr]
     rfl
   · have hr : e.val ∉ rawMask := fun h => hz (hmask.2 h)
     have hz' : (0 : Plane) ∉ (⋃ v : Vertex e.val, frontier (cell e.val v : Set Plane)) ∪
@@ -239,21 +239,21 @@ theorem rootedRowEnergyDensity_config {φ : ℝ → ℝ} (hφ0 : φ 0 = 0) (e : 
       ⟨v, hvint, fun w hw => huniq w hw⟩
     have hroot : RootDensities.rootAt (config e).cellsOnly 0 = some v := by
       unfold RootDensities.rootAt
-      rw [dif_neg hz, dif_pos hex]
+      rw [dite_eq_right hz, dite_eq_left hex]
       exact congrArg some (huniq _ hex.exists.choose_spec)
     have hslot : RawRootSlot e.val v.val :=
       ⟨v.property, by rw [rawSlotCell_vertex]; exact hvint⟩
     have hother : ∀ n : ℕ, n ≠ v.val →
         (if RawRootSlot e.val n then rawCellFactor e.val n * rawRow φ e.val n else 0) = 0 := by
       intro n hn
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨hs, hi⟩
       have hi' : (0 : Plane) ∈ interior (cell e.val ⟨n, hs⟩ : Set Plane) := by
         rw [← rawSlotCell_vertex]
         exact hi
       exact hn (congrArg Subtype.val (huniq ⟨n, hs⟩ hi'))
-    rw [rootedRowEnergyDensity, hroot, rawRootedRowDensity, if_neg hr, tsum_eq_single v.val hother,
-      if_pos hslot]
+    rw [rootedRowEnergyDensity, hroot, rawRootedRowDensity, ite_eq_right hr, tsum_eq_single v.val hother,
+      ite_eq_left hslot]
     exact rowEnergyDensity_rawConfig hφ0 e.val e.property.choose v
 
 /-- **Each rooted half of the (FE) integrand is a measurable function of the general

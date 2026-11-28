@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyTraceBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyTraceBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VectorTraceMinimizer
 import Mathlib.Topology.MetricSpace.Lipschitz
 
@@ -77,11 +77,11 @@ noncomputable def componentModify (x : V) (φ : ℝ → ℝ) (h : V → ℝ) : V
 
 theorem componentModify_apply_of_reachable (x : V) (φ : ℝ → ℝ) (h : V → ℝ) {v : V}
     (hv : G.toSimpleGraph.Reachable x v) : componentModify G x φ h v = φ (h v) :=
-  if_pos hv
+  ite_eq_left hv
 
 theorem componentModify_apply_of_not_reachable (x : V) (φ : ℝ → ℝ) (h : V → ℝ) {v : V}
     (hv : ¬ G.toSimpleGraph.Reachable x v) : componentModify G x φ h v = h v :=
-  if_neg hv
+  ite_eq_right hv
 
 /-- **A one-component contraction decreases every edge density.** An edge of positive
 conductance joins two vertices of one component, so its two endpoints are modified in the
@@ -137,8 +137,8 @@ theorem coordUpdate_eq_of_coord_eq {f : V → Plane} {i : Fin 2} {k : V → ℝ}
   refine PiLp.ext fun j => ?_
   rw [coordUpdate_apply]
   rcases eq_or_ne j i with hj | hj
-  · rw [if_pos hj, h, hj]
-  · rw [if_neg hj]
+  · rw [ite_eq_left hj, h, hj]
+  · rw [ite_eq_right hj]
 
 /-- Replacing one coordinate by one of no larger energy does not increase the vector
 energy: the coordinate sum of `vectorEnergy` is compared term by term. -/
@@ -150,12 +150,12 @@ theorem vectorEnergy_coordUpdate_le {f : V → Plane} {i : Fin 2} {k : V → ℝ
   rcases eq_or_ne j i with hj | hj
   · have hk : (fun v => coordUpdate f i k v j) = k := by
       funext v
-      rw [coordUpdate_apply, if_pos hj]
+      rw [coordUpdate_apply, ite_eq_left hj]
     rw [hk, hj]
     exact hle
   · have hk : (fun v => coordUpdate f i k v j) = fun v => f v j := by
       funext v
-      rw [coordUpdate_apply, if_neg hj]
+      rw [coordUpdate_apply, ite_eq_right hj]
     rw [hk]
 
 /-! ### The componentwise maximum principle for the plane-valued minimizer -/
@@ -194,7 +194,7 @@ theorem coord_componentModify_eq_of_vector_trace_minimizer {A : Set V}
   intro v
   have hv : coordUpdate f i (componentModify G x φ (fun w => f w i)) v i = f v i :=
     congrArg (fun z : Plane => z i) (congrFun hveq v)
-  rwa [coordUpdate_apply, if_pos rfl] at hv
+  rwa [coordUpdate_apply, ite_eq_left rfl] at hv
 
 /-- **Lower bound on one coordinate over one component.** -/
 theorem le_coord_of_vector_trace_minimizer_on_component {A : Set V}

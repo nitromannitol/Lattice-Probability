@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127A1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127A1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqStop
 import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.Dynkin
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMMoments
@@ -228,8 +228,8 @@ theorem step_bound (hB : IsPlanarBM B P) {r : ι → ℝ≥0} {a : ℝ≥0} (hr 
         (Fp (X ω) * A (Yp (X ω)) Complex.I Complex.I) * (D ω true * D ω true) := by
       intro ω
       rw [toC_eq_smul]
-      simp only [map_add, map_smul, ContinuousLinearMap.add_apply,
-        ContinuousLinearMap.smul_apply, smul_eq_mul]
+      simp only [map_add, map_smul, add_apply,
+        smul_apply, smul_eq_mul]
       ring
     simp_rw [e]
     have i1 := hint2 _ (hFAm 1 1) _ (hFA 1 1) false false
@@ -270,8 +270,8 @@ theorem step_bound (hB : IsPlanarBM B P) {r : ι → ℝ≥0} {a : ℝ≥0} (hr 
       (ae_of_all _ fun ω ↦ ?_)
     simp only [Pi.add_apply]
     rw [toC_eq_smul]
-    simp only [map_add, map_smul, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [map_add, map_smul, add_apply,
+      smul_apply, smul_eq_mul]
     ring
   -- remainder
   set R : Ω → ℝ := fun ω ↦ g (Yp (X ω) + toC (D ω)) - g (Yp (X ω)) -

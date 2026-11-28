@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2TraceLaw at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2TraceLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace
 
@@ -111,16 +111,16 @@ theorem sum_powerset_traceMass (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
     congr 1
     funext γ
     by_cases h : traceSet M γ ⊆ B
-    · rw [if_pos h, Finset.sum_eq_single (traceSet M γ)]
+    · rw [ite_eq_left h, Finset.sum_eq_single (traceSet M γ)]
       · simp
       · intro S _ hS
-        rw [if_neg (Ne.symm hS)]
+        rw [ite_eq_right (Ne.symm hS)]
       · intro hn
         exact absurd (Finset.mem_powerset.mpr h) hn
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply Finset.sum_eq_zero
       intro S hS
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro rfl
       exact h (Finset.mem_powerset.mp hS)
   have hV : ∑ S ∈ B.powerset, Γ.visitMass S =
@@ -130,16 +130,16 @@ theorem sum_powerset_traceMass (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
     congr 1
     funext γ
     by_cases h : γ.visitSet ⊆ B
-    · rw [if_pos h, Finset.sum_eq_single γ.visitSet]
+    · rw [ite_eq_left h, Finset.sum_eq_single γ.visitSet]
       · simp
       · intro S _ hS
-        rw [if_neg (Ne.symm hS)]
+        rw [ite_eq_right (Ne.symm hS)]
       · intro hn
         exact absurd (Finset.mem_powerset.mpr h) hn
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       apply Finset.sum_eq_zero
       intro S hS
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro rfl
       exact h (Finset.mem_powerset.mp hS)
   rw [hT, hV]
@@ -164,10 +164,10 @@ theorem traceMass_eq_visitMass (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
   have hf : ∀ B : Finset V, ∑ S ∈ B.powerset, f S = 0 := by
     intro B
     simp only [f, Finset.sum_sub_distrib, Γ.sum_powerset_traceMass M hM hK B]
-    rw [Finset.sum_ite_eq' B.powerset ∅, if_pos (Finset.empty_mem_powerset B)]
+    rw [Finset.sum_ite_eq' B.powerset ∅, ite_eq_left (Finset.empty_mem_powerset B)]
     ring
   have := eq_zero_of_sum_powerset_eq_zero f hf S
-  simp only [f, if_neg hS, sub_zero] at this
+  simp only [f, ite_eq_right hS, sub_zero] at this
   linarith
 
  
@@ -197,7 +197,7 @@ theorem tsum_trace_event (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
     rw [Finset.sum_eq_single (traceSet M γ)]
     · by_cases h : P (traceSet M γ) <;> simp [h]
     · intro S _ hS
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h, _⟩
       exact hS h.symm
     · simp
@@ -218,7 +218,7 @@ theorem tsum_trace_event (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
     rw [Finset.sum_eq_single γ.visitSet]
     · by_cases h : P γ.visitSet <;> simp [h]
     · intro S _ hS
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h, _⟩
       exact hS h.symm
     · simp
@@ -227,8 +227,8 @@ theorem tsum_trace_event (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef)
   intro S _
   by_cases hPS : P S
   · have hne : S ≠ ∅ := by rintro rfl; exact hP hPS
-    rw [if_pos hPS, if_pos hPS, Γ.traceMass_eq_visitMass M hM hK hne]
-  · rw [if_neg hPS, if_neg hPS]
+    rw [ite_eq_left hPS, ite_eq_left hPS, Γ.traceMass_eq_visitMass M hM hK hne]
+  · rw [ite_eq_right hPS, ite_eq_right hPS]
 
 end EdgeGraph
 

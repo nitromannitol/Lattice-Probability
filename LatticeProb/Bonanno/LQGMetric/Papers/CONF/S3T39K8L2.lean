@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K8L2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K8L2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8L1
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8b
 
@@ -85,7 +85,7 @@ theorem k8l_inv_near {f : ℂ → ℂ} (hfc : ContinuousOn f (closedBall 0 1))
     by_contra h
     exact (he ▸ (⟨hu, fun h' => h (mem_ball.1 h')⟩ : u ∈ S) : u ∈ (∅ : Set ℂ))
   obtain ⟨u₀, hu₀, hmin⟩ := hS.exists_isMinOn hne
-    (((hfc.mono diff_subset).sub continuousOn_const).norm)
+    (((hfc.mono sdiff_subset).sub continuousOn_const).norm)
   have hpos : 0 < ‖f u₀ - f ux‖ := by
     refine norm_pos_iff.2 fun h => hu₀.2 ?_
     rw [hfi hu₀.1 hux (sub_eq_zero.1 h)]
@@ -125,7 +125,7 @@ theorem t39k8_locAccessI : T39K8LocAccessI := by
   have hJ : IsPreconnected (frontier Kh) := by
     rw [hfrKh]
     have := JordanMap.jm_isPreconnected_diff_of_isJordanCurve hJor z₀
-    rwa [diff_singleton_eq_self hz₀F] at this
+    rwa [sdiff_singleton_eq_self hz₀F] at this
   have hJne : (frontier Kh).Nonempty := by
     rw [hfrKh]
     obtain ⟨γ, -, -, he⟩ := hJor

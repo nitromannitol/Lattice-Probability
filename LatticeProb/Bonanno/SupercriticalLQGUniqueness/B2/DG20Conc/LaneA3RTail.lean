@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCCondKernelMean
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCCondKernelAeMono
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldExpTail
@@ -74,7 +74,7 @@ theorem laneA3R_sq_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : M
   
   have hsub : ∀ t, 0 < t → {ω | t ≤ X ω} ⊆ {ω | ENNReal.ofReal (A * Real.exp t) ≤ Z ω} := by
     intro t ht ω hω
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [mem_ofPred_eq] at hω ⊢
     have hXpos : 0 < X ω := lt_of_lt_of_le ht hω
     have hXeq : X ω = Real.log ((Z ω).toReal / A) := by
       rcases le_total 0 (Real.log ((Z ω).toReal / A)) with h | h
@@ -111,7 +111,7 @@ theorem laneA3R_sq_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : M
       have h1 : (P {ω | Z ω = ⊤}).toReal ≤
           (P {ω | ENNReal.ofReal (A * Real.exp t) ≤ Z ω}).toReal :=
         ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono fun ω hω => by
-          simp only [mem_setOf_eq] at hω ⊢; rw [hω]; exact le_top)
+          simp only [mem_ofPred_eq] at hω ⊢; rw [hω]; exact le_top)
       have h2 := htail t ht
       have hpos : 0 < 2 * Real.exp (2 * t) := by positivity
       have h3 : (P {ω | ENNReal.ofReal (A * Real.exp t) ≤ Z ω}).toReal ≤

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.ExcursionBoundedRange
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 
@@ -236,7 +236,7 @@ theorem measurableSet_farExcursionTraj (o : V) (rho : V → ℝ) (R : ℝ) :
             (({_γ : Trajectory V | ¬ (s ≤ t)}) ∪
               (evalProc V s ⁻¹' {q : Option V | q ≠ some o})) := by
       ext γ
-      simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff, Set.mem_preimage]
+      simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_compl_iff, Set.mem_preimage]
       tauto
     rw [hset]
     exact ((measurable_dhit _ measurableSet_Iic).compl).union
@@ -484,7 +484,7 @@ theorem ae_forall_exists_bound_rho_on_excursion (h : IsReflectedWalk G w hmin PF
   have hnotall : ¬ (futureAt PF.X (targetReturnTime PF.X ({o} : Finset V) n) ω ∈
       ⋂ k : ℕ, farExcursionTraj o rho (rho o + k)) := hω n
   rw [Set.mem_iInter] at hnotall
-  push_neg at hnotall
+  push Not at hnotall
   obtain ⟨k, hk⟩ := hnotall
   refine ⟨rho o + k, fun b t hb hbt hno y hXt => ?_⟩
   by_contra hcon

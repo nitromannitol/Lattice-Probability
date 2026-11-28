@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.ExistKerId at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.ExistKerId at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistFTC
 
 /-!
@@ -83,7 +83,7 @@ theorem integral_d12_mul_kerFun (φ : TestC) (q : ℝ × ℂ) :
     simp only [hH, Real.norm_eq_abs, abs_mul]
     by_cases hx : L < ‖p.1‖
     · rw [hL _ hx]; simp
-    · push_neg at hx
+    · push Not at hx
       by_cases hu : p.2 ∈ closedBall (0 : ℂ) (2 * L)
       · rw [indicator_of_mem hu]
         have h1 := (rectInd_bddSupp p.1).bdd p.2

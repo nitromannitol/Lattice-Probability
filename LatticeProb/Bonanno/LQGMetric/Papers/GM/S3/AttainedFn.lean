@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.AttainedFn at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.AttainedFn at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.AttainedSwap
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusL38Trans
 import LatticeProb.Bonanno.LQGMetric.Meas.LocalEventLength
@@ -47,7 +47,7 @@ theorem fn_exists_short_pair {D D' : ContMetric} (hL : D.IsLength) {C : ℝ} (hC
     {u w : ℂ} (huw : C * D.1 (u, w) < D'.1 (u, w)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ x y : ℂ, ‖x - y‖ < δ ∧ C * D.1 (x, y) < D'.1 (x, y) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set gap := D'.1 (u, w) - C * D.1 (u, w) with hgap
   have hgap0 : 0 < gap := by linarith
   set ε := gap / (C + 1) with hε
@@ -256,7 +256,7 @@ theorem gm_S3_2fn : S3_2fn := by
   obtain ⟨-, -, hD, hD'⟩ := hS
   obtain ⟨Ω₀, _, P₀, h₀, hP₀, hh₀⟩ := GFFExist.exists_wholePlaneGFF
   have := hP₀
-  haveI : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
+  have : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
   -- a.s. some `fnF m` occurs (definition of `C_*`, Axiom I)
   have hae : ∀ᵐ ω ∂P₀, ω ∈ ⋃ m, h₀ ⁻¹' fnF D D' C'' m := by
     filter_upwards [hR P₀ h₀ hh₀, hD.length P₀ h₀ (Tight.isGFFPlusCont_of_wp hh₀)] with ω hω hl
@@ -291,7 +291,7 @@ theorem gm_S3_2fn : S3_2fn := by
       have : (0 : ℝ) ≤ m := m.cast_nonneg; linarith)
   have hp : ENNReal.ofReal β ≤ P₀ (h₀ ⁻¹' fnEv D D' C'' 0 m) := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 : ((m + 1 : ℕ) : ℝ≥0∞) * P₀ (h₀ ⁻¹' fnEv D D' C'' 0 m) ≤
         ENNReal.ofReal (1 / 2) := by
       calc _ ≤ ((m + 1 : ℕ) : ℝ≥0∞) * ENNReal.ofReal β := by gcongr

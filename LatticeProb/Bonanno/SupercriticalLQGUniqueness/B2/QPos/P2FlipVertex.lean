@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipVertex at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipVertex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Avoid
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2RayKnight
@@ -124,8 +124,8 @@ theorem hasSum_soupMass_visit_pos (hK : G.precision.PosDef) {t : ℝ} (ht : 0 �
         (if soupVisitCount s p = 0 then G.soupMassAt t s else 0) := by
     funext s
     by_cases hs : soupVisitCount s p = 0
-    · rw [if_pos hs, if_pos hs, hs, pow_zero]; ring
-    · rw [if_neg hs, if_neg hs, sub_zero]
+    · rw [ite_eq_left hs, ite_eq_left hs, hs, pow_zero]; ring
+    · rw [ite_eq_right hs, ite_eq_right hs, sub_zero]
   rw [hfun]
   exact this
 
@@ -207,7 +207,7 @@ theorem hasSum_flip_vertex (hK : G.precision.PosDef) {t : ℝ} (ht : 0 ≤ t) (p
     funext s
     by_cases hs : soupVisitCount s p = 0
     · simp [hs]
-    · simp only [hs, if_false]
+    · simp only [hs, ite_false]
       rw [G.integral_flip_vertex hK s p hκ.le]
       ring
   rw [hfun]

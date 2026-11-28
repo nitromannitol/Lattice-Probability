@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianWeakMarkov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianWeakMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
 import LatticeProb.Bonanno.BouRabeeGwynne.IndependentCoordinatePairs
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
@@ -32,7 +32,7 @@ theorem standardBrownianLaw_indepFun_shift {d : ℕ}
     {μ : Measure (BrownianPath d)} (hμ : IsStandardBrownianLaw μ) (t : ℝ≥0) :
     IndepFun (fun (ω : BrownianPath d) (s : ℝ≥0) ↦ ω (t + s) - ω t)
       (fun (ω : BrownianPath d) (s : Set.Iic t) ↦ ω s) μ := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   let f : Fin d → BrownianPath d → (ℝ≥0 → ℝ) :=
     fun i ω s ↦ ω (t + s) i - ω t i
   let g : Fin d → BrownianPath d → (Set.Iic t → ℝ) :=
@@ -55,11 +55,11 @@ theorem standardBrownianLaw_indepFun_shift {d : ℕ}
   let assemblePast : (Fin d → Set.Iic t → ℝ) → (Set.Iic t → Euc d) :=
     fun b s ↦ WithLp.toLp 2 (fun i ↦ b i s)
   have hmF : Measurable assembleFuture := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro s
     exact (PiLp.continuous_toLp 2 (fun _ : Fin d ↦ ℝ)).measurable.comp (by fun_prop)
   have hmP : Measurable assemblePast := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro s
     exact (PiLp.continuous_toLp 2 (fun _ : Fin d ↦ ℝ)).measurable.comp (by fun_prop)
   exact hvec.comp hmF hmP

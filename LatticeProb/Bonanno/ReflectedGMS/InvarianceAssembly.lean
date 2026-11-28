@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.InvarianceAssembly at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.InvarianceAssembly at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.QuenchedFormulation
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CovarianceRootPropagation
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoercivitySmallJumps
@@ -449,7 +449,7 @@ theorem measurable_lexMin_coord_one :
               {x : Plane | x 0 < (q : ℝ) ∧ x 1 < c + 1 / ((n : ℝ) + 1)}).Nonempty}) := by
     ext K
     simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_iInter, Set.mem_iUnion,
-      Set.mem_inter_iff, Set.mem_setOf_eq]
+      Set.mem_inter_iff, Set.mem_ofPred_eq]
     constructor
     · intro hK n
       have hδ : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
@@ -696,7 +696,7 @@ theorem reflectedInvarianceConclusions_of_named_inputs
   intro n
   filter_upwards [hlift n, hreturn n, hbracket n, hlimit n] with e h1 h2 h3 h4
   intro hn hnt D hG hdat
-  haveI : Nontrivial (Vertex e.val) := hnt
+  have : Nontrivial (Vertex e.val) := hnt
   obtain ⟨Xexp, Xexact, M, hP⟩ := h1 hn hnt D hG hdat
   exact fixedStartConclusions_of_parts e D hG Φ target ⟨n, hn⟩ hP
     (h2 hn hnt D hG hdat).1 (h2 hn hnt D hG hdat).2

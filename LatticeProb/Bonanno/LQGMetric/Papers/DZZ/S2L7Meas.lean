@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Meas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L7Meas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatMeas
 
 /-!
@@ -38,7 +38,7 @@ lemma ball_subset_ball_iff' {y c : ℂ} {ε r : ℝ} (hε : 0 < ε) :
   constructor
   · intro h
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     set τ := max 0 (r - dist y c) with hτ
     have hτ0 : 0 ≤ τ := le_max_left _ _
     have hτε : τ < ε := max_lt hε (by linarith)
@@ -50,7 +50,7 @@ lemma ball_subset_ball_iff' {y c : ℂ} {ε r : ℝ} (hε : 0 < ε) :
       · have hn : (‖y - c‖ : ℝ) ≠ 0 := by simpa [sub_eq_zero] using hyc
         have : y - c + (τ : ℂ) * e = (((‖y - c‖ + τ) / ‖y - c‖ : ℝ) : ℂ) * (y - c) := by
           have hn' : ((‖y - c‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hn
-          simp only [he, if_neg hyc]
+          simp only [he, ite_eq_right hyc]
           push_cast
           field_simp <;> ring
         rw [this, norm_mul, Complex.norm_real, Real.norm_eq_abs,
@@ -62,7 +62,7 @@ lemma ball_subset_ball_iff' {y c : ℂ} {ε r : ℝ} (hε : 0 < ε) :
         by_cases hyc : y = c
         · simp [he, hyc]
         · have hn : (‖y - c‖ : ℝ) ≠ 0 := by simpa [sub_eq_zero] using hyc
-          simp only [he, if_neg hyc, norm_div, Complex.norm_real, Real.norm_eq_abs,
+          simp only [he, ite_eq_right hyc, norm_div, Complex.norm_real, Real.norm_eq_abs,
             abs_norm]
           field_simp
       simp only [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs,
@@ -80,7 +80,7 @@ lemma ball_subset_ball_iff' {y c : ℂ} {ε r : ℝ} (hε : 0 < ε) :
 lemma innerSet_ball (c : ℂ) (r : ℝ) (n : ℕ) :
     innerSet (Metric.ball c r) n = {y | dist y c + 1 / ((n : ℝ) + 1) ≤ r} := by
   ext y
-  simp only [innerSet, mem_setOf_eq]
+  simp only [innerSet, mem_ofPred_eq]
   exact ball_subset_ball_iff' (by positivity)
 
 lemma measurableSet_cEvent_inter_ball {α : Type*} {mα : MeasurableSpace α} (A : Set ℂ)

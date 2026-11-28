@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.ZBCMLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMSAppA.ZBCMLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.MQ.Lem41
 
 /-!
@@ -41,7 +41,7 @@ lemma tiltDensity_cmSigma {U : Opens ℂ} (hadm : ZBAdmissible U) {Z : Ω → Di
     tiltDensity (fun φ ω => Z ω φ) P (cmSigma f) ω = zbDensity f (Z ω) := by
   unfold tiltDensity zbDensity
   rw [covNorm_cmSigma hadm hZ.process f]
-  simp only [comb, cmSigma, Finsupp.support_single_ne_zero _ one_ne_zero,
+  simp only [comb, cmSigma, Finsupp.support_single _ one_ne_zero,
     Finset.sum_singleton, Finsupp.single_eq_same, one_mul]
 
 /-- **Cameron–Martin, law form**: `∫ Ψ(z + T) dν_Z = ∫ Ψ(z) ρ(z) dν_Z`. -/
@@ -63,7 +63,7 @@ theorem zbcm_lintegral {U : Opens ℂ} (hadm : ZBAdmissible U) (hne : (U : Set �
     rw [e1, map_tiltMeasure_cmSigma hadm hne hX f]
     congr 1
     funext ω φ
-    simp only [Function.comp_apply, ContinuousLinearMap.add_apply, hT, X]
+    simp only [Function.comp_apply, add_apply, hT, X]
   have hadd : Measurable fun z : DistOn U => z + T :=
     measurable_distOn_iff.2 fun φ => (measurable_distOn_apply φ).add_const (T φ)
   calc ∫⁻ z, Ψ (z + T) ∂(P.map Z) = ∫⁻ ω, Ψ (Z ω + T) ∂P :=

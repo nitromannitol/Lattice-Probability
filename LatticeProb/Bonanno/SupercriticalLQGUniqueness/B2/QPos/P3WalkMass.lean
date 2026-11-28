@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3WalkMass at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3WalkMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Absorb
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Continuation
 
@@ -174,7 +174,7 @@ theorem pathMass_ge_count (n : ℕ) :
       exact stepVec_injective (add_left_cancel this)
     have hP : ∀ s ∈ valid, (boxConductances n).killedTransition y (site s) = 1 / 4 := by
       intro s hs
-      rw [box_killedTransition_apply, if_pos]
+      rw [box_killedTransition_apply, ite_eq_left]
       rw [hsite s hs]
       exact latticeAdjacent_add_stepVec _ _
     have hmass : ∑ s ∈ valid, ENNReal.ofReal (1 / 4) *

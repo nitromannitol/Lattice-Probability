@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.L1StateTimeIntegrability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.L1StateTimeIntegrability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpOccupationIntegrability
 import Mathlib.MeasureTheory.Integral.Prod
 
@@ -96,7 +96,7 @@ theorem integrable_dyadicStateObservable_time_reflectedSpeedLaw
     (t : ℝ≥0) :
     Integrable (Function.uncurry (dyadicStateObservable PF f))
       ((reflectedSpeedLaw PF m).prod (volume.restrict (Icc 0 (t : ℝ)))) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   apply (integrable_prod_iff'
     (measurable_uncurry_dyadicStateObservable PF f).aestronglyMeasurable).mpr
   refine ⟨ae_of_all _ (fun r ↦
@@ -116,7 +116,7 @@ theorem integrable_dyadicStateObservable_time_start
     (t : ℝ≥0) (z : V) :
     Integrable (Function.uncurry (dyadicStateObservable PF f))
       ((PF.P z).prod (volume.restrict (Icc 0 (t : ℝ)))) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hi := (integrable_dyadicStateObservable_time_reflectedSpeedLaw
     h hG hm hmsum hf t).mono_measure
       (Measure.prod_mono (smul_start_le_reflectedSpeedLaw PF m z) le_rfl)

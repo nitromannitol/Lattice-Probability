@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7Compare1D at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P7Compare1D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Spectral1D
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Gauss1D
@@ -32,12 +32,12 @@ lemma prof_eq_pc (N : ℕ) (s : ℝ) (a : ℤ) : prof N s a = pc N (fun c => (N 
   rfl
 
 lemma integrable_pc (N : ℕ) (α : ℤ → ℝ) : Integrable (pc N α) :=
-  integrable_finset_sum _ fun c _ => integrable_indicator_cell1 N c _
+  integrable_finsetSum _ fun c _ => integrable_indicator_cell1 N c _
 
 lemma integral_pc {N : ℕ} (hN : 0 < N) (α : ℤ → ℝ) :
     ∫ r, pc N α r = (∑ c ∈ sites1 N, α c) / N := by
   unfold pc
-  rw [integral_finset_sum _ fun c _ => integrable_indicator_cell1 N c _, sum_div]
+  rw [integral_finsetSum _ fun c _ => integrable_indicator_cell1 N c _, sum_div]
   refine sum_congr rfl fun c _ => ?_
   rw [integral_const_mul, integral_indicator_one (measurableSet_cell1 N c), volume_cell1 hN]
   ring
@@ -53,7 +53,7 @@ lemma pc_mul_pc {N : ℕ} (hN : 0 < N) (α β : ℤ → ℝ) (r : ℝ) :
     intro c' _
     rw [← indicator_cell1_mul hN]; ring
   rw [sum_congr rfl this]
-  simp only [mul_ite, mul_zero, sum_ite_eq, hc, if_true]
+  simp only [mul_ite, mul_zero, sum_ite_eq, hc, ite_true]
 
  
 def cellCount (N : ℕ) (r : ℝ) : ℝ := pc N (fun _ => 1) r
@@ -235,7 +235,7 @@ theorem integral_prof_sub_gauss_sq_le {N : ℕ} (hN : 10 ≤ N) {a : ℤ}
     by_cases hr : |r| < 1 - 1 / (2 * N)
     · rw [cellCount_eq_one hN0 hr]; simp only [sub_self, zero_mul]
       rw [sq, zero_mul]; exact mul_nonneg (gauss1_nonneg _ _) hB0
-    · push_neg at hr
+    · push Not at hr
       have hfar : 1 / 10 ≤ |x - r| := by
         have h1 : 1 / (2 * (N : ℝ)) ≤ 1 / 20 := by
           rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith

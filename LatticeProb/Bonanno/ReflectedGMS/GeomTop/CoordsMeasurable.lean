@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.CoordsMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.CoordsMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.MeasureTheory.HausdorffPlane
@@ -112,7 +112,7 @@ theorem exists_mem_Icc_integrand_lt {H H' : CellConfig} {j N : ℕ} {a b : ℝ} 
     (hc : dSing H H' < (2 : ℝ≥0∞)⁻¹ ^ ((j + 1) + (N + 1)) * (c * ENNReal.ofReal (b - a))) :
     ∃ r ∈ Icc a b, integrand H H' j N r < c := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hle : c * ENNReal.ofReal (b - a) ≤ ∫⁻ r in Ioi (0 : ℝ), integrand H H' j N r := calc
     c * ENNReal.ofReal (b - a) = ∫⁻ _ in Icc a b, c := by
         rw [setLIntegral_const, Real.volume_Icc]
@@ -152,14 +152,14 @@ theorem exists_matching_of_dSing_lt {H : CellConfig} {j N : ℕ} {a b : ℝ} (ha
   have hδ : restrictionDist (CellConfigOps.capped H (N + 1) (window (ratTuple j) r))
       (CellConfigOps.capped H' (N + 1) (window (ratTuple j) r)) < ENNReal.ofReal (min η 1) := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have hexp : ENNReal.ofReal (Real.exp (-b)) ≤ ENNReal.ofReal (Real.exp (-r)) :=
       ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (by linarith [hr.2]))
     exact (not_le.2 hlt) (mul_le_mul' hexp hge)
   have hcapH : CellConfigOps.capped H (N + 1) (window (ratTuple j) r) =
       some (CellConfigOps.restrictConfig H (window (ratTuple j) r)) := by
     unfold CellConfigOps.capped
-    rw [if_pos (hfin r hr)]
+    rw [ite_eq_left (hfin r hr)]
   have hle1 : ENNReal.ofReal (min η 1) ≤ 1 := by
     rw [← ENNReal.ofReal_one]
     exact ENNReal.ofReal_le_ofReal (min_le_right _ _)
@@ -234,7 +234,7 @@ theorem dist_mapCell_le {f : Plane ≃ₜ Plane} {η : ℝ} (hη : 0 ≤ η) (hf
 theorem restrictConfig_c_of_mem {H : CellConfig} {W : Set Plane} {K K' : Cell}
     (hK : K ∈ H.restrict W) (hK' : K' ∈ H.restrict W) :
     (CellConfigOps.restrictConfig H W).c K K' = H.c K K' :=
-  if_pos ⟨hK, hK'⟩
+  ite_eq_left ⟨hK, hK'⟩
 
 /-! ### Regular windows -/
 
@@ -247,7 +247,7 @@ theorem exists_ratPoint_mem_restrict_finite (H : SingSpace) {K : Cell} (hK : K �
   have hvol : volume w.sing = 0 := volume_eq_zero_of_hausdorffMeasure_one w.hausdorff_sing
   obtain ⟨z, hzK, hzs⟩ : ∃ z ∈ interior (K : Set Plane), z ∉ w.sing := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hpos : 0 < volume (interior (K : Set Plane)) :=
       isOpen_interior.measure_pos volume (H.2.interior_nonempty K hK)
     exact hpos.ne' (measure_mono_null hcon hvol)
@@ -373,7 +373,7 @@ theorem interiorCell_spec {p : Plane} {H : SingSpace} (hH : H ∈ interiorSet p)
     interiorCell p H ∈ H.1.cells ∧ p ∈ interior (interiorCell p H : Set Plane) := by
   have h : ∃ K ∈ H.1.cells, p ∈ interior (K : Set Plane) := hH
   unfold interiorCell
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 theorem interiorCell_eq {p : Plane} {H : SingSpace} {K : Cell} (hK : K ∈ H.1.cells)
@@ -385,7 +385,7 @@ theorem interiorCell_of_notMem {p : Plane} {H : SingSpace} (hH : H ∉ interiorS
     interiorCell p H = refCell := by
   have h : ¬ ∃ K ∈ H.1.cells, p ∈ interior (K : Set Plane) := hH
   unfold interiorCell
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- **Continuity of the interior cell** on `O_p`, for the Hausdorff metric (even when `p` is an
 accumulation point: the matching comes from a regular interior point of the same cell). -/
@@ -459,7 +459,7 @@ theorem isOpen_inter_preimage_pairCond (p₁ p₂ : Plane) {V : Set ℝ} (hV : I
   obtain ⟨hK₂c, hK₂i⟩ := interiorCell_spec hH₂
   have hval : pairCond p₁ p₂ H = H.1.c (interiorCell p₁ H) (interiorCell p₂ H) := by
     unfold pairCond
-    rw [if_pos ⟨hH₁, hH₂⟩]
+    rw [ite_eq_left ⟨hH₁, hH₂⟩]
   obtain ⟨ρ, hρ, hρV⟩ := Metric.isOpen_iff.1 hV _ hHV
   obtain ⟨δ₁, hδ₁, hb₁⟩ := Metric.isOpen_iff.1 isOpen_interior p₁ hK₁i
   obtain ⟨δ₂, hδ₂, hb₂⟩ := Metric.isOpen_iff.1 isOpen_interior p₂ hK₂i
@@ -484,7 +484,7 @@ theorem isOpen_inter_preimage_pairCond (p₁ p₂ : Plane) {V : Set ℝ} (hV : I
   have hval' : pairCond p₁ p₂ H' = H'.1.c (CellConfig.mapCell f (interiorCell p₁ H))
       (CellConfig.mapCell f (interiorCell p₂ H)) := by
     unfold pairCond
-    rw [if_pos ⟨hH'₁, hH'₂⟩, interiorCell_eq hc₁.1 hi₁, interiorCell_eq hc₂.1 hi₂]
+    rw [ite_eq_left ⟨hH'₁, hH'₂⟩, interiorCell_eq hc₁.1 hi₁, interiorCell_eq hc₂.1 hi₂]
   refine ⟨⟨hH'₁, hH'₂⟩, ?_⟩
   show pairCond p₁ p₂ H' ∈ V
   apply hρV
@@ -529,7 +529,7 @@ theorem measurable_pairCond (p₁ p₂ : Plane) : Measurable (pairCond p₁ p₂
     ((isOpen_interiorSet p₁).inter (isOpen_interiorSet p₂))
     (fun _ hV => isOpen_inter_preimage_pairCond p₁ p₂ hV) (y₀ := 0) fun H hH => ?_
   unfold pairCond
-  rw [if_neg hH]
+  rw [ite_eq_right hH]
 
 /-! ### The label events -/
 
@@ -568,10 +568,10 @@ theorem slot_eq (H : SingSpace) (n : ℕ) :
   unfold CellConfig.slot
   by_cases h : ∃ K ∈ H.1.cells, Code.LeastInteriorLabel K n
   · have hH : H ∈ labelSet n := h
-    rw [dif_pos h, if_pos hH]
+    rw [dite_eq_left h, ite_eq_left hH]
     exact congrArg some (interiorCell_eq h.choose_spec.1 h.choose_spec.2.1).symm
   · have hH : H ∉ labelSet n := h
-    rw [dif_neg h, if_neg hH]
+    rw [dite_eq_right h, ite_eq_right hH]
 
 open Classical in
 theorem codeCond_eq (H : SingSpace) (n m : ℕ) :
@@ -582,12 +582,12 @@ theorem codeCond_eq (H : SingSpace) (n m : ℕ) :
   unfold CellConfig.codeCond
   rw [slot_eq H n, slot_eq H m]
   by_cases h₁ : H ∈ labelSet n <;> by_cases h₂ : H ∈ labelSet m
-  · rw [if_pos h₁, if_pos h₂, if_pos ⟨h₁, h₂⟩]
+  · rw [ite_eq_left h₁, ite_eq_left h₂, ite_eq_left ⟨h₁, h₂⟩]
     unfold pairCond
-    rw [if_pos ⟨labelSet_subset n h₁, labelSet_subset m h₂⟩]
-  · rw [if_pos h₁, if_neg h₂, if_neg fun h => h₂ h.2]
-  · rw [if_neg h₁, if_pos h₂, if_neg fun h => h₁ h.1]
-  · rw [if_neg h₁, if_neg h₂, if_neg fun h => h₁ h.1]
+    rw [ite_eq_left ⟨labelSet_subset n h₁, labelSet_subset m h₂⟩]
+  · rw [ite_eq_left h₁, ite_eq_right h₂, ite_eq_right fun h => h₂ h.2]
+  · rw [ite_eq_right h₁, ite_eq_left h₂, ite_eq_right fun h => h₁ h.1]
+  · rw [ite_eq_right h₁, ite_eq_right h₂, ite_eq_right fun h => h₁ h.1]
 
 theorem measurable_slot (n : ℕ) : Measurable fun H : SingSpace => H.1.slot n := by
   classical

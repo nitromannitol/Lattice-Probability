@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.LineConnectedMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.LineConnectedMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
 import Mathlib.Util.AssertNoSorry
@@ -119,7 +119,7 @@ theorem measurable_of_measurable_factor {α β : Type*} [MeasurableSpace α] [Me
 the finitely many adjacencies between those labels. -/
 theorem measurable_induce_codeGraph_connected (S : Finset ℕ) :
     Measurable fun r : Code.RawCode => ((codeGraph r).induce (S : Set ℕ)).Connected := by
-  haveI : Finite (S : Set ℕ) := S.finite_toSet.to_subtype
+  have : Finite (S : Set ℕ) := S.finite_toSet.to_subtype
   refine measurable_of_measurable_factor
     (f := fun (r : Code.RawCode) (a b : (S : Set ℕ)) => (codeGraph r).Adj a b)
     (Measurable.of_eval fun a => Measurable.of_eval fun b => measurable_codeGraph_adj a b) ?_

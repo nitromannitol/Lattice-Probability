@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Kill at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Kill at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Chi
 
@@ -38,7 +38,7 @@ theorem lintegral_occ_split (hb : GoodBM b P) (σ μ a : ℝ)
       ∫⁻ ω, (∫⁻ m in Ioi (0 : ℝ), {m : ℝ | m.toNNReal ≤ hitLevel (dpath σ μ b ω) a}.indicator
           (fun m => Φ (dpath σ μ b ω m.toNNReal)) m) ∂P
         + ∫⁻ x, Φ (x + a) ∂(occ σ μ) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   set T : Ω → ℝ≥0 := fun ω => hitLevel (dpath σ μ b ω) a with hT
   have hU := measurable_uncurry_dpath_toNNReal hb σ μ
   set Bf : Ω → ℝ≥0∞ := fun ω => ∫⁻ u in Ioi (0 : ℝ), Φ (dpath σ μ b ω (T ω + u.toNNReal))
@@ -64,7 +64,7 @@ theorem lintegral_occ_split (hb : GoodBM b P) (σ μ a : ℝ)
     rw [← lintegral_indicator measurableSet_Ioi, indicator_indicator]
     have hset : Ioi (0 : ℝ) ∩ Sᶜ = Ioi (T ω : ℝ) := by
       ext m
-      simp only [hS, mem_inter_iff, mem_Ioi, mem_compl_iff, mem_setOf_eq, not_le]
+      simp only [hS, mem_inter_iff, mem_Ioi, mem_compl_iff, mem_ofPred_eq, not_le]
       constructor
       · rintro ⟨-, h⟩
         exact Real.lt_toNNReal_iff_coe_lt.1 h

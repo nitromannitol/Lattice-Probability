@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianHarmonicExit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianHarmonicExit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedLimit
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteExit
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitStoppingTime
@@ -32,7 +32,7 @@ theorem standardBrownianLaw_integral_exit_harmonic_compactSupport {d : ℕ} (hd 
     {f : Euc d → ℝ} (hf : ContDiff ℝ 2 f) (hsupp : HasCompactSupport f)
     (hh : IsHarmonicOn f U) (z : Euc d) :
     (∫ ω, f (z + ω (continuousExitTime U z ω).toNNReal) ∂μ) = f z := by
-  letI : IsProbabilityMeasure μ := hμ.1
+  let : IsProbabilityMeasure μ := hμ.1
   let τ : BrownianPath d → ℝ≥0∞ := continuousExitTime U z
   have hτ : IsStoppingTime (brownianNaturalFiltration d) τ := isStoppingTime_continuousExitTime hU z
   let σ : ℕ → BrownianPath d → ℝ≥0 := fun n ω ↦ (min (τ ω) (n : ℝ≥0∞)).toNNReal

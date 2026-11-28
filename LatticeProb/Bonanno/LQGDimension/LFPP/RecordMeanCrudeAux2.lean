@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanCrudeAux2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGDimension.LFPP.RecordMeanCrudeAux2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanCrudeAux1
 
 /-!
@@ -284,12 +284,12 @@ lemma m_eq_of_bounds {R L ℓ t : ℝ} {M m : ℕ} (hM0 : 0 < (M : ℝ)) (hR : 0
   have e6 : R * (t * (4 * M)) < R * 1 := mul_lt_mul_of_pos_left ht hR
   have hA : (M : ℝ) ≤ a + 3 / 2 := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_pos hR (sub_pos.2 hc)
     linarith
   have hB : a < M := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := mul_nonneg hR.le (sub_nonneg.2 hc)
     linarith
   have h1 : M < m - 1 + 2 := by

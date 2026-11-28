@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianPredictableMoments at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianPredictableMoments at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteStopping
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianQuadraticMoments
 
@@ -100,16 +100,16 @@ theorem standardBrownianLaw_integral_predictable_trace_zero {d : ℕ}
     exact hind.integrable_mul (hHint i j) (hincrement i j)
   calc
     _ = ∑ i, ∑ j, (∫ ω, H i j ω ∂μ) * (if i = j then (s : ℝ) else 0) := by
-      rw [integral_finset_sum _ (fun i _ ↦ integrable_finset_sum _ (fun j _ ↦ hint i j))]
+      rw [integral_finsetSum _ (fun i _ ↦ integrable_finsetSum _ (fun j _ ↦ hint i j))]
       apply Finset.sum_congr rfl
       intro i hi
-      rw [integral_finset_sum _ (fun j _ ↦ hint i j)]
+      rw [integral_finsetSum _ (fun j _ ↦ hint i j)]
       apply Finset.sum_congr rfl
       intro j hj
       exact standardBrownianLaw_integral_predictable_quadratic hμ t s (hH i j) i j
     _ = (s : ℝ) * ∑ i, ∫ ω, H i i ω ∂μ := by simp [mul_ite, Finset.mul_sum, mul_comm]
     _ = (s : ℝ) * ∫ ω, ∑ i, H i i ω ∂μ := by
-      rw [integral_finset_sum _ (fun i _ ↦ hHint i i)]
+      rw [integral_finsetSum _ (fun i _ ↦ hHint i i)]
     _ = 0 := by simp only [htrace, integral_zero, mul_zero]
 
 end BouRabeeGwynne

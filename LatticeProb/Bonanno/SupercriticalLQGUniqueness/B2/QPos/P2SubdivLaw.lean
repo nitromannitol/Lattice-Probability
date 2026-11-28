@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivLaw at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen
 
@@ -35,9 +35,9 @@ def restrictInl : EuclideanSpace ℝ (SubV V E M) →L[ℝ] EuclideanSpace ℝ V
 theorem gff_subdiv_map_restrict (hM : 2 ≤ M) (hK : Γ.toWired.precision.PosDef) :
     (Γ.subdiv M hM).toWired.gff.map (restrictInl M) = Γ.toWired.gff := by
   have hKM := Γ.subdiv_posDef M hM hK
-  letI : IsGaussian ((Γ.subdiv M hM).toWired.gff) := by
+  let : IsGaussian ((Γ.subdiv M hM).toWired.gff) := by
     unfold WiredConductances.gff; infer_instance
-  letI : IsGaussian ((Γ.subdiv M hM).toWired.gff.map (restrictInl M)) := by infer_instance
+  let : IsGaussian ((Γ.subdiv M hM).toWired.gff.map (restrictInl M)) := by infer_instance
   apply IsGaussian.ext
   · simp only [id]
     rw [(restrictInl (V := V) (E := E) M).integral_id_map IsGaussian.integrable_id]

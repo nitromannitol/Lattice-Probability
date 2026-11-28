@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S2.BilipR at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S2.BilipR at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.Bilip
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocJoint
 
@@ -88,7 +88,7 @@ theorem ae_le_mul_of_blueprint' (hLM16 : LMThm1_6) (h24a : GMS2_4a)
   refine (measure_mono ?_).trans ((measure_union_le _ _).trans ((add_le_add hA hB).trans ?_))
   · rw [← compl_inter]
     refine compl_subset_compl.2 fun ω ⟨h1, h2⟩ => ?_
-    simp only [mem_setOf_eq] at h1 h2 ⊢
+    simp only [mem_ofPred_eq] at h1 h2 ⊢
     have hF : 0 < scaleFac (xiGamma γ) c (k ω) r z :=
       mul_pos (hD₁.tightness.1 r hr0) (Real.exp_pos _)
     calc internalDiam (D₂ (k ω)) (Metric.sphere z r) (annulus z (r / 2) (2 * r))

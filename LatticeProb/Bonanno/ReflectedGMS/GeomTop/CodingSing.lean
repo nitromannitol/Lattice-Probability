@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.CodingSing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GeomTop.CodingSing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
@@ -72,14 +72,14 @@ theorem slot_eq_some_iff_sing (hH : IsSingConfiguration H) {n : ℕ} {K : Cell} 
   constructor
   · intro hs
     by_cases h : ∃ K ∈ H.cells, Code.LeastInteriorLabel K n
-    · rw [dif_pos h] at hs
+    · rw [dite_eq_left h] at hs
       obtain rfl := Option.some_inj.mp hs
       exact h.choose_spec
-    · rw [dif_neg h] at hs
+    · rw [dite_eq_right h] at hs
       cases hs
   · rintro ⟨hK, hl⟩
     have h : ∃ K ∈ H.cells, Code.LeastInteriorLabel K n := ⟨K, hK, hl⟩
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact congrArg some
       (eq_of_leastInteriorLabel_sing hH h.choose_spec.1 hK h.choose_spec.2 hl)
 
@@ -557,7 +557,7 @@ theorem rootedFiniteEnergyDensity_rawConfig_sing (hH : IsSingConfiguration H)
   · have h0' : (0 : Plane) ∈ RootDensities.boundaryMask (Code.rawConfig H.code h).cellsOnly := by
       rw [hmask]
       exact h0
-    rw [RootDensities.rootAt_eq_none_of_mem_boundaryMask _ h0', dif_neg fun hc => hc.1 h0]
+    rw [RootDensities.rootAt_eq_none_of_mem_boundaryMask _ h0', dite_eq_right fun hc => hc.1 h0]
     rfl
   · have h0' : (0 : Plane) ∉ RootDensities.boundaryMask (Code.rawConfig H.code h).cellsOnly := by
       rw [hmask]
@@ -572,11 +572,11 @@ theorem rootedFiniteEnergyDensity_rawConfig_sing (hH : IsSingConfiguration H)
       exact ⟨K, hK, hzK⟩
     have hc : (0 : Plane) ∉ boundaryMask H ∧ ∃ K ∈ H.cells, (0 : Plane) ∈ (K : Set Plane) :=
       ⟨h0, hcov⟩
-    rw [dif_pos hc]
+    rw [dite_eq_left hc]
     obtain ⟨hK1, h0K1⟩ := hc.2.choose_spec
     have hint : (0 : Plane) ∈ interior (hc.2.choose : Set Plane) := by
-      rw [← self_diff_frontier]
-      refine Set.mem_diff_of_mem h0K1 fun hf => h0 ?_
+      rw [← self_sdiff_frontier]
+      refine Set.mem_sdiff_of_mem h0K1 fun hf => h0 ?_
       show (0 : Plane) ∈ (⋃ K ∈ H.cells, frontier (K : Set Plane)) ∪
         (⋃ K ∈ H.cells, (K : Set Plane))ᶜ
       exact Set.mem_union_left _ (Set.mem_iUnion₂.mpr ⟨_, hK1, hf⟩)
@@ -598,7 +598,7 @@ theorem rootedFiniteEnergyDensity_rawConfig_sing (hH : IsSingConfiguration H)
     have hroot : RootDensities.rootAt (Code.rawConfig H.code h).cellsOnly 0 =
         some ((cellEquivSing hH).symm ⟨hc.2.choose, hK1⟩) := by
       unfold RootDensities.rootAt
-      rw [dif_neg h0', dif_pos hex]
+      rw [dite_eq_right h0', dite_eq_left hex]
       exact congrArg some (huniq _ hex.exists.choose_spec)
     have hfe := finiteEnergyDensity_rawConfig_sing hH h
       ((cellEquivSing hH).symm ⟨hc.2.choose, hK1⟩)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceGraph at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTraceGraph at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTargetTrace
 
 /-!
@@ -45,7 +45,7 @@ theorem finiteTargetGraph_c_of_ne (hG : G.toSimpleGraph.Connected)
     (finiteTargetGraph G hG A hA).c x y =
       ∑' z, G.c x.1 z * G.harmonicMeasure hG A z y.1 := by
   classical
-  exact if_neg hxy
+  exact ite_eq_right hxy
 
 /-- The total trace conductance removes only the return-to-self coefficient. -/
 theorem finiteTargetGraph_pi (hG : G.toSimpleGraph.Connected)
@@ -106,9 +106,9 @@ theorem finiteTargetGraph_basis_pairing
   classical
   by_cases hxy : x = y
   · subst y
-    rw [if_pos rfl, energyMin_indic_pairing_diagonal G hG hA x.2,
+    rw [ite_eq_left rfl, energyMin_indic_pairing_diagonal G hG hA x.2,
       finiteTargetGraph_pi]
-  · rw [if_neg hxy, finiteTargetGraph_c_of_ne G hG A hA hxy,
+  · rw [ite_eq_right hxy, finiteTargetGraph_c_of_ne G hG A hA hxy,
       G.dirichletForm_comm]
     exact energyMin_indic_pairing_offDiagonal G hG hA x.2
       (fun h => hxy (Subtype.ext h.symm))

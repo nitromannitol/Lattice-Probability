@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.SurrogateMatching at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4cO.SurrogateMatching at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Surrogate
 
@@ -64,18 +64,18 @@ theorem piece_rep_apply {n : ℕ} (hn : IsRep R σ M n) (t : ℝ) :
     piece R σ M n t = c (e (qOf n) + clampT (x (qOf n) - e (qOf n)) t) := by
   have hM := hG.len _ hn.1
   have hle : 0 ≤ x (qOf n) - e (qOf n) := by linarith [hG.fam.lt _ (hG.inU_mem hn.1)]
-  simp only [piece, if_pos hn]
+  simp only [piece, ite_eq_left hn]
   change σ (qOf n) (clampT (M (qOf n)) t) = _
   rw [hG.seg _ hn.1, clampSeg_eq_clampT, hM, clampT_clampT hle]
 
 theorem piece_dead_apply {n : ℕ} (hn : ¬ IsRep R σ M n) (t : ℝ) :
     piece R σ M n t = (R : ℂ) := by
-  simp only [piece, if_neg hn]
+  simp only [piece, ite_eq_right hn]
   rfl
 
 theorem pieceLen_rep {n : ℕ} (hn : IsRep R σ M n) :
     pieceLen R σ M n = x (qOf n) - e (qOf n) := by
-  simp only [pieceLen, if_pos hn]
+  simp only [pieceLen, ite_eq_left hn]
   exact hG.len _ hn.1
 
 /-- Endpoints of excursions lie on the circle `|w| = R`. -/
@@ -281,7 +281,7 @@ def τs (hG : GoodStore R c e x σ M) (t : ℝ) : ℝ :=
 theorem τc_eq {n : ℕ} (hn : IsRep R σ M n) {t : ℝ} (ht : c t ∈ ball (0 : ℂ) R)
     (htn : t ∈ Ioo (e (qOf n)) (x (qOf n))) :
     hG.τc t = cumT (seqLen R σ M) (2 * n) + (t - e (qOf n)) := by
-  simp only [τc, dif_pos ht, hG.idxOf_eq hn ht htn]
+  simp only [τc, dite_eq_left ht, hG.idxOf_eq hn ht htn]
 
 theorem τs_eq {n : ℕ} (hn : IsRep R σ M n) {t : ℝ}
     (ht : surrogate R σ M t ∈ ball (0 : ℂ) R)
@@ -289,7 +289,7 @@ theorem τs_eq {n : ℕ} (hn : IsRep R σ M n) {t : ℝ}
       (cumT (seqLen R σ M) (2 * n) + (x (qOf n) - e (qOf n)))) :
     hG.τs t = e (qOf n) + (t - cumT (seqLen R σ M) (2 * n)) := by
   have := hG.range_unique (hG.idxOf'_spec ht).1 hn (hG.idxOf'_spec ht).2 htn
-  simp only [τs, dif_pos ht, this]
+  simp only [τs, dite_eq_left ht, this]
 
 theorem matching_c : IsUMatching c (surrogate R σ M) (ball (0 : ℂ) R) hG.τc := by
   refine ⟨fun t ht => ?_, fun a b hab => ?_, fun t t' ht ht' heq => ?_⟩
@@ -413,7 +413,7 @@ theorem rootIdx_eq : rootIdx R σ M = hG.idxOf (hG.root_mem_U hroot) := by
   have hex : ∃ n, IsRootRep R σ M n :=
     ⟨hG.idxOf h0, (hG.isRootRep_iff hroot huniq _).2 ⟨hrep, hmem⟩⟩
   unfold rootIdx
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have hspec := (hG.isRootRep_iff hroot huniq _).1 (Nat.find_spec hex)
   exact hG.rep_unique hspec.1 hrep hspec.2 hmem
 
@@ -454,7 +454,7 @@ theorem τc_root : hG.τc 0 = rootTime R σ M := by
   have h0 := hG.root_mem_U hroot
   unfold rootTime
   rw [hG.hitTime_root hroot huniq, hG.rootIdx_eq hroot huniq]
-  simp only [τc, dif_pos h0]
+  simp only [τc, dite_eq_left h0]
   ring
 
 theorem τs_root : hG.τs (rootTime R σ M) = 0 := by

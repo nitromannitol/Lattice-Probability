@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.Surrogate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4cO.Surrogate at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Concat
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.DetLocality
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cP.Excursions
@@ -263,7 +263,7 @@ theorem measurableSet_isRep (n : ℕ) : MeasurableSet {ξ : SurrData | IsRep R �
       by_cases hpos : 0 < ξ.2 (qOf m)
       · exact Or.inr (h hpos)
       · exact Or.inl (not_lt.1 hpos)
-  · simp only [hm, false_implies, setOf_true, MeasurableSet.univ]
+  · simp only [hm, false_implies, ofPred_true, MeasurableSet.univ]
 
 theorem measurable_piece (n : ℕ) : Measurable fun ξ : SurrData => piece R ξ.1 ξ.2 n := by
   unfold piece

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Geometry.DiameterBlockIndex at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Geometry.DiameterBlockIndex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicApproximation
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -91,7 +91,7 @@ theorem square_upper_apply (D : Grid) (s : SquareIndex) (i : Fin 2) :
 theorem square_subset_parent (D : Grid) (s : SquareIndex) :
     (square D s).carrier ⊆ (square D (parent D s)).carrier := by
   intro z hz
-  simp only [Rectangle.carrier, Set.mem_setOf_eq] at hz ⊢
+  simp only [Rectangle.carrier, Set.mem_ofPred_eq] at hz ⊢
   intro i
   obtain ⟨h1, h2⟩ := hz i
   rw [square_lower_apply] at h1
@@ -122,7 +122,7 @@ theorem square_subset_parent (D : Grid) (s : SquareIndex) :
 theorem patchVertices_mono (F : IndexedCells V) {Q R : Rectangle}
     (h : Q.carrier ⊆ R.carrier) : patchVertices F Q ⊆ patchVertices F R := by
   intro v hv
-  simp only [patchVertices, Set.mem_setOf_eq, Hits] at hv ⊢
+  simp only [patchVertices, Set.mem_ofPred_eq, Hits] at hv ⊢
   obtain ⟨z, hz1, hz2⟩ := hv
   exact ⟨z, hz1, h hz2⟩
 
@@ -320,7 +320,7 @@ theorem exists_step_lt_of_lt_ancestor (F : IndexedCells V) (D : Grid) (s : Squar
     (J : ℕ) (hJ : inverseRatio F D s < inverseRatio F D (ancestor D s J)) :
     ∃ i : ℕ, inverseRatio F D (ancestor D s i) < inverseRatio F D (ancestor D s (i + 1)) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hall : ∀ j : ℕ, inverseRatio F D (ancestor D s j) ≤ inverseRatio F D s := by
     intro j
     induction j with

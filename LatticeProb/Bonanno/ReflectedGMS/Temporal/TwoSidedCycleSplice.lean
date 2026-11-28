@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedCycleSplice at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TwoSidedCycleSplice at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationCoding
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationActual
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.BernoulliCycleInvariant
@@ -171,7 +171,7 @@ theorem leftLim_eq_some_iff {x : Trajectory ℕ} {t : ℝ≥0} {y : ℕ} :
   · rintro ⟨a, hat, ha⟩
     have hex : ∃ y : ℕ, ∃ a < t, ∀ s ∈ Ioo a t, x s = some y := ⟨y, a, hat, ha⟩
     unfold leftLim
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     obtain ⟨a', hat', ha'⟩ := hex.choose_spec
     obtain ⟨s, hs1, hs2⟩ := exists_between (max_lt hat hat')
     have h1 := ha s ⟨lt_of_le_of_lt (le_max_left _ _) hs1, hs2⟩
@@ -272,10 +272,10 @@ theorem isRegLL_shiftBy {x : Trajectory ℕ} (hx : IsRegLL x) (T : ℝ≥0) :
 noncomputable def glue (p : Trajectory ℕ) (T : ℝ≥0) (q : Trajectory ℕ) : Trajectory ℕ :=
   fun s => if s < T then p s else q (s - T)
 
-theorem glue_of_lt {p q : Trajectory ℕ} {T s : ℝ≥0} (h : s < T) : glue p T q s = p s := if_pos h
+theorem glue_of_lt {p q : Trajectory ℕ} {T s : ℝ≥0} (h : s < T) : glue p T q s = p s := ite_eq_left h
 
 theorem glue_of_le {p q : Trajectory ℕ} {T s : ℝ≥0} (h : T ≤ s) : glue p T q s = q (s - T) :=
-  if_neg (not_lt.2 h)
+  ite_eq_right (not_lt.2 h)
 
 theorem isRegLL_glue {p q : Trajectory ℕ} (hp : IsRegLL p) (hq : IsRegLL q) (T : ℝ≥0) :
     IsRegLL (glue p T q) := by
@@ -330,10 +330,10 @@ noncomputable def revPiece (x : Trajectory ℕ) (T : ℝ≥0) : Trajectory ℕ :
   fun u => if u < T then leftLim x (T - u) else none
 
 theorem revPiece_of_lt {x : Trajectory ℕ} {T u : ℝ≥0} (h : u < T) :
-    revPiece x T u = leftLim x (T - u) := if_pos h
+    revPiece x T u = leftLim x (T - u) := ite_eq_left h
 
 theorem revPiece_of_le {x : Trajectory ℕ} {T u : ℝ≥0} (h : T ≤ u) : revPiece x T u = none :=
-  if_neg (not_lt.2 h)
+  ite_eq_right (not_lt.2 h)
 
 theorem tsub_lt_of_lt_add' {a b c : ℝ≥0} (hc : 0 < c) (h : a < b + c) : a - b < c := by
   by_cases hba : b ≤ a
@@ -419,12 +419,12 @@ theorem concat_of_bracket {piece : ℕ → Trajectory ℕ} {len : ℕ → ℝ≥
   have hex : ∃ k, Bracket len k t := ⟨k, h⟩
   have hk : hex.choose = k := bracket_unique hex.choose_spec h
   unfold concat
-  rw [dif_pos hex, hk]
+  rw [dite_eq_left hex, hk]
 
 theorem concat_of_not {piece : ℕ → Trajectory ℕ} {len : ℕ → ℝ≥0} {t : ℝ≥0}
     (h : ¬ ∃ k, Bracket len k t) : concat piece len t = none := by
   unfold concat
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 theorem exists_bracket {len : ℕ → ℝ≥0} {t : ℝ≥0} (h : ∃ k, t < psum len k) :
     ∃ k, Bracket len k t := by
@@ -745,9 +745,9 @@ theorem rhoRaw_spliceRaw (ω : ℤ → Cyc v) :
       rw [retLen, hret]
       rfl
     have hL := Cyc.len_pos (ω 0)
-    rw [spliceRaw, if_pos hg, spliceRaw, if_pos hg']
+    rw [spliceRaw, ite_eq_left hg, spliceRaw, ite_eq_left hg']
     unfold rhoRaw
-    rw [if_neg (by simp only; rw [hret]; exact WithTop.coe_ne_top)]
+    rw [ite_eq_right (by simp only; rw [hret]; exact WithTop.coe_ne_top)]
     have e1 : shiftBy (ω 0).1.2 (fwdPath ω) = fwdPath (Temporal.cycleShift ω) := by
       funext s
       show fwdPath ω (s + (ω 0).1.2) = fwdPath (Temporal.cycleShift ω) s
@@ -761,9 +761,9 @@ theorem rhoRaw_spliceRaw (ω : ℤ → Cyc v) :
       · rw [revPiece_of_le (not_lt.1 hu), revPiece_of_le (not_lt.1 hu)]
     simp only [hlen, e1, e2, bwdPath_shift]
   · have hg' : ¬ GoodSeq (Temporal.cycleShift ω) := fun h => hg ((goodSeq_shift_iff ω).1 h)
-    rw [spliceRaw, if_neg hg, spliceRaw, if_neg hg']
+    rw [spliceRaw, ite_eq_right hg, spliceRaw, ite_eq_right hg']
     unfold rhoRaw
-    rw [if_pos fwdReturn_cem]
+    rw [ite_eq_left fwdReturn_cem]
 
 /-- **`splice ∘ cycleShift = ρ ∘ splice`**, for every two-sided cycle sequence. -/
 theorem rho_splice (ω : ℤ → Cyc v) : rho (splice ω) = splice (Temporal.cycleShift ω) :=
@@ -821,7 +821,7 @@ theorem measurable_leftLim_at {α : Type*} [MeasurableSpace α] {f : α → Traj
     have hset : (fun a => leftLim (f a) (T a)) ⁻¹' {some y} = {a | 0 < T a} ∩
         ⋃ N : ℕ, ⋂ n : ℕ, {a | N ≤ n → f a (T a - δ n) = some y} := by
       ext a
-      simp only [mem_preimage, mem_singleton_iff, key, mem_inter_iff, mem_setOf_eq, mem_iUnion,
+      simp only [mem_preimage, mem_singleton_iff, key, mem_inter_iff, mem_ofPred_eq, mem_iUnion,
         mem_iInter]
     rw [hset]
     refine (measurableSet_lt measurable_const hT).inter
@@ -829,7 +829,7 @@ theorem measurable_leftLim_at {α : Type*} [MeasurableSpace α] {f : α → Traj
     by_cases hNn : N ≤ n
     · simp only [hNn, true_implies]
       exact hev n (measurableSet_option {some y})
-    · simp only [hNn, false_implies, setOf_true]
+    · simp only [hNn, false_implies, ofPred_true]
       exact MeasurableSet.univ
   refine measurable_to_countable' fun o => ?_
   cases o with
@@ -868,7 +868,7 @@ theorem measurable_concat_apply {α : Type*} [MeasurableSpace α] {piece : α �
         ((⋃ k, {a | Bracket (len a) k t})ᶜ ∩ {_a | (none : Option ℕ) = o}) := by
     ext a
     simp only [mem_preimage, mem_singleton_iff, mem_union, mem_iUnion, mem_inter_iff,
-      mem_setOf_eq, mem_compl_iff, not_exists]
+      mem_ofPred_eq, mem_compl_iff, not_exists]
     constructor
     · intro h
       by_cases hex : ∃ k, Bracket (len a) k t
@@ -980,7 +980,7 @@ theorem measurable_fwdReturn : Measurable fun p : TwoSidedReg => fwdReturn p.1.1
       show hitAfter Xs (some '' (({w} : Finset ℕ) : Set ℕ))
         (exitAfter Xs (fun _ => ((0 : ℝ≥0) : WithTop ℝ≥0))) p = _
       exact hitAfter_eq_denseHitAfter_of_rightRegular hreg (admissibleTarget_image {w}) hexit hDd
-  haveI : MeasurableSingletonClass (Option ℕ) := ⟨fun _ => measurableSet_option _⟩
+  have : MeasurableSingletonClass (Option ℕ) := ⟨fun _ => measurableSet_option _⟩
   have hG : Measurable fun q : TwoSidedReg × Option ℕ => q.2.elim ⊤ fun w => R w q.1 := by
     refine measurable_from_prod_countable_left fun o => ?_
     cases o with
@@ -1026,8 +1026,8 @@ theorem measurable_rhoRaw : Measurable fun p : TwoSidedReg => rhoRaw p.1 := by
     funext p
     unfold rhoRaw
     by_cases hp : fwdReturn p.1.1 = ⊤
-    · rw [if_pos hp, if_pos (show p ∈ (fun p : TwoSidedReg => fwdReturn p.1.1) ⁻¹' {⊤} from hp)]
-    · rw [if_neg hp, if_neg (show p ∉ (fun p : TwoSidedReg => fwdReturn p.1.1) ⁻¹' {⊤} from hp)]
+    · rw [ite_eq_left hp, ite_eq_left (show p ∈ (fun p : TwoSidedReg => fwdReturn p.1.1) ⁻¹' {⊤} from hp)]
+    · rw [ite_eq_right hp, ite_eq_right (show p ∉ (fun p : TwoSidedReg => fwdReturn p.1.1) ⁻¹' {⊤} from hp)]
   rw [heq]
   exact h
 

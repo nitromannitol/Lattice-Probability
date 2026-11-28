@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AtomlessUncond at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.AtomlessUncond at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.LogSingularity
@@ -150,7 +150,7 @@ theorem measure_closedBall_le_of_tight {U : Set ℂ} {z : ℂ} {νs : ℕ → Me
     have h1 := hts j hw
     refine ⟨hδU h1.1, fun hwz => ?_⟩
     have h2 := h1.2
-    rw [mem_setOf_eq, mem_singleton_iff.1 hwz, dist_self] at h2
+    rw [mem_ofPred_eq, mem_singleton_iff.1 hwz, dist_self] at h2
     have : (0 : ℝ) < 1 / ((j : ℝ) + 1) := by positivity
     linarith
   have hh0 : ∀ j w, 0 ≤ h j w := fun j w => mul_nonneg trapC_nonneg cutC_nonneg
@@ -167,7 +167,7 @@ theorem measure_closedBall_le_of_tight {U : Set ℂ} {z : ℂ} {νs : ℕ → Me
     rw [← ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ (hh0 j))]
     have hlim := (ENNReal.continuous_ofReal.tendsto _).comp (hloc.2.2 _ (hhc j) (hhcs j) (hhU j))
     refine le_of_tendsto hlim ?_
-    filter_upwards [hε, hfin _ (hhcs j) ((hhU j).trans diff_subset)] with k hk hkf
+    filter_upwards [hε, hfin _ (hhcs j) ((hhU j).trans sdiff_subset)] with k hk hkf
     simp only [Function.comp]
     rw [ofReal_integral_eq_lintegral_ofReal (integrable_of_finite_tsupport (hhc j) (hhcs j) hkf)
       (ae_of_all _ (hh0 j))]
@@ -260,7 +260,7 @@ theorem isVagueLimitOn_of_local_of_tight {U : Set ℂ} (hU : IsOpen U) {z : ℂ}
     have h' : ∀ᶠ k in atTop, νs k (Metric.ball z δ) ≤ ENNReal.ofReal ε :=
       h.mono fun k hk => (measure_mono (Metric.ball_subset_ball (min_le_left _ _))).trans hk
     exact ⟨δ, hδ, hδU, h', measure_closedBall_le_of_tight hloc hfin hδ hδU h'⟩
-  refine ⟨measure_mono_null (compl_subset_compl.2 diff_subset) hloc.1, fun K hK hKU => ?_,
+  refine ⟨measure_mono_null (compl_subset_compl.2 sdiff_subset) hloc.1, fun K hK hKU => ?_,
     fun f hf hfc hfU => ?_⟩
   · obtain ⟨δ, hδ, -, -, hμ⟩ := hsm 1 one_pos
     have h1 : K ⊆ (K \ Metric.ball z (δ / 2)) ∪ Metric.closedBall z (δ / 2) := fun w hw => by
@@ -296,7 +296,7 @@ theorem isVagueLimitOn_of_local_of_tight {U : Set ℂ} (hU : IsOpen U) {z : ℂ}
       intro w hw
       refine ⟨hfU (tsupport_mul_subset_left hw), fun hwz => ?_⟩
       have := tsupport_cutC_subset z j (tsupport_mul_subset_right hw)
-      rw [mem_setOf_eq, mem_singleton_iff.1 hwz, dist_self] at this
+      rw [mem_ofPred_eq, mem_singleton_iff.1 hwz, dist_self] at this
       have : (0 : ℝ) < 1 / ((j : ℝ) + 1) := by positivity
       linarith
     have hconv := hloc.2.2 (fun w => f w * cutC z j w) (hf.mul continuous_cutC) hfc.mul_right hgU
@@ -362,7 +362,7 @@ theorem logFactorA_le_sum {γ α : ℝ} (hγ : 0 < γ) {z w : ℂ} {k m : ℕ} (
   by_cases hd : ‖w - z‖ ≤ radius k
   · rw [indicator_of_mem (mem_annIC hd), Pi.one_apply, mul_one]
     exact le_add_left (ENNReal.ofReal_le_ofReal (logFactorA_le_of_near hγ hd))
-  · push_neg at hd
+  · push Not at hd
     have hk1 : radius (k - 1 + 1) ≤ ‖w - z‖ := by
       rw [Nat.sub_add_cancel (by omega)]; exact hd.le
     have hex : ∃ n, radius (n + 1) ≤ ‖w - z‖ := ⟨k - 1, hk1⟩
@@ -373,7 +373,7 @@ theorem logFactorA_le_sum {γ α : ℝ} (hγ : 0 < γ) {z w : ℂ} {k m : ℕ} (
       omega
     have hmn : m ≤ n := by
       by_contra h
-      push_neg at h
+      push Not at h
       have := AreaExist.aradius_anti (show n + 1 ≤ m by omega)
       linarith
     have hdn : ‖w - z‖ ≤ radius n := by
@@ -416,7 +416,7 @@ theorem withDensity_logFactorA_le_far {γ α : ℝ} (hγ : 0 < γ) (z : ℂ) (μ
     _ = _ := by
         rw [lintegral_add_left (Finset.measurable_sum _ fun n _ =>
             (measurable_one.indicator (hmeas n)).const_mul _),
-          lintegral_finset_sum _ fun n _ => (measurable_one.indicator (hmeas n)).const_mul _,
+          lintegral_finsetSum _ fun n _ => (measurable_one.indicator (hmeas n)).const_mul _,
           lintegral_const_mul _ (measurable_one.indicator (hmeas k)),
           lintegral_indicator_one (hmeas k)]
         congr 1
@@ -540,7 +540,7 @@ theorem ae_tsum_ne_top_of_moments [IsProbabilityMeasure P] {T : ℕ → Ω → �
         have h1 : bb (n + N) ≤ 1 := hN (n + N) (Nat.le_add_left _ _)
         have ha1 : w (n + N + n₀) * T (n + N + n₀) ω ≤ 1 := by
           by_contra h
-          push_neg at h
+          push Not at h
           exact absurd h1 (not_le.2 (ENNReal.one_lt_rpow h hp0))
         calc w (n + N + n₀) * T (n + N + n₀) ω =
               (w (n + N + n₀) * T (n + N + n₀) ω) ^ (1 : ℝ) := (ENNReal.rpow_one _).symm

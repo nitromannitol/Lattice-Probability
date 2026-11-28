@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupMarkov at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SemigroupMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.EulerResolvent
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ParameterizedResolventMarkov
 
@@ -40,7 +40,7 @@ private theorem parameterizedResolvent_pow_contraction_fixed
         G m hm hh (((parameterizedResolvent G m h) ^ n) f) hC hzero
         (fun v ↦ congrFun ih v)
       simpa only [parameterizedResolventFunction, pow_succ',
-        ContinuousLinearMap.mul_apply] using hstep
+        mul_apply_eq_comp] using hstep
 
 /-- The actual full-form semigroup preserves every pointwise fixed set of a
 normal contraction on decoded weighted `L²` data. -/

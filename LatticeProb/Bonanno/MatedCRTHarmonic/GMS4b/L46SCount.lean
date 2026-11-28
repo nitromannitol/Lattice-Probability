@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4b.L46SCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4b.L46SCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SBridge
 
 /-!
@@ -106,7 +106,7 @@ theorem locDegIn_le_three_graph_balls {ω : MatedCRT.Path2}
   let G : SimpleGraph ℤ := (MatedCRT.graph ε ω h).adj
   let GS : SimpleGraph S := G.induce S
   have hSfinite : S.Finite := Set.finite_Icc _ _
-  letI : Fintype S := hSfinite.fintype
+  let : Fintype S := hSfinite.fintype
   classical
   let x : ℤ := ⌈t₀ / ε⌉
   obtain ⟨hr₁, hr₂, hr₃⟩ := three_root_indices_mem_covered_interval hε hwindow hconf

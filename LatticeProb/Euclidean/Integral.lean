@@ -247,7 +247,7 @@ lemma annulus_rpow_integral {d : ℕ} (hd : 1 ≤ d) {a b : ℝ} (ha : 0 < a) (h
       (MeasurableEquiv.toLp 2 _).measurableEmbedding
       (fun y : EuclideanSpace ℝ (Fin d) => profile d a b ‖y‖)
   rw [h1, h2]
-  haveI : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
+  have : Nontrivial (EuclideanSpace ℝ (Fin d)) :=
     Module.nontrivial_of_finrank_pos (by rw [finrank_euclideanSpace_fin]; omega)
   rw [MeasureTheory.integral_fun_norm_addHaar volume (profile d a b)]
   rw [finrank_euclideanSpace_fin, nsmul_eq_mul, smul_eq_mul]
@@ -299,7 +299,7 @@ lemma inner_annulus_subset_cubeUnion (d : ℕ) (R : ℝ) :
   intro x hx
   have hx' : 5 * Real.sqrt d / 2 ≤ radius x ∧ radius x ≤ R - Real.sqrt d / 2 := hx
   have hxcube : x ∈ cube (fun k => ⌊x k + 1 / 2⌋) := by
-    simp only [cube, Set.mem_setOf_eq]
+    simp only [cube, Set.mem_ofPred_eq]
     intro k
     have h1 := Int.floor_le (x k + 1 / 2)
     have h2 := Int.lt_floor_add_one (x k + 1 / 2)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyUnif at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HeatMollifyUnif at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyKolm
 
 /-!
@@ -134,7 +134,7 @@ theorem IsGFFPlusBddCont.ae_tendstoLocallyUniformly_heatMollify (hh : IsGFFPlusB
     have hzR : ‖z‖ ≤ R := by simpa using hz
     have e : h ω (heatDiff s z n) = (h ω - ofCont (f ω)) (heatDiff s z n) +
         ofCont (f ω) (heatDiff s z n) := by
-      simp only [ContinuousLinearMap.sub_apply, sub_add_cancel]
+      simp only [sub_apply, sub_add_cancel]
     rw [e]
     refine (abs_add_le _ _).trans (add_le_add (hn z hz) ?_)
     rw [ofCont_apply_heat]

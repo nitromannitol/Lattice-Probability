@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCompactLimits at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCompactLimits at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCompactSpace
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompactCoreAlgebra
 import Mathlib.Topology.ClusterPt
@@ -97,7 +97,7 @@ theorem existsUnique_tendsto_of_coordinate_limits
       Tendsto u l (nhds z) ∧
       (∀ x, indicatorCoordinate feature bound hbound x z = indicatorLimit x) ∧
       ∀ i, coordinate feature bound hbound i z = featureLimit i := by
-  haveI : NeBot (map u l) := map_neBot
+  have : NeBot (map u l) := map_neBot
   obtain ⟨z, hz⟩ := exists_clusterPt_of_compactSpace (map u l)
   have hzmap : MapClusterPt z l u := hz
   have hzI : ∀ x, indicatorCoordinate feature bound hbound x z = indicatorLimit x :=

@@ -59,7 +59,7 @@ retTime + k`. -/
 private theorem norm_indG_one_le_of_mem_linSet {g : ℕ → Ω → ℝ} (hg : ∀ n x, 0 ≤ g n x) (T : Ω → Ω)
     (C : ℝ) (k : ℕ) {x : Ω} (hx : x ∈ linSet g C k) :
     ‖indG g T (linSet g C k) 1 x‖ ≤ |C| * (retTime T (linSet g C k) x : ℝ) + k := by
-  simp only [linSet, Set.mem_setOf_eq] at hx
+  simp only [linSet, Set.mem_ofPred_eq] at hx
   rw [show indG g T (linSet g C k) 1 x = g (retTime T (linSet g C k) x) x from
       by simp [indG, retSum, birkhoffSum_one],
     Real.norm_of_nonneg (hg _ _)]

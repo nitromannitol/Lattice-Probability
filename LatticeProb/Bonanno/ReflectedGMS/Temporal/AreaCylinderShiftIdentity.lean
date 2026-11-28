@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedStationaryLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -119,7 +119,7 @@ theorem reflectedGridEvent_succ_inter (PF : ProcessFamily V) (δ : ℝ≥0) (n :
       reflectedGridEvent PF δ n v ∩
         {ω | PF.X (((n + 1 : ℕ) : ℝ≥0) * δ) ω = some (v (n + 1))} := by
   ext ω
-  simp only [reflectedGridEvent, mem_setOf_eq, mem_inter_iff, Finset.mem_range]
+  simp only [reflectedGridEvent, mem_ofPred_eq, mem_inter_iff, Finset.mem_range]
   constructor
   · intro hgrid
     exact ⟨fun i hi => hgrid i (by omega), hgrid (n + 1) (by omega)⟩
@@ -153,7 +153,7 @@ theorem reflectedGridEvent_start_real_processTransition
       have hmeas : MeasurableSet {ω : PF.Ω | PF.X 0 ω = some (v 0)} :=
         PF.measurable_X 0 (measurableSet_singleton _)
       have hcompl : PF.P (v 0) {ω : PF.Ω | PF.X 0 ω = some (v 0)}ᶜ = 0 := by
-        rw [Set.compl_setOf]
+        rw [Set.compl_ofPred]
         exact ae_iff.mp (h (v 0)).1
       rw [measureReal_def, (prob_compl_eq_zero_iff hmeas).mp hcompl, ENNReal.toReal_one]
   | succ n ih =>

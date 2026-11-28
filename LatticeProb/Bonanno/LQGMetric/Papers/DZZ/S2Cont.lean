@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2Cont at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2Cont at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2Box
 
 /-!
@@ -81,7 +81,7 @@ theorem dzz_lemma26_core {K : ℝ} (hK : 0 < K) :
       linarith only [this, hx]
     have : 1 ≤ C * Real.exp (-a ^ 2 / C) := by nlinarith only [he, h2C]
     linarith only [this, h1]
-  push_neg at hsmall
+  push Not at hsmall
   -- the covering boxes
   set ℓ := Real.log (k + 1) with hℓ_def
   have hk1 : (2 : ℝ) ≤ k + 1 := by have : (1 : ℝ) ≤ k := by exact_mod_cast hk

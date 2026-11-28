@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GoodGridMaximumPrinciple at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GoodGridMaximumPrinciple at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.UniformCorrectorSublinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyTraceBounds
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.BoundaryAnchoring
@@ -196,8 +196,8 @@ theorem frontier_closedPatch_subset_rectangleFrame (x₁ x₂ y₁ y₂ : ℝ) :
     hzi (interior_maximal (openRectangle_subset_closedPatch x₁ x₂ y₁ y₂)
       (isOpen_openRectangle x₁ x₂ y₁ y₂) h)
   obtain ⟨hx₁, hx₂, hy₁, hy₂⟩ := hzc
-  simp only [openRectangle, Set.mem_setOf_eq, not_and_or, not_lt] at hzo
-  simp only [rectangleFrame, Set.mem_union, horizontal, vertical, Set.mem_setOf_eq]
+  simp only [openRectangle, Set.mem_ofPred_eq, not_and_or, not_lt] at hzo
+  simp only [rectangleFrame, Set.mem_union, horizontal, vertical, Set.mem_ofPred_eq]
   rcases hzo with h | h | h | h
   · exact Or.inl (Or.inr ⟨le_antisymm h hx₁, hy₁, hy₂⟩)
   · exact Or.inr ⟨le_antisymm hx₂ h, hy₁, hy₂⟩
@@ -218,7 +218,7 @@ def gridRectangle (x₁ x₂ y₁ y₂ : ℝ) (hx : x₁ < x₂) (hy : y₁ < y�
 theorem carrier_gridRectangle (x₁ x₂ y₁ y₂ : ℝ) (hx : x₁ < x₂) (hy : y₁ < y₂) :
     (gridRectangle x₁ x₂ y₁ y₂ hx hy).carrier = closedPatch x₁ x₂ y₁ y₂ := by
   ext z
-  simp only [Rectangle.carrier, closedPatch, Set.mem_setOf_eq, Fin.forall_fin_two,
+  simp only [Rectangle.carrier, closedPatch, Set.mem_ofPred_eq, Fin.forall_fin_two,
     gridRectangle, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
   tauto
 

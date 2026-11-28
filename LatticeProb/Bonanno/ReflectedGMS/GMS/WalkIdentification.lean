@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WalkIdentification at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.WalkIdentification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkJumpChainLaw
 import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
 import LatticeProb.Bonanno.ReflectedGMS.GMS.InterpolatedConvergence
@@ -321,7 +321,7 @@ theorem isSRWLaw_map_exactJumpChain (hgeo : GMSGeometry (decode e).toCellConfigu
     exact MeasurableSet.iInter fun i => measurable_pi_apply _ (measurableSet_singleton _)
   rw [Measure.map_apply_of_aemeasurable hJσ hmeas]
   obtain ⟨g, hg⟩ : ∃ g : ℕ → Vertex e.val, ∀ j (h : j < n + 1), g j = σ.symm (x ⟨j, h⟩) :=
-    ⟨fun j => if h : j < n + 1 then σ.symm (x ⟨j, h⟩) else start, fun j h => dif_pos h⟩
+    ⟨fun j => if h : j < n + 1 then σ.symm (x ⟨j, h⟩) else start, fun j h => dite_eq_left h⟩
   have hpre : (fun ω k => σ (exactJumpChain e D start ω k)) ⁻¹'
       {ω' : ℕ → H.cells | ∀ i : Fin (n + 1), ω' i = x i} =
       {ω | ∀ j ≤ n, exactJumpChain e D start ω j = g j} := by
@@ -338,8 +338,8 @@ theorem isSRWLaw_map_exactJumpChain (hgeo : GMSGeometry (decode e).toCellConfigu
     simp [Fin.zero_eta]
   congr 1
   · by_cases hx : x 0 = σ start
-    · rw [if_pos hx, if_pos (h0.2 hx)]
-    · rw [if_neg hx, if_neg fun h => hx (h0.1 h)]
+    · rw [ite_eq_left hx, ite_eq_left (h0.2 hx)]
+    · rw [ite_eq_right hx, ite_eq_right fun h => hx (h0.1 h)]
   · rw [← Fin.prod_univ_eq_prod_range]
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [hg i (Nat.lt_succ_of_lt i.2), hg ((i : ℕ) + 1) (Nat.succ_lt_succ i.2), ← transition_sigma σ hc,

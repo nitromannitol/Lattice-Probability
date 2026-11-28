@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7Spectral1D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P7Spectral1D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Field
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Theta
 
@@ -39,7 +39,7 @@ theorem dst_parseval (N : ℕ) (hN : 0 < N) (α : ℤ → ℝ) :
       ∑ j ∈ modes N, dsin N j c * dsin N j c' = N * α c ^ 2 := by
     intro c hc
     rw [sum_congr rfl fun c' hc' => by rw [dsin_complete N hN hc hc']]
-    simp only [mul_ite, mul_zero, sum_ite_eq, hc, if_true]
+    simp only [mul_ite, mul_zero, sum_ite_eq, hc, ite_true]
     ring
   rw [sum_congr rfl h2, ← mul_sum, ← mul_assoc, inv_mul_cancel₀ hN', one_mul]
 
@@ -56,7 +56,7 @@ theorem sum_mul_qker_mul_dsin (N : ℕ) (hN : 0 < N) (s : ℝ) (a : ℤ) {j : �
     rw [← dsin_orth_modes N hN hk hj, mul_sum]
     refine sum_congr rfl fun c _ => by ring
   rw [sum_congr rfl h]
-  simp only [mul_ite, mul_zero, sum_ite_eq', hj, if_true]
+  simp only [mul_ite, mul_zero, sum_ite_eq', hj, ite_true]
   ring
 
  
@@ -183,7 +183,7 @@ lemma exp_mu_sub_sq_le (N : ℕ) (hN : 0 < N) {s : ℝ} (hs : 0 < s) {j : ℤ} (
       ring_nf
     linarith
   · 
-    push_neg at hx
+    push Not at hx
     have hj1 : (1 : ℝ) ≤ j := by simp only [modes, mem_Icc] at hj; exact_mod_cast hj.1
     have hx' : 1 < (j : ℝ) * π / (2 * N) := by
       rwa [abs_of_nonneg (by positivity)] at hx

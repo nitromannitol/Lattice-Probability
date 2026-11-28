@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Coupling at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Coupling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Gambler
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4WalkOps
 
@@ -110,9 +110,9 @@ theorem du_step (q : Pair) (s : Bool × Bool) :
   rw [key]
   by_cases h : du q = 0
   · have : (mir q s).1 = s.1 := by simp [mir, h]
-    rw [this, if_pos h]; ring
+    rw [this, ite_eq_left h]; ring
   · have : (mir q s).1 = !s.1 := by simp [mir, h]
-    rw [this, if_neg h]
+    rw [this, ite_eq_right h]
     rcases s with ⟨_ | _, _⟩ <;> simp [sgn] <;> ring
 
 theorem dv_step (q : Pair) (s : Bool × Bool) :
@@ -127,18 +127,18 @@ theorem dv_step (q : Pair) (s : Bool × Bool) :
   rw [key]
   by_cases h : dv q = 0
   · have : (mir q s).2 = s.2 := by simp [mir, h]
-    rw [this, if_pos h]; ring
+    rw [this, ite_eq_left h]; ring
   · have : (mir q s).2 = !s.2 := by simp [mir, h]
-    rw [this, if_neg h]
+    rw [this, ite_eq_right h]
     rcases s with ⟨_, _ | _⟩ <;> simp [sgn] <;> ring
 
  
 def gam2 (g : ℤ → ℝ) (m : ℤ) : ℝ := if m = 0 then g 0 else (g (m + 2) + g (m - 2)) / 2
 
-theorem gam2_of_zero (g : ℤ → ℝ) : gam2 g 0 = g 0 := if_pos rfl
+theorem gam2_of_zero (g : ℤ → ℝ) : gam2 g 0 = g 0 := ite_eq_left rfl
 
 theorem gam2_of_ne (g : ℤ → ℝ) {m : ℤ} (hm : m ≠ 0) :
-    gam2 g m = (g (m + 2) + g (m - 2)) / 2 := if_neg hm
+    gam2 g m = (g (m + 2) + g (m - 2)) / 2 := ite_eq_right hm
 
 theorem pairAvg_du (g : ℤ → ℝ) (q : Pair) : pairAvg (fun p => g (du p)) q = gam2 g (du q) := by
   unfold pairAvg gam2
@@ -230,10 +230,10 @@ def pairStop (U : Finset (ℤ × ℤ)) (F : Pair → ℝ) (q : Pair) : ℝ :=
   if inT U q then pairAvg F q else F q
 
 theorem pairStop_of_in {U : Finset (ℤ × ℤ)} {F : Pair → ℝ} {q : Pair} (h : inT U q) :
-    pairStop U F q = pairAvg F q := if_pos h
+    pairStop U F q = pairAvg F q := ite_eq_left h
 
 theorem pairStop_of_not_in {U : Finset (ℤ × ℤ)} {F : Pair → ℝ} {q : Pair} (h : ¬ inT U q) :
-    pairStop U F q = F q := if_neg h
+    pairStop U F q = F q := ite_eq_right h
 
 theorem pairStopIter_out (U : Finset (ℤ × ℤ)) (t : ℕ) (F : Pair → ℝ) {q : Pair}
     (h : ¬ inT U q) : (pairStop U)^[t] F q = F q := by
@@ -296,15 +296,15 @@ theorem pairStopIter_indT_le (U : Finset (ℤ × ℤ)) (t : ℕ) (q : Pair) :
   | zero =>
     show (if inT U q then (1 : ℝ) else 0) ≤ if q.1 = q.2 then 0 else 1
     by_cases h : inT U q
-    · rw [if_pos h, if_neg h.2.2]
-    · rw [if_neg h]; split_ifs <;> norm_num
+    · rw [ite_eq_left h, ite_eq_right h.2.2]
+    · rw [ite_eq_right h]; split_ifs <;> norm_num
   | succ t ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     by_cases hq : inT U q
     · rw [pairStop_of_in hq]; exact pairAvg_mono ih q
     · rw [pairStop_of_not_in hq, pairStopIter_out U t _ hq]
       show (if inT U q then (1 : ℝ) else 0) ≤ _
-      rw [if_neg hq]
+      rw [ite_eq_right hq]
       exact pairAvg_nonneg (fun p => pairAvgIter_nonneg t
         (fun p => by split_ifs <;> norm_num) p) q
 
@@ -340,11 +340,11 @@ theorem pairStopIter_indE_le (U : Finset (ℤ × ℤ)) (t : ℕ) (q : Pair) :
       by_cases h1 : q.1 ∈ U
       · by_cases h2 : q.2 ∈ U
         · have heq : q.1 = q.2 := by tauto
-          rw [if_neg (by tauto)]
+          rw [ite_eq_right (by tauto)]
           exact add_nonneg (exitProb_nonneg U _ _) (exitProb_nonneg U _ _)
-        · rw [if_pos (Or.inr h2), exitProb_out U _ h2]
+        · rw [ite_eq_left (Or.inr h2), exitProb_out U _ h2]
           linarith [exitProb_nonneg U (t + 1) q.1]
-      · rw [if_pos (Or.inl h1), exitProb_out U _ h1]
+      · rw [ite_eq_left (Or.inl h1), exitProb_out U _ h1]
         linarith [exitProb_nonneg U (t + 1) q.2]
 
  
@@ -407,17 +407,17 @@ theorem harmonic_diff_le (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
     have hN : ∀ p : Pair, (if p.1 = p.2 then (0 : ℝ) else 1) ≤ nz (du p) + nz (dv p) := by
       intro p
       by_cases heq : p.1 = p.2
-      · rw [if_pos heq]; exact add_nonneg (nz_nonneg _) (nz_nonneg _)
-      · rw [if_neg heq]
+      · rw [ite_eq_left heq]; exact add_nonneg (nz_nonneg _) (nz_nonneg _)
+      · rw [ite_eq_right heq]
         have : du p ≠ 0 ∨ dv p ≠ 0 := by
           by_contra hc
-          push_neg at hc
+          push Not at hc
           apply heq
           unfold du dv at hc
           apply Prod.ext <;> omega
         rcases this with h | h
-        · unfold nz; rw [if_neg h]; have := nz_nonneg (dv p); unfold nz at this; linarith
-        · unfold nz; rw [if_neg h]; have := nz_nonneg (du p); unfold nz at this; linarith
+        · unfold nz; rw [ite_eq_right h]; have := nz_nonneg (dv p); unfold nz at this; linarith
+        · unfold nz; rw [ite_eq_right h]; have := nz_nonneg (du p); unfold nz at this; linarith
     have h1 := pairAvgIter_mono t hN (x, y)
     rw [pairAvgIter_add, pairAvgIter_du, pairAvgIter_dv, hi, hj, gam2Iter_even,
       gam2Iter_even] at h1

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianG0SideStrict at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MatedCRT.BrownianG0SideStrict at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0NearZero
@@ -63,7 +63,7 @@ private theorem ae_sideStrict_pair {γ : ℝ} {μ : Measure Path2}
     dsimp [b, c]
     nlinarith
   have hcd : c < d := by dsimp [c, d]; nlinarith
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   have hUnique₁ := MatedCRTHarmonic.MoTPort.BMLocalMin.ae_isMinOn_unique
     (shiftedCoordinate_isBrownianReal hμ i a) (a := 0) (b := c - a) le_rfl
   have hUnique₂ := MatedCRTHarmonic.MoTPort.BMLocalMin.ae_isMinOn_unique
@@ -275,7 +275,7 @@ for every non-consecutive pair. -/
 theorem ae_sideStrict {γ : ℝ} {μ : Measure Path2}
     (hμ : IsCorrelatedBM2 γ μ) :
     ∀ ε : ℝ, 0 < ε → ∀ᵐ ω ∂μ, RouteM.SideStrict ε ω := by
-  letI : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hμ.isProbabilityMeasure
   intro ε hε
   refine ae_all_iff.2 fun b => ae_all_iff.2 fun x => ae_all_iff.2 fun y => ?_
   by_cases hxy : x + 1 < y

@@ -189,9 +189,9 @@ theorem map_pDataLaw_of_map {M : Type*} [MeasurableSpace M] (θ : Measure M)
         (fun ω => (ω.1, (fun q => f (ω.2.1 q), ω.2.2)))
       = pDataLaw d ν := by
   have hprob : IsProbabilityMeasure (displacementLaw d) := instructionLaw_isProbability hd 0
-  haveI := hprob
-  haveI : IsProbabilityMeasure (rankLaw d) := rankLaw_isProbability d
-  haveI : IsProbabilityMeasure (iidLaw d ν) := by
+  have := hprob
+  have : IsProbabilityMeasure (rankLaw d) := rankLaw_isProbability d
+  have : IsProbabilityMeasure (iidLaw d ν) := by
     unfold iidLaw; infer_instance
   have hmove : (Measure.infinitePi fun _ : Label d × ℕ => θ).map
       (fun ω q => f (ω q)) = moveLaw d := by

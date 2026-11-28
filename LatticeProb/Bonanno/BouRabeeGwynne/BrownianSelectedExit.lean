@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianSelectedExit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianSelectedExit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianNextExit
 
 /-! The next genuine exit for a domain selected from the observed history.
@@ -59,18 +59,18 @@ theorem brownianSelectedNextExitTime_frozen (U : J → Set (Euc d))
   by_cases ht : τ ω ≤ (t : ℝ≥0∞)
   · cases hc : choice ω with
     | none =>
-      simp only [brownianSelectedNextExitTime, hchoice t ω ht, hc, hτ t ω, if_pos ht]
+      simp only [brownianSelectedNextExitTime, hchoice t ω ht, hc, hτ t ω, ite_eq_left ht]
     | some j =>
       simpa only [brownianSelectedNextExitTime, hchoice t ω ht, hc] using
         brownianNextExitTime_frozen (hU j) z hτ t ω
   · have hnot : ¬ brownianSelectedNextExitTime U z τ choice ω ≤ (t : ℝ≥0∞) :=
       fun hle ↦ ht ((le_brownianSelectedNextExitTime U z τ choice ω).trans hle)
-    rw [if_neg hnot]
+    rw [ite_eq_right hnot]
     cases hc : choice (frozenBrownianPath t ω) with
-    | none => simp only [brownianSelectedNextExitTime, hc, hτ t ω, if_neg ht]
+    | none => simp only [brownianSelectedNextExitTime, hc, hτ t ω, ite_eq_right ht]
     | some j =>
       simp only [brownianSelectedNextExitTime, hc, brownianNextExitTime,
-        hτ t ω, if_neg ht, top_add]
+        hτ t ω, ite_eq_right ht, top_add]
 
 theorem isStoppingTime_brownianSelectedNextExitTime (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SpatialHarmonicCutoff at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SpatialHarmonicCutoff at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedEnergyAlgebra
 import LatticeProb.Bonanno.ReflectedGMS.Forms.Resolvent
 import LatticeProb.Bonanno.ReflectedGMS.StatementIngredients
@@ -80,7 +80,7 @@ theorem hasFiniteEnergy_of_restriction_of_edge_support
   intro p hp
   apply hs p.1 p.2
   by_contra hn
-  push_neg at hn
+  push Not at hn
   exact hp ⟨(⟨p.1, hn.1⟩, ⟨p.2, hn.2⟩), rfl⟩
 
 /-- A genuine full finite-energy extension from local radius and potential
@@ -114,7 +114,7 @@ theorem spatialHarmonicCutoff_hasFiniteEnergy
     intro hin
     have hh := hcollar v w hc hin
     exact hvw.elim (fun hv => hv hh.1) (fun hw => hw hh.2)
-  push_neg at hout
+  push Not at hout
   simp [ReflectedWalk.ConductanceGraph.gradSq, spatialHarmonicCutoff,
     spatialRadialCutoff_eq_zero z R v hout.1,
     spatialRadialCutoff_eq_zero z R w hout.2]

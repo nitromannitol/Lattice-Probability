@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournSquaredJumpIdentity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SojournSquaredJumpIdentity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournExitLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ExponentialTruncatedMean
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexCarreDuChamp
@@ -184,7 +184,7 @@ theorem lintegral_inner_eq (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connec
     have hbT : b ≤ T := ENNReal.coe_le_coe.1 haT
     have hset : {l : ℝ≥0∞ | (b : ℝ≥0∞) + l ≤ (T : ℝ≥0∞)} = Iic ((T - b : ℝ≥0) : ℝ≥0∞) := by
       ext l
-      simp only [mem_setOf_eq, mem_Iic]
+      simp only [mem_ofPred_eq, mem_Iic]
       rw [ENNReal.coe_sub]
       exact add_le_iff_le_sub haT ha
     have hlen : ∀ l : ℝ≥0∞, min ((b : ℝ≥0∞) + l) (T : ℝ≥0∞) - min (b : ℝ≥0∞) (T : ℝ≥0∞) =
@@ -196,7 +196,7 @@ theorem lintegral_inner_eq (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connec
   · -- the sojourn starts after the horizon: both sides vanish
     have hset : {l : ℝ≥0∞ | a + l ≤ (T : ℝ≥0∞)} = ∅ := by
       ext l
-      simp only [mem_setOf_eq, mem_empty_iff_false, iff_false, not_le]
+      simp only [mem_ofPred_eq, mem_empty_iff_false, iff_false, not_le]
       exact lt_of_lt_of_le haT le_self_add
     have hlen : ∀ l : ℝ≥0∞, min (a + l) (T : ℝ≥0∞) - min a (T : ℝ≥0∞) = 0 := by
       intro l

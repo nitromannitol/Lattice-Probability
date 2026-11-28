@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.ManyGoodL416b at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.ManyGoodL416b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL416
 
 /-!
@@ -128,7 +128,7 @@ theorem gm_L4_16_of_439 (D : ContMetric) {𝕫 z x : ℂ} {ρ e 𝕣 χ' S t s' 
       hinB s₃ ⟨hs.1.trans hs₃.1, hs₃.2⟩
     have hnear : ‖Q s - Q τ‖ ≤ A := by
       by_contra hfar'
-      push_neg at hfar'
+      push Not at hfar'
       have hgc : ContinuousOn (fun u => ‖Q u - Q s‖) (Icc s τ) :=
         (continuous_norm.comp (continuous_id.sub continuous_const)).comp_continuousOn
           (hQc.mono fun u hu => ⟨hs.1.trans hu.1, hu.2.trans hτ.2⟩)

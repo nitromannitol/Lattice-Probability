@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.HeatDir at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DGo.HeatDir at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.HeatDirFree
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P29WN
 
@@ -62,7 +62,7 @@ lemma measurable_dirCircFun (hL : 0 < L) : Measurable (dirCircFun a L δ v) := b
     unfold dirCircFun
     by_cases hq : q ∈ Ioi (0 : ℝ) ×ˢ sqOpen a L
     · have h2 : 0 < q.1 / 2 := half_pos hq.1
-      simp only [indicator_of_mem hq, if_pos h2,
+      simp only [indicator_of_mem hq, ite_eq_left h2,
         intervalIntegral.integral_of_le (by positivity : (0 : ℝ) ≤ 2 * π)]
     · simp only [indicator_of_notMem hq]
   rw [e]

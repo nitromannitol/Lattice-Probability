@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.ExistSFub at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.ExistSFub at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Field.ExistKerId
 
 /-!
@@ -113,7 +113,7 @@ theorem integral_d12_mul_inner_rectL2 (φ : TestC) (G : WNSpace) :
         rw [Real.norm_of_nonneg (integral_nonneg fun q => by positivity)]
         by_cases hx : L < ‖x‖
         · rw [hL x hx]; simp
-        · push_neg at hx
+        · push Not at hx
           refine mul_le_mul_of_nonneg_left ((hbd x).trans ?_) (abs_nonneg _)
           gcongr
           exact integral_sq_kerFun_rect_le hx

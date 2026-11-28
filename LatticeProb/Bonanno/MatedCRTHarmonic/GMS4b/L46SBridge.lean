@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4b.L46SBridge at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4b.L46SBridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SVisit
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SGraphBall
@@ -38,7 +38,7 @@ theorem contact_cells_short_path {ω : MatedCRT.Path2}
   have hSbound : S.encard ≤ 2 * k :=
     cells_through_point_encard_le_two_mul hε (hvisit z)
   have hSfinite : S.Finite := Set.finite_of_encard_le_coe hSbound
-  letI : Fintype S := hSfinite.fintype
+  let : Fintype S := hSfinite.fintype
   have hm : m ∈ S := hzm
   have hn : n ∈ S := hzn
   have hconn : (G.induce S).Connected := RouteM.thmB_induce_connected P hε h z

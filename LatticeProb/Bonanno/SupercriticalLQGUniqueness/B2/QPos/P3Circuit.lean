@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Circuit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Circuit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3TubeGeom
 
  
@@ -234,7 +234,7 @@ theorem tube_circuit (j : ℕ) (hj : 1 ≤ j) (z : ℤ × ℤ)
         have := (B2 k h1 (by omega)).1
         show (0 : ℤ) < _; omega)]
       simp only [rightInd]
-      rw [if_neg (by show ¬ ((0 : ℤ) + 1 ≤ _); omega), if_pos (by show (0 : ℤ) + 1 ≤ _; omega)]
+      rw [ite_eq_right (by show ¬ ((0 : ℤ) + 1 ≤ _); omega), ite_eq_left (by show (0 : ℤ) + 1 ≤ _; omega)]
       norm_num
     have z3 : ∑ k ∈ Ico (3 * mt) (4 * mt), crossVal (0, 0) (wpos z ω k) (wpos z ω (k + 1)) = 0 := by
       apply sum_Ico_crossVal_zero; intro k h1 h2

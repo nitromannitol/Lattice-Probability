@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Coupling at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Coupling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Connect
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipVertex
@@ -209,7 +209,7 @@ theorem soupMassAt_pos_excursion (t : ℝ) (s : Soup (Excursion W))
   intro i
   unfold WiredConductances.soupMassAt soupMass at hs
   by_contra hle
-  push_neg at hle
+  push Not at hle
   have h0 : Γ.toWired.excursionWeight (s.2 i) = 0 :=
     le_antisymm hle (Γ.toWired.excursionWeight_nonneg _)
   rw [Finset.prod_eq_zero (Finset.mem_univ i) (by rw [h0, mul_zero]), mul_zero] at hs

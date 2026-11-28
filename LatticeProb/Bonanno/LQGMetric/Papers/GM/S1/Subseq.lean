@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S1.Subseq at commit 31e7483; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.GM.S1.Subseq at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module docstring entry for gm_tip_congr and gm_tip_smul_of_aemeasurable. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Defs
 import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
@@ -151,7 +151,7 @@ lemma aemeasurable_iSup_abs {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     have hcl : IsClosed {p : ℂ × ℂ | ENNReal.ofReal |Y ω p| ≤ ⨆ q : T, ENNReal.ofReal |Y ω q|} :=
       isClosed_le (ENNReal.continuous_ofReal.comp (hYc ω).abs) continuous_const
     exact hcl.closure_subset_iff.2 (fun q hq => by
-      simp only [mem_setOf_eq]
+      simp only [mem_ofPred_eq]
       exact le_iSup (fun q' : T => ENNReal.ofReal |Y ω q'|) ⟨q, hq⟩) (hBT hp)
   rw [e]
   have := hTc.to_subtype
@@ -200,7 +200,7 @@ theorem gm_tip_smul_of_aemeasurable {Ω ι : Type} [MeasurableSpace Ω] (P : Mea
     have hρ : 0 < δ / 2 / ((N : ℝ) + 1) := by positivity
     filter_upwards [Metric.tendsto_nhds.1 ha _ hρ] with i hi
     refine le_trans (measure_mono fun ω hω => ?_) (hN (N + 1) (Nat.le_succ N))
-    simp only [mem_setOf_eq, hSdef] at hω ⊢
+    simp only [mem_ofPred_eq, hSdef] at hω ⊢
     by_contra hlt
     push Not at hlt
     rw [Real.dist_eq] at hi
@@ -225,7 +225,7 @@ theorem gm_tip_smul_of_aemeasurable {Ω ι : Type} [MeasurableSpace Ω] (P : Mea
     rw [hAdef]; linarith
   filter_upwards [hbdd] with i hi
   refine le_trans (measure_mono fun ω hω => ?_) (measure_union_le _ _)
-  simp only [mem_setOf_eq, mem_union] at hω ⊢
+  simp only [mem_ofPred_eq, mem_union] at hω ⊢
   by_contra hcon
   push Not at hcon
   obtain ⟨c1, c2⟩ := hcon

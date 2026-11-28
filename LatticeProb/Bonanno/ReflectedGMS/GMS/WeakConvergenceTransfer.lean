@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WeakConvergenceTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.WeakConvergenceTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
@@ -428,7 +428,7 @@ theorem convergesWeaklyInC_of_quenched_of_close
   refine (hclose T δ hδ).congr fun ε => ?_
   congr 1
   ext ω
-  simp only [mem_setOf_eq, scaledBrownianPath_inv_apply_div]
+  simp only [mem_ofPred_eq, scaledBrownianPath_inv_apply_div]
 
 end ReflectedGMS.GMS.WeakConvergenceTransfer
 

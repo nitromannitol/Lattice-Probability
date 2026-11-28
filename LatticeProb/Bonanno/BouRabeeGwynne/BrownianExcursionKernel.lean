@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianExcursionKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.BrownianExcursionKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.StoppedBrownianMeasurable
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianHarmonicExit
 import Mathlib.Probability.Kernel.Basic
@@ -129,7 +129,7 @@ lemma brownianExcursionKernel_ae_mem_closure {d : ℕ} (hd : 1 ≤ d)
     (hμ : IsStandardBrownianLaw μ) {z : Euc d} (hz : z ∈ U) :
     ∀ᵐ c ∂brownianExcursionKernel hU μ z, ∀ t, c t ∈ closure U := by
   have hset : MeasurableSet {c : C(unitInterval, Euc d) | ∀ t, c t ∈ closure U} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact (isClosed_iInter fun t ↦ isClosed_closure.preimage
       (continuous_eval_const t)).measurableSet
   rw [brownianExcursionKernel_apply]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S2.BilipLocal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S2.BilipLocal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightLaw
 import LatticeProb.Bonanno.LQGMetric.Prob.CondIndepDetermined
@@ -158,10 +158,10 @@ theorem famSigma_internal_le (hD : IsWeakLQGMetric γ D c) [IsProbabilityMeasure
   let G : DistOn V → ℂ → ℂ → ℝ≥0∞ := fun g z w => if z ∈ V ∧ w ∈ V then F g z w else ⊤
   have hG : Measurable G := measurable_pi_iff.2 fun z => measurable_pi_iff.2 fun w => by
     by_cases hzw : z ∈ V ∧ w ∈ V
-    · have e : (fun g => G g z w) = fun g => F g z w := funext fun g => if_pos hzw
+    · have e : (fun g => G g z w) = fun g => F g z w := funext fun g => ite_eq_left hzw
       rw [e]
       exact (measurable_pi_apply w).comp ((measurable_pi_apply z).comp hF)
-    · have e : (fun g => G g z w) = fun _ => ⊤ := funext fun g => if_neg hzw
+    · have e : (fun g => G g z w) = fun _ => ⊤ := funext fun g => ite_eq_right hzw
       rw [e]
       exact measurable_const
   refine famSigma_le_aeClosure_of_measurable
@@ -170,9 +170,9 @@ theorem famSigma_internal_le (hD : IsWeakLQGMetric γ D c) [IsProbabilityMeasure
   funext z w
   change (D (h ω)).internal V z w = G (restrictTo V (h ω)) z w
   by_cases hzw : z ∈ V ∧ w ∈ V
-  · rw [show G (restrictTo V (h ω)) z w = F (restrictTo V (h ω)) z w from if_pos hzw]
+  · rw [show G (restrictTo V (h ω)) z w = F (restrictTo V (h ω)) z w from ite_eq_left hzw]
     exact hω z hzw.1 w hzw.2
-  · rw [show G (restrictTo V (h ω)) z w = ⊤ from if_neg hzw]
+  · rw [show G (restrictTo V (h ω)) z w = ⊤ from ite_eq_right hzw]
     rcases not_and_or.1 hzw with hz | hw
     · refine MetricGeometry.internalEDist_eq_top_of_notMem_left ?_
       rintro ⟨x, hx, hxz⟩

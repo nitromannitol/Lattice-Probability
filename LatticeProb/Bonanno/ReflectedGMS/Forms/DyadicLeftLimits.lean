@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicLeftLimits at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DyadicLeftLimits at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicRightLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.OneSidedAlternation
 
@@ -50,13 +50,13 @@ theorem exists_alternatingSamples_left
     have hk' : k < 2 * n := hk
     change q k < q (k + 1)
     by_cases hs : k + 1 < 2 * n
-    · simp only [q, if_pos hk', if_pos hs]
+    · simp only [q, ite_eq_left hk', ite_eq_left hs]
       exact hv (by change 2 * n - 1 - (k + 1) ≤ 2 * n; omega)
         (by change 2 * n - 1 - k ≤ 2 * n; omega) (by omega)
-    · simp only [q, if_pos hk', if_neg hs]
+    · simp only [q, ite_eq_left hk', ite_eq_right hs]
       exact (hvMem (2 * n - 1 - k) (by omega)).2
   · intro i hi
-    simp only [q, if_pos hi]
+    simp only [q, ite_eq_left hi]
     have hj : 2 * n - 1 - i < 2 * n := by omega
     refine ⟨(hvMem _ hj).1, ?_, (hvMem _ hj).2⟩
     rw [← hvL]
@@ -64,13 +64,13 @@ theorem exists_alternatingSamples_left
   · intro i hi
     have he : 2 * i < 2 * n := by omega
     have hid : 2 * n - 1 - 2 * i = 2 * (n - 1 - i) + 1 := by omega
-    simp only [q, if_pos he, hid]
+    simp only [q, ite_eq_left he, hid]
     have hh := hpHi (n - 1 - i) (by omega)
     exact neg_lt_neg_iff.mp hh
   · intro i hi
     have he : 2 * i + 1 < 2 * n := by omega
     have hid : 2 * n - 1 - (2 * i + 1) = 2 * (n - 1 - i) := by omega
-    simp only [q, if_pos he, hid]
+    simp only [q, ite_eq_left he, hid]
     have hh := hpLo (n - 1 - i) (by omega)
     exact neg_lt_neg_iff.mp hh
 
@@ -141,25 +141,25 @@ theorem exists_dyadic_left_limit_of_finite_upcrossings
     by_cases hs : i + 1 < 2 * m
     · change (if i < 2 * m then q i else T) <
           (if i + 1 < 2 * m then q (i + 1) else T)
-      rw [if_pos hi', if_pos hs]
+      rw [ite_eq_left hi', ite_eq_left hs]
       exact hq hi'.le hs.le (Nat.lt_succ_self i)
     · change (if i < 2 * m then q i else T) <
           (if i + 1 < 2 * m then q (i + 1) else T)
-      rw [if_pos hi', if_neg hs]
+      rw [ite_eq_left hi', ite_eq_right hs]
       exact (hqS i hi').2.2.trans_le htT
   have hpS : ∀ i < 2 * m, p i ∈ dyadicSupport T := by
     intro i hi
-    simpa only [p, if_pos hi] using (hqS i hi).1
+    simpa only [p, ite_eq_left hi] using (hqS i hi).1
   obtain ⟨N, r, hrT, hr, hgrid⟩ :=
     exists_common_dyadic_grid T hT p m hp hpT hpS
   have hw := alternatingSamples_le_upcrossingsBefore
     (f := F N) hab r ω m hr
     (fun i hi ↦ by
       rw [hF, ← hgrid (2 * i) (by omega)]
-      simpa only [p, if_pos (by omega : 2 * i < 2 * m)] using hqa i hi)
+      simpa only [p, ite_eq_left (by omega : 2 * i < 2 * m)] using hqa i hi)
     (fun i hi ↦ by
       rw [hF, ← hgrid (2 * i + 1) (by omega)]
-      simpa only [p, if_pos (by omega : 2 * i + 1 < 2 * m)] using hqb i hi)
+      simpa only [p, ite_eq_left (by omega : 2 * i + 1 < 2 * m)] using hqb i hi)
   rw [hrT] at hw
   have hw' : (m : ℝ≥0∞) ≤ (upcrossingsBefore (a : ℝ) (b : ℝ)
       (F N) (2 ^ N) ω : ℝ≥0∞) := by exact_mod_cast hw
