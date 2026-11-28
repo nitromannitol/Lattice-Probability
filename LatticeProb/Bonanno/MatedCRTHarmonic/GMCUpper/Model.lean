@@ -1,5 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.Model at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMCUpper.Model at commit fdb5cad; only the module paths of local imports are changed, and the
+   sample space of `CircleAverageSupBoundModel`, `exists_circleAvgVersion_normalized` and
+   `circleAverageSupBound_of_model` may lie in any universe (the source states them for `Type`).
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Lemma47
@@ -66,7 +68,7 @@ def UpperMassBoundZeroConeModel {γ : ℝ} {Ω : Type} [MeasurableSpace Ω]
 
 /-- The sharp supremum estimate for a jointly continuous version of the
 circle averages of a normalized whole-plane GFF. -/
-def CircleAverageSupBoundModel {Ω : Type} [MeasurableSpace Ω]
+def CircleAverageSupBoundModel {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (X : Ω → LQGMetric.DistC)
     (H : ℝ → ℂ → Ω → ℝ)
     (_hX : LQGMetric.IsNormalizedWPGFF X P)
@@ -75,7 +77,7 @@ def CircleAverageSupBoundModel {Ω : Type} [MeasurableSpace Ω]
 
 /-- Every normalized whole-plane GFF has a jointly continuous circle-average
 version satisfying the pinned Gaussian covariance interface. -/
-theorem exists_circleAvgVersion_normalized {Ω : Type} [MeasurableSpace Ω]
+theorem exists_circleAvgVersion_normalized {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → LQGMetric.DistC}
     (hX : LQGMetric.IsNormalizedWPGFF X P) :
     ∃ H : ℝ → ℂ → Ω → ℝ,
@@ -87,7 +89,7 @@ theorem exists_circleAvgVersion_normalized {Ω : Type} [MeasurableSpace Ω]
 
 /-- The normalized GFF model estimate is exactly the circle-average input
 consumed by G4b. -/
-theorem circleAverageSupBound_of_model {Ω : Type} [MeasurableSpace Ω]
+theorem circleAverageSupBound_of_model {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → LQGMetric.DistC}
     {H : ℝ → ℂ → Ω → ℝ}
     (hX : LQGMetric.IsNormalizedWPGFF X P)

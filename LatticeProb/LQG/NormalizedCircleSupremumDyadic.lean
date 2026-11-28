@@ -10,7 +10,7 @@ namespace LatticeProb.LQG
 /-- A selected continuous circle-average version of a normalized whole-plane
 GFF has an eventual dyadic spatial supremum bound on one event. -/
 theorem ae_eventually_dyadic_circle_sup_le_of_normalized_gff
-    {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → LQGMetric.DistC} (hX : LQGMetric.IsNormalizedWPGFF X P)
     {c : Ω → ℝ → ℂ → ℝ}
     (hc : ∀ ω, ContinuousOn (fun p : ℝ × ℂ => c ω p.1 p.2) (Ioi 0 ×ˢ univ))
