@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412pMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412pMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412pLocal
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412nMain
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412kBridge
@@ -130,7 +130,7 @@ theorem p412n_step_k' (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2_7
     have hωE' : tsupport (ψ₀ : ℂ → ℝ) ⊆ interior (K ω) := hEk ω hωE
     obtain ⟨j, hj, z, hz1, hz2⟩ := hω hC e he
     refine ⟨j, hj, z, hz1, ?_⟩
-    simp only [hxdef, if_pos hωE']
+    simp only [hxdef, ite_eq_left hωE']
     exact hz2
   have hδ𝕣 : 0 < δ * 𝕣 := mul_pos hδ.1 h𝕣
   have hAk := p412i_Ak_mem_ae h38 hγ hγ2 hD hg (xiGamma γ) c₀ p (hEDet P g hg) 𝕫 hℓ𝕣 hε hε1 hβ

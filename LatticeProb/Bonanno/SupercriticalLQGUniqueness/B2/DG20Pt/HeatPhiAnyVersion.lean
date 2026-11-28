@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnyVersion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnyVersion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatVersionPoint
 
  
@@ -43,9 +43,9 @@ theorem dg20_heat_version_phi_compact_sup_tight
   intro ε hεε₀
   obtain ⟨Ω', iΩ', Q, W, φ, R, hQ, hW, hφ, hR, hfst, hsnd, hsup, _⟩ :=
     hmain ε ε.property hεε₀
-  letI : MeasurableSpace Ω' := iΩ'
-  letI : IsProbabilityMeasure Q := hQ
-  letI : IsProbabilityMeasure R := hR
+  let : MeasurableSpace Ω' := iΩ'
+  let : IsProbabilityMeasure Q := hQ
+  let : IsProbabilityMeasure R := hR
   have hae := dg20_heat_smoothing_ae_heatMollify
     P h hh ε (X ε) (hX ε)
   let E : Set Ω := {ω | ∃ z : ℂ, X ε ω z ≠ heatMollify ε (h ω) z}

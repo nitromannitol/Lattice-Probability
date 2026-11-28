@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P8FullPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P8FullPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P8Discretize
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7SupBound
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.InputsFullPath
@@ -118,7 +118,7 @@ theorem full_path_of_good {n : ℕ} (hn : 5 ≤ n) {ξ : ℝ} (hξ : 0 ≤ ξ)
  
 theorem dgffWhiteNoiseFullPathComparison_proved : Inputs.DGFFWhiteNoiseFullPathComparison := by
   intro ξ Ω _ P W hW
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   refine ⟨fun n => dgffCoupling n P W, fun n => dgffCoupling_isProbability n hW,
     fun n => dgffCoupling_fst n hW, fun n => dgffCoupling_snd n hW, ?_⟩
   intro δ hδ
@@ -178,7 +178,7 @@ theorem dgffWhiteNoiseFullPathComparison_proved : Inputs.DGFFWhiteNoiseFullPathC
     · intro u hu1 hu2
       have : ¬ (δ' * n < |W (fKerL2 n u) ω - phiMN W P 0 n (siteZ n u) ω|) := fun hlt =>
         h1 ⟨u, hu1, hu2, hlt⟩
-      push_neg at this
+      push Not at this
       have := (abs_le.mp this).2
       show W (fKerL2 n u) ω ≤ _
       linarith
@@ -189,7 +189,7 @@ theorem dgffWhiteNoiseFullPathComparison_proved : Inputs.DGFFWhiteNoiseFullPathC
         rw [Complex.dist_eq, ← div_eq_mul_inv, ← hNn]; exact hxy
       have : ¬ (3 * (δ' * n / 3) < |phiMN W P 0 n x ω - phiMN W P 0 n y ω|) := fun hlt =>
         h2 ⟨x, hx, y, hy, hd, hlt⟩
-      push_neg at this
+      push Not at this
       have := (abs_le.mp this).2
       linarith
     · 
@@ -250,7 +250,7 @@ theorem dgffWhiteNoiseFullPathComparison_proved : Inputs.DGFFWhiteNoiseFullPathC
   have hlim : Tendsto (fun n => 1 - (P (bad1 n) + P (bad2 n))) atTop (𝓝 1) := by
     have h := ENNReal.Tendsto.sub tendsto_const_nhds (hb1.add hb2) (Or.inl ENNReal.one_ne_top)
     simpa using h
-  haveI : ∀ n, IsProbabilityMeasure (dgffCoupling n P W) := fun n => dgffCoupling_isProbability n hW
+  have : ∀ n, IsProbabilityMeasure (dgffCoupling n P W) := fun n => dgffCoupling_isProbability n hW
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hlim tendsto_const_nhds hlow
     (Eventually.of_forall fun n => prob_le_one)
 

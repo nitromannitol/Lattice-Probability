@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatAnnulusCenterSmallLower at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatAnnulusCenterSmallLower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiCompactCrossingNormalized
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnnulusTailLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatClosedBallSquare
@@ -74,8 +74,8 @@ theorem dg20_heat_center_annulus_small_lower_of_perc
   intro ε hε
   obtain ⟨Ω', iΩ', Q, W, φ, R, hQ, hW, hφ, hR, hfst, hsnd, hbad⟩ :=
     hcouple ε hε
-  letI : MeasurableSpace Ω' := iΩ'
-  letI : IsProbabilityMeasure Q := hQ
+  let : MeasurableSpace Ω' := iΩ'
+  let : IsProbabilityMeasure Q := hQ
   have htail := hwhite Q W hW ε
   let Aheat : Ω → ℝ≥0∞ := fun ω =>
     ENNReal.ofReal (m ⟨ε, ε.property.1⟩ : ℝ)⁻¹ *

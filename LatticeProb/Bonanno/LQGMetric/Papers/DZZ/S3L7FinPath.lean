@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7FinPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L7FinPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinGeom
 
 /-!
@@ -142,7 +142,7 @@ lemma frontier_largeBox_sub (B : DyBox) {z : ℂ} (hz : z ∈ frontier B.largeBo
     (isClosed_le cr continuous_const).inter (isClosed_le ci continuous_const)
   have hzc : z ∈ B.largeBox := hcl.frontier_subset hz
   by_contra hne
-  push_neg at hne
+  push Not at hne
   set O : Set ℂ := {w | |w.re - B.center.re| < B.side ∧ |w.im - B.center.im| < B.side}
   have hO : IsOpen O := (isOpen_lt cr continuous_const).inter (isOpen_lt ci continuous_const)
   have hOs : O ⊆ B.largeBox := fun w hw => ⟨hw.1.le, hw.2.le⟩

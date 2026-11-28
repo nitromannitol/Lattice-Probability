@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Fin1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Fin1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Main3
 
@@ -32,7 +32,7 @@ theorem measure_dpath_ge_le (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) (c :
     (hm : 0 < m) :
     P {ω | -c ≤ dpath σ (-μ) b ω m.toNNReal}
       ≤ ENNReal.ofReal (Real.exp (μ * c / σ ^ 2) * Real.exp (-(μ ^ 2 / (2 * σ ^ 2)) * m)) := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have hX := hasLaw_dpath hb σ (-μ) hm
   have hmap := Measure.map_apply_of_aemeasurable hX.aemeasurable (s := {y : ℝ | -c ≤ y})
     (measurableSet_le measurable_const measurable_id)
@@ -56,7 +56,7 @@ theorem measure_dpath_ge_le (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) (c :
 /-- **`E[T_c] < ∞`** for the down-drift process. -/
 theorem lintegral_hitLevel_lt_top (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ) {c : ℝ}
     (hc : 0 < c) : ∫⁻ ω, (hitLevel (dpath σ (-μ) b ω) (-c) : ℝ≥0∞) ∂P < ∞ := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have hTm := measurable_hitLevel_dpath hb σ (-μ) (-c)
   have e : ∀ ω, (hitLevel (dpath σ (-μ) b ω) (-c) : ℝ≥0∞)
       = ENNReal.ofReal (hitLevel (dpath σ (-μ) b ω) (-c) : ℝ) :=

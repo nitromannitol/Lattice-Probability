@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedBallEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedBallEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedBallEnergyGeometry
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.ActualSpatialDensityBridge
@@ -479,7 +479,7 @@ theorem le_rootedBallSum_of_lt_markedBallEnergyError (ms : ℕ → ℕ)
       * areaGate R M ω.1 v.val.val
   have hgate : areaGate R M ω.1 v.val.val = 1 := by
     unfold areaGate
-    rw [if_pos ((slotAreaRatio_le_rootedGeom hr v.property).trans hgeom)]
+    rw [ite_eq_left ((slotAreaRatio_le_rootedGeom hr v.property).trans hgeom)]
   rw [hgate, mul_one, slotSpecificEnergyDensity_eq Prod.fst (gradientErrorLabel ms m) ω v.val]
   exact le_of_eq (congrArg (fun g => specificEnergyDensity (decode ω.1) g v.val)
     (gradientErrorLabel_field_eq ms m hG)).symm

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19R1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L19R1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19Det
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L20
 
@@ -77,8 +77,8 @@ theorem dgLGDSet_ge_of_map {μ ν : Measure ℂ} {ε ε' κ : ℝ} (hκ : 0 < κ
   have hjm : ∀ i, ∃ r, Q r ∈ ball (x (j i)) (ρ (j i)) := by
     intro i
     by_cases h : ∃ r, Q r ∈ ball (x i) (ρ i)
-    · simp only [hj, if_pos h]; exact h
-    · simp only [hj, if_neg h]; exact ⟨0, hi₀⟩
+    · simp only [hj, ite_eq_left h]; exact h
+    · simp only [hj, ite_eq_right h]; exact ⟨0, hi₀⟩
   have hwit : LGDWit ν ε' U' (f (P.extend t₀)) (f (P.extend t₁)) N := by
     refine ⟨fun i => f (x (j i)), fun i => κ * ρ (j i), Q.map hfc, fun i => ⟨?_, ?_, ?_⟩,
       fun r => ?_⟩
@@ -88,7 +88,7 @@ theorem dgLGDSet_ge_of_map {μ ν : Measure ℂ} {ε ε' κ : ℝ} (hκ : 0 < κ
     · obtain ⟨r, hr⟩ := hjm i
       exact (hball _ _ (hb (j i)).1 ⟨Q r, hr, hQB r⟩ (hb (j i)).2.2).2
     · obtain ⟨i, hi⟩ := hQcov r
-      have hji : j i = i := by simp only [hj, if_pos (⟨r, hi⟩ : ∃ r, Q r ∈ ball (x i) (ρ i))]
+      have hji : j i = i := by simp only [hj, ite_eq_left (⟨r, hi⟩ : ∃ r, Q r ∈ ball (x i) (ρ i))]
       refine ⟨i, ?_⟩
       simp only [Path.map_coe, Function.comp_apply, mem_ball, hji, hf] at hi ⊢
       exact mul_lt_mul_of_pos_left hi hκ

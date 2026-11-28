@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SmallFullLowerRaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SmallFullLowerRaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearSmallFullTransfer
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearSmallOsc
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseScaledThreshold
@@ -50,7 +50,7 @@ theorem j1_small_full_lower_raw_of_fine_tail (ξ : ℝ) :
     j1_nearby_small_oscillation_bad_event
   refine ⟨C, σ, hC, hσ, ?_⟩
   intro Ω _ P W hW K n hK hKn i T L hT hs A hFine
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let s := j1CoarseTailParameter ξ 5 T
   let r : ℝ := (2 : ℝ)⁻¹ ^ K
   let Bad : Set Ω := {ω | ∃ b ∈ j1NearbyIdx K,

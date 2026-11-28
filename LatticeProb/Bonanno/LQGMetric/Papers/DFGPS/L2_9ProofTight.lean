@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofTight at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofTight at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofCont
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofF
 
@@ -38,7 +38,7 @@ theorem sq_modulus (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {a :
         (lfppDOn (xiGamma γ) (heatMollify ε (h ω)) (closedSq a s) z w).toReal ≤ ζ} ≤
       ENNReal.ofReal η := by
   obtain ⟨-, hT, -⟩ := h28 γ hγ hγ2 a s hs P h hh
-  haveI : CompactSpace (closedSq a s) := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
+  have : CompactSpace (closedSq a s) := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
   rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le] at hT
   obtain ⟨C, hC, hCm⟩ := hT (ENNReal.ofReal η) (by simpa using hη)
   obtain ⟨δ, hδ, hmod⟩ := exists_modulus_of_isCompact hC hζ

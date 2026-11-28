@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofGeom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofGeom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofCont
 
@@ -95,7 +95,7 @@ theorem exists_clamp {a s b t x y : ℝ} (hx : a ≤ x ∧ x ≤ a + s) (hy : b 
   by_cases hH : b + t < x
   · exact ⟨b + t, ⟨by linarith, by linarith⟩, ⟨by linarith, le_rfl⟩,
       abs_le_of_between (Or.inr ⟨hy.2, hH.le⟩)⟩
-  push_neg at hL hH
+  push Not at hL hH
   exact ⟨x, hx, ⟨hL, hH⟩, by simp, le_rfl⟩
 
 theorem norm_le_of_abs_re_im {z w : ℂ} (h1 : |z.re| ≤ |w.re|) (h2 : |z.im| ≤ |w.im|) :
@@ -106,7 +106,7 @@ theorem norm_le_of_abs_re_im {z w : ℂ} (h1 : |z.re| ≤ |w.re|) (h2 : |z.im| �
   have hw := Complex.sq_norm w
   rw [Complex.normSq_apply] at hz hw
   by_contra hc
-  push_neg at hc
+  push Not at hc
   have := mul_self_lt_mul_self (norm_nonneg w) hc
   nlinarith
 

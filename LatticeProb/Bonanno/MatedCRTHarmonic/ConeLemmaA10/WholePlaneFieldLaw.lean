@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.WholePlaneFieldLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.WholePlaneFieldLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.AreaBiasNormalization
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.AreaMassIntegrability
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.CylinderFieldExtensionality
@@ -94,7 +94,7 @@ theorem WholePlaneRootingFieldLawInputs.integral_cylinder_rooted_eq_areaBiased
         D.unrootedLaw := hAreaInt.bdd_mul hFXmeas hFXbound
     have hpalm := compactTest_rootingPalm_identity D.normalizedWPGFF hH hHm hagree
       hArea D.gamma_pos D.gamma_lt_two hf hfs hfn I F hF ⟨C, hC⟩
-    letI : IsFiniteMeasure (compactTestRootMeasure f) :=
+    let : IsFiniteMeasure (compactTestRootMeasure f) :=
       isFiniteMeasure_compactTestRootMeasure hf hfc hfn
     have hfubini := integral_rootingCylinderObservable D.normalizedWPGFF I F hF hFB
       D.gamma (ν := compactTestRootMeasure f)
@@ -146,7 +146,7 @@ theorem WholePlaneRootingFieldLawInputs.integral_cylinder_rooted_eq_areaBiased
   have hdensTop : ∀ᵐ ω ∂D.unrootedLaw,
       D.area.unitDiskMass ω / ENNReal.ofReal Real.pi < ⊤ := by
     filter_upwards [hLoc] with ω hω
-    letI : IsLocallyFiniteMeasure (D.area.areaMeasure ω) := hω
+    let : IsLocallyFiniteMeasure (D.area.areaMeasure ω) := hω
     apply ENNReal.div_lt_top
     · rw [D.area.unitDiskMass_eq, rootingDisk]
       exact (measure_ball_lt_top : D.area.areaMeasure ω (ball (0 : ℂ) 1) < ⊤).ne
@@ -192,8 +192,8 @@ theorem WholePlaneRootingFieldLawInputs.fieldLaw_eq_areaBiased_holds
       (D.unrootedLaw.withDensity
         (fun ω => D.area.unitDiskMass ω / D.expectedUnitDiskMass)).map D.field := by
   rw [D.withDensity_areaBias_eq_div_pi]
-  letI : IsProbabilityMeasure (D.rootedLaw.map D.field) := D.rootedFieldLaw_isProbability
-  letI : IsProbabilityMeasure
+  let : IsProbabilityMeasure (D.rootedLaw.map D.field) := D.rootedFieldLaw_isProbability
+  let : IsProbabilityMeasure
       ((D.unrootedLaw.withDensity
         (fun ω => D.area.unitDiskMass ω / ENNReal.ofReal Real.pi)).map D.field) :=
     (Measure.isProbabilityMeasure_map_iff

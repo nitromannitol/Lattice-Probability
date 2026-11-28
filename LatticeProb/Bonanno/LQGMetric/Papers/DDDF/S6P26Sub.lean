@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Sub at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Sub at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Up
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DDen
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DNum
@@ -87,7 +87,7 @@ lemma exists_sel {Ω' : Type*} (ξ : ℝ) (F : Ω' → ℂ → ℝ) (hFc : ∀ �
     ∃ Q : ℕ → ℝ → ℂ, (∀ j, AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁ (rectAB 1 1).side₂ (Q j))
       ∧ ∃ J : Ω' → ℕ, Measurable[MeasurableSpace.comap F inferInstance] J ∧
         ∀ ω, lfppLen ξ (F ω) (Q (J ω)) < (1 + 1) * rectLen ξ (F ω) (rectAB 1 1) := by
-  letI : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
+  let : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
   have hm : ∀ x, Measurable fun ω => F ω x :=
     fun x => (measurable_pi_apply x).comp (comap_measurable F)
   obtain ⟨Q, hQa, -, -, -, h2⟩ := exists_nearGeodesic (ξ := ξ) (rectAB 1 1) zero_le_one
@@ -133,23 +133,23 @@ lemma glueBox_near {k : ℕ} (hk : 2 ≤ k) {b : ℤ × ℤ} (hb : b ∈ T20.blk
 lemma measurable_comap_sup {Ω' : Type*} (F : Ω' → ℂ → ℝ) (hFc : ∀ ω, Continuous (F ω))
     {B : Set ℂ} (hB : IsCompact B) (hne : B.Nonempty) :
     Measurable[MeasurableSpace.comap F inferInstance] fun ω => ⨆ x : B, F ω x := by
-  letI : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
-  haveI : CompactSpace B := isCompact_iff_compactSpace.1 hB
-  haveI : Nonempty B := hne.to_subtype
+  let : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
+  have : CompactSpace B := isCompact_iff_compactSpace.1 hB
+  have : Nonempty B := hne.to_subtype
   exact measurable_iSup_of_continuous (X := fun (x : B) ω => F ω x)
     (fun ω => (hFc ω).comp continuous_subtype_val)
     (fun x => (measurable_pi_apply (x : ℂ)).comp (comap_measurable F))
 
 lemma le_sup_of_mem {F : ℂ → ℝ} (hF : Continuous F) {B : Set ℂ} (hB : IsCompact B) {x : ℂ}
     (hx : x ∈ B) : F x ≤ ⨆ y : B, F y := by
-  haveI : CompactSpace B := isCompact_iff_compactSpace.1 hB
+  have : CompactSpace B := isCompact_iff_compactSpace.1 hB
   have hb : BddAbove (range fun y : B => F y) :=
     (isCompact_range (hF.comp continuous_subtype_val)).bddAbove
   exact le_ciSup (f := fun y : B => F y) hb ⟨x, hx⟩
 
 lemma sup_le_of_forall {F : ℂ → ℝ} {B : Set ℂ} (hne : B.Nonempty) {M : ℝ}
     (h : ∀ x ∈ B, F x ≤ M) : ⨆ y : B, F y ≤ M := by
-  haveI : Nonempty B := hne.to_subtype
+  have : Nonempty B := hne.to_subtype
   exact ciSup_le fun y => h y y.2
 
 end S6U
@@ -201,9 +201,9 @@ theorem s6Step1Circ_of_glue (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ)
     rw [← Finset.mul_sum]
     congr 1
     rw [← Finset.sum_subset hSI (fun b _ hb => by
-      rw [if_neg (show b ∉ T20.coarseBlocks k (Q (Jsel ω)) from hb), zero_mul])]
+      rw [ite_eq_right (show b ∉ T20.coarseBlocks k (Q (Jsel ω)) from hb), zero_mul])]
     exact Finset.sum_congr rfl fun b hb => by
-      rw [if_pos (show b ∈ T20.coarseBlocks k (Q (Jsel ω)) from hb)]
+      rw [ite_eq_left (show b ∈ T20.coarseBlocks k (Q (Jsel ω)) from hb)]
   have hO0 : 0 ≤ Obig k Y ω := Obig_nonneg k Y ω
   set O := Obig k Y ω
   refine ⟨?_, ?_⟩

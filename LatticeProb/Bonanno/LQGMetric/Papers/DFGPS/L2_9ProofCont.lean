@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofCont at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofCont at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofGeom
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ theorem lfppDOn_union_ne_top {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
   have hloc : ∀ y ∈ K, ∀ z ∈ K, ‖z - y‖ < δ → lfppDOn ξ φ K y z ≠ ⊤ := fun y hy z hz h =>
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hB y hy z hz h)
   intro x hx
-  haveI := isPreconnected_iff_preconnectedSpace.1 hK
+  have := isPreconnected_iff_preconnectedSpace.1 hK
   set A : Set K := {y | lfppDOn ξ φ K x y ≠ ⊤}
   have hAo : IsOpen A := by
     refine Metric.isOpen_iff.2 fun y hy => ⟨δ, hδ, fun z hz => ?_⟩

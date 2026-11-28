@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBoxCompare at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBoxCompare at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicLowBandBoxAbs
 
  
@@ -33,7 +33,7 @@ theorem dg20_non_dyadic_compare_on_box
   have hr : 0 < r := by dsimp [r]; positivity
   let W' := dg20ScaledNoise r hr W
   obtain ⟨hW', hdiff⟩ := dg20_non_dyadic_field_difference_coupled P W hW n s hs.le
-  letI := hW'.isProbabilityMeasure
+  let := hW'.isProbabilityMeasure
   have hone : (2 : ℝ) ^ (-s) ≤ 1 :=
     Real.rpow_le_one_of_one_le_of_nonpos (by norm_num : (1 : ℝ) ≤ 2)
       (by linarith : -s ≤ 0)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.LemmaA4 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.LemmaA4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA4Analytic
@@ -143,7 +143,7 @@ theorem exp_le_setAverage_of_harmonic {g : ℂ → ℝ} (hg : HarmonicOnNhd g (b
   have hint_abs : IntegrableOn (fun y => |f y|) K := (hfc.abs).integrableOn_compact hKc
   have h2 : ∫ y in closedBall z δ, |g y - g 0| ≤ ∫ y in K, |f y| :=
     setIntegral_mono_set hint_abs (ae_of_all _ fun y => abs_nonneg _)
-      (HasSubset.Subset.eventuallyLE hBK)
+      (LE.le.eventuallySubset hBK)
   have h3 : ∫ y in K, |f y| = volume.real K * ⨍ y in K, |f y| := by
     rw [setAverage_eq, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hvolr.ne', one_mul]
   -- (2) Jensen for the square
@@ -238,7 +238,7 @@ theorem lintegral_exp_sq_pairing_le {h G hz : Ω → DistC} (hh : IsWholePlaneGF
     filter_upwards [hdec] with ω hω
     show ENNReal.ofReal (Real.exp (μ * (G ω φ.1 + hz ω φ.1) ^ 2)) =
       ENNReal.ofReal (Real.exp (μ * (h ω φ.1) ^ 2))
-    rw [hω, ContinuousLinearMap.add_apply]
+    rw [hω, add_apply]
   have hYG : HasGaussianLaw Y P := hh.gaussian.hasGaussianLaw_eval φ
   have hYm : Measurable Y := (measurable_distOn_apply φ.1).comp hh.measurable
   have hmean : P[Y] = 0 := hh.centered φ

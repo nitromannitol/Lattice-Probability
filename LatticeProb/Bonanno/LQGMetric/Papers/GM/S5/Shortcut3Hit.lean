@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut3Hit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut3Hit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut3Core
 
 /-!
@@ -147,7 +147,7 @@ theorem entry_first_hit_m2m3 {Dg D₁ : ContMetric} {ξ : ℝ} {f : C(ℂ, ℝ)}
   -- before `τ₁` the path is outside `cl B_{3r}(0)`
   have hbefore : ∀ τ : unitInterval, τ < τ₁ → 3 * r < ‖Qφ τ‖ := fun τ hτ => by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have hmem : (τ : ℝ) ∈ T := ⟨τ.2, by
       show ‖Qφ (projIcc 0 1 zero_le_one (τ : ℝ))‖ ≤ 3 * r; rwa [projIcc_val]⟩
     have := csInf_le hTb hmem

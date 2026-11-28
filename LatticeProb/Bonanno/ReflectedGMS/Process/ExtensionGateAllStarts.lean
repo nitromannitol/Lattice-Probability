@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ExtensionGateAllStarts at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ExtensionGateAllStarts at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.FlowCodingPositionExtension
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SimilarityClosedGate
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowCodingKernel
@@ -138,7 +138,7 @@ theorem ae_exists_cadlag_extension_areaFamily_of_logCutoff (e : Env)
           ≤ ENNReal.ofReal (C * R ^ 2))) :
     ∀ᵐ ω ∂(areaFamily e).P start, ∃ Z : ℝ≥0 → Plane, IsCadlag Z ∧
       ∀ t v, (areaFamily e).X t ω = some v → Z t = z.at e v := by
-  letI : Nontrivial (Vertex e.val) := nontrivial_vertex e
+  let : Nontrivial (Vertex e.val) := nontrivial_vertex e
   set D : (decode e).graph.Exhaustion := exhaustion e with hDdef
   set hG : (decode e).graph.toSimpleGraph.Connected := decode_connected e with hGdef
   have hdat : EnvironmentWalkData e D hG :=

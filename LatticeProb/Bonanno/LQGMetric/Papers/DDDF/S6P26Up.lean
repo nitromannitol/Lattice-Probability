@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Up at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Up at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Up0
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Mom
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Low
@@ -146,7 +146,7 @@ lemma measurable_comap_sum_mrect {Ω' : Type*} (G : Ω' → ℂ → ℝ) (hGc : 
     (J : Finset (Circle × ℂ)) (k : ℕ) :
     Measurable[MeasurableSpace.comap G inferInstance]
       (fun ω => ∑ j ∈ J, T20B.mrectLen ξ (G ω) k j.1 j.2 3 1) := by
-  letI : MeasurableSpace Ω' := MeasurableSpace.comap G inferInstance
+  let : MeasurableSpace Ω' := MeasurableSpace.comap G inferInstance
   have hm : ∀ x, Measurable fun ω => G ω x :=
     fun x => (measurable_pi_apply x).comp (comap_measurable G)
   refine Finset.measurable_sum _ fun j _ => ?_

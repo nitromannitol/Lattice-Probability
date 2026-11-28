@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412hBor2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412hBor2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hBor1
 
 /-!
@@ -47,8 +47,8 @@ theorem p412h_ct_const {A : Set ℂ} (hA : IsClosed A) : P412hCT (fun _ : X => A
 theorem p412h_ct_union {F G : X → Set ℂ} (hF : P412hCT F) (hG : P412hCT G) :
     P412hCT (fun x => F x ∪ G x) := by
   refine ⟨fun w => ?_, fun x => (hF.closed x).union (hG.closed x), fun S hS => ?_⟩
-  · simp only [mem_union, setOf_or]; exact (hF.mem w).union (hG.mem w)
-  · simp only [compl_union, subset_inter_iff, setOf_and]; exact (hF.sub S hS).inter (hG.sub S hS)
+  · simp only [mem_union, Set.ofPred_or]; exact (hF.mem w).union (hG.mem w)
+  · simp only [compl_union, subset_inter_iff, Set.ofPred_and]; exact (hF.sub S hS).inter (hG.sub S hS)
 
 /-- the unbounded side -/
 theorem p412h_meas_dgW {F : X → Set ℂ} (hF : P412hCT F) (w : ℂ) :
@@ -81,7 +81,7 @@ theorem p412h_meas_dgW {F : X → Set ℂ} (hF : P412hCT F) (w : ℂ) :
 theorem p412h_meas_dgB {F : X → Set ℂ} (hF : P412hCT F) (w : ℂ) :
     MeasurableSet {x | w ∈ dgB (F x)} := by
   have e : {x | w ∈ dgB (F x)} = {x | w ∈ F x}ᶜ \ {x | w ∈ dgW (F x)} := by
-    ext x; simp only [dgB, dgW, mem_ofPred_eq, mem_diff, mem_compl_iff]; tauto
+    ext x; simp only [dgB, dgW, mem_ofPred_eq, Set.mem_sdiff, mem_compl_iff]; tauto
   rw [e]; exact (hF.mem w).compl.diff (p412h_meas_dgW hF w)
 
 /-- closures of open random sets, at a measurable point -/
@@ -128,9 +128,9 @@ theorem p412h_ct_arc {K : X → Set ℂ} (hK : P412hRC K) {c y₀ : ℂ} {r : �
     (hy₀ : y₀ ∈ sphere c r) :
     P412hCT (fun x => connectedComponentIn (sphere c r \ K x) y₀ ∪ K x) := by
   refine ⟨fun w => ?_, fun x => isClosed_cc_union _ (hK.closed x) c y₀ r, fun S hS => ?_⟩
-  · simp only [mem_union, setOf_or]; exact (p412h_meas_arc hK hr hy₀).union (hK.mem w)
+  · simp only [mem_union, Set.ofPred_or]; exact (p412h_meas_arc hK hr hy₀).union (hK.mem w)
   rcases S.eq_empty_or_nonempty with rfl | hne
-  · simp only [empty_subset, setOf_true, MeasurableSet.univ]
+  · simp only [empty_subset, Set.ofPred_true, MeasurableSet.univ]
   have e : {x | S ⊆ (connectedComponentIn (sphere c r \ K x) y₀ ∪ K x)ᶜ} =
       {x | Disjoint S (K x)} ∩ ⋃ m : ℕ, ⋂ θ : ℚ,
         ({x | p412hPt c r θ ∈ connectedComponentIn (sphere c r \ K x) y₀}ᶜ ∪

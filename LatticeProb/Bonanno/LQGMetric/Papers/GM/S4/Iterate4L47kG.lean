@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L47kG at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L47kG at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47kN
 
 /-!
@@ -41,9 +41,9 @@ theorem gm_gridPts_ball_finite {c L : ℝ} (hc : 0 < c) :
   have hN : L / c ≤ (N : ℝ) := Int.le_ceil _
   rw [div_le_iff₀ hc] at hN
   have h1 : |(a : ℝ)| ≤ N := by
-    by_contra h; push_neg at h; nlinarith
+    by_contra h; push Not at h; nlinarith
   have h2 : |(b : ℝ)| ≤ N := by
-    by_contra h; push_neg at h; nlinarith
+    by_contra h; push Not at h; nlinarith
   have a1 := abs_le.1 h1
   have a2 := abs_le.1 h2
   exact ⟨⟨by exact_mod_cast a1.1, by exact_mod_cast a1.2⟩,

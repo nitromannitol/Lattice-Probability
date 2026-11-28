@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G7 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L13G7 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G6
 
 /-!
@@ -60,7 +60,7 @@ lemma l313_len_asym {αs : ℝ} (hαs : 0 < αs) : ∃ δ₀ : ℝ, 0 < δ₀ �
   have hεX : (2 : ℝ)⁻¹ ^ N ≤ Real.exp (-X) := epsStar_le_thr αs δ
   constructor
   · by_contra hN
-    push_neg at hN
+    push Not at hN
     have h1 : (2 : ℝ)⁻¹ ^ 3 ≤ (2 : ℝ)⁻¹ ^ N := ipow_le (by omega)
     have h2 : Real.exp (-X) ≤ Real.exp (-3) := Real.exp_le_exp.2 (by linarith)
     have h3 : Real.exp (-3) * Real.exp 3 = 1 := by rw [← Real.exp_add]; norm_num

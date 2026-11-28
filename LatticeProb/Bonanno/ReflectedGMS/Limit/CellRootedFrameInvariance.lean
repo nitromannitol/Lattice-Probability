@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CellRootedFrameInvariance at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CellRootedFrameInvariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CellRootedEncodingRepair
 import LatticeProb.Bonanno.ReflectedGMS.Limit.FlowCodingFrontier
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssembly
@@ -102,7 +102,7 @@ theorem flowFdir_eq_rootedDirForm {Φ : CellField} {ζ : Fin 2 → ℝ} {ω : Fl
     (h : RootedAt ω) : flowFdir Φ ζ ω = rootedDirForm Φ ζ ω.1 := by
   obtain ⟨v, hv, hY⟩ := h
   show labelBracket Φ ζ ω.1 (ω.2.1.toFun 0) = dirForm (rootedGamma (decode ω.1) (Φ.at ω.1) 0) ζ
-  rw [hY, labelBracket, labelVertex_natCast, dif_pos v.property,
+  rw [hY, labelBracket, labelVertex_natCast, dite_eq_left v.property,
     MartingaleIngredients.stateBracketDensity_some, rootedGamma, hv]
   rfl
 
@@ -119,7 +119,7 @@ theorem integrable_flowFdir_flowKernel (ν : Measure Env) [IsProbabilityMeasure 
   have hR : Integrable (rootedDirForm Φ ζ) ν := by
     show Integrable (fun e : Env =>
       ∑ i : Fin 2, ∑ j : Fin 2, ζ i * rootedGamma (decode e) (Φ.at e) 0 i j * ζ j) ν
-    exact integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ =>
+    exact MeasureTheory.integrable_finsetSum _ fun i _ => MeasureTheory.integrable_finsetSum _ fun j _ =>
       ((hint i j).const_mul (ζ i)).mul_const (ζ j)
   have hmap : (ν ⊗ₘ flowKernel z G hG hwalk hext).map Prod.fst = ν :=
     Measure.fst_compProd ν (flowKernel z G hG hwalk hext)

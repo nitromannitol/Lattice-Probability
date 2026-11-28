@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent3Vague at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent3Vague at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent3Law
 
 /-!
@@ -125,7 +125,7 @@ lemma measurable_integral_areaApprox_cpt (γ : ℝ) (k : ℕ) {f : ℂ → ℝ} 
 
 theorem measurableSet_vagueGood (γ : ℝ) : MeasurableSet {x : FieldSample | VagueGood γ x} := by
   unfold VagueGood
-  simp only [setOf_and, setOf_forall]
+  simp only [Set.ofPred_and, Set.ofPred_forall]
   refine MeasurableSet.inter (MeasurableSet.iInter fun n => MeasurableSet.biInter denseF_countable
     fun g hg => ?_) (MeasurableSet.iInter fun n => MeasurableSet.iInter fun k => ?_)
   · obtain ⟨hgc, hgs, -⟩ := denseF_dense.1 g hg
@@ -156,7 +156,7 @@ lemma isVagueLimitOn_qAreaMeasureOn_of_good {γ : ℝ} {x : FieldSample} (h : Va
     IsVagueLimitOn openSquare (areaApprox γ x) (qAreaMeasureOn γ x openSquare) := by
   have he := exists_isVagueLimitOn_of_good h
   unfold qAreaMeasureOn
-  rw [dif_pos he]
+  rw [dite_eq_left he]
   exact he.choose_spec
 
 /-- the law of the circle family of a zero-boundary GFF -/
@@ -210,7 +210,7 @@ theorem ae_iff_wn (hX : IsZeroBoundaryGFFOn openSquare X P) (hW : IsWhiteNoise P
     refine ae_of_ae_map (p := fun v => (v ∈ S ↔ v ∈ T)) hm'.aemeasurable ?_
     rw [← hν]; exact hST
   have hXS : ∀ ω, Q (qAreaMeasureOn γ (X ω) openSquare) ↔ circVec (X ω) ∈ S := fun ω => by
-    simp only [S, mem_setOf_eq, qAreaMeasureOn_circExt]
+    simp only [S, Set.mem_ofPred_eq, qAreaMeasureOn_circExt]
   have key : (∀ᵐ ω ∂P, circVec (X ω) ∈ T) ↔ ∀ᵐ ω ∂P', wnCircVec W ω ∈ T := by
     rw [← ae_map_iff (p := fun v => v ∈ T) hm.aemeasurable hT,
       ← ae_map_iff (p := fun v => v ∈ T) hm'.aemeasurable hT, hν]

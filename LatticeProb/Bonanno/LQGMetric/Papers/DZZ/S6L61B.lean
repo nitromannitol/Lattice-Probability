@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61B at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61A
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.LGDMeas
 
@@ -77,7 +77,7 @@ lemma integral_ge_of_good {P : Measure Ω} [IsProbabilityMeasure P] {I : Type*} 
     K * (1 - P.real bad) ≤ ∫ ω, Y ω ∂P := by
   have hY0 : ∀ ω, 0 ≤ Y ω := fun ω => by obtain ⟨j, hj⟩ := hYX ω; rw [hj]; exact hX0 j ω
   have hYint : Integrable Y P := by
-    refine Integrable.mono' (integrable_finset_sum Finset.univ fun i _ => hXi i) hYm
+    refine Integrable.mono' (MeasureTheory.integrable_finsetSum Finset.univ fun i _ => hXi i) hYm
       (ae_of_all _ fun ω => ?_)
     obtain ⟨j, hj⟩ := hYX ω
     rw [Real.norm_of_nonneg (hY0 ω), hj]
@@ -118,7 +118,7 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
         (frontier (sqBox u (1 / 20))) ∂P) / Real.log δ⁻¹ :=
       div_nonneg (integral_nonneg fun ω => logMinLGD_nonneg _ _ _ _) hL.le
     linarith
-  push_neg at hχ
+  push Not at hχ
   have hχ0 : 0 < χ := by linarith
   -- the parameters `ξ`, `ι'` (DZZ's `Cι^{1/2}`), `ι` and the segment exponent `κ = 2ι/χ`
   set ξ := min (ξ₀ / 2) ((1 - α) / 40) with hξdef
@@ -200,10 +200,10 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
   -- the worst segment for the concentration events, the best one for the means
   set conc : (δ : ℝ) → Fin 4 × Fin (n δ) → Set Ω := fun δ i => conc1Event μ P δ ι' (S δ i) G
   have hexW : ∀ δ, good δ → ∃ i : Fin 4 × Fin (n δ), ∀ i', P (conc δ i')ᶜ ≤ P (conc δ i)ᶜ :=
-    fun δ h => by haveI := hne δ h; exact Finite.exists_max _
+    fun δ h => by have := hne δ h; exact Finite.exists_max _
   have hexB : ∀ δ, good δ → ∃ i : Fin 4 × Fin (n δ), ∀ i',
       ∫ ω, logMinLGD (μ ω) δ (S δ i) G ∂P ≤ ∫ ω, logMinLGD (μ ω) δ (S δ i') G ∂P :=
-    fun δ h => by haveI := hne δ h; exact Finite.exists_min _
+    fun δ h => by have := hne δ h; exact Finite.exists_min _
   choose worst hworst using hexW
   choose best hbest using hexB
   -- the `ξ`-admissible family of the worst segments
@@ -260,7 +260,7 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
   obtain ⟨δ₀, hδ₀, hP⟩ := (hconc A B hAB).1 ι' ⟨hι'0, hι'1⟩
   -- the segment bound for the best segments
   have hE := hsegu ι ⟨hι0, hιι₀⟩ (fun δ => if h : good δ then S δ (best δ h) else ∅)
-    (by filter_upwards [hgood] with δ hδ; simp only [dif_pos hδ]; exact hSseg δ hδ _)
+    (by filter_upwards [hgood] with δ hδ; simp only [dite_eq_left hδ]; exact hSseg δ hδ _)
   set e : ℝ := c * ι' ^ 2 - κ
   have he : 0 < e := by have := hcι; simp only [e]; linarith
   set η : ℝ := ε / (2 * (|χ| + ε + 1)) with hηdef
@@ -269,8 +269,8 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
     with δ hg hEδ hδ hηδ
   have hδpos : 0 < δ := hδ.1
   have hL : 0 < Real.log δ⁻¹ := log_inv_pos_of_mem hδ
-  simp only [dif_pos hg] at hEδ
-  haveI := hne δ hg
+  simp only [dite_eq_left hg] at hEδ
+  have := hne δ hg
   set X : Fin 4 × Fin (n δ) → Ω → ℝ := fun i ω => logMinLGD (μ ω) δ (S δ i) G with hXdef
   have hEi : ∀ i, (χ - 2 * ι) * Real.log δ⁻¹ ≤ ∫ ω, X i ω ∂P := fun i =>
     hEδ.trans (hbest δ hg i)
@@ -288,7 +288,7 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
   have hgd : ∀ ω ∉ bad, ∀ i, K ≤ X i ω := fun ω hω i => by
     simp only [bad, mem_iUnion, mem_compl_iff, not_exists, not_not] at hω
     have h1 := hω i
-    simp only [conc, conc1Event, mem_setOf_eq] at h1
+    simp only [conc, conc1Event, Set.mem_ofPred_eq] at h1
     have h2 := (abs_le.mp h1).1
     have h3 := hEi i
     have h4 : K = (χ - 2 * ι) * Real.log δ⁻¹ - ι' * Real.log δ⁻¹ := by rw [hKdef]; ring
@@ -303,7 +303,7 @@ theorem dzzLem61Lower_of_segBound {P : Measure Ω} [IsProbabilityMeasure P] {μ 
     have h2 : ∀ i, P (conc δ i)ᶜ ≤ ENNReal.ofReal (δ ^ (c * ι' ^ 2)) := fun i => by
       refine (hworst δ hg i).trans ?_
       have := hP δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩
-      simp only [A, B, dif_pos hg, if_pos hg] at this
+      simp only [A, B, dite_eq_left hg, ite_eq_left hg] at this
       exact this
     have h3 : P bad ≤ ((4 * n δ : ℕ) : ℝ≥0∞) * ENNReal.ofReal (δ ^ (c * ι' ^ 2)) := by
       refine h1.trans ((Finset.sum_le_sum fun i _ => h2 i).trans ?_)

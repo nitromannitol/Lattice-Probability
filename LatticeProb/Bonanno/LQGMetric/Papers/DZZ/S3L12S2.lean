@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12S2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12S2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12S1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinRow
 
@@ -158,7 +158,7 @@ theorem exists_geodesic_chain {M : ℕ} (hcov : ∀ v ∈ dzzV, ∃ b, IsCell m 
     generalize (cellGraph m δ).edist cu cv = e at h1 ⊢
     induction e using ENat.recTopCoe with
     | top => exact absurd rfl h1
-    | coe n => exact_mod_cast ENat.coe_ne_top (n + 1)
+    | coe n => exact_mod_cast ENat.natCast_ne_top (n + 1)
   have hlt : approxDist m δ u v < approxDist m δ u v + 1 := ENat.lt_add_one_iff hfin |>.2 le_rfl
   conv_lhs at hlt => unfold approxDist
   simp only [iInf_lt_iff] at hlt

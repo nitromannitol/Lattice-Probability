@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.BracketTimeAverage at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.BracketTimeAverage at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.MartingaleIngredients
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceMainStatement
@@ -308,10 +308,10 @@ def dirForm (M : Matrix (Fin 2) (Fin 2) ℝ) (ξ : Fin 2 → ℝ) : ℝ :=
 /-- The direction `(a, b)` of the plane. -/
 def dirVec (a b : ℝ) : Fin 2 → ℝ := fun k => if k = 0 then a else b
 
-@[simp] theorem dirVec_zero (a b : ℝ) : dirVec a b 0 = a := if_pos rfl
+@[simp] theorem dirVec_zero (a b : ℝ) : dirVec a b 0 = a := ite_eq_left rfl
 
 @[simp] theorem dirVec_one (a b : ℝ) : dirVec a b 1 = b :=
-  if_neg (by decide : ¬((1 : Fin 2) = 0))
+  ite_eq_right (by decide : ¬((1 : Fin 2) = 0))
 
 /-- The quadratic form in an explicit direction. -/
 theorem dirForm_dirVec (M : Matrix (Fin 2) (Fin 2) ℝ) (a b : ℝ) :
@@ -560,8 +560,8 @@ theorem setIntegral_block_decomp {f : ℝ → ℝ} {T : ℝ} {J : Set ℝ}
     Set.disjoint_left.2 fun x hx hx' => hx'.2 hx
   have hmeas : MeasurableSet (J \ Set.Ioc (0 : ℝ) T) := hJ.diff measurableSet_Ioc
   have h1 : IntegrableOn f (Set.Ioc (0 : ℝ) T) volume := hfJ.mono_set hsub
-  have h2 : IntegrableOn f (J \ Set.Ioc (0 : ℝ) T) volume := hfJ.mono_set Set.diff_subset
-  have hu : Set.Ioc (0 : ℝ) T ∪ (J \ Set.Ioc (0 : ℝ) T) = J := Set.union_diff_cancel hsub
+  have h2 : IntegrableOn f (J \ Set.Ioc (0 : ℝ) T) volume := hfJ.mono_set Set.sdiff_subset
+  have hu : Set.Ioc (0 : ℝ) T ∪ (J \ Set.Ioc (0 : ℝ) T) = J := Set.union_sdiff_cancel hsub
   calc ∫ s in J, f s
       = ∫ s in Set.Ioc (0 : ℝ) T ∪ (J \ Set.Ioc (0 : ℝ) T), f s := by rw [hu]
     _ = (∫ s in Set.Ioc (0 : ℝ) T, f s) + ∫ s in J \ Set.Ioc (0 : ℝ) T, f s :=

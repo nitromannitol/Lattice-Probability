@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.RealRandomTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.RealRandomTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import Mathlib.MeasureTheory.Measure.TightNormed
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Iface.Statements
 
@@ -20,7 +20,7 @@ theorem dg20_real_random_tail
     ∃ M : ℝ, 0 < M ∧
       P {ω | M < |f ω|} ≤ ENNReal.ofReal ζ := by
   let μ : Measure ℝ := P.map f
-  haveI : IsFiniteMeasure μ := Measure.isFiniteMeasure_map P f
+  have : IsFiniteMeasure μ := Measure.isFiniteMeasure_map P f
   have ht : Tendsto (fun r : ℝ => μ {x : ℝ | r < ‖x‖}) atTop (𝓝 0) := by
     simpa using tendsto_measure_norm_gt_of_isTightMeasureSet
       (S := {μ}) isTightMeasureSet_singleton

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DiamSum at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DiamSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DiamLvl
 
 /-!
@@ -48,9 +48,9 @@ lemma abs_le_supAbs {g : ℂ → ℝ} (hg : Continuous g) {x : ℂ} (hx : x ∈ 
 
 lemma measurable_comap_supAbs {Ω' : Type*} (F : Ω' → ℂ → ℝ) (hFc : ∀ ω, Continuous (F ω)) :
     Measurable[MeasurableSpace.comap F inferInstance] fun ω => supAbs (F ω) := by
-  letI : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
-  haveI : CompactSpace (ferniqueBox 0 1) := isCompact_iff_compactSpace.1 (isCompact_ferniqueBox 0 1)
-  haveI : Nonempty (ferniqueBox 0 1) := ⟨⟨0, by simp [ferniqueBox, Complex.mem_reProdIm]⟩⟩
+  let : MeasurableSpace Ω' := MeasurableSpace.comap F inferInstance
+  have : CompactSpace (ferniqueBox 0 1) := isCompact_iff_compactSpace.1 (isCompact_ferniqueBox 0 1)
+  have : Nonempty (ferniqueBox 0 1) := ⟨⟨0, by simp [ferniqueBox, Complex.mem_reProdIm]⟩⟩
   exact measurable_iSup_of_continuous (X := fun (x : ferniqueBox 0 1) ω => |F ω x|)
     (fun ω => continuous_abs.comp ((hFc ω).comp continuous_subtype_val))
     (fun x => continuous_abs.measurable.comp ((measurable_pi_apply (x : ℂ)).comp

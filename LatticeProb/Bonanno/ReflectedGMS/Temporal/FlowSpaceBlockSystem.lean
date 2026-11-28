@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowSpaceBlockSystem at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowSpaceBlockSystem at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ScaledRootChainSystem
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationFlowGrid
 
@@ -559,19 +559,19 @@ noncomputable def gatedSel (G : Set Ω) (τ : Ω → ℝ → ℝ) (p : Ω × Gri
 
 theorem gatedBlock_of_mem {G : Set Ω} {q : ℚ} {p : Ω × Grid} (h : p.1 ∈ G) (s : ℝ) :
     gatedBlock G τ q p s = scaleBlock τ q p s := by
-  rw [gatedBlock, if_pos h]
+  rw [gatedBlock, ite_eq_left h]
 
 theorem gatedBlock_of_not_mem {G : Set Ω} {q : ℚ} {p : Ω × Grid} (h : p.1 ∉ G) (s : ℝ) :
     gatedBlock G τ q p s = timeBlockAt p.2 ⌊q⌋ s := by
-  rw [gatedBlock, if_neg h]
+  rw [gatedBlock, ite_eq_right h]
 
 theorem gatedSel_of_mem {G : Set Ω} {p : Ω × Grid} (h : p.1 ∈ G) :
     gatedSel G τ p = scaleSel τ p :=
-  funext fun n => by rw [gatedSel, if_pos h]
+  funext fun n => by rw [gatedSel, ite_eq_left h]
 
 theorem gatedSel_of_not_mem {G : Set Ω} {p : Ω × Grid} (h : p.1 ∉ G) :
     gatedSel G τ p = fun n : ℕ => (n : ℚ) :=
-  funext fun n => by rw [gatedSel, if_neg h]
+  funext fun n => by rw [gatedSel, ite_eq_right h]
 
 theorem measurableSet_good_on [MeasurableSpace Ω] {G : Set Ω} (hG : MeasurableSet G)
     (hτm : Measurable fun y : Ω × ℝ => τ y.1 y.2)

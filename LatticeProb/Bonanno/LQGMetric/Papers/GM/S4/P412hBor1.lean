@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412hBor1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412hBor1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hDef
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE1
 
@@ -61,17 +61,17 @@ theorem p412h_disj_iff {K : Set ℂ} (hK : IsClosed K) (hreg : K ⊆ closure (in
 theorem p412h_meas_disj (hK : P412hRC K) {S : Set ℂ} (hS : IsCompact S) :
     MeasurableSet {x | Disjoint S (K x)} := by
   rcases S.eq_empty_or_nonempty with rfl | hne
-  · simp only [empty_disjoint, setOf_true, MeasurableSet.univ]
+  · simp only [empty_disjoint, Set.ofPred_true, MeasurableSet.univ]
   have e : {x | Disjoint S (K x)} = ⋃ m : ℕ, ⋂ i : ℕ,
       {x | infDist (qd i) S < 1 / ((m : ℝ) + 1) → qd i ∉ K x} := by
     ext x
-    simp only [mem_setOf_eq, mem_iUnion, mem_iInter]
+    simp only [Set.mem_ofPred_eq, mem_iUnion, mem_iInter]
     exact p412h_disj_iff (hK.closed x) (hK.reg x) hS hne
   rw [e]
   refine MeasurableSet.iUnion fun m => MeasurableSet.iInter fun i => ?_
   by_cases hi : infDist (qd i) S < 1 / ((m : ℝ) + 1)
   · simp only [hi, true_implies]; exact (hK.mem _).compl
-  · simp only [hi, false_implies, setOf_true, MeasurableSet.univ]
+  · simp only [hi, false_implies, Set.ofPred_true, MeasurableSet.univ]
 
 /-- **components of an open set**, countable form -/
 theorem p412h_mem_cc_iff {O : Set ℂ} (hO : IsOpen O) {y₀ u : ℂ} (hy₀ : y₀ ∈ O) :
@@ -126,7 +126,7 @@ theorem p412h_rat_near {K : Set ℂ} (hK : IsClosed K) {c u : ℂ} {ρ : ℝ}
       connectedComponentIn (sphere c ρ \ K) u := by
     rcases K.eq_empty_or_nonempty with rfl | hKne
     · refine ⟨1, one_pos, ?_⟩
-      rw [diff_empty, (isPreconnected_sphere (by rw [Complex.rank_real_complex]; norm_num) c ρ
+      rw [Set.sdiff_empty, (isPreconnected_sphere (by rw [Complex.rank_real_complex]; norm_num) c ρ
         ).connectedComponentIn hu]
       exact inter_subset_right
     · exact cc_sphere_open hK hKne hρ hu huK

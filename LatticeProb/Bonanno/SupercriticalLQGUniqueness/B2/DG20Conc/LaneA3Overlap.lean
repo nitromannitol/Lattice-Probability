@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Overlap at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Overlap at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DDen
 
  
@@ -68,7 +68,7 @@ theorem laneA3_sum_paid_pieces_le
             ∑ i ∈ s, if γ r ∈ U i then g r else 0 := by
               refine Finset.sum_le_sum fun i hi => ?_
               by_cases hr : r ∈ Icc (a i) (c i)
-              · rw [indicator_of_mem hr, if_pos ((hac i hi).2.1 r hr)]
+              · rw [indicator_of_mem hr, ite_eq_left ((hac i hi).2.1 r hr)]
               · rw [indicator_of_notMem hr]
                 exact zero_le
         _ = ((s.filter fun i => γ r ∈ U i).card : ℝ≥0∞) * g r := by

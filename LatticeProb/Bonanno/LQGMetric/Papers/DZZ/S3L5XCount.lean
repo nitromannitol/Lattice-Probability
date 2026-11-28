@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5XCount at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5XCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5XConn
 
 /-!
@@ -154,7 +154,7 @@ theorem bdry_cells_finset {B : DyBox} {N : ℕ} {lam : ℝ} (hB : B.n ≤ N) (hp
   obtain ⟨K, hK, hKl⟩ := hpsi
   unfold cellPsi at hK
   by_cases hc : ∃ c, IsCell m δ c ∧ B.closedBox ⊆ c.closedBox
-  · rw [if_pos hc] at hK
+  · rw [ite_eq_left hc] at hK
     have hK1 : K = 1 := by exact_mod_cast hK.symm
     obtain ⟨c, hc1, hc2⟩ := hc
     refine ⟨{c}, by rw [Finset.card_singleton]; rw [hK1] at hKl; exact_mod_cast hKl,
@@ -162,7 +162,7 @@ theorem bdry_cells_finset {B : DyBox} {N : ℕ} {lam : ℝ} (hB : B.n ≤ N) (hp
     rw [Finset.mem_singleton]
     exact isSqCell_unique hT ⟨hc1, by rw [hs.1]; exact (n_le_of_sub hc2).trans hB,
       anc_eq_of_sub hs.1 ((n_le_of_sub hc2).trans hB) (hs.2.1.trans hc2)⟩
-  · rw [if_neg hc] at hK
+  · rw [ite_eq_right hc] at hK
     set Z := {c | IsCell m δ c ∧ c.closedBox ⊆ B.closedBox ∧
       (c.closedBox ∩ frontier B.closedBox).Nonempty} with hZ
     have hfin : Z.Finite := Set.finite_of_encard_eq_coe hK
@@ -193,12 +193,12 @@ theorem ring_cells_finset {l : List DyBox} {N : ℕ} {lam : ℝ}
       _ ≤ ∑ _B ∈ l.toFinset, lam := by
           refine Finset.sum_le_sum fun B hB => ?_
           have hB' : B ∈ l := List.mem_toFinset.1 hB
-          simp only [g, dif_pos hB']
+          simp only [g, dite_eq_left hB']
           exact hf1 B hB'
       _ = l.toFinset.card * lam := by rw [Finset.sum_const, nsmul_eq_mul]
   · have hB' : B ∈ l := hB
     exact Finset.mem_biUnion.2 ⟨B, List.mem_toFinset.2 hB', by
-      simp only [g, dif_pos hB']; exact hf2 B hB' s hs T hT⟩
+      simp only [g, dite_eq_left hB']; exact hf2 B hB' s hs T hT⟩
 
 /-- Column/row bounds of a box of `𝓑(C, 2^{-k})` (evaluation at two child squares). -/
 lemma boxColl_bounds {C B : DyBox} {k : ℕ} (hB : B ∈ boxColl C k) :

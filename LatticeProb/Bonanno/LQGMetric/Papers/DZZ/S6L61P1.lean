@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61P1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61P1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117F2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117G3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61G1
@@ -110,7 +110,7 @@ lemma simMap_ofReal_image_sqBox {r : ℝ} (hr : 0 < r) (b c : ℂ) (l : ℝ) :
   ext z
   constructor
   · rintro ⟨w, ⟨h1, h2⟩, rfl⟩
-    simp only [sqBox, mem_setOf_eq, simMap_ofReal_re, simMap_ofReal_im]
+    simp only [sqBox, Set.mem_ofPred_eq, simMap_ofReal_re, simMap_ofReal_im]
     rw [show r * w.re + b.re - (r * c.re + b.re) = r * (w.re - c.re) by ring,
       show r * w.im + b.im - (r * c.im + b.im) = r * (w.im - c.im) by ring, abs_mul, abs_mul,
       abs_of_pos hr]

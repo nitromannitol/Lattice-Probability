@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedCompactProcess at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedCompactProcess at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedCompactPaths
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCompactSpace
@@ -116,8 +116,8 @@ theorem stronglyMeasurable_reflectedCompactSample (G : ConductanceGraph V) (m : 
     (hm : ∀ v, 0 < m v) (PF : ProcessFamily V) (default : V) (t : ℝ≥0) :
     StronglyMeasurable (reflectedCompactSample G m hm PF default t) := by
   let E := ResolventCompactSpace.Space G m hm
-  letI : MeasurableSpace E := borel E
-  haveI : BorelSpace E := ⟨rfl⟩
+  let : MeasurableSpace E := borel E
+  have : BorelSpace E := ⟨rfl⟩
   have he : Measurable (fun q : Option V =>
       (ResolventCompactSpace.vertex G m hm (q.getD default) : E)) :=
     measurable_of_countable _
@@ -126,7 +126,7 @@ theorem stronglyMeasurable_reflectedCompactSample (G : ConductanceGraph V) (m : 
 theorem stronglyMeasurable_reflectedCompactProcess (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (PF : ProcessFamily V) (default : V) (t : ℝ≥0) :
     StronglyMeasurable (reflectedCompactProcess G m hm PF default t) := by
-  letI : Nonempty (ResolventCompactSpace.Space G m hm) :=
+  let : Nonempty (ResolventCompactSpace.Space G m hm) :=
     ⟨ResolventCompactSpace.vertex G m hm default⟩
   exact stronglyMeasurable_supportedRightExtension globalDyadicSupport
     globalDyadicSupport_nhdsWithin_Ioi_neBot (reflectedCompactSample G m hm PF default)
@@ -161,14 +161,14 @@ theorem reflectedCompactProcess_ae_cadlag_and_projection
       IsCadlag (fun t => reflectedCompactProcess G m hm PF default t ω) ∧
       ∀ t, ResolventCompactSpace.toOption G m hm
         (reflectedCompactProcess G m hm PF default t ω) = PF.X t ω := by
-  letI : Nonempty (ResolventCompactSpace.Space G m hm) :=
+  let : Nonempty (ResolventCompactSpace.Space G m hm) :=
     ⟨ResolventCompactSpace.vertex G m hm default⟩
   filter_upwards [reflected_ae_exists_cadlag_resolventCompact_lift
     h hG hm hmsum default z] with ω hω
   obtain ⟨Y, hcad, hY, hproj⟩ := hω
   have heq : ∀ t, reflectedCompactProcess G m hm PF default t ω = Y t := by
     intro t
-    letI := globalDyadicSupport_nhdsWithin_Ioi_neBot t
+    let := globalDyadicSupport_nhdsWithin_Ioi_neBot t
     have hright := tendsto_supportedRightExtension globalDyadicSupport
       globalDyadicSupport_nhdsWithin_Ioi_neBot
       (reflectedCompactSample G m hm PF default) ω t ⟨Y t, hY t⟩

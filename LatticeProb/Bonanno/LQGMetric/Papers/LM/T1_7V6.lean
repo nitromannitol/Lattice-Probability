@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_7V6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_7V6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_7V3
 
 /-!
@@ -90,7 +90,7 @@ theorem t17v_bdDist_eq (d : ContMetric) (ε : ℝ) (θ : ℝ × ℝ) (k : ℤ ×
     obtain ⟨hu1, n, rfl⟩ := hu
     refine (iInf_le (fun n : ℕ => if q n ∈ t17Out ε θ k
       then ENNReal.ofReal (d.1 (x, q n)) else ⊤) n).trans ?_
-    rw [if_pos hu1]
+    rw [ite_eq_left hu1]
 
 lemma t17v_measurableSet_out (ε : ℝ) (k : ℤ × ℤ) (y : ℂ) :
     MeasurableSet {θ : ℝ × ℝ | y ∈ t17Out ε θ k} := by

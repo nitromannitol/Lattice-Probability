@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DGFree at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DGFree at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DGCmp
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.CouplingTail
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2ContBox
@@ -188,7 +188,7 @@ theorem freeDGoCompare_of_bounds (hB : FreeKerBounds) : FreeDGoCompare := by
   have hsub : {ω | ¬ ∀ z ∈ (rectAB 1 1).toSet, |Y K z ω| ≤ ζ * K} ⊆
       {ω | ζ * K ≤ ⨆ v : ferniqueBox (0 : ℂ) 1, |Δ v ω|} := by
     intro ω hω
-    simp only [mem_setOf_eq, not_forall, not_le] at hω ⊢
+    simp only [Set.mem_ofPred_eq, not_forall, not_le] at hω ⊢
     obtain ⟨z, hz, hlt⟩ := hω
     have hz' := unit_subset_fernique hz
     have : CompactSpace (ferniqueBox (0 : ℂ) 1) := isCompact_iff_compactSpace.1 hcpt

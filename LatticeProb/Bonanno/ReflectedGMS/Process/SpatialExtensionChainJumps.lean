@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.SpatialExtensionChainJumps at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.SpatialExtensionChainJumps at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCore
 import LatticeProb.Bonanno.ReflectedGMS.Process.FastClockTimeChange
 
@@ -145,7 +145,7 @@ theorem gradSq_indic_le (G : ConductanceGraph V) {A : Finset V} {y : V} (hy : y 
       exact le_of_eq (by rw [hgA (Finset.mem_coe.2 hmem.1), hgA (Finset.mem_coe.2 hmem.2)])
     · rw [← hab]
       simp
-  · push_neg at hy'
+  · push Not at hy'
     have h1 : G.indic y a = 0 := by simp [ConductanceGraph.indic, hy'.1]
     have h2 : G.indic y b = 0 := by simp [ConductanceGraph.indic, hy'.2]
     rw [h1, h2, sub_zero, zero_pow two_ne_zero, mul_zero]
@@ -264,7 +264,7 @@ theorem noJumpsAtNonvertexTimes_of_timeChange {X Y : ℝ≥0 → Option V} {Φ :
     intro u x hu
     exact hvert (h.symm u) x (by rw [hXY, h.apply_symm_apply]; exact hu)
   have htpos : 0 < h t := lt_of_le_of_lt zero_le (hmono ht)
-  haveI : (𝓝[<] (h t)).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
+  have : (𝓝[<] (h t)).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
   have hlim : Function.leftLim (fun u => Z (h.symm u)) (h t) = Function.leftLim Z t := by
     refine leftLim_eq_of_tendsto ((hZ.tendsto_nhdsLT_leftLim t).comp ?_)
     refine tendsto_nhdsWithin_iff.2 ⟨?_, eventually_nhdsWithin_of_forall fun u hu => ?_⟩
@@ -296,7 +296,7 @@ theorem adj_Yxi_succ (G : ConductanceGraph V) {Gs : ℕ → Set V} {Y : ℕ → 
   have key : ∃ m, level η ≤ m ∧ Yxi Gs Y η ∈ Gs m ∧ succ Gs Y η = succAt Gs Y m η := by
     refine ⟨Classical.choose hx, (Classical.choose_spec hx).1, (Classical.choose_spec hx).2, ?_⟩
     unfold IndexSet.succ
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
   obtain ⟨m, hlev, hmem, hsucc⟩ := key
   have h1 : Yxi Gs Y (succ Gs Y η) = Y m (tm Gs Y m η + 1) := by
     rw [hsucc]

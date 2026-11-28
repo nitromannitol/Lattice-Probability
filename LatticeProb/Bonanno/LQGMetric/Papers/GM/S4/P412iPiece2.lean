@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412iPiece2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412iPiece2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iPiece
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3GeoC
 
@@ -107,7 +107,7 @@ theorem p412i_sig_piece (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ < 2)
     refine (hHs.inter hM.nullMeasurableSet).congr ?_
     filter_upwards [hlen'] with g hg
     have e1 := gm_tauD_eq_tauB hg 𝕫 R
-    simp only [mem_inter_iff, mem_preimage, mem_setOf_eq, hBs, e1]
+    simp only [mem_inter_iff, mem_preimage, Set.mem_ofPred_eq, hBs, e1]
     exact propext ⟨fun ⟨⟨_, h1⟩, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨⟨hg, h1⟩, h2⟩⟩
   obtain ⟨F, hF, hEF⟩ := p412i_piece_aug hD P h (Tight.isGFFPlusCont_of_wp hh) hlen hUo hU he'
     hnull (by
@@ -145,7 +145,7 @@ theorem p412i_sig_piece (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ < 2)
   rw [← hB]
   set d := D (h ω) with hd
   set τ := tauD d 𝕫 R with hτdef
-  simp only [mem_setOf_eq, mem_preimage, hBs]
+  simp only [Set.mem_ofPred_eq, mem_preimage, hBs]
   rw [p412i_confSigma_eq]
   have hQ : p412iSig d 𝕫 (fun r z => ω ∈ confE ξ cc D P h p r z) (confN p δ) 𝕣 δ (τ * ct) =
       p412iSig d 𝕫 (fun r z => ∃ i : ℤ × ℤ × ℤ, r = (2 : ℝ) ^ i.1 * (δ * 𝕣) ∧
@@ -164,12 +164,12 @@ theorem p412i_sig_piece (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ < 2)
       subst hr hz
       refine ⟨rfl, rfl, ?_⟩
       have := (hv i hzU).1 h'
-      simp only [hegdef, he'def, this, if_true]
+      simp only [hegdef, he'def, this, ite_true]
     · rintro ⟨hr, hz, h'⟩
       subst hr hz
       refine ⟨rfl, rfl, (hv i hzU).2 ?_⟩
       by_contra hnA
-      simp only [hegdef, he'def, hnA, if_false] at h'
+      simp only [hegdef, he'def, hnA, ite_false] at h'
       exact Bool.false_ne_true h'
   constructor
   · intro hΘ

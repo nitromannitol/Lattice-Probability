@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofPos at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofPos at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofLim
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8LimF
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_10Prok
@@ -72,10 +72,10 @@ theorem lem2_9_pos_aux (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) 
     (hε0 : Tendsto εn atTop (𝓝 0)) (hlim : Tendsto ν atTop (𝓝 μ)) :
     ∀ᵐ d ∂(μ : Measure C(K × K, ℝ)), IsPosOffDiag d := by
   subst hKe
-  haveI : CompactSpace ↥(⋃ S ∈ 𝒮, S) :=
+  have : CompactSpace ↥(⋃ S ∈ 𝒮, S) :=
     isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 h𝒮)
   obtain ⟨a, s, hs, hKS⟩ := exists_closedSq_superset (isCompact_biUnion_closedSq 𝒮 h𝒮)
-  haveI : CompactSpace (closedSq a s) := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
+  have : CompactSpace (closedSq a s) := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
   obtain ⟨-, hT, hL⟩ := h28 γ hγ hγ2 a s hs P h hh
   set ξ := xiGamma γ
   let incl : C(↥(⋃ S ∈ 𝒮, S) × ↥(⋃ S ∈ 𝒮, S), closedSq a s × closedSq a s) :=

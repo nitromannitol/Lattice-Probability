@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.TranslatedArea at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.TranslatedArea at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaCertBorel
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.BundleAreaReader
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.Events
@@ -36,7 +36,7 @@ theorem lqgArea_affineComp_one_of_vague (γ : ℝ) (h : DistC) (b : ℂ)
   have hraw : CellScaling.IsVagueLimitC (CellScaling.lqgAreaApprox γ h)
       (CellScaling.lqgArea γ h) := by
     unfold CellScaling.lqgArea
-    rw [dif_pos hv]
+    rw [dite_eq_left hv]
     exact Classical.choose_spec hv
   have hmap : QuantumZipper.IsVagueLimitOn (univ : Set ℂ)
       (fun k => CellScaling.lqgAreaApprox γ (affineComp 1 b h) k)
@@ -58,7 +58,7 @@ theorem lqgArea_affineComp_one_of_vague (γ : ℝ) (h : DistC) (b : ℂ)
       (CellScaling.lqgAreaApprox γ (affineComp 1 b h))
       (CellScaling.lqgArea γ (affineComp 1 b h)) := by
     unfold CellScaling.lqgArea
-    rw [dif_pos hv']
+    rw [dite_eq_left hv']
     exact Classical.choose_spec hv'
   exact QuantumZipper.isVagueLimitOn_unique isOpen_univ
     (LQGCone.vagueLimitC_iff_vagueLimitOn_univ.mp hchosen) (by
@@ -102,7 +102,7 @@ theorem ae_gamma_translated_localCircle_continuous_eventually
           (affineComp 1 (-z₀) (CellScaling.coneField (X ω) (CellScaling.coneRadial γ γ
             (fun t => B t ω) (fun t => B' t ω)))))
         (CellScaling.dyadicScale k) w) z := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨K, hK⟩ := QuantumZipper.AtomlessUncond.exists_radius_lt hδ
   filter_upwards [LQGCoord.ae_radialGood D.gff D.bm_B D.bm_B'
       (MesoModel.FrozenIdentities.lt_lqgQ hγ),
@@ -145,7 +145,7 @@ theorem ae_gamma_translated_areaApprox_finite_eventually
       CellScaling.lqgAreaApprox γ
         (affineComp 1 (-z₀) (CellScaling.coneField (X ω) (CellScaling.coneRadial γ γ
           (fun t => B t ω) (fun t => B' t ω)))) k (closure V) < ⊤ := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hK : IsCompact ((subHomeo (-z₀)) ⁻¹' closure (V : Set ℂ)) :=
     (subHomeo (-z₀)).isCompact_preimage.mpr hVb.isCompact_closure
   filter_upwards [ae_cone_areaApprox_finite_eventually hγ.1 hγ.2

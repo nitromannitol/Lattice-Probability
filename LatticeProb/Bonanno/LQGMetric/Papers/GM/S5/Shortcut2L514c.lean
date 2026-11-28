@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2L514c at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2L514c at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2L514a
 
 /-!
@@ -151,7 +151,7 @@ theorem gm_L5_14_enter {D D' : DistC → ContMetric} {S : EData} (hS : S.Ranges)
   set sf := scaleFac S.ξ S.c g r 0
   have hsf : 0 < sf := mul_pos hcr (Real.exp_pos _)
   by_contra hno
-  push_neg at hno
+  push Not at hno
   -- `φ ≡ 0` along `P^φ`
   have hzero : ∀ τ : unitInterval, φ (Qφ τ) = 0 := by
     intro τ

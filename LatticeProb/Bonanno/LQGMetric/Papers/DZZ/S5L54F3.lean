@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54F3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54F3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54F1
 
 /-!
@@ -82,7 +82,7 @@ theorem dzzLegTruncC_of_mem {u : ℂ} (hu : u ∈ dzzVbar) : DZZLegTruncC u := b
   have hK₀ : IsClosed K₀ := isClosed_sqBox u _
   have hFK : F ⊆ K₀ := hK₀.frontier_subset
   have huK : u ∈ K₀ := ⟨by rw [sub_self, abs_zero]; norm_num, by rw [sub_self, abs_zero]; norm_num⟩
-  haveI : Nonempty I := by
+  have : Nonempty I := by
     obtain ⟨i, -⟩ := mem_iUnion.mp (hcov (l54Pt_mem_frontier u)); exact ⟨i⟩
   set f : I → ℕ∞ := fun i => lgdMinSet (dzzWall (legWallC u (1 / 20) (S i)) ν) δ {u} (S i)
     with hfdef
@@ -111,7 +111,7 @@ theorem dzzLegTruncC_of_mem {u : ℂ} (hu : u ∈ dzzVbar) : DZZLegTruncC u := b
   have hBm : ∀ j, ν (B j) ≤ ENNReal.ofReal (δ ^ 2) := fun j => by
     have := (h1 j).2; rwa [dzzWall_ball_of_subset ν (hBK j)] at this
   have hρ : ∀ j, ρ j < 1 / 80 := fun j => by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have h3 := hB (ratPt (c j)) (ρ j) h ((hBK j).trans (sqBox_tenth_subset_dzzV hu))
     have h4 : ENNReal.ofReal (δ ^ 2) ≤ ENNReal.ofReal (2 * δ ^ 2) :=
       ENNReal.ofReal_le_ofReal (by nlinarith [sq_nonneg δ])
@@ -206,9 +206,9 @@ theorem dzzLegTruncC_of_mem {u : ℂ} (hu : u ∈ dzzVbar) : DZZLegTruncC u := b
   set j' : Fin N → Fin N := fun j => if B j ⊆ W then j else b with hj'
   have hj'W : ∀ j, B (j' j) ⊆ W := fun j => by
     by_cases h : B j ⊆ W
-    · have e : j' j = j := by simp only [hj', if_pos h]
+    · have e : j' j = j := by simp only [hj', ite_eq_left h]
       rw [e]; exact h
-    · have e : j' j = b := by simp only [hj', if_neg h]
+    · have e : j' j = b := by simp only [hj', ite_eq_right h]
       rw [e]; exact hbW
   have hD : lgdDZZ (dzzWall W ν) δ u w ≤ N := by
     refine iInf₂_le N ⟨fun j => c (j' j), fun j => ρ (j' j), R, fun j => ⟨(h1 (j' j)).1, ?_⟩, ?_⟩
@@ -217,7 +217,7 @@ theorem dzzLegTruncC_of_mem {u : ℂ} (hu : u ∈ dzzVbar) : DZZLegTruncC u := b
     · intro t
       obtain ⟨j, hj, hjW⟩ := hRcov t
       refine ⟨j, ?_⟩
-      have e : j' j = j := by simp only [hj', if_pos hjW]
+      have e : j' j = j := by simp only [hj', ite_eq_left hjW]
       show R t ∈ B (j' j)
       rw [e]; exact hj
   exact ⟨i, (iInf₂_le_of_le u (mem_singleton u) (iInf₂_le w hi)).trans hD⟩

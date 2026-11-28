@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EConn at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20EConn at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EBox
 
 /-!
@@ -72,18 +72,18 @@ theorem circR_conn {i₁ i₂ j₁ j₂ : ℤ} (hx : BoxOK K i₁ i₂) (hy : Bo
   set ℓy := (hi K j₂ - lo j₁).toNat
   -- membership of the four chains
   have mB : ¬ j₁ < 3 → ∀ n ≤ 2 * (ℓx - 3), hChain K (lo i₁) (j₁ - 3) n ∈ R := fun c n hn => by
-    simp only [R, circR, Finset.mem_union, if_neg c]
+    simp only [R, circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inl (Or.inl (mem_hSet.2 ⟨n, hn, rfl⟩)))
   have mT : ¬ (2 : ℤ) ^ K < j₂ + 3 → ∀ n ≤ 2 * (ℓx - 3), hChain K (lo i₁) j₂ n ∈ R :=
     fun c n hn => by
-    simp only [R, circR, Finset.mem_union, if_neg c]
+    simp only [R, circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inl (Or.inr (mem_hSet.2 ⟨n, hn, rfl⟩)))
   have mL : ¬ i₁ < 3 → ∀ n ≤ 2 * (ℓy - 3), vChain K (i₁ - 3) (lo j₁) n ∈ R := fun c n hn => by
-    simp only [R, circR, Finset.mem_union, if_neg c]
+    simp only [R, circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩))
   have mR : ¬ (2 : ℤ) ^ K < i₂ + 3 → ∀ n ≤ 2 * (ℓy - 3), vChain K i₂ (lo j₁) n ∈ R :=
     fun c n hn => by
-    simp only [R, circR, Finset.mem_union, if_neg c]
+    simp only [R, circR, Finset.mem_union, ite_eq_right c]
     exact Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩)
   -- reachability inside each chain
   have rB : ∀ (c : ¬ j₁ < 3) n, n ≤ 2 * (ℓx - 3) →

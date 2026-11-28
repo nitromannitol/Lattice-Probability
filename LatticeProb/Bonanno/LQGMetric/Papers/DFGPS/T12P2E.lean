@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.T12P2E at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.T12P2E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P2D
 import LatticeProb.Bonanno.LQGMetric.Meas.Internal
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17
@@ -69,14 +69,14 @@ theorem chainStep_eq_tStep (D : ContMetric) (hD : D.IsLength) (W : dyadicDomains
   swap
   · have h0 : D.bdDist W x = 0 :=
       Metric.infEDist_zero_of_mem ((D.mem_compl_image_pt).2 hx)
-    rw [h0, dif_neg (fun h => hx h.1)]
+    rw [h0, dite_eq_right (fun h => hx h.1)]
     simp
   by_cases hy : y ∈ closure (W : Set ℂ)
   swap
   · have hle : D.bdDist W x ≤ edist (D.pt x) (D.pt y) :=
       Metric.infEDist_le_edist_of_mem ((D.mem_compl_image_pt).2 fun h => hy (subset_closure h))
-    rw [if_neg (not_lt.2 hle), dif_neg (fun h => hy h.2)]
-  rw [dif_pos ⟨hx, hy⟩]
+    rw [ite_eq_right (not_lt.2 hle), dite_eq_right (fun h => hy h.2)]
+  rw [dite_eq_left ⟨hx, hy⟩]
   -- the closest boundary point
   have hFc : IsCompact (frontier (W : Set ℂ)) :=
     (isCompact_closure_dyadicDomainsC W).of_isClosed_subset isClosed_frontier
@@ -141,10 +141,10 @@ theorem chainStep_eq_tStep (D : ContMetric) (hD : D.IsLength) (W : dyadicDomains
     rw [min_lt_iff]; simp
   have hed : edist (D.pt x) (D.pt y) = ENNReal.ofReal (D.1 (x, y)) := by rw [edist_dist]; rfl
   by_cases hxy : D.1 (x, y) < D.1 (x, w₀)
-  · rw [if_pos (hlt.2 hxy), hed, if_pos ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (hD0 _ _)).2 hxy),
+  · rw [ite_eq_left (hlt.2 hxy), hed, ite_eq_left ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (hD0 _ _)).2 hxy),
       min_eq_left hxy.le]
-  · rw [if_neg (fun h => hxy (hlt.1 h)), hed,
-      if_neg (fun h => hxy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (hD0 _ _)).1 h))]
+  · rw [ite_eq_right (fun h => hxy (hlt.1 h)), hed,
+      ite_eq_right (fun h => hxy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (hD0 _ _)).1 h))]
 
 theorem chainVal_eq_tChainVal (D : ContMetric) (hD : D.IsLength) (W : dyadicDomainsC) :
     ∀ (l : List ℂ) (x y : ℂ), D.chainVal W x l y = tChainVal W (truncD W D.1) x l y

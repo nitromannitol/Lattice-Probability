@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent3Law at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent3Law at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent2Circ
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqExist
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeRestriction
@@ -118,14 +118,14 @@ def circExt (v : CircIdx → ℝ) : FieldSample := fun μ =>
 lemma measurable_circExt : Measurable circExt := by
   refine measurable_pi_iff.2 fun μ => ?_
   by_cases h : ∃ j : CircIdx, foldedCircle j.1.1 j.1.2 = μ
-  · simp only [circExt, dif_pos h]; exact measurable_pi_apply _
-  · simp only [circExt, dif_neg h]; exact measurable_const
+  · simp only [circExt, dite_eq_left h]; exact measurable_pi_apply _
+  · simp only [circExt, dite_eq_right h]; exact measurable_const
 
 lemma circExt_apply (v : CircIdx → ℝ) (j : CircIdx) :
     circExt v (foldedCircle j.1.1 j.1.2) =
       v (⟨j, rfl⟩ : ∃ i : CircIdx, foldedCircle i.1.1 i.1.2 = foldedCircle j.1.1 j.1.2).choose := by
   unfold circExt
-  rw [dif_pos ⟨j, rfl⟩]
+  rw [dite_eq_left ⟨j, rfl⟩]
 
 lemma circExt_circVec (x : FieldSample) (j : CircIdx) :
     circExt (circVec x) (foldedCircle j.1.1 j.1.2) = x (foldedCircle j.1.1 j.1.2) := by

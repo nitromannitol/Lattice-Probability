@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3Sec3W3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3Sec3W3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3Sec3W2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108M10
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112M2
@@ -52,7 +52,7 @@ theorem l33Gen_fatG_lem2_10_at {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {D : Di
   swap
   · have e : {ω | fatG p (D (h ω)) (scaleFac ξ c (h ω) r z) r z T} = univ := by
       ext ω
-      simp only [mem_setOf_eq, mem_univ, iff_true]
+      simp only [Set.mem_ofPred_eq, mem_univ, iff_true]
       intro k hk
       rw [hFr] at hk
       exact absurd ⟨k, hk⟩ hne
@@ -77,7 +77,7 @@ theorem l33Gen_fatG_lem2_10_at {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {D : Di
   have hFfin : F.Finite := by
     have := finite_confFree (ε := p.δ * 1) (r := 1) (by simpa using hδ0) (0 : ℂ) T
     simpa [hF] using this
-  haveI : Finite F := hFfin.to_subtype
+  have : Finite F := hFfin.to_subtype
   set Cf : F → Set (ℤ × ℤ) := fun k => confComp F k.1 with hCf
   set Wk : F → Opens ℂ := fun k => affOpens r z (w33G p.δ (Cf k)) with hWk
   set Kk : F → Set ℂ := fun k => affFwd r z '' confCtrs p.δ 0 (Cf k) with hKk

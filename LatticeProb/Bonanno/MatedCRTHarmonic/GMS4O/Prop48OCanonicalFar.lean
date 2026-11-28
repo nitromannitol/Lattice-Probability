@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4O.Prop48OCanonicalFar at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4O.Prop48OCanonicalFar at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalH3
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48ZeroIG
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cS.WholePlaneFunctional
@@ -570,7 +570,7 @@ theorem p48o_canonical_far_pair
           (maskedUStarPrime D hγ ε q ζ w ω - p48oCondMeanTriple D hγ ε q ζ ω w) ∂P ≤
             C * ε ^ ζ := by
   intro ρ hρ
-  haveI := D.isProbabilityMeasure
+  have := D.isProbabilityMeasure
   set H := H1 ρ hρ with hH
   -- exponents
   have hγsq : 0 < γ ^ 2 := by have := hγ.1; positivity

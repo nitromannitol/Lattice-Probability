@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7FinAsym at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L7FinAsym at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinCore
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
@@ -166,7 +166,7 @@ theorem dzz_lemma37_perc (hW : IsWhiteNoise P W) {γ α : ℝ} (hγ : 0 < γ) (h
     have h2 : ((⌊x⌋₊ + 1 : ℕ) : ℝ) ≤ ((2 ^ (k + 1) : ℕ) : ℝ) := by exact_mod_cast h1
     push_cast at h2; linarith [Nat.lt_floor_add_one x]
   have hk5 : 5 ≤ k := by
-    by_contra hk; push_neg at hk
+    by_contra hk; push Not at hk
     have : (2 : ℝ) ^ (k + 1) ≤ 2 ^ 5 := pow_le_pow_right₀ (by norm_num) (by omega)
     norm_num at this; linarith
   set h := 2 ^ (k - 1) with hhdef
@@ -207,7 +207,7 @@ theorem dzz_lemma37_perc (hW : IsWhiteNoise P W) {γ α : ℝ} (hγ : 0 < γ) (h
     have h2 : ((⌊lam⌋₊ + 1 : ℕ) : ℝ) ≤ ((2 ^ (ℓ + 1) : ℕ) : ℝ) := by exact_mod_cast h1
     push_cast at h2; linarith [Nat.lt_floor_add_one lam]
   have hkℓ : k + 6 ≤ ℓ := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have h1 : (2 : ℝ) ^ (ℓ + 1) ≤ 2 ^ (k + 6) := pow_le_pow_right₀ (by norm_num) (by omega)
     have e : (2 : ℝ) ^ (k + 6) = 64 * 2 ^ k := by rw [pow_add]; norm_num; ring
     linarith

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_17Core2E at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_17Core2E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2D
 import LatticeProb.Bonanno.LQGMetric.Meas.Internal
 import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelMetric
@@ -82,15 +82,15 @@ theorem measurable_intFn (W : Set ℂ) : Measurable (intFn W) := by
     funext d
     simp only [intFn]
     by_cases hd : IsContinuousMetric d
-    · rw [dif_pos hd, dif_pos (show d ∈ s from hd)]
-    · rw [dif_neg hd, dif_neg (show d ∉ s from hd)]
+    · rw [dite_eq_left hd, dite_eq_left (show d ∈ s from hd)]
+    · rw [dite_eq_right hd, dite_eq_right (show d ∉ s from hd)]
   rw [e]
   exact Measurable.dite hf measurable_const measurableSet_isContinuousMetric
 
 theorem internal_eq_intFn (D : ContMetric) (hD : D.IsLength) {W : Set ℂ} (hW : IsOpen W) :
     D.internal W = intFn W D.1 := by
   funext u v
-  simp only [intFn, dif_pos D.2]
+  simp only [intFn, dite_eq_left D.2]
   exact D.internal_eq_chainInf hD hW u v
 
 theorem internalEDist_metricFun_congr {K : Set ℂ} {d d' : C(K × K, ℝ)} (h : d = d')

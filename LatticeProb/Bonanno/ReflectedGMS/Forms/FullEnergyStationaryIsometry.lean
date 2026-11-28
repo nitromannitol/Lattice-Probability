@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyStationaryIsometry at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyStationaryIsometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SquareCompensatorLimit
 
@@ -110,7 +110,7 @@ private theorem fullEnergyMartingaleApprox_stationary_toLp_cauchySeq (t : ℝ≥
     CauchySeq fun n ↦ (hF n).toLp (F n) := by
   dsimp only
   let P := reflectedSpeedLaw PF m
-  letI : IsFiniteMeasure P := reflectedSpeedLaw_isFinite PF m hmsum
+  let : IsFiniteMeasure P := reflectedSpeedLaw_isFinite PF m hmsum
   let F : ℕ → PF.Ω → ℝ := fun n ↦
     fullEnergyMartingaleApprox G m hm PF default U n t
   let hF : ∀ n, MemLp (F n) 2 P := fun n ↦
@@ -184,7 +184,7 @@ theorem fullEnergyMartingaleLimit_memLp_and_L2_convergence_reflectedSpeedLaw
         (fullEnergyMartingaleApprox G m hm PF default U n t -
           fullEnergyMartingaleLimit G m hm PF default U t) 2
         (reflectedSpeedLaw PF m)) atTop (𝓝 0) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hF := fun n ↦ fullEnergyMartingaleApprox_memLp_two
     h hG hm hmsum default U (reflectedSpeedLaw PF m) n t
   apply memLp_two_and_tendsto_eLpNorm_of_cauchySeq_of_tendsto_ae hF
@@ -212,7 +212,7 @@ theorem fullEnergyMartingaleLimit_stationary_increment_energy
       ∂reflectedSpeedLaw PF m) =
       2 * ((t : ℝ) - (s : ℝ)) *
         G.Energy (unweight m (valueInclusion G m U)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   let P := reflectedSpeedLaw PF m
   let Mn : ℕ → ℝ≥0 → PF.Ω → ℝ := fun n ↦
     fullEnergyMartingaleApprox G m hm PF default U n

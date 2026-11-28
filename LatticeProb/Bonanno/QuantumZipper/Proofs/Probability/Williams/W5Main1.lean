@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Main1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Main1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Rev
 
@@ -48,7 +48,7 @@ theorem measurable_hitLevel_dpath (hb : GoodBM b P) (σ μ a : ℝ) :
     have hw := continuous_dpath hb σ μ ω
     have hc : Continuous fun t => dpath σ μ b ω (min t m) - a :=
       (hw.comp (continuous_id.min continuous_const)).sub continuous_const
-    simp only [mem_preimage, mem_Iic, mem_union, mem_compl_iff, mem_setOf_eq]
+    simp only [mem_preimage, mem_Iic, mem_union, mem_compl_iff, Set.mem_ofPred_eq]
     rw [mem_zeroSet_iff hc]
     constructor
     · intro h
@@ -79,7 +79,7 @@ theorem lt_hitLevel_iff_pos {x : ℝ≥0 → ℝ} (hx : Continuous x) (hx0 : x 0
     linarith
   · intro h
     by_contra hle
-    push_neg at hle
+    push Not at hle
     have := h _ hle
     rw [hitLevel_mem hx hh] at this
     linarith
@@ -89,8 +89,8 @@ open Classical in
 theorem posSet_indicator_mul {w : ℝ≥0 → ℝ} (hw : Continuous w) (V : ℝ≥0) (a : ℝ≥0∞) :
     (posSet V).indicator 1 w * a = if (∀ t ≤ V, 0 < w t) then a else 0 := by
   by_cases h : ∀ t ≤ V, 0 < w t
-  · rw [indicator_of_mem ((mem_posSet_iff hw V).2 h), if_pos h, Pi.one_apply, one_mul]
-  · rw [indicator_of_notMem (fun hm => h ((mem_posSet_iff hw V).1 hm)), if_neg h, zero_mul]
+  · rw [indicator_of_mem ((mem_posSet_iff hw V).2 h), ite_eq_left h, Pi.one_apply, one_mul]
+  · rw [indicator_of_notMem (fun hm => h ((mem_posSet_iff hw V).1 hm)), ite_eq_right h, zero_mul]
 
 open Classical in
 /-- **Markov property at `L` with a positivity constraint on `[0, L + V]`.** -/
@@ -132,7 +132,7 @@ theorem markov_pos_split (hb : GoodBM b P) (σ μ z : ℝ) (L V : ℝ≥0)
     simp only [hA'def, hGdef, e]
     rw [mul_comm ((posSet L).indicator _ _) _, mul_assoc, posSet_indicator_mul hf,
       mul_comm, mul_assoc, posSet_indicator_mul hs]
-    simp only [indicator_apply, mem_setOf_eq]
+    simp only [indicator_apply, Set.mem_ofPred_eq]
     have hiff : (∀ t ≤ L + V, 0 < z + dpath σ μ b ω t) ↔
         (∀ t ≤ L, 0 < z + dpath σ μ b ω (min t L)) ∧
           ∀ v ≤ V, 0 < z + dpath σ μ b ω (L + v) := by
@@ -147,9 +147,9 @@ theorem markov_pos_split (hb : GoodBM b P) (σ μ z : ℝ) (L V : ℝ≥0)
           rwa [add_tsub_cancel_of_le htL] at this
     by_cases h1 : ∀ t ≤ L, 0 < z + dpath σ μ b ω (min t L)
     · by_cases h2 : ∀ v ≤ V, 0 < z + dpath σ μ b ω (L + v)
-      · rw [if_pos (hiff.2 ⟨h1, h2⟩), if_pos h1, if_pos h2, mul_comm]
-      · rw [if_neg (fun h => h2 (hiff.1 h).2), if_pos h1, if_neg h2, zero_mul]
-    · rw [if_neg (fun h => h1 (hiff.1 h).1), if_neg h1]
+      · rw [ite_eq_left (hiff.2 ⟨h1, h2⟩), ite_eq_left h1, ite_eq_left h2, mul_comm]
+      · rw [ite_eq_right (fun h => h2 (hiff.1 h).2), ite_eq_left h1, ite_eq_right h2, zero_mul]
+    · rw [ite_eq_right (fun h => h1 (hiff.1 h).1), ite_eq_right h1]
   have hR : ∀ ω, A' (fun t => dpath σ μ b ω (min t L))
         * ∫⁻ ω', G (dpath σ μ b ω L) (dpath σ μ b ω') ∂P
       = {ω | ∀ t ≤ L, 0 < z + dpath σ μ b ω t}.indicator
@@ -164,10 +164,10 @@ theorem markov_pos_split (hb : GoodBM b P) (σ μ z : ℝ) (L V : ℝ≥0)
         fun h t ht => h _ (min_le_right _ _)⟩
     simp only [hA'def, hGdef]
     rw [mul_assoc, posSet_indicator_mul hs]
-    simp only [indicator_apply, mem_setOf_eq]
+    simp only [indicator_apply, Set.mem_ofPred_eq]
     by_cases h : ∀ t ≤ L, 0 < z + dpath σ μ b ω t
-    · rw [if_pos (hiff.2 h), if_pos h]
-    · rw [if_neg (fun h' => h (hiff.1 h')), if_neg h]
+    · rw [ite_eq_left (hiff.2 h), ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h (hiff.1 h')), ite_eq_right h]
   calc _ = ∫⁻ ω, A' (fun t => dpath σ μ b ω (min t L)) * G (dpath σ μ b ω L)
           (fun u => dpath σ μ b ω (L + u) - dpath σ μ b ω L) ∂P := lintegral_congr hL
     _ = _ := hmk
@@ -216,6 +216,6 @@ theorem lintegral_pos_psiRev (hb : GoodBM b P) (σ μ c : ℝ) {n : ℕ} (u : Fi
   refine lintegral_congr fun ω' => ?_
   rw [posSet_indicator_mul (w := fun v => c + dpath σ (-μ) b ω L + dpath σ (-μ) b ω' v)
     (continuous_const.add (continuous_dpath hb σ (-μ) ω'))]
-  simp only [indicator_apply, mem_setOf_eq]
+  simp only [indicator_apply, Set.mem_ofPred_eq]
 
 end QuantumZipper.Williams

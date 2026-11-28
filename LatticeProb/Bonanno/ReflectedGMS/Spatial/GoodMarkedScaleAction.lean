@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.GoodMarkedScaleAction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.GoodMarkedScaleAction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.GoodMarkedSpace
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedSimilarityActionLaws
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.DilatedSelectedBlocks
@@ -78,7 +78,7 @@ theorem goodDilate_of_pos {s : ℝ} (hs : 0 < s) (ω : goodSet × Grid) :
     goodDilate s ω
       = (⟨similarityTargetEnv s 0 hs ω.1.1, goodEnvironment_similarityTargetEnv s 0 hs ω.1.2⟩,
           dilate s hs ω.2) :=
-  dif_pos hs
+  dite_eq_left hs
 
 /-- **The dilation action on the good marked space.**  Compatibility with re-rooting is the
 pair of checked composition laws for the canonical similarity and for the grid. -/

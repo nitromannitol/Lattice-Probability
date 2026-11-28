@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedBallEnergyGeometry at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedBallEnergyGeometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BallEnergyReRooting
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability
 
@@ -57,13 +57,13 @@ theorem reach_succ_ne_zero {c : ℕ → ℕ → ℝ} {k n n' : ℕ} (h : reach c
   by_cases h1 : reach c k n n' = 0
   · right
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hsup : (⨆ x : ℕ, if 0 < c n x then reach c k x n' else 0) = 0 := by
       refine ENNReal.iSup_eq_zero.2 fun x => ?_
       by_cases hc : 0 < c n x
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         exact hcon x hc
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
     exact h (by rw [h1, hsup, max_self])
   · exact Or.inl h1
 
@@ -80,7 +80,7 @@ theorem finite_reach_ne_zero_right (e : Env) (k : ℕ) :
       rw [reach_zero] at hx'
       have hnx : n = x := by
         by_contra hnx
-        exact hx' (if_neg hnx)
+        exact hx' (ite_eq_right hnx)
       exact hnx.symm
   | succ k ih =>
       intro n
@@ -105,7 +105,7 @@ theorem finite_reach_ne_zero_left (e : Env) (k : ℕ) :
       rw [reach_zero] at hy'
       have hyx : y = x := by
         by_contra hyx
-        exact hy' (if_neg hyx)
+        exact hy' (ite_eq_right hyx)
       exact hyx
   | succ k ih =>
       intro x
@@ -343,7 +343,7 @@ theorem geomTerm_ne_top (R : ℕ) (e : Env) (x : ℕ) : geomTerm R e x ≠ ∞ :
       · have hy' : e.val.2 x y = 0 := by simpa [Function.mem_support] using hy
         show invConductance e x y = 0
         unfold invConductance
-        rw [if_neg (show ¬ (0 < e.val.2 x y) by rw [hy']; exact lt_irrefl 0)]
+        rw [ite_eq_right (show ¬ (0 < e.val.2 x y) by rw [hy']; exact lt_irrefl 0)]
       · show invConductance e x y ≠ ∞
         unfold invConductance
         split_ifs
@@ -383,7 +383,7 @@ theorem geomTerm_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
   rw [hr]
   show geomTerm R e v.val ≤ geomSup R e r.val
   unfold geomSup
-  rw [if_pos r.property]
+  rw [ite_eq_left r.property]
   calc geomTerm R e v.val = 1 * geomTerm R e v.val := (one_mul _).symm
     _ ≤ reach e.val.2 R r.val v.val * geomTerm R e v.val := mul_le_mul' hone le_rfl
     _ ≤ ⨆ x : ℕ, reach e.val.2 R r.val x * geomTerm R e x :=
@@ -395,7 +395,7 @@ theorem slotAreaRatio_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
     slotAreaRatio R e v.val ≤ rootedGeom R e := by
   refine le_trans ?_ (geomTerm_le_rootedGeom hr hv)
   unfold geomTerm
-  rw [if_pos v.property]
+  rw [ite_eq_left v.property]
   exact le_add_right (le_add_right le_rfl)
 
 theorem volume_cell_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
@@ -404,7 +404,7 @@ theorem volume_cell_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
     volume ((decode e).cell v : Set Plane) ≤ rootedGeom R e := by
   refine le_trans ?_ (geomTerm_le_rootedGeom hr hv)
   unfold geomTerm
-  rw [if_pos v.property, slotCell_eq_cell e v]
+  rw [ite_eq_left v.property, slotCell_eq_cell e v]
   exact le_add_right (le_add_left le_rfl)
 
 theorem invConductance_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
@@ -413,7 +413,7 @@ theorem invConductance_le_rootedGeom {R : ℕ} {e : Env} {r : Vertex e.val}
     invConductance e v.val y ≤ rootedGeom R e := by
   refine le_trans ?_ (geomTerm_le_rootedGeom hr hv)
   unfold geomTerm
-  rw [if_pos v.property]
+  rw [ite_eq_left v.property]
   exact le_add_left (le_iSup (fun y : ℕ => invConductance e v.val y) y)
 
 /-! ### The tail of the geometric constant -/
@@ -433,7 +433,7 @@ theorem tendsto_measure_rootedGeom_gt {α : Type*} [MeasurableSpace α] (μ : Me
     exact lt_of_le_of_lt hMN' ha'
   have hempty : (⋂ M : ℕ, {a | (M : ℝ≥0∞) < rootedGeom R (E a)}) = ∅ := by
     ext a
-    simp only [Set.mem_iInter, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false,
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false,
       not_forall, not_lt]
     obtain ⟨M, hM⟩ := ENNReal.exists_nat_gt (rootedGeom_ne_top R (E a))
     exact ⟨M, hM.le⟩

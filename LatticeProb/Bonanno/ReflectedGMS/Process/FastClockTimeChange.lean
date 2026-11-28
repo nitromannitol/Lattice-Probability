@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.FastClockTimeChange at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.FastClockTimeChange at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExactExponentialTimeChange
 
 /-!
@@ -230,7 +230,7 @@ theorem ae_hfast_of_clock_residual (ν : Measure Env)
   intro n
   filter_upwards [hclock] with e hc
   intro hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   exact ae_isHomeomorphicTimeChange_fast_env e D hG (hc hnt D hG hdat) ⟨n, hn⟩
 
 end Environment

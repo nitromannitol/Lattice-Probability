@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5ChiB2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5ChiB2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5ChiA1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54J1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61P2
@@ -168,7 +168,7 @@ theorem hasRate_dzzMuIn_lower_box (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < 
     HasRate P (fun δ => {ω | ENNReal.ofReal (δ ^ (-(χ - ι))) ≤
       ((lgdMinSet (dzzWall (sqBox u (2 * lam)) (dzzMuIn γ W ω)) δ {u}
         (frontier (sqBox u lam)) : ℕ∞) : ℝ≥0∞)}) := by
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   -- the wall parameter `ξ` and the two boxes inside `𝕍^ξ`
   obtain ⟨m, hm, hm1, hm2, hm3, hm4⟩ := exists_margin_sqBox hlam hbox
   set ξ := min m (1 / 100) with hξdef
@@ -207,7 +207,7 @@ theorem hasRate_dzzMuIn_lower_box (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < 
       (isClosed_sqBox _ _).closure_eq ▸ frontier_subset_closure hz
     exact ⟨hz'.1.trans (by norm_num), hz'.2.trans (by norm_num)⟩
   obtain ⟨Ω', _, P', W₁, W₂, hW₁, hW₂, hbd⟩ := hcpl b (hθK ▸ hBξ)
-  haveI := hW₁.isProbabilityMeasure
+  have := hW₁.isProbabilityMeasure
   -- the exponents
   set ι₁ := ι / 2 with hι₁
   set ι' : ℝ := min (1 / 2) (ι / (2 * |χ| + ι + 1)) with hι'

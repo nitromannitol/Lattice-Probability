@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GatedWeakMaximalOn at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GatedWeakMaximalOn at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GatedResidualWeakMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StageDifferenceWeakMaximalProducer
 
@@ -160,7 +160,7 @@ theorem measure_densityMaximal_gt_le_on
         = {w : Ω |
             ENNReal.ofReal t < densityMaximal (fun w' z => min (ρ w' z) (N : ℝ≥0∞)) w} := by
       ext w
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, hballeq w]
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, hballeq w]
     rw [hset] at hbound
     refine le_trans hbound ?_
     have hI : ENNReal.ofReal (∫ w, truncatedRoot ρ N w ∂μ)
@@ -235,7 +235,7 @@ theorem measure_exists_ball_gt_le_on
         < ∫⁻ z in Metric.closedBall (0 : Plane) r, ρ ω z ∂volume}
       = {ω : Ω | ENNReal.ofReal t < densityMaximal ρ ω} := by
     ext ω
-    rw [Set.mem_setOf_eq, Set.mem_setOf_eq, lt_densityMaximal_iff ρ ht ω]
+    rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, lt_densityMaximal_iff ρ ht ω]
   rw [hset]
   exact measure_densityMaximal_gt_le_on hdom hchain hdata henv ρ hcov hinv hmeas0 hjoint ht
 
@@ -294,7 +294,7 @@ theorem markedResidualWeakMaximal_of_twoGridSpaceOn
   · have hempty : {p : MarkedEnvironment | (∞ : ℝ≥0∞) < markedResidualMaximal ms m p}
         = (∅ : Set MarkedEnvironment) := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
       exact le_top
     rw [hempty, measure_empty]
     exact zero_le
@@ -373,7 +373,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpaceOn
   by_cases hlamtop : lam = ∞
   · have hempty : {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p} = ∅ := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt, hlamtop]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt, hlamtop]
       exact le_top
     rw [hempty, measure_empty]
     exact zero_le
@@ -412,7 +412,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpaceOn
         = {p : MarkedEnvironment | ENNReal.ofReal t
             < densityMaximal (gatedStageDifferenceDensity a b) p} := by
       ext p
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq,
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq,
         lt_densityMaximal_iff (gatedStageDifferenceDensity a b) ht p]
     have hTmeas : MeasurableSet {p : MarkedEnvironment | ∃ r : ℝ, 0 < r ∧
         ENNReal.ofReal (t * r ^ 2)
@@ -436,7 +436,7 @@ theorem markedStageDifferenceWeakMaximal_of_twoGridSpaceOn
     have hae : {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p}
         =ᵐ[ν.prod gridLaw] {p : MarkedEnvironment | ENNReal.ofReal t
             < densityMaximal (gatedStageDifferenceDensity a b) p} := by
-      rw [Filter.eventuallyEq_set]
+      rw [Filter.eventuallyEqSet_iff]
       filter_upwards [ae_densityMaximal_gated_eq ν hν hFE a b] with p hp
       rw [hp, hlamt]
     calc (ν.prod gridLaw) {p : MarkedEnvironment | lam < markedStageDifferenceMaximal a b p}
@@ -495,7 +495,7 @@ theorem copyDifferenceWeakMaximal_of_twoGridSpaceOn
       = {p : CoupledSpace |
           ENNReal.ofReal t < densityMaximal (copyDifferenceDensity ms) p} := by
     ext p
-    rw [Set.mem_setOf_eq, Set.mem_setOf_eq, lt_densityMaximal_iff (copyDifferenceDensity ms) ht p]
+    rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, lt_densityMaximal_iff (copyDifferenceDensity ms) ht p]
   have hTmeas : MeasurableSet {p : CoupledSpace | ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (t * r ^ 2)
         < ∫⁻ z in Metric.closedBall (0 : Plane) r, copyDifferenceDensity ms p z ∂volume} := by
     rw [hset]

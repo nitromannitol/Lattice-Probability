@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_4M3 at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_4M3 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M1
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M2
 
@@ -109,12 +109,12 @@ def nProj (k : ℕ) (v : Lp ℝ 2 P) : Lp ℝ 2 P :=
   (nK hh hr k).starProjection v
 
 lemma nProj_mem (k : ℕ) (v : Lp ℝ 2 P) : nProj hh hr k v ∈ nK hh hr k := by
-  haveI := completeSpace_nK hh hr k
+  have := completeSpace_nK hh hr k
   exact (nK hh hr k).starProjection_apply_mem v
 
 lemma inner_sub_nProj (k : ℕ) (v w : Lp ℝ 2 P) (hw : w ∈ nK hh hr k) :
     ⟪v - nProj hh hr k v, w⟫ = 0 := by
-  haveI := completeSpace_nK hh hr k
+  have := completeSpace_nK hh hr k
   have h1 := (nK hh hr k).sub_starProjection_mem_orthogonal v
   exact (Submodule.mem_orthogonal' _ _).1 h1 w hw
 

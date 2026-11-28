@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Tele at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L7Tele at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7
 
 /-!
@@ -92,7 +92,7 @@ theorem dzz_telescope (hW : IsWhiteNoise P W) (j : ℕ) (v : ℂ) :
     filter_upwards [ih, e1, e2] with ω h0 h1 h2
     rw [Finset.sum_range_succ, ← h0]
     simp only [tildeHInf, etaInf, wnField, etaField, dzzDelta, tildeH, eta,
-      Nat.add_one_ne_zero, if_false, Nat.add_sub_cancel]
+      Nat.add_one_ne_zero, ite_false, Nat.add_sub_cancel]
     rw [wndKernelL2_split ha' hle, etaKernelL2_split ha' hle, h1, h2]
     ring
 
@@ -142,7 +142,7 @@ theorem dzz_lemma27 {C₀ : ℝ} (hC0 : 0 ≤ C₀) (hC : BridgeShellBound C₀)
       Z j x ω = ∑ i ∈ Finset.range (j + 1), Y i x ω := by
     filter_upwards [hall] with ω hω j
     have hS : Continuous fun x => ∑ i ∈ Finset.range (j + 1), Y i x ω :=
-      continuous_finset_sum _ fun i _ => hYc i ω
+      continuous_finsetSum _ fun i _ => hYc i ω
     have := denseRange_ratPt'.equalizer (hZc j ω) hS (funext fun q => hω j q)
     exact fun x => congrFun this x
   have hsub : {ω | ∃ v ∈ ferniqueBox 0 1, ∃ j : ℕ, lam ≤ |Z j v ω|} ≤ᵐ[P]

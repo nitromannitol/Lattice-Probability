@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.PatchSolvableEventMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.PatchSolvableEventMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BlockInterpolantGateReduction
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableSelectedAtIndex
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableEndpointTransport
@@ -94,7 +94,7 @@ theorem patchSolvableEvent_eq_iInter (m : ℕ) :
     PatchSolvableEvent m
       = ⋂ s : SquareIndex, ((SelectedEvent m s)ᶜ ∪ SquareSolvableEvent s) := by
   refine Set.ext fun ω => ?_
-  simp only [PatchSolvableEvent, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_union,
+  simp only [PatchSolvableEvent, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_union,
     Set.mem_compl_iff]
   constructor
   · intro h s

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Median.Window at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.Exponent.Median.Window at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Composition
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.PowerWindow
 
@@ -71,7 +71,7 @@ theorem isLFPPExponent_of_dyadic_median_slope
       (fun n : ℕ => Real.logb 2 (lambdaN (ξ : ℝ) W₀ P₀ n) / (n : ℝ))
       atTop (𝓝 (-α))) :
     IsLFPPExponent ξ ((1 - α) / (ξ : ℝ)) := by
-  letI := hW₀.isProbabilityMeasure
+  let := hW₀.isProbabilityMeasure
   intro Ω _ P _ h hh X med hXm δ hδ
   obtain ⟨C, ε₀, hC, hε₀, hLocal⟩ :=
     exists_normalized_heat_version_median_log_bound P h hh P₀ hW₀ (ξ : ℝ)

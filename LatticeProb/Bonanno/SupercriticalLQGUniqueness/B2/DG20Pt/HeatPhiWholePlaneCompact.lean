@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiWholePlaneCompact at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiWholePlaneCompact at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatWholePlaneZBVersion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiZeroBoundaryReal
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiGlueBound
@@ -74,8 +74,8 @@ theorem dg20_whole_plane_heat_phi_compact_sup_tight_and_paths
   have hεsq : ε ^ 2 < 1 / 2 := by nlinarith
   obtain ⟨Ω', iΩ', Q, Xh', W, Y', hQ, hX', hW, hY', htail'⟩ :=
     hP29 ε hε hεsq
-  letI : MeasurableSpace Ω' := iΩ'
-  letI : IsProbabilityMeasure Q := hQ
+  let : MeasurableSpace Ω' := iΩ'
+  let : IsProbabilityMeasure Q := hQ
   have hφ := isPhiVersion_phiVer hW hε (by linarith : ε ≤ 1)
   let φ : Ω' → C(ℂ, ℝ) := pathC (phiVer W Q ε 1) hφ.cont
   let R : Measure (Ω × C(ℂ, ℝ)) :=

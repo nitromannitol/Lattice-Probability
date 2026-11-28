@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.Canon.ClockMeasurable at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.Canon.ClockMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.Canon.Data
@@ -400,7 +400,7 @@ theorem aemeasurable_reference_field
     (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
     (hγ : γ ∈ Ioo (0 : ℝ) 2) :
     AEMeasurable (fun ω => (referenceSample D hγ ω).zeroConeField) P := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   let A : ℝ → Ω → ℝ := fun t ω =>
     LQGCone.motConeRadial γ 0 (fun s => B₀ s ω) (fun s => B₀' s ω) t
   have hA : MoTPort.IsConeProcess 0 (QuantumZipper.Qc γ) A P :=

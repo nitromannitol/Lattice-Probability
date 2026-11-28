@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4REfronFactors at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4REfronFactors at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3REfron
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RMax
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RHit
@@ -145,8 +145,8 @@ theorem laneA4_efronFactors_of_exponent (hC2 : LaneC2StarAt.{0})
   have hYm : ∀ b, Measurable (Y b) := by
     intro b
     by_cases hb : b ∈ I
-    · simp only [Y, if_pos hb]; exact (hw b).comp hfieldm
-    · simp only [Y, if_neg hb]; exact measurable_const
+    · simp only [Y, ite_eq_left hb]; exact (hw b).comp hfieldm
+    · simp only [Y, ite_eq_right hb]; exact measurable_const
   
   have hYae : ∀ b : ℤ × ℤ, ∀ᵐ ω ∂P,
       ∫⁻ x, Y b x ∂(J2Inputs.fineKernel laneA4RQψ W P K n ω) =
@@ -157,7 +157,7 @@ theorem laneA4_efronFactors_of_exponent (hC2 : LaneC2StarAt.{0})
     · filter_upwards [laneA3R_kernel_transfer hInd P W hW laneA4RQψ hKn (hw b) (hwae b),
         laneC_conditional_lintegral_mono_ae P hfine (hwae b).le,
         laneC_conditional_lintegral_mono_ae P hfine (hwae b).symm.le] with ω h1 h2 h3
-      simp only [Y, if_pos hb]
+      simp only [Y, ite_eq_left hb]
       rw [h1]
       exact le_antisymm h3 h2
     · exact Eventually.of_forall fun ω => by simp [Y, hb]
@@ -171,7 +171,7 @@ theorem laneA4_efronFactors_of_exponent (hC2 : LaneC2StarAt.{0})
       have h := laneA3R_efron_clause_i hInd P W hW laneA4RQψ laneA4RQψ_psiSmall (ξ : ℝ) hKn γ
         hC1 b (hw b.1) (hwae b.1)
       filter_upwards [h] with z hz
-      simp only [Y, if_pos hb]
+      simp only [Y, ite_eq_left hb]
       exact hz
     · filter_upwards [hKv P W hW n K hKv' hKn] with z hz
       rw [laneA4R_efronDiff_eq_zero_of_vanish b (hz b.1 b.2 hb), ENNReal.ofReal_zero]
@@ -204,7 +204,7 @@ theorem laneA4_efronFactors_of_exponent (hC2 : LaneC2StarAt.{0})
         · exact bot_le
       · refine Finset.sup_le fun b hb => ?_
         refine le_trans (le_of_eq ?_) (Finset.le_sup' _ (hsub hb))
-        rw [hω b, if_pos hb]
+        rw [hω b, ite_eq_left hb]
     rw [lintegral_congr_ae (hsupae.mono fun ω h => by rw [h])]
     have hc : 0 ≤ (1 : ℝ) * (2 : ℝ) ^ (-(α / 2 * (K : ℝ))) := by positivity
     have e : (1 : ℝ) * (2 : ℝ) ^ (-(α / 2 * (K : ℝ))) =

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.LemmaA3FieldCM at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.LemmaA3FieldCM at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.FieldData
@@ -170,7 +170,7 @@ theorem cm_shift [IsProbabilityMeasure P] (M : DiskMarkov P h) (hh : IsWholePlan
     intro z c
     ext ψ
     rw [resOn_apply, resOn_apply, addConstOn_apply, addConstOn_apply,
-      ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply,
+      add_apply, add_apply, add_apply,
       hkey ψ]
     ring
   refine ⟨T, zbDensity f, measurable_zbDensity f, fun z => Real.exp_pos _,
@@ -208,7 +208,7 @@ theorem cm_pointwise [IsProbabilityMeasure P] (M : DiskMarkov P h) (hh : IsWhole
   have hΨ0 : Measurable fun z : DistOn (ballO 0 1) =>
       resOn (ballO 0 δ) (ballO 0 1) (addConstOn (ballO 0 1) (M.Ed x.2 + z) c) := by
     refine measurable_distOn_iff.2 fun φ => ?_
-    simp only [resOn_apply, addConstOn_apply, ContinuousLinearMap.add_apply]
+    simp only [resOn_apply, addConstOn_apply, add_apply]
     exact ((measurable_distOn_apply _).const_add _).add_const _
   have hΨ : Measurable fun z : DistOn (ballO 0 1) => ENNReal.ofReal (Fn (resOn (ballO 0 δ)
       (ballO 0 1) (addConstOn (ballO 0 1) (M.Ed x.2 + z) c), c)) :=

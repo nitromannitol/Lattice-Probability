@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32Z3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3P32Z3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32Z2
 
 /-!
@@ -120,10 +120,10 @@ theorem phiLeW_of_corner_mass {μ : Measure ℂ} {δ r lam : ℝ} (B' : DyBox) (
     (Finset.card_image_le.trans (Finset.card_filter_le _ _)).trans (card_cornerIdx_le B' ℓ)
   have hle : cellPhiW μ δ r B' ≤ (S.card : ℕ∞) :=
     iInf_le_of_le S (iInf_le_of_le hcov (iInf_le_of_le hmS le_rfl))
-  have hfin : cellPhiW μ δ r B' ≠ ⊤ := ne_top_of_le_ne_top (ENat.coe_ne_top _) hle
-  refine ⟨(cellPhiW μ δ r B').toNat, (ENat.coe_toNat hfin).symm, ?_⟩
+  have hfin : cellPhiW μ δ r B' ≠ ⊤ := ne_top_of_le_ne_top (ENat.natCast_ne_top _) hle
+  refine ⟨(cellPhiW μ δ r B').toNat, (ENat.natCast_toNat hfin).symm, ?_⟩
   have h1 : (cellPhiW μ δ r B').toNat ≤ S.card := by
-    have := ENat.toNat_le_toNat hle (ENat.coe_ne_top _)
+    have := ENat.toNat_le_toNat hle (ENat.natCast_ne_top _)
     simpa using this
   have h2 : ((cellPhiW μ δ r B').toNat : ℝ) ≤ 4 * (2 ^ ℓ + 1) := by
     have : (cellPhiW μ δ r B').toNat ≤ 4 * (2 ^ ℓ + 1) := h1.trans hcard

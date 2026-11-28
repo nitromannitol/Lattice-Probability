@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointSquareNormalizedCoupling at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointSquareNormalizedCoupling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatMedianCompare
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NormalizedCostArithmetic
 
@@ -56,8 +56,8 @@ theorem dg20_heat_phi_point_square_normalized_coupling
   intro ε hε
   obtain ⟨Ω', iΩ', Q, W, φ, R, hQ, hW, hφ, hR, hfst, hsnd, hbad⟩ :=
     hcouple ⟨ε, ε.property.1⟩ (lt_of_lt_of_le hε (min_le_right _ _))
-  letI : MeasurableSpace Ω' := iΩ'
-  letI : IsProbabilityMeasure Q := hQ
+  let : MeasurableSpace Ω' := iΩ'
+  let : IsProbabilityMeasure Q := hQ
   have hmedian := hmed ε (lt_of_lt_of_le hε (min_le_left _ _)) Q W hW
   have hLam : 0 < lambdaDelta ξ W Q ε :=
     S6Thm.lambdaDelta_pos_of_698 hW

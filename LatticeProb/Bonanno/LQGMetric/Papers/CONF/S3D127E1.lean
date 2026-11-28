@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127E1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127E1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127D1
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
@@ -216,7 +216,7 @@ theorem exists_trunc_test (hU : IsOpen U) (hR : 0 ≤ R) (hUR : U ⊆ Metric.bal
       have hdf : HasFDerivAt f (truncH ε (u x) • fderiv ℝ u x) x :=
         ((hasDerivAt_truncPsi ε (u x)).comp_hasFDerivAt x hdu).congr_of_eventuallyEq (hfU x hxU)
       have hdL : fderiv ℝ L x = fderiv ℝ u x := (hLU x (htsK hx)).fderiv_eq
-      simp only [gradInner, hdf.fderiv, hdL, ContinuousLinearMap.smul_apply, smul_eq_mul]
+      simp only [gradInner, hdf.fderiv, hdL, smul_apply, smul_eq_mul]
       have h0 := truncH_nonneg ε (u x)
       have h1 := truncH_le_one ε (u x)
       have hh : truncH ε (u x) * truncH ε (u x) ≤ truncH ε (u x) := by nlinarith
@@ -264,7 +264,7 @@ theorem exists_trunc_test (hU : IsOpen U) (hR : 0 ≤ R) (hUR : U ⊆ Metric.bal
     · have hu0 : 0 ≤ u y :=
         integral_nonneg fun x => mul_nonneg (killedGreen_nonneg U y x) (hρ0 x)
       have := truncPsi_ge hε hu0
-      simp only [hf_def, hy, if_true]
+      simp only [hf_def, hy, ite_true]
       nlinarith [mul_le_mul_of_nonneg_left this (hρ0 y)]
     · have : ρ y = 0 := image_eq_zero_of_notMem_tsupport fun h => hy (hρU h)
       simp [this]

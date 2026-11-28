@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SpecificEnergyWeakMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.SpecificEnergyWeakMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SimilarityBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SmallBlockResidualProducer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridIndependenceDifferenceBridge
@@ -295,7 +295,7 @@ theorem measure_densityMaximal_gt_le
         = {w : Ω |
             ENNReal.ofReal t < densityMaximal (fun w' z => min (ρ w' z) (N : ℝ≥0∞)) w} := by
       ext w
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, hballeq w]
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, hballeq w]
     rw [hset] at hbound
     refine le_trans hbound ?_
     have hI : ENNReal.ofReal (∫ w, truncatedRoot ρ N w ∂μ)
@@ -368,7 +368,7 @@ theorem measure_exists_ball_gt_le
         < ∫⁻ z in Metric.closedBall (0 : Plane) r, ρ ω z ∂volume}
       = {ω : Ω | ENNReal.ofReal t < densityMaximal ρ ω} := by
     ext ω
-    rw [Set.mem_setOf_eq, Set.mem_setOf_eq, lt_densityMaximal_iff ρ ht ω]
+    rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, lt_densityMaximal_iff ρ ht ω]
   rw [hset]
   exact measure_densityMaximal_gt_le hchain hdata henv ρ hcov hinv hmeas0 hjoint ht
 

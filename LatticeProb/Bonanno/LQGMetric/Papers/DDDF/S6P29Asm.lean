@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P29Asm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P29Asm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P29Ker
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P29Sq
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L6FinalTail
@@ -81,7 +81,7 @@ theorem dddfProp29Sq_of_kerBounds (hB : P29KerBounds) : DDDFProp29Sq := by
   have hKr := cthickening_subset_sq hUc hd hdK
   obtain ⟨A, σ, hA, hσ, hb⟩ := hB _ hUc.cthickening hKr
   obtain ⟨W, hW⟩ := exists_isWhiteNoise
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   obtain ⟨C, c, hC, hc, hT⟩ := exists_version_tail (P := LQGDimension.ExistAsm.stdP) hUc hr
     (A := π * A) (σ := Real.sqrt π * σ) (by positivity) (by positivity)
   refine ⟨C, c, hC, hc, fun t ht => ?_⟩

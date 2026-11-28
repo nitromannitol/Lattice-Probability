@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19R3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L19R3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19R2
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11Loc5
 
@@ -59,7 +59,7 @@ lemma l319EvRat_congr {m m' : ℚ × ℚ → ℚ → ℝ≥0∞} (t M : ℝ)
     have := norm_sub_le_norm_sub_add_norm_sub x (⟨i * l319g, j * l319g⟩ : ℂ) l319U
     push_cast at hx
     norm_num at hij hx ⊢; linarith
-  simp only [l319EvRat, mem_inter_iff, mem_preimage, mem_setOf_eq, dgLGDSetRat_congr h,
+  simp only [l319EvRat, mem_inter_iff, mem_preimage, Set.mem_ofPred_eq, dgLGDSetRat_congr h,
     l319HeavyRat]
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨fun i j hij => hg i j hij ▸ h1 i j hij, h2⟩

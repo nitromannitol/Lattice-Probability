@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L14 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L14 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L13
 
 /-!
@@ -115,7 +115,7 @@ theorem dg_lemma314_core (hW : IsWhiteNoise P W) {γ d : ℝ} (hγ : 0 < γ) (hd
           (2 : ℝ) ^ (-((2 + γ ^ 2 / 2 - 2 * γ - ζ) * m / d))))} ⊆ ⋃ m, F m := by
     rintro ω ⟨m, hm, u, hu, hbad⟩
     refine mem_iUnion.2 ⟨m, ?_⟩
-    simp only [F, if_pos hm]
+    simp only [F, ite_eq_left hm]
     by_contra hcon
     simp only [mem_union, not_or, G, E, mem_ofPred_eq, not_exists, not_and, not_not,
       not_lt] at hcon
@@ -139,7 +139,7 @@ theorem dg_lemma314_core (hW : IsWhiteNoise P W) {γ d : ℝ} (hγ : 0 < γ) (hd
   have hF : ∀ m, P (F m) ≤ ENNReal.ofReal (c * ε ^ (β * (lm / (2 * L))) * r ^ m) := by
     intro m
     by_cases hm : (2 : ℝ)⁻¹ ^ m ≤ ε ^ β
-    · simp only [F, if_pos hm]
+    · simp only [F, ite_eq_left hm]
       have hmN : N₅ < m := by
         by_contra h; rw [not_lt] at h
         have := pow_le_pow_of_le_one (by norm_num : (0 : ℝ) ≤ 2⁻¹) (by norm_num) h
@@ -185,7 +185,7 @@ theorem dg_lemma314_core (hW : IsWhiteNoise P W) {γ d : ℝ} (hγ : 0 < γ) (hd
         _ ≤ c * (ε ^ (β * (lm / (2 * L))) * r ^ m) :=
           mul_le_mul_of_nonneg_left hkey (by positivity)
         _ = _ := by ring
-    · simp only [F, if_neg hm, measure_empty]; exact zero_le
+    · simp only [F, ite_eq_right hm, measure_empty]; exact zero_le
   refine (measure_mono hsub).trans ((measure_iUnion_le _).trans
     ((ENNReal.tsum_le_tsum hF).trans (le_of_eq ?_)))
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun m => by positivity)

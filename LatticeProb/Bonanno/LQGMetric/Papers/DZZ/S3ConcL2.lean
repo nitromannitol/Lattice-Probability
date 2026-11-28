@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcL2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcL2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcL1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcI0
 
@@ -65,7 +65,7 @@ lemma measure_slice_gt_le [IsProbabilityMeasure P] (E : Set (Ω × Ω)) :
     rw [← ENNReal.ofReal_mul (by norm_num)]; norm_num
   calc P {ω₁ | ENNReal.ofReal (1 / 10) < P (Prod.mk ω₁ ⁻¹' M)}
       ≤ P {ω₁ | ENNReal.ofReal (1 / 10) ≤ P (Prod.mk ω₁ ⁻¹' M)} :=
-        measure_mono fun ω h => by simp only [mem_setOf_eq] at h ⊢; exact h.le
+        measure_mono fun ω h => by simp only [Set.mem_ofPred_eq] at h ⊢; exact h.le
     _ = ENNReal.ofReal 10 * (ENNReal.ofReal (1 / 10) *
           P {ω₁ | ENNReal.ofReal (1 / 10) ≤ P (Prod.mk ω₁ ⁻¹' M)}) := by
         rw [← mul_assoc, h10, one_mul]
@@ -124,12 +124,12 @@ theorem coreOn_of_eStar (hW : IsWhiteNoise P W) (S : Set DyBox) {γ κ δ r τ �
   · have hsub : {ω | X ω ∉ X '' G} ⊆ (G₁ᶜ ∪ {ω | X ω ∉ CoarseGood γ κ δ}) ∪ G₃ᶜ := by
       intro ω hω
       by_contra h
-      simp only [mem_union, mem_compl_iff, mem_setOf_eq, not_or, not_not] at h
+      simp only [mem_union, mem_compl_iff, Set.mem_ofPred_eq, not_or, not_not] at h
       exact hω ⟨ω, ⟨⟨h.1.1, h.1.2⟩, h.2⟩, rfl⟩
     have h3 : P.real G₃ᶜ ≤ 10 * ε₂ := by
       have hm := measure_slice_gt_le (P := P) Eᶜ
       have e : G₃ᶜ = {ω₁ | ENNReal.ofReal (1 / 10) < P (Prod.mk ω₁ ⁻¹' M)} := by
-        ext ω; simp only [G₃, mem_compl_iff, mem_setOf_eq, not_le]
+        ext ω; simp only [G₃, mem_compl_iff, Set.mem_ofPred_eq, not_le]
       rw [measureReal_def, e]
       calc _ ≤ (ENNReal.ofReal 10 * (P.prod P) Eᶜ).toReal :=
             ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top _ _)) hm

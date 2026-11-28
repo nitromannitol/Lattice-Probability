@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperScale at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperScale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperPath
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36LowerR
@@ -165,8 +165,8 @@ theorem box_bound (hP : DGProp3_21) {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2) (
     by_contra hc
     simp only [mem_union, not_or] at hc
     obtain ⟨hdiam, hω'⟩ := hc
-    simp only [hFdef, mem_setOf_eq, not_not] at hdiam
-    simp only [N, mem_setOf_eq, not_not] at hω'
+    simp only [hFdef, Set.mem_ofPred_eq, not_not] at hdiam
+    simp only [N, Set.mem_ofPred_eq, not_not] at hω'
     apply hω
     set M := (δ / r) ^ (DG.dgLambda γ - ζ) with hM
     have hM0 : 0 < M := Real.rpow_pos_of_pos hρ0 _

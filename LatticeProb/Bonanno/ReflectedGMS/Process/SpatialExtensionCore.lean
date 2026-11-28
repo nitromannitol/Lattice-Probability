@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.SpatialExtensionCore at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.SpatialExtensionCore at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.PathwiseClockClauseLift
 
 /-!
@@ -73,7 +73,7 @@ theorem not_leftVertexConstant_of_none {X : ℝ≥0 → Option V}
     (hcut : AvoidsFiniteCutsAtNonvertexTimes X) {t : ℝ≥0} (ht : X t = none)
     (htpos : 0 < t) : ¬ LeftVertexConstant X t := by
   rintro ⟨v, s, hst, hv⟩
-  haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
+  have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
   have h1 : ∀ᶠ r in 𝓝[<] t, X r ∉ some '' (({v} : Finset V) : Set V) :=
     (hcut t ht {v}).filter_mono nhdsWithin_le_nhds
   have h2 : ∀ᶠ r in 𝓝[<] t, r ∈ Ico s t := Ico_mem_nhdsLT hst
@@ -145,7 +145,7 @@ theorem exists_collapsedHoldingInterval_of_leftVertexConstant (F : IndexedCells 
     · exact hgt q h hq.2
   · intro r hr
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨r', hr'1, hr'2⟩ := exists_between hr
     have hr'S : r' ∈ S := by
       refine ⟨hr'2.trans hst, fun q hq => ?_⟩
@@ -170,7 +170,7 @@ theorem hasOnlyOrdinaryJumps_of_inputs (F : IndexedCells V) {Xexp : ℝ≥0 → 
   intro t ht hne
   obtain ⟨v, s₀, hs₀, hv₀⟩ := hnbj Z hZ hvert t ht hne
   have hleft : Function.leftLim Z t = Φ v := by
-    haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, ht⟩
+    have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, ht⟩
     refine leftLim_eq_of_tendsto (tendsto_const_nhds.congr' ?_)
     filter_upwards [Ico_mem_nhdsLT hs₀] with r hr
     exact (hvert r v (hv₀ r hr)).symm
@@ -299,7 +299,7 @@ theorem noBoundaryJumps_of_timeChange {X Y : ℝ≥0 → Option V} {Φ : V → P
   have htpos : 0 < h t := lt_of_le_of_lt zero_le (hmono ht)
   have hneW : Function.leftLim (fun u => Z (h.symm u)) (h t) ≠
       (fun u => Z (h.symm u)) (h t) := by
-    haveI : (𝓝[<] (h t)).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
+    have : (𝓝[<] (h t)).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, htpos⟩
     have hlim : Function.leftLim (fun u => Z (h.symm u)) (h t) = Function.leftLim Z t := by
       refine leftLim_eq_of_tendsto ((hZ.tendsto_nhdsLT_leftLim t).comp ?_)
       refine tendsto_nhdsWithin_iff.2 ⟨?_, eventually_nhdsWithin_of_forall fun u hu => ?_⟩

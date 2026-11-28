@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5XRec at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5XRec at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5XNest
 
 /-!
@@ -129,7 +129,7 @@ lemma exists_max_chain (Rel : ℕ → ℕ → Prop) (d : ℕ) :
     intro r g hgd hgs hn
     by_cases hterm : ∀ j, g r < j → j < d → ¬ Rel j (g r)
     · exact ⟨r, g, rfl, hgd, hgs, hterm⟩
-    push_neg at hterm
+    push Not at hterm
     obtain ⟨j, hj1, hj2, hj3⟩ := hterm
     set P : ℕ → Prop := fun j => g r < j ∧ Rel j (g r) with hP
     set js := Nat.findGreatest P (d - 1) with hjs
@@ -138,8 +138,8 @@ lemma exists_max_chain (Rel : ℕ → ℕ → Prop) (d : ℕ) :
     have hmax : ∀ k, js < k → k ≤ d - 1 → ¬ P k := fun k h1 h2 =>
       Nat.findGreatest_is_greatest h1 h2
     set g' : ℕ → ℕ := fun q => if q ≤ r then g q else js with hg'
-    have e1 : ∀ q ≤ r, g' q = g q := fun q hq => by simp only [hg', if_pos hq]
-    have e2 : g' (r + 1) = js := by simp only [hg']; rw [if_neg (by omega)]
+    have e1 : ∀ q ≤ r, g' q = g q := fun q hq => by simp only [hg', ite_eq_left hq]
+    have e2 : g' (r + 1) = js := by simp only [hg']; rw [ite_eq_right (by omega)]
     obtain ⟨r', g'', h0, h1, h2, h3⟩ := ih (r + 1) g' (fun q hq => by
         rcases Nat.lt_or_ge q (r + 1) with h | h
         · rw [e1 q (by omega)]; exact hgd q (by omega)

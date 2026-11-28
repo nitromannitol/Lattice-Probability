@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GridBlockTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.GridBlockTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BracketTimeAverage
 import Mathlib.MeasureTheory.Measure.Continuity
 
@@ -288,7 +288,7 @@ theorem intervalAverage_le_of_gridChainData {ν : Measure G} [IsFiniteMeasure ν
     have hnull : ν (⋂ N : ℕ, ⋃ n : ℕ, gridBlockEvent blk δ (Tw (N + n))) = 0 := by
       refine measure_mono_null ?_ (ae_iff.1 h.chain)
       intro Dg hDg
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       intro hQ
       exact hno ⟨Dg, hDg, hQ⟩
     exact absurd (le_trans hE (le_of_eq hnull))
@@ -296,7 +296,7 @@ theorem intervalAverage_le_of_gridChainData {ν : Measure G} [IsFiniteMeasure ν
   obtain ⟨R, hR⟩ := hDgQ (ε / 2) (by linarith)
   obtain ⟨N, hN⟩ := exists_nat_ge R
   obtain ⟨n, hn⟩ := Set.mem_iUnion.1 (Set.mem_iInter.1 hDgE N)
-  simp only [gridBlockEvent, Set.mem_setOf_eq] at hn
+  simp only [gridBlockEvent, Set.mem_ofPred_eq] at hn
   obtain ⟨k, hksub, hkvol⟩ := hn
   -- Step 5: the two contradictory estimates for `setAvg (blk Dg k) f`.
   have hTpos : 0 < Tw (N + n) := hTwpos (N + n)

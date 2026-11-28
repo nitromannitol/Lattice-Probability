@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.P18S2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.P18S2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S2Indep
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S1Conv
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.RSWUncond
@@ -130,7 +130,7 @@ theorem dddf_p18_step1_psi {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) 
           rw [le_div_iff₀ hl]; norm_num at hl2 ⊢; linarith
         have hE : (3 / 10 : ℝ) ≤ Real.exp (-(c * k)) := by norm_num at hl2; linarith
         nlinarith [mul_le_mul (h24.trans hC24) hE (by norm_num) (by positivity)]
-  push_neg at hk3
+  push Not at hk3
   set B : ℤ × ℤ → Set Ω := fun x => siteBad (ξ := ξ) f ℓ (sh x)
   have hθ : (8 : ℝ≥0∞) * ENNReal.ofReal (1 / 16) ≤ 2⁻¹ := by
     rw [← ENNReal.ofReal_ofNat 8, ← ENNReal.ofReal_mul (by norm_num), ← ENNReal.ofReal_ofNat 2,
@@ -183,7 +183,7 @@ theorem dddf_p18_step1_psi {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) 
         (mul_le_mul_of_nonneg_left hrs (by positivity)))
     have hℓ1 : 0 < ℓ1 := by
       by_contra h
-      push_neg at h
+      push Not at h
       have : 32 * (k : ℝ) ^ 2 * (Kp * ℓ1) ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (by positivity) (mul_nonpos_of_nonneg_of_nonpos hKp.le h)
       linarith

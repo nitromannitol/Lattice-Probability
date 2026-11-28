@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolantSelectionCandidate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BlockInterpolantSelectionCandidate at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BlockInterpolantSelectionSolvability
 
 /-!
@@ -176,7 +176,7 @@ theorem measurable_gatedDatum (s : SquareIndex) (i : Fin 2) (n : ℕ) :
 
 theorem gatedDatum_of_mem {s : SquareIndex} {i : Fin 2} {ω : MarkedEnvironment}
     (hω : ω ∈ SquareSolvableEvent s) (n : ℕ) :
-    gatedDatum s i ω n = centroidDatum i ω n := if_pos hω
+    gatedDatum s i ω n = centroidDatum i ω n := ite_eq_left hω
 
 /-- **The gated trace problem is solvable at every marked environment.**  On the solvability
 event the witness is the one the event provides; off it the datum is `0` and the zero field
@@ -194,7 +194,7 @@ theorem solvable_gatedDatum (s : SquareIndex) (i : Fin 2) (ω : MarkedEnvironmen
     rw [hhtr a ha, gatedDatum_of_mem hω]
   · refine ⟨fun _ => 0, hasFiniteEnergy_zero _, fun a _ => ?_⟩
     show (0 : ℝ) = gatedDatum s i ω a
-    rw [gatedDatum, if_neg hω]
+    rw [gatedDatum, ite_eq_right hω]
 
 /-! ### The coordinate minimizers of every square -/
 
@@ -423,7 +423,7 @@ theorem measurable_candidate
     refine Set.ext fun ω => ?_
     by_cases h : ∃ j : ℕ, ω ∈ ownedEvent m j n
     · have hval : candidate Θ m ω n = patchField Θ (sqEnum (Nat.find h)) ω n := by
-        rw [candidate, dif_pos h]
+        rw [candidate, dite_eq_left h]
       constructor
       · intro hmem
         refine Or.inl (Set.mem_iUnion.2 ⟨Nat.find h, ⟨Nat.find_spec h, ?_⟩, ?_⟩)
@@ -442,7 +442,7 @@ theorem measurable_candidate
           exact hj.2
         · exact absurd (Set.mem_iUnion.2 h) hmem.1
     · have hval : candidate Θ m ω n = slotCentroid ω.1 n := by
-        rw [candidate, dif_neg h]
+        rw [candidate, dite_eq_right h]
       constructor
       · intro hmem
         refine Or.inr ⟨fun hc => h (Set.mem_iUnion.1 hc), ?_⟩
@@ -476,7 +476,7 @@ theorem candidate_eq_glue (m : ℕ) (ω : MarkedEnvironment)
   by_cases h : ∃ j : ℕ, ω ∈ ownedEvent m j v.val
   · have hval : candidate Θ m ω v.val
         = patchField Θ (sqEnum (Nat.find h)) ω v.val := by
-      rw [candidate, dif_pos h]
+      rw [candidate, dite_eq_left h]
     have hspec := Nat.find_spec h
     have hs : Selected (decode ω.1) ω.2 (m : ℝ) (sqEnum (Nat.find h)) := hspec.1
     have hv : v ∈ patchVertices (decode ω.1) (square ω.2 (sqEnum (Nat.find h))) :=
@@ -484,7 +484,7 @@ theorem candidate_eq_glue (m : ℕ) (ω : MarkedEnvironment)
     rw [hval, BlockInterpolantExistence.glue_eq_of_mem_patch (decode ω.1)
       (decode_geometry ω.1).1 ω.2 (m : ℝ) hg hs hv]
   · have hval : candidate Θ m ω v.val = slotCentroid ω.1 v.val := by
-      rw [candidate, dif_neg h]
+      rw [candidate, dite_eq_right h]
     have hnone : ¬ ∃ t : SquareIndex, Selected (decode ω.1) ω.2 (m : ℝ) t ∧
         v ∈ patchVertices (decode ω.1) (square ω.2 t) := by
       rintro ⟨t, ht, hvt⟩
@@ -511,7 +511,7 @@ theorem isBlockInterpolation_candidate
       CentroidTraceMinimizer (decode ω.1) (square ω.2 t)
         (fun v : Vertex ω.1.val => patchField Θ t ω v.val) := fun t ht =>
     centroidTraceMinimizer_patchField Θ hΘ t ω (hsolv t ht)
-  rw [candidate_eq_glue Θ m ω hg, IsBlockInterpolation, if_neg hm]
+  rw [candidate_eq_glue Θ m ω hg, IsBlockInterpolation, ite_eq_right hm]
   exact ⟨fun v hv => BlockInterpolantExistence.glue_eq_centroid_of_mem_skeleton
       (decode ω.1) (decode_geometry ω.1).1 ω.2 (m : ℝ) hg hv,
     fun t ht => BlockInterpolantExistence.centroidTraceMinimizer_glue

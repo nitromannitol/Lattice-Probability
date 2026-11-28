@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3PercEstimate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3PercEstimate at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J3RectTails
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperScaled
 
@@ -106,7 +106,7 @@ theorem j3_percEstimate_of_quantileRatioAllP (hJ2 : J2Defs.QuantileRatioAllP) :
         rw [hc₀def]; linarith
       calc (1 : ℝ) ≤ Real.exp (4 * cl) * Real.exp (-c₁ * y ^ 2) := h1
         _ ≤ c₀ * Real.exp (-c₁ * y ^ 2) := mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
-    · push_neg at hy2
+    · push Not at hy2
       have hsub : {ω | crossLenIn (ξ : ℝ) (fun z => phiMN W P 0 n z ω) U K₁ K₂ <
           ENNReal.ofReal (T⁻¹ * lambdaN (ξ : ℝ) W P n)} ⊆
           ⋃ j ∈ F, {ω | T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P 0 n x ω) Kl j.1 j.2 1 3 ≤
@@ -114,7 +114,7 @@ theorem j3_percEstimate_of_quantileRatioAllP (hJ2 : J2Defs.QuantileRatioAllP) :
         intro ω hω
         obtain ⟨j, hj, hlt⟩ := hlow (ξ : ℝ) (fun z => phiMN W P 0 n z ω) U _ hω
         refine mem_biUnion hj ?_
-        simp only [mem_setOf_eq]
+        simp only [Set.mem_ofPred_eq]
         rw [Real.exp_neg, hy, Real.exp_log hTpos]
         exact hlt.le
       refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
@@ -157,7 +157,7 @@ theorem j3_percEstimate_of_quantileRatioAllP (hJ2 : J2Defs.QuantileRatioAllP) :
       calc (1 : ℝ) ≤ Bu * Real.exp (-c₁ * y ^ 2 / Real.log y) := h1
         _ ≤ c₀ * Real.exp (-c₁ * y ^ 2 / Real.log y) :=
             mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
-    · push_neg at hyS
+    · push Not at hyS
       set t : ℝ := T * lambdaN (ξ : ℝ) W P n / Nu with ht
       have ht0 : 0 < t := div_pos (mul_pos hTpos hlam) hNu0
       set s : ℝ := y - L with hs
@@ -172,7 +172,7 @@ theorem j3_percEstimate_of_quantileRatioAllP (hJ2 : J2Defs.QuantileRatioAllP) :
                 (S6U.siteJ Ku b i).2 3 1} := by
         intro ω hω
         by_contra hnot
-        simp only [mem_iUnion, mem_setOf_eq, not_exists, not_le, Finset.mem_univ,
+        simp only [mem_iUnion, Set.mem_ofPred_eq, not_exists, not_le, Finset.mem_univ,
           exists_true_left] at hnot
         have hall : ∀ b ∈ S, ∀ i : Fin 4, T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P 0 n x ω) Ku
             (S6U.siteJ Ku b i).1 (S6U.siteJ Ku b i).2 3 1 ≤ t := by

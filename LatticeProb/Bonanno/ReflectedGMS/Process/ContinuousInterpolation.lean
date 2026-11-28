@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ContinuousInterpolation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ContinuousInterpolation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCore
 
 /-!
@@ -79,7 +79,7 @@ theorem exists_exit_of_rightRegular {X : ℝ≥0 → Option V} (hreg : RightRegu
   have hbdd : BddAbove S := by
     refine ⟨q₀, fun q hq => ?_⟩
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hq₀ (hq.2 q₀ ⟨hrq₀.le, hlt⟩)
   have hrt : r < sSup S := lt_of_lt_of_le hεS.1 (le_csSup hbdd hεS)
   have hcon : ∀ p ∈ Ico r (sSup S), X p = some v := by
@@ -113,7 +113,7 @@ theorem hasCompleteCollapsedHoldingIntervals_of_inputs (F : IndexedCells V)
     ⟨r, hrt, hcon⟩ hw (Ne.symm hwv)
   refine ⟨s, t, w, hs, ?_, hrt⟩
   by_contra hsr
-  push_neg at hsr
+  push Not at hsr
   rcases hs.2.2.2.2 with h0 | hmax
   · rw [h0] at hsr
     exact (not_lt.2 zero_le) hsr
@@ -245,11 +245,11 @@ theorem interpolation_eq_of_mem (F : IndexedCells V) (z : V → Plane) (X : ℝ�
     obtain ⟨h1, h2, h3, h4⟩ :=
       IsCollapsedHoldingInterval.unique hex.choose_spec.1 h hex.choose_spec.2 hr
     exact Prod.ext h1 (Prod.ext h2 (Prod.ext h3 h4))
-  rw [interpolation, dif_pos hex, hp]
+  rw [interpolation, dite_eq_left hex, hp]
 
 theorem interpolation_eq_of_none (F : IndexedCells V) (z : V → Plane) (X : ℝ≥0 → Option V)
     (Z : ℝ≥0 → Plane) {r : ℝ≥0} (hr : X r = none) : interpolation F z X Z r = Z r := by
-  rw [interpolation, dif_neg]
+  rw [interpolation, dite_eq_right]
   rintro ⟨p, hp, hpr⟩
   have h1 := hp.2.1 r hpr
   rw [hr] at h1
@@ -267,7 +267,7 @@ theorem interpolation_eq_on_Icc (F : IndexedCells V) (z : V → Plane) (X : ℝ�
     have hs'' : s'' = t := by
       refine le_antisymm hmem''.1 ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hq1 : max s s'' < t := max_lt h.1 hlt
       have hXv := h.2.1 (max s s'') ⟨le_max_left _ _, hq1⟩
       have hXw := h''.2.1 (max s s'') ⟨le_max_right _ _, hq1.trans hmem''.2⟩
@@ -354,7 +354,7 @@ theorem continuous_interpolation (F : IndexedCells V) (z : V → Plane) {X : ℝ
             · obtain ⟨s', t', w', hI', hmem'⟩ := hhold r u hXr
               have ht'p : t' ≤ p := by
                 by_contra hlt
-                push_neg at hlt
+                push Not at hlt
                 have hXs : X p = some u := hI'.2.1 p ⟨hmem'.1.trans hr.2.le, hlt⟩
                 rw [hXp] at hXs
                 have huv : v = u := Option.some_injective _ hXs
@@ -456,7 +456,7 @@ theorem smallJumps_of_largeCellsFinite [Countable V] (F : IndexedCells V) (hF : 
     ⟨z v, hz v, by simpa using hnorm⟩
   have hdv : Metric.diam (F.cell v : Set Plane) ≤ δ / 2 := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hvK (Or.inl ⟨hvhit, hlt⟩)
   obtain ⟨q, hqv, hqw⟩ := hF.2.2.2.2.2.2.2 hvw
   have hqz : dist q (z v) ≤ Metric.diam (F.cell v : Set Plane) :=
@@ -470,7 +470,7 @@ theorem smallJumps_of_largeCellsFinite [Countable V] (F : IndexedCells V) (hF : 
     linarith
   have hdw : Metric.diam (F.cell w : Set Plane) ≤ δ / 2 := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     refine hvK (Or.inr ?_)
     rw [Set.mem_iUnion₂]
     exact ⟨w, ⟨hwhit, hlt⟩, hvw.symm⟩
@@ -638,7 +638,7 @@ theorem dense_vertexTimes_of_timeChange {X Y : ℝ≥0 → Option V}
   obtain ⟨h, -, -, hXY⟩ := htc
   have hpre : {t | ∃ v, X t = some v} = h ⁻¹' {t | ∃ v, Y t = some v} := by
     ext t
-    simp only [mem_setOf_eq, mem_preimage, hXY t]
+    simp only [Set.mem_ofPred_eq, mem_preimage, hXY t]
   rw [hpre]
   exact hY.preimage h.isOpenMap
 

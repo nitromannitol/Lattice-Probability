@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412gTrace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412gTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2FiltA
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFDefs
 
@@ -43,7 +43,7 @@ def p412gTraceSig (m : MeasurableSpace Ω) (C : Set Ω) (hC : MeasurableSet[m] C
   measurableSet_compl s hs := by
     have e : sᶜ ∩ C = C \ (s ∩ C) := by
       ext ω
-      simp only [mem_inter_iff, mem_compl_iff, mem_diff]
+      simp only [mem_inter_iff, mem_compl_iff, Set.mem_sdiff]
       tauto
     rw [e]
     exact @MeasurableSet.diff Ω m _ _ hC hs
@@ -56,6 +56,6 @@ theorem p412g_filledBallE_eq (d : ContMetric) (z₀ : ℂ) {σ : ℝ≥0∞} {s 
     (hσ : σ ≤ ENNReal.ofReal s) : filledBallE d z₀ σ = filledBall d z₀ (min σ.toReal s) := by
   have hne : σ ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hσ
   have hle : σ.toReal ≤ s := ENNReal.toReal_le_of_le_ofReal hs hσ
-  rw [filledBallE, if_neg hne, min_eq_left hle]
+  rw [filledBallE, ite_eq_right hne, min_eq_left hle]
 
 end LQGMetric.GM

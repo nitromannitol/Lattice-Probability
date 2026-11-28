@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.L46SPrimeTail at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4c.L46SPrimeTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SCount
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46STail
@@ -46,7 +46,7 @@ theorem innerDegreeBoundPolylog_prime_coupled
     (hγ : γ ∈ Ioo (0 : ℝ) 2) :
     ∃ k : ℕ, InnerDegreeBoundPolylogPrime (cellModelOfCoupling D hγ) (2 * k) := by
   let M := cellModelOfCoupling D hγ
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hSLE : SegmentsContainBalls M := segmentsContainBalls_of_coupling D hγ
   have hGMC : GMCLowerTail γ := GMCFacts.gmcLowerTail_holds hγ.1 hγ.2
   have hcone : GMCFacts.ConeAreaExists γ P X B B' :=

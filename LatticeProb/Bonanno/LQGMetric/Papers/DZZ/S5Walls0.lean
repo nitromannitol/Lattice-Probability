@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Walls0 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DZZ.S5Walls0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Glue
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317E
@@ -62,7 +62,7 @@ theorem dzz_lgd_upper_whpIn' {P : Measure Ω} {μ : Ω → Measure ℂ} {K : Set
     _ = _ := by rw [hnull, add_zero]
   by_cases htop : lgdMinSet (μ ω) δ (A δ) (B δ) < ⊤
   · left
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp htop.ne
     have h1 := one_le_lgdMinSet (μ ω) δ (A δ) (B δ)
     rw [← hn] at h1 hω

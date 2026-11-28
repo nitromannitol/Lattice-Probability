@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.HoldingIntervalFiniteness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.HoldingIntervalFiniteness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationActual
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTemporalTransport
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.LabelHoldingIntervals
@@ -154,7 +154,7 @@ theorem exists_gt_labelPath_ne {ω : (areaFamily e).Ω}
     refine ⟨(t : ℝ), by linarith, ?_⟩
     rw [Real.toNNReal_coe]
     exact labelPath_ne_of_X_ne ht
-  · push_neg at hex
+  · push Not at hex
     refine ⟨max T 0 + 1, by linarith, ?_⟩
     intro hc
     rcases labelPath_eq_top_or_vertex ω (max T 0 + 1 : ℝ).toNNReal with h1 | ⟨v, h1⟩
@@ -217,7 +217,7 @@ theorem ae_build_holdLen_ne_top {z : CellField} {e : Env}
     (hgood : ∀ᵐ ω ∂(((areaFamily e).P r).prod ((areaFamily e).P r)), ω ∈ goodSet z e r) :
     ∀ᵐ ω ∂(((areaFamily e).P r).prod ((areaFamily e).P r)),
       ∀ q : ℚ, (build z e r ω).1.toFun q ≠ ⊤ → holdLen (build z e r ω).1 q ≠ ∞ := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hw := isReflectedWalk_areaFamily e hadm
   have hleave := ae_forall_leaves hw r
   filter_upwards [hgood, Measure.quasiMeasurePreserving_fst.ae hleave,
@@ -240,7 +240,7 @@ theorem measurableSet_holdBounded : MeasurableSet HoldBounded := by
       ⋂ q : ℚ, ({ω : FlowSpace | ω.2.1.toFun (q : ℝ) = ⊤} ∪
         {ω : FlowSpace | holdLen ω.2.1 (q : ℝ) ≠ ∞}) := by
     ext ω
-    simp only [HoldBounded, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_union]
+    simp only [HoldBounded, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_union]
     constructor
     · intro h q
       by_cases hq : ω.2.1.toFun (q : ℝ) = ⊤

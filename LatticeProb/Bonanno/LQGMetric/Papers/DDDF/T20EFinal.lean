@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EFinal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20EFinal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EPath
 
 /-!
@@ -54,7 +54,7 @@ lemma outBox_of_not_mem {K : ℕ} {i₁ i₂ j₁ j₂ : ℤ} {x : ℂ} (hx : x 
     (hO : x ∉ inBoxO K i₁ i₂ j₁ j₂) : x ∈ outBox K i₁ i₂ j₁ j₂ := by
   rw [mem_sq] at hx
   simp only [inBoxO, Complex.mem_reProdIm, mem_Ioo, not_and_or, not_lt] at hO
-  simp only [outBox, mem_union, mem_setOf_eq]
+  simp only [outBox, mem_union, Set.mem_ofPred_eq]
   unfold in₁ in₂ at hO
   rcases hO with (h | h) | (h | h) <;> split_ifs at h <;>
     first | (exfalso; linarith) | tauto
@@ -186,10 +186,10 @@ theorem glue_box {f g : ℂ → ℝ} {Fr : Set ℂ} (hfg : ∀ x ∈ Fr, g x = f
     by_cases cD : j₁ < 3
     · have cU : ¬ (2 : ℤ) ^ K < j₂ + 3 := fun h => hy.not_both ⟨cD, h⟩
       refine ⟨j₂, fun n hn => ?_⟩
-      simp only [R, circR, Finset.mem_union, if_neg cU]
+      simp only [R, circR, Finset.mem_union, ite_eq_right cU]
       exact Or.inl (Or.inl (Or.inr (mem_hSet.2 ⟨n, hn, rfl⟩)))
     · refine ⟨j₁ - 3, fun n hn => ?_⟩
-      simp only [R, circR, Finset.mem_union, if_neg cD]
+      simp only [R, circR, Finset.mem_union, ite_eq_right cD]
       exact Or.inl (Or.inl (Or.inl (mem_hSet.2 ⟨n, hn, rfl⟩)))
   obtain ⟨q, hq⟩ := hstrip
   -- the end of the glued path

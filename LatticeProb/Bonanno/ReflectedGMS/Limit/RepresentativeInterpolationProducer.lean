@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.RepresentativeInterpolationProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.RepresentativeInterpolationProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ContinuousInterpolationMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.Forms.NonvertexContinuityEnvironment
 import LatticeProb.Bonanno.ReflectedGMS.Limit.RepresentativeInterpolationReduction
@@ -314,7 +314,7 @@ theorem ae_representativeInterpolationData (ν : Measure Env) [IsProbabilityMeas
   filter_upwards [AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax,
     Spatial.ae_finite_scaledNear_of_finiteEnergyMoment ν hmt hFE.ne] with e hlog hscaled
   intro hnt D hG hdat start Xexp Xexact M hpcc z hz
-  letI := hnt
+  let := hnt
   unfold PathwiseClockClauses at hpcc
   have hF := decode_geometry e
   have hL : LargeCellsFinite (decode e) := largeCellsFinite_of_finite_scaledNear (decode e) hscaled

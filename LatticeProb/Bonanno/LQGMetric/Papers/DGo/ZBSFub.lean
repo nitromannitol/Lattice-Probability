@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.ZBSFub at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DGo.ZBSFub at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.ZBField
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.ZBSFubG
 
@@ -60,10 +60,10 @@ lemma measurable_zbKerFun_rho (hL : 0 < L) :
     unfold zbKerFun
     by_cases hq : p.2 ∈ Ioi (0 : ℝ) ×ˢ sqOpen a L
     · have h2 : 0 < p.2.1 / 2 := half_pos hq.1
-      simp only [indicator_of_mem hq, mem_setOf_eq, if_pos h2]
+      simp only [indicator_of_mem hq, Set.mem_ofPred_eq, ite_eq_left h2]
       rw [indicator_of_mem (show p ∈ {p : ℂ × (ℝ × ℂ) | p.2 ∈ Ioi (0 : ℝ) ×ˢ sqOpen a L}
         from hq)]
-      congr 1; funext y'; rw [if_pos h2]; rfl
+      congr 1; funext y'; rw [ite_eq_left h2]; rfl
     · simp only [indicator_of_notMem hq]
       rw [indicator_of_notMem (show p ∉ {p : ℂ × (ℝ × ℂ) | p.2 ∈ Ioi (0 : ℝ) ×ˢ sqOpen a L}
         from hq)]

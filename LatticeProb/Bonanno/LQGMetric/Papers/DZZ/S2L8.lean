@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L8Var
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7
 
@@ -112,7 +112,7 @@ theorem sq_norm_hatDeltaKernel_le (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < 
   have hρ := rhoXi_pos ξ
   have hlog4 : 0 < Real.log 4 := Real.log_pos (by norm_num)
   rcases i with _ | j
-  · simp only [hatDeltaKernel, if_true, norm_neg, pow_zero, mul_one]
+  · simp only [hatDeltaKernel, ite_true, norm_neg, pow_zero, mul_one]
     refine le_trans ?_ (le_max_left _ _)
     have hI0 : bandSet 0 ⊆ Ioi (1 : ℝ) := by simp [bandSet]
     have hI0' : bandSet 0 ⊆ Ioi 0 := hI0.trans (Ioi_subset_Ioi zero_le_one)
@@ -176,7 +176,7 @@ theorem sq_norm_hatDeltaKernel_sub_le {C : ℝ} (hC0 : 0 ≤ C) (hC : BridgeShel
   have hs2 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg _
   have hD : 0 ≤ ‖x - x'‖ := norm_nonneg _
   rcases i with _ | j
-  · simp only [hatDeltaKernel, if_true, neg_sub_neg, norm_sub_rev (etaKernelL2 _ x')]
+  · simp only [hatDeltaKernel, ite_true, neg_sub_neg, norm_sub_rev (etaKernelL2 _ x')]
     simp only [pow_zero, mul_one] at h2 ⊢
     nlinarith
   · have h1 := variance_phi_band_sub_le hW (b := (1 / 2 : ℝ) ^ j) hδ x x'

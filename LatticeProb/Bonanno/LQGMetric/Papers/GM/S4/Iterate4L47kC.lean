@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L47kC at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L47kC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47k
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47Fix
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Meas
@@ -92,15 +92,15 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
   let W : Set Ω := {ω | 𝕨 ∉ thickening R₀ (Kt ω)}
   have eA : ∀ i : ℂ × ℝ, A i = h ⁻¹' R.E i.2 i.1 ∩ gmStabEv D h 𝕫 R.ℓ 𝕣 ε β k (R.lam 0)
       (R.lam 3) R.ν (p4Rads R 𝕣 ε) i.1 i.2 ∩ Hit i.1 i.2 := fun i => by
-    ext ω; simp only [A, Hit, zkE, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]; tauto
+    ext ω; simp only [A, Hit, zkE, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]; tauto
   have eB : ∀ i : ℂ × ℝ, B i = h ⁻¹' Ef i.2 i.1 𝕫 𝕨 ∩ gmStabEv D h 𝕫 R.ℓ 𝕣 ε β k (R.lam 0)
       (R.lam 3) R.ν (p4Rads R 𝕣 ε) i.1 i.2 ∩ Hit i.1 i.2 := fun i => by
-    ext ω; simp only [B, Hit, zkF, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]; tauto
+    ext ω; simp only [B, Hit, zkF, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]; tauto
   have hA0 : ∀ i : ℂ × ℝ, i.2 ∉ p4Rads R 𝕣 ε → A i = ∅ := fun i hi => by
-    ext ω; simp only [A, mem_setOf_eq, mem_empty_iff_false, iff_false]
+    ext ω; simp only [A, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, -, hr, -⟩, -⟩; exact hi hr
   have hB0 : ∀ i : ℂ × ℝ, i.2 ∉ p4Rads R 𝕣 ε → B i = ∅ := fun i hi => by
-    ext ω; simp only [B, mem_setOf_eq, mem_empty_iff_false, iff_false]
+    ext ω; simp only [B, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, -, hr, -⟩, -⟩; exact hi hr
   have hAm : ∀ i, MeasurableSet (A i) := fun i => by
     by_cases hi : i.2 ∈ p4Rads R 𝕣 ε
@@ -126,7 +126,7 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
     have e : {ω | (zkE D sel h R 𝕫 𝕨 𝕣 ε β k ω).Nonempty} = ⋃ (ab : ℤ × ℤ) (n : ℕ),
         A (gmGridPt (R.lam 0 * ε ^ (1 + R.ν) * 𝕣 / 4) ab, R.rr 𝕣 ε n) := by
       ext ω
-      simp only [mem_setOf_eq, mem_iUnion]
+      simp only [Set.mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨p, hp⟩
         obtain ⟨⟨a, b, hab⟩, n, hn⟩ := gm_zkE_pairs D sel h R 𝕫 𝕨 𝕣 ε β k ω p hp
@@ -140,7 +140,7 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
     have e : {ω | (zkF D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω).Nonempty} = ⋃ (ab : ℤ × ℤ) (n : ℕ),
         B (gmGridPt (R.lam 0 * ε ^ (1 + R.ν) * 𝕣 / 4) ab, R.rr 𝕣 ε n) := by
       ext ω
-      simp only [mem_setOf_eq, mem_iUnion]
+      simp only [Set.mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨p, hp⟩
         obtain ⟨⟨a, b, hab⟩, n, hn⟩ := gm_zkF_pairs D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω p hp
@@ -188,7 +188,7 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
     Reg hAm hBm hZm hAZ hG hZE hZF ?_ ?_ hΛ ?_ hK (le_trans (Nat.cast_nonneg _) hCp) hδ
     (N := fun x => ∑ i ∈ S, (B i).indicator (fun _ => (1 : ℝ)) x)
     (Finset.measurable_sum S fun i _ => measurable_const.indicator (hBm i))
-    (integrable_finset_sum S fun i _ => (integrable_const (1 : ℝ)).indicator (hBm i))
+    (MeasureTheory.integrable_finsetSum S fun i _ => (integrable_const (1 : ℝ)).indicator (hBm i))
     (fun x => le_rfl) ?_ hP hReg
   · rintro ω ⟨⟨p, hp⟩, hωG⟩
     exact mem_iUnion₂.2 ⟨p, hS ω hωG p hp, hp⟩
@@ -203,7 +203,7 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
       have eZW : Z (z, r) ∩ W = gmG0 D h 𝕫 𝕨 R.ℓ 𝕣 ε β k (R.lam 0) (R.lam 3) R.ν
           (p4Rads R 𝕣 ε) z r R₀ := by
         ext x
-        simp only [Z, W, gmG0, mem_inter_iff, mem_setOf_eq, thickening_of_nonpos le_rfl,
+        simp only [Z, W, gmG0, mem_inter_iff, Set.mem_ofPred_eq, thickening_of_nonpos le_rfl,
           notMem_empty, not_false_eq_true, and_true]
         rfl
       have hsub : Hit z r ⊆ gmHitBall D h 𝕫 𝕨 η z r := by

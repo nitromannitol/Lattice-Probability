@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.CellModel
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.SLEInterfaces
@@ -224,7 +224,7 @@ def prop48ZeroConeCellModel
         (MatedCRTHarmonic.CellScaling.lqgAreaApprox γ
           (coneField (X₀ ω)
             (coneRadial γ 0 (fun t => B₀ t ω) (fun t => B₀' t ω)))) μ := hex
-    rw [MatedCRTHarmonic.CellScaling.lqgArea, dif_pos hex']
+    rw [MatedCRTHarmonic.CellScaling.lqgArea, dite_eq_left hex']
     exact harea.2 _ hex'.choose_spec
 
 /-- The 0-cone field is almost surely measurable, using the Brownian cone-process
@@ -236,7 +236,7 @@ theorem aemeasurable_prop48ZeroConeField
     (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) :
     AEMeasurable (fun ω => coneField (X₀ ω)
       (coneRadial γ 0 (fun t => B₀ t ω) (fun t => B₀' t ω))) P := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   let A : ℝ → Ω → ℝ := fun t ω =>
     MatedCRTHarmonic.LQGCone.motConeRadial γ 0
       (fun s => B₀ s ω) (fun s => B₀' s ω) t

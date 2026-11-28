@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.CylinderIntegralLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.CylinderIntegralLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.CylinderLimit
 
 /-!
@@ -65,8 +65,8 @@ theorem tendsto_integral_cylinder_observable_iterated_limit
         Real.circleAverage (LQGMetric.MarkovGermVer.logPot ψ.1) 0 1)
   let Z : Ω × ℂ → I → ℝ := fun p =>
     I.restrict (pair0 (h p.1 + logRootingShift γ p.2))
-  haveI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
-  haveI : IsFiniteMeasure μ := by
+  have : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  have : IsFiniteMeasure μ := by
     dsimp [μ]
     infer_instance
   have hB_integrable : Integrable (fun _ : Ω × ℂ => B) μ := integrable_const B

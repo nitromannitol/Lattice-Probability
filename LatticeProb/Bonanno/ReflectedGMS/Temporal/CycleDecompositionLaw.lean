@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleDecompositionLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CycleDecompositionLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CycleDecompositionPathwise
 import Mathlib.Probability.Independence.InfinitePi
 
@@ -227,17 +227,17 @@ theorem holdTime_holdCyc {h : ℝ≥0} (hh : 0 < h) : holdTime (holdCyc v h) = h
 noncomputable def atom (c : Cyc v) (j : Fin 2) : Cyc v :=
   if j = 0 then holdCyc v (holdTime c) else withHold 1 c
 
-theorem atom_zero (c : Cyc v) : atom c 0 = holdCyc v (holdTime c) := if_pos rfl
+theorem atom_zero (c : Cyc v) : atom c 0 = holdCyc v (holdTime c) := ite_eq_left rfl
 
-theorem atom_one (c : Cyc v) : atom c 1 = withHold 1 c := if_neg (by decide)
+theorem atom_one (c : Cyc v) : atom c 1 = withHold 1 c := ite_eq_right (by decide)
 
 theorem measurable_atom (j : Fin 2) : Measurable fun c : Cyc v => atom c j := by
   by_cases hj : j = 0
   · have e : (fun c : Cyc v => atom c j) = fun c => holdCyc v (holdTime c) :=
-      funext fun c => if_pos hj
+      funext fun c => ite_eq_left hj
     rw [e]
     exact measurable_holdCyc.comp measurable_holdTime
-  · have e : (fun c : Cyc v => atom c j) = fun c => withHold 1 c := funext fun c => if_neg hj
+  · have e : (fun c : Cyc v => atom c j) = fun c => withHold 1 c := funext fun c => ite_eq_right hj
     rw [e]
     exact measurable_withHold_of measurable_const measurable_id
 
@@ -286,16 +286,16 @@ theorem map_atom_recomb {ν : Measure (Cyc v)} [IsProbabilityMeasure ν] (h4 : H
 /-- The two sides of a pair of cycle sequences. -/
 def side (s : Fin 2) (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) : ℕ → Cyc v := if s = 0 then ω.1 else ω.2
 
-theorem side_zero (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) : side 0 ω = ω.1 := if_pos rfl
+theorem side_zero (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) : side 0 ω = ω.1 := ite_eq_left rfl
 
-theorem side_one (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) : side 1 ω = ω.2 := if_neg (by decide)
+theorem side_one (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) : side 1 ω = ω.2 := ite_eq_right (by decide)
 
 theorem measurable_side (s : Fin 2) : Measurable (side (v := v) s) := by
   by_cases hs : s = 0
-  · have e : side (v := v) s = Prod.fst := funext fun ω => if_pos hs
+  · have e : side (v := v) s = Prod.fst := funext fun ω => ite_eq_left hs
     rw [e]
     exact measurable_fst
-  · have e : side (v := v) s = Prod.snd := funext fun ω => if_neg hs
+  · have e : side (v := v) s = Prod.snd := funext fun ω => ite_eq_right hs
     rw [e]
     exact measurable_snd
 
@@ -317,9 +317,9 @@ noncomputable abbrev seqLaw : Measure (ℕ → Cyc v) := Measure.infinitePi fun 
 theorem map_side (s : Fin 2) :
     ((seqLaw ν).prod (seqLaw ν)).map (side s) = seqLaw ν := by
   by_cases hs : s = 0
-  · have e : side (v := v) s = Prod.fst := funext fun ω => if_pos hs
+  · have e : side (v := v) s = Prod.fst := funext fun ω => ite_eq_left hs
     rw [e, Measure.map_fst_prod, measure_univ, one_smul]
-  · have e : side (v := v) s = Prod.snd := funext fun ω => if_neg hs
+  · have e : side (v := v) s = Prod.snd := funext fun ω => ite_eq_right hs
     rw [e, Measure.map_snd_prod, measure_univ, one_smul]
 
 theorem map_side_eval (s : Fin 2) (k : ℕ) :
@@ -448,7 +448,7 @@ theorem assemble_eq_grp (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) :
     have hg : gj (v := v) (Int.ofNat k) = id := by
       funext c
       unfold gj
-      rw [if_neg (by rw [Int.ofNat_eq_coe]; omega)]
+      rw [ite_eq_right (by rw [Int.ofNat_eq_natCast]; omega)]
       rfl
     rw [hg]
     show ω.1 (k + 1) = recomb fun m => atom (side 0 ω (k + 1)) m
@@ -456,7 +456,7 @@ theorem assemble_eq_grp (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) :
   · have hg : gj (v := v) (Int.negSucc 0) = id := by
       funext c
       unfold gj
-      rw [if_neg (by decide)]
+      rw [ite_eq_right (by decide)]
       rfl
     obtain ⟨ha, -, -, -⟩ := cyc_hold (ω.1 0)
     obtain ⟨hb, -, -, -⟩ := cyc_hold (ω.2 0)
@@ -497,7 +497,7 @@ theorem assemble_eq_grp (ω : (ℕ → Cyc v) × (ℕ → Cyc v)) :
     have hg : gj (v := v) (Int.negSucc (k + 1)) = cycRev := by
       funext c
       unfold gj
-      rw [if_pos (by rw [Int.negSucc_eq]; omega)]
+      rw [ite_eq_left (by rw [Int.negSucc_eq]; omega)]
     rw [hg]
     obtain ⟨hk, -, -, -⟩ := cyc_hold (ω.2 (k + 1))
     show _ = cycRev (withHold (holdTime (atom (side 1 ω (k + 1)) 0)) (atom (side 1 ω k) 1))
@@ -654,7 +654,7 @@ theorem ae_unbounded {μ : Measure RegLL} [IsProbabilityMeasure μ] (h : Forward
   refine ⟨k, ?_⟩
   have hsum : cycleSum nx (firstCycle v) (fun c : Cyc v => ((c.1.2 : ℝ≥0) : ℝ≥0∞)) k x =
       ((psum (fun k => (firstCycle v (nx^[k] x)).1.2) k : ℝ≥0) : ℝ≥0∞) := by
-    rw [cycleSum, psum, ENNReal.coe_finset_sum]
+    rw [cycleSum, psum, ENNReal.ofNNReal_finsetSum]
     rfl
   rw [hsum] at hk
   have hk' : ((n + 1 : ℕ) : ℝ≥0) ≤ psum (fun k => (firstCycle v (nx^[k] x)).1.2) k := by

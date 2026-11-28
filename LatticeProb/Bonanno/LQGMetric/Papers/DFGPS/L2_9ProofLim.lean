@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofLim at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofLim at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofTightMain
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8Lim
 
@@ -79,7 +79,7 @@ theorem lfppSqC_union_mem_lenPmetSet {ξ ε : ℝ} {g : DistC} (hc : Continuous 
     (hK : IsPreconnected (⋃ S ∈ 𝒮, S)) :
     lfppSqC ξ ε g (⋃ S ∈ 𝒮, S) ∈ lenPmetSet (⋃ S ∈ 𝒮, S) := by
   set K := ⋃ S ∈ 𝒮, S
-  haveI : CompactSpace K := isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 h𝒮)
+  have : CompactSpace K := isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 h𝒮)
   set c := (aEpsDF ξ ε)⁻¹ with hcdef
   have hc0 : 0 ≤ c := inv_nonneg.2 (aEpsDF_nonneg_sq ξ ε)
   have hap : ∀ p : K × K, lfppSqC ξ ε g K p = c * (lfppDOn ξ (heatMollify ε g) K p.1 p.2).toReal :=
@@ -122,7 +122,7 @@ theorem lem2_9_lim_of_pos_aux {γ : ℝ} {K : Set ℂ} (𝒮 : Finset (Set ℂ))
     (hpos : ∀ᵐ d ∂(μ : Measure C(K × K, ℝ)), ∀ x y, x ≠ y → 0 < d (x, y)) :
     ∀ᵐ d ∂(μ : Measure C(K × K, ℝ)), IsSqLengthMetric d := by
   subst hKe
-  haveI : CompactSpace ↥(⋃ S ∈ 𝒮, S) :=
+  have : CompactSpace ↥(⋃ S ∈ 𝒮, S) :=
     isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 h𝒮)
   have hF := isClosed_lenPmetSet (⋃ S ∈ 𝒮, S)
   have hνF : ∀ n, (ν n : Measure _) (lenPmetSet (⋃ S ∈ 𝒮, S)) = 1 := by

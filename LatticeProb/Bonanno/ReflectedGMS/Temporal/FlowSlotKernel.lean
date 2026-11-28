@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowSlotKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowSlotKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTimeMTP
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SimilarityClosedGateFlow
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExtensionGateAllStarts
@@ -145,13 +145,13 @@ theorem slotFibre_of_live {z : CellField} {G : Set Env} {n : ℕ} {e : Env}
       (build z e ⟨n, h.2⟩) := by
   classical
   unfold slotFibre
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem slotFibre_of_not {z : CellField} {G : Set Env} {n : ℕ} {e : Env}
     (h : ¬ (e ∈ G ∧ (e.val.1 n).isSome)) : slotFibre z G n e = Measure.dirac cemFlow := by
   classical
   unfold slotFibre
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- The rational-code kernel of the slot-`n` two-sided law. -/
 noncomputable def ratSlotKernel (z : CellField) (G : Set Env) (hG : MeasurableSet G)
@@ -275,7 +275,7 @@ theorem ae_build_fixed {z : CellField} {e : Env} (hadm : EnvironmentAreaClockAdm
     obtain ⟨⟨v, hv⟩, -⟩ := h1
     have hg := halfGood_of_mem_goodSet z e r hω
     refine ⟨v, ?_, ?_, ?_⟩
-    · rw [sampleAt, if_pos ht]
+    · rw [sampleAt, ite_eq_left ht]
       exact hv
     · rw [build_label_of_nonneg hω ht, hv]
       rfl
@@ -290,7 +290,7 @@ theorem ae_build_fixed {z : CellField} {e : Env} (hadm : EnvironmentAreaClockAdm
     obtain ⟨⟨v, hv⟩, hloc⟩ := h1
     have hg := halfGood_of_mem_goodSet z e r hω
     refine ⟨v, ?_, ?_, ?_⟩
-    · rw [sampleAt, if_neg ht]
+    · rw [sampleAt, ite_eq_right ht]
       exact hv
     · rw [build_of_mem z e r hω]
       show glue (fun s : ℝ => labelPath e ω.1 s.toNNReal)
@@ -413,13 +413,13 @@ theorem rawLabel_dilate_trajPair {e : Env} (σ : ℕ → ℕ) {s : ℝ} (hs : 0 
   by_cases hq : 0 ≤ q
   · have hq' : (0 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
     have hτ : 0 ≤ (s ^ 2)⁻¹ * (q : ℝ) := mul_nonneg hs2.le hq'
-    rw [if_pos hq, if_pos hτ]
+    rw [ite_eq_left hq, ite_eq_left hτ]
     show toENatLabel ((((areaFamily e).X ((parabolicFactor s)⁻¹ * (q : ℝ).toNNReal) ω.1).map
       Subtype.val).map σ) = _
     rw [parabolicFactor_inv_mul_toNNReal hq', toENatLabel_map]
   · have hq' : (q : ℝ) < 0 := by exact_mod_cast not_le.1 hq
     have hτ : ¬ 0 ≤ (s ^ 2)⁻¹ * (q : ℝ) := not_le.2 (mul_neg_of_pos_of_neg hs2 hq')
-    rw [if_neg hq, if_neg hτ]
+    rw [ite_eq_right hq, ite_eq_right hτ]
     show toENatLabel ((((areaFamily e).X ((parabolicFactor s)⁻¹ * (-(q : ℝ)).toNNReal) ω.2).map
       Subtype.val).map σ) = _
     rw [parabolicFactor_inv_mul_toNNReal (neg_nonneg.2 hq'.le), toENatLabel_map, mul_neg]
