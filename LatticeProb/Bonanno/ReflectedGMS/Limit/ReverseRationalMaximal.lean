@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ReverseRationalMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ReverseRationalMaximal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseConditionalMaximal
 import Mathlib.Data.Rat.Denumerable
 import Mathlib.Data.Finset.Sort
@@ -96,7 +96,7 @@ theorem measure_exists_rat_lt_abs_condExp_le {P : Measure Ω} [IsFiniteMeasure P
       ∃ q ∈ (Finset.range (N + 1)).image (Denumerable.ofNat ℚ),
         a < |P[h | ms q] ω|}) = {ω | ∃ q : ℚ, a < |P[h | ms q] ω|} := by
     ext ω
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨_, q, _, hqlt⟩
       exact ⟨q, hqlt⟩

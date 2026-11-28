@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.Upstream.BrownianMotion.Continuity.Chaining at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.Upstream.BrownianMotion.Continuity.Chaining at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 /-
 Copyright (c) 2025 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -43,7 +43,7 @@ def nearestPt [EDist E] (s : Finset E) (x : E) : E :=
   if hs : s.Nonempty then (Finset.exists_min_image s (fun y ↦ edist x y) hs).choose else x
 
 lemma nearestPt_mem [EDist E] {s : Finset E} (hs : s.Nonempty) : nearestPt s x ∈ s := by
-  rw [nearestPt, dif_pos hs]
+  rw [nearestPt, dite_eq_left hs]
   exact (Finset.exists_min_image s (fun y ↦ edist x y) hs).choose_spec.1
 
 variable [PseudoEMetricSpace E]
@@ -51,9 +51,9 @@ variable [PseudoEMetricSpace E]
 lemma edist_nearestPt_le {s : Finset E} (hy : y ∈ s) :
     edist x (nearestPt s x) ≤ edist x y := by
   by_cases hs : s.Nonempty
-  · rw [nearestPt, dif_pos hs]
+  · rw [nearestPt, dite_eq_left hs]
     exact (Finset.exists_min_image s (fun y' ↦ edist x y') hs).choose_spec.2 y hy
-  · simp [nearestPt, dif_neg hs]
+  · simp [nearestPt, dite_eq_right hs]
 
 lemma edist_nearestPt_of_isCover (hC : IsCover ε A C) (hxA : x ∈ A) :
     edist x (nearestPt C x) ≤ ε := by
@@ -133,8 +133,8 @@ lemma chainingSequence_of_eq : chainingSequence C x k k = x := by
 
 lemma chainingSequence_of_lt (hkn : n < k) :
     chainingSequence C x k n = nearestPt (C n) (chainingSequence C x k (n + 1)) := by
-  rw [chainingSequence, if_pos (by omega), chainingSequenceReverse_of_pos (by omega),
-    chainingSequence, if_pos (by omega)]
+  rw [chainingSequence, ite_eq_left (by omega), chainingSequenceReverse_of_pos (by omega),
+    chainingSequence, ite_eq_left (by omega)]
   congr 2
   omega
 

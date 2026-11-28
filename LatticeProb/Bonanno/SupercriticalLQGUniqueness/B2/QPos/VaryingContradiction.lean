@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.VaryingContradiction at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.VaryingContradiction at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import Mathlib
 
@@ -41,7 +41,7 @@ theorem exponent_lower_bound_varying_laws
       exact ENNReal.ofReal_lt_one.mpr (by norm_num)))
   obtain ⟨n, hlow, hhigh, hn⟩ :=
     (hlo.and (hlarge.and (eventually_gt_atTop (0 : ℕ)))).exists
-  letI := hP n
+  let := hP n
   let A : Set (Ω n) := {ω | (2 : ℝ) ^ (β * (n : ℝ)) ≤ X n ω}
   let B : Set (Ω n) := {ω | X n ω ≤ (2 : ℝ) ^ ((ξ * Q + ε) * (n : ℝ))}
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn

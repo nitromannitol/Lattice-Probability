@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Soup at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Soup at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib
 
@@ -45,7 +45,7 @@ theorem hasSum_pi_prod {X R : Type*} [NormedCommRing R] [CompleteSpace R]
   induction K with
   | zero =>
     refine ⟨?_, ?_⟩
-    · simpa using hasSum_fintype (fun ε : Fin 0 → X => ∏ i, f (ε i))
+    · simp
     · exact (hasSum_fintype _).summable
   | succ K ih =>
     let e := Fin.consEquiv (fun _ : Fin (K + 1) => X)
@@ -167,7 +167,6 @@ theorem hasSum_soupMass {X : Type*} {w : X → ℝ} (hw : ∀ x, 0 ≤ w x) {Λ 
     rw [show -( (t : ℂ) * Λ) + t * Λ = 0 by ring, Complex.exp_zero, Complex.one_re]
   rw [hval] at hre
   convert hre using 1
-  try (funext s; push_cast; rfl)
 
  
 theorem hasSum_soupMass_avoid {X : Type*} {w : X → ℝ} (hw : ∀ x, 0 ≤ w x) {Λ : ℝ}

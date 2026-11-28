@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Walk1D at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Walk1D at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and linter-suggested tactic edits are applied.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib
 
@@ -41,29 +41,29 @@ theorem ext_cons_succ {α : Type*} [Inhabited α] {N : ℕ} (s : α) (ω : Fin N
   unfold ext
   by_cases h : i < N
   · have h' : i + 1 < N + 1 := by omega
-    rw [dif_pos h', dif_pos h]
+    rw [dite_eq_left h', dite_eq_left h]
     have : (⟨i + 1, h'⟩ : Fin (N + 1)) = Fin.succ ⟨i, h⟩ := rfl
     rw [this, Fin.cons_succ]
   · have h' : ¬ i + 1 < N + 1 := by omega
-    rw [dif_neg h', dif_neg h]
+    rw [dite_eq_right h', dite_eq_right h]
 
 theorem ext_append {α : Type*} [Inhabited α] {a b : ℕ} (σ : Fin a → α) (τ : Fin b → α)
     (i : ℕ) : ext (Fin.append σ τ) i = if i < a then ext σ i else ext τ (i - a) := by
   unfold ext
   by_cases hia : i < a
   · have h' : i < a + b := by omega
-    rw [if_pos hia, dif_pos h', dif_pos hia]
+    rw [ite_eq_left hia, dite_eq_left h', dite_eq_left hia]
     have : (⟨i, h'⟩ : Fin (a + b)) = Fin.castAdd b ⟨i, hia⟩ := rfl
     rw [this, Fin.append_left]
-  · rw [if_neg hia]
+  · rw [ite_eq_right hia]
     by_cases hib : i < a + b
     · have h2 : i - a < b := by omega
-      rw [dif_pos hib, dif_pos h2]
+      rw [dite_eq_left hib, dite_eq_left h2]
       have : (⟨i, hib⟩ : Fin (a + b)) = Fin.natAdd a ⟨i - a, h2⟩ := by
         ext; simp; omega
       rw [this, Fin.append_right]
     · have h2 : ¬ i - a < b := by omega
-      rw [dif_neg hib, dif_neg h2]
+      rw [dite_eq_right hib, dite_eq_right h2]
 
  
 def psum {N : ℕ} (σ : Fin N → Bool) (k : ℕ) : ℤ := ∑ i ∈ range k, sgn (ext σ i)
@@ -88,7 +88,7 @@ theorem psum_append_of_le {a b : ℕ} (σ : Fin a → Bool) (τ : Fin b → Bool
   apply sum_congr rfl
   intro i hi
   have : i < a := lt_of_lt_of_le (mem_range.mp hi) hk
-  rw [ext_append, if_pos this]
+  rw [ext_append, ite_eq_left this]
 
 theorem psum_append_add {a b : ℕ} (σ : Fin a → Bool) (τ : Fin b → Bool) (k : ℕ) :
     psum (Fin.append σ τ) (a + k) = psum σ a + psum τ k := by
@@ -97,10 +97,10 @@ theorem psum_append_add {a b : ℕ} (σ : Fin a → Bool) (τ : Fin b → Bool) 
   congr 1
   · apply sum_congr rfl
     intro i hi
-    rw [ext_append, if_pos (mem_range.mp hi)]
+    rw [ext_append, ite_eq_left (mem_range.mp hi)]
   · apply sum_congr rfl
     intro i _
-    rw [ext_append, if_neg (by omega)]
+    rw [ext_append, ite_eq_right (by omega)]
     congr 2
     omega
 
@@ -122,8 +122,8 @@ theorem psum_parity {N : ℕ} (σ : Fin N → Bool) (k : ℕ) :
     obtain ⟨j, hj, hpj⟩ := ih
     rw [psum_succ, hpj]
     cases ext σ k
-    · exact ⟨j, by omega, by simp; push_cast; ring⟩
-    · exact ⟨j + 1, by omega, by simp; push_cast; ring⟩
+    · exact ⟨j, by omega, by simp; ring⟩
+    · exact ⟨j + 1, by omega, by simp; ring⟩
 
  
 theorem sum_cons {α : Type*} [Fintype α] {M : Type*} [AddCommMonoid M] (N : ℕ)
@@ -175,7 +175,7 @@ theorem kolmogorov_aux (a : ℤ) (ha : 0 ≤ a) (N : ℕ) (x : ℤ) :
     by_cases hx : a ≤ |x|
     · have hev : ∀ σ : Fin (N + 1) → Bool, ∃ k ≤ N + 1, a ≤ |x + psum σ k| :=
         fun σ => ⟨0, Nat.zero_le _, by simpa using hx⟩
-      simp only [hev, if_true, mul_one]
+      simp only [hev, ite_true, mul_one]
       rw [sum_sub_distrib, sum_sq_psum]
       simp only [sum_const, card_univ, card_fun_bool, nsmul_eq_mul]
       push_cast
