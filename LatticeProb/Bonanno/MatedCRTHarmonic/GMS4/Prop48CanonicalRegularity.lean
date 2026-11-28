@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalCompletion
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48UniformRegularity
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48ConeDisk
@@ -43,7 +43,7 @@ theorem prop48_circleAvg_eq_of_disk_restrict_eq
     GMS4c.localCircleProcess_restrictTo] at he
   have hc : 0 < r ∧ Metric.closedBall z r ⊆ (ballO (0 : ℂ) 1 : Set ℂ) :=
     ⟨hr, hball⟩
-  simpa only [MatedCRT.restrictCircles, if_pos hc] using he
+  simpa only [MatedCRT.restrictCircles, ite_eq_left hc] using he
 
 /-- The source condition `r + |z| < 1` places the averaging disk inside the
 unit disk where the 0-cone and reference whole-plane fields agree. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.ConeTight at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.LQGCoord.ConeTight at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeArea
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea6D
@@ -81,7 +81,7 @@ lemma weight_le_tsum {lam s : ℝ} (hlam : 0 ≤ lam) (hs : 0 < s) {J : ℕ} (hs
     have hterm : ENNReal.ofReal (max ‖w‖ s ^ (-lam)) ≤ ENNReal.ofReal (2 ^ lam) *
         (if J ≤ n ∧ s ≤ 2 * radius n then ENNReal.ofReal (2 ^ (lam * n)) *
           (closedBall (0 : ℂ) (radius n)).indicator 1 w else 0) := by
-      rw [if_pos ⟨hJn, hsn⟩, indicator_of_mem (by rw [mem_closedBall, dist_zero_right]; exact hwn),
+      rw [ite_eq_left ⟨hJn, hsn⟩, indicator_of_mem (by rw [mem_closedBall, dist_zero_right]; exact hwn),
         Pi.one_apply, mul_one, ← ENNReal.ofReal_mul (by positivity)]
       exact ENNReal.ofReal_le_ofReal hle
     exact hterm.trans (mul_le_mul' le_rfl (ENNReal.le_tsum (f := fun n => if J ≤ n ∧
@@ -319,13 +319,13 @@ lemma tsum_ite_le_eq (f : ℕ → ℝ≥0∞) (J : ℕ) :
       right_inv := fun n => by
         ext
         have := n.2
-        simp only [mem_setOf_eq] at this
+        simp only [Set.mem_ofPred_eq] at this
         simp only
         omega }
   have h1 : ∑' n, (if J ≤ n then f n else 0) = ∑' x : {n : ℕ | J ≤ n}, f x := by
     rw [tsum_subtype {n : ℕ | J ≤ n} f]
     refine tsum_congr fun n => ?_
-    simp only [Set.indicator_apply, mem_setOf_eq]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq]
   rw [h1, ← e.tsum_eq (fun x => f x)]
   rfl
 
@@ -423,9 +423,9 @@ theorem ae_tight_wp (hX : IsWholePlaneGFF X P) {γ : ℝ} (hγ : 0 < γ) (hγ2 :
       areaS γ (X ω) s (closedBall (0 : ℂ) (radius n)) else 0) ≤ (if J ≤ n then a n else 0) := by
     intro n
     by_cases h : J ≤ n ∧ s ≤ 2 * radius n
-    · rw [if_pos h, if_pos h.1]
+    · rw [ite_eq_left h, ite_eq_left h.1]
       exact mul_le_mul' le_rfl (areaS_tS_le hg γ n (L n) hs h.2)
-    · rw [if_neg h]; exact bot_le
+    · rw [ite_eq_right h]; exact bot_le
   calc ENNReal.ofReal (2 ^ lam) * ∑' n, (if J ≤ n ∧ s ≤ 2 * radius n then
         ENNReal.ofReal (2 ^ (lam * n)) * areaS γ (X ω) s (closedBall (0 : ℂ) (radius n)) else 0)
       ≤ ENNReal.ofReal (2 ^ lam) * ∑' n, (if J ≤ n then a n else 0) :=

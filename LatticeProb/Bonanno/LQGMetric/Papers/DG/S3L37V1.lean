@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L37V1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L37V1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3D105Sc1
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P18D
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldGrad
@@ -51,11 +51,11 @@ lemma scFun_phiKernel {δ : ℝ} (hδ : 0 < δ) (b : ℂ) (a c : ℝ) (x : ℂ) 
       mul_inv_cancel₀ hδc, one_mul, sub_add_cancel]
   simp only [scFun, scMap, phiKernel, indicator, mem_prod, mem_univ, and_true]
   by_cases hs : s ∈ Icc ((δ * a) ^ 2) ((δ * c) ^ 2)
-  · rw [if_pos (hmem.2 hs), if_pos hs]
+  · rw [ite_eq_left (hmem.2 hs), ite_eq_left hs]
     have h := heatKernel_affineC hδ b ((δ ^ 2)⁻¹ * s / 2) x ((δ⁻¹ : ℝ) • (w - b))
     rw [hw, show δ ^ 2 * ((δ ^ 2)⁻¹ * s / 2) = s / 2 by field_simp] at h
     rw [h]
-  · rw [if_neg (fun h => hs (hmem.1 h)), if_neg hs, mul_zero]
+  · rw [ite_eq_right (fun h => hs (hmem.1 h)), ite_eq_right hs, mul_zero]
 
 /-- **Scaling of DDDF's kernel**: `U_{δ,b} k_{a,c,x} = k_{δa,δc,δx+b}` in `L²` -/
 theorem wnScale_phiKernelL2 {δ : ℝ} (hδ : 0 < δ) (b : ℂ) {a : ℝ} (ha : 0 < a) (c : ℝ) (x : ℂ) :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6Thm12Sq2A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6Thm12Sq2A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P29SqA
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Thm12Sq2
 
@@ -76,7 +76,7 @@ theorem unitSq_setup' (h11 : DDDFThm1_1) (h12 : DDDFThm1_2Sq) (h29 : DDDFProp29S
         P {ω | ∃ x ∈ closedUnitSquare, M < |heatMollify ε (g ω) x - Y (ε ^ 2) x ω|} ≤
           ENNReal.ofReal ζ) := by
   obtain ⟨W, hW⟩ := exists_isWhiteNoise
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   have hVb : Bornology.IsBounded ((sqOpens (-1) 3 : Opens ℂ) : Set ℂ) := isBounded_sqOpen (-1) 3
   have hVd : Disjoint ((sqOpens (-1) 3 : Opens ℂ) : Set ℂ) (sphere (0 : ℂ) 4) :=
     disjoint_sqOpen_sphere

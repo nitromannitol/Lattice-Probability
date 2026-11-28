@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.HoldingIntervalsSubmacroscopic at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.HoldingIntervalsSubmacroscopic at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.LabelHoldingIntervals
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.ParabolicTemporalTransport
 
@@ -126,13 +126,13 @@ noncomputable def subKernel (K : ℝ) (ω : FlowSpace) (s t : ℝ) : ℝ≥0∞ 
 
 theorem subKernel_of_cond (K : ℝ) {ω : FlowSpace} {s : ℝ}
     (h : flowHold ω s = 0 ∨ flowHold ω s = ∞) (t : ℝ) : subKernel K ω s t = 0 := by
-  rw [subKernel, if_pos h]
+  rw [subKernel, ite_eq_left h]
 
 theorem subKernel_of_not_cond (K : ℝ) {ω : FlowSpace} {s : ℝ}
     (h : ¬ (flowHold ω s = 0 ∨ flowHold ω s = ∞)) (t : ℝ) :
     subKernel K ω s t
       = (flowHold ω s)⁻¹ * (enlargedHold K ω s).indicator (fun _ => (1 : ℝ≥0∞)) t := by
-  rw [subKernel, if_neg h]
+  rw [subKernel, ite_eq_right h]
 
 /-! ### Measurability -/
 
@@ -280,9 +280,9 @@ theorem lintegral_subKernel_outgoing (K : ℝ) (hK : 0 ≤ K) (ω : FlowSpace) :
     ∫⁻ t, subKernel K ω 0 t
       = if flowHold ω 0 = 0 ∨ flowHold ω 0 = ∞ then 0 else ENNReal.ofReal (1 + 2 * K) := by
   by_cases h : flowHold ω 0 = 0 ∨ flowHold ω 0 = ∞
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     simp only [subKernel_of_cond K h, lintegral_zero]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have h1 : flowHold ω 0 ≠ 0 := fun c => h (Or.inl c)
     have h2 : flowHold ω 0 ≠ ∞ := fun c => h (Or.inr c)
     have h0 : ω.2.1.toFun 0 ≠ ⊤ := fun c => h1 ((flowHold_eq_zero_iff ω 0).2 c)
@@ -425,7 +425,7 @@ theorem setLIntegral_subKernel_holdSet (K : ℝ) (ω : FlowSpace) {I : Set ℝ}
         exact hv (top_le_iff.1 (le_trans (le_of_eq Real.volume_Iic.symm) (measure_mono hsub)))
       · have hsub := Ici_subset_holdSet ω.2.1 hq hx
         exact hv (top_le_iff.1 (le_trans (le_of_eq Real.volume_Ici.symm) (measure_mono hsub)))
-    rw [if_neg (fun h : volume (holdSet ω.2.1 q) ≠ ∞ ∧ (0 : ℝ) ∈ enlargeSet K (holdSet ω.2.1 q) =>
+    rw [ite_eq_right (fun h : volume (holdSet ω.2.1 q) ≠ ∞ ∧ (0 : ℝ) ∈ enlargeSet K (holdSet ω.2.1 q) =>
       h.1 hvol)]
     rw [setLIntegral_congr_fun (measurableSet_holdSet _ _)
       (fun t ht => subKernel_eq_zero_on_holdSet K ω hfin ht)]
@@ -442,10 +442,10 @@ theorem setLIntegral_subKernel_holdSet (K : ℝ) (ω : FlowSpace) {I : Set ℝ}
     rw [setLIntegral_congr_fun (measurableSet_holdSet _ _)
       (fun t ht => subKernel_eq_on_holdSet K ω hq hfin ht), setLIntegral_const]
     by_cases h0 : (0 : ℝ) ∈ enlargeSet K (holdSet ω.2.1 q)
-    · rw [if_pos (⟨hvT, h0⟩ : volume (holdSet ω.2.1 q) ≠ ∞ ∧
+    · rw [ite_eq_left (⟨hvT, h0⟩ : volume (holdSet ω.2.1 q) ≠ ∞ ∧
         (0 : ℝ) ∈ enlargeSet K (holdSet ω.2.1 q)), Set.indicator_of_mem h0, mul_one,
         ENNReal.inv_mul_cancel hv0 hvT]
-    · rw [if_neg (fun h : volume (holdSet ω.2.1 q) ≠ ∞ ∧
+    · rw [ite_eq_right (fun h : volume (holdSet ω.2.1 q) ≠ ∞ ∧
         (0 : ℝ) ∈ enlargeSet K (holdSet ω.2.1 q) => h0 h.2), Set.indicator_of_notMem h0,
         mul_zero, zero_mul]
 
@@ -468,8 +468,8 @@ theorem lintegral_subKernel_incoming (K : ℝ) (ω : FlowSpace) :
   by_cases hI : I ∈ holdFamily ω
   · rw [Set.indicator_of_mem hI]
     by_cases hc : volume I ≠ ∞ ∧ (0 : ℝ) ∈ enlargeSet K I
-    · rw [if_pos hc, Set.indicator_of_mem ((mem_countedSet_iff K ω I).2 ⟨hI, hc.1, hc.2⟩)]
-    · rw [if_neg hc, Set.indicator_of_notMem (fun h => hc ⟨((mem_countedSet_iff K ω I).1 h).2.1,
+    · rw [ite_eq_left hc, Set.indicator_of_mem ((mem_countedSet_iff K ω I).2 ⟨hI, hc.1, hc.2⟩)]
+    · rw [ite_eq_right hc, Set.indicator_of_notMem (fun h => hc ⟨((mem_countedSet_iff K ω I).1 h).2.1,
         ((mem_countedSet_iff K ω I).1 h).2.2⟩)]
   · rw [Set.indicator_of_notMem hI,
       Set.indicator_of_notMem (fun h => hI ((mem_countedSet_iff K ω I).1 h).1)]
@@ -558,7 +558,7 @@ theorem holdSet_mem_countedSet (ω : FlowSpace) {T ε : ℝ} (hε : 0 < ε) {K :
     holdSet ω.2.1 q ∈ countedSet K ω := by
   have hK : 0 ≤ K := by
     by_contra hK
-    push_neg at hK
+    push Not at hK
     have : K * ε < 0 := mul_neg_of_neg_of_pos hK hε
     linarith [hq.1, hq.2]
   have he := entryLen_ne_top_of_holdLen ω.2.1 hqv hfin
@@ -582,7 +582,7 @@ theorem holdSet_mem_countedSet (ω : FlowSpace) {T ε : ℝ} (hε : 0 < ε) {K :
 /-- The total length of the counted intervals is finite when the count is. -/
 theorem tsum_volume_countedSet_ne_top {K : ℝ} {ω : FlowSpace} (hfin : (countedSet K ω).Finite) :
     ∑' I : countedSet K ω, volume (I : Set ℝ) ≠ ∞ := by
-  haveI := hfin.fintype
+  have := hfin.fintype
   rw [tsum_fintype]
   exact (ENNReal.sum_lt_top.2 fun I _ => lt_top_iff_ne_top.2 I.2.2.1).ne
 
@@ -606,7 +606,7 @@ theorem windowSup_le (ω : FlowSpace) {T ε : ℝ} (hε : 0 < ε) {K : ℝ} (hKT
         _ ≤ ∑' I : countedSet K ω, volume (I : Set ℝ) :=
             ENNReal.le_tsum (f := fun I : countedSet K ω => volume (I : Set ℝ)) _
         _ ≤ ENNReal.ofReal ε + ∑' I : countedSet K ω, volume (I : Set ℝ) := le_add_self
-    · push_neg at hlen
+    · push Not at hlen
       exact le_trans hlen.le le_self_add
 
 /-- **(17.2), the finiteness clause**: the window supremum is finite for every `T`. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourCrossing
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PercBandTail
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.CoarseOscLog
@@ -121,7 +121,7 @@ theorem around_box_tail_of_percEstimate
         crossLenIn (ξ : ℝ) (fun z => phiMN W P 0 n z ω)
           (F '' U) (F '' K₁) (F '' K₂)} := by
     ext ω
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     rw [around_sqrt_threshold (ξ : ℝ) T r
       (lambdaN ξ W P (n - k)) ((ξ : ℝ) * phiMN W P 0 k 0 ω)
       ξ.property (by linarith) (by dsimp [r]; positivity)

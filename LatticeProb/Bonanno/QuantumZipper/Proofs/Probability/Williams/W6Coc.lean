@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Coc at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W6Coc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Meas
 
@@ -57,7 +57,7 @@ theorem hitLevel_hatGlue (hx : Continuous x) (hx0 : x 0 = 0) (hx' : Continuous x
     ring
   refine le_antisymm (csInf_le (OrderBot.bddBelow _) hmem) (le_csInf ⟨_, hmem⟩ fun s hs => ?_)
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hs' : hatGlue d x x' s = -(c + d) := hs
   by_cases hsT : s ≤ T'
   · have e : hatGlue d x x' s = x' s := by
@@ -68,7 +68,7 @@ theorem hitLevel_hatGlue (hx : Continuous x) (hx0 : x 0 = 0) (hx' : Continuous x
       linarith
     · rw [h, hx'T] at hs'
       linarith
-  · push_neg at hsT
+  · push Not at hsT
     have e : hatGlue d x x' s = -d + x (s - T') := by
       simp only [hatGlue, ← hT', min_eq_right hsT.le, hx'T]
     rw [e] at hs'
@@ -86,13 +86,13 @@ theorem revHit_hatGlue_eval (hx : Continuous x) (hx0 : x 0 = 0) (hx' : Continuou
   have hx'T : x' T' = -d := hitLevel_mem hx' hh'
   simp only [revHit, concatPre, hH, ← hT, ← hT']
   by_cases hv : v ≤ T
-  · rw [if_pos hv]
+  · rw [ite_eq_left hv]
     have e1 : T' + T - v = T' + (T - v) := add_tsub_assoc_of_le hv T'
     simp only [hatGlue, ← hT', e1, min_eq_right (le_self_add : T' ≤ T' + (T - v)),
       add_tsub_cancel_left, hx'T]
     ring
-  · rw [if_neg hv]
-    push_neg at hv
+  · rw [ite_eq_right hv]
+    push Not at hv
     have hle : T' + T - v ≤ T' := tsub_le_iff_right.2 (add_le_add le_rfl hv.le)
     have e2 : T' + T - v = T' - (v - T) := by
       have hvv : v = T + (v - T) := (add_tsub_cancel_of_le hv.le).symm
@@ -110,11 +110,11 @@ theorem phiR_eq_revKill_glue (hx : Continuous x) (hx0 : x 0 = 0) (hx' : Continuo
   unfold phiR revKill
   rw [hitLevel_hatGlue hx hx0 hx' hx'0 hc hd hh hh', add_comm (hitLevel x' (-d))]
   by_cases hU : U < hitLevel x (-c) + hitLevel x' (-d)
-  · rw [if_pos hU, if_pos hU]
+  · rw [ite_eq_left hU, ite_eq_left hU]
     congr 1
     funext i
     exact (revHit_hatGlue_eval hx hx0 hx' hx'0 hc hd hh hh' (u i)).symm
-  · rw [if_neg hU, if_neg hU]
+  · rw [ite_eq_right hU, ite_eq_right hU]
 
 end Det
 
@@ -141,7 +141,7 @@ theorem isStoppingTime_hitLevel (hb : GoodBM b P) (σ μ a : ℝ)
     have hw := continuous_dpath hb σ μ ω
     have hcm : Continuous fun t => dpath σ μ b ω (min t i) - a :=
       (hw.comp (continuous_id.min continuous_const)).sub continuous_const
-    simp only [mem_setOf_eq, mem_preimage, WithTop.coe_le_coe]
+    simp only [Set.mem_ofPred_eq, mem_preimage, WithTop.coe_le_coe]
     rw [mem_zeroSet_iff hcm]
     constructor
     · intro h
@@ -175,8 +175,8 @@ theorem lintegral_phiR_eq_revKill (hb : GoodBM b P) (hb' : GoodBM b' P)
     funext ω t
     unfold hatGlue
     by_cases ht : t ≤ hitLevel (dpath σ (-μ) b' ω) (-d)
-    · rw [if_pos ht, min_eq_left ht, tsub_eq_zero_of_le ht, dpath_zero hb, add_zero]
-    · rw [if_neg ht, min_eq_right (not_le.1 ht).le]
+    · rw [ite_eq_left ht, min_eq_left ht, tsub_eq_zero_of_le ht, dpath_zero hb, add_zero]
+    · rw [ite_eq_right ht, min_eq_right (not_le.1 ht).le]
   rw [hfun] at hglue
   -- lift to continuous paths
   set H : Ω → CPath := fun ω => ⟨hatGlue d (dpath σ (-μ) b ω) (dpath σ (-μ) b' ω),

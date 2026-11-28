@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.Cone at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.Cone at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
@@ -244,7 +244,7 @@ lemma two_mul_toNNReal_half (t : ℝ) : (2 : ℝ≥0) * (t / 2).toNNReal = t.toN
 theorem conePath_of_nonneg (α Q : ℝ) (b b' : ℝ≥0 → ℝ) {t : ℝ} (ht : 0 ≤ t) :
     conePath α Q b b' t = b t.toNNReal + (α - Q) * t := by
   have ht2 : 0 ≤ t / 2 := by positivity
-  simp only [conePath, wedgePath, if_pos ht2, two_mul_toNNReal_half]
+  simp only [conePath, wedgePath, ite_eq_left ht2, two_mul_toNNReal_half]
   have : Real.sqrt 2 * (√2)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
   rw [← mul_assoc, this, one_mul]; ring
 
@@ -262,7 +262,7 @@ lemma lastZero_comp_two_mul (C : ℝ → ℝ) :
   have e : {s : ℝ | 0 ≤ s ∧ C (2 * s) = 0} = (2⁻¹ : ℝ) • {u : ℝ | 0 ≤ u ∧ C u = 0} := by
     ext s
     rw [Set.mem_smul_set_iff_inv_smul_mem₀ (by norm_num)]
-    simp only [Set.mem_setOf_eq, inv_inv, smul_eq_mul]
+    simp only [Set.mem_ofPred_eq, inv_inv, smul_eq_mul]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨by positivity, h2⟩
     · rintro ⟨h1, h2⟩; exact ⟨by linarith, h2⟩
@@ -275,7 +275,7 @@ theorem conePath_of_neg (α Q : ℝ) (b b' : ℝ≥0 → ℝ) {t : ℝ} (ht : t 
     conePath α Q b b' t =
       coneTail α Q b' (-t + lastZero (coneTail α Q b')) := by
   have ht2 : ¬ 0 ≤ t / 2 := by intro h; linarith
-  simp only [conePath, wedgePath, if_neg ht2]
+  simp only [conePath, wedgePath, ite_eq_right ht2]
   rw [wedgeTail_eq, lastZero_comp_two_mul]
   have key := congrFun (wedgeTail_eq α Q b') (-(t / 2) + lastZero (coneTail α Q b') / 2)
   rw [key]

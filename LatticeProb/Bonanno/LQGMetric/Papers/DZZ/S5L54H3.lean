@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54H3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54H3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54H2
 
 /-!
@@ -49,7 +49,7 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
       P {ω | logMinLGD (dzzWall K₅₄ (dzzMuIn γ W ω)) δ {u₅₄} (vSeg s t) <
         (χ - ι) * Real.log δ⁻¹} ≤ ENNReal.ofReal η := by
   intro η hη
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   -- the ring crossings
   have hKR : tildeBox ringU₀ ringV₀ ⊆ dzzVXi ξ := fun z hz => by
     have h := tildeBox_subset_dzzVXi ringU₀_mem_dzzVbar ringV₀_mem_dzzVbar ringU₀_ne_ringV₀ hz
@@ -109,12 +109,12 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
       have hst : (pf δ).1 ≤ (pf δ).2 := by
         have := Real.rpow_pos_of_pos hδ.1 (2 * κ); linarith
       have hP := vSeg_props hξ.le hξ1 hs ht
-      simp only [hLfdef, if_pos hb]
+      simp only [hLfdef, ite_eq_left hb]
       refine ⟨fun z hz => (hP z hz).1, Or.inr ⟨(vSeg_adm hs ht hst).1, ?_⟩,
         fun z hz => (hP z hz).2.1, fun z hz => (hP z hz).2.2⟩
       refine le_trans ?_ ((le_trans h2κ (vSeg_adm hs ht hst).2))
       exact Real.rpow_le_rpow_of_exponent_ge hδ.1 hδ.2.le hκξ
-    · simp only [hLfdef, if_neg hb]
+    · simp only [hLfdef, ite_eq_right hb]
       exact ⟨singleton_subset_iff.2 hcξ, Or.inl ⟨_, rfl⟩, singleton_subset_iff.2 hcK,
         fun b hb' => by rw [mem_singleton_iff.1 hb']; exact hdc⟩
   have hAB : IsXiAdmissible ξ (fun _ => {u₅₄}) Lf :=
@@ -151,7 +151,7 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
   have hδδ₀ : δ < δ₀ := hδ.2.trans_le (min_le_left _ _)
   obtain ⟨hseg, hA⟩ := hpf δ hb
   obtain ⟨hs, ht, h2κ, hκ'⟩ := hseg
-  have hLδ : Lf δ = vSeg (pf δ).1 (pf δ).2 := by simp only [hLfdef, if_pos hb]
+  have hLδ : Lf δ = vSeg (pf δ).1 (pf δ).2 := by simp only [hLfdef, ite_eq_left hb]
   set s := (pf δ).1 with hsdef
   set t := (pf δ).2 with htdef
   have hst : s ≤ t := by have := Real.rpow_pos_of_pos hδ0 (2 * κ); linarith
@@ -170,8 +170,8 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
     push Not at hE
     have hsub : A δ s t ⊆ Cnᶜ := by
       intro ω hω hc
-      simp only [hAdef, mem_setOf_eq] at hω
-      simp only [hCndef, conc1Event, mem_setOf_eq] at hc
+      simp only [hAdef, Set.mem_ofPred_eq] at hω
+      simp only [hCndef, conc1Event, Set.mem_ofPred_eq] at hc
       have := (abs_le.1 hc).1
       simp only [hX, hEdef] at hE this
       nlinarith
@@ -195,7 +195,7 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
     have e' : P B2 = P {ω | ¬ X ω ≤ (χ - ι / 2) * Real.log δ⁻¹} := e
     rw [e']
     refine measure_mono fun ω hω hc => hω ?_
-    simp only [hCndef, conc1Event, mem_setOf_eq] at hc
+    simp only [hCndef, conc1Event, Set.mem_ofPred_eq] at hc
     have := (abs_le.1 hc).2
     simp only [hX, hEdef] at hE this ⊢
     nlinarith
@@ -213,13 +213,13 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
   have hB5 : P B5 = 0 := by
     refine measure_mono_null (fun ω hω => ?_) (ae_iff.1 (ae_lgd_K₅₄_lt_top (P := P) hW hγ hγ2
       hδ0 hub hqb))
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     intro hlt; apply hω
     exact lt_of_le_of_lt (iInf₂_le_of_le u₅₄ (mem_singleton _) (iInf₂_le _ hq)) hlt
   have hB6 : P B6 = 0 := by
     refine measure_mono_null (fun ω hω => ?_) (ae_iff.1 (ae_lgd_K₅₄_lt_top (P := P) hW hγ hγ2
       hδ0 hvb hqb))
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     intro hlt; apply hω
     exact lt_of_le_of_lt (iInf₂_le_of_le v₅₄ (mem_singleton _) (iInf₂_le _ hq)) hlt
   have k1 := measure_union_le (μ := P) (B1 ∪ B2 ∪ B3 ∪ B4 ∪ B5) B6
@@ -242,7 +242,7 @@ theorem cfg_whp {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ : ℝ} 
   obtain ⟨⟨⟨⟨⟨hω1, hω2⟩, hω3⟩, hω4⟩, hω5⟩, hω6⟩ := hω
   -- the deterministic contradiction
   have hc : ω ∈ Cn := not_not.1 hω1
-  simp only [hCndef, conc1Event, mem_setOf_eq] at hc
+  simp only [hCndef, conc1Event, Set.mem_ofPred_eq] at hc
   have hXu : logMinLGD (ν ω) δ {u₅₄} (vSeg s t) ≤ (χ - ι / 2) * Real.log δ⁻¹ := by
     have := (abs_le.1 hc).2
     simp only [hX, hEdef] at hE this ⊢

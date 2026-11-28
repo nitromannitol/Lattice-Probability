@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32G1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3P32G1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32F5
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinRow
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X2
@@ -140,7 +140,7 @@ lemma clampC_cases {h c : ℝ} (hh : h ≤ 1 - h) :
   · left; exact ⟨h1, max_eq_left ((min_le_left _ _).trans h1.le)⟩
   · by_cases h2 : 1 - h < c
     · right; left; exact ⟨h2, by rw [min_eq_right h2.le, max_eq_right hh]⟩
-    · push_neg at h1 h2
+    · push Not at h1 h2
       right; right; exact ⟨h1, h2, by rw [min_eq_left h2, max_eq_right h1]⟩
 
 /-- the displacement of the push-in -/

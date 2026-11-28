@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54H1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54H1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54G1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54G2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53Side
@@ -100,7 +100,7 @@ lemma lgdMinSet_le_of_log_le {ν : Measure ℂ} {δ a : ℝ} (hδ : 0 < δ) {A B
   rw [← hn] at h1 ⊢
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast h1
   unfold logMinLGD at h; rw [← hn] at h
-  simp only [ENat.toNat_coe] at h
+  simp only [ENat.toNat_natCast] at h
   rw [show (((n : ℕ∞)) : ℝ≥0∞) = ENNReal.ofReal n by simp]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [← exp_mul_log_inv hδ, ← Real.exp_log (by linarith : (0 : ℝ) < n)]
@@ -117,7 +117,7 @@ lemma rpow_le_lgdMinSet_of_log_ge {ν : Measure ℂ} {δ a : ℝ} (hδ : 0 < δ)
   rw [← hn] at h1 ⊢
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast h1
   unfold logMinLGD at h; rw [← hn] at h
-  simp only [ENat.toNat_coe] at h
+  simp only [ENat.toNat_natCast] at h
   rw [show (((n : ℕ∞)) : ℝ≥0∞) = ENNReal.ofReal n by simp]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [← exp_mul_log_inv hδ, ← Real.exp_log (by linarith : (0 : ℝ) < n)]
@@ -139,7 +139,7 @@ theorem dzz_lgd_lower_whpIn {μ : Ω → Measure ℂ} {K : Set ℂ} {ξ χ : ℝ
     (Eventually.of_forall fun _ => bot_le) ?_
   filter_upwards [self_mem_nhdsWithin] with δ hδ
   refine measure_mono (fun ω hω => ?_)
-  simp only [mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   by_contra hle
   exact hω (rpow_le_lgdMinSet_of_log_ge (mem_Ioi.mp hδ) (not_lt.mp hle))
 

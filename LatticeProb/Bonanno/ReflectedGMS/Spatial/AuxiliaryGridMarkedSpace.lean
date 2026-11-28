@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy
 
 /-!
@@ -215,7 +215,7 @@ noncomputable def auxDilate (s : ℝ) (ω : AuxSpace) : AuxSpace :=
   if hs : 0 < s then (goodDilate s ω.1, dilate s hs ω.2) else ω
 
 theorem auxDilate_of_pos {s : ℝ} (hs : 0 < s) (ω : AuxSpace) :
-    auxDilate s ω = (goodDilate s ω.1, dilate s hs ω.2) := dif_pos hs
+    auxDilate s ω = (goodDilate s ω.1, dilate s hs ω.2) := dite_eq_left hs
 
 /-- **The dilation action on the two-grid space.** -/
 noncomputable def auxScale : ScaleAction auxReRooting where

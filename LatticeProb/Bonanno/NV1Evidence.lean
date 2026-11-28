@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module NV1Evidence at commit fdb5cad; only the module paths of local imports are changed.
+   source module NV1Evidence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.IsLFPPExponent
 import LatticeProb.Bonanno.LQGMetric.Field.ExistGFF
@@ -55,8 +55,8 @@ theorem exists_normalizedGFF :
       (_ : IsProbabilityMeasure P) (h : Ω → DistC),
       IsNormalizedWholePlaneGFF h P := by
   obtain ⟨Ω, mΩ, P, hP, h, hh⟩ := LQGMetric.GFFExist.exists_normalizedWPGFF
-  letI : MeasurableSpace Ω := mΩ
-  letI : IsProbabilityMeasure P := hP
+  let : MeasurableSpace Ω := mΩ
+  let : IsProbabilityMeasure P := hP
   exact ⟨Ω, mΩ, P, hP, h, isNormalizedWholePlaneGFF_iff_old.mpr hh⟩
 
  
@@ -77,11 +77,11 @@ theorem exists_heatVersion {Ω : Type*} [MeasurableSpace Ω]
       ⟨LQGMetric.heatMollify ε (h ω), hc⟩ else 0
   refine ⟨X, ?_, ?_⟩
   · filter_upwards [hh.1.ae_tendstoLocallyUniformly_heatMollify ε hε.ne'] with ω hω z
-    simp only [X, dif_pos hω.2, ContinuousMap.coe_mk]
+    simp only [X, dite_eq_left hω.2, ContinuousMap.coe_mk]
   · intro z
     filter_upwards [hh.1.ae_tendstoLocallyUniformly_heatMollify ε hε.ne',
       hh.1.ae_tendsto_heatMollify ε hε.ne' z] with ω hcont hlim
-    simpa only [positiveHeatTrunc, X, dif_pos hcont.2, ContinuousMap.coe_mk] using hlim
+    simpa only [positiveHeatTrunc, X, dite_eq_left hcont.2, ContinuousMap.coe_mk] using hlim
 
 theorem lfppCrossingLength_eq_old (ξ : ℝ) (φ : C(ℂ, ℝ)) :
     lfppCrossingLength ξ φ =
@@ -178,7 +178,7 @@ theorem exists_median_of_ae_lt_top {Ω : Type*} [MeasurableSpace Ω]
     ∃ m : ℝ≥0∞, IsMedian P L m := by
   let Y : Ω → ℝ := fun ω => (L ω).toReal
   have hY : AEMeasurable Y P := hL.ennreal_toReal
-  letI : IsProbabilityMeasure (P.map Y) :=
+  let : IsProbabilityMeasure (P.map Y) :=
     (Measure.isProbabilityMeasure_map_iff hY).2 inferInstance
   obtain ⟨q, hq⟩ := LQGMetric.exists_isMedian (μ := P.map Y)
   have hq0 : 0 ≤ q := by
@@ -188,7 +188,7 @@ theorem exists_median_of_ae_lt_top {Ω : Type*} [MeasurableSpace Ω]
       ext ω
       have hnot : ¬ Y ω ≤ q :=
         not_le_of_gt (lt_of_lt_of_le hneg ENNReal.toReal_nonneg)
-      simp only [mem_setOf_eq, mem_empty_iff_false, hnot, iff_self]
+      simp only [Set.mem_ofPred_eq, mem_empty_iff_false, hnot, iff_self]
     have hmass := ((LQGMetric.isMedian_map_iff hY).1 hq).1
     rw [hevent, measure_empty] at hmass
     exact (not_le_of_gt LQGMetric.inv_two_pos') hmass
@@ -246,7 +246,7 @@ theorem exists_exponent_witness_family {Ω : Type} [MeasurableSpace Ω]
     if hε : 0 < ε then Classical.choose (Classical.choose_spec (hExists ε hε)) else 0
   refine ⟨X, m, ?_⟩
   intro ε hε
-  simpa only [X, m, dif_pos hε] using
+  simpa only [X, m, dite_eq_left hε] using
     (Classical.choose_spec (Classical.choose_spec (hExists ε hε)))
 
 end SupercriticalLQGUniqueness

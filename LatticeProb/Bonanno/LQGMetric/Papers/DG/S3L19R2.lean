@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19R2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L19R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19R1
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L12W
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3TrInv4
@@ -74,14 +74,14 @@ lemma measurableSet_l319HeavyRat (t : ℝ) : MeasurableSet (l319HeavyRat t) := b
   · simp only [h, true_implies]
     exact measurableSet_lt measurable_const
       ((measurable_pi_apply _).comp (measurable_pi_apply _))
-  · simp only [h, false_implies, setOf_true, MeasurableSet.univ]
+  · simp only [h, false_implies, Set.ofPred_true, MeasurableSet.univ]
 
 lemma ratPt_l319 (i j : ℤ) :
     ratPt ((i : ℚ) / 400, (j : ℚ) / 400) = (⟨i * l319g, j * l319g⟩ : ℂ) := by
   apply Complex.ext <;> simp [ratPt, l319g] <;> ring
 
 lemma l319Heavy_iff (μ : Measure ℂ) (t : ℝ) : l319Heavy μ t ↔ ballMassQ μ ∈ l319HeavyRat t := by
-  simp only [l319Heavy, l319HeavyRat, mem_setOf_eq, ballMassQ, ratPt_l319]
+  simp only [l319Heavy, l319HeavyRat, Set.mem_ofPred_eq, ballMassQ, ratPt_l319]
   norm_num
 
 /-- the event `E_𝕊^t` in rational ball masses -/
@@ -91,7 +91,7 @@ def l319EvRat (t M : ℝ) : Set (ℚ × ℚ → ℚ → ℝ≥0∞) :=
       {k : ℕ∞ | ENNReal.ofReal M ≤ (k : ℝ≥0∞)}
 
 lemma l319Ev_iff (μ : Measure ℂ) (t M : ℝ) : l319Ev μ t M ↔ ballMassQ μ ∈ l319EvRat t M := by
-  simp only [l319Ev, l319EvRat, mem_inter_iff, mem_preimage, mem_setOf_eq, l319Heavy_iff,
+  simp only [l319Ev, l319EvRat, mem_inter_iff, mem_preimage, Set.mem_ofPred_eq, l319Heavy_iff,
     dgLGDSet_eq_dgLGDSetRat]
 
 lemma measurableSet_l319EvRat (t M : ℝ) : MeasurableSet (l319EvRat t M) :=
@@ -221,7 +221,7 @@ theorem l319_unit_unif (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 :
   refine le_trans (measure_mono ?_) ((measure_union_le _ _).trans (hεs' ⟨?_, ht⟩))
   · intro ω hω
     by_contra hcon
-    simp only [mem_union, mem_setOf_eq, not_or, not_not] at hcon
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not] at hcon
     obtain ⟨hD, hH⟩ := hcon
     refine hω ⟨hH, ?_⟩
     unfold dgLGDSet

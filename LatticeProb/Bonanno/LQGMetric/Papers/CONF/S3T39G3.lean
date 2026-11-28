@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39G3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39G3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39G2
 
 set_option autoImplicit false
@@ -80,7 +80,7 @@ theorem t39g_card_le_arcs {ι : Type*} (F : Finset ℂ) (s : Finset ι) (I : ι 
     F.card ≤ (s.filter fun i => (I i ∩ (F : Set ℂ)).Nonempty).card := by
   rcases F.eq_empty_or_nonempty with hF | ⟨x₀, hx₀⟩
   · simp [hF]
-  haveI : Nonempty ι := ⟨(hcov x₀ hx₀).choose⟩
+  have : Nonempty ι := ⟨(hcov x₀ hx₀).choose⟩
   choose! f hfs hfI using hcov
   refine Finset.card_le_card_of_injOn f (fun x hx => ?_) (fun x hx y hy hxy => ?_)
   · rw [Finset.coe_filter]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20DDen at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20DDen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DField
 
 /-!
@@ -99,7 +99,7 @@ lemma sum_pieces_le {K : ℕ} {γ : ℝ → ℂ} (s : Finset (ℤ × ℤ)) (g : 
             ≤ ∑ b ∈ s, if γ r ∈ hatBox K b then g r else 0 := by
               refine Finset.sum_le_sum fun b hb => ?_
               by_cases hr : r ∈ Icc (a b) (c b)
-              · rw [indicator_of_mem hr, if_pos ((hac b hb).2.1 r hr)]
+              · rw [indicator_of_mem hr, ite_eq_left ((hac b hb).2.1 r hr)]
               · rw [indicator_of_notMem hr]; exact zero_le
           _ = ((s.filter fun b => γ r ∈ hatBox K b).card : ℝ≥0∞) * g r := by
               rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6Thm12Sq at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6Thm12Sq at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Thm12Top
 
 /-!
@@ -35,7 +35,7 @@ lemma lambdaDelta_lower_of_698 {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   obtain ⟨n, r, hr0, hr1, hdef⟩ := S6.exists_split (lt_trans (by norm_num) ha4) ha1
   have hn : n ≤ 1 := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have h2 : (2 : ℕ) ≤ n := hn
     have : (2 : ℝ) ^ (-((n : ℝ) + r)) ≤ (2 : ℝ) ^ (-(2 : ℝ)) :=
       Real.rpow_le_rpow_of_exponent_le (by norm_num) (by

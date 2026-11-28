@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSCase.ConeLaw at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSCase.ConeLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.JointLaw
 import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OG4Adapter
@@ -67,7 +67,7 @@ theorem restrictTo_add_ofFunC_congr {g₁ g₂ : ℂ → ℝ} (h₁ : LocallyInt
   refine DFunLike.ext _ _ fun φ => ?_
   show (T + MoTPort.ofFunC g₁) (TestFunction.monoCLM ℝ (n₁ := ⊤) (n₂ := ⊤) (Ω₁ := V) (Ω₂ := ⊤) φ) =
     (T + MoTPort.ofFunC g₂) (TestFunction.monoCLM ℝ (n₁ := ⊤) (n₂ := ⊤) (Ω₁ := V) (Ω₂ := ⊤) φ)
-  rw [ContinuousLinearMap.add_apply, ContinuousLinearMap.add_apply,
+  rw [add_apply, add_apply,
     MoTPort.ConeCirc.ofFunC_apply' h₁, MoTPort.ConeCirc.ofFunC_apply' h₂]
   congr 1
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)

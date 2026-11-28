@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.ManyGoodL422E at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.ManyGoodL422E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL422b
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.RegularityDet
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Det3
@@ -49,7 +49,7 @@ theorem gm_tauR_ge_of_sphere {z : ℂ} {ρ Rr X : ℝ} {ω : Ω} (hL : (D (h ω)
   refine le_csInf (gm_tauR_set_nonempty (D (h ω)) z Rr) ?_
   rintro s ⟨hs, hns⟩
   by_contra hsX
-  push_neg at hsX
+  push Not at hsX
   apply hns
   -- `𝓑_s ⊆ B_ρ(z)`
   have hB : ballM (D (h ω)) z s ⊆ ball z ρ := by

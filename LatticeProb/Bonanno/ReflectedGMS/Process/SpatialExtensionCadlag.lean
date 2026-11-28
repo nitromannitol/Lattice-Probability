@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.SpatialExtensionCadlag at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.SpatialExtensionCadlag at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPotentialPathLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicDensity
 
@@ -48,7 +48,7 @@ def HasSpatialCutoffs (G : ConductanceGraph V) (m : V → ℝ) (z Φ : V → Pla
 theorem eq_at_of_rightContinuous_of_eqOn_dyadic {f g : ℝ≥0 → ℝ} {t b : ℝ≥0} (htb : t < b)
     (hf : ContinuousWithinAt f (Ioi t) t) (hg : ContinuousWithinAt g (Ioi t) t)
     (heq : ∀ s ∈ globalDyadicSupport, t < s → s < b → f s = g s) : f t = g t := by
-  haveI := globalDyadicSupport_nhdsWithin_Ioi_neBot t
+  have := globalDyadicSupport_nhdsWithin_Ioi_neBot t
   have hle : 𝓝[globalDyadicSupport ∩ Ioi t] t ≤ 𝓝[Ioi t] t :=
     nhdsWithin_mono t inter_subset_right
   have hf' : Tendsto f (𝓝[globalDyadicSupport ∩ Ioi t] t) (𝓝 (f t)) :=

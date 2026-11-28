@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.RootingCylinderObservable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.RootingCylinderObservable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.RootingMeasurable
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
 
@@ -56,7 +56,7 @@ theorem stronglyMeasurable_rootingCylinderObservable
     (hh : IsNormalizedWPGFF h P) (I : Finset TestC0) (F : (I → ℝ) → ℝ)
     (hF : Continuous F) (γ : ℝ) :
     StronglyMeasurable (rootingCylinderObservable P I F h γ) := by
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   exact (measurable_rootingCylinderIntegrand hh I F hF γ).stronglyMeasurable.integral_prod_left'
 
 /-- A uniform bound on the cylinder function is preserved by averaging over the probability law
@@ -66,7 +66,7 @@ theorem norm_rootingCylinderObservable_le
     (hh : IsNormalizedWPGFF h P) (I : Finset TestC0) (F : (I → ℝ) → ℝ)
     {B : ℝ} (hFbound : ∀ x, ‖F x‖ ≤ B) (γ : ℝ) (z : ℂ) :
     ‖rootingCylinderObservable P I F h γ z‖ ≤ B := by
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   exact (norm_integral_le_of_norm_le_const (ae_of_all P fun ω => hFbound _)).trans_eq (by simp)
 
 /-- A bounded continuous rooting cylinder is integrable against the product of the field law and
@@ -77,7 +77,7 @@ theorem integrable_rootingCylinderIntegrand
     (hh : IsNormalizedWPGFF h P) (I : Finset TestC0) (F : (I → ℝ) → ℝ)
     (hF : Continuous F) {B : ℝ} (hFbound : ∀ x, ‖F x‖ ≤ B) (γ : ℝ) :
     Integrable (rootingCylinderIntegrand I F h γ) (P.prod ν) := by
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   exact Integrable.mono' (integrable_const B)
     (measurable_rootingCylinderIntegrand hh I F hF γ).aestronglyMeasurable
     (ae_of_all _ fun p => hFbound _)
@@ -90,7 +90,7 @@ theorem integral_rootingCylinderObservable
     (hF : Continuous F) {B : ℝ} (hFbound : ∀ x, ‖F x‖ ≤ B) (γ : ℝ) :
     ∫ z, rootingCylinderObservable P I F h γ z ∂ν =
       ∫ p : Ω × ℂ, rootingCylinderIntegrand I F h γ p ∂(P.prod ν) := by
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   exact (integral_prod_symm _
     (integrable_rootingCylinderIntegrand hh I F hF hFbound γ)).symm
 

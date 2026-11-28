@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperOne at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperOne at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperStep
 
@@ -64,8 +64,8 @@ theorem graphLFPP_le_of_good {h : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
     (hn : ω ∉ nullBad h H δ) :
     graphLFPP ξ δ (fun x => circleAvg (h ω) δ x) (leftVerts δ 1) (rightVerts δ 1) (rS 1) ≤
       δ ^ (-s - 4 * ζ₁) * Real.exp (ξ * circleAvg (h ω) 1 0) := by
-  simp only [oscBad, momBad, walkBad, mem_setOf_eq, not_lt] at hO hmL hmR hwL hwR
-  simp only [nullBad, mem_setOf_eq, not_not] at hn
+  simp only [oscBad, momBad, walkBad, Set.mem_ofPred_eq, not_lt] at hO hmL hmR hwL hwR
+  simp only [nullBad, Set.mem_ofPred_eq, not_not] at hn
   have hcongr : graphLFPP ξ δ (fun x => circleAvg (h ω) δ x) (leftVerts δ 1)
       (rightVerts δ 1) (rS 1) = graphLFPP ξ δ (fun x => H δ x ω) (leftVerts δ 1)
       (rightVerts δ 1) (rS 1) := by
@@ -76,10 +76,10 @@ theorem graphLFPP_le_of_good {h : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
   refine graphLFPP_le_good hδ hδ64 hξ hs hζ₁ (hHc δ hδ ω) (fun r c => H r c ω) N hN
     (fun k hk => ?_) (fun k hk => ?_) ?_ hmL hmR hwL hwR h18
   · have := hL k hk
-    simp only [boxBad, mem_setOf_eq, not_not] at this
+    simp only [boxBad, Set.mem_ofPred_eq, not_not] at this
     exact this
   · have := hR k hk
-    simp only [boxBad, mem_setOf_eq, not_not] at this
+    simp only [boxBad, Set.mem_ofPred_eq, not_not] at this
     exact this
   · have := mul_le_mul_of_nonneg_left hO hξ.le
     rw [← mul_assoc, mul_div_cancel₀ _ hξ.ne'] at this

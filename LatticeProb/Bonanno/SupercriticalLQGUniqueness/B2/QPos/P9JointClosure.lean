@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P9JointClosure at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P9JointClosure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.InputsJoint
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.VaryingJointTransfer
@@ -31,7 +31,7 @@ theorem dgff_upper_window_of_jointComparison
   obtain ⟨W, hW⟩ := LQGMetric.WhiteNoise.exists_isWhiteNoise
   let P := LQGDimension.ExistAsm.stdP
   obtain ⟨J, hJprob, hJD, hJP, hJevent⟩ := hjoint ξ P W hW
-  letI (n : ℕ) : IsProbabilityMeasure (J n) := hJprob n
+  let (n : ℕ) : IsProbabilityMeasure (J n) := hJprob n
   let Y : ℕ → _ → ℝ := fun n ω =>
     (crossLenIn (ξ : ℝ) (fun x => phiMN W P 0 n x ω)
       upperAnnulus upperAnnulusInner upperAnnulusOuter).toReal

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54C at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54C at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54B
 
 /-!
@@ -67,7 +67,7 @@ lemma l54_count {ι ξ δ : ℝ} (hδ : 0 < δ) (h1 : δ ^ (2 * ι) < 1 / 20)
   set X := 1 / 20 * y⁻¹ with hX
   have hXy : X * y = 1 / 20 := by rw [hX]; field_simp
   have hX1 : 1 < X := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     nlinarith
   have hnX : X ≤ n := hn ▸ Nat.le_ceil X
   have hnX' : (n : ℝ) < X + 1 := hn ▸ Nat.ceil_lt_add_one (by linarith)

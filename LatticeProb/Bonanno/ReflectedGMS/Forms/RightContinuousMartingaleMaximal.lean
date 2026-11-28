@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.RightContinuousMartingaleMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.RightContinuousMartingaleMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CountableMartingaleMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicDensity
 import Mathlib.Topology.Order.Cadlag
@@ -44,7 +44,7 @@ theorem martingale_sq_rightContinuous_maximal_ineq
     exact ⟨n, hεr⟩
   rcases eq_or_lt_of_le ht with hteq | ht
   · exact ⟨T, mem_insert T _, by simpa only [hteq] using hε.le⟩
-  · letI := globalDyadicSupport_nhdsWithin_Ioi_neBot t
+  · let := globalDyadicSupport_nhdsWithin_Ioi_neBot t
     have hlim : Tendsto (fun r ↦ (M r ω) ^ 2)
         (𝓝[globalDyadicSupport ∩ Ioi t] t) (𝓝 ((M t ω) ^ 2)) :=
       ((hω t).mono inter_subset_right).pow 2

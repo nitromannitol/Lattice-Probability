@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32UW8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3P32UW8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32UW7
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32G4
 
@@ -235,7 +235,7 @@ theorem start_bound_explicitSW (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ)
       have : 0 ≤ 4 * t ^ 2 * Real.exp E := by positivity
       nlinarith
     · have e : Bad b = ∅ := by
-        ext ω; simp only [hBad, mem_setOf_eq, mem_empty_iff_false, iff_false]
+        ext ω; simp only [hBad, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
         rintro ⟨h1, h2, -⟩; exact h ⟨h1, h2⟩
       rw [e, measure_empty]; exact bot_le
   have hQ0 : 0 ≤ Q := by rw [hQ]; positivity

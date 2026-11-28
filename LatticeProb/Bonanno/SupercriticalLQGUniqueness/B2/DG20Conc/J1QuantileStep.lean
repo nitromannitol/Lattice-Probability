@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1QuantileStep at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1QuantileStep at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Step2
@@ -48,7 +48,7 @@ theorem j1_quantile_sandwich_of_induction
     LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p) ≤
       B * lambdaN ξ W P m := by
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hlow := laneA2_lambdaN_le_B_ellN P hW ξ hp hpHalf hH
   have hpq0 : 0 < ENNReal.ofReal p := ENNReal.ofReal_pos.mpr hp
   have hpq : ENNReal.ofReal p ≤ (2⁻¹ : ℝ≥0∞) := by

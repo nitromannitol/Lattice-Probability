@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCone.AreaBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.LQGCone.AreaBridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.ConeDefs
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea6E
@@ -40,12 +40,12 @@ theorem motConeRadial_eq_conePath (γ α : ℝ) (b b' : ℝ≥0 → ℝ) (t : �
     motConeRadial γ α b b' t =
       MatedCRTHarmonic.MoTPort.conePath α (lqgQ γ) b b' t := by
   by_cases ht : 0 ≤ t
-  · rw [motConeRadial, coneRadial, if_pos ht,
+  · rw [motConeRadial, coneRadial, ite_eq_left ht,
       MatedCRTHarmonic.MoTPort.Cone.conePath_of_nonneg α (lqgQ γ) b b' ht]
     simp [lqgQ]
     ring
   · have ht' : t < 0 := lt_of_not_ge ht
-    rw [motConeRadial, coneRadial, if_neg ht,
+    rw [motConeRadial, coneRadial, ite_eq_right ht,
       MatedCRTHarmonic.MoTPort.Cone.conePath_of_neg α (lqgQ γ) b b' ht']
     have htail : MatedCRTHarmonic.MoTPort.coneTail α (lqgQ γ) b' =
         fun u => b' u.toNNReal + (lqgQ γ - α) * u := by
@@ -154,7 +154,7 @@ theorem ae_hasCircleAvgs_coneField {Ω : Type} [MeasurableSpace Ω] {P : Measure
         LQGMetric.CircleAvg.mollAvg (MatedCRTHarmonic.MoTPort.ofFunC g)
           n z (QuantumZipper.radius k) := by
     intro n
-    simp only [LQGMetric.CircleAvg.mollAvg_eq, ContinuousLinearMap.add_apply]
+    simp only [LQGMetric.CircleAvg.mollAvg_eq, add_apply]
   have hsum := ha.add hlimG
   refine ⟨a + Real.circleAverage g z (QuantumZipper.radius k), ?_⟩
   exact hsum.congr (fun n => (hsplit n).symm)
@@ -312,7 +312,7 @@ theorem lqgArea_eq_qAreaC (γ : ℝ) (h : LQGMetric.DistC) :
       exact ⟨μ, (vagueLimitC_iff_vagueLimitOn_univ).1 hμ⟩
     have hleft : IsVagueLimitC (lqgAreaApprox γ h) (lqgArea γ h) := by
       unfold lqgArea
-      rw [dif_pos hx]
+      rw [dite_eq_left hx]
       exact Classical.choose_spec hx
     have hright : QuantumZipper.IsVagueLimitOn Set.univ (areaApproxC γ h) (qAreaC γ h) :=
       ConeArea.isVagueLimitOn_qAreaC hy
@@ -323,7 +323,7 @@ theorem lqgArea_eq_qAreaC (γ : ℝ) (h : LQGMetric.DistC) :
       apply hx
       rcases hy with ⟨μ, hμ⟩
       exact ⟨μ, (vagueLimitC_iff_vagueLimitOn_univ).2 hμ⟩
-    simp [lqgArea, dif_neg hx, qAreaC, dif_neg hy]
+    simp [lqgArea, dite_eq_right hx, qAreaC, dite_eq_right hy]
 
 /-- The area defined by the `CellScaling` dyadic approximations is locally finite, including its junk-zero
 case. -/

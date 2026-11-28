@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12X6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X5
 
 /-!
@@ -56,18 +56,18 @@ lemma q1d {j h : ℕ} {x : ℤ} (hh : 1 ≤ h) (hx1 : -(2 * (h : ℤ) - 2) ≤ x
         by_contra h0; push Not at h0
         have : a = 0 := by omega
         subst this; push_cast at hJ; omega
-      simp only [hf, decide_true, if_true, show ¬ (0 = 1) from by omega, if_false]
+      simp only [hf, decide_true, ite_true, show ¬ (0 = 1) from by omega, ite_false]
       rw [Nat.cast_sub ha]; push_cast
       constructor <;> nlinarith
-    · simp only [hf, decide_false, Bool.false_eq_true, if_false]
+    · simp only [hf, decide_false, Bool.false_eq_true, ite_false]
       push_cast
       constructor <;> nlinarith
-  · simp only [farB, qIdx, e1, e2, if_true]
+  · simp only [farB, qIdx, e1, e2, ite_true]
     by_cases hf : (h : ℤ) ≤ x
-    · simp only [hf, decide_true, if_true]
+    · simp only [hf, decide_true, ite_true]
       push_cast
       constructor <;> nlinarith
-    · simp only [hf, decide_false, Bool.false_eq_true, if_false]
+    · simp only [hf, decide_false, Bool.false_eq_true, ite_false]
       push_cast
       constructor <;> nlinarith
 

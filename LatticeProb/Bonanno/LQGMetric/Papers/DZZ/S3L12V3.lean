@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12V3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12V3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12V2
 
 /-!
@@ -87,7 +87,7 @@ theorem dzz_lemma316_cross (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (h�
     have h2 : ((⌊x⌋₊ + 1 : ℕ) : ℝ) ≤ ((2 ^ (k + 1) : ℕ) : ℝ) := by exact_mod_cast h1
     push_cast at h2; linarith [Nat.lt_floor_add_one x]
   have hk5 : 5 ≤ k := by
-    by_contra hk; push_neg at hk
+    by_contra hk; push Not at hk
     have : (2 : ℝ) ^ (k + 1) ≤ 2 ^ 5 := pow_le_pow_right₀ (by norm_num) (by omega)
     norm_num at this; linarith
   set h := 2 ^ (k - 1) with hhdef
@@ -123,7 +123,7 @@ theorem dzz_lemma316_cross (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (h�
   have h2N : (2 : ℝ) ^ N = Real.exp τ := two_pow_eq_exp N
   -- `2k ≤ N`
   have hkN : 2 * k ≤ N := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     have h1 : (2 : ℝ) ^ (N + 1) ≤ 2 ^ (2 * k) := pow_le_pow_right₀ (by norm_num) (by omega)
     have h2 : (2 : ℝ) ^ (2 * k) ≤ x ^ 2 := by
       rw [pow_mul']; exact pow_le_pow_left₀ (by positivity) hkx 2

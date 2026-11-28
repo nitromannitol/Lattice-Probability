@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.CircleAvgFieldSupport at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.CircleAvgFieldSupport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.ProductRooting
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.CircleAvgLawExtensionality
@@ -68,7 +68,7 @@ theorem ae_tendsto_mollAvg_add_logRootingShift_prod
     (hν : ∀ᵐ z ∂ν, z ∈ ball (0 : ℂ) 1) :
     ∀ᵐ p ∂(P.prod ν), ∃ a,
       Tendsto (fun n => mollAvg (h p.1 + logRootingShift γ p.2) n 0 1) atTop (𝓝 a) := by
-  haveI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hfield : ∀ᵐ p ∂(P.prod ν),
       ∃ a, Tendsto (fun n => mollAvg (h p.1) n 0 1) atTop (𝓝 a) :=
     Measure.quasiMeasurePreserving_fst.ae (CircleAvg.ae_tendsto_mollAvg hh.1 0 one_pos)
@@ -94,7 +94,7 @@ theorem ae_circleAvgFieldSupport_normalizedRootingMap_prod
           (-circleAvg (h p.1 + logRootingShift γ p.2) 1 0)) := by
   let raw : Ω × ℂ → DistC := fun p => h p.1 + logRootingShift γ p.2
   have hconv := ae_tendsto_mollAvg_add_logRootingShift_prod hh γ hν
-  haveI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   let pred : Ω → ℂ → Prop := fun ω z => circleAvg (h ω + logRootingShift γ z) 1 0 = 0
   have hpred : MeasurableSet {p : Ω × ℂ | pred p.1 p.2} := by
     apply measurableSet_eq_fun

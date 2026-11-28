@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GatedResidualWeakMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GatedResidualWeakMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyWeakMaximal
@@ -629,7 +629,7 @@ theorem markedResidualWeakMaximal_of_twoGridSpace
   · have hempty : {p : MarkedEnvironment | (∞ : ℝ≥0∞) < markedResidualMaximal ms m p}
         = (∅ : Set MarkedEnvironment) := by
       ext p
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
       exact le_top
     rw [hempty, measure_empty]
     exact zero_le
@@ -806,7 +806,7 @@ theorem copyDifferenceWeakMaximal_of_twoGridSpace
       = {p : CoupledSpace |
           ENNReal.ofReal t < densityMaximal (copyDifferenceDensity ms) p} := by
     ext p
-    rw [Set.mem_setOf_eq, Set.mem_setOf_eq, lt_densityMaximal_iff (copyDifferenceDensity ms) ht p]
+    rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, lt_densityMaximal_iff (copyDifferenceDensity ms) ht p]
   have hTmeas : MeasurableSet {p : CoupledSpace | ∃ r : ℝ, 0 < r ∧ ENNReal.ofReal (t * r ^ 2)
         < ∫⁻ z in Metric.closedBall (0 : Plane) r, copyDifferenceDensity ms p z ∂volume} := by
     rw [hset]

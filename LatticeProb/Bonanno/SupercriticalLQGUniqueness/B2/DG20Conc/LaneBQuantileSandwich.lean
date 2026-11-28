@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBQuantileSandwich at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBQuantileSandwich at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Window
 
  
@@ -29,7 +29,7 @@ theorem laneB_quantile_sandwich
       Real.exp (K * Real.sqrt m) * lambdaN ξ W P m ∧
     LambdaN ξ W P m (ENNReal.ofReal p) ≤
       Real.exp (K * Real.sqrt m) := by
-  letI := hW.isProbabilityMeasure
+  let := hW.isProbabilityMeasure
   dsimp
   let q : ℝ≥0∞ := ENNReal.ofReal p
   have hq0 : 0 < q := ENNReal.ofReal_pos.mpr hp0

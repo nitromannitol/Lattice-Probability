@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48ConeDisk at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48ConeDisk at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48LocalTransfer
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgLaw
@@ -86,7 +86,7 @@ theorem prop48_exists_zeroCone_disk_wholePlaneGFF
         (coneField (X₀ ω) (coneRadial γ 0
           (fun t => B₀ t ω) (fun t => B₀' t ω))) =
           restrictTo (ballO 0 1) (Xt ω) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   have hQ : CellScaling.lqgQ γ = QuantumZipper.Qc γ := rfl
   have hA₀ : MoTPort.IsConeProcess 0 (QuantumZipper.Qc γ)
       (fun t ω => LQGCone.motConeRadial γ 0

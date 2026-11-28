@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EGeo at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20EGeo at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EPw
 
 /-!
@@ -74,7 +74,7 @@ lemma outBox_far {K : ℕ} {b : ℤ × ℤ} {s : ℝ} {m : ℕ} (hm : 2 * s * 2 
   have him := Complex.abs_im_le_norm (x - y)
   rw [Complex.sub_re] at hre
   rw [Complex.sub_im] at him
-  simp only [outBox, mem_union, mem_setOf_eq] at hx
+  simp only [outBox, mem_union, Set.mem_ofPred_eq] at hx
   push_cast at hx
   rcases hx with ((h | h) | h) | h
   · have := neg_abs_le (x.im - y.im); nlinarith

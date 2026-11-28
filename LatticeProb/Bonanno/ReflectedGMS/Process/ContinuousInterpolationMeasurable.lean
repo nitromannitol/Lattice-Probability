@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ContinuousInterpolationMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ContinuousInterpolationMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ContinuousInterpolation
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 
@@ -194,7 +194,7 @@ theorem tendsto_approx {F : IndexedCells V} {z : V → Plane} {X : ℝ≥0 → O
       have hle : dyadic n (exitIndex X n r) ≤ dyadic n k := dyadic_mono n (Nat.sInf_le hkS)
       have htle : t ≤ dyadic n (exitIndex X n r) := by
         by_contra hlt'
-        push_neg at hlt'
+        push Not at hlt'
         apply hmemS.2
         exact (hI.2.1 _ ⟨hmem.1.trans hmemS.1.le, hlt'⟩).trans hXr.symm
       refine ⟨htle, hle.trans_lt (hk2.trans_le (min_le_right _ _)), ?_⟩
@@ -212,7 +212,7 @@ theorem tendsto_approx {F : IndexedCells V} {z : V → Plane} {X : ℝ≥0 → O
       rw [entryTerm]
       split_ifs with hk
       · by_contra hlt
-        push_neg at hlt
+        push Not at hlt
         exact hk.2 (by rw [hXr]; exact hI.2.1 _ ⟨hlt.le, hk.1.trans_lt hmem.2⟩)
       · exact zero_le
     have hentry_lower : ∀ a < s, ∀ᶠ n in atTop, a < entryTime X n r := by
@@ -238,7 +238,7 @@ theorem tendsto_approx {F : IndexedCells V} {z : V → Plane} {X : ℝ≥0 → O
           rw [hXr]
           exact hε'X _ ⟨hk1, hk2.trans_le (min_le_left _ _)⟩
         have h1 : dyadic n k ≤ entryTime X n r := by
-          calc dyadic n k = entryTerm X n r k := by rw [entryTerm, if_pos hcond]
+          calc dyadic n k = entryTerm X n r k := by rw [entryTerm, ite_eq_left hcond]
             _ ≤ entryTime X n r := le_ciSup (bddAbove_entryTerm X n r) k
         exact hp.1.trans (hk1.trans_le h1)
     have hE : Tendsto (fun n => entryTime X n r) atTop (𝓝 s) :=
@@ -278,7 +278,7 @@ theorem measurableSet_eq_option [Countable V] {f g : Ω → Option V} (hf : Meas
     (hg : Measurable g) : MeasurableSet {ω | f ω = g ω} := by
   have hset : {ω | f ω = g ω} = ⋃ o : Option V, f ⁻¹' {o} ∩ g ⁻¹' {o} := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
+    simp only [Set.mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
     exact ⟨fun h => ⟨f ω, rfl, h.symm⟩, fun ⟨o, h1, h2⟩ => h1.trans h2.symm⟩
   rw [hset]
   exact MeasurableSet.iUnion fun o =>
@@ -292,7 +292,7 @@ theorem measurable_sInf_nat {p : ℕ → Set Ω} (hp : ∀ k, MeasurableSet (p k
       (p m ∩ ⋂ k : Fin m, (p k)ᶜ) ∪ ({_ω | m = 0} ∩ ⋂ k, (p k)ᶜ) := by
     ext ω
     simp only [mem_preimage, mem_singleton_iff, mem_union, mem_inter_iff, mem_iInter,
-      mem_compl_iff, mem_setOf_eq]
+      mem_compl_iff, Set.mem_ofPred_eq]
     constructor
     · intro h
       by_cases hne : {k | ω ∈ p k}.Nonempty
@@ -314,7 +314,7 @@ theorem measurable_sInf_nat {p : ℕ → Set Ω} (hp : ∀ k, MeasurableSet (p k
     · rintro (⟨hm, hlt⟩ | ⟨h0, hnone⟩)
       · refine le_antisymm (Nat.sInf_le hm) ?_
         by_contra hlt'
-        push_neg at hlt'
+        push Not at hlt'
         have hmem : sInf {k | ω ∈ p k} ∈ {k | ω ∈ p k} := Nat.sInf_mem ⟨m, hm⟩
         exact hlt ⟨_, hlt'⟩ hmem
       · have hS : {k | ω ∈ p k} = ∅ := Set.eq_empty_of_forall_notMem fun k hk => hnone k hk
@@ -331,7 +331,7 @@ theorem measurable_exitIndex (n : ℕ) (r : ℝ≥0) :
   have h := measurable_sInf_nat (p := fun k => {ω | r < dyadic n k ∧ X (dyadic n k) ω ≠ X r ω})
     fun k => by
       show MeasurableSet {ω | r < dyadic n k ∧ X (dyadic n k) ω ≠ X r ω}
-      rw [Set.setOf_and]
+      rw [Set.ofPred_and]
       exact (MeasurableSet.const _).inter (measurableSet_eq_option (hX _) (hX r)).compl
   exact h
 
@@ -340,7 +340,7 @@ theorem measurable_entryTime (n : ℕ) (r : ℝ≥0) :
   show Measurable fun ω => ⨆ k, entryTerm (fun t => X t ω) n r k
   refine Measurable.iSup fun k => ?_
   have hset : MeasurableSet {ω | dyadic n k ≤ r ∧ X (dyadic n k) ω ≠ X r ω} := by
-    rw [Set.setOf_and]
+    rw [Set.ofPred_and]
     exact (MeasurableSet.const _).inter (measurableSet_eq_option (hX _) (hX r)).compl
   simp only [entryTerm]
   exact Measurable.ite hset measurable_const measurable_const
@@ -410,9 +410,9 @@ theorem exists_measurable_interpolation {Ω : Type*} [MeasurableSpace Ω] (P : M
   have hJ : ∀ ω, Continuous (J ω) := by
     intro ω
     by_cases hω : ω ∈ G
-    · simp only [J, if_pos hω]
+    · simp only [J, ite_eq_left hω]
       exact (hGsub ω hω).continuous_interpolation hF hL hz
-    · simp only [J, if_neg hω]
+    · simp only [J, ite_eq_right hω]
       exact continuous_const
   refine ⟨fun ω => ⟨J ω, hJ ω⟩, fun r => ?_, ?_⟩
   · show Measurable fun ω => J ω r
@@ -421,20 +421,20 @@ theorem exists_measurable_interpolation {Ω : Type*} [MeasurableSpace Ω] (P : M
         else 0 := by
       funext ω
       by_cases hω : ω ∈ G
-      · simp only [J, if_pos hω]
-      · simp only [J, if_neg hω, Pi.zero_apply]
+      · simp only [J, ite_eq_left hω]
+      · simp only [J, ite_eq_right hω, Pi.zero_apply]
     rw [hJr]
     refine measurable_of_tendsto_metrizable
       (f := fun n ω => if ω ∈ G then approx z (fun t => X t ω) n r else 0)
       (fun n => Measurable.ite hGm (measurable_approx X hX z n r) measurable_const) ?_
     refine tendsto_pi_nhds.2 fun ω => ?_
     by_cases hω : ω ∈ G
-    · simp only [if_pos hω]
+    · simp only [ite_eq_left hω]
       exact tendsto_approx (hGsub ω hω) r
-    · simp only [if_neg hω]
+    · simp only [ite_eq_right hω]
       exact tendsto_const_nhds
   · filter_upwards [hGae] with ω hω
     show J ω = _
-    simp only [J, if_pos hω]
+    simp only [J, ite_eq_left hω]
 
 end ReflectedGMS.ContinuousInterpolation

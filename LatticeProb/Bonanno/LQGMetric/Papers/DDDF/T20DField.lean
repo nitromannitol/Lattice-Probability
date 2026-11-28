@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20DField at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20DField at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DGeom
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20CGather
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiProp5
@@ -74,7 +74,7 @@ theorem ae_XAB_shift_ne_top (hW : IsWhiteNoise P W) (Q : PsiParams) (c₁ : ℂ)
     refine le_antisymm (ge_of_tendsto hT ?_) bot_le
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
     refine le_trans (measure_mono fun ω hω => ?_) (htail x hx)
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     rw [hω]; exact le_top
   have hae : ∀ᵐ ω ∂P, XAB (fun n y => phiMN W' P 0 n y ω) (fun n y => psiMN Q W' P 0 n y ω) a b
       ≠ ⊤ := by

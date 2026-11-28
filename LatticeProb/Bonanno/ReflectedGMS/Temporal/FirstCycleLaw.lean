@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FirstCycleLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FirstCycleLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleSpliceKernel
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationKernelMeasurability
 
@@ -196,7 +196,7 @@ theorem firstCycle_of_good {v : ℕ} {x : RegLL} (h0 : x.1 0 = some v) (hr : fwd
     (firstCycle v x).1 = (glue x.1 (retLen x.1) cem, retLen x.1) := by
   show firstCycleRaw v x = _
   unfold firstCycleRaw
-  rw [if_pos ⟨h0, hr⟩]
+  rw [ite_eq_left ⟨h0, hr⟩]
 
 theorem measurableSet_goodStart (v : ℕ) :
     MeasurableSet {x : RegLL | x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤} := by
@@ -227,8 +227,8 @@ theorem measurable_firstCycleRaw (v : ℕ) : Measurable (firstCycleRaw v) := by
     funext x
     unfold firstCycleRaw
     by_cases hx : x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤
-    · rw [if_pos hx, if_pos (show x ∈ {x : RegLL | x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤} from hx)]
-    · rw [if_neg hx, if_neg (show x ∉ {x : RegLL | x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤} from hx)]
+    · rw [ite_eq_left hx, ite_eq_left (show x ∈ {x : RegLL | x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤} from hx)]
+    · rw [ite_eq_right hx, ite_eq_right (show x ∉ {x : RegLL | x.1 0 = some v ∧ fwdReturn x.1 ≠ ⊤} from hx)]
   rw [heq]
   exact h
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedRectangleHarmonicity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedRectangleHarmonicity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.BoundaryAnchoring
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexTest
@@ -133,7 +133,7 @@ theorem vectorPairing_single (f : W → Plane) (g : W → ℝ) (i : Fin 2) :
     · have hz : (fun z => (EuclideanSpace.single i (g z) : Plane) j) = fun _ => (0 : ℝ) := by
         funext z
         simp [hj]
-      rw [hz, dirichletForm_zero_right, if_neg hj]
+      rw [hz, dirichletForm_zero_right, ite_eq_right hj]
   have hdef : vectorPairing H f (fun z => (EuclideanSpace.single i (g z) : Plane))
       = ∑ j : Fin 2, H.dirichletForm (fun z => f z j)
         (fun z => (EuclideanSpace.single i (g z) : Plane) j) := rfl

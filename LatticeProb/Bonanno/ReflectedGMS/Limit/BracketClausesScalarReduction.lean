@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.BracketClausesScalarReduction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.BracketClausesScalarReduction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketRegularity
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssemblyFourInputs
 import LatticeProb.Bonanno.ReflectedGMS.Limit.PlaneCoordinateMartingale
@@ -137,7 +137,7 @@ theorem isProbabilityMeasure_areaSampleLaw :
 /-- The completed canonical law is finite. -/
 theorem isFiniteMeasure_areaSampleLaw_completion :
     IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion := by
-  haveI := isProbabilityMeasure_areaSampleLaw e D hG start
+  have := isProbabilityMeasure_areaSampleLaw e D hG start
   exact ⟨(Measure.completion_apply (areaSampleLaw (decode e) D hG start) Set.univ).trans_lt
     (measure_lt_top _ Set.univ)⟩
 
@@ -229,7 +229,7 @@ theorem isLocallySquareIntegrableMartingale_of_coordinates
     IsLocallySquareIntegrableMartingale
       (areaSampleLaw (decode e) D hG start).completion
       (areaFiltration e D (areaSampleLaw (decode e) D hG start)) M := by
-  haveI := isFiniteMeasure_areaSampleLaw_completion e D hG start
+  have := isFiniteMeasure_areaSampleLaw_completion e D hG start
   exact isLocallySquareIntegrableMartingale_euclidean_of_coords hmart
     (measurableSet_areaFiltration_of_null e D hG start)
     (ae_isRightContinuous_of_pathwiseClockClauses e D hG Φ start Xexp Xexact M hpcc)
@@ -277,7 +277,7 @@ theorem isLocalMartingale_compensatedProduct_of_diagonal
       (fun t ω => M t ω i * M t ω j -
         ordinaryEdgeBracket (decode e) (Φ.at e)
           (exponentialAreaPath (decode e) D) i j t ω) := by
-  haveI := isFiniteMeasure_areaSampleLaw_completion e D hG start
+  have := isFiniteMeasure_areaSampleLaw_completion e D hG start
   have hnull := measurableSet_areaFiltration_of_null e D hG start
   have hcont := ae_continuous_adaptedJumpOccupation_of_canonicalOccupationLocallyFinite
     e D hG Φ start hdat hocc

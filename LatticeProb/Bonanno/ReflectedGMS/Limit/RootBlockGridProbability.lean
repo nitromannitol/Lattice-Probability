@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.RootBlockGridProbability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.RootBlockGridProbability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GridBlockTransfer
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.ActualDyadicTemporalBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.UniformGridDilationInvariance
@@ -179,7 +179,7 @@ theorem measurableSet_gridBlockEvent_rootTimeBlock (δ T : ℝ) :
       have hrw : {D : Grid | Set.Ioc (0 : ℝ) T ⊆ rootTimeBlock D k}
           = {D : Grid | T < D.origin k 0 + side D k} := by
         ext D
-        rw [Set.mem_setOf_eq, Set.mem_setOf_eq, rootTimeBlock_eq]
+        rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, rootTimeBlock_eq]
         constructor
         · intro hsub
           exact (Set.mem_Ico.1 (hsub (Set.mem_Ioc.2 ⟨hT, le_rfl⟩))).2
@@ -193,7 +193,7 @@ theorem measurableSet_gridBlockEvent_rootTimeBlock (δ T : ℝ) :
   · have hrw : {D : Grid | volume (rootTimeBlock D k) ≤ ENNReal.ofReal ((1 + δ) * T)}
         = {D : Grid | ENNReal.ofReal (side D k) ≤ ENNReal.ofReal ((1 + δ) * T)} := by
       ext D
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq, volume_rootTimeBlock]
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, volume_rootTimeBlock]
     rw [hrw]
     exact measurableSet_le
       (ReflectedGMS.MeasurableEndpointTransport.measurable_gridSide k).ennreal_ofReal

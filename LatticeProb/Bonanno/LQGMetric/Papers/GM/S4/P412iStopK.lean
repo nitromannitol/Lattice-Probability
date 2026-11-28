@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412iStopK at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412iStopK at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iPiece2
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L47MeasF
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L47MeasA
@@ -103,7 +103,7 @@ theorem p412i_stopH_piece (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ < 2)
         (D (h ω)) (tauD (D (h ω)) 𝕫 (ℓ * 𝕣)) (confSigma ξ cc D P h p 𝕫 𝕣 δ
           (tauD (D (h ω)) 𝕫 (ℓ * 𝕣) * (1 + (k : ℝ) * ε ^ β + ε ^ (2 * β))) ω)} := by
     ext ω
-    simp only [mem_inter_iff, mem_setOf_eq, gm_s4T_eq, gm_s4S_eq]
+    simp only [mem_inter_iff, Set.mem_ofPred_eq, gm_s4T_eq, gm_s4S_eq]
     exact and_comm
   have hfe : ∀ (d₁ d₂ : ContMetric) (τ : ℝ) (x : ℝ≥0∞),
       (∀ u ≤ τ * cT, filledBall d₂ 𝕫 u = filledBall d₁ 𝕫 u) → x < ENNReal.ofReal (τ * cT) →
@@ -178,7 +178,7 @@ theorem p412i_stopGt_s4 [P.IsComplete] (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 
       confSigma ξ cc D P h p 𝕫 𝕣 δ (s4T D h 𝕫 ℓ 𝕣 ε β k ω) ω} =
       {ω | confSigma ξ cc D P h p 𝕫 𝕣 δ (s4T D h 𝕫 ℓ 𝕣 ε β k ω) ω ≤
         ENNReal.ofReal (s4S D h 𝕫 ℓ 𝕣 ε β (k + 1) ω)}ᶜ := by
-    ext ω; simp only [mem_setOf_eq, mem_compl_iff, not_le]
+    ext ω; simp only [Set.mem_ofPred_eq, mem_compl_iff, not_le]
   rw [e1]
   exact hC.compl
 
@@ -212,7 +212,7 @@ theorem p412i_Ak_aeSigma [P.IsComplete] (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2
       {ω | ENNReal.ofReal (s4S D h 𝕫 ℓ 𝕣 ε β (k + 1) ω) <
         confSigma ξ cc D P h p 𝕫 𝕣 δ (s4T D h 𝕫 ℓ 𝕣 ε β k ω) ω} := by
     ext ω
-    simp only [mem_union, mem_inter_iff, mem_setOf_eq]
+    simp only [mem_union, mem_inter_iff, Set.mem_ofPred_eq]
     rcases le_or_gt (confSigma ξ cc D P h p 𝕫 𝕣 δ (s4T D h 𝕫 ℓ 𝕣 ε β k ω) ω)
       (ENNReal.ofReal (s4S D h 𝕫 ℓ 𝕣 ε β (k + 1) ω)) with hc | hc
     · exact ⟨fun h' => h'.elim (fun h'' => Or.inl ⟨h'', hc⟩) Or.inr,

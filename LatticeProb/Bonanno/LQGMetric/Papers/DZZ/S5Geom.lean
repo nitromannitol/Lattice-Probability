@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Geom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5Geom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Exp
 
 /-!
@@ -27,7 +27,7 @@ namespace DZZ
 lemma sqBox_eq_reProdIm (c : ℂ) (l : ℝ) :
     sqBox c l = Icc (c.re - l / 2) (c.re + l / 2) ×ℂ Icc (c.im - l / 2) (c.im + l / 2) := by
   ext z
-  simp only [sqBox, mem_setOf_eq, Complex.mem_reProdIm, mem_Icc, abs_le]
+  simp only [sqBox, Set.mem_ofPred_eq, Complex.mem_reProdIm, mem_Icc, abs_le]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩; exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩; exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityScheffe at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityScheffe at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteDensityProductAE
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteProcessMixture
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.AreaExactMass
@@ -40,7 +40,7 @@ theorem lintegral_finiteCircleDensity_prod_eq_rootMass
   let X : Ω × ℂ → TestC0 → ℝ := fun p => pair0 (h p.1)
   let X' : Ω × ℂ → TestC0 → ℝ := fun p =>
     pair0 (h p.1) + finiteCircleCovShift γ n ε p.2
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hX : Measurable X := by
     exact (GFFLaw.measurable_pairProc hh.1.measurable).comp measurable_fst
   have hX' : Measurable X' := by
@@ -83,7 +83,7 @@ theorem lintegral_circleAvgDensity_prod_eq_rootMass
       (ε ^ (γ ^ 2 / 2) * Real.exp (γ * circleAvg (h p.1) ε p.2)) ∂(P.prod ν) = ν Set.univ := by
   let d : Ω × ℂ → ℝ≥0∞ := fun p => ENNReal.ofReal
     (ε ^ (γ ^ 2 / 2) * Real.exp (γ * circleAvg (h p.1) ε p.2))
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hd : Measurable d := by
     dsimp [d]
     have hp : Measurable fun p : Ω × ℂ =>
@@ -131,7 +131,7 @@ theorem tendsto_integral_abs_sub_finiteCircleDensity_prod
   let g : Ω × ℂ → ℝ := fun p =>
     ε ^ (γ ^ 2 / 2) * Real.exp (γ * circleAvg (h p.1) ε p.2)
   let dg : Ω × ℂ → ℝ≥0∞ := fun p => ENNReal.ofReal (g p)
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hd : ∀ n, Measurable (d n) := by
     intro n
     exact measurable_finiteCircleDensity hh γ n ε

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate5Meas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate5Meas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47kG
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.Geodesics
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -60,15 +60,15 @@ theorem gm_measurableSet_zkE_zkF [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONF
   let B : ℂ × ℝ → Set Ω := fun i => {ω | i ∈ zkF D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω}
   have eA : ∀ i : ℂ × ℝ, A i = h ⁻¹' R.E i.2 i.1 ∩ gmStabEv D h 𝕫 R.ℓ 𝕣 ε β k (R.lam 0)
       (R.lam 3) R.ν (p4Rads R 𝕣 ε) i.1 i.2 ∩ Hit i.1 i.2 := fun i => by
-    ext ω; simp only [A, Hit, zkE, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]; tauto
+    ext ω; simp only [A, Hit, zkE, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]; tauto
   have eB : ∀ i : ℂ × ℝ, B i = h ⁻¹' Ef i.2 i.1 𝕫 𝕨 ∩ gmStabEv D h 𝕫 R.ℓ 𝕣 ε β k (R.lam 0)
       (R.lam 3) R.ν (p4Rads R 𝕣 ε) i.1 i.2 ∩ Hit i.1 i.2 := fun i => by
-    ext ω; simp only [B, Hit, zkF, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]; tauto
+    ext ω; simp only [B, Hit, zkF, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]; tauto
   have hA0 : ∀ i : ℂ × ℝ, i.2 ∉ p4Rads R 𝕣 ε → A i = ∅ := fun i hi => by
-    ext ω; simp only [A, mem_setOf_eq, mem_empty_iff_false, iff_false]
+    ext ω; simp only [A, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, -, hr, -⟩, -⟩; exact hi hr
   have hB0 : ∀ i : ℂ × ℝ, i.2 ∉ p4Rads R 𝕣 ε → B i = ∅ := fun i hi => by
-    ext ω; simp only [B, mem_setOf_eq, mem_empty_iff_false, iff_false]
+    ext ω; simp only [B, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
     rintro ⟨⟨-, -, hr, -⟩, -⟩; exact hi hr
   have hAm : ∀ i, MeasurableSet (A i) := fun i => by
     by_cases hi : i.2 ∈ p4Rads R 𝕣 ε
@@ -86,7 +86,7 @@ theorem gm_measurableSet_zkE_zkF [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONF
   · have e : {ω | (zkE D sel h R 𝕫 𝕨 𝕣 ε β k ω).Nonempty} = ⋃ (ab : ℤ × ℤ) (n : ℕ),
         A (gmGridPt (R.lam 0 * ε ^ (1 + R.ν) * 𝕣 / 4) ab, R.rr 𝕣 ε n) := by
       ext ω
-      simp only [mem_setOf_eq, mem_iUnion]
+      simp only [Set.mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨p, hp⟩
         obtain ⟨⟨a, b, hab⟩, n, hn⟩ := gm_zkE_pairs D sel h R 𝕫 𝕨 𝕣 ε β k ω p hp
@@ -99,7 +99,7 @@ theorem gm_measurableSet_zkE_zkF [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONF
   · have e : {ω | (zkF D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω).Nonempty} = ⋃ (ab : ℤ × ℤ) (n : ℕ),
         B (gmGridPt (R.lam 0 * ε ^ (1 + R.ν) * 𝕣 / 4) ab, R.rr 𝕣 ε n) := by
       ext ω
-      simp only [mem_setOf_eq, mem_iUnion]
+      simp only [Set.mem_ofPred_eq, mem_iUnion]
       constructor
       · rintro ⟨p, hp⟩
         obtain ⟨⟨a, b, hab⟩, n, hn⟩ := gm_zkF_pairs D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω p hp
@@ -142,7 +142,7 @@ theorem gm_ae_len_bdd_geod (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ < 2)
       (show d.1 (𝕫, x) ≤ s from hx.le)
     have h1 := d.2.triangle u 𝕫 v
     have h2 := d.2.symm u 𝕫
-    simp only [mem_setOf_eq] at hu hv
+    simp only [Set.mem_ofPred_eq] at hu hv
     linarith
   · by_cases hy : 𝕫 = y
     · subst hy

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.C1_8Copy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.C1_8Copy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.C1_8Trans
 import LatticeProb.Bonanno.LQGMetric.Prob.CondCopies
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2H
@@ -47,13 +47,13 @@ def c18J (W : Set ℂ) (d : ContMetric) : ℂ → ℂ → ℝ≥0∞ := by
 lemma measurable_c18J {W : Set ℂ} (hW : IsOpen W) : Measurable (c18J W) := by
   have hF := (measurable_internal hW).choose_spec.1
   unfold c18J
-  simp only [dif_pos hW]
+  simp only [dite_eq_left hW]
   exact measurable_pi_iff.2 fun u => measurable_pi_iff.2 fun v =>
     hF.comp (measurable_id.prodMk measurable_const)
 
 lemma c18J_eq {W : Set ℂ} (hW : IsOpen W) {d : ContMetric} (hd : d.IsLength) :
     c18J W d = d.internal W := by
-  simp only [c18J, dif_pos hW]
+  simp only [c18J, dite_eq_left hW]
   funext u v
   exact ((measurable_internal hW).choose_spec.2 d hd u v).symm
 

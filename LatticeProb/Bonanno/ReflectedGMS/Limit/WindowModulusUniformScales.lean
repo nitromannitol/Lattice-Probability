@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.WindowModulusUniformScales at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.WindowModulusUniformScales at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DiffusiveModulusTranslation
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -76,7 +76,7 @@ theorem exists_scale_lag_of_sequential {p : ℝ≥0 → ℝ → ℝ≥0∞} {η 
     ∃ a : ℝ, 0 < a ∧ ∃ d : ℝ, 0 < d ∧
       ∀ ε : ℝ≥0, 0 < ε → (ε : ℝ) ≤ a → p ε d ≤ η := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hpick : ∀ k : ℕ, ∃ ε : ℝ≥0, 0 < ε ∧ (ε : ℝ) ≤ 1 / ((k : ℝ) + 1) ∧
       η < p ε (1 / ((k : ℝ) + 1)) := fun k =>
     hcon (1 / ((k : ℝ) + 1)) (by positivity) (1 / ((k : ℝ) + 1)) (by positivity)

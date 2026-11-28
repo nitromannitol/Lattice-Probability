@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCAroundMeas at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCAroundMeas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLFPPMetricMeas
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCAroundWitness
@@ -109,7 +109,7 @@ theorem laneC_aemeasurable_psi_aroundDist
         (LaneCInputs.sourceAround K m b)
         (LaneCInputs.sourceInner K m b)
         (LaneCInputs.sourceOuter K m b)) P := by
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let Y : ℂ → Ω → ℝ := psiMN Qψ W P 0 n
   have hYc : ∀ ω, Continuous fun z => Y z ω :=
     (isPsiVersion_psiMN hW (Nat.zero_le n)).cont

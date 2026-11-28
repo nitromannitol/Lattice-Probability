@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta9B at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3Eta9B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta9A
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L4FineHP
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2BridgeLemmas
@@ -87,7 +87,7 @@ theorem highProb_tildeEtaEvent {Ω : Type u} [MeasurableSpace Ω] {P : Measure �
   have hsub : (tildeEtaEvent hW δ)ᶜ ⊆
       {ω | ∃ v ∈ ferniqueBox 0 1, ∃ j : ℕ, Real.sqrt (Real.log δ⁻¹) ≤ |Z j v ω|} := by
     intro ω hω
-    simp only [tildeEtaEvent, mem_compl_iff, mem_setOf_eq, not_forall, not_lt] at hω
+    simp only [tildeEtaEvent, mem_compl_iff, Set.mem_ofPred_eq, not_forall, not_lt] at hω
     obtain ⟨v, hv, j, hj⟩ := hω
     exact ⟨v, mem_ferniqueBox_of_dzzV hv, j, hj⟩
   have hb := hC hW Z hZc hZae (Real.sqrt (Real.log δ⁻¹)) (Real.sqrt_nonneg _)

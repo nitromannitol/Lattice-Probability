@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5WallSim5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5WallSim5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5WallSim4
 
 /-!
@@ -55,7 +55,7 @@ def wsimPull (α : ℝ) (a b : ℂ) (A : ℝ → Set ℂ) (p : ℂ) (r : ℝ) : 
 
 lemma wsimPull_phi {α : ℝ} (hα : 0 < α) (a b : ℂ) (A : ℝ → Set ℂ) (p : ℂ) {δ : ℝ}
     (hδ : δ ∈ Ioo (0 : ℝ) 1) : wsimPull α a b A p (wsimPhi α δ) = simMap a b ⁻¹' A δ := by
-  rw [wsimPull, if_pos (mem_image_of_mem _ hδ),
+  rw [wsimPull, ite_eq_left (mem_image_of_mem _ hδ),
     (wsimPhi_strictMonoOn hα).injOn.leftInvOn_invFunOn hδ]
 
 lemma wsimPhi_le {α δ : ℝ} (hα : 0 < α) (hδ : δ ∈ Ioo (0 : ℝ) 1) : wsimPhi α δ ≤ δ / α := by
@@ -113,7 +113,7 @@ theorem wsimPull_admAtIn {a b : ℂ} (ha : a ≠ 0) (ha1 : ‖a‖ ≤ 1) {ξ : 
       ((hAB.subset_left δ hδ).trans (dzzVXi_sub_dzzV ξ))
       ((hAB.subset_right δ hδ).trans (dzzVXi_sub_dzzV ξ)) (hAB.adm_left δ hδ)
       (hAB.adm_right δ hδ) (hAB.dist_ge δ hδ)
-  · rw [wsimPull, wsimPull, if_neg hm, if_neg hm]
+  · rw [wsimPull, wsimPull, ite_eq_right hm, ite_eq_right hm]
     obtain ⟨h1, h2⟩ := wsimP_mem_kXi hξ1
     refine ⟨⟨?_, ?_, Or.inl ⟨_, rfl⟩, Or.inl ⟨_, rfl⟩, ?_⟩, ?_, ?_⟩
     · exact singleton_subset_iff.2 (wsim_kXi_subset_dzzVXi hξ (by linarith) h1)

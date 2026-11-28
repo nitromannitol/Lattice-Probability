@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ActualThresholdArrayRescale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ActualThresholdArrayRescale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalThresholdArrayWiring
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ActualThresholdArrayShift
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalMartingaleCombination
@@ -144,7 +144,7 @@ theorem stoppedProcess_indicator_timeScaleTop {E : Type*} [Zero E] (N : ℝ≥0 
     stoppedProcess (fun u => {ω | ⊥ < timeScaleTop c (τ ω)}.indicator (fun ω => N (c * u) ω))
         (fun ω => timeScaleTop c (τ ω)) u ω =
       stoppedProcess (fun s => {ω | ⊥ < τ ω}.indicator (N s)) τ (c * u) ω := by
-  simp only [stoppedProcess, Set.indicator, Set.mem_setOf_eq, bot_lt_timeScaleTop_iff hc]
+  simp only [stoppedProcess, Set.indicator, Set.mem_ofPred_eq, bot_lt_timeScaleTop_iff hc]
   split_ifs
   · rw [untopA_min_timeScaleTop hc]
   · rfl
@@ -272,10 +272,10 @@ theorem rescaledBracketLLN_const_nonneg {P : Measure Ω} [IsProbabilityMeasure P
     have hSc : P Sᶜ = 0 := by
       refine measure_mono_null (fun ω hω => ?_) (ae_iff.1 hA)
       rw [Set.mem_compl_iff] at hω
-      rw [Set.mem_setOf_eq]
+      rw [Set.mem_ofPred_eq]
       intro hcon
       refine hω ?_
-      rw [hSdef, Set.mem_setOf_eq, NNReal.coe_one]
+      rw [hSdef, Set.mem_ofPred_eq, NNReal.coe_one]
       have hx : 0 ≤ ((1 / ((k : ℝ≥0) + 1) : ℝ≥0) : ℝ) ^ 2 *
           A ((1 / ((k : ℝ≥0) + 1))⁻¹ ^ 2 * 1) ω := mul_nonneg (sq_nonneg _) (hcon _)
       exact lt_of_lt_of_le (by linarith) (le_abs_self _)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FieldLawAssembly at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.FieldLawAssembly at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed for Lean v4.35: eLpNorm_one_eq_lintegral_enorm takes the measurability argument; MemLp is now the bound eLpNorm < ∞ and UniformIntegrable no longer contains measurability. -/
@@ -169,7 +169,7 @@ theorem integral_circleAvgDensity_mul_cylinder_eq_logPotShift
     LQGMetric.pair0 (h p.1) ψ + γ *
       LQGMetric.logCov ψ.1 (finiteCircleIndex n p.2 ε).1
   let Obs : Ω × ℂ → ℝ := fun p => F (X p)
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hνball : ∀ᵐ z ∂ν, z ∈ Metric.ball (0 : ℂ) 1 := by
     filter_upwards [hν] with z hz
     rw [Metric.mem_ball, dist_zero_right]
@@ -378,8 +378,8 @@ theorem integral_circleAvgDensity_mul_fieldObservable_eq_approxTest
     dsimp [ν]
     exact isFiniteMeasure_compactTestRootMeasure hf
       (hasCompactSupport_of_tsupport_subset_unitDisk hfs) hf_nonneg
-  letI := hνfinite
-  letI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  let := hνfinite
+  let : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hX : Measurable X := by
     dsimp [X]
     exact (Finset.measurable_restrict I).comp <|
@@ -521,9 +521,9 @@ theorem compactTest_rootingPalm_identity
         (Real.circleAverage (LQGMetric.MarkovGermVer.logPot ψ.1) p.2 (rseq k) -
           Real.circleAverage (LQGMetric.MarkovGermVer.logPot ψ.1) 0 1))
       ∂(P.prod ν)
-  haveI : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hh.1.gaussian.isProbabilityMeasure
   have hfc : HasCompactSupport f := hasCompactSupport_of_tsupport_subset_unitDisk hfs
-  haveI : IsFiniteMeasure ν := by
+  have : IsFiniteMeasure ν := by
     dsimp [ν]
     exact isFiniteMeasure_compactTestRootMeasure hf hfc hf_nonneg
   have hνball : ∀ᵐ z ∂ν, z ∈ Metric.ball (0 : ℂ) 1 := by

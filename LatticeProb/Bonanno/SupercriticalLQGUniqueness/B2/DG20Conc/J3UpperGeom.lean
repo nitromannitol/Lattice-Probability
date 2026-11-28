@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperGeom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperGeom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J3LowerGeom
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteExitMeet
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Glue
@@ -113,7 +113,7 @@ theorem j3_siteCirc_on_closed {ξ : ℝ} {f : ℂ → ℝ} {b : ℤ × ℤ} {c :
   have hset : {x | C.On x} = C.B '' Icc 0 1 ∪ C.T '' Icc 0 1 ∪ C.L '' Icc 0 1 ∪
       C.R '' Icc 0 1 := by
     ext x
-    simp only [SiteCirc.On, mem_setOf_eq, mem_union, mem_image, or_assoc]
+    simp only [SiteCirc.On, Set.mem_ofPred_eq, mem_union, mem_image, or_assoc]
   rw [hset]
   exact ((((hc C.hB).union (hc C.hT)).union (hc C.hL)).union (hc C.hR)).isClosed
 
@@ -191,14 +191,14 @@ theorem j3_upper_geometry_unit {U' K₁ K₂ : Set ℂ} {q : ℝ → ℂ} (hq : 
   have hhub : ∀ x a, On x a → lfppDOn ξ g U' a (m x) ≤ 4 * (ℓ + ℓ) := by
     rintro x a ⟨hx, ha⟩
     have := Classical.choose_spec ((Cf x hx).hub (hsub x hx)) a ha
-    simpa only [m, dif_pos hx] using this
+    simpa only [m, dite_eq_left hx] using this
   have hmeet : ∀ x y, (S6.blkGraph S).Adj x y → ∃ q, On x q ∧ On y q := by
     rintro x y ⟨hne, hx, hy, hd1, hd2⟩
     have hadj : PercAdjK x y := by
       rw [abs_le] at hd1 hd2
       refine ⟨?_, by omega, by omega, by omega, by omega⟩
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact hne (Prod.ext hc.1 hc.2)
     obtain ⟨q', hq1', hq2'⟩ := SiteCirc.meet_adjK (Cf x hx) (Cf y hy) hadj
     exact ⟨q', ⟨hx, hq1'⟩, ⟨hy, hq2'⟩⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatCrossingTails at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatCrossingTails at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.CouplingCostTails
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatCrossingAE
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PhiCrossingTailLaw
@@ -53,8 +53,8 @@ theorem dg20_heat_square_crossing_tails_of_perc
   have hε₁ : (ε : ℝ) < ε₁ := lt_of_lt_of_le hε (min_le_left _ _)
   obtain ⟨Ω₂, iΩ₂, Q₂, W₂, φ, R, hQ₂, hW₂, hφ, hR, hfst, hsnd, hbad⟩ :=
     hcouple ⟨ε, ε.property.1⟩ hε₁
-  letI : MeasurableSpace Ω₂ := iΩ₂
-  letI : IsProbabilityMeasure Q₂ := hQ₂
+  let : MeasurableSpace Ω₂ := iΩ₂
+  let : IsProbabilityMeasure Q₂ := hQ₂
   have htail₂ := htail Q₂ W₂ hW₂ ε
   have hmaptail := dg20_phi_square_crossing_tail_law Q₂ W₂ hW₂ ξ ε φ hφ
     s (1 / 8) htail₂

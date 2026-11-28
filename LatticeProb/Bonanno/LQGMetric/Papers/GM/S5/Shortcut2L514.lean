@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2L514 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2L514 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2Out
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2Bump
 import LatticeProb.Bonanno.LQGMetric.Metric.WeylPathLength
@@ -100,7 +100,7 @@ theorem gm_L5_14b {D D' : DistC → ContMetric} {S : EData} (hS : S.Ranges) {r :
   set sf := scaleFac S.ξ S.c g r 0
   have hsf : 0 < sf := mul_pos hcr (Real.exp_pos _)
   by_contra hdiam
-  push_neg at hdiam
+  push Not at hdiam
   -- the curve on `[s, t] ⊂ ℝ`
   set P : ℝ → ℂ := fun τ => Qφ (projIcc 0 1 zero_le_one τ) with hP
   have hPc : Continuous P := Qφ.continuous.comp continuous_projIcc

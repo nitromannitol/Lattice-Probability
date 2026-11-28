@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.RTMeas2CGlue at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Thm18.RTMeas2CGlue at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.R18T6Defs
@@ -472,7 +472,7 @@ theorem iUnion_winC {U : Set ℂ} (hU : IsOpen U) : ⋃ n, winC U n = U := by
   have hok : WinOKC U (Encodable.encode (((a, b), r) : (ℚ × ℚ) × ℚ)) := by
     unfold WinOKC cC rC; rw [e]; exact ⟨hr0', hsub⟩
   unfold winC
-  rw [if_pos hok]
+  rw [ite_eq_left hok]
   unfold cC rC; rw [e]
   rw [mem_ball]; exact hdist
 
@@ -498,7 +498,7 @@ theorem pairwise_disjoint_winDC (U : Set ℂ) : Pairwise (Function.onFun Disjoin
   · exact hxn' (mem_biUnion h hxm)
 
 theorem iUnion_winDC (U : Set ℂ) : ⋃ n, winDC U n = ⋃ n, winC U n := by
-  refine subset_antisymm (iUnion_mono fun n => diff_subset) fun x hx => ?_
+  refine subset_antisymm (iUnion_mono fun n => Set.sdiff_subset) fun x hx => ?_
   obtain ⟨n, hn⟩ := mem_iUnion.1 hx
   classical
   let m := Nat.find (⟨n, hn⟩ : ∃ n, x ∈ winC U n)
@@ -555,7 +555,7 @@ theorem exists_isVagueLimitOn_of_winC {U : Set ℂ} (hU : IsOpen U) {μs : ℕ �
     rw [Measure.restrict_apply hU.measurableSet.compl]
     convert measure_empty (μ := ν n)
     exact eq_empty_of_forall_notMem fun x hx =>
-      hx.1 (winC_subset U n (diff_subset hx.2))
+      hx.1 (winC_subset U n (Set.sdiff_subset hx.2))
   have hK : ∀ K, IsCompact K → K ⊆ U → μ K < ⊤ := fun K hKc hKU => by
     refine hKc.measure_lt_top_of_nhdsWithin fun x hx => ?_
     rw [← iUnion_winC hU] at hKU
@@ -599,7 +599,7 @@ theorem exists_isVagueLimitOn_of_winC {U : Set ℂ} (hU : IsOpen U) {μs : ℕ �
       fun φ hφ => (setIntegral_eq_integral_of_forall_compl_eq_zero hφ).symm
     rw [hsK f fun t ht => image_eq_zero_of_notMem_tsupport ht]
     simp_rw [fun i => hsK _ (hzero i)]
-    rw [← integral_finset_sum _ fun i _ => (hfg i).integrable_of_hasCompactSupport (hfgc i)]
+    rw [← MeasureTheory.integral_finsetSum _ fun i _ => (hfg i).integrable_of_hasCompactSupport (hfgc i)]
     exact integral_congr_ae (ae_of_all _ fun t => hsplit t)
   have hμK : IsFiniteMeasure (μ.restrict K) := isFiniteMeasure_restrict.2 (hK K hKc hfU).ne
   have hlim : ∫ t, f t ∂μ = ∑ i, ∫ t, f t * g i t ∂μ := by
@@ -607,10 +607,10 @@ theorem exists_isVagueLimitOn_of_winC {U : Set ℂ} (hU : IsOpen U) {μs : ℕ �
       fun φ hφ => (setIntegral_eq_integral_of_forall_compl_eq_zero hφ).symm
     rw [hsK f fun t ht => image_eq_zero_of_notMem_tsupport ht]
     simp_rw [fun i => hsK _ (hzero i)]
-    rw [← integral_finset_sum _ fun i _ => (hfg i).integrable_of_hasCompactSupport (hfgc i)]
+    rw [← MeasureTheory.integral_finsetSum _ fun i _ => (hfg i).integrable_of_hasCompactSupport (hfgc i)]
     exact integral_congr_ae (ae_of_all _ fun t => hsplit t)
   rw [hlim]
-  refine (tendsto_congr' hint).2 (tendsto_finset_sum _ fun i _ => ?_)
+  refine (tendsto_congr' hint).2 (tendsto_finsetSum _ fun i _ => ?_)
   have hi := (hν (e.symm i)).2.2 _ (hfg i) (hfgc i) (hfgS i)
   have e1 : ∫ t, f t * g i t ∂μ = ∫ t, f t * g i t ∂ν (e.symm i) := by
     rw [← hres (e.symm i), setIntegral_eq_integral_of_forall_compl_eq_zero

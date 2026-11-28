@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Main at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Probability.Williams.W6Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Fub
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Coc
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Tail
@@ -95,7 +95,7 @@ theorem lintegral_glued_eq_postLast (hb : GoodBM b P) (hb' : GoodBM b' P) (hσ :
       refine tendsto_atTop_of_eventually_const (i₀ := N) fun k hk => ?_
       have hlt := hA ((k : ℝ) + 1) (hN.trans (by exact_mod_cast (hk.trans (Nat.le_succ k))))
       simp only [phiZ]
-      rw [if_pos (lt_of_lt_of_le hlt le_add_self)]
+      rw [ite_eq_left (lt_of_lt_of_le hlt le_add_self)]
   have h2 : Tendsto (fun k : ℕ => ∫⁻ ω, hatKill (c + ((k : ℝ) + 1)) u U g (dpath σ μ b' ω) ∂P)
       atTop (𝓝 (∫⁻ ω, g (fun i => postLast (dpath σ μ b' ω) 0 (u i)) ∂P)) := by
     refine tendsto_lintegral_of_dominated_convergence (fun _ => M) (fun k => ?_) (fun k => ?_)
@@ -114,7 +114,7 @@ theorem lintegral_glued_eq_postLast (hb : GoodBM b P) (hb' : GoodBM b' P) (hσ :
         have : (N : ℝ) ≤ k := by exact_mod_cast hk
         linarith)
       simp only [hatKill]
-      rw [if_pos hlt]
+      rw [ite_eq_left hlt]
   have heq : (fun k : ℕ => ∫⁻ ω, phiZ c ((k : ℝ) + 1) u U g (dpath σ (-μ) b ω)
       (dpath σ μ b' ω) ∂P) =
       fun k : ℕ => ∫⁻ ω, hatKill (c + ((k : ℝ) + 1)) u U g (dpath σ μ b' ω) ∂P :=

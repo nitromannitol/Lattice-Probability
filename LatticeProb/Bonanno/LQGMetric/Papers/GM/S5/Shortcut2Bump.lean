@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2Bump at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2Bump at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event2Fin
 
 /-!
@@ -98,7 +98,7 @@ lemma ball_subset_inner_m2m2 (hS : S.Ranges) {u : ℂ} (hu : ‖u‖ < (1 + 4 * 
   have hρ := hS.2.2.2.1
   have h1 := norm_le_norm_add_norm_sub' z u
   have hr : 0 < r := by
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have := norm_nonneg u
     nlinarith [hρ.1]
   nlinarith [hρ.2]

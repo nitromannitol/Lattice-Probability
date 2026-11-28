@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedPatchEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedPatchEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
@@ -91,8 +91,8 @@ variable {ι : Type*}
 /-- **Fatou's lemma for `ℝ≥0∞`-valued series.** -/
 theorem tsum_liminf_le_liminf_tsum (F : ℕ → ι → ℝ≥0∞) :
     ∑' i, liminf (fun n => F n i) atTop ≤ liminf (fun n => ∑' i, F n i) atTop := by
-  letI : MeasurableSpace ι := ⊤
-  haveI : MeasurableSingletonClass ι := ⟨fun _ => trivial⟩
+  let : MeasurableSpace ι := ⊤
+  have : MeasurableSingletonClass ι := ⟨fun _ => trivial⟩
   have hcount : ∀ g : ι → ℝ≥0∞, ∫⁻ i, g i ∂(Measure.count : Measure ι) = ∑' i, g i :=
     fun g => lintegral_count g
   calc ∑' i, liminf (fun n => F n i) atTop

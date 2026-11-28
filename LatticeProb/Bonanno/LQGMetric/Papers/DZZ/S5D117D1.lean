@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5D117D1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5D117D1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3D105Sc1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L10Var
@@ -248,7 +248,7 @@ theorem dihL2_wndKernelL2 (hσ : IsDihGen σ) (I : Set ℝ) (v : ℂ) :
   by_cases hm : MemLp (wndKernel openSquare I v) 2 volume
   · have hm' : MemLp (wndKernel openSquare I (σ v)) 2 volume := by
       rw [← wndKernel_comp_dih hσ]; exact hm.comp_measurePreserving hφ
-    simp only [wndKernelL2, dif_pos hm, dif_pos hm']
+    simp only [wndKernelL2, dite_eq_left hm, dite_eq_left hm']
     have hdef : dihL2 hσ (hm.toLp _) = Lp.compMeasurePreserving _ hφ (hm.toLp _) := rfl
     rw [hdef]
     apply Lp.ext
@@ -261,7 +261,7 @@ theorem dihL2_wndKernelL2 (hσ : IsDihGen σ) (I : Set ℝ) (v : ℂ) :
       apply hm
       have := h.comp_measurePreserving hφ
       rwa [wndKernel_comp_dih hσ, hσ.invol] at this
-    simp only [wndKernelL2, dif_neg hm, dif_neg hm', map_zero]
+    simp only [wndKernelL2, dite_eq_right hm, dite_eq_right hm', map_zero]
 
 /-- the transformed white noise `W ∘ dihL2` -/
 def dihNoise {Ω : Type*} (hσ : IsDihGen σ) (W : WNSpace → Ω → ℝ) : WNSpace → Ω → ℝ :=

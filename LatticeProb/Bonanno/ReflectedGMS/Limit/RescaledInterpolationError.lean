@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.RescaledInterpolationError at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.RescaledInterpolationError at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.RescaledFddCharFunReduction
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ExactClockModulus
 
@@ -176,7 +176,7 @@ theorem rescaledInterpolationErrorVanishes_of_windowCloseness {Ω : Type*}
   filter_upwards [h1, h2, hεmem] with n hn1 hn2 hnpos
   refine le_trans (measure_mono ?_) hn1
   intro ω hω
-  simp only [Set.mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   refine ⟨(ε n)⁻¹ ^ 2 * u, ?_, ?_⟩
   · have hinv0 : (0 : ℝ≥0) < (ε n)⁻¹ := inv_pos.2 hnpos
     exact mul_lt_mul_of_pos_left (lt_add_one u) (pow_pos hinv0 2)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowCodingLine at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowCodingLine at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleSplice
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationFlow
 
@@ -87,10 +87,10 @@ path on `(-∞,0)`. -/
 noncomputable def glue (F G : ℝ → S) (s : ℝ) : S :=
   if 0 ≤ s then F s else Function.leftLim G (-s)
 
-theorem glue_of_nonneg (F G : ℝ → S) {s : ℝ} (hs : 0 ≤ s) : glue F G s = F s := if_pos hs
+theorem glue_of_nonneg (F G : ℝ → S) {s : ℝ} (hs : 0 ≤ s) : glue F G s = F s := ite_eq_left hs
 
 theorem glue_of_neg (F G : ℝ → S) {s : ℝ} (hs : s < 0) :
-    glue F G s = Function.leftLim G (-s) := if_neg (not_le.2 hs)
+    glue F G s = Function.leftLim G (-s) := ite_eq_right (not_le.2 hs)
 
 /-- **The glue of two càdlàg paths is càdlàg.** -/
 theorem isCadlag_glue [RegularSpace S] [T2Space S] {F G : ℝ → S} (hF : IsCadlag F)

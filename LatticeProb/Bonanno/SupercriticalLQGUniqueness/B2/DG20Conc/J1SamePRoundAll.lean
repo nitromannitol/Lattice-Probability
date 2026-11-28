@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRoundAll at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRoundAll at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundCrossUnion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperUnion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange
@@ -67,7 +67,7 @@ theorem j1_same_p_physical_round_all
   refine ⟨R₀, CN', cN', CP', cP',
     (hRn.trans (le_max_left _ _)), hCN', hcN', hCP', hcP', ?_⟩
   intro Ω _ P W hW K n m hK hKn hmK hR hRK hH T hT
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let Es : Set Ω := {ω | ∃ b ∈ T20B.nearIdx K,
     crossLenIn ξ (fun z => phiMN W P K n z ω)
       (j1SourceCross K m b)

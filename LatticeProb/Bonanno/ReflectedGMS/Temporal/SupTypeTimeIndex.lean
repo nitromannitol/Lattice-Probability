@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.SupTypeTimeIndex at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.SupTypeTimeIndex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowSpaceBlockSystem
 
 /-!
@@ -237,7 +237,7 @@ theorem alpha_succ_le (ω : Ω) (D : Grid) (k : ℤ) (s : ℝ) :
 
 theorem alpha_antitone (ω : Ω) (D : Grid) (s : ℝ) {k l : ℤ} (hkl : k ≤ l) :
     alpha hold ω D l s ≤ alpha hold ω D k s := by
-  induction l, hkl using Int.le_induction with
+  induction l, hkl using Int.leInduction with
   | base => exact le_rfl
   | succ m _ ih => exact (alpha_succ_le hold ω D m s).trans ih
 
@@ -331,7 +331,7 @@ theorem kappa_le_succ (ω : Ω) (D : Grid) (k : ℤ) (s : ℝ) :
 /-- **`κ` is nondecreasing along ancestors.** -/
 theorem kappa_mono (ω : Ω) (D : Grid) (s : ℝ) {k l : ℤ} (hkl : k ≤ l) :
     kappa hold ω D k s ≤ kappa hold ω D l s := by
-  induction l, hkl using Int.le_induction with
+  induction l, hkl using Int.leInduction with
   | base => exact le_rfl
   | succ m _ ih => exact ih.trans (kappa_le_succ hold ω D m s)
 
@@ -416,7 +416,7 @@ theorem blockSup_timeBlockAt_shift (hd : HoldingData G θΩ SΩ hold) {ω : Ω} 
       = Set.Ico (timeLowerAt D k (s + r) - r) (timeLowerAt D k (s + r) + side D k - r) := by
     rw [timeBlockAt_translate_timeVec]
     ext x
-    simp only [timeBlockAt, Set.mem_setOf_eq, Set.mem_Ico]
+    simp only [timeBlockAt, Set.mem_ofPred_eq, Set.mem_Ico]
     constructor
     · rintro ⟨h1, h2⟩
       exact ⟨by linarith, by linarith⟩
@@ -666,7 +666,7 @@ theorem alpha_pos (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω ∈ G) 
     exact ENNReal.ofReal_pos.2 (side_pos D k)
   have hne : ∃ u ∈ timeBlockAt D k s, hold ω u ≠ 0 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have hsub : timeBlockAt D k s ⊆ {u : ℝ | hold ω u = 0} := fun u hu => hall u hu
     exact hpos.ne' (measure_mono_null hsub (hd.null_zero ω hω))
   obtain ⟨u, hu, hu0⟩ := hne
@@ -754,7 +754,7 @@ theorem exists_beta_lt (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω �
 theorem exists_beta_lt_succ (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω ∈ G) (D : Grid)
     (k : ℤ) (s : ℝ) : ∃ j : ℕ, beta hold ω D (k + j) s < beta hold ω D (k + j + 1) s := by
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hconst : ∀ j : ℕ, beta hold ω D (k + j) s = beta hold ω D k s := by
     intro j
     induction j with

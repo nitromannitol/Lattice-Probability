@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.FlowSpaceTimeScale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.FlowSpaceTimeScale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowGateRootChainGate
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowSpaceBlockSystem
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowCodingKernel
@@ -215,11 +215,11 @@ theorem spatialScale_eq_iSup_slot (e : Env) (x : Plane) :
       = ⨆ n : ℕ, if (e.val.1 n).isSome then cellReach x (slotCell e n) else 0 := by
   refine le_antisymm (iSup_le fun v => ?_) (iSup_le fun n => ?_)
   · refine le_iSup_of_le v.val ?_
-    rw [if_pos v.property, slotCell_eq_cell]
+    rw [ite_eq_left v.property, slotCell_eq_cell]
   · by_cases h : (e.val.1 n).isSome
-    · rw [if_pos h, slotCell_eq_cell e ⟨n, h⟩]
+    · rw [ite_eq_left h, slotCell_eq_cell e ⟨n, h⟩]
       exact le_iSup (fun w : Vertex e.val => cellReach x ((decode e).cell w)) ⟨n, h⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact zero_le
 
 theorem measurable_infDist_joint :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderMartingaleTools at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedRemainderMartingaleTools at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleL2MaximalEnvelope
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderIncrementEnergy
 
@@ -225,12 +225,12 @@ theorem sq_stopped_sub_le (r : ℝ≥0 → ℝ) (τ : WithTop ℝ≥0) {a b : �
   · rw [min_eq_right hτa, min_eq_right (hτa.trans (WithTop.coe_le_coe.2 hab)), sub_self,
       zero_pow two_ne_zero]
     exact add_nonneg (sq_nonneg _) h0
-  · push_neg at hτa
+  · push Not at hτa
     by_cases hbτ : (b : WithTop ℝ≥0) ≤ τ
     · rw [min_eq_left hbτ, min_eq_left hτa.le, untopA_coe', untopA_coe']
       linarith
-    · push_neg at hbτ
-      rw [min_eq_right hbτ.le, min_eq_left hτa.le, untopA_coe', if_pos ⟨hτa, hbτ⟩]
+    · push Not at hbτ
+      rw [min_eq_right hbτ.le, min_eq_left hτa.le, untopA_coe', ite_eq_left ⟨hτa, hbτ⟩]
       linarith [sq_nonneg (r b - r a)]
 
 open Classical in

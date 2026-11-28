@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareSmall at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareSmall at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareBox
 
  
@@ -54,7 +54,7 @@ theorem dg20_non_dyadic_point_compare_small
   have ha : 0 ≤ a := add_nonneg ha₀ hu0
   refine ⟨a, ha, ?_⟩
   intro Ω _ P W hW ξ z w n s hs hs1
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have h := htail P W hW ξ z w n s u hs hs1 hu0
   dsimp only [a] at h ⊢
   rw [← ofReal_measureReal (measure_ne_top P _)]

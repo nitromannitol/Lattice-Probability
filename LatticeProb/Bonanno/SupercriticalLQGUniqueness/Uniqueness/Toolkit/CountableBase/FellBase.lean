@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.FellBase at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.FellBase at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SLUMetricAPI
 import Mathlib.Topology.Bases
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
@@ -32,8 +32,8 @@ def Tests (B S : Set (Set (ℂ × ℂ))) : Set (Set LSCFun) :=
 
 theorem tests_countable {B S : Set (Set (ℂ × ℂ))}
     (hB : B.Countable) (hS : S.Countable) : (Tests B S).Countable := by
-  letI : Countable B := hB.to_subtype
-  letI : Countable S := hS.to_subtype
+  let : Countable B := hB.to_subtype
+  let : Countable S := hS.to_subtype
   exact (Set.countable_range (fun z : B × ℚ => Hit z.1.1 z.2)).union
     (Set.countable_range (fun z : S × ℚ => Miss z.1.1 z.2))
 
@@ -182,8 +182,8 @@ theorem secondCountable_of_countable_open_tests
   have hsecond : @SecondCountableTopology LSCFun t :=
     TopologicalSpace.SecondCountableTopology.mk' hcount
   have hseq : @SequentialSpace LSCFun t := by
-    letI : TopologicalSpace LSCFun := t
-    letI : SecondCountableTopology LSCFun := hsecond
+    let : TopologicalSpace LSCFun := t
+    let : SecondCountableTopology LSCFun := hsecond
     infer_instance
   have ht : ∀ (F : ℕ → LSCFun) (f : LSCFun),
       Tendsto F atTop (@nhds LSCFun t f) ↔

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DGOsc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DGOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Up0
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseC1
 
@@ -96,7 +96,7 @@ theorem phiMN_osc_tendsto (hW : IsWhiteNoise P W) {C ζ : ℝ} (hC : 0 < C) (hζ
         {ω | ¬ ∀ x, phiMN W P 0 n x ω = Y x ω} := by
     intro ω hω
     by_contra hn'
-    simp only [mem_union, mem_setOf_eq, not_or, not_not, not_le] at hn' hω
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not, not_le] at hn' hω
     obtain ⟨hlt, heq⟩ := hn'
     have hXlt : X ω < a * n := Real.exp_lt_exp.1
       ((ENNReal.ofReal_lt_ofReal_iff (Real.exp_pos _)).1 hlt)

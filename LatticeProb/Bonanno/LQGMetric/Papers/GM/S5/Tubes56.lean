@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Tubes56 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Tubes56 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.SepMeas56
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event4Law
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.AttainedP36Det
@@ -180,7 +180,7 @@ theorem gm_L5_6_of_geom (hgeom : L56GeomN) (h320 : DFGPSLem3_20) (h38 : DFGPSLem
       refine ⟨hω, ?_⟩
       rw [mem_preimage, mem_singleton_iff] at hX
       rw [← hX]
-      simp only [X, dif_pos hω]
+      simp only [X, dite_eq_left hω]
     obtain ⟨ω₀, hω₀⟩ := hne
     obtain ⟨hω₀G, hi₀⟩ := hXi ω₀ hω₀
     have hQi : Qd i.1 := by rw [hi₀]; exact (key ω₀ hω₀G).choose_spec.1

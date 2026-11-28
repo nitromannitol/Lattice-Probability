@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L2_1B at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L2_1B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1A
 
 /-!
@@ -43,12 +43,12 @@ variable {Ω : Type} {m0 : MeasurableSpace Ω} {P : Measure[m0] Ω}
 lemma conf21_ae_iUnion {ι : Type} [Countable ι] {m : MeasurableSpace Ω} {E : ι → Set Ω}
     (hE : ∀ i, @AEEventIn Ω m0 P m (E i)) : @AEEventIn Ω m0 P m (⋃ i, E i) := by
   choose F hF hEF using hE
-  exact ⟨⋃ i, F i, MeasurableSet.iUnion (m := m) hF, EventuallyEq.countable_iUnion hEF⟩
+  exact ⟨⋃ i, F i, MeasurableSet.iUnion (m := m) hF, Filter.EventuallyEqSet.countable_iUnion hEF⟩
 
 lemma conf21_ae_iInter {ι : Type} [Countable ι] {m : MeasurableSpace Ω} {E : ι → Set Ω}
     (hE : ∀ i, @AEEventIn Ω m0 P m (E i)) : @AEEventIn Ω m0 P m (⋂ i, E i) := by
   choose F hF hEF using hE
-  exact ⟨⋂ i, F i, MeasurableSet.iInter (m := m) hF, EventuallyEq.countable_iInter hEF⟩
+  exact ⟨⋂ i, F i, MeasurableSet.iInter (m := m) hF, Filter.EventuallyEqSet.countable_iInter hEF⟩
 
 lemma conf21_ae_inter {m : MeasurableSpace Ω} {E₁ E₂ : Set Ω} (h₁ : @AEEventIn Ω m0 P m E₁)
     (h₂ : @AEEventIn Ω m0 P m E₂) : @AEEventIn Ω m0 P m (E₁ ∩ E₂) := by

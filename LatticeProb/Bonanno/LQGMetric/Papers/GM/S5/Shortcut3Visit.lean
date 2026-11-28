@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut3Visit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut3Visit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut3Sep
 
 /-!
@@ -33,7 +33,7 @@ lemma mem_thickening_frontier_m2m3 {V : Set ℂ} (hVo : IsOpen V) {p o : ℂ} {d
     (ho : o ∈ V) (hd : dist p o < d) : p ∈ thickening d (frontier V) := by
   have hf : ∃ f ∈ segment ℝ p o, f ∈ frontier V := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hcov : segment ℝ p o ⊆ V ∪ (closure V)ᶜ := fun q hq => by
       by_cases hqV : q ∈ V
       · exact Or.inl hqV
@@ -128,7 +128,7 @@ theorem entry_visit_m2m3 {D D' : DistC → ContMetric} {S : EData} (hS : S.Range
     · exact absurd (hWA hp) hpA
     · exact absurd (hWB hp) hpB
   by_contra hno
-  push_neg at hno
+  push Not at hno
   -- in the window, the path is in `B_{2ζr}(∂U) ∖ 𝒲`
   have hin : ∀ τ ∈ Ioo σ₁ σ₂, P τ ∈ thickening (2 * S.ζ * r) (frontier V) \ (Wx ∪ Wy) := by
     intro τ hτ

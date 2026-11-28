@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolantGateReduction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BlockInterpolantGateReduction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BlockInterpolantSelectionGate
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds
 
@@ -113,7 +113,7 @@ theorem patchSolvable_of_exists_isBlockInterpolation (F : IndexedCells V) (D : G
     (hm : m ≠ 0) (h : ∃ f : V → Plane, IsBlockInterpolation F D m f) :
     PatchSolvable F D m := by
   obtain ⟨f, hf⟩ := h
-  rw [IsBlockInterpolation, if_neg hm] at hf
+  rw [IsBlockInterpolation, ite_eq_right hm] at hf
   intro s hs
   obtain ⟨hfin, htr, -⟩ := hf.2 s hs
   exact ⟨fun v => f v.1, hfin, htr⟩
@@ -191,7 +191,7 @@ theorem isBlockInterpolantSelection_proxy (m : ℕ) {Ψ : MarkedEnvironment → 
     have hfun : (fun v : Vertex ω.1.val => proxySelection E Ψ ω v.val)
         = fun v : Vertex ω.1.val => Ψ ω v.val := by
       funext v
-      simp only [proxySelection, if_pos hmem.2]
+      simp only [proxySelection, ite_eq_left hmem.2]
     rw [hfun]
     exact hex ω hG hexists
   centroid ω hG hnex v := by
@@ -201,7 +201,7 @@ theorem isBlockInterpolantSelection_proxy (m : ℕ) {Ψ : MarkedEnvironment → 
         rw [← hagree]
         exact ⟨hG, hmemE⟩
       exact hnex this.2
-    simp only [proxySelection, if_neg hnot]
+    simp only [proxySelection, ite_eq_right hnot]
     exact centroidField_eq ω v
 
 /-- **The selection from a proxy for the per-square solvability event**, at a stage `m ≠ 0`.
@@ -244,7 +244,7 @@ theorem isBlockInterpolantSelection_stagedSelection
     rw [h0]
     exact isBlockInterpolantSelection_zero
   · have hpos : stagedSelection Ψ E m = proxySelection (E m) (Ψ m) := by
-      simp only [stagedSelection, if_neg hm]
+      simp only [stagedSelection, ite_eq_right hm]
     rw [hpos]
     exact isBlockInterpolantSelection_patchSolvableProxy hm (hΨ m) (hE m hm)
       (hagree m hm) (hex m hm)

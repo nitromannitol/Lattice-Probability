@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofTightMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofTightMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofMeas
 
 set_option autoImplicit false
@@ -33,8 +33,8 @@ theorem lem2_9_tight (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {W
   rw [closure_dyadicDomain_eq h𝒮] at hWc ⊢
   have hsq := dyadic_squares_closedSq h𝒮
   set K := ⋃ S ∈ 𝒮, S
-  haveI : CompactSpace K := isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 hsq)
-  haveI : ConnectedSpace K := isConnected_iff_connectedSpace.1 hWc
+  have : CompactSpace K := isCompact_iff_compactSpace.1 (isCompact_biUnion_closedSq 𝒮 hsq)
+  have : ConnectedSpace K := isConnected_iff_connectedSpace.1 hWc
   set ξ := xiGamma γ
   have hval : ∀ ε (g : DistC), Continuous (heatMollify ε g) → ∀ p : K × K,
       lfppSqC ξ ε g K p = (aEpsDF ξ ε)⁻¹ * (lfppDOn ξ (heatMollify ε g) K p.1 p.2).toReal :=

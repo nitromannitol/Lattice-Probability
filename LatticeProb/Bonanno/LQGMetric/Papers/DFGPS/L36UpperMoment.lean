@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperMoment at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperMoment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperScale
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.Lemma25Gauss
@@ -68,7 +68,7 @@ theorem prob_sum_exp_gt_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   have hYm : AEMeasurable Y P := Finset.aemeasurable_fun_sum _ fun i _ => hterm i
   have hsub : {ω | T < X ω} ⊆ {ω | ENNReal.ofReal (T ^ θ) ≤ Y ω} := by
     intro ω hω
-    simp only [mem_setOf_eq] at hω ⊢
+    simp only [Set.mem_ofPred_eq] at hω ⊢
     have h1 : T ^ θ ≤ X ω ^ θ := Real.rpow_le_rpow hT.le hω.le hθ0.le
     have h2 : X ω ^ θ ≤ ∑ i ∈ F, (w i * Real.exp (ξ * H (ρ i) (z i) ω)) ^ θ :=
       rpow_finsetSum_le F _ (fun i => mul_nonneg (hw i) (Real.exp_pos _).le) hθ0 hθ1

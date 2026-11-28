@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockSimilarity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClockSimilarity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ReflectedWalkDilation
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalBracketLLNGates
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.ActualSpatialDensityBridge
@@ -115,7 +115,7 @@ theorem isReflectedWalk_dilate_areaFamily (h : IsSimilarityRelabel s u hs e e' r
     IsReflectedWalk (decode e').graph (areaRate (decode e'))
       (relabelMinimizer (energyMinimizer e) relabel h.2)
       (dilateFamily (areaFamily e) relabel (parabolicFactor s)) := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hw := isReflectedWalk_dilateFamily relabel h.2 (areaRate_pos e)
     (isReflectedWalk_areaFamily e he) (parabolicFactor_pos hs)
   have hrate : (fun x' => areaRate (decode e) (relabel.symm x') / (parabolicFactor s : ℝ))
@@ -134,7 +134,7 @@ theorem areaFamily_law_similarity (h : IsSimilarityRelabel s u hs e e' relabel)
     (v : Vertex e.val) :
     (areaFamily e').law (relabel v)
       = ((areaFamily e).law v).map (dilateTraj relabel (parabolicFactor s)) := by
-  haveI := nontrivial_vertex e'
+  have := nontrivial_vertex e'
   have hid := DirectionalBracketLLNGates.identDistrib_of_isReflectedWalk (decode_connected e')
     (areaRate_pos e') (isReflectedWalk_areaFamily e' he')
     (isReflectedWalk_dilate_areaFamily h he) (relabel v)

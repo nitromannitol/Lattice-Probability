@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Shortcut2Out at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Shortcut2Out at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Shortcut2Eq541
 
 /-!
@@ -48,7 +48,7 @@ lemma weyl_ge_min_m2m2 {D D' : ContMetric} {ξ : ℝ} {f : C(ℂ, ℝ)}
         ≤ ENNReal.ofReal (Real.exp a) * D.internal V z b := by
           gcongr; exact (min_le_left _ _).trans h3
       _ ≤ _ := h2.trans h1
-  · push_neg at hlt
+  · push Not at hlt
     exact (mul_le_mul_of_nonneg_left (min_le_right _ _) zero_le).trans hlt
 
 /-- `e^{ξ f}·D ≤ D` when `ξ f ≤ 0` and `D` is a length metric -/

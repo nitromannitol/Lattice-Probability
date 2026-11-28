@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4G at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4G at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4F
@@ -44,7 +44,7 @@ lemma conePath_of_nonneg (α Q : ℝ) (b b' : ℝ≥0 → ℝ) {t : ℝ} (ht : 0
       Real.coe_toNNReal _ (by positivity : (0 : ℝ) ≤ t / 2)]
     ring
   simp only [conePath, wedgePath]
-  rw [if_pos (by positivity), h2]
+  rw [ite_eq_left (by positivity), h2]
   have hs : Real.sqrt 2 * (√2)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
   rw [← mul_assoc, hs, one_mul]
   ring

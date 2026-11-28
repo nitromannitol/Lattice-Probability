@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Median.Composition at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Exponent.Median.Composition at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Bridge
 
@@ -77,7 +77,7 @@ theorem median_between_of_cdf_margins_on_space
     have hlt : hi < a := lt_of_not_ge h
     have hsub : {ω | a ≤ H ω} ⊆ {ω | H ω ≤ hi}ᶜ := by
       intro ω hω
-      simpa only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le] using hlt.trans_le hω
+      simpa only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_le] using hlt.trans_le hω
     have hsum : P {ω | H ω ≤ hi} + P {ω | a ≤ H ω} ≤ 1 := by
       calc
         P {ω | H ω ≤ hi} + P {ω | a ≤ H ω} ≤
@@ -159,7 +159,7 @@ theorem exists_reference_heat_median_sandwich
         IsMedian P (fun ω => rectLen ξ (heatMollify ε (h ω)) (rectAB 1 1)) a →
         r₁⁻¹ * (r₂⁻¹ * (g⁻¹ * ENNReal.ofReal u)) ≤ a ∧
         a ≤ r₁ * (r₂ * (g * ENNReal.ofReal v)) := by
-  letI := hW₀.isProbabilityMeasure
+  let := hW₀.isProbabilityMeasure
   obtain ⟨M, x, ε₁, hε₁, hcmp⟩ :=
     Exponent.HeatVersion.exists_heat_whiteNoise_cdf_bounds P h hh ξ
   obtain ⟨B, hB, hoct⟩ := octave_crossing_cdf_bounds hW₀ ξ
@@ -188,8 +188,8 @@ theorem exists_reference_heat_median_sandwich
   have hOct' : ((2 : ℝ) ^ m)⁻¹ / 2 ≤ ε ∧ ε ≤ ((2 : ℝ) ^ m)⁻¹ := hOct
   have hOctCDF := hoct m ε hε hOct'.1 hOct'.2
   obtain ⟨Ω', mΩ', P', W, hP', hW, hCDF⟩ := hcmp ε hε hε₁'
-  letI : MeasurableSpace Ω' := mΩ'
-  letI : IsProbabilityMeasure P' := hP'
+  let : MeasurableSpace Ω' := mΩ'
+  let : IsProbabilityMeasure P' := hP'
   have hεle : ε ≤ 1 := hε1.le
   have hlaw (a : ℝ≥0∞) :=
     phiVer_crossing_cdf_eq_of_whiteNoise hW hW₀ ξ ε hε hεle a
@@ -321,7 +321,7 @@ theorem exists_reference_heat_median_log_bound
       0 < a ∧ a < ∞ ∧
         |Real.log a.toReal - Real.log (lambdaN ξ W₀ P₀ m)| ≤
           C * Real.sqrt ((m : ℝ) + 1) + C := by
-  letI := hW₀.isProbabilityMeasure
+  let := hW₀.isProbabilityMeasure
   obtain ⟨M, x, B, ε₀, hB, hε₀, hsand⟩ :=
     exists_reference_heat_median_sandwich P h hh P₀ hW₀ ξ
   let K : ℝ := Real.sqrt (2 * ξ ^ 2 * Real.log 2) / (1 / 8 : ℝ)

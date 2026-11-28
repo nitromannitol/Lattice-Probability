@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PsiSource at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PsiSource at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PsiTails
 
  
@@ -126,7 +126,7 @@ theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
   have hc₁0 : 0 < c₁ := by positivity
   refine ⟨max K₁ (max K₂ 1), A + CX, c₁, by positivity, hc₁0, ?_⟩
   intro Ω _ P W hW n K hK hKn hH T hT
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hKK₁ : K₁ ≤ K := (le_max_left _ _).trans hK
   have hKK₂ : K₂ ≤ K := ((le_max_left _ _).trans (le_max_right _ _)).trans hK
   have hK1 : 1 ≤ K := ((le_max_right _ _).trans (le_max_right _ _)).trans hK

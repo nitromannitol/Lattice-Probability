@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedDynkinFullDomain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedDynkinFullDomain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationCorePairing
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationFormDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CorePotentialUniformBound
@@ -47,7 +47,7 @@ theorem actualStoppedVertexOccupation_tsum_eq_integral
     · simpa only [hB, true_and] using
         (measurableSet_lt (by fun_prop : Measurable
           (fun r : ℝ ↦ (r.toNNReal : WithTop ℝ≥0))) measurable_const)
-    · simp only [hB, false_and, setOf_false, MeasurableSet.empty]
+    · simp only [hB, false_and, Set.ofPred_false, MeasurableSet.empty]
   have hFm (x : V) : Measurable (F x) :=
     measurable_const.ite
       (hgate.inter (hstate (Theorem16.measurableSet_option {some x}))) measurable_const
@@ -67,8 +67,8 @@ theorem actualStoppedVertexOccupation_tsum_eq_integral
         · have hs : HasSum (fun y ↦ ‖F y r‖) ‖F x r‖ :=
             hasSum_single x (fun y hy ↦ by rw [hsingle y hy, norm_zero])
           simpa [F, g, hg, hx] using hs
-    · have hFzero (x : V) : F x r = 0 := if_neg (fun hh ↦ hg hh.1)
-      have hgzero : g r = 0 := if_neg hg
+    · have hFzero (x : V) : F x r = 0 := ite_eq_right (fun hh ↦ hg hh.1)
+      have hgzero : g r = 0 := ite_eq_right hg
       simp only [hFzero, hgzero, norm_zero, hasSum_zero, and_self]
   have hgi : Integrable (fun r ↦ ‖g r‖)
       (volume.restrict (Icc (s : ℝ) (t : ℝ))) := by
@@ -76,8 +76,8 @@ theorem actualStoppedVertexOccupation_tsum_eq_integral
     filter_upwards [] with r
     dsimp only [g]
     by_cases hg : ω ∈ B ∧ (r.toNNReal : WithTop ℝ≥0) < tau ω
-    · simpa only [if_pos hg, norm_norm, Real.norm_eq_abs, abs_abs] using hC (PF.X r.toNNReal ω)
-    · simp only [if_neg hg, norm_zero]
+    · simpa only [ite_eq_left hg, norm_norm, Real.norm_eq_abs, abs_abs] using hC (PF.X r.toNNReal ω)
+    · simp only [ite_eq_right hg, norm_zero]
       exact (abs_nonneg (f none)).trans (hC none)
   have hsum := hasSum_integral_of_dominated_convergence
     (μ := volume.restrict (Icc (s : ℝ) (t : ℝ)))
@@ -116,7 +116,7 @@ theorem stopped_boundedStateOccupationVersion_eq_integral
       apply setIntegral_congr_fun measurableSet_Icc
       intro r _
       dsimp only
-      rw [if_pos (WithTop.coe_lt_top _)]
+      rw [ite_eq_left (WithTop.coe_lt_top _)]
   | coe a =>
       rw [← WithTop.coe_min]
       change boundedStateOccupationVersion PF f (min t a) ω = _

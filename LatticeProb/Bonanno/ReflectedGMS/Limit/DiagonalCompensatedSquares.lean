@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DiagonalCompensatedSquares at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.DiagonalCompensatedSquares at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoordinateLocallySquareIntegrable
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderCompensatedSquare
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TimeChangedOccupation
@@ -205,7 +205,7 @@ theorem martingale_stopped_compensatedSquare_of_cutoff (e : Env) [Nontrivial (Ve
       (areaSampleLaw (decode e) D hG start).completion := by
   obtain ⟨hmin, hrate, hwalkA, -⟩ := id hdat
   obtain ⟨hw, hdom, hm, hmsum⟩ := summableFastRate_spec e D hG
-  haveI : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
+  have : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
     isFiniteMeasure_areaSampleLaw_completion e D hG start
   have hF : Geometry (decode e) := decode_geometry e
   have hz : CellRepresentatives (decode e) (lexMinField.at e) :=
@@ -671,7 +671,7 @@ theorem compensatedSquareClause_of_radii (e : Env) [Nontrivial (Vertex e.val)]
         ‖lexMinField.at e v‖ ≤ Mb) :
     CompensatedSquareClause e D hG start u (fun t ω => ℓ (M t ω)) := by
   obtain ⟨hmin, hrate, hwalkA, -⟩ := id hdat
-  haveI : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
+  have : IsFiniteMeasure (areaSampleLaw (decode e) D hG start).completion :=
     isFiniteMeasure_areaSampleLaw_completion e D hG start
   have hwalkA' : IsReflectedWalk (decode e).graph
       (fun v => (decode e).graph.pi v / cellArea (decode e) v) hmin (areaPF e D hG) := hwalkA

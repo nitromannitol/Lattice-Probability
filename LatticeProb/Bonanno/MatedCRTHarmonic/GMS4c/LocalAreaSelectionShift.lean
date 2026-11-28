@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.LocalAreaSelectionShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.LocalAreaSelectionShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaCertBorel
 
 /-! A Borel local vague-limit selector using compact exhaustion of the
@@ -36,7 +36,7 @@ theorem localRegionExhaust_mono (V : TopologicalSpace.Opens ℂ) :
   intro z hz
   have hd : 0 ≤ infDist z (V : Set ℂ)ᶜ := infDist_nonneg
   have hnm' : (n + 2 : ℝ) ≤ (m + 2 : ℝ) := by exact_mod_cast Nat.add_le_add_right hnm 2
-  simp only [ConeArea4.cutSet, mem_setOf_eq, Nat.cast_add, Nat.cast_ofNat] at hz ⊢
+  simp only [ConeArea4.cutSet, Set.mem_ofPred_eq, Nat.cast_add, Nat.cast_ofNat] at hz ⊢
   exact hz.trans (mul_le_mul_of_nonneg_right hnm' hd)
 
 theorem iUnion_localRegionExhaust_eq
@@ -64,7 +64,7 @@ theorem iUnion_localRegionExhaust_eq
         ConeArea4.cutSet V (n + 2) := by
       intro x hx
       change 1 < (n + 2 : ℝ) * infDist x (V : Set ℂ)ᶜ at hx
-      simp only [ConeArea4.cutSet, mem_setOf_eq, Nat.cast_add, Nat.cast_ofNat]
+      simp only [ConeArea4.cutSet, Set.mem_ofPred_eq, Nat.cast_add, Nat.cast_ofNat]
       exact hx.le
     exact mem_iUnion.mpr ⟨n, (interior_maximal hs ho) hz'⟩
 
@@ -101,7 +101,7 @@ private theorem integrable_of_compact_tsupport
     {μ : Measure ℂ} {f : ℂ → ℝ}
     (hf : Continuous f) (hfc : HasCompactSupport f)
     (hfin : μ (tsupport f) < ⊤) : Integrable f μ := by
-  letI : IsFiniteMeasure (μ.restrict (tsupport f)) := by
+  let : IsFiniteMeasure (μ.restrict (tsupport f)) := by
     rw [isFiniteMeasure_iff]
     simpa using hfin
   have hi : Integrable f (μ.restrict (tsupport f)) :=

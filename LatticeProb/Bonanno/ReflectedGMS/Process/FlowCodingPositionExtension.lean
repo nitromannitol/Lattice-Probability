@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.FlowCodingPositionExtension at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.FlowCodingPositionExtension at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.RepresentativeInterpolationProducer
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationCoding
 
@@ -55,7 +55,7 @@ theorem ae_exists_cadlag_extension_areaFamily (ν : Measure Env) [IsProbabilityM
   filter_upwards [AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses ν hmt hFE.ne hMax]
     with e hlog
   intro hadm start
-  letI : Nontrivial (Vertex e.val) := nontrivial_vertex e
+  let : Nontrivial (Vertex e.val) := nontrivial_vertex e
   set D : (decode e).graph.Exhaustion := exhaustion e with hDdef
   set hG : (decode e).graph.toSimpleGraph.Connected := decode_connected e with hGdef
   have hdat : EnvironmentWalkData e D hG :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedHarmonicAdaptedness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedHarmonicAdaptedness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFullEnergyPathL1Limit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedDynkinFullDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationCorePairing
@@ -220,7 +220,7 @@ theorem aestronglyMeasurable_stoppedProcess_of_ae_isRightContinuous
     (hrc : ∀ᵐ ω ∂μ, IsRightContinuous (fun t ↦ Φ t ω))
     {τ : Ω → WithTop ℝ≥0} (hτ : IsStoppingTime F τ) (s : ℝ≥0) :
     AEStronglyMeasurable[F s] (stoppedProcess Φ τ s) μ := by
-  letI : MeasurableSpace Ω := F s
+  let : MeasurableSpace Ω := F s
   let g : ℕ → Ω → ℝ := fun k ω ↦ Φ (rightGridTime s k (stoppedTime τ s ω)) ω
   have hg : ∀ k, StronglyMeasurable (g k) := by
     intro k
@@ -265,7 +265,7 @@ theorem stronglyAdapted_compactResolventCorePotential_rightCont
       (compactResolventCorePotential G m hm PF default q) := by
   classical
   intro t
-  letI : MeasurableSpace PF.Ω := PF.naturalFiltration.rightCont t
+  let : MeasurableSpace PF.Ω := PF.naturalFiltration.rightCont t
   have hX : StronglyMeasurable (reflectedCompactProcess G m hm PF default t) :=
     stronglyAdapted_reflectedCompactProcess_rightCont G m hm PF default t
   unfold compactResolventCorePotential Finsupp.sum
@@ -301,7 +301,7 @@ theorem stronglyAdapted_fullEnergyPotentialPathLimit_rightCont (U : hilbertDomai
     StronglyAdapted PF.naturalFiltration.rightCont
       (fullEnergyPotentialPathLimit G m hm PF default U) := by
   intro t
-  letI : MeasurableSpace PF.Ω := PF.naturalFiltration.rightCont t
+  let : MeasurableSpace PF.Ω := PF.naturalFiltration.rightCont t
   unfold fullEnergyPotentialPathLimit
   exact StronglyMeasurable.limUnder fun n ↦
     stronglyAdapted_fullEnergyPotentialApprox_rightCont G m hm PF default U n t

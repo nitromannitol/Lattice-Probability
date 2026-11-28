@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinCmp at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinCmp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8FinSupMain
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1RadialMain
 import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
@@ -72,12 +72,12 @@ theorem gff_heatLoc_prob {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   have hBm : ∀ ε, MeasurableSet (B ε) := by
     intro ε
     by_cases hε : 0 < ε
-    · simp only [B, dif_pos hε]
+    · simp only [B, dite_eq_left hε]
       refine MeasurableSet.biUnion hDc fun q _ => measurableSet_lt measurable_const ?_
       exact continuous_abs.measurable.comp (((measurable_heatMollify_left ε q).comp
         hg.measurable).sub ((measurable_locMollify ε hε).comp
           (hg.measurable.prodMk measurable_const)))
-    · simp only [B, dif_neg hε]; exact MeasurableSet.empty
+    · simp only [B, dite_eq_right hε]; exact MeasurableSet.empty
   have hU : Bornology.IsBounded closedUnitSquare :=
     (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 2)).subset (by
       intro z hz; obtain ⟨h1, h2, h3, h4⟩ := hz
@@ -89,10 +89,10 @@ theorem gff_heatLoc_prob {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     filter_upwards [hL] with ω hω
     filter_upwards [hω.2.1 δ hδ] with ε hε
     by_cases h0 : 0 < ε
-    · simp only [B, dif_pos h0, mem_iUnion, mem_setOf_eq, not_exists, not_lt]
+    · simp only [B, dite_eq_left h0, mem_iUnion, Set.mem_ofPred_eq, not_exists, not_lt]
       intro q hq
       exact hε h0 q (subset_closure hq.2)
-    · simp [B, dif_neg h0]
+    · simp [B, dite_eq_right h0]
   obtain ⟨ε₁, hε₁, hP⟩ := prob_lt_of_ae_eventually hBm hae ζ hζ
   refine ⟨ε₁, hε₁, fun ε hε hεε => ?_⟩
   have hcont := (isGFFPlusBddCont_of_wp hg).ae_tendstoLocallyUniformly_heatMollify ε hε.ne'
@@ -103,7 +103,7 @@ theorem gff_heatLoc_prob {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     rintro ω ⟨z, hz, hlt⟩
     by_cases hc : Continuous (heatMollify ε (g ω))
     · left
-      simp only [B, dif_pos hε, mem_iUnion, mem_setOf_eq]
+      simp only [B, dite_eq_left hε, mem_iUnion, Set.mem_ofPred_eq]
       have hF : Continuous fun y => |heatMollify ε (g ω) y - locMollify ε hε (g ω) y| :=
         (hc.sub (continuous_locMollify ε hε (g ω))).abs
       have hO : IsOpen {y | δ < |heatMollify ε (g ω) y - locMollify ε hε (g ω) y|} :=
@@ -232,7 +232,7 @@ theorem gff_zbLoc_prob {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProb
   have hO := hFc.isOpen_inter_preimage (isOpen_Ioi.prod isOpen_univ) (isOpen_Ioi (a := (M : ℝ)))
   have hmem : ((ε, x) : ℝ × ℂ) ∈ (Ioi 0 ×ˢ univ) ∩ (fun p => |F p|) ⁻¹' Ioi (M : ℝ) := by
     refine ⟨⟨hε, mem_univ _⟩, ?_⟩
-    simp only [mem_preimage, mem_Ioi, F, dif_pos hε]
+    simp only [mem_preimage, mem_Ioi, F, dite_eq_left hε]
     exact hlt
   obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 hO _ hmem
   obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (show max 0 (ε - ρ) < ε from
@@ -245,7 +245,7 @@ theorem gff_zbLoc_prob {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProb
     rw [Real.dist_eq, abs_lt]
     constructor <;> linarith [le_max_right 0 (ε - ρ)]
   have h2 := (hball hin).2
-  simp only [mem_preimage, mem_Ioi, F, dif_pos hr0] at h2
+  simp only [mem_preimage, mem_Ioi, F, dite_eq_left hr0] at h2
   simp only [U, mem_iUnion]
   exact ⟨r, q, hq, hr0, by linarith, h2⟩
 

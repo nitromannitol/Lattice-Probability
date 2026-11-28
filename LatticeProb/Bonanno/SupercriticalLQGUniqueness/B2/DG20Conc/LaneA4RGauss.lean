@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RGauss at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RGauss at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RInputs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4GoodMax
@@ -50,7 +50,7 @@ theorem laneA4R_conditional_phi_truncated_upper_of_indep
   have hEφ : @MeasurableSet Ω mφ E := measurableSet_le hXφ measurable_const
   have hf : StronglyMeasurable[mφ] f :=
     ((hXφ.const_mul ξ).exp.stronglyMeasurable).indicator hEφ
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   have hcond := laneC_conditional_lintegral_eq_of_indep P hXm.comap_le hm₂ hf hInd hInt (by
     intro ω
     by_cases hω : ω ∈ E <;> simp [f, hω, Real.exp_nonneg])

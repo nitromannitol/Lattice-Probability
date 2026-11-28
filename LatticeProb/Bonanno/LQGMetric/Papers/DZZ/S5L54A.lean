@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Adapt
 
 /-!
@@ -65,10 +65,10 @@ lemma l54Pt_mem_frontier (u : ℂ) : l54Pt u ∈ frontier (sqBox u (1 / 20)) := 
   by_cases h : u.re ≤ 1 / 2
   · right
     refine ⟨show (l54Pt u).re = u.re + 1 / 20 / 2 from ?_, him⟩
-    rw [l54Pt_re, l54Off, if_pos h]; norm_num
+    rw [l54Pt_re, l54Off, ite_eq_left h]; norm_num
   · left; left; right
     refine ⟨show (l54Pt u).re = u.re - 1 / 20 / 2 from ?_, him⟩
-    rw [l54Pt_re, l54Off, if_neg h]; ring
+    rw [l54Pt_re, l54Off, ite_eq_right h]; ring
 
 lemma tildeBox_l54Pt_subset (u : ℂ) : tildeBox u (l54Pt u) ⊆ sqBox u (1 / 10) := by
   intro z ⟨h1, h2⟩

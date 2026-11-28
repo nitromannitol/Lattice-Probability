@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RSepData at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RSepData at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RClose
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDip
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRepeatLift
@@ -206,7 +206,7 @@ theorem laneC1R_quadrant_sepdata {τ : ℝ → ℂ} (hτ : ContinuousOn τ (Icc 
       have hsub : σ '' Ioo l u ⊆ {z : ℂ | 0 ≤ z.re ∧ z.im ≤ 1} := by
         rintro _ ⟨s, hs, rfl⟩
         have h := hgap s hs
-        simp only [laneC1RQc, mem_setOf_eq, not_or, not_le] at h
+        simp only [laneC1RQc, Set.mem_ofPred_eq, not_or, not_le] at h
         exact ⟨h.1.le, h.2.le⟩
       intro s hs
       have hcl : closure (Ioo l u) = Icc l u := closure_Ioo hlu.ne
@@ -289,7 +289,7 @@ theorem laneC1R_quadrant_sepdata {τ : ℝ → ℂ} (hτ : ContinuousOn τ (Icc 
           rcases eq_or_lt_of_le hs.2 with hsu | hsu
           · rw [hsu]; exact lt_of_le_of_ne (hclosQ u humem).1 (Ne.symm hu_ne)
           have h := hgap s ⟨hsl, hsu⟩
-          simp only [laneC1RQc, mem_setOf_eq, not_or, not_le] at h
+          simp only [laneC1RQc, Set.mem_ofPred_eq, not_or, not_le] at h
           exact h.1
         · rcases h.2.2.2 hu_ne hl_ne with h' | h'
           · exact Or.inl h'
@@ -303,7 +303,7 @@ theorem laneC1R_quadrant_sepdata {τ : ℝ → ℂ} (hτ : ContinuousOn τ (Icc 
     have hin_quad : ∀ u ∈ Icc (0 : ℝ) 1, 0 < (τ u).re ∧ (τ u).im < 1 := by
       intro u hu
       have h := hF u hu
-      simp only [laneC1RQc, mem_setOf_eq, not_or, not_le] at h
+      simp only [laneC1RQc, Set.mem_ofPred_eq, not_or, not_le] at h
       exact h
     have hτS : ∀ v ∈ Icc (0 : ℝ) 1, τ v ∈ (rectAB 1 1).toSet := fun v hv =>
       hσsq_of _ (hτann v hv).2 (hin_quad v hv).1.le (hin_quad v hv).2.le

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AreaClockCodingShift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.AreaClockCodingShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockRealTimeShift
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TrajectoryCoding
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AnnealedTemporalTransport
@@ -224,7 +224,7 @@ theorem twoSidedSpeedLaw_codedCyl_shift (h : IsReflectedWalk G rate hmin PF) (w 
         {ω | ∀ i ∈ J.image (fun q : ℚ => (q : ℝ)), twoSidedReal PF ω (i + r') = some (g' i)} := by
       intro r'
       ext ω
-      simp only [codedCyl, mem_setOf_eq, Finset.forall_mem_image, hg']
+      simp only [codedCyl, Set.mem_ofPred_eq, Finset.forall_mem_image, hg']
       refine forall₂_congr fun q hq => ?_
       rw [hg q hq]
       exact hcode.eq_iff
@@ -232,13 +232,13 @@ theorem twoSidedSpeedLaw_codedCyl_shift (h : IsReflectedWalk G rate hmin PF) (w 
     simp only [add_zero] at h0
     rw [hset r, h0]
     exact twoSidedSpeedLaw_realCyl_shift h w hrev _ g' r
-  · push_neg at hall
+  · push Not at hall
     obtain ⟨q, hq, hne⟩ := hall
     have hsub : ∀ r' : ℝ, codedCyl PF code J (fun q => (q : ℝ) + r') s ⊆
         {ω | twoSidedReal PF ω ((q : ℝ) + r') = none} := by
       intro r' ω hω
       have hcq := hω q hq
-      simp only [mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       cases hX : twoSidedReal PF ω ((q : ℝ) + r') with
       | none => rfl
       | some x =>
@@ -265,15 +265,15 @@ theorem twoSidedSpeedLaw_codedCyl_singleton_ne_top (h : IsReflectedWalk G rate h
     have hset : codedCyl PF code {q} τ (fun _ => code (some x)) =
         realCyl PF {τ q} fun _ => x := by
       ext ω
-      simp only [codedCyl, realCyl, mem_setOf_eq, Finset.mem_singleton, forall_eq]
+      simp only [codedCyl, realCyl, Set.mem_ofPred_eq, Finset.mem_singleton, forall_eq]
       exact hcode.eq_iff
     rw [hset, twoSidedSpeedLaw_realCyl_singleton h w hrev]
     exact ENNReal.ofReal_ne_top
-  · push_neg at hc
+  · push Not at hc
     have hsub : codedCyl PF code {q} τ (fun _ => c) ⊆ {ω | twoSidedReal PF ω (τ q) = none} := by
       intro ω hω
       have hcq := hω q (Finset.mem_singleton_self q)
-      simp only [mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       cases hX : twoSidedReal PF ω (τ q) with
       | none => rfl
       | some x =>
@@ -339,23 +339,23 @@ theorem isPiSystem_ptCyls : IsPiSystem (ptCyls (S := S)) := by
   rintro _ ⟨J₁, s₁, rfl⟩ _ ⟨J₂, s₂, rfl⟩ ⟨ξ₀, hξ₁, hξ₂⟩
   refine ⟨J₁ ∪ J₂, fun q => if q ∈ J₁ then s₁ q else s₂ q, ?_⟩
   ext ξ
-  simp only [ptCyl, mem_inter_iff, mem_setOf_eq, Finset.mem_union]
+  simp only [ptCyl, mem_inter_iff, Set.mem_ofPred_eq, Finset.mem_union]
   constructor
   · rintro ⟨h₁, h₂⟩ q hq
     by_cases hq₁ : q ∈ J₁
-    · rw [if_pos hq₁]
+    · rw [ite_eq_left hq₁]
       exact h₁ q hq₁
-    · rw [if_neg hq₁]
+    · rw [ite_eq_right hq₁]
       exact h₂ q (hq.resolve_left hq₁)
   · intro hξ
     refine ⟨fun q hq => ?_, fun q hq => ?_⟩
     · have := hξ q (Or.inl hq)
-      rwa [if_pos hq] at this
+      rwa [ite_eq_left hq] at this
     · have := hξ q (Or.inr hq)
       by_cases hq₁ : q ∈ J₁
-      · rw [if_pos hq₁] at this
+      · rw [ite_eq_left hq₁] at this
         rw [this, ← hξ₁ q hq₁, hξ₂ q hq]
-      · rwa [if_neg hq₁] at this
+      · rwa [ite_eq_right hq₁] at this
 
 theorem generateFrom_ptCyls [Countable S] :
     MeasurableSpace.generateFrom (ptCyls (S := S)) = MeasurableSpace.pi := by
@@ -405,7 +405,7 @@ theorem isShiftInvariantMixture_of_codedTwoSidedLaw [Countable S]
         simp [codedCyl]
       rw [hl, hr, measure_univ (μ := twoSidedStartLaw PF v)] at this
       exact this
-    haveI : IsProbabilityMeasure (P v) := ⟨huniv⟩
+    have : IsProbabilityMeasure (P v) := ⟨huniv⟩
     have hmeas : MeasurableSet {ω : CadlagPath S | ω.toFun 0 = code (some v)} :=
       (measurable_eval 0) (measurableSet_singleton _)
     have hone : P v {ω : CadlagPath S | ω.toFun 0 = code (some v)} = 1 := by
@@ -423,7 +423,7 @@ theorem isShiftInvariantMixture_of_codedTwoSidedLaw [Countable S]
       have hm0 : MeasurableSet {ω : PF.Ω | PF.X 0 ω = some v} :=
         PF.measurable_X 0 (measurableSet_singleton _)
       have hc : PF.P v {ω : PF.Ω | PF.X 0 ω = some v}ᶜ = 0 := by
-        rw [compl_setOf]
+        rw [Set.compl_ofPred]
         exact ae_iff.1 (h v).1
       exact (prob_compl_eq_zero_iff hm0).1 hc
     rw [ae_iff]
@@ -449,7 +449,7 @@ theorem isShiftInvariantMixture_of_codedTwoSidedLaw [Countable S]
     rw [h1, h2, hQ, weightedPathMixture_pathCyl PF code P hP w,
       weightedPathMixture_pathCyl PF code P hP w,
       twoSidedSpeedLaw_codedCyl_shift h w hrev code hcode J s r]
-  haveI : Nonempty S := ⟨code none⟩
+  have : Nonempty S := ⟨code none⟩
   obtain ⟨enum, henum⟩ := exists_surjective_nat S
   refine Measure.ext_of_generateFrom_of_iUnion ptCyls (fun n => ptCyl {0} fun _ => enum n)
     generateFrom_ptCyls.symm isPiSystem_ptCyls ?_ (fun n => ⟨{0}, fun _ => enum n, rfl⟩) ?_ ?_

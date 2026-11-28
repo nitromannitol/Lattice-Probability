@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.ZeroConeMass at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMCUpper.ZeroConeMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.WholePlaneMass
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaLimit
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
@@ -91,7 +91,7 @@ theorem exists_zeroConeArea_local_wholePlane
       ∀ r ∈ Ioo (0 : ℝ) 1, ∀ᵐ ω ∂P,
         (zeroConeArea γ X₀ B₀ B₀' ω).restrict (ball 0 r) =
           (wholePlaneArea γ Xt ω).restrict (ball 0 r) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨Xt, hXt, hdec⟩ :=
     MatedCRTHarmonic.GMCFacts.exists_cone_decomposition hγ.1
       D.gff₀ D.bm_B₀ D.bm_B₀' D.indep_cone₀ hγ.2
@@ -210,7 +210,7 @@ theorem upperMassBoundZeroConeModel_holds
       _ ≤ ENNReal.ofReal (C * δ ^ β) :=
         ENNReal.ofReal_le_ofReal
           (mul_le_mul_of_nonneg_right (le_max_left _ _) hpow)
-  · letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  · let : IsProbabilityMeasure P := D.isProbabilityMeasure
     have hδ₀δ : δ₀ ≤ δ := le_of_not_ge hsmall
     have hδpow : δ₀ ^ β ≤ δ ^ β :=
       Real.rpow_le_rpow hδ₀.le hδ₀δ hβ.le

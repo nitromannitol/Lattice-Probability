@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112M5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D112M5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112M4
 
 set_option autoImplicit false
@@ -80,8 +80,8 @@ theorem confHarmPartLink : CONFHarmPartLink := by
   have hHfh : ∀ ω, InnerProductSpace.HarmonicOnNhd (Hf ω) U := fun ω => by
     by_cases hω : ∃ f : ℂ → ℝ, InnerProductSpace.HarmonicOnNhd f U ∧
       ∀ φ : TestOn V, restrictTo V (k ω - X ω) φ = ∫ x, f x * φ x
-    · simp only [hHf, dif_pos hω]; exact hω.choose_spec.1
-    · simp only [hHf, dif_neg hω]; exact InnerProductSpace.harmonicOnNhd_const (s := U) (0 : ℝ)
+    · simp only [hHf, dite_eq_left hω]; exact hω.choose_spec.1
+    · simp only [hHf, dite_eq_right hω]; exact InnerProductSpace.harmonicOnNhd_const (s := U) (0 : ℝ)
   set H₀ : Ω → ℂ → ℝ := fun ω x => Hf ω x + circleAvg (h ω) ρ w with hH₀_def
   have hH₀ : IsHarmPart P h U H₀ := by
     refine ⟨fun ω => (hHfh ω).add (InnerProductSpace.harmonicOnNhd_const (s := U) _),
@@ -137,7 +137,7 @@ theorem confHarmPartLink : CONFHarmPartLink := by
     have hRHS : (fun ω => (∫ x, H₀ ω x * φ x) - (∫ x, φ x) * h ω ψ) =ᵐ[P]
         fun ω => G ω χ := by
       filter_upwards [hharm', hXψ] with ω hω h1
-      have e : Hf ω = hω.choose := dif_pos hω
+      have e : Hf ω = hω.choose := dite_eq_left hω
       have hrep : G ω φ = ∫ x, Hf ω x * φ x := by
         rw [e, ← hkXG ω, ← restrictTo_testOnHE V _ φ hφ]
         exact hω.choose_spec.2 _
@@ -162,14 +162,14 @@ theorem confHarmPartLink : CONFHarmPartLink := by
   have hex : ∃ H, IsHarmPart P h U H := ⟨H₀, hH₀⟩
   have hHP : IsHarmPart P h U (harmPart P h U) := by
     unfold harmPart
-    rw [dif_pos hex]
+    rw [dite_eq_left hex]
     exact hex.choose_spec
   filter_upwards [isHarmPart_ae_eq hU hUb hHP hH₀, hharm'] with ω h1 hω 𝔥 h𝔥 hp u hu
   rw [h1 u hu]
   show Hf ω u + circleAvg (h ω) ρ w = 𝔥 u + circleAvg (h ω) ρ w
   congr 1
   refine eqOn_of_harmonic_pairing hU (hHfh ω) h𝔥 (fun φ => ?_) u hu
-  have e : Hf ω = hω.choose := dif_pos hω
+  have e : Hf ω = hω.choose := dite_eq_left hω
   rw [e, ← hω.choose_spec.2 φ, hp φ]
 
 end LQGMetric.CONF

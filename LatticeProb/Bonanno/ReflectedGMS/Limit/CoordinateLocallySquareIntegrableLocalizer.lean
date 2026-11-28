@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrableLocalizer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrableLocalizer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationFastStopped
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaTimeChangeJumpLaw
 
@@ -61,12 +61,12 @@ theorem hittingAfter_zero_eq_map_symm (X : ℝ≥0 → Ω → β) (Y : ℝ≥0 �
       obtain ⟨j, -, hj⟩ := hex
       exact ⟨e.symm j, zero_le, by rw [← hXY]; exact hj⟩
     have hne : {i : ℝ≥0 | 0 ≤ i ∧ X i ω ∈ s}.Nonempty := hex
-    rw [if_pos hexY, if_pos hex, WithTop.map_coe, hset,
+    rw [ite_eq_left hexY, ite_eq_left hex, WithTop.map_coe, hset,
       AreaTimeChangeJumpLaw.csInf_image_orderIso e.symm hne]
   · have hexY : ¬ ∃ j, 0 ≤ j ∧ Y j ω' ∈ s := by
       rintro ⟨j, -, hj⟩
       exact hex ⟨e j, zero_le, by rw [hXY, e.symm_apply_apply]; exact hj⟩
-    rw [if_neg hexY, if_neg hex]
+    rw [ite_eq_right hexY, ite_eq_right hex]
     rfl
 
 end Hitting

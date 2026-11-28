@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GaussianWeakLimitClosure at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.GaussianWeakLimitClosure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GaussianLimitInputAtTarget
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Probability.Moments.Covariance
@@ -118,7 +118,7 @@ noncomputable def pathCombination {ι : Type*} [Fintype ι] (u : ι → ℝ≥0)
 
 theorem continuous_pathCombination {ι : Type*} [Fintype ι] (u : ι → ℝ≥0)
     (θ : ι → EuclideanSpace ℝ (Fin 2)) : Continuous (pathCombination u θ) :=
-  continuous_finset_sum _ fun i _ => continuous_const.inner (continuous_eval_const (u i))
+  continuous_finsetSum _ fun i _ => continuous_const.inner (continuous_eval_const (u i))
 
 /-- **The finite-dimensional characteristic function of a path law** at a finite family of
 times `u` and directions `θ`. -/
@@ -268,7 +268,7 @@ theorem fddCharFun_of_gaussianLimitInput (h : GaussianLimitInput target ρ)
   -- the mean vanishes
   have hmean : P[pathCombination u θ] = 0 := by
     have : ∫ f, pathCombination u θ f ∂P = ∑ i, ∫ f, X i f ∂P :=
-      integral_finset_sum _ fun i _ => hint i
+      MeasureTheory.integral_finsetSum _ fun i _ => hint i
     rw [this]
     exact Finset.sum_eq_zero fun i _ => h.centered (θ i) (u i)
   -- the variance is the Gaussian quadratic form

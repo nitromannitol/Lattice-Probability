@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerationLabelExhaustion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RegenerationLabelExhaustion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationKernel
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.VaryingVertexIndexing
@@ -53,7 +53,7 @@ open ReflectedGMS.RootedFiniteEnergyDensityMeasurable
 /-! ### 1. The base label -/
 
 theorem exists_active (e : Env) : ∃ n : ℕ, (e.val.1 n).isSome := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   obtain ⟨v⟩ := (inferInstance : Nonempty (Vertex e.val))
   exact ⟨v.val, v.property⟩
 
@@ -287,7 +287,7 @@ noncomputable def levelIndex (e : Env) (a : ℕ) : ℕ :=
   if h : (e.val.1 a).isSome then (labelExhaustion e).nz ⟨a, h⟩ else 0
 
 theorem levelIndex_of_isSome {e : Env} {a : ℕ} (h : (e.val.1 a).isSome) :
-    levelIndex e a = (labelExhaustion e).nz ⟨a, h⟩ := dif_pos h
+    levelIndex e a = (labelExhaustion e).nz ⟨a, h⟩ := dite_eq_left h
 
 theorem measurable_levelIndex (a : ℕ) : Measurable fun e : Env => levelIndex e a := by
   refine measurable_to_countable' fun N => ?_
@@ -306,7 +306,7 @@ theorem measurable_levelIndex (a : ℕ) : Measurable fun e : Env => levelIndex e
         · refine ⟨(mem_levelMemSet ha).1 h1, fun k hk hmem => ?_⟩
           exact Set.mem_iInter.1 h2 ⟨k, hk⟩ ((mem_levelMemSet ha).2 hmem)
         · exact absurd ha hna
-    · have h0 : levelIndex e a = 0 := dif_neg ha
+    · have h0 : levelIndex e a = 0 := dite_eq_right ha
       rw [h0]
       constructor
       · rintro rfl
@@ -353,9 +353,9 @@ theorem labelIndicator_eq_indic {e : Env} {b : ℕ} (hb : (e.val.1 b).isSome) (v
   simp only [ConductanceGraph.indic]
   by_cases hvb : v.val = b
   · have hv' : v = ⟨b, hb⟩ := Subtype.ext hvb
-    rw [labelIndicator, if_pos hvb, if_pos hv']
+    rw [labelIndicator, ite_eq_left hvb, ite_eq_left hv']
   · have hv' : v ≠ ⟨b, hb⟩ := fun h => hvb (congrArg Subtype.val h)
-    rw [labelIndicator, if_neg hvb, if_neg hv']
+    rw [labelIndicator, ite_eq_right hvb, ite_eq_right hv']
 
 theorem natExtend_of_not_isSome {e : Env} (g : Vertex e.val → ℝ) {m : ℕ}
     (hm : ¬ (e.val.1 m).isSome) : natExtend g m = 0 := by
@@ -373,7 +373,7 @@ theorem exists_measurable_harmonicMeasure (N b : ℕ) :
   have huE : ∀ e : Env, (envNatGraph e).HasFiniteEnergy (labelIndicator b) := fun e =>
     (envNatGraph e).hasFiniteEnergy_of_support_subset {b} fun x hx => by
       have hxb : x ≠ b := fun h => hx (Finset.mem_singleton.2 h)
-      rw [labelIndicator, if_neg hxb]
+      rw [labelIndicator, ite_eq_right hxb]
   obtain ⟨f, -, hfmeas, hf⟩ := exists_measurable_anchored_energy_minimizer
     (G := envNatGraph) measurable_envNatGraph_c (A := levelAnchor N)
     (measurableSet_mem_levelAnchor N) (boundaryAnchored_levelAnchor N)
@@ -404,7 +404,7 @@ theorem exists_measurable_harmonicMeasure (N b : ℕ) :
         · have hne : m ≠ b := fun h => hm (h ▸ hb)
           rw [natExtend_of_not_isSome g hm]
           show (0 : ℝ) = labelIndicator b m
-          rw [labelIndicator, if_neg hne]
+          rw [labelIndicator, ite_eq_right hne]
   show (decode e).graph.energyMin (decode_connected e) (levelFinset e N)
       ((decode e).graph.indic ⟨b, hb⟩) ⟨a, ha⟩ = f e a
   rw [← key]
@@ -427,7 +427,7 @@ theorem labelTransProb_of_isSome {N : ℕ} {e : Env} {a b : ℕ} (ha : (e.val.1 
     (hb : (e.val.1 b).isSome) :
     labelTransProb N e a b =
       (decode e).graph.transProb (decode_connected e) (levelFinset e N) ⟨a, ha⟩ ⟨b, hb⟩ :=
-  dif_pos ⟨ha, hb⟩
+  dite_eq_left ⟨ha, hb⟩
 
 open Classical in
 /-- **The label transition probabilities of the level chains are measurable.** -/
@@ -442,20 +442,20 @@ theorem measurable_labelTransProb (N a b : ℕ) :
     funext e
     by_cases h : (e.val.1 a).isSome ∧ (e.val.1 b).isSome
     · have hS : e ∈ {e : Env | (e.val.1 a).isSome} ∩ {e : Env | (e.val.1 b).isSome} := h
-      rw [labelTransProb_of_isSome h.1 h.2, if_pos hS]
+      rw [labelTransProb_of_isSome h.1 h.2, ite_eq_left hS]
       by_cases ha' : (⟨a, h.1⟩ : Vertex e.val) ∈ levelFinset e N
-      · rw [if_pos ((mem_levelMemSet h.1).2 ha'), ConductanceGraph.transProb_of_mem _ _ ha',
+      · rw [ite_eq_left ((mem_levelMemSet h.1).2 ha'), ConductanceGraph.transProb_of_mem _ _ ha',
           pi_eq_slotConductanceMass]
         exact rfl
-      · rw [if_neg (fun hm => ha' ((mem_levelMemSet h.1).1 hm))]
+      · rw [ite_eq_right (fun hm => ha' ((mem_levelMemSet h.1).1 hm))]
         by_cases hb' : (⟨b, h.2⟩ : Vertex e.val) ∈ levelFinset e N
-        · rw [if_pos ((mem_levelMemSet h.2).2 hb'),
+        · rw [ite_eq_left ((mem_levelMemSet h.2).2 hb'),
             ConductanceGraph.transProb_of_not_mem_of_mem _ _ ha' hb', hf e a h.1 h.2]
-        · rw [if_neg (fun hm => hb' ((mem_levelMemSet h.2).1 hm)),
+        · rw [ite_eq_right (fun hm => hb' ((mem_levelMemSet h.2).1 hm)),
             ConductanceGraph.transProb_of_not_mem_of_not_mem _ _ ha' hb']
     · have hS : e ∉ {e : Env | (e.val.1 a).isSome} ∩ {e : Env | (e.val.1 b).isSome} := h
-      rw [if_neg hS]
-      exact dif_neg h
+      rw [ite_eq_right hS]
+      exact dite_eq_right h
   rw [heq]
   refine Measurable.ite ((RegenerationKernel.measurableSet_slotPresent a).inter
       (RegenerationKernel.measurableSet_slotPresent b))
@@ -469,7 +469,7 @@ noncomputable def labelRate (e : Env) (a : ℕ) : ℝ :=
   if h : (e.val.1 a).isSome then areaRate (decode e) ⟨a, h⟩ else 1
 
 theorem labelRate_of_isSome {e : Env} {a : ℕ} (h : (e.val.1 a).isSome) :
-    labelRate e a = areaRate (decode e) ⟨a, h⟩ := dif_pos h
+    labelRate e a = areaRate (decode e) ⟨a, h⟩ := dite_eq_left h
 
 theorem measurable_labelRate (a : ℕ) : Measurable fun e : Env => labelRate e a := by
   classical
@@ -480,10 +480,10 @@ theorem measurable_labelRate (a : ℕ) : Measurable fun e : Env => labelRate e a
     funext e
     by_cases h : (e.val.1 a).isSome
     · have hS : e ∈ {e : Env | (e.val.1 a).isSome} := h
-      rw [labelRate_of_isSome h, if_pos hS, areaRate, pi_eq_slotConductanceMass,
+      rw [labelRate_of_isSome h, ite_eq_left hS, areaRate, pi_eq_slotConductanceMass,
         StatementIngredients.cellArea, ← slotCell_eq_cell e ⟨a, h⟩]
     · have hS : e ∉ {e : Env | (e.val.1 a).isSome} := h
-      rw [labelRate, dif_neg h, if_neg hS]
+      rw [labelRate, dite_eq_right h, ite_eq_right hS]
   rw [heq]
   exact Measurable.ite (RegenerationKernel.measurableSet_slotPresent a)
     ((measurable_slotConductanceMass a).ennreal_toReal.div
