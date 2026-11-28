@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGauss at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGauss at commit 31e7483; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgGaussLim
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
@@ -94,7 +94,7 @@ lemma isCGauss_of_mem_span [IsProbabilityMeasure P] (hX : IsGaussianProcess X P)
   -- the finite-dimensional Gaussian vector and the functional
   let L : (s → ℝ) →L[ℝ] ℝ := ∑ i : s, c i • ContinuousLinearMap.proj i
   have hL : ∀ x : s → ℝ, L x = ∑ i : s, c i * x i := fun x => by
-    simp [L, ContinuousLinearMap.sum_apply]
+    simp [L]
   have hG : HasGaussianLaw (fun ω => L (s.restrict (X · ω))) P :=
     (hX.hasGaussianLaw s).map_fun L
   have hae : (fun ω => L (s.restrict (X · ω))) =ᵐ[P]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Induction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Induction at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Order.Interval.Finset.Nat
@@ -57,7 +57,7 @@ theorem j2_abstract_induction {Λ r V : ℕ → ℝ} {Ccmp cq Cv s : ℝ}
     by_cases hkK : K ≤ k
     · exact (hK₁ K hKK₁ k hkK (hk hkK)).trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) (Nat.cast_nonneg K))
-    · push_neg at hkK
+    · push Not at hkK
       have hmax : max (k : ℝ) 1 ≤ K := max_le (by exact_mod_cast hkK.le) hK1r
       calc V k ≤ Cv * max (k : ℝ) 1 := hV0 k
         _ ≤ Cv * K := mul_le_mul_of_nonneg_left hmax hCv
