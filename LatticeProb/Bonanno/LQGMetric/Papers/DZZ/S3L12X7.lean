@@ -32,7 +32,7 @@ lemma dd_sublist : ∀ l : List DyBox, (dd l).Sublist l
     simp only [dd]
     split_ifs
     · exact ih.cons a
-    · exact ih.List.Sublist.cons_cons a
+    · exact ih.cons_cons a
 
 /-- No `Q, ¬Q, Q` pattern in a sublist. -/
 def NoGap {α : Type*} (Q : α → Prop) (L : List α) : Prop :=
