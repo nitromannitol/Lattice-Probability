@@ -893,3 +893,5 @@ library.
 #print axioms LatticeProb.TestFunctionLogIntegrable.diag_nonneg
 #print axioms LatticeProb.TestFunctionLogIntegrable.integrable_abs_test_mul_diag
 #print axioms LatticeProb.measurable_radialPoint
+#print axioms LatticeProb.polygonalUnicoherence
+#print axioms LatticeProb.polygonalJaniszewski
