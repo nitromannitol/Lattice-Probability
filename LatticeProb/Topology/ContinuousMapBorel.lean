@@ -3,6 +3,7 @@ Adapted from Mathlib's `MeasureTheory.Constructions.BorelSpace.ContinuousMap` (c
 Copyright (c) 2025 Etienne Marion. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Etienne Marion, Rémy Degenne
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.Topology.CompactOpen
@@ -98,7 +99,7 @@ theorem borel_eq_iSup_comap_eval :
   -- Let `V` be the finite unions of sets of `countableBasis Y`; it is countable.
   let V := Set.sUnion '' {f : Set (Set Y) | f.Finite ∧ f ⊆ countableBasis Y}
   have cV : V.Countable :=
-    (Set.countable_setOf_finite_subset (countable_countableBasis Y)).image _
+    (Set.countable_ofPred_finite_subset (countable_countableBasis Y)).image _
   -- Because `Y` is regular, every point of `U` has a basis set whose closure lies in `U`.
   -- For any continuous `f` such that `f '' K ⊆ U`, because `K` is compact, finitely many of
   -- these basis sets cover `f '' K`; their finite union `v` lies in `V` and `f '' K ⊆ v`.

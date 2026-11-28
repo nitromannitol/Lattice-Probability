@@ -1,6 +1,7 @@
 /- Measurability of strict positivity throughout a compact set.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Topology.Order.Compact
@@ -23,7 +24,7 @@ theorem measurableSet_forall_pos
   have heq : {ω | ∀ x, 0 < u ω x} =
       ⋃ q : ℚ, {ω | (0 : ℝ) < q} ∩ ⋂ x ∈ D, {ω | (q : ℝ) ≤ u ω x} := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_iInter]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, mem_iInter]
     constructor
     · intro h
       by_cases hX : Nonempty X

@@ -32,7 +32,7 @@ theorem unifIntegrable_one_of_norm_le_one {g : ℕ → Ω → ℂ} (hg : ∀ n, 
   refine unifIntegrable_of le_rfl ENNReal.one_ne_top hg fun ε _ => ⟨2, fun n => ?_⟩
   have hempty : {x : Ω | (2 : ℝ≥0) ≤ ‖g n x‖₊} = ∅ := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_le]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
     have h2 : ‖g n x‖₊ ≤ 1 := by exact_mod_cast h1 n x
     exact lt_of_le_of_lt h2 one_lt_two
   rw [hempty, Set.indicator_empty]
@@ -76,7 +76,7 @@ theorem unifIntegrable_one_of_sq_integral_le [IsProbabilityMeasure P] {f : ℕ �
     refine ⟨{x : Ω | (⟨C, hCpos.le⟩ : ℝ≥0) ≤ ‖g x‖₊}.indicator g,
       hg.indicator (hg.measurable.nnnorm measurableSet_Ici), ?_⟩
     filter_upwards [hfg] with x hx
-    simp only [Set.indicator_apply, Set.mem_setOf_eq, hx]
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq, hx]
   calc eLpNorm ({x : Ω | (⟨C, hCpos.le⟩ : ℝ≥0) ≤ ‖f n x‖₊}.indicator (f n)) 1 P
       = ∫⁻ x, ‖{x : Ω | (⟨C, hCpos.le⟩ : ℝ≥0) ≤ ‖f n x‖₊}.indicator (f n) x‖ₑ ∂P :=
         eLpNorm_one_eq_lintegral_enorm hmInd
@@ -136,7 +136,7 @@ theorem tendstoInMeasure_mul_zero_of_sq_integral_le [IsProbabilityMeasure P] {T 
       {ω | M ≤ ‖T n ω‖} ∪ {ω | ε / M ≤ ‖V n ω‖} := by
     intro ω hω
     by_contra hcon
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_le] at hcon hω
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_le] at hcon hω
     obtain ⟨h1, h2⟩ := hcon
     rw [lt_div_iff₀ hM] at h2
     rw [norm_mul] at hω
