@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CompactVertexSpace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CompactVertexSpace at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -49,7 +49,7 @@ theorem vertex_injective : Function.Injective (vertex feature bound hbound) := b
   intro x y h
   have hxy := congrArg (fun z : Space feature bound hbound => (z.1.1 x : ℝ)) h
   by_contra hne
-  simpa [vertex, evaluation, Ne.symm hne] using hxy
+  simp [vertex, evaluation, Ne.symm hne] at hxy
 
 theorem closure_coordinate_dichotomy (x : V) (z : Space feature bound hbound) :
     z.1 = evaluation feature bound hbound x ∨ (z.1.1 x : ℝ) = 0 := by

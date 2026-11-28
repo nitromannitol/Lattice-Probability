@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4cO.Concat at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4cO.Concat at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib
 
 /-!
@@ -86,10 +86,10 @@ theorem segIdx_eq {len : ℕ → ℝ} (hpos : ∀ n, 0 < len n) {n : ℕ} {t : �
     (h1 : cumT len n ≤ t) (h2 : t < cumT len (n + 1)) : segIdx len t = n := by
   have hex : ∃ n, t < cumT len (n + 1) := ⟨n, h2⟩
   unfold segIdx
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   refine le_antisymm (Nat.find_min' hex h2) ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hm := Nat.find_spec hex
   have : cumT len (Nat.find hex + 1) ≤ cumT len n :=
     (cumT_strictMono hpos).monotone (Nat.succ_le_of_lt hlt)
@@ -102,14 +102,14 @@ theorem segIdx_spec {len : ℕ → ℝ} (hpos : ∀ n, 0 < len n)
   have hex : ∃ n, t < cumT len (n + 1) :=
     ⟨N, lt_of_lt_of_le (by linarith) (hN.trans ((cumT_strictMono hpos).monotone (Nat.le_succ N)))⟩
   unfold segIdx
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   refine ⟨?_, Nat.find_spec hex⟩
   rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos'
   · rw [h0, cumT_zero]
     exact ht
   · obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hpos'.ne'
     have hmin := Nat.find_min hex (show k < Nat.find hex by omega)
-    push_neg at hmin
+    push Not at hmin
     rw [hk]
     exact hmin
 
@@ -129,7 +129,7 @@ theorem concatPath_eq_of_mem (hpos : ∀ n, 0 < len n)
     concatPath f len t = f n (t - cumT len n) := by
   have ht0 : 0 ≤ t := (cumT_nonneg hpos n).trans ht.1
   unfold concatPath
-  rw [if_neg (not_lt.2 ht0)]
+  rw [ite_eq_right (not_lt.2 ht0)]
   rcases eq_or_lt_of_le ht.2 with heq | hlt
   · have hidx : segIdx len t = n + 1 := by
       refine segIdx_eq hpos (le_of_eq heq.symm) ?_
@@ -144,10 +144,10 @@ theorem concatPath_of_nonpos {t : ℝ} (hpos : ∀ n, 0 < len n) (ht : t ≤ 0) 
     concatPath f len t = f 0 0 := by
   unfold concatPath
   rcases eq_or_lt_of_le ht with h0 | hlt
-  · rw [if_neg (not_lt.2 (le_of_eq h0.symm)), h0,
+  · rw [ite_eq_right (not_lt.2 (le_of_eq h0.symm)), h0,
       segIdx_eq hpos (le_of_eq (cumT_zero len)) (by rw [cumT_succ, cumT_zero]; linarith [hpos 0]),
       cumT_zero, sub_zero]
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
 
 theorem continuous_concatPath (hpos : ∀ n, 0 < len n)
     (hunb : ∀ K : ℝ, ∃ N, K ≤ cumT len N) (hcont : ∀ n, Continuous (f n))

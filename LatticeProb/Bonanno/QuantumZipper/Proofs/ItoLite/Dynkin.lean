@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.ItoLite.Dynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.ItoLite.Dynkin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMMoments
 import Mathlib.Probability.Martingale.Basic
 import Mathlib.Probability.Independence.Integration
@@ -186,7 +186,7 @@ theorem norm_fderiv_fderiv_apply_le (F : E → ℝ) (y v w : E) :
 
 theorem abs_sub_apply_two_le (A A' : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ) (v : E) :
     |A ![v, v] - A' ![v, v]| ≤ ‖A - A'‖ * ‖v‖ ^ 2 := by
-  rw [← ContinuousMultilinearMap.sub_apply]
+  rw [← sub_apply]
   have := (A - A').le_opNorm ![v, v]
   simpa [Fin.prod_univ_two, sq] using this
 
@@ -241,7 +241,7 @@ theorem taylor2_bound {F : E → ℝ} (hF : ContDiff ℝ 3 F) {C : ℝ} (hC0 : 0
     have hC := ((hasDerivAt_pow 2 τ).div_const 2).mul_const (D2 x w w)
     rw [hk]
     refine ((hA.sub hB).sub hC).congr_deriv ?_
-    simp only [hk1, zero_smul, add_zero, zero_mul, sub_zero, one_mul, id]
+    simp only [hk1, zero_smul, add_zero, zero_mul, sub_zero, one_mul]
     norm_num
     ring
   have hkb : ∀ τ ∈ Set.Icc (0 : ℝ) 1, ‖k τ - k 0‖ ≤ C * ‖w‖ ^ 3 * (τ - 0) := by
@@ -295,7 +295,7 @@ theorem intervalIntegrable_of_selfConsistent {b : E → E} (hbc : Continuous b) 
   have hSbdd : BddAbove S := by
     refine ⟨T, fun t ht => ?_⟩
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hnot (ht.2.mono_set (by
       rw [Set.uIcc_of_le hT, Set.uIcc_of_le ht.1]
       exact Set.Icc_subset_Icc le_rfl hlt.le))
@@ -304,7 +304,7 @@ theorem intervalIntegrable_of_selfConsistent {b : E → E} (hbc : Continuous b) 
   have hts0 : 0 ≤ ts := le_csSup hSbdd hS0
   have htsT : ts ≤ T := csSup_le ⟨0, hS0⟩ fun t ht => by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     exact hnot (ht.2.mono_set (by
       rw [Set.uIcc_of_le hT, Set.uIcc_of_le ht.1]
       exact Set.Icc_subset_Icc le_rfl hlt.le))
@@ -487,8 +487,8 @@ theorem step_pathwise {F : E → ℝ} (hF : ContDiff ℝ 3 F) {C Mb : ℝ} (hC0 
   have eQw : Q (p a) ![w, w] = D2 (p a) I I + Δ * D2 (p a) I e + Δ * D2 (p a) e I
       + Δ ^ 2 * Q (p a) ![e, e] := by
     rw [hQv, hQv]
-    simp only [hw, map_add, map_smul, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [hw, map_add, map_smul, add_apply,
+      smul_apply, smul_eq_mul]
     ring
   have key : F (p (a + h)) - F (p a) - (∫ r in a..(a + h), dynkinGen b e F (p r))
       - Δ * D1 (p a) e - (1 / 2) * Q (p a) ![e, e] * (Δ ^ 2 - h)
@@ -524,7 +524,7 @@ theorem step_pathwise {F : E → ℝ} (hF : ContDiff ℝ 3 F) {C Mb : ℝ} (hC0 
       (Filter.Eventually.of_forall fun r hr => ?_)
       ((continuous_const.add (continuous_const.mul hβc)).intervalIntegrable _ _)).trans ?_
     · have hr' : r ∈ Set.Icc a (a + h) := ⟨hr.1.le, hr.2⟩
-      rw [← ContinuousLinearMap.sub_apply]
+      rw [← sub_apply]
       calc ‖(D1 (p a) - D1 (p r)) (b (p r))‖ ≤ ‖D1 (p a) - D1 (p r)‖ * ‖b (p r)‖ :=
             ContinuousLinearMap.le_opNorm _ _
         _ ≤ (C * (Mb * h + ‖e‖ * |β r - β a|)) * Mb := by
@@ -596,6 +596,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 �
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
+omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 /-- The time integral `∫₀ᵗ φ(X_r) dr` of an adapted path-continuous process is
 `𝓕_t`-measurable. -/
 theorem measurable_integral_adapted {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -639,6 +640,7 @@ theorem integral_mul_incr (hB : IsPreBrownianReal B P) (hBm : ∀ r, Measurable 
   have h1 := hξY.integral_mul_eq_mul_integral hξm.aestronglyMeasurable hYm.aestronglyMeasurable
   simpa only [Pi.mul_apply] using h1
 
+omit mΩ [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- Path continuity of a solution of the integral equation. -/
 theorem continuous_of_integralEq (hBc : ∀ ω, Continuous (B · ω)) {b : E → E}
     (hbc : Continuous b) {Mb : ℝ} (hbM : ∀ x, ‖b x‖ ≤ Mb) {u e : E} {U : ℝ≥0 → Ω → E}

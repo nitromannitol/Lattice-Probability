@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2Ros at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2Ros at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -38,9 +38,9 @@ lemma rpow_sub_one_le_young {x l q : ℝ} (hx : 0 ≤ x) (hl : 0 < l) (hq : 1 �
     have := Real.rpow_le_rpow hx hx' (by linarith : (0 : ℝ) ≤ q - 1)
     rw [Real.inv_rpow hl.le, ← Real.rpow_neg hl.le, neg_sub] at this
     linarith
-  · push_neg at h
+  · push Not at h
     have hx0 : 0 < x := by
-      by_contra h'; push_neg at h'
+      by_contra h'; push Not at h'
       have : x = 0 := le_antisymm h' hx
       rw [this, mul_zero] at h; linarith
     rw [Real.rpow_sub_one hx0.ne']

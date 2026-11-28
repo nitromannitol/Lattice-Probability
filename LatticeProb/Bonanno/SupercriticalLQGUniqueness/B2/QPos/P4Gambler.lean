@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4Gambler at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P4Gambler at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and linter-suggested tactic edits are applied.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib
 
@@ -31,16 +31,16 @@ def gam (h : ℤ → ℝ) (i : ℤ) : ℝ := if i = 0 then h 0 else (h (i + 1) +
 def gamA (A : ℤ) (h : ℤ → ℝ) (i : ℤ) : ℝ :=
   if i = 0 ∨ A ≤ |i| then h i else (h (i + 1) + h (i - 1)) / 2
 
-theorem gam_of_zero (h : ℤ → ℝ) : gam h 0 = h 0 := if_pos rfl
+theorem gam_of_zero (h : ℤ → ℝ) : gam h 0 = h 0 := ite_eq_left rfl
 
 theorem gam_of_ne (h : ℤ → ℝ) {i : ℤ} (hi : i ≠ 0) : gam h i = (h (i + 1) + h (i - 1)) / 2 :=
-  if_neg hi
+  ite_eq_right hi
 
 theorem gamA_of_frozen (A : ℤ) (h : ℤ → ℝ) {i : ℤ} (hi : i = 0 ∨ A ≤ |i|) : gamA A h i = h i :=
-  if_pos hi
+  ite_eq_left hi
 
 theorem gamA_of_mid (A : ℤ) (h : ℤ → ℝ) {i : ℤ} (hi : ¬ (i = 0 ∨ A ≤ |i|)) :
-    gamA A h i = (h (i + 1) + h (i - 1)) / 2 := if_neg hi
+    gamA A h i = (h (i + 1) + h (i - 1)) / 2 := ite_eq_right hi
 
 theorem gamA_mono (A : ℤ) {f g : ℤ → ℝ} (h : ∀ i, f i ≤ g i) (i : ℤ) :
     gamA A f i ≤ gamA A g i := by
@@ -134,7 +134,7 @@ theorem gamIter_le_gamAIter (A : ℤ) (t : ℕ) (i : ℤ) :
       rw [gamIter_zero, gamAIter_frozen A _ nz (Or.inl rfl)]
     · by_cases hA : A ≤ |i|
       · rw [gamAIter_frozen A _ nz (Or.inr hA)]
-        have hnz : nz i = 1 := by unfold nz; rw [if_neg h0]
+        have hnz : nz i = 1 := by unfold nz; rw [ite_eq_right h0]
         rw [hnz]
         exact gamIter_le_one (t + 1) nz_le_one i
       · rw [Function.iterate_succ_apply', Function.iterate_succ_apply', gam_of_ne _ h0,
@@ -148,7 +148,7 @@ theorem gamA_ruinFn (A : ℤ) (hA : 1 ≤ A) (i : ℤ) : gamA A (ruinFn A) i = r
   by_cases h : i = 0 ∨ A ≤ |i|
   · rw [gamA_of_frozen A _ h]
   · rw [gamA_of_mid A _ h]
-    push_neg at h
+    push Not at h
     obtain ⟨h0, hlt⟩ := h
     unfold ruinFn
     have hApos : (0 : ℝ) < A := by exact_mod_cast (show (0 : ℤ) < A by omega)
@@ -204,10 +204,10 @@ theorem midInd_le_occ_sub (A : ℤ) (i : ℤ) :
     midInd A i ≤ occFn A i - gamA A (occFn A) i := by
   by_cases h : i = 0 ∨ A ≤ |i|
   · rw [gamA_of_frozen A _ h]
-    unfold midInd; rw [if_pos h]; simp
+    unfold midInd; rw [ite_eq_left h]; simp
   · rw [gamA_of_mid A _ h]
-    unfold midInd; rw [if_neg h]
-    push_neg at h
+    unfold midInd; rw [ite_eq_right h]
+    push Not at h
     obtain ⟨h0, hlt⟩ := h
     rcases lt_or_gt_of_ne h0 with hneg | hpos
     · have ha : |i| = -i := abs_of_neg hneg
@@ -238,7 +238,7 @@ theorem gamA_midInd_le (A : ℤ) (i : ℤ) : gamA A (midInd A) i ≤ midInd A i 
   · rw [gamA_of_frozen A _ h]
   · rw [gamA_of_mid A _ h]
     unfold midInd
-    rw [if_neg h]
+    rw [ite_eq_right h]
     have h1 : midInd A (i + 1) ≤ 1 := by unfold midInd; split_ifs <;> norm_num
     have h2 : midInd A (i - 1) ≤ 1 := by unfold midInd; split_ifs <;> norm_num
     unfold midInd at h1 h2
@@ -289,16 +289,16 @@ theorem nz_le_far_add_mid (A : ℤ) (hA : 1 ≤ A) (j : ℤ) :
   have hr := ruinFn_nonneg A hA j
   have hApos : (0 : ℝ) < A := by exact_mod_cast (show (0 : ℤ) < A by omega)
   by_cases h1 : j = 0
-  · unfold nz; rw [if_pos h1]
-    unfold midInd; rw [if_pos (Or.inl h1)]
+  · unfold nz; rw [ite_eq_left h1]
+    unfold midInd; rw [ite_eq_left (Or.inl h1)]
     linarith
-  · unfold nz; rw [if_neg h1]
+  · unfold nz; rw [ite_eq_right h1]
     by_cases h2 : A ≤ |j|
-    · unfold midInd; rw [if_pos (Or.inr h2)]
+    · unfold midInd; rw [ite_eq_left (Or.inr h2)]
       unfold ruinFn
       rw [min_eq_right h2, div_self hApos.ne']
       norm_num
-    · unfold midInd; rw [if_neg (by tauto)]
+    · unfold midInd; rw [ite_eq_right (by tauto)]
       linarith
 
 theorem gamAIter_midInd_anti' (A : ℤ) (i : ℤ) (s k : ℕ) :
@@ -327,12 +327,12 @@ theorem gamIter_nz_le (A : ℕ) (hA : 1 ≤ A) (i : ℤ) :
     unfold ruinFn
     have : ((min |i| Az : ℤ) : ℝ) ≤ |(i : ℝ)| := by
       have := min_le_left |i| Az
-      have h' : ((min |i| Az : ℤ) : ℝ) ≤ ((|i| : ℤ) : ℝ) := by exact_mod_cast this
-      simpa using h'
+      have _h' : ((min |i| Az : ℤ) : ℝ) ≤ ((|i| : ℤ) : ℝ) := by exact_mod_cast this
+      simp
     simp only [Az]
     push_cast
     gcongr
-    simpa using this
+    simp
   
   have hmid : (gamA Az)^[A ^ 2] (midInd Az) i ≤ |(i : ℝ)| / A := by
     have hs := sum_gamAIter_midInd_le Az (A ^ 2) i

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_5ProofLocTight at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_5ProofLocTight at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.LQGMetric.Prob.PolishContinuousMap
 import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
@@ -43,7 +43,7 @@ theorem mem_ballN_ceil (x : ℂ × ℂ) : x ∈ ballN ⌈‖x‖⌉₊ := by
 /-- **compactness** of `{f | f|_{B̄(0,n)} ∈ Cₙ ∀ n}` for compact `Cₙ` -/
 theorem isCompact_setOf_restrN_mem (C : (n : ℕ) → Set C(ballN n, ℝ))
     (hC : ∀ n, IsCompact (C n)) : IsCompact {f : C(ℂ × ℂ, ℝ) | ∀ n, restrN n f ∈ C n} := by
-  haveI := polishSpace_continuousMap (ℂ × ℂ) ℝ
+  have := polishSpace_continuousMap (ℂ × ℂ) ℝ
   refine IsSeqCompact.isCompact fun f hf => ?_
   set F : ℕ → (n : ℕ) → C(ballN n, ℝ) := fun k n => restrN n (f k)
   have hpi : IsCompact (Set.pi univ C) := isCompact_univ_pi hC

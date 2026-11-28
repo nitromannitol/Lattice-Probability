@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108L2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D108L2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Probability.Martingale.Convergence
 import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Integral.Prod
@@ -61,8 +61,8 @@ theorem integral_mul_ge_of_filtration (ℱ : Filtration ℕ m0) {f g : Ω → �
     rwa [h2] at h1
   have hF := hlim hf hfi
   have hG := hlim hg hgi
-  have hbF : ∀ n, ∀ᵐ ω ∂P, |(P[f | ℱ n]) ω| ≤ Cf := fun n => ae_bdd_condExp_of_ae_bdd hfb
-  have hbG : ∀ n, ∀ᵐ ω ∂P, |(P[g | ℱ n]) ω| ≤ Cg := fun n => ae_bdd_condExp_of_ae_bdd hgb
+  have hbF : ∀ n, ∀ᵐ ω ∂P, |(P[f | ℱ n]) ω| ≤ Cf := fun n => ae_bdd_abs_condExp_of_ae_bdd_abs hfb
+  have hbG : ∀ n, ∀ᵐ ω ∂P, |(P[g | ℱ n]) ω| ≤ Cg := fun n => ae_bdd_abs_condExp_of_ae_bdd_abs hgb
   have hmF : ∀ n, AEStronglyMeasurable (P[f | ℱ n]) P := fun n =>
     (stronglyMeasurable_condExp.mono (ℱ.le n)).aestronglyMeasurable
   have hmG : ∀ n, AEStronglyMeasurable (P[g | ℱ n]) P := fun n =>

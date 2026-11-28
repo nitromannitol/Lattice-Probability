@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.MQ.HarmGrad at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.MQ.HarmGrad at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Analysis.Complex.BorelCaratheodory
 import Mathlib.Analysis.Complex.Harmonic.Analytic
 import Mathlib.Analysis.Complex.Liouville
@@ -51,7 +51,7 @@ theorem norm_fderiv_le_of_harmonic {g : ℂ → ℝ} {w : ℂ} {s M a : ℝ} (hs
     intro ζ hζ
     have hwζ : w + ζ ∈ ball w s := by
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left]; simpa using hζ
-    simp only [mem_setOf_eq, hHdef, Complex.sub_re]
+    simp only [mem_ofPred_eq, hHdef, Complex.sub_re]
     have e1 : (F (w + ζ)).re = g (w + ζ) := hFre hwζ
     have e2 : (F w).re = g w := hFre hw
     rw [e1, e2]
@@ -96,9 +96,9 @@ theorem norm_fderiv_le_of_harmonic {g : ℂ → ℝ} {w : ℂ} {s M a : ℝ} (hs
     exact (hFre hy).symm
   rw [hgL.fderiv]
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-  simp only [hLdef, ContinuousLinearMap.coe_comp', Function.comp_apply,
+  simp only [hLdef, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, Complex.reCLM_apply, Real.norm_eq_abs]
+    one_apply_eq_self, Complex.reCLM_apply, Real.norm_eq_abs]
   calc |(v • d).re| ≤ ‖v • d‖ := Complex.abs_re_le_norm _
     _ = ‖v‖ * ‖d‖ := norm_smul _ _
     _ ≤ 8 * M / s * ‖v‖ := by rw [mul_comm]; exact mul_le_mul_of_nonneg_right hdle (norm_nonneg _)

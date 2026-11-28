@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.LaplaceFunctionUniqueness at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.LaplaceFunctionUniqueness at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.LaplaceMeasureUniqueness
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -52,10 +52,10 @@ theorem ae_eq_of_integral_exp_neg_mul_eq
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (Real.exp_pos _).le (hg_nonneg t ht))]
     simpa only [neg_mul, one_mul] using
       mul_le_of_le_one_right (Real.exp_pos (-t)).le (hg_le_one t ht)
-  letI : IsFiniteMeasure μf := isFiniteMeasure_withDensity_ofReal hρf
-  letI : IsFiniteMeasure μg := isFiniteMeasure_withDensity_ofReal hρg
-  letI : IsFiniteMeasure νf := Measure.isFiniteMeasure_map μf Real.toNNReal
-  letI : IsFiniteMeasure νg := Measure.isFiniteMeasure_map μg Real.toNNReal
+  let : IsFiniteMeasure μf := isFiniteMeasure_withDensity_ofReal hρf
+  let : IsFiniteMeasure μg := isFiniteMeasure_withDensity_ofReal hρg
+  let : IsFiniteMeasure νf := Measure.isFiniteMeasure_map μf Real.toNNReal
+  let : IsFiniteMeasure νg := Measure.isFiniteMeasure_map μg Real.toNNReal
 
   have hν : νf = νg := by
     apply measure_eq_of_integral_exp_neg_nat_mul_eq

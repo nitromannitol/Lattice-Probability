@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyHeatMatrixBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyHeatMatrixBounds at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -27,6 +27,7 @@ lemma isSubstochastic_one : IsSubstochastic (1 : Matrix V V ℝ) := by
   · intro v
     simp [Matrix.one_apply]
 
+omit [DecidableEq V] in
 lemma IsSubstochastic.mul {P Q : Matrix V V ℝ}
     (hP : IsSubstochastic P) (hQ : IsSubstochastic Q) : IsSubstochastic (P * Q) := by
   constructor
@@ -122,6 +123,7 @@ lemma isMassReversible_iff_semiconj (m : V → ℝ) (P : Matrix V V ℝ) :
     simpa only [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.transpose_apply,
       mul_comm (P w v)] using hh
 
+omit [Fintype V] [DecidableEq V] in
 lemma IsMassReversible.smul {m : V → ℝ} {P : Matrix V V ℝ}
     (hP : IsMassReversible m P) (t : ℝ) : IsMassReversible m (t • P) := by
   intro v w
@@ -138,6 +140,7 @@ lemma IsMassReversible.exp {m : V → ℝ} {P : Matrix V V ℝ}
   rw [Matrix.exp_transpose P] at h
   exact h
 
+omit [DecidableEq V] in
 /-- Cauchy–Schwarz in the tile-mass measure, in the squared form needed for
 the survival estimate. -/
 lemma weighted_sum_sq_le (m f : V → ℝ) (hm : ∀ v, 0 ≤ m v) :

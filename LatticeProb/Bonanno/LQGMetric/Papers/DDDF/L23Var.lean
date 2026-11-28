@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L23Var at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.L23Var at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Topology.MetricSpace.Sequences
 
@@ -42,7 +42,7 @@ lemma exists_bound_integral {X : ℕ → Ω → ℝ} {Xl : Ω → ℝ} (hm : ∀
   have hEm : ∀ M, MeasurableSet (E M) := fun M =>
     MeasurableSet.iInter fun k => measurableSet_le (continuous_abs.measurable.comp (hm k)) measurable_const
   have hEmono : Monotone E := fun M M' h ω hω => by
-    simp only [hE, mem_iInter, mem_setOf_eq] at hω ⊢
+    simp only [hE, mem_iInter, mem_ofPred_eq] at hω ⊢
     exact fun k => (hω k).trans (by exact_mod_cast h)
   have hEU : (⋃ M, E M) = univ := by
     refine eq_univ_of_forall fun ω => ?_
@@ -58,11 +58,11 @@ lemma exists_bound_integral {X : ℕ → Ω → ℝ} {Xl : Ω → ℝ} (hm : ∀
   have hc0 : 0 < c := by positivity
   refine ⟨M + c, fun k => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hsub : E M ⊆ {ω | c ≤ |X k ω - P[X k]|} := by
     intro ω hω
-    have h1 : |X k ω| ≤ M := by simp only [hE, mem_iInter, mem_setOf_eq] at hω; exact hω k
-    simp only [mem_setOf_eq]
+    have h1 : |X k ω| ≤ M := by simp only [hE, mem_iInter, mem_ofPred_eq] at hω; exact hω k
+    simp only [mem_ofPred_eq]
     have := abs_sub_abs_le_abs_sub (P[X k]) (X k ω)
     rw [abs_sub_comm] at this
     linarith

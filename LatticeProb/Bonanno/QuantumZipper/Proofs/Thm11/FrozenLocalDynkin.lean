@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm11.FrozenLocalDynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm11.FrozenLocalDynkin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.Dynkin
 import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.OptionalStopping
 import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -312,7 +312,7 @@ theorem martingale_localDynkin_stopped (hB : IsPreBrownianReal B P)
         intro j hj
         refine ⟨fun h => h.resolve_right fun h' => ?_, Or.inl⟩
         have := hRb j hj
-        simp only [mem_setOf_eq] at h'
+        simp only [mem_ofPred_eq] at h'
         linarith
       have hex : (∃ j ∈ Icc (0 : ℝ≥0) T, U j ω ∈ ClR R) ↔ ∃ j ∈ Icc (0 : ℝ≥0) T, U j ω ∈ Cl :=
         ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, (hiff j hj).1 h⟩, fun ⟨j, hj, h⟩ => ⟨j, hj, (hiff j hj).2 h⟩⟩
@@ -321,8 +321,8 @@ theorem martingale_localDynkin_stopped (hB : IsPreBrownianReal B P)
         exact ⟨fun ⟨hj, h⟩ => ⟨hj, (hiff j hj).1 h⟩, fun ⟨hj, h⟩ => ⟨hj, (hiff j hj).2 h⟩⟩
       simp only [ρ, τ, hittingBtwn, hset]
       by_cases h : ∃ j ∈ Icc (0 : ℝ≥0) T, U j ω ∈ Cl
-      · rw [if_pos h, if_pos (hex.2 h)]
-      · rw [if_neg h, if_neg (fun h' => h (hex.1 h'))]
+      · rw [ite_eq_left h, ite_eq_left (hex.2 h)]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h (hex.1 h'))]
     simp only [G, FR]
     rw [hρτ]
     have hmemK : U (min t (τ ω)) ω ∈ K := by

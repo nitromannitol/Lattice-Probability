@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSeparatorFiber at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSeparatorFiber at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoDegree
 import Mathlib.Topology.Separation.Hausdorff
 
@@ -58,7 +58,7 @@ theorem laneC_exists_fiber_lift_disagreement
     rw [continuousOn_iff_continuous_domRestrict]
     have heq : X.domRestrict L' = fun z : X => H z := by
       funext z
-      exact dif_pos z.2
+      exact dite_eq_left z.2
     rw [heq]
     exact H.continuous
   apply hnolog
@@ -71,7 +71,7 @@ theorem laneC_exists_fiber_lift_disagreement
   change Complex.exp (L' (ρ t)) = g (ρ t)
   rw [show L' (ρ t) = H (F ⟨t, ht⟩) by
     dsimp [L', F, f, X]
-    rw [dif_pos (mem_image_of_mem ρ ht)]]
+    rw [dite_eq_left (mem_image_of_mem ρ ht)]]
   rw [hcomp]
   exact hexp t ht
 

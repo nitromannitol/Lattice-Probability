@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.G4CMeasLusin at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Thm18.G4CMeasLusin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Measure.WithDensityFinite
@@ -74,7 +74,7 @@ lemma lusinCyl_mono_update (k : ℕ) (m : ℕ → ℕ) :
   intro j j' hjj' x hx i hi
   have := hx i hi
   rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi | rfl
-  · rwa [Function.update_of_ne hi.ne] at this ⊢
+  · rw [Function.update_of_ne hi.ne] at this ⊢; assumption
   · simp only [Function.update_self] at this ⊢
     exact this.trans hjj'
 

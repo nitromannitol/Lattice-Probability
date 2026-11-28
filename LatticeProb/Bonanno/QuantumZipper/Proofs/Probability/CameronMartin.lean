@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.CameronMartin at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Probability.CameronMartin at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed. -/
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.Real
@@ -76,8 +76,8 @@ lemma hasGaussianLaw_finsetComb (T : Finset I) (a : I → ℝ) :
       fun ω ↦ (∑ i : T, a i • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : T ↦ ℝ) i)
         (T.restrict (X · ω)) := by
     funext ω
-    rw [ContinuousLinearMap.sum_apply]
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.proj_apply, Finset.restrict,
+    rw [sum_apply]
+    simp only [smul_apply, ContinuousLinearMap.proj_apply, Finset.restrict,
       smul_eq_mul]
     exact (Finset.sum_coe_sort T (fun i ↦ a i * X i ω)).symm
   rw [heq]; exact h
@@ -250,7 +250,7 @@ lemma strongDual_restrict_eq_sum (J J' : Finset I) (hJ : J ⊆ J')
   rw [← Finset.sum_subset hJ (fun j _ hj ↦ by simp [hj])]
   rw [← Finset.sum_coe_sort J]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
-  simp only [Finset.restrict, smul_eq_mul, dif_pos j.2]
+  simp only [Finset.restrict, smul_eq_mul, dite_eq_left j.2]
   rw [mul_comm]; rfl
 
 open Classical in
@@ -352,7 +352,7 @@ lemma integral_tiltDensity_sq (σ : I →₀ ℝ) :
     funext ω
     rw [tiltDensity, ← Real.exp_nat_mul, ← Real.exp_sub]
     congr 1
-    simp only [comb, Finset.mul_sum, Nat.cast_ofNat]
+    simp only [comb, Nat.cast_ofNat]
     rw [mul_sub, Finset.mul_sum]
     congr 1
     · exact Finset.sum_congr rfl fun i _ ↦ by ring

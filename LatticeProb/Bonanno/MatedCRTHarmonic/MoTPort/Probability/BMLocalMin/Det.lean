@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Det at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Det at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced and linter-suggested tactic edits are applied.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import Mathlib.Topology.Order.LocalExtr
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Data.Rat.Floor
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -49,7 +50,7 @@ noncomputable def ratMin (f : ℝ → ℝ) (a b : ℝ) : ℝ := ⨅ u : RI a b, 
 lemma ratMin_eq {f : ℝ → ℝ} (hf : Continuous f) {a b : ℝ} (hab : a < b) {x : ℝ}
     (hx : x ∈ Icc a b) (hmin : ∀ y ∈ Icc a b, f x ≤ f y) : ratMin f a b = f x := by
   obtain ⟨u0, hu0⟩ := exists_rat_btwn hab
-  haveI : Nonempty (RI a b) := ⟨⟨u0, hu0.1.le, hu0.2.le⟩⟩
+  have : Nonempty (RI a b) := ⟨⟨u0, hu0.1.le, hu0.2.le⟩⟩
   have hbdd : BddBelow (Set.range fun u : RI a b => f u) :=
     ⟨f x, by rintro _ ⟨u, rfl⟩; exact hmin _ u.2⟩
   refine le_antisymm ?_ (le_ciInf fun u => hmin _ u.2)

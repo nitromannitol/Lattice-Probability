@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.HessianTaylorRemainder at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.HessianTaylorRemainder at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted. -/
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Normed.Module.Convex
@@ -42,8 +42,8 @@ theorem taylor_remainder_le_of_hessian_oscillation
       (fderiv ℝ f x y))).sub hquad
     apply h.congr_deriv
     dsimp [q']
-    simp only [ContinuousLinearMap.sub_apply, map_smul,
-      ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [sub_apply, map_smul,
+      smul_apply, smul_eq_mul]
     ring
   have hqbound (s : ℝ) (hs : s ∈ Ico (0 : ℝ) 1) : ‖q' s‖ ≤ ε * ‖y‖ ^ 2 := by
     have hs' : s ∈ Icc (0 : ℝ) 1 := ⟨hs.1, hs.2.le⟩
@@ -66,6 +66,7 @@ theorem taylor_remainder_le_of_hessian_oscillation
     (fun s hs ↦ (hq s hs).hasDerivWithinAt) hqbound
   simpa [q, H, Real.norm_eq_abs] using hfinal
 
+omit [NormedSpace ℝ E] in
 /-- A local small quadratic bound and a global quadratic bound give a single
 quartic-tail estimate. This is the exact form controlled by Brownian moments. -/
 theorem quadratic_remainder_le_quadratic_add_quartic

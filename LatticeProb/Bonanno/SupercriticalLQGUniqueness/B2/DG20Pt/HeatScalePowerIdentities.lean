@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScalePowerIdentities at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScalePowerIdentities at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
  
@@ -12,7 +12,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 theorem dg20_rpow_complement {r : ℝ} (hr : 0 < r) (a : ℝ) :
     r ^ a * r ^ (1 - a) = r := by
   rw [← Real.rpow_add hr]
-  convert Real.rpow_one r using 1 <;> ring
+  convert Real.rpow_one r using 1; ring
 
 theorem dg20_rpow_scale_inverse {r : ℝ} (hr : 0 < r) (a : ℝ) :
     r * (r⁻¹) ^ a = r ^ (1 - a) := by

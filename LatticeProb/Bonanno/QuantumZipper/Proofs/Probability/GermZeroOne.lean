@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.GermZeroOne at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.GermZeroOne at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, linter-suggested tactic edits are applied, unused binder names are renamed and unused section instance arguments are omitted.
    Changed for Lean v4.35: eLpNorm_one_eq_lintegral_enorm takes the measurability argument and eLpNorm_le_eLpNorm_of_exponent_le no longer does (three proof lines). -/
 /-
 Blueprint node A8: germ 0-1 toolkit.
@@ -49,7 +49,7 @@ lemma IsTrivialSigma.indep {P : Measure Ω} [IsProbabilityMeasure P]
   · rw [h1, one_mul]
     have hc : P t1ᶜ = 0 := by
       rw [measure_compl (hm _ ht1) (measure_ne_top _ _), h1, measure_univ, tsub_self]
-    have := measure_inter_add_diff (μ := P) t2 (hm _ ht1)
+    have := measure_inter_add_sdiff (μ := P) t2 (hm _ ht1)
     have hd : P (t2 \ t1) = 0 := measure_mono_null (fun x hx => hx.2) hc
     rw [hd, add_zero] at this
     rw [Set.inter_comm, this]
@@ -71,7 +71,7 @@ theorem exists_tendsto_starProjection_antitone (K : ℕ → Submodule ℝ E)
     ∃ y, Tendsto (fun n => (K n).starProjection x) atTop (𝓝 y) ∧ ∀ m, y ∈ K m := by
   let U : ℕ → Submodule ℝ E := fun n => (K n)ᗮ
   have hU : Monotone U := fun a b hab => Submodule.orthogonal_le (hK hab)
-  haveI : CompleteSpace (⨆ i, U i).topologicalClosure :=
+  have : CompleteSpace (⨆ i, U i).topologicalClosure :=
     (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   have hlim := Submodule.starProjection_tendsto_closure_iSup U hU x
   have ht : Tendsto (fun n => (K n).starProjection x) atTop
@@ -101,6 +101,7 @@ lemma integral_abs_le_norm_Lp_two (u : Lp ℝ 2 P) : ∫ ω, |u ω| ∂P ≤ ‖
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top u)
     (eLpNorm_le_eLpNorm_of_exponent_le (by norm_num))
 
+omit [IsProbabilityMeasure P] in
 /-- A function a.e. measurable w.r.t. every member of an antitone sequence of σ-algebras is a.e.
 equal to a function measurable w.r.t. their infimum. -/
 lemma exists_iInf_version {𝒜 : ℕ → MeasurableSpace Ω} (hanti : Antitone 𝒜) {g : Ω → ℝ}
@@ -128,8 +129,8 @@ theorem tendsto_integral_abs_condExp_sub_of_memLp {𝒜 : ℕ → MeasurableSpac
     (hle : ∀ n, 𝒜 n ≤ mΩ) (hanti : Antitone 𝒜) (htriv : IsTrivialSigma (⨅ n, 𝒜 n) P)
     {f : Ω → ℝ} (hf : MemLp f 2 P) :
     Tendsto (fun n => ∫ ω, |(P[f | 𝒜 n]) ω - ∫ ω, f ω ∂P| ∂P) atTop (𝓝 0) := by
-  haveI : ∀ n, CompleteSpace (lpMeas ℝ ℝ (𝒜 n) 2 P) := fun n => by
-    haveI : Fact (𝒜 n ≤ mΩ) := ⟨hle n⟩; infer_instance
+  have : ∀ n, CompleteSpace (lpMeas ℝ ℝ (𝒜 n) 2 P) := fun n => by
+    have : Fact (𝒜 n ≤ mΩ) := ⟨hle n⟩; infer_instance
   set F : Lp ℝ 2 P := hf.toLp f
   have hKanti : Antitone (fun n => lpMeas ℝ ℝ (𝒜 n) 2 P) := by
     intro a b hab u hu
@@ -251,11 +252,13 @@ variable {P : Measure Ω} [IsProbabilityMeasure P]
 def rectSets (m₁ m₂ : MeasurableSpace Ω) : Set (Set Ω) :=
   {s | ∃ a b, MeasurableSet[m₁] a ∧ MeasurableSet[m₂] b ∧ s = a ∩ b}
 
+omit mΩ in
 lemma isPiSystem_rectSets (m₁ m₂ : MeasurableSpace Ω) : IsPiSystem (rectSets m₁ m₂) := by
   rintro _ ⟨a, b, ha, hb, rfl⟩ _ ⟨a', b', ha', hb', rfl⟩ _
   refine ⟨a ∩ a', b ∩ b', ha.inter ha', hb.inter hb', ?_⟩
   ext x; simp only [Set.mem_inter_iff]; tauto
 
+omit mΩ in
 lemma sup_eq_generateFrom_rectSets (m₁ m₂ : MeasurableSpace Ω) :
     m₁ ⊔ m₂ = MeasurableSpace.generateFrom (rectSets m₁ m₂) := by
   apply le_antisymm
@@ -269,6 +272,7 @@ lemma sup_eq_generateFrom_rectSets (m₁ m₂ : MeasurableSpace Ω) :
     exact @MeasurableSet.inter Ω (m₁ ⊔ m₂) a b ((le_sup_left : m₁ ≤ m₁ ⊔ m₂) a ha)
       ((le_sup_right : m₂ ≤ m₁ ⊔ m₂) b hb)
 
+omit [IsProbabilityMeasure P] in
 lemma integral_mul_of_indep {m₁ m₂ : MeasurableSpace Ω} (hind : Indep m₁ m₂ P) {f g : Ω → ℝ}
     (hf : StronglyMeasurable[m₁] f) (hg : StronglyMeasurable[m₂] g) (h₁ : m₁ ≤ mΩ)
     (h₂ : m₂ ≤ mΩ) :
@@ -280,6 +284,7 @@ lemma integral_mul_of_indep {m₁ m₂ : MeasurableSpace Ω} (hind : Indep m₁ 
   exact hfg.integral_mul_eq_mul_integral (hf.mono h₁).aestronglyMeasurable
     (hg.mono h₂).aestronglyMeasurable
 
+omit mΩ in
 lemma abs_indicator_one_le (A : Set Ω) (ω : Ω) : |A.indicator (fun _ => (1 : ℝ)) ω| ≤ 1 := by
   by_cases h : ω ∈ A <;> simp [h]
 
@@ -304,12 +309,12 @@ lemma measure_inter_rect_eq_of_join {𝒜 ℬ : ℕ → MeasurableSpace Ω} (h�
   set a : ℕ → Ω → ℝ := fun n => P[ia | 𝒜 n]
   set b : ℕ → Ω → ℝ := fun n => P[ib | ℬ n]
   have ha1 : ∀ n, ∀ᵐ ω ∂P, |a n ω| ≤ 1 := fun n => by
-    have := ae_bdd_condExp_of_ae_bdd (m := 𝒜 n) (μ := P) (R := 1)
-      (Eventually.of_forall fun ω => by simpa using abs_indicator_one_le A ω)
+    have := ae_bdd_abs_condExp_of_ae_bdd_abs (m := 𝒜 n) (μ := P) (f := ia) (R := 1)
+      (Eventually.of_forall fun ω => abs_indicator_one_le A ω)
     simpa using this
   have hb1 : ∀ n, ∀ᵐ ω ∂P, |b n ω| ≤ 1 := fun n => by
-    have := ae_bdd_condExp_of_ae_bdd (m := ℬ n) (μ := P) (R := 1)
-      (Eventually.of_forall fun ω => by simpa using abs_indicator_one_le B ω)
+    have := ae_bdd_abs_condExp_of_ae_bdd_abs (m := ℬ n) (μ := P) (f := ib) (R := 1)
+      (Eventually.of_forall fun ω => abs_indicator_one_le B ω)
     simpa using this
   have hu : Integrable (fun ω => ia ω * ib ω) P :=
     hib.bdd_mul hia.aestronglyMeasurable (c := 1)
@@ -496,12 +501,14 @@ lemma tendsto_epsSeq : Tendsto epsSeq atTop (𝓝 0) := by
     funext n; simp [epsSeq]
   exact NNReal.tendsto_coe.1 (by rw [e, NNReal.coe_zero]; exact h)
 
+omit mΩ in
 lemma measurable_bmPast_coord {u s : ℝ≥0} (hs : s ≤ u) : Measurable[bmPast B u] (B s) :=
   measurable_comap_coord (fun ω (t : Set.Iic u) => B t ω) ⟨s, hs⟩
 
 lemma bmPast_le (hBm : ∀ t, Measurable (B t)) (u : ℝ≥0) : bmPast B u ≤ mΩ :=
-  (measurable_pi_of (g := fun ω (t : Set.Iic u) => B t ω) fun t => hBm _).comap_le
+  (measurable_pi_of (g := fun ω (t : Set.Iic u) => B t ω) fun _ => hBm _).comap_le
 
+omit mΩ in
 lemma bmPast_mono {u v : ℝ≥0} (huv : u ≤ v) : bmPast B u ≤ bmPast B v :=
   (measurable_pi_of (g := fun ω (t : Set.Iic u) => B t ω)
     fun t => measurable_bmPast_coord (t.2.trans huv)).comap_le
@@ -510,6 +517,7 @@ lemma bmPast_mono {u v : ℝ≥0} (huv : u ≤ v) : bmPast B u ≤ bmPast B v :=
 def bmFuture (B : ℝ≥0 → Ω → ℝ) (t₀ : ℝ≥0) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω (s : ℝ≥0) => B (t₀ + s) ω - B t₀ ω) inferInstance
 
+omit mΩ in
 lemma measurable_bmFuture {t₀ t : ℝ≥0} (ht : t₀ ≤ t) :
     Measurable[bmFuture B t₀] (fun ω => B t ω - B t₀ ω) := by
   have := measurable_comap_coord (fun ω (s : ℝ≥0) => B (t₀ + s) ω - B t₀ ω) (t - t₀)
@@ -519,7 +527,7 @@ lemma measurable_bmFuture {t₀ t : ℝ≥0} (ht : t₀ ≤ t) :
 /-- **Blumenthal 0-1 law** (dyadic form): `⋂ₙ σ(B|[0,1/(n+1)])` is trivial. -/
 theorem isTrivialSigma_iInf_bmPast (hB : IsBrownianReal B P) (hBm : ∀ t, Measurable (B t)) :
     IsTrivialSigma (⨅ n, bmPast B (epsSeq n)) P := by
-  haveI : IsProbabilityMeasure P := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hB.toIsPreBrownianReal.isGaussianProcess.isProbabilityMeasure
   have hℱle : ∀ n, bmFuture B (epsSeq n) ≤ mΩ := fun n =>
     (measurable_pi_of (g := fun ω (s : ℝ≥0) => B (epsSeq n + s) ω - B (epsSeq n) ω)
       fun s => (hBm _).sub (hBm _)).comap_le
@@ -584,13 +592,13 @@ lemma map_path_eq_of_isPreBrownianReal {B B' : ℝ≥0 → Ω → ℝ} (hB : IsP
     (hB' : IsPreBrownianReal B' P) (hBm : ∀ t, Measurable (B t))
     (hBm' : ∀ t, Measurable (B' t)) :
     P.map (fun ω t => B t ω) = P.map (fun ω t => B' t ω) := by
-  haveI : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   have hproj : ∀ {C : ℝ≥0 → Ω → ℝ}, IsPreBrownianReal C P → (∀ t, Measurable (C t)) →
       IsProjectiveLimit (P.map (fun ω t => C t ω)) BrownianReal.projectiveFamily := by
     intro C hC hCm I
     rw [Measure.map_map (Finset.measurable_restrict I) (measurable_pi_of hCm)]
     exact (hC.hasLaw I).map_eq
-  haveI : ∀ I, IsFiniteMeasure (BrownianReal.projectiveFamily I) := fun I => by
+  have : ∀ I, IsFiniteMeasure (BrownianReal.projectiveFamily I) := fun I => by
     rw [← (hB.hasLaw I).map_eq]; infer_instance
   exact (hproj hB hBm).unique (hproj hB' hBm')
 

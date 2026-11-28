@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CadlagUniformLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CadlagUniformLimit at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Instances.NNReal.Lemmas
@@ -52,7 +52,7 @@ theorem isCadlag_of_tendstoUniformlyOn_Icc_nat
     let lseq : ℕ → ℝ := fun n => (fseq n).leftLim t
     have hlt (n : ℕ) : Tendsto (fseq n) (𝓝[<] t) (𝓝 (lseq n)) :=
       (hcad n).tendsto_nhdsLT_leftLim t
-    letI : NeBot (𝓝[<] t) := nhdsLT_neBot_of_exists_lt ⟨0, pos_iff_ne_zero.mpr ht⟩
+    let : NeBot (𝓝[<] t) := nhdsLT_neBot_of_exists_lt ⟨0, pos_iff_ne_zero.mpr ht⟩
     have hlcauchy : CauchySeq lseq := by
       rw [Metric.cauchySeq_iff]
       intro ε hε

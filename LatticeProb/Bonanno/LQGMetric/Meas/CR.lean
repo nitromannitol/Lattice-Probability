@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Meas.CR at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Meas.CR at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.EReal.Lemmas
@@ -46,6 +50,7 @@ variable {Ω X β : Type*} [MeasurableSpace Ω] [TopologicalSpace X] [SecondCoun
   [CompleteLinearOrder β] [TopologicalSpace β] [OrderTopology β] [SecondCountableTopology β]
   [MeasurableSpace β] [BorelSpace β]
 
+omit [SecondCountableTopology X] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] in
 /-- the sup of a continuous function over `S` equals its sup over a dense subset of `S` -/
 theorem biSup_eq_of_dense {g : X → β} (hg : Continuous g) {S : Set X} {T : Set S}
     (hT : Dense T) : ⨆ x ∈ S, g x = ⨆ t ∈ T, g t.1 := by
@@ -55,6 +60,7 @@ theorem biSup_eq_of_dense {g : X → β} (hg : Continuous g) {S : Set X} {T : Se
   have hsub : T ⊆ {y : S | g y.1 ≤ ⨆ t ∈ T, g t.1} := fun t ht => le_iSup₂_of_le t ht le_rfl
   exact (hcl.closure_subset_iff.2 hsub) (hT ⟨x, hx⟩)
 
+omit [SecondCountableTopology X] [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] in
 theorem biInf_eq_of_dense {g : X → β} (hg : Continuous g) {S : Set X} {T : Set S}
     (hT : Dense T) : ⨅ x ∈ S, g x = ⨅ t ∈ T, g t.1 :=
   biSup_eq_of_dense (β := βᵒᵈ) hg hT
@@ -77,6 +83,7 @@ section CR2
 
 variable {Ω X : Type*} [MeasurableSpace Ω] [TopologicalSpace X] [SecondCountableTopology X]
 
+omit [SecondCountableTopology X] in
 /-- on a nonempty compact set, "some point has value `≤ c`" iff the infimum is `≤ c` -/
 theorem exists_le_iff_biInf_le {g : X → ℝ} (hg : Continuous g) {K : Set X} (hK : IsCompact K)
     (hne : K.Nonempty) (c : ℝ) : (∃ x ∈ K, g x ≤ c) ↔ ⨅ x ∈ K, (g x : EReal) ≤ c := by

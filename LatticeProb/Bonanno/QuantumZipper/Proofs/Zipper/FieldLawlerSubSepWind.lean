@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.FieldLawlerSubSepWind at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Zipper.FieldLawlerSubSepWind at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoDegree
 import LatticeProb.Bonanno.QuantumZipper.Common.Basic
@@ -47,7 +47,7 @@ def flSepIdx (Γ : C(unitInterval, ℂ)) (z : ℂ) : ℤ :=
 theorem flSepIdx_eq (Γ : C(unitInterval, ℂ)) {z : ℂ} (h : ∀ t, flSepShift Γ z t ≠ 0) :
     flSepIdx Γ z = loopDeg (flSepShift Γ z) h := by
   unfold flSepIdx
-  exact dif_pos h
+  exact dite_eq_left h
 
 /-- The index is locally constant off the loop. -/
 theorem flSepIdx_eventuallyEq (Γ : C(unitInterval, ℂ)) (hΓc : Γ 0 = Γ 1) {z : ℂ}

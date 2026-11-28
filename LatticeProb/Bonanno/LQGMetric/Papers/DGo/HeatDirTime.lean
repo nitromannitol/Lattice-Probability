@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.HeatDirTime at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DGo.HeatDirTime at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyCont
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -43,7 +43,7 @@ lemma heatKernel_le_inv_sq {s : ℝ} (hs : 0 < s) {x y : ℂ} (hr : 0 < ‖x - y
   have hu0 : 0 < u := by positivity
   have he : Real.exp (-u) * u ≤ 1 := by
     have h1 := Real.add_one_le_exp u
-    rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos u)] <;> linarith
+    rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos u)]; linarith
   unfold heatKernel
   rw [show -‖x - y‖ ^ 2 / (2 * s) = -u by rw [hu]; ring]
   have : (π * r ^ 2)⁻¹ = (2 * π * s)⁻¹ * u⁻¹ := by

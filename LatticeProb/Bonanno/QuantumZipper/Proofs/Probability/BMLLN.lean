@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.BMLLN at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.BMLLN at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import Mathlib.Probability.BrownianMotion.Basic
 import Mathlib.MeasureTheory.Constructions.Projective
@@ -40,7 +40,7 @@ def ratPath (Y : ℝ≥0 → Ω → ℝ) (ω : Ω) : ℚ → ℝ := fun r => Y (
 
 theorem aemeasurable_ratPath {Y : ℝ≥0 → Ω → ℝ} (hY : IsPreBrownianReal Y P) :
     AEMeasurable (ratPath Y) P :=
-  AEMeasurable.of_eval fun q => hY.aemeasurable _
+  AEMeasurable.of_eval fun _ => hY.aemeasurable _
 
 /-- The finite-dimensional marginals of `ratPath Y` only depend on the law of a pre-Brownian `Y`. -/
 theorem map_restrict_ratPath {Y : ℝ≥0 → Ω → ℝ} (hY : IsPreBrownianReal Y P) (J : Finset ℚ) :
@@ -82,7 +82,7 @@ theorem measurableSet_ratSmall : MeasurableSet ratSmall := by
   · simp only [h.1, h.2, true_implies]
     exact measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply q)) measurable_const
   · have : {f : ℚ → ℝ | 0 < q → q < 1 / ((k : ℚ) + 1) → |f q| ≤ 1 / ((m : ℝ) + 1)} = univ := by
-      ext f; simp only [mem_setOf_eq, mem_univ, iff_true]
+      ext f; simp only [mem_ofPred_eq, mem_univ, iff_true]
       intro h1 h2; exact absurd ⟨h1, h2⟩ h
     rw [this]; exact MeasurableSet.univ
 

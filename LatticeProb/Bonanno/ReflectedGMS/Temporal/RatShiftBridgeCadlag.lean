@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RatShiftBridgeCadlag at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RatShiftBridgeCadlag at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Topology.Order.Cadlag
 import Mathlib.Topology.Instances.Rat
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
@@ -108,7 +108,7 @@ theorem chainBound_of_isCadlag {Z : ℝ → E} (hZ : IsCadlag Z) (N : ℕ) {ε :
     (fun x _ => mem_iUnion.2 ⟨x, ⟨by linarith [hδ x], by linarith [hδ x]⟩⟩)
   refine ⟨2 * F.card, fun r hr hN => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hmem : ∀ i, ∃ s ∈ F, (r i : ℝ) ∈ Ioo (s - δ s) (s + δ s) := by
     intro i
     have hi : (r i : ℝ) ∈ Icc (-(N : ℝ)) N := by
@@ -130,7 +130,7 @@ theorem chainBound_of_isCadlag {Z : ℝ → E} (hZ : IsCadlag Z) (N : ℕ) {ε :
       show i.val + 1 ≤ j.val
       exact hij
     have hlt : (r i : ℝ) < r i'.succ := by
-      have : r i < r i'.succ := hr (show i < i'.succ from Fin.lt_iff_val_lt_val.2 (by simp [i']))
+      have : r i < r i'.succ := hr (show i < i'.succ from Fin.lt_def.2 (by simp [i']))
       exact_mod_cast this
     have hle : (r i'.succ : ℝ) ≤ r j := by
       exact_mod_cast hr.monotone hsucc
@@ -193,7 +193,7 @@ theorem right_small {a : ℚ → E} (hK : ∀ N m : ℕ, ∃ K : ℕ, ChainBound
     ∃ δ > 0, ∀ r r' : ℚ, s < r → (r : ℝ) < s + δ → s < r' → (r' : ℝ) < s + δ →
       dist (a r) (a r') < ε := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨m, hm⟩ := exists_nat_one_div_lt (show 0 < ε / 3 by positivity)
   obtain ⟨N, hN⟩ := exists_nat_ge (|s| + 1)
   obtain ⟨K, hK⟩ := hK N m
@@ -209,7 +209,7 @@ theorem right_small {a : ℚ → E} (hK : ∀ N m : ℕ, ∃ K : ℕ, ChainBound
       exact absurd hij (by
         have := i.isLt
         have := j.isLt
-        rw [Fin.lt_iff_val_lt_val]
+        rw [Fin.lt_def]
         omega)
     | succ k ih =>
       intro u hu
@@ -217,7 +217,7 @@ theorem right_small {a : ℚ → E} (hK : ∀ N m : ℕ, ∃ K : ℕ, ChainBound
       obtain ⟨x, y, hx1, hx2, hy1, hy2, hxy⟩ := hcon ((r 0 : ℝ) - s) (by linarith [(hb 0).1])
       have hfar : ε / 3 < dist (a (r 0)) (a x) ∨ ε / 3 < dist (a (r 0)) (a y) := by
         by_contra h
-        push_neg at h
+        push Not at h
         obtain ⟨h1, h2⟩ := h
         have := dist_triangle_left (a x) (a y) (a (r 0))
         linarith

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_7G2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_7G2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 
@@ -211,11 +211,11 @@ lemma t17_open_eq_iUnion_Icc {W : Set ℝ} (hW : IsOpen W) :
     obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn (show x < x + ε / 2 by linarith)
     have hsub : Icc (q : ℝ) r ⊆ W := fun t ht => hball (by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [ht.1, ht.2])
-    exact ⟨(q, r), by simp only [hsub, if_true]; exact ⟨hq2.le, hr1.le⟩⟩
+    exact ⟨(q, r), by simp only [hsub, ite_true]; exact ⟨hq2.le, hr1.le⟩⟩
   · rintro ⟨p, hp⟩
     by_cases h : Icc (p.1 : ℝ) p.2 ⊆ W
-    · simp only [h, if_true] at hp; exact h hp
-    · simp only [h, if_false] at hp; exact hp.elim
+    · simp only [h, ite_true] at hp; exact h hp
+    · simp only [h, ite_false] at hp; exact hp.elim
 
 /-- the π-system of closed intervals inside `O` and measurable sets outside `O` -/
 def t17PiO (O : Set ℝ) : Set (Set ℝ) :=
@@ -237,18 +237,18 @@ lemma t17PiO_generate {O : Set ℝ} (hO : IsOpen O) :
   rw [BorelSpace.measurable_eq (α := ℝ)]
   refine MeasurableSpace.generateFrom_le fun U hU0 => ?_
   have hU : IsOpen U := hU0
-  have hsplit : U = (U \ O) ∪ (U ∩ O) := (diff_union_inter U O).symm
+  have hsplit : U = (U \ O) ∪ (U ∩ O) := (sdiff_union_inter U O).symm
   rw [hsplit]
   have hmem : U \ O ∈ t17PiO O := ⟨hU.measurableSet.diff hO.measurableSet, Or.inl fun x hx => hx.2⟩
   refine MeasurableSet.union (MeasurableSpace.measurableSet_generateFrom hmem) ?_
   rw [t17_open_eq_iUnion_Icc (hU.inter hO)]
   refine MeasurableSet.iUnion fun p => ?_
   by_cases h : Icc (p.1 : ℝ) p.2 ⊆ U ∩ O
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hmem : Icc (p.1 : ℝ) p.2 ∈ t17PiO O :=
       ⟨measurableSet_Icc, Or.inr ⟨_, _, rfl, h.trans inter_subset_right⟩⟩
     exact MeasurableSpace.measurableSet_generateFrom hmem
-  · rw [if_neg h]; exact @MeasurableSet.empty _ (MeasurableSpace.generateFrom (t17PiO O))
+  · rw [ite_eq_right h]; exact @MeasurableSet.empty _ (MeasurableSpace.generateFrom (t17PiO O))
 
 /-- sub-goal (iii): two curves whose lengths agree on every closed time interval inside the open
 time set `O ⊆ (a, b)` have the same length measure on `O`. -/
@@ -286,8 +286,8 @@ theorem t17LenMeas_eq_on_open {M' : Type*} [PseudoEMetricSpace M'] {g : ℝ → 
     · rw [mem_singleton_iff.1 ht]
       exact ⟨hO.measurableSet.compl, Or.inl subset_rfl⟩
     · by_cases hp : Icc (p.1 : ℝ) p.2 ⊆ O
-      · dsimp only; rw [if_pos hp]; exact ⟨measurableSet_Icc, Or.inr ⟨_, _, rfl, hp⟩⟩
-      · dsimp only; rw [if_neg hp]; exact ⟨MeasurableSet.empty, Or.inl (empty_subset _)⟩
+      · dsimp only; rw [ite_eq_left hp]; exact ⟨measurableSet_Icc, Or.inr ⟨_, _, rfl, hp⟩⟩
+      · dsimp only; rw [ite_eq_right hp]; exact ⟨MeasurableSet.empty, Or.inl (empty_subset _)⟩
   have hTc : T.Countable := (countable_singleton _).union (countable_range _)
   have hU : ⋃₀ T = univ := by
     refine eq_univ_of_forall fun x => ?_

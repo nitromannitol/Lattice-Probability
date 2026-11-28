@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.LQG.Measures at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.LQG.Measures at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Field.Sample
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
@@ -109,7 +109,7 @@ theorem qBoundaryMeasure_eq {γ : ℝ} {x : FieldSample} {ν : Measure ℝ}
     (hν : IsVagueLimitR (bdryApprox γ x) ν) : qBoundaryMeasure γ x = ν := by
   have hex : ∃ ν', IsVagueLimitR (bdryApprox γ x) ν' := ⟨ν, hν⟩
   unfold qBoundaryMeasure
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact isVagueLimitR_unique hex.choose_spec hν
 
 end QuantumZipper

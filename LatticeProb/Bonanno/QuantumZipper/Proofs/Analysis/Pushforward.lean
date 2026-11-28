@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Analysis.Pushforward at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Analysis.Pushforward at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
@@ -215,7 +215,7 @@ theorem log_dist_comparison (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
   -- Step 2: a lower bound on `K`, by a sequential-compactness contradiction argument.
   have hLower : ∃ c : ℝ, 0 < c ∧ ∀ x ∈ K, ∀ y ∈ K, c * ‖x - y‖ ≤ ‖f x - f y‖ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have key : ∀ n : ℕ, ∃ x ∈ K, ∃ y ∈ K, ‖f x - f y‖ < (1 / (n + 1) : ℝ) * ‖x - y‖ := by
       intro n
       obtain ⟨x, hx, y, hy, hxy⟩ := hcon (1 / (n + 1)) (by positivity)
@@ -250,7 +250,7 @@ theorem log_dist_comparison (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
               (ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) (deriv f x))
                 (xs (φ n) - ys (φ n))‖ ≤ (‖deriv f x‖ / 2) * ‖xs (φ n) - ys (φ n)‖ :=
         hφtend.eventually (hlO.def (show (0:ℝ) < ‖deriv f x‖ / 2 by linarith))
-      simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply,
+      simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self,
         smul_eq_mul] at hev1
       have hev2 : ∀ᶠ n in atTop, (1 / ((φ n : ℝ) + 1)) < ‖deriv f x‖ / 2 :=
         (tendsto_order.mp hratio0).2 _ (by linarith)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.ForwardODE at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.ForwardODE at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Loewner.Forward
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.MeanValue
@@ -437,7 +437,7 @@ theorem fwdMap_eq (hW : Continuous W) (hz : 0 < z.im) {T : ℝ} {u : ℝ → ℂ
     fwdMap W t z = u t := by
   have hut : IsForwardSol W z t u := isForwardSol_restrict hu ht.1 ht.2
   have hex : ∃ u', IsForwardSol W z t u' := ⟨u, hut⟩
-  simp only [fwdMap, dif_pos hex]
+  simp only [fwdMap, dite_eq_left hex]
   exact isForwardSol_unique hW hz hex.choose_spec hut (right_mem_Icc.mpr ht.1)
 
 /-- **Monotonicity of the forward hull, and `fwdHull W T ⊆ ℍ`.** Purely definitional: it does

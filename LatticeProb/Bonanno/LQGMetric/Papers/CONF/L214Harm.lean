@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L214Harm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L214Harm at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.LWExc2Poisson
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -45,7 +45,7 @@ open QuantumZipper.Thm18Asm.LWFar (lwPoisson)
 /-- The open upper half-disc (CONF's `H_I` in coordinates with `u_I = i`). -/
 def upperHalfDisc : Set ℂ := {z | ‖z‖ < 1 ∧ 0 < z.im}
 
-theorem upperHalfDisc_subset_ball : upperHalfDisc ⊆ ball (0 : ℂ) 1 := fun z hz =>
+theorem upperHalfDisc_subset_ball : upperHalfDisc ⊆ ball (0 : ℂ) 1 := fun _ hz =>
   mem_ball_zero_iff.2 hz.1
 
 /-- Centre `c⁻ = e^{i(π/2 − ℓ)}` of the arc `J⁻` (normalized coordinates). -/
@@ -112,7 +112,7 @@ theorem l214Bump_pos_im {ℓ : ℝ} (hℓ : 0 < ℓ) (hℓ1 : ℓ ≤ 1 / 10) {�
     (h : 0 < l214Bump ℓ ζ) : 0 < ζ.im := by
   by_contra hc
   have : ℓ / 4 ≤ ‖ζ - l214CenterM ℓ‖ := by
-    by_contra h'; push_neg at h'
+    by_contra h'; push Not at h'
     have := l214_im_pos_of_near hℓ hℓ1 h'; linarith
   rw [l214Bump_eq_zero hℓ this] at h; exact lt_irrefl _ h
 

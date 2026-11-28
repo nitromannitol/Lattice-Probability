@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DenseRightLimitExtension at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.DenseRightLimitExtension at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Topology.Order.Cadlag
 
 /-!
@@ -33,7 +33,7 @@ theorem continuousWithinAt_of_supported_right_limits
     self_mem_nhdsWithin] with s hsO hts
   rcases eq_or_lt_of_le hts with rfl | hts
   · exact mem_of_mem_nhds hC
-  · letI := hS s
+  · let := hS s
     apply hclosed.mem_of_tendsto (hg s)
     filter_upwards [mem_nhdsWithin_of_mem_nhds (hO.mem_nhds hsO),
       mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hts),
@@ -52,7 +52,7 @@ theorem tendsto_left_of_supported_right_limits
   obtain ⟨O, hOU, hO, htO⟩ := mem_nhds_iff.1 hU
   filter_upwards [mem_nhdsWithin_of_mem_nhds (hO.mem_nhds htO),
     self_mem_nhdsWithin] with s hsO hst
-  letI := hS s
+  let := hS s
   apply hclosed.mem_of_tendsto (hg s)
   filter_upwards [mem_nhdsWithin_of_mem_nhds (hO.mem_nhds hsO),
     mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hst),

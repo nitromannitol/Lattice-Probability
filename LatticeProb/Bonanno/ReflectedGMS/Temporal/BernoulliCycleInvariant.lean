@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.BernoulliCycleInvariant at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.BernoulliCycleInvariant at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted. -/
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.Independence.ZeroOne
 import Mathlib.MeasureTheory.Measure.MeasuredSets
@@ -70,6 +70,7 @@ def cycleShift (ω : ℤ → Cyc) : ℤ → Cyc := fun k => ω (k + 1)
 theorem measurable_cycleShift : Measurable (cycleShift : (ℤ → Cyc) → ℤ → Cyc) :=
   measurable_pi_iff.2 fun k => measurable_pi_apply (k + 1)
 
+omit mCyc in
 theorem cycleShift_iterate (m : ℕ) (ω : ℤ → Cyc) (k : ℤ) :
     cycleShift^[m] ω k = ω (k + m) := by
   induction m generalizing ω k with
@@ -94,6 +95,7 @@ theorem measurePreserving_cycleShift (ν : Measure Cyc) [IsProbabilityMeasure ν
   rw [← hcoe]
   exact Measure.infinitePi_map_piCongrLeft (μ := fun _ : ℤ => ν) (Equiv.subRight (1 : ℤ))
 
+omit mCyc in
 theorem preimage_cycleShift_iterate_of_invariant {A : Set (ℤ → Cyc)}
     (hA : cycleShift ⁻¹' A = A) (m : ℕ) : cycleShift^[m] ⁻¹' A = A := by
   induction m with
@@ -147,7 +149,7 @@ theorem generateFrom_cycleWindowAlgebra :
   have hset : cycleWindowAlgebra (Cyc := Cyc)
       = ⋃ n : ℕ, {s : Set (ℤ → Cyc) | MeasurableSet[cycleWindowSigma n] s} := by
     ext s
-    simp only [cycleWindowAlgebra, Set.mem_setOf_eq, Set.mem_iUnion]
+    simp only [cycleWindowAlgebra, Set.mem_ofPred_eq, Set.mem_iUnion]
   rw [hset, MeasurableSpace.generateFrom_iUnion_measurableSet
     (fun n : ℕ => cycleWindowSigma (Cyc := Cyc) n)]
   refine le_antisymm (iSup_le fun n => cycleWindowSigma_le n) ?_

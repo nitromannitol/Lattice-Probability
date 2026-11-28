@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.IndependentCoordinatePairs at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module BouRabeeGwynne.IndependentCoordinatePairs at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import Mathlib.Probability.HasLaw
 
 /-!
@@ -21,9 +21,9 @@ theorem indepFun_vectors_of_independent_coordinate_pairs
     (hpairs : iIndepFun (fun i ω ↦ (f i ω, g i ω)) μ)
     (hwithin : ∀ i, IndepFun (f i) (g i) μ) :
     IndepFun (fun ω i ↦ f i ω) (fun ω i ↦ g i ω) μ := by
-  letI (i : ι) : IsProbabilityMeasure (μ.map (f i)) :=
+  let (i : ι) : IsProbabilityMeasure (μ.map (f i)) :=
     (Measure.isProbabilityMeasure_map_iff (hf i).aemeasurable).mpr inferInstance
-  letI (i : ι) : IsProbabilityMeasure (μ.map (g i)) :=
+  let (i : ι) : IsProbabilityMeasure (μ.map (g i)) :=
     (Measure.isProbabilityMeasure_map_iff (hg i).aemeasurable).mpr inferInstance
   have hflaw (i : ι) : HasLaw (f i) (μ.map (f i)) μ := ⟨(hf i).aemeasurable, rfl⟩
   have hglaw (i : ι) : HasLaw (g i) (μ.map (g i)) μ := ⟨(hg i).aemeasurable, rfl⟩

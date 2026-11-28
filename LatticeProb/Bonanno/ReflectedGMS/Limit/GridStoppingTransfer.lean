@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GridStoppingTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.GridStoppingTransfer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import Mathlib.Probability.Process.Stopping
 
 /-! Transfer discrete stopping indices to their actual deterministic grid
@@ -25,7 +25,7 @@ theorem isStoppingTime_deterministicGrid
   simp only [WithTop.coe_le_coe]
   have heq : {ω | a (σ ω) ≤ t} = ⋃ i, ⋃ (_ : a i ≤ t), {ω | σ ω = i} := by
     ext ω
-    simp only [mem_setOf_eq, mem_iUnion, exists_prop]
+    simp only [mem_ofPred_eq, mem_iUnion, exists_prop]
     constructor
     · intro h
       exact ⟨σ ω, h, rfl⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.TailTrivial at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Probability.TailTrivial at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.GermZeroOne
 import Mathlib.Probability.StrongLaw
 
@@ -35,7 +35,7 @@ theorem isTrivialSigma_iInf_bmPast_of {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBr
     (hBm : ∀ t, Measurable (B t)) (h0 : ∀ᵐ ω ∂P, B 0 ω = 0)
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n => B (epsSeq n) ω) atTop (nhds 0)) :
     IsTrivialSigma (⨅ n, bmPast B (epsSeq n)) P := by
-  haveI : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   have hℱle : ∀ n, bmFuture B (epsSeq n) ≤ mΩ := fun n =>
     (measurable_pi_of (g := fun ω (s : ℝ≥0) => B (epsSeq n + s) ω - B (epsSeq n) ω)
       fun s => (hBm _).sub (hBm _)).comap_le
@@ -103,7 +103,7 @@ theorem isTrivialSigma_iInf_bmPast_of {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBr
 theorem ae_tendsto_div_nat {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal B P)
     (hBm : ∀ t, Measurable (B t)) :
     ∀ᵐ ω ∂P, Tendsto (fun n : ℕ => (n : ℝ)⁻¹ * B n ω) atTop (nhds 0) := by
-  haveI : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   set X : ℕ → Ω → ℝ := fun i ω => B ((i : ℝ≥0) + 1) ω - B i ω with hX
   have hXm : ∀ i, Measurable (X i) := fun i => (hBm _).sub (hBm _)
   have hlaw : ∀ i, P.map (X i) = gaussianReal 0 1 := by
@@ -112,7 +112,7 @@ theorem ae_tendsto_div_nat {B : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal 
     convert h using 2
     all_goals first
       | rfl
-      | (apply NNReal.eq; simp [coe_nndist, Real.dist_eq])
+      | (apply NNReal.eq; simp [coe_nndist])
   have hident : ∀ i, IdentDistrib (X i) (X 0) P P :=
     fun i => ⟨(hXm i).aemeasurable, (hXm 0).aemeasurable, by rw [hlaw, hlaw]⟩
   have hindep : Pairwise fun i j => IndepFun (X i) (X j) P := by

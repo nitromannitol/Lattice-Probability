@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyNashTwoRegimes at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyNashTwoRegimes at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyNashDecay
 
 /-! Integrating the two Nash regimes on the two halves of a time interval. -/
@@ -61,7 +61,7 @@ theorem nash_two_regime_decay (X X' : ℝ → ℝ) {c ε p : ℝ}
         exact mul_le_mul_of_nonneg_left hxp (Real.rpow_nonneg (hX s hs.1) _)
       have hh := hdecay s hs.1
       rw [min_eq_right hcompare] at hh
-      convert hh using 1 <;> ring
+      convert hh using 1; ring
     have hhalf := nash_power_decay_on_interval X X' htHalf (div_pos hc hε) hp
       (fun s hs => hpositive s (hinterval s hs))
       (fun s hs => hderiv s hs.1) hsingle

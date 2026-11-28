@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ReverseConditionalL1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ReverseConditionalL1 at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseConditionalL2
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
@@ -104,7 +104,7 @@ theorem tendsto_eLpNorm_one_condExp_iInf {Ω : Type*}
       ≤ 2 * eLpNorm (f - ⇑g) 1 μ + eLpNorm (μ[⇑g|m n] - μ[⇑g|⨅ k, m k]) 1 μ :=
         eLpNorm_one_condExp_sub_le_of_approx hf hgint
     _ ≤ 2 * (ε / 2 / 2) + ε / 2 := by
-        gcongr <;> first | exact hgclose.le | exact hn
+        gcongr
     _ = ε := by rw [two_mul, ENNReal.add_halves, ENNReal.add_halves]
 
 end ReflectedGMS.MartingaleLimit
