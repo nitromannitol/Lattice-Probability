@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.GermZeroOne at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, linter-suggested tactic edits are applied, unused binder names are renamed and unused section instance arguments are omitted.
+   source module QuantumZipper.Proofs.Probability.GermZeroOne at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, linter-suggested tactic edits are applied, unused binder names are renamed, unused section instance arguments are omitted and the attribute instance_reducible is added to class-valued definitions.
    Changed for Lean v4.35: eLpNorm_one_eq_lintegral_enorm takes the measurability argument and eLpNorm_le_eLpNorm_of_exponent_le no longer does (three proof lines). -/
 /-
 Blueprint node A8: germ 0-1 toolkit.
@@ -480,6 +480,7 @@ lemma measurable_comap_coord {α δ : Type*} (g : α → δ → ℝ) (d : δ) :
   (measurable_pi_apply d).comp (comap_measurable g)
 
 /-- `σ(B|[0,u])`. -/
+@[instance_reducible]
 def bmPast (B : ℝ≥0 → Ω → ℝ) (u : ℝ≥0) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω (t : Set.Iic u) => B t ω) inferInstance
 
@@ -514,6 +515,7 @@ lemma bmPast_mono {u v : ℝ≥0} (huv : u ≤ v) : bmPast B u ≤ bmPast B v :=
     fun t => measurable_bmPast_coord (t.2.trans huv)).comap_le
 
 /-- `σ(B(t₀ + ·) - B t₀)`. -/
+@[instance_reducible]
 def bmFuture (B : ℝ≥0 → Ω → ℝ) (t₀ : ℝ≥0) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω (s : ℝ≥0) => B (t₀ + s) ω - B t₀ ω) inferInstance
 
