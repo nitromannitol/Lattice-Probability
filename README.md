@@ -4,14 +4,14 @@
 [![Comparator audit](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml/badge.svg)](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml)
 
 A Lean 4 library of discrete probability and lattice potential theory, built on
-[mathlib](https://github.com/leanprover-community/mathlib4). It is the shared base of the Lean
+[mathlib](https://github.com/leanprover-community/mathlib4): random walks on `ℤᵈ` and on graphs,
+electrical networks and the Gaussian free field, the abelian sandpile, ergodic theorems,
+percolation, concentration inequalities and Brownian motion. It is the shared base of the Lean
 formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here
-once, and each formalization imports it.
-
-This is a library, not the formalization of one paper. Its theorems are standard results of
-probability and potential theory, and each principal theorem cites its source in its docstring.
-The library has no `sorry` and uses only the standard axioms. A few theorems take a result from
-the literature as an explicit hypothesis; they are listed under [What is assumed](#what-is-assumed).
+once, and each formalization imports it. Its theorems are standard results, and each principal
+theorem cites its source in its docstring. The library has no `sorry` and uses only the standard
+axioms; a few theorems take a result of the literature as an explicit hypothesis, listed under
+[What is assumed](#what-is-assumed).
 
 ## What the library contains
 
@@ -186,8 +186,7 @@ hypothesis.
   check and the axiom check. **Comparator audit** runs the same checks and the five comparator
   pairs.
 
-The checks do not establish that a docstring's citation renders the cited source faithfully; that
-is a reading.
+No check can confirm that a docstring states its cited source faithfully; that needs a reader.
 
 ## Building
 
@@ -200,8 +199,14 @@ lake exe cache get   # the first time: fetch the Mathlib build cache
 lake build           # compile the library
 lake build LatticeProb.Meta.AxiomsAudit      # print the axioms of the principal theorems
 lake build LatticeProbAudit                  # the comparator challenges and solutions
-bash LatticeProbAudit/check_standalone.sh --vocabulary   # the GFF vocabulary block, Challenge vs SolutionBasic
+bash LatticeProbAudit/check_standalone.sh --vocabulary   # the definitions shared by a challenge and its solution agree
+python3 tools/verify.py                      # all the checks, as the continuous integration runs them
 ```
+
+`python3 tools/check_names.py FILE` checks that every `LatticeProb.*` name mentioned in a text file
+exists.
+
+### Running the comparators
 
 To run the comparator on one pair, build `LatticeProbAudit` and then, from the repository root,
 
@@ -213,13 +218,6 @@ COMPARATOR_LANDRUN=<landrun> COMPARATOR_LEAN4EXPORT=<lean4export> COMPARATOR_NAN
 The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinned in
 [`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) and recorded in
 [`LatticeProbAudit/COMPARATOR_RUNS.md`](LatticeProbAudit/COMPARATOR_RUNS.md).
-
-| Command | What it checks |
-|---|---|
-| `python3 tools/check_axioms.py` | `#print axioms` on every declaration of the library; fails on `sorryAx` or an axiom other than `propext`, `Classical.choice`, `Quot.sound` |
-| `python3 tools/check_warnings.py` | the build of `LatticeProb` emits no error, no warning and no `sorry` |
-| `python3 tools/check_names.py FILE` | every `LatticeProb.*` name mentioned in a text file exists |
-| `python3 tools/verify.py` | the tests of the tools, the workflow, hygiene and comparator configuration checks, `check_warnings` and `check_axioms`, as the continuous integration does |
 
 ## Repository layout
 
@@ -239,17 +237,16 @@ LatticeProb/
   External/              the cited results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
-tools/                   the checkers listed under Building
+tools/                   the checkers described under Checking the proofs and Building
 NOTICE, licenses/        the third-party notices and retained licenses
 ```
 
 ## How this was built
 
-The Lean code was written with AI assistance, using models from Anthropic (Claude) and
-DeepSeek, under the direction of the author. Every proof is checked by the Lean kernel. The
-models, tooling, cost and review status are disclosed in [`formalization.yaml`](formalization.yaml),
-following the [mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml)
-standard.
+The Lean code was written with AI assistance, using models from Anthropic (Claude) and DeepSeek,
+under the direction of Ahmed Bou-Rabee. Every proof is checked by the Lean kernel. The models,
+tooling, cost and review status are recorded in [`formalization.yaml`](formalization.yaml), following
+the [mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml) standard.
 
 ## Authors, citation, acknowledgements
 
