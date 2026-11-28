@@ -16,7 +16,8 @@ of `ℝ^d`. For `d = 2` the partial sums `∑_{j<M} [P^j(0,0) - P^j(0,x)]` conve
 constant `κ`.
 
 The statement is recorded here as a proposition so that a formalization citing the
-expansion can carry it as an explicit hypothesis. The gradient estimate, their
+expansion can carry it as an explicit hypothesis; it is proved in
+`LatticeProb.External.PotentialKernelAsymptoticsProved`. The gradient estimate, their
 Corollary 4.3.3, is not part of it.
 -/
 

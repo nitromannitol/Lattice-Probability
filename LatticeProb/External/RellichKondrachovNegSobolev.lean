@@ -4,7 +4,8 @@ The cited compact embedding of negative Sobolev order on a bounded domain
 `H^s(D)` is totally bounded in `H^{s₀}(D)`.  This is the classical theorem of
 Rellich and Kondrachov; the paper's linearization lemma
 (`sandpile.tex:5610-5655`) uses it in the `H^{-s}_loc` clause and does not prove
-it.  It enters here as an explicit hypothesis, never as an axiom.
+it.  It is proved in `LatticeProb.Analysis.Sobolev.RellichConvolvedCompact`
+(`LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds`).
 -/
 import LatticeProb.Analysis.Sobolev.Basic
 

@@ -8,7 +8,9 @@ Sets of Points*, Chapters V and VI; Mohar and Thomassen, *Graphs on Surfaces*,
 Chapter 2; and Thomassen, *The Jordan-Schoenflies theorem and the classification
 of surfaces*, Amer. Math. Monthly 99 (1992) 116-130.  They are stated here as
 `Prop`-valued predicates so that a paper's chain can be sealed with them as an
-explicit hypothesis.
+explicit hypothesis. Both are proved: `LatticeProb.polygonalUnicoherence`
+(`LatticeProb.Topology.PolygonalUnicoherenceProved`) and `LatticeProb.polygonalJaniszewski`
+(`LatticeProb.Topology.PolygonalJaniszewskiProved`).
 -/
 import LatticeProb.Topology.Polygonal
 

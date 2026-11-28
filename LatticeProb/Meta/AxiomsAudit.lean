@@ -142,6 +142,11 @@ import LatticeProb.Prob.BrownianIncrementMoments
 import LatticeProb.Prob.BrownianWeakMarkovPath
 import LatticeProb.Prob.BrownianFiniteStopping
 import LatticeProb.Prob.BrownianHessianTaylor
+import LatticeProb.External.FeyDenBoerRedigCubicalClusterProved
+import LatticeProb.Analysis.Elliptic.SupEstimateProved
+import LatticeProb.Analysis.Elliptic.HolderExtensionProved
+import LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved
+import LatticeProb.Analysis.Sobolev.RellichConvolvedCompact
 
 /-!
 # Axioms audit
@@ -893,3 +898,22 @@ library.
 #print axioms LatticeProb.TestFunctionLogIntegrable.diag_nonneg
 #print axioms LatticeProb.TestFunctionLogIntegrable.integrable_abs_test_mul_diag
 #print axioms LatticeProb.measurable_radialPoint
+
+/-! ### The cited statements of `LatticeProb/External/` with their proofs -/
+
+#print axioms LatticeProb.gaussianLogSobolev_holds
+#print axioms LatticeProb.gaussianHerbstBound_all
+#print axioms LatticeProb.External.feyDenBoerRedigCubicalCluster_holds
+#print axioms LatticeProb.External.feyLevinePeresRadius_holds
+#print axioms LatticeProb.polygonalUnicoherence
+#print axioms LatticeProb.polygonalJaniszewski
+#print axioms LatticeProb.External.ballGreenBounds_holds
+#print axioms LatticeProb.External.carneVaropoulos_holds
+#print axioms LatticeProb.External.feyMeesterRedigLeastAction_holds
+#print axioms LatticeProb.External.greenNorms_holds
+#print axioms LatticeProb.External.levinePeresShellBound_holds
+#print axioms LatticeProb.External.potentialKernelAsymptotics_holds
+#print axioms LatticeProb.External.gilbargTrudingerSupEstimate_holds
+#print axioms LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds
+#print axioms LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds
+#print axioms LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds

@@ -11,8 +11,8 @@ in the cube of radius `((d + eps) / (2d - 1 - h)) * (n / omega_d)^(1/d)`, for ev
 
 Section 2, pp. 5-6, includes the discrete parallel toppling procedure. The toppled set
 here therefore uses positive parallel odometer at some finite time. `omega_d` is the
-Lebesgue volume of the Euclidean unit ball. This is a cited input; no proof is asserted
-by its definition.
+Lebesgue volume of the Euclidean unit ball. It is proved in
+`LatticeProb.External.FeyLevinePeresRadiusProved` (`feyLevinePeresRadius_holds`).
 -/
 
 namespace LatticeProb.External

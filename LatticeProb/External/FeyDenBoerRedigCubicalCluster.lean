@@ -14,7 +14,8 @@ restricted to `d >= 2` and `N >= 2`. The proof on pp. 8-9 constructs integer rad
 starting at zero and increasing by zero or one. A legal procedure starts with zero
 odometer, stabilizes in finite time and has stable terminal configuration. Its terminal
 positive-odometer support is the integer cube. The upper-radius and particle-cluster
-conclusions are omitted. This is a cited input; no proof is asserted by its definition.
+conclusions are omitted. It is proved in
+`LatticeProb.External.FeyDenBoerRedigCubicalClusterProved` (`feyDenBoerRedigCubicalCluster_holds`).
 -/
 
 namespace LatticeProb.External

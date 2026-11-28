@@ -24,8 +24,8 @@ The bound itself holds for every `n`: `LatticeProb.gaussianHerbstBound_all`
 concentration inequality for Lipschitz functions, so
 `LatticeProb.gaussian_lipschitz_concentration_unconditional` uses no cited input.
 
-`GaussianLogSobolev` remains a cited result, carried as an explicit hypothesis of
-the theorems that use it, never as an axiom.
+`GaussianLogSobolev` holds for every `n`: it is proved in
+`LatticeProb.External.GaussianLogSobolevProved` (`LatticeProb.gaussianLogSobolev_holds`).
 -/
 
 noncomputable section

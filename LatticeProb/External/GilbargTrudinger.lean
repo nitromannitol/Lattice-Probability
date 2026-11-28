@@ -3,7 +3,11 @@ import LatticeProb.Analysis.Elliptic.Dirichlet
 /-!
 # Constant coefficient specializations of Gilbarg–Trudinger
 
-These propositions describe cited inputs as explicit hypotheses. The operator in the book's
+These propositions describe cited inputs as explicit hypotheses. The supremum estimate is proved
+in `LatticeProb.Analysis.Elliptic.SupEstimateProved` (`gilbargTrudingerSupEstimate_holds`) and the
+Hölder extension in `LatticeProb.Analysis.Elliptic.HolderExtensionProved`
+(`LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds`); the boundary
+regularity and the Schauder estimate are stated only. The operator in the book's
 sign convention is `a₀ Δ − μ`, with right side `−f` and zero boundary data. Norms of
 derivatives are taken on the open domain, independently of values outside its closure.
 -/

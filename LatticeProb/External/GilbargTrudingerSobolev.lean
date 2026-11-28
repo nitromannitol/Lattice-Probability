@@ -3,7 +3,10 @@ import LatticeProb.Analysis.Elliptic.WeakDirichlet
 /-!
 # Sobolev inputs from Gilbarg–Trudinger
 
-These are propositions describing two cited book inputs, with no asserted proofs.
+These are propositions describing two cited book inputs. The uniqueness statement is proved in
+`LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved`
+(`gilbargTrudingerWeakHomogeneousUniqueness_holds`); the zero-boundary approximation is stated
+only.
 The Sobolev space is represented by the actual L² function and all its L² weak
 coordinate derivatives. The operator has coefficients `aᵢⱼ = a₀ δᵢⱼ`, `b = c = 0`,
 and zeroth-order coefficient `−μ` in the book's convention.
