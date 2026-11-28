@@ -8,6 +8,7 @@ finite-sum rearrangements that a characteristic-function Taylor expansion of a o
 lazy random walk needs. All five lemmas are fully generic: none of them has any walk content.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib
 
@@ -76,14 +77,14 @@ theorem sum_sq_indicator {m : ℕ} (u : Fin m → ℝ) (k : Fin m → ℕ) (K : 
       = if j < min (k i) (k l) then u i * u l else 0 := by
     intro j
     by_cases h : j < min (k i) (k l)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rw [lt_min_iff] at h
-      rw [if_pos h.1, if_pos h.2]
-    · rw [if_neg h]
+      rw [ite_eq_left h.1, ite_eq_left h.2]
+    · rw [ite_eq_right h]
       rw [lt_min_iff, not_and] at h
       by_cases hi : j < k i
-      · rw [if_pos hi, if_neg (h hi), mul_zero]
-      · rw [if_neg hi, zero_mul]
+      · rw [ite_eq_left hi, ite_eq_right (h hi), mul_zero]
+      · rw [ite_eq_right hi, zero_mul]
   have hfilter : (Finset.range K).filter (fun j => j < min (k i) (k l))
       = Finset.range (min K (min (k i) (k l))) := by
     ext j
@@ -114,10 +115,10 @@ theorem sum_range_swap_indicator {m : ℕ} (k : Fin m → ℕ) (K : ℕ) (hkK : 
     calc ∑ j ∈ Finset.range (k i), w i * f j
         = ∑ j ∈ Finset.range (k i), (if j < k i then w i * f j else 0) :=
           Finset.sum_congr rfl fun j hj => by
-            rw [Finset.mem_range] at hj; exact (if_pos hj).symm
+            rw [Finset.mem_range] at hj; exact (ite_eq_left hj).symm
       _ = ∑ j ∈ Finset.range K, (if j < k i then w i * f j else 0) :=
           Finset.sum_subset (Finset.range_mono (hkK i)) fun j _ hj => by
-            rw [Finset.mem_range] at hj; exact if_neg hj
+            rw [Finset.mem_range] at hj; exact ite_eq_right hj
   calc ∑ i, w i * ∑ j ∈ Finset.range (k i), f j
       = ∑ i, ∑ j ∈ Finset.range K, (if j < k i then w i * f j else 0) :=
         Finset.sum_congr rfl fun i _ => step1 i

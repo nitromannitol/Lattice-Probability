@@ -104,12 +104,12 @@ def determinantCoeff {n k : ℕ} (V : Matrix (Fin n) (Fin k) ℝ)
 theorem determinantCoeff_of_card_eq {n k : ℕ} (V : Matrix (Fin n) (Fin k) ℝ)
     (S : Finset (Fin n)) (h : S.card = k) :
     determinantCoeff V S = (V.submatrix (S.orderEmbOfFin h) id).det := by
-  rw [determinantCoeff, dif_pos h]
+  rw [determinantCoeff, dite_eq_left h]
 
 /-- Away from its degree, a determinant coefficient is zero. -/
 theorem determinantCoeff_of_card_ne {n k : ℕ} (V : Matrix (Fin n) (Fin k) ℝ)
     (S : Finset (Fin n)) (h : S.card ≠ k) : determinantCoeff V S = 0 := by
-  rw [determinantCoeff, dif_neg h]
+  rw [determinantCoeff, dite_eq_right h]
 
 /-- The signed insertion sum of determinant coefficients satisfies the sharp
 contraction estimate after arbitrary masking by a family of subsets. -/

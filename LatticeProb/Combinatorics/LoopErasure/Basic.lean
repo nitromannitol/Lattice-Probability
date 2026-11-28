@@ -1,6 +1,7 @@
 /-
 Chronological loop erasure adapted from Scott Armstrong’s finite-avalanches formalization.
 The namespace is changed for reuse; the recursive algorithm retains each original arrow.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib.Combinatorics.Quiver.Path.Vertices
 import Mathlib.Tactic
@@ -54,7 +55,7 @@ theorem prefixTo_vertices_sublist {a b : V} (p : Path a b) (v : V) (hv : v ∈ p
       by_cases h : c = v
       · subst v
         simp [prefixTo]
-      · simp only [prefixTo, dif_neg h]
+      · simp only [prefixTo, dite_eq_right h]
         exact (ih _).trans (by simp [Quiver.Path.vertices_cons])
 
 /-- Truncation preserves absence of repeated vertices.
@@ -83,10 +84,10 @@ theorem loopErase_vertices_sublist {a b : V} (p : Path a b) :
   | nil => simp [loopErase]
   | @cons b c p e ih =>
       by_cases h : c ∈ (loopErase p).vertices
-      · simp only [loopErase, dif_pos h]
+      · simp only [loopErase, dite_eq_left h]
         exact (prefixTo_vertices_sublist _ _ h).trans
           (ih.trans (by simp [Quiver.Path.vertices_cons]))
-      · simp only [loopErase, dif_neg h, Quiver.Path.vertices_cons, List.concat_eq_append]
+      · simp only [loopErase, dite_eq_right h, Quiver.Path.vertices_cons, List.concat_eq_append]
         exact ih.append (List.Sublist.refl [c])
 
 /-- Chronological loop erasure produces a path without repeated vertices.
@@ -101,9 +102,9 @@ theorem loopErase_vertices_nodup {a b : V} (p : Path a b) : (loopErase p).vertic
   | nil => simp [loopErase]
   | @cons b c p e ih =>
       by_cases h : c ∈ (loopErase p).vertices
-      · simp only [loopErase, dif_pos h]
+      · simp only [loopErase, dite_eq_left h]
         exact prefixTo_vertices_nodup _ _ h ih
-      · simp only [loopErase, dif_neg h, Quiver.Path.vertices_cons]
+      · simp only [loopErase, dite_eq_right h, Quiver.Path.vertices_cons]
         exact ih.concat h
 
 /-- A path without repeated vertices is unchanged by chronological loop erasure.
@@ -119,7 +120,7 @@ theorem loopErase_eq_self {a b : V} (p : Path a b) (hp : p.vertices.Nodup) : loo
   | @cons b c p e ih =>
       have hpair : c ∉ p.vertices ∧ p.vertices.Nodup :=
         (List.nodup_concat p.vertices c).mp hp
-      rw [loopErase, ih hpair.2, dif_neg hpair.1]
+      rw [loopErase, ih hpair.2, dite_eq_right hpair.1]
 
 
 /-- Chronological loop erasure preserves the initial vertex.

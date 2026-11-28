@@ -2,6 +2,7 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/PolynomialBoundaryApproximation.lean.
+Later edits: letI is replaced by let.
 -/
 import LatticeProb.Analysis.Polynomial.Analytic
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
@@ -62,7 +63,7 @@ theorem exists_polynomial_near_continuous_on_compact {d : ℕ}
     {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) (f : K → ℝ) (hf : Continuous f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ p : MvPolynomial (Fin d) ℝ, ∀ x : K, |polynomialEval p x.1 - f x| < ε := by
-  letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  let : CompactSpace K := isCompact_iff_compactSpace.mp hK
   obtain ⟨⟨g, hg⟩, hnear⟩ :=
     ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints
       (polynomialRestrictionAlgHom K).range (polynomialRestriction_separatesPoints K)

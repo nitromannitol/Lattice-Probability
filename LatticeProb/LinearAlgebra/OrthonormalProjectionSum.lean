@@ -37,14 +37,14 @@ theorem projectionSum_apply_of_mem [DecidableEq I] {v : I → V} (hv : Orthonorm
     {s : Finset I} {i : I} (hi : i ∈ s) : projectionSum v s (v i) = v i := by
   rw [projectionSum_apply]
   simp only [orthonormal_iff_ite.mp hv, ite_smul, one_smul, zero_smul,
-    Finset.sum_ite_eq', if_pos hi]
+    Finset.sum_ite_eq', ite_eq_left hi]
 
 /-- A coordinate projection sum kills every omitted member of the family. -/
 theorem projectionSum_apply_of_not_mem [DecidableEq I] {v : I → V} (hv : Orthonormal ℝ v)
     {s : Finset I} {i : I} (hi : i ∉ s) : projectionSum v s (v i) = 0 := by
   rw [projectionSum_apply]
   simp only [orthonormal_iff_ite.mp hv, ite_smul, one_smul, zero_smul,
-    Finset.sum_ite_eq', if_neg hi]
+    Finset.sum_ite_eq', ite_eq_right hi]
 
 /-- **Orthonormal projection sum.** Every finite coordinate projection sum of an orthonormal family is an
 orthogonal projection. -/

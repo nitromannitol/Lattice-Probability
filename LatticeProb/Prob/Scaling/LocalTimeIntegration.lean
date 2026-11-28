@@ -6,6 +6,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-! Integration by parts for a time derivative which exists only on an open set.
 
 Moved from Parking-Sharpness.
+Later edits: letI is replaced by let.
 -/
 
 open MeasureTheory MeasureTheory.Measure Filter Topology
@@ -22,8 +23,8 @@ theorem integral_timeDerivative {d : ℕ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψs : HasCompactSupport ψ) (hsupp : tsupport ψ ⊆ O) :
     -(∫ p : ℝ × (Fin d → ℝ), u p * deriv (fun s => ψ (s, p.2)) p.1) =
       ∫ p : ℝ × (Fin d → ℝ), v p * ψ p := by
-  letI : IsAddHaarMeasure (volume : Measure (Fin d → ℝ)) := isAddHaarMeasure_volume_pi _
-  letI : IsAddHaarMeasure (volume : Measure (ℝ × (Fin d → ℝ))) := by
+  let : IsAddHaarMeasure (volume : Measure (Fin d → ℝ)) := isAddHaarMeasure_volume_pi _
+  let : IsAddHaarMeasure (volume : Measure (ℝ × (Fin d → ℝ))) := by
     change IsAddHaarMeasure ((volume : Measure ℝ).prod (volume : Measure (Fin d → ℝ)))
     infer_instance
   have hvψ : Continuous (fun p => v p * ψ p) :=

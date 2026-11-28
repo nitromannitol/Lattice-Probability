@@ -2,6 +2,7 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/Harmonic.lean and BouRabeeGwynne/HarmonicCutoff.lean.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.Analysis.InnerProductSpace.Laplacian
@@ -72,9 +73,9 @@ theorem harmonicNearClosure_iff {h : E → ℝ} {U : Set E} :
   · rintro ⟨W, hW, hUW, hhW⟩ x hx
     exact (isHarmonicOn_iff_harmonicOnNhd hW).mp hhW x (hUW hx)
   · intro hh
-    exact ⟨{x | InnerProductSpace.HarmonicAt h x}, InnerProductSpace.isOpen_setOf_harmonicAt h,
+    exact ⟨{x | InnerProductSpace.HarmonicAt h x}, InnerProductSpace.isOpen_setOfPred_harmonicAt h,
       fun x hx => hh x hx, (isHarmonicOn_iff_harmonicOnNhd
-        (InnerProductSpace.isOpen_setOf_harmonicAt h)).mpr (fun x hx => hx)⟩
+        (InnerProductSpace.isOpen_setOfPred_harmonicAt h)).mpr (fun x hx => hx)⟩
 
 /-- Extend a `C²` function near a compact set by multiplying it by a smooth cutoff. The resulting
 function is `C²` with compact support, and it agrees with `h` on an open neighborhood of the

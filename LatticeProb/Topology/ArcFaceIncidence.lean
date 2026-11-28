@@ -56,7 +56,7 @@ theorem interior_subset_component_incidence_of_regular_axis
   have hclosed : IsClosed T :=
     isClosed_closure.preimage (hc.comp (continuous_subtype_val.subtype_mk _))
   have hopen : IsOpen T := isOpen_interior_component_incidence S h gamma haxis hregular p
-  letI : PreconnectedSpace (Ioo (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ioo
+  let : PreconnectedSpace (Ioo (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ioo
   have hall : T = univ := (show IsClopen T from ⟨hclosed, hopen⟩).eq_univ
     ⟨⟨t0.val, ht0, ht1⟩, hbase⟩
   intro t ht ht'

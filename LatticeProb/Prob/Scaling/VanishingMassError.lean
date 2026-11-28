@@ -1,6 +1,7 @@
 /- Vanishing in probability from deterministic error bounds and uniform first moments.
 
 Moved from Parking-Sharpness.
+Later edits: deprecated lemma names are replaced.
 -/
 import Mathlib
 
@@ -66,7 +67,7 @@ theorem tendsto_measure_add_gt_zero {ι Ω : Type*} [MeasurableSpace Ω]
         {ω | a / 2 < |f i ω|} ∪ {ω | a / 2 < |g i ω|} := by
       intro ω hω
       by_contra hn
-      simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt] at hn
+      simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt] at hn
       have ht := abs_add_le (f i ω) (g i ω)
       have hω' : a < |f i ω + g i ω| := hω
       linarith [hn.1, hn.2]

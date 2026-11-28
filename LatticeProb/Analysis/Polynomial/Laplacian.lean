@@ -2,9 +2,10 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/PolynomialLaplacian.lean.
+Later edits: a deprecated import is replaced.
 -/
 import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 /-!
