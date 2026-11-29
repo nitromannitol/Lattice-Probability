@@ -11,7 +11,7 @@ open scoped Topology ENNReal
 
 namespace LatticeProb
 
-local instance (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
+local instance instMeasurableSpaceOptionFinNetworkBallSelectorFailure (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
 
 /-- Backward cells admit selectors active on a covered set, with a fixed ball
 margin and a uniform finite-network first-failure bound. -/
