@@ -140,10 +140,10 @@ PathIncrementBound, RepresentativePathBridge, ScaledPathLevyProkhorov, SquareBou
 SquareRadiusChoice, SuperharmonicHitBound, Theorem310, Theorem310Statement, TimedStepCurveLaw,
 TranslatedBrownianCurveBound, UniformSquareExitLaws, UniformStartBadFraction, UniformStartWindow, WalkExitLawSeparation,
 WalkLeavesBoundedSets, WalkSimilarityCovariance, WalkTailCoupling, WindowBadArea, WindowDiamSqDegreeSum,
-WindowHitGoodCell. The other modules of that directory (CodeMeasurable, CodeMeasurableLocal, CodingDef, CodingValid,
+WindowHitGoodCell. The modules AEDecodedDistance, AELineConnectedSupport, AERawConfigSupport, AdmissibleConductanceMeasurable, AdmissibleDistortionMeasurable, AdmissibleIndexed, CellConfigBallBasis, CellConfigSupportBasis, CellConfigSupportedRealization, CodedAdmissibleMeasurable, DecodedDistanceAEMeasurable, DistortionInfimumInversePairs, DistortionInfimumUniversal, IndexedConductanceDistortion, IndexedConductanceMeasurable, RestrictedCodeSlots, TypedConductanceMeasurable, VariableRadiusCodedAdmissible, VariableRadiusSlotNear, which formed LatticeProb/ReflectedGMS/GMS/ until the reorganization, are original to this library as well. The modules CodeMeasurable, CodeMeasurableLocal, CodingDef, CodingValid,
 GeomTopTransfer, HypothesisTransfer, HypothesisTransferGMS, HypothesisTransferSplit, InterpolatedConvergence,
 LineConnectedMeasurable, LineConnectedPoint, Theorem116, Theorem116Statement, ValidCodeSet, WalkIdentification,
-WalkJumpChainLaw, WalkSRWLaw, WalkStepPath, WeakConvergenceTransfer) are copied from the same repository at commit
+WalkJumpChainLaw, WalkSRWLaw, WalkStepPath, WeakConvergenceTransfer of that directory are copied from the same repository at commit
 fdb5cad, from its directory ReflectedGMS/GMS, and name their source module in their header.
 Further modules of those folders are copied from the same repository at commit fdb5cad (its Lean sources are those
 of 31e7483e), from its directories BouRabeeGwynne, HigherDimLFPP, LQGDimension, LQGMetric, MatedCRTHarmonic, MeshOnly, QuantumZipper and
