@@ -117,8 +117,9 @@ Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of th
 
 ## Scope
 
-[`LatticeProb/External/`](LatticeProb/External/) states nineteen results of the literature as
-propositions, so that a formalization that cites one can carry it as a hypothesis. Seventeen are
+The library states nineteen results of the literature as propositions, so that a formalization
+that cites one can carry it as a hypothesis. Thirteen are stated next to their proofs, and the six
+Gilbarg–Trudinger propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are
 proved in the library with no hypothesis:
 
 | Proposition | Source | Proof |
@@ -214,7 +215,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 ```text
 LatticeProb.lean         the root module
 LatticeProb/             the library, about 1.6 million lines of Lean in 9987 modules
-  External/              the cited results stated as propositions
+  External/              the Gilbarg–Trudinger results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
 tools/                   the checkers described under Checking the proofs and Building
@@ -254,11 +255,13 @@ made for the port. [`NOTICE`](NOTICE) lists the modules of that directory that a
 library, and the modules of `LatticeProb/Bonanno/MatedCRTHarmonic/Planar/Topology/Jordan/`, which are
 that repository's port of R. Kirov's [`jordan_pick`](https://github.com/rkirov/jordan_pick).
 
-The directory `LatticeProb/OpenAI/` is copied from the Lean library of OpenAI's
-[`math`](https://github.com/openai/math) repository, at commit `4eaee875`, under the Apache License 2.0
-(text in [`licenses/OpenAI-math-Apache-2.0.txt`](licenses/OpenAI-math-Apache-2.0.txt)). The module
-`OAI.<path>` becomes `LatticeProb.OpenAI.<path>`. Declaration names, statements and proofs are
-unchanged, and every copied file names its source file and commit in its header.
+The directories `LatticeProb/Percolation/Critical/`, `LatticeProb/Percolation/CriticalZ3/`,
+`LatticeProb/Graph/SpanningForest/`, `LatticeProb/Topology/Cannon/`, `LatticeProb/Prob/Ising/`,
+`LatticeProb/Analysis/BiholderTransport/` and `LatticeProb/Analysis/PDE/` are copied from the Lean
+library of OpenAI's [`math`](https://github.com/openai/math) repository, at commit `4eaee875`, under
+the Apache License 2.0 (text in [`licenses/OpenAI-math-Apache-2.0.txt`](licenses/OpenAI-math-Apache-2.0.txt)).
+Declaration names, statements and proofs are unchanged. Every copied file names its source file and
+commit in its header, and gives its module path in place of the source module `OAI.<path>`.
 
 113 modules outside that directory, among them those on curve spaces and curve length, optional
 stopping, finite Dirichlet problems, couplings, Gaussian concentration and comparison, and Brownian

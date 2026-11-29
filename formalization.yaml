@@ -78,7 +78,7 @@ sources:
     id: "https://github.com/openai/math"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/OpenAI/ is copied from it; the module OAI.<path> becomes LatticeProb.OpenAI.<path>"
+    note: "LatticeProb/Percolation/Critical/, Percolation/CriticalZ3/, Graph/SpanningForest/, Topology/Cannon/, Prob/Ising/, Analysis/BiholderTransport/ and Analysis/PDE/ are copied from it; each copied file gives its module path in place of the source module OAI.<path>"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "jordan_pick, commit b3c9b7cf"
@@ -176,17 +176,19 @@ status:
     forests, and Liouville quantum gravity (the Gaussian free field in the plane,
     Gaussian multiplicative chaos, quantum cones, mated-CRT maps, the LQG metric and
     the quantum zipper).  Nineteen results from the literature are stated
-    as propositions in LatticeProb/External/.  Seventeen are proved with no hypothesis:
+    as propositions: thirteen next to their proofs, and the six Gilbarg-Trudinger
+    statements in LatticeProb/External/.  Seventeen are proved with no hypothesis:
     the Gaussian logarithmic Sobolev inequality and its Herbst bound
     (LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianHerbstBound_all),
     polygonal unicoherence and Janiszewski's theorem for polygonal sets
     (LatticeProb.polygonalUnicoherence, LatticeProb.polygonalJaniszewski), the
     cubical toppling clusters of Fey, den Boer and Redig, the radius bound of Fey, Levine and
-    Peres and the shell bound of Levine and Peres (LatticeProb/External/*Proved.lean),
+    Peres and the shell bound of Levine and Peres (LatticeProb/Sandpile/*Proved.lean),
     PotentialKernelAsymptotics (Lawler-Limic, Theorems 4.3.1 and 4.4.4),
     FeyMeesterRedigLeastAction (Fey-Meester-Redig, Theorem 2.8),
     CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
-    Panagiotis, Section 3.1) and BallGreenBounds in LatticeProb/External/*Proved.lean,
+    Panagiotis, Section 3.1) and BallGreenBounds (the *Proved.lean files of
+    LatticeProb/Walk/, LatticeProb/Sandpile/ and LatticeProb/Graph/),
     the Rellich-Kondrachov embedding in negative Sobolev order
     (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and four Gilbarg-Trudinger
     statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Two Gilbarg-Trudinger
@@ -729,9 +731,9 @@ fidelity:
     from.  Where a definition divides, truncates or takes a toReal, the
     theorems that use it carry the hypotheses under which it has its intended
     meaning (for example |j| <= m in the binomial local limit theorem, a vertex
-    outside C for the killed Green function).  The nineteen cited results in
-    LatticeProb/External/ are propositions whose Lean statements render the
-    cited theorems; that they do so faithfully is a reading, not a check.
+    outside C for the killed Green function).  The nineteen cited results are
+    propositions whose Lean statements render the cited theorems; that they do
+    so faithfully is a reading, not a check.
 
 review:
   status: "author-verified"
@@ -741,9 +743,9 @@ review:
     Correctness of every proof is guaranteed by the Lean kernel and Mathlib (no
     sorry, no custom axiom).  The statements of the five audited theorems are
     additionally checked by the Lean comparator against the Mathlib-only
-    restatements in LatticeProbAudit/.  That the propositions of
-    LatticeProb/External/ render the cited theorems faithfully is a reading,
-    not a check.  This is not external peer review.
+    restatements in LatticeProbAudit/.  That the nineteen cited
+    propositions render the cited theorems faithfully is a reading, not a
+    check.  This is not external peer review.
 
 alignment:
   namespace: "LatticeProb"
