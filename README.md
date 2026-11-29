@@ -10,7 +10,7 @@ Brownian motion, plane topology and Liouville quantum gravity. It is the shared 
 formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here once,
 and each formalization imports it.
 
-The library has 9987 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
+The library has 9993 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
 Its theorems are standard results, and each principal theorem cites its source in its docstring.
 The library states nineteen results of the literature as propositions. Seventeen of them are proved.
 The other two are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
@@ -213,7 +213,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 9987 modules
+LatticeProb/             the library, about 1.6 million lines of Lean in 9993 modules
   External/              the cited results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
