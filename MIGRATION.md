@@ -1,11 +1,11 @@
 # Module path migration
 
 Lattice-Probability moved modules between folders. Declaration names and namespaces did not change; only
-module paths did. A dependent that bumps its pin rewrites its imports with
-`python3 lp4move.py dependent MIGRATION.md` (or by hand from the list below). Each line is
-`old module -> new module`, sorted by the old module.
+module paths did. A dependent that bumps its pin rewrites its imports, from its own checkout, with
+`python3 .lake/packages/lattice-probability/tools/move_modules.py dependent .lake/packages/lattice-probability/MIGRATION.md`
+(or by hand from the list below). Each line is `old module -> new module`, sorted by the old module.
 
-Stage note: stage A (LP-4): External statements next to their proofs, the loose top-level modules, Support, Data, Order, Euclidean, OpenAI, Vendor, ParticleDrivenAgree, Probability and Prob/Percolation moved to topic folders.
+Stage note: stage A: External statements next to their proofs, the loose top-level modules, Support, Data, Order, Euclidean, OpenAI, Vendor, ParticleDrivenAgree, Probability and Prob/Percolation moved to topic folders.
 
 - `LatticeProb.BoxClamp` -> `LatticeProb.Analysis.BoxClamp`
 - `LatticeProb.ContinuumHeatKernel` -> `LatticeProb.Prob.ContinuumHeatKernel`
