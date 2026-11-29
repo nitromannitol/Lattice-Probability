@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyCoreAgreement at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
+   source module ReflectedGMS.Forms.FullEnergyCoreAgreement at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and a call drops the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreSquareAlgebra
 
@@ -62,7 +62,7 @@ theorem fullEnergyMartingaleLimit_countableResolventCore_ae
     compactResolventCoreMartingale G m hm PF default (r n) t ω -
       compactResolventCoreMartingale G m hm PF default (r n) 0 ω
   have hF (n : ℕ) : MemLp (F n) 2 (PF.P z) :=
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U (PF.P z) n t
+    fullEnergyMartingaleApprox_memLp_two hm default U (PF.P z) n t
   have hM : MemLp M 2 (PF.P z) :=
     (fullEnergyMartingaleLimit_memLp_and_L2_convergence
       h hG hm hmsum default U z t).1

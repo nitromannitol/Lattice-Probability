@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationOccupation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockFastSpeedOccupation
 
 /-!
@@ -187,6 +187,7 @@ section AreaOccupation
 variable {V : Type u} [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
   [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [DecidableEq V] in
 /-- **The clock identification at the chain times.**  The occupation clock of the area
 density `cellArea / m`, for the speed measure `m = π/w` of the fast rate `w`, read along the
 fast path at the fast chain time `τ^w_η`, is exactly the area chain time `τ^{areaRate}_η`.

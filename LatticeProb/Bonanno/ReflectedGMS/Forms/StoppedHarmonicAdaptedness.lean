@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedHarmonicAdaptedness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StoppedHarmonicAdaptedness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFullEnergyPathL1Limit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedDynkinFullDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationCorePairing
@@ -257,6 +257,7 @@ section Adaptedness
 variable (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
   (PF : ProcessFamily V) (default : V)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Each finite core potential is strongly adapted to the right-continuous natural
 filtration, being a finite sum of continuous functions of the adapted compact process. -/
 theorem stronglyAdapted_compactResolventCorePotential_rightCont

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderMartingale at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
+   source module ReflectedGMS.Forms.StoppedRemainderMartingale at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and unused section hypotheses are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderMartingaleTools
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationFastStopped
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPotentialPathLimit
@@ -69,6 +69,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 
 include h hG hm hmsum
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] hG hm hmsum in
 /-- Almost surely every dyadic time is a vertex time. -/
 theorem ae_dyadic_vertex_times (z : V) :
     ∀ᵐ ω ∂PF.P z, ∀ s ∈ globalDyadicSupport, ∃ x : V, PF.X s ω = some x := by
@@ -85,7 +86,7 @@ theorem fullEnergyPotentialPathLimit_ae_forall_abs_le (z : V) {C : ℝ}
       |fullEnergyPotentialPathLimit G m hm PF default U t ω| ≤ 2 * C := by
   filter_upwards [fullEnergyPotentialPathLimit_ae_cadlag_and_uniform h hG hm hmsum default U z,
     fullEnergyPotentialPathLimit_ae_eq_at_vertex_times h hG hm hmsum default U z,
-    ae_dyadic_vertex_times h hG hm hmsum z] with ω hcad hvert hdy
+    ae_dyadic_vertex_times h z] with ω hcad hvert hdy
   intro t
   have hne := globalDyadicSupport_nhdsWithin_Ioi_neBot t
   -- the path value at `t` is the right limit along dyadic times

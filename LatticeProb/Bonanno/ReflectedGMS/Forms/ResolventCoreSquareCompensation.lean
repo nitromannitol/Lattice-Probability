@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreSquareCompensation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreSquareCompensation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreInput
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreSquareAlgebra
 
@@ -67,6 +67,7 @@ theorem integrable_rawResolventCoreSquareCompensation
   · exact integrable_adaptedJumpOccupation h hG hm hmsum
       (countableResolventCoreFeature_hasFiniteEnergy G m q) t z
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The algebraic auxiliary process is exactly the bounded-input square
 martingale for the rational core coordinate. -/
 theorem resolventCoreSquareAuxiliary_eq_boundedResolventSquareMartingale

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyMartingaleLimit at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
+   source module ReflectedGMS.Forms.FullEnergyMartingaleLimit at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and unused section hypotheses are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreUniformApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CadlagUniformLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleL2Limit
@@ -74,6 +74,7 @@ theorem stronglyAdapted_fullEnergyMartingaleLimit :
   stronglyAdapted_limUnder_atTop (fun n ↦
     (fullEnergyMartingaleApprox_isMartingale h hG hm hmsum default U default n).stronglyAdapted)
 
+omit h hG hmsum in
 theorem fullEnergyMartingaleApprox_memLp_two
     (ν : Measure PF.Ω) [IsFiniteMeasure ν] (n : ℕ) (t : ℝ≥0) :
     MemLp (fullEnergyMartingaleApprox G m hm PF default U n t) 2 ν :=

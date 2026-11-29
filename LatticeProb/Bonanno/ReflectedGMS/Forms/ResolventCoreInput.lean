@@ -95,6 +95,7 @@ theorem countableResolventCoreFeature_eq_oneResolventFunction
   unfold countableResolventCoreFeature
   rw [countableResolventCoreInput_eq_weightedValue G m hm hmsum q]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- On a countable-core input, the bounded-resolvent drift is exactly
 `2 u_q (u_q - q)`, with `u_q` the existing countable-core feature. -/
 theorem boundedResolventSquareDrift_eq_countableResolventCore

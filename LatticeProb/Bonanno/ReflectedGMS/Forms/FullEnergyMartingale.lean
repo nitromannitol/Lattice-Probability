@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyMartingale at commit fdb5cad; only the module paths of local imports are changed, and a call drops the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreL2Cauchy
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L2CauchyAELimit
@@ -34,7 +34,7 @@ theorem fullEnergyMartingaleLimit_memLp_and_L2_convergence (t : ℝ≥0) :
         (fullEnergyMartingaleApprox G m hm PF default U n t -
           fullEnergyMartingaleLimit G m hm PF default U t) 2 (PF.P z)) atTop (𝓝 0) := by
   have hF := fun n ↦ fullEnergyMartingaleApprox_memLp_two
-    h hG hm hmsum default U (PF.P z) n t
+    hm default U (PF.P z) n t
   apply memLp_two_and_tendsto_eLpNorm_of_cauchySeq_of_tendsto_ae hF
   · exact countableResolventCore_centeredMartingale_toLp_cauchySeq h hG hm hmsum
       default z U (fullEnergyCoreIndex G m hm U) (fullEnergyCoreIndex_bound G m hm U) t

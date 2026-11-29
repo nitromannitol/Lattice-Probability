@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergySquareCompensation at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
+   source module ReflectedGMS.Forms.FullEnergySquareCompensation at commit fdb5cad; only the module paths of local imports are changed, redundant `<;>` combinators are replaced by `;`, and a call drops the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullFormJumpRateConvergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpOccupationL1Continuity
@@ -141,7 +141,7 @@ theorem fullEnergyMartingaleLimit_squareCompensation_isMartingale :
         adaptedJumpOccupation PF G m (unweight m (valueInclusion G m U)) t ω)
       PF.naturalFiltration.rightCont (PF.P z) := by
   apply squareCompensator_martingale_of_tendsto
-    (fun n t ↦ fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U (PF.P z) n t)
+    (fun n t ↦ fullEnergyMartingaleApprox_memLp_two hm default U (PF.P z) n t)
     (fun t ↦ (fullEnergyMartingaleLimit_memLp_and_L2_convergence
       h hG hm hmsum default U z t).1)
     (fun t ↦ (fullEnergyMartingaleLimit_memLp_and_L2_convergence

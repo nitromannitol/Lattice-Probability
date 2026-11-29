@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderVanishing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StoppedRemainderVanishing at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section hypotheses are
+   omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderPartialTerm
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournOccupationLowerBound
 
@@ -210,6 +211,8 @@ theorem tsum_speed_mul_ofReal_integral_sq_martingaleLimit_ne_top (t : ℝ≥0) :
     (Eventually.of_forall fun ω ↦ sq_nonneg _)]
   exact ENNReal.ofReal_ne_top
 
+omit h hG hm in
+include PF in
 theorem tsum_speed_ne_top : ∑' z, ENNReal.ofReal (m z) ≠ ⊤ := by
   let := reflectedSpeedLaw_isFinite PF m hmsum
   have := lintegral_reflectedSpeedLaw_eq_tsum PF m (fun _ ↦ (1 : ℝ≥0∞))
@@ -254,7 +257,7 @@ theorem tsum_dominator_ne_top {C : ℝ}
           ring
   refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hle)
   rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, ENNReal.tsum_mul_left]
-  exact ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (tsum_speed_ne_top h hG hm hmsum)
+  exact ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (tsum_speed_ne_top (PF := PF) hmsum)
     ENNReal.ofReal_ne_top, ENNReal.mul_ne_top ENNReal.ofReal_ne_top
     (tsum_speed_mul_ofReal_integral_sq_martingaleLimit_ne_top h hG hm hmsum default U t)⟩
 

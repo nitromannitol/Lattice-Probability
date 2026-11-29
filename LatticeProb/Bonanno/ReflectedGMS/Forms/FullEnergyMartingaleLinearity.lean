@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyMartingaleLinearity at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
+   source module ReflectedGMS.Forms.FullEnergyMartingaleLinearity at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and calls drop the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreLinearity
 
@@ -126,11 +126,11 @@ theorem fullEnergyMartingaleLimit_add_ae
   let MW : PF.Ω → ℝ := fullEnergyMartingaleLimit G m hm PF default W t
   let Msum : PF.Ω → ℝ := fullEnergyMartingaleLimit G m hm PF default (U + W) t
   have hFU (n : ℕ) : MemLp (FU n) 2 (PF.P z) :=
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U (PF.P z) n t
+    fullEnergyMartingaleApprox_memLp_two hm default U (PF.P z) n t
   have hFW (n : ℕ) : MemLp (FW n) 2 (PF.P z) :=
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default W (PF.P z) n t
+    fullEnergyMartingaleApprox_memLp_two hm default W (PF.P z) n t
   have hFsum (n : ℕ) : MemLp (Fsum n) 2 (PF.P z) :=
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default (U + W) (PF.P z) n t
+    fullEnergyMartingaleApprox_memLp_two hm default (U + W) (PF.P z) n t
   have hMU := (fullEnergyMartingaleLimit_memLp_and_L2_convergence
     h hG hm hmsum default U z t).1
   have hMW := (fullEnergyMartingaleLimit_memLp_and_L2_convergence

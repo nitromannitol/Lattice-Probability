@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyStationaryIsometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.FullEnergyStationaryIsometry at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted from one theorem, and calls drop the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SquareCompensatorLimit
 
@@ -31,7 +31,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 
 include h hG hm hmsum
 
-omit h hG hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] h hG hmsum in
 private theorem fullEnergyCore_energy_tendsto_stationary :
     Tendsto (fun n ↦ G.Energy
       (countableResolventCoreFeature G m (fullEnergyCoreIndex G m hm U (2 * n))))
@@ -106,7 +106,7 @@ private theorem fullEnergyMartingaleApprox_stationary_toLp_cauchySeq (t : ℝ≥
     let F : ℕ → PF.Ω → ℝ := fun n ↦
       fullEnergyMartingaleApprox G m hm PF default U n t
     let hF : ∀ n, MemLp (F n) 2 P := fun n ↦
-      fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U P n t
+      fullEnergyMartingaleApprox_memLp_two hm default U P n t
     CauchySeq fun n ↦ (hF n).toLp (F n) := by
   dsimp only
   let P := reflectedSpeedLaw PF m
@@ -114,7 +114,7 @@ private theorem fullEnergyMartingaleApprox_stationary_toLp_cauchySeq (t : ℝ≥
   let F : ℕ → PF.Ω → ℝ := fun n ↦
     fullEnergyMartingaleApprox G m hm PF default U n t
   let hF : ∀ n, MemLp (F n) 2 P := fun n ↦
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U P n t
+    fullEnergyMartingaleApprox_memLp_two hm default U P n t
   let A : ℝ := 2 * (t : ℝ)
   let b : ℕ → ℝ := fun N ↦ Real.sqrt A * (2 * (1 / 2 : ℝ) ^ (2 * N))
   apply cauchySeq_of_le_tendsto_0 b
@@ -186,7 +186,7 @@ theorem fullEnergyMartingaleLimit_memLp_and_L2_convergence_reflectedSpeedLaw
         (reflectedSpeedLaw PF m)) atTop (𝓝 0) := by
   let := reflectedSpeedLaw_isFinite PF m hmsum
   have hF := fun n ↦ fullEnergyMartingaleApprox_memLp_two
-    h hG hm hmsum default U (reflectedSpeedLaw PF m) n t
+    hm default U (reflectedSpeedLaw PF m) n t
   apply memLp_two_and_tendsto_eLpNorm_of_cauchySeq_of_tendsto_ae hF
   · exact fullEnergyMartingaleApprox_stationary_toLp_cauchySeq
       h hG hm hmsum default U t
@@ -220,7 +220,7 @@ theorem fullEnergyMartingaleLimit_stationary_increment_energy
   let Dn : ℕ → PF.Ω → ℝ := fun n ↦ Mn n t - Mn n s
   let D : PF.Ω → ℝ := M t - M s
   have hMn2 (n : ℕ) (a : ℝ≥0) : MemLp (Mn n a) 2 P :=
-    fullEnergyMartingaleApprox_memLp_two h hG hm hmsum default U P n a
+    fullEnergyMartingaleApprox_memLp_two hm default U P n a
   have hM2 (a : ℝ≥0) : MemLp (M a) 2 P :=
     (fullEnergyMartingaleLimit_memLp_and_L2_convergence_reflectedSpeedLaw
       h hG hm hmsum default U a).1
