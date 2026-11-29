@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.TwoClockScalingLimitReduction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.TwoClockScalingLimitReduction at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.InterpolatedTwoClockReduction
 import LatticeProb.Bonanno.ReflectedGMS.Limit.QuenchedPathLimitReduction
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.EnvironmentWalkDataProducer
@@ -83,6 +83,7 @@ section HalfLine
 
 variable {E : Type*} [MetricSpace E] [ProperSpace E]
 
+omit [ProperSpace E] in
 /-- `n` consecutive steps of size at most `c` move a point by at most `n * c`. -/
 theorem dist_le_of_chain (g : ℕ → E) (c : ℝ) : ∀ n : ℕ,
     (∀ i, i < n → dist (g (i + 1)) (g i) ≤ c) → dist (g n) (g 0) ≤ (n : ℝ) * c := by
@@ -102,6 +103,7 @@ theorem dist_le_of_chain (g : ℕ → E) (c : ℝ) : ∀ n : ℕ,
       push_cast
       linarith
 
+omit [ProperSpace E] in
 /-- **A path with no `(c, d)`-oscillation on the window `[0, m]` moves by at most
 `N * c` from its starting point**, for any `N` with `m < N * d`.  The subdivision of
 `[0, t]` into `N` equal pieces has mesh `t / N ≤ m / N < d`. -/

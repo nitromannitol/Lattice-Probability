@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CompactProcessFiltration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.CompactProcessFiltration at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedCompactProcess
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import Mathlib.Probability.Process.Adapted
@@ -27,6 +27,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 private theorem measurable_X_naturalFiltration_of_le
     (PF : ProcessFamily V) {s t : ℝ≥0} (hst : s ≤ t) :
     Measurable[PF.naturalFiltration t] (PF.X s) := by
@@ -38,6 +39,7 @@ private theorem measurable_X_naturalFiltration_of_le
     exact hA.preimage (measurable_pi_apply _)
   exact hs.mono (PF.naturalFiltration.mono hst) le_rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem stronglyMeasurable_reflectedCompactSample_of_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) {s t : ℝ≥0} (hst : s ≤ t) :

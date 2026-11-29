@@ -1,9 +1,9 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPotentialMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryPotentialMaximal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridReversal
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -186,6 +186,7 @@ noncomputable def gridPathMaxDrift (G : ConductanceGraph V) (m : V → ℝ)
   (Finset.range (N + 1)).sup' Finset.nonempty_range_add_one
     (fun k => |gridPathDrift G m U δ p k|)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem abs_gridPathCompensated_le (G : ConductanceGraph V) (m : V → ℝ)
     (U : hilbertDomain G m) (δ : ℝ≥0) {N : ℕ} (p : Fin (N + 1) → Option V)
     {j : ℕ} (hj : j ≤ N) :
@@ -193,6 +194,7 @@ theorem abs_gridPathCompensated_le (G : ConductanceGraph V) (m : V → ℝ)
   Finset.le_sup' (fun k => |gridPathCompensated G m U δ p k|)
     (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem abs_gridPathDrift_le (G : ConductanceGraph V) (m : V → ℝ)
     (U : hilbertDomain G m) (δ : ℝ≥0) {N : ℕ} (p : Fin (N + 1) → Option V)
     {j : ℕ} (hj : j ≤ N) :
@@ -200,12 +202,14 @@ theorem abs_gridPathDrift_le (G : ConductanceGraph V) (m : V → ℝ)
   Finset.le_sup' (fun k => |gridPathDrift G m U δ p k|)
     (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathMaxCompensated_nonneg (G : ConductanceGraph V)
     (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0) {N : ℕ}
     (p : Fin (N + 1) → Option V) :
     0 ≤ gridPathMaxCompensated G m U δ p :=
   le_trans (abs_nonneg _) (abs_gridPathCompensated_le G m U δ p (Nat.zero_le N))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathMaxCompensated_le_sum (G : ConductanceGraph V)
     (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0) {N : ℕ}
     (p : Fin (N + 1) → Option V) :
@@ -217,6 +221,7 @@ theorem gridPathMaxCompensated_le_sum (G : ConductanceGraph V)
     (f := fun i => |gridPathCompensated G m U δ p i|)
     (fun i _ => abs_nonneg _) hk
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathMaxDrift_sq_le_sum (G : ConductanceGraph V) (m : V → ℝ)
     (U : hilbertDomain G m) (δ : ℝ≥0) {N : ℕ} (p : Fin (N + 1) → Option V) :
     (gridPathMaxDrift G m U δ p) ^ 2 ≤
@@ -230,6 +235,7 @@ theorem gridPathMaxDrift_sq_le_sum (G : ConductanceGraph V) (m : V → ℝ)
 
 /-! ### Evaluation on the actual forward and reversed grids -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathPotential_forward (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
@@ -238,6 +244,7 @@ theorem gridPathPotential_forward (PF : ProcessFamily V)
   rw [gridPathPotential, dite_eq_left (Nat.lt_succ_of_le hj)]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathDrift_forward (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
@@ -246,6 +253,7 @@ theorem gridPathDrift_forward (PF : ProcessFamily V)
   rw [gridPathDrift, dite_eq_left (Nat.lt_succ_of_le hj)]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathPotential_reverse (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
@@ -261,6 +269,7 @@ theorem gridPathPotential_reverse (PF : ProcessFamily V)
   rw [hrev]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathDrift_reverse (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
@@ -276,6 +285,7 @@ theorem gridPathDrift_reverse (PF : ProcessFamily V)
   rw [hrev]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathCompensated_forward (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {k : ℕ} (hk : k ≤ N) :
@@ -291,6 +301,7 @@ theorem gridPathCompensated_forward (PF : ProcessFamily V)
   exact gridPathDrift_forward PF G m U δ N ω
     (le_of_lt (lt_of_lt_of_le (Finset.mem_range.mp hi) hk))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem gridPathCompensated_reverse (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) (δ : ℝ≥0)
     (N : ℕ) (ω : PF.Ω) {k : ℕ} (hk : k ≤ N) :
@@ -383,6 +394,7 @@ theorem integral_sq_unweight_reflectedSpeedLaw
         (hasSpeedL2_unweight m hm W)).symm
     _ = ‖W‖ ^ 2 := by rw [weightedValue_unweight m hm W]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- The stationary second moment of the one-step semigroup drift is controlled
 by the quadratic energy deficit. -/
 theorem norm_gridDriftVector_sq_le (G : ConductanceGraph V) (m : V → ℝ)

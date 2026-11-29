@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedRemainderMartingale at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedRemainderMartingaleTools
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationFastStopped
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPotentialPathLimit
@@ -152,6 +152,7 @@ noncomputable def stoppedRemainder (G : ConductanceGraph V) (m : V → ℝ) (hm 
     ℝ≥0 → PF.Ω → ℝ :=
   stoppedProcess (remainderPath G m hm PF default U) (dyadicExit PF A)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem stoppedRemainder_apply (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (U : hilbertDomain G m) (A : Set V)
     (t : ℝ≥0) (ω : PF.Ω) :
@@ -160,6 +161,7 @@ theorem stoppedRemainder_apply (G : ConductanceGraph V) (m : V → ℝ) (hm : �
         stoppedProcess (fullEnergyMartingaleLimit G m hm PF default U) (dyadicExit PF A) t ω :=
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem remainderPath_zero (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (U : hilbertDomain G m) (ω : PF.Ω) :
     remainderPath G m hm PF default U 0 ω = 0 := by
@@ -383,6 +385,7 @@ theorem measurable_remainderPath (r : ℝ≥0) :
       (PF.naturalFiltration.rightCont.le r)).measurable)
 
 omit h hG hm hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_dyadicExit : Measurable (dyadicExit PF A) :=
   (isStoppingTime_rightCont_dyadicExit PF A).measurable'
 

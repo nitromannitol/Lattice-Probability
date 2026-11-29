@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CorePotentialUniformBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.CorePotentialUniformBound at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, redundant `<;>` combinators are replaced by `;`, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialUniformTime
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedMartingale
@@ -84,6 +84,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A compact resolvent-core potential is bounded by the coefficient `l1` norm. -/
 theorem norm_compactResolventCorePotential_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
@@ -171,12 +172,12 @@ theorem compactResolventCorePotential_ae_isRightContinuous
       have hy := (hc.1.continuous_comp
           (ResolventCompactSpace.potentialCoordinate G m hm y).continuous).const_smul
             (q y : ℝ)
-      convert hy using 1 <;> funext s <;> rfl
+      convert hy using 1; funext s; rfl
   have hsum : IsCadlag (fun t ↦ ∑ y ∈ q.support,
       (q y : ℝ) • ResolventCompactSpace.potentialCoordinate G m hm y
         (reflectedCompactProcess G m hm PF default t omega)) := by
     induction q.support using Finset.induction_on with
-    | empty => simpa using (IsCadlag.const (c := (0 : ℝ)))
+    | empty => simp
     | @insert y s hy ih =>
         have hadd := (hpath y).add ih
         convert hadd using 1

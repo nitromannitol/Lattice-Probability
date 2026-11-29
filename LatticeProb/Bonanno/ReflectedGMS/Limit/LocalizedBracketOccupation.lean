@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalizedBracketOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.LocalizedBracketOccupation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CanonicalBracketClauses
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 
@@ -109,6 +109,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Row summability of the square-increment rate from finite degree alone.**
 
 `ReflectedGMS.summable_vertexCarreDuChamp_row` derives the same conclusion from
@@ -127,6 +128,7 @@ theorem summable_vertexCarreDuChamp_row_of_finite_neighborSet
   have h0 : G.c x y = 0 := le_antisymm (not_lt.mp h1) (G.c_nonneg x y)
   simp [h0]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Polarization of the ordinary-edge carré du champ from finite degree.**
 
 This is `ReflectedGMS.polarized_vertexCarreDuChamp_eq_tsum` with its two

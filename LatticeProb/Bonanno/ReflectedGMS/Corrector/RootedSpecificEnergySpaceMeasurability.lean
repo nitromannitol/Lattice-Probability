@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability
 
 /-!
@@ -96,7 +96,7 @@ theorem measurable_slotSpecificSumAt {E : Ω → Env} (hE : Measurable E)
     {Ψ : Ω → ℕ → Plane} (hΨ : ∀ n : ℕ, Measurable fun ω : Ω => Ψ ω n)
     {Z : Ω → Plane} (hZ : Measurable Z) :
     Measurable (slotSpecificSumAt E Ψ Z) :=
-  Measurable.ennreal_tsum fun n =>
+  Measurable.tsum fun n =>
     (measurable_slotSpecificEnergyDensity hE hΨ n).indicator
       (measurableSet_rootSlotSetAt hE hZ n)
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedFiniteEnergyDensityMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 
@@ -74,6 +74,7 @@ noncomputable def slotSpecificEnergyDensity (E : Ω → Env) (Ψ : Ω → ℕ �
   (∑' k : ℕ, ENNReal.ofReal ((E ω).val.2 n k) * ENNReal.ofReal (‖Ψ ω k - Ψ ω n‖ ^ 2)) /
     (2 * volume (slotCell (E ω) n : Set Plane))
 
+omit [MeasurableSpace Ω] in
 /-- The summand is supported on active labels. -/
 theorem support_slotSpecificSummand (E : Ω → Env) (Ψ : Ω → ℕ → Plane) (ω : Ω) (n : ℕ) :
     Function.support (fun k : ℕ =>
@@ -87,6 +88,7 @@ theorem support_slotSpecificSummand (E : Ω → Env) (Ψ : Ω → ℕ → Plane)
   have hc : (E ω).val.2 n k = 0 := (admissible (E ω)).absent n k (Or.inr hnone)
   exact hk (by simp [hc])
 
+omit [MeasurableSpace Ω] in
 /-- **An absent slot contributes nothing.** -/
 theorem slotSpecificEnergyDensity_of_absent (E : Ω → Env) (Ψ : Ω → ℕ → Plane) (ω : Ω)
     {n : ℕ} (hn : (E ω).val.1 n = none) : slotSpecificEnergyDensity E Ψ ω n = 0 := by
@@ -97,6 +99,7 @@ theorem slotSpecificEnergyDensity_of_absent (E : Ω → Env) (Ψ : Ω → ℕ �
     simp
   rw [slotSpecificEnergyDensity, tsum_congr hz, tsum_zero, ENNReal.zero_div]
 
+omit [MeasurableSpace Ω] in
 /-- **The label form is the decoded form.**  At an active label the slot observable is
 `RootDensities.specificEnergyDensity` of the decoded environment, for the field obtained by
 reading `Ψ` at the labels of the vertices. -/
@@ -135,7 +138,7 @@ theorem measurable_slotSpecificEnergyDensity {E : Ω → Env} (hE : Measurable E
   have hden : Measurable fun ω : Ω => (2 : ℝ≥0∞) * volume (slotCell (E ω) n : Set Plane) :=
     measurable_const.mul
       (Spatial.measurable_cellVolume.comp ((measurable_slotCell_env n).comp hE))
-  exact (Measurable.ennreal_tsum hnum).div hden
+  exact (Measurable.tsum hnum).div hden
 
 /-! ### The root slot and the slot sum -/
 
@@ -158,7 +161,7 @@ noncomputable def slotSpecificSum (E : Ω → Env) (Ψ : Ω → ℕ → Plane) (
 theorem measurable_slotSpecificSum {E : Ω → Env} (hE : Measurable E)
     {Ψ : Ω → ℕ → Plane} (hΨ : ∀ n : ℕ, Measurable fun ω : Ω => Ψ ω n) :
     Measurable (slotSpecificSum E Ψ) :=
-  Measurable.ennreal_tsum fun n =>
+  Measurable.tsum fun n =>
     (measurable_slotSpecificEnergyDensity hE hΨ n).indicator (measurableSet_rootSlotSet hE n)
 
 /-- **Off the boundary mask the slot sum is the rooted specific energy.** -/

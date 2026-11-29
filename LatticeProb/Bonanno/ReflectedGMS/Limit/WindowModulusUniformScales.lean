@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.WindowModulusUniformScales at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.WindowModulusUniformScales at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DiffusiveModulusTranslation
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -100,6 +100,7 @@ section Window
 
 variable {E : Type*} [MetricSpace E] [ProperSpace E]
 
+omit [ProperSpace E] in
 /-- The window failure set grows with the window and the lag and shrinks with the
 threshold. -/
 theorem windowModulusFailure_mono {b b' : ℝ≥0} {a a' δ δ' : ℝ}
@@ -109,6 +110,7 @@ theorem windowModulusFailure_mono {b b' : ℝ≥0} {a a' δ δ' : ℝ}
   obtain ⟨s, hs, t, ht, hst, hlt⟩ := hf
   exact ⟨s, hs.trans hb, t, ht.trans hb, hst.trans_le hδ, ha.trans_lt hlt⟩
 
+omit [ProperSpace E] in
 /-- The window failure set is open (a union of open two-point evaluation conditions). -/
 theorem isOpen_windowModulusFailure (b : ℝ≥0) (a δ : ℝ) :
     IsOpen (windowModulusFailure (E := E) b a δ) := by
@@ -121,10 +123,12 @@ theorem isOpen_windowModulusFailure (b : ℝ≥0) (a δ : ℝ) :
   · exact isOpen_lt continuous_const
       ((continuous_eval_const s).dist (continuous_eval_const t))
 
+omit [ProperSpace E] in
 theorem measurableSet_windowModulusFailure (b : ℝ≥0) (a δ : ℝ) :
     MeasurableSet (windowModulusFailure (E := E) b a δ) :=
   (isOpen_windowModulusFailure b a δ).measurableSet
 
+omit [ProperSpace E] in
 /-- No continuous path fails the window modulus at every lag `1/(k+1)`: it is uniformly
 continuous on the compact window `[0, b]`. -/
 theorem iInter_windowModulusFailure_eq_empty (b : ℝ≥0) {a : ℝ} (ha : 0 < a) :
@@ -158,6 +162,7 @@ theorem finite_measure_windowModulusFailure_tail (μ : Measure C(ℝ≥0, E)) [I
   obtain ⟨k, hk⟩ := ((tendsto_order.1 htend).2 η hη).exists
   exact ⟨1 / ((k : ℝ) + 1), by positivity, hk.le⟩
 
+omit [ProperSpace E] in
 /-- **Scales bounded away from zero.**  For `a ≤ ε ≤ 1`, the dilated failure set at scale
 `ε` is contained in the dilated failure set at scale `a` with the undilated threshold `c`. -/
 theorem diffusive_windowModulusFailure_subset_of_le_scale {a ε : ℝ≥0} (ha : 0 < a)

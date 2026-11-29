@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyMartingaleLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyMartingaleLimit at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreUniformApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CadlagUniformLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleL2Limit
@@ -23,6 +23,7 @@ noncomputable def fullEnergyCoreIndex (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (U : hilbertDomain G m) : ℕ → CountableResolventCoreIndex V :=
   Classical.choose (exists_countableResolventCore_geometric_approximation G m hm U)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem fullEnergyCoreIndex_bound (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (U : hilbertDomain G m) (n : ℕ) :
     ‖countableResolventCoreVector G m (fullEnergyCoreIndex G m hm U n) - U‖ ≤
@@ -43,6 +44,7 @@ noncomputable def fullEnergyMartingaleLimit
     (t : ℝ≥0) (ω : PF.Ω) : ℝ :=
   limUnder atTop (fun n ↦ fullEnergyMartingaleApprox G m hm PF default U n t ω)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 @[simp] theorem fullEnergyMartingaleLimit_zero
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (U : hilbertDomain G m) (ω : PF.Ω) :

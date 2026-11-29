@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedFormAssociationFastStopped at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedFormAssociationFastStopped at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedHarmonicAdaptedness
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationExitTime
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationCompletedMartingale
@@ -75,10 +75,12 @@ natural filtration. -/
 noncomputable def dyadicExit (PF : ProcessFamily V) (A : Set V) (ω : PF.Ω) : WithTop ℝ≥0 :=
   dyadicHitting PF.X (some '' Aᶜ) ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem isStoppingTime_rightCont_dyadicExit (PF : ProcessFamily V) (A : Set V) :
     IsStoppingTime PF.naturalFiltration.rightCont (dyadicExit PF A) :=
   isStoppingTime_rightCont_dyadicHitting PF.X PF.measurable_X _
 
+omit [DecidableEq V] in
 theorem ae_dyadicExit_eq_exitHitting {G : ConductanceGraph V} {w : V → ℝ}
     {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}
     (h : IsReflectedWalk G w hmin PF) (A : Set V) (z : V) :
@@ -295,6 +297,7 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include henc hX'e
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The right continuation of mathlib's natural filtration of the encoded fast path is the
 right continuation of the walk's own natural filtration. -/
 theorem rightCont_natural_enc_eq_naturalFiltration_rightCont (t : ℝ≥0) :
@@ -304,6 +307,7 @@ theorem rightCont_natural_enc_eq_naturalFiltration_rightCont (t : ℝ≥0) :
   exact iInf_congr fun u => iInf_congr fun _ =>
     natural_enc_eq_pastSigma henc PF.X X' hX'e hX' u
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The dyadic exit is an exact stopping time of the completed fast filtration. -/
 theorem isStoppingTime_completed_dyadicExit :
     IsStoppingTime (ProcessFiltration.completedNaturalFiltration (PF.P z) X' hX')

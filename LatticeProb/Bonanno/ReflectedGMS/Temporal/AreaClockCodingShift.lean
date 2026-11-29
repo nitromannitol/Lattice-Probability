@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AreaClockCodingShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.AreaClockCodingShift at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockRealTimeShift
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TrajectoryCoding
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AnnealedTemporalTransport
@@ -168,6 +168,7 @@ def codedCyl (PF : ProcessFamily V) (code : Option V → S) (J : Finset ℚ) (τ
     (s : ℚ → S) : Set (PF.Ω × PF.Ω) :=
   {ω | ∀ q ∈ J, code (twoSidedReal PF ω (τ q)) = s q}
 
+omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 theorem measurableSet_codedCyl (PF : ProcessFamily V) (code : Option V → S) (J : Finset ℚ)
     (τ : ℚ → ℝ) (s : ℚ → S) : MeasurableSet (codedCyl PF code J τ s) := by
   have hset : codedCyl PF code J τ s = ⋂ q ∈ (J : Set ℚ),
@@ -204,6 +205,7 @@ theorem twoSidedSpeedLaw_twoSidedReal_none (h : IsReflectedWalk G rate hmin PF) 
       simp [twoSidedReal, ht]
     rw [hset, Measure.prod_prod, measure_none_eq_zero (h z).2.1, mul_zero, mul_zero]
 
+omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 /-- **Real-time shift invariance of coded two-sided cylinders.**  Prescribed codes outside the
 vertex codes give null cylinders; otherwise the cylinder is a real-time vertex cylinder and
 `twoSidedSpeedLaw_realCyl_shift` applies. -/
@@ -252,6 +254,7 @@ theorem twoSidedSpeedLaw_codedCyl_shift (h : IsReflectedWalk G rate hmin PF) (w 
       measure_mono_null h0 (twoSidedSpeedLaw_twoSidedReal_none h w _)
     rw [e1, e2]
 
+omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 /-- A one-time coded cylinder has finite weighted mass (at most one weight). -/
 theorem twoSidedSpeedLaw_codedCyl_singleton_ne_top (h : IsReflectedWalk G rate hmin PF)
     (w : V → ℝ)
@@ -326,6 +329,7 @@ def ptCyl (J : Finset ℚ) (s : ℚ → S) : Set (ℚ → S) := {ξ | ∀ q ∈ 
 /-- The π-system of point cylinders. -/
 def ptCyls : Set (Set (ℚ → S)) := {A | ∃ (J : Finset ℚ) (s : ℚ → S), A = ptCyl J s}
 
+omit [TopologicalSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] in
 theorem measurableSet_ptCyl (J : Finset ℚ) (s : ℚ → S) : MeasurableSet (ptCyl J s) := by
   have hset : ptCyl J s = ⋂ q ∈ (J : Set ℚ), (fun ξ : ℚ → S => ξ q) ⁻¹' {s q} := by
     ext ξ
@@ -334,6 +338,7 @@ theorem measurableSet_ptCyl (J : Finset ℚ) (s : ℚ → S) : MeasurableSet (pt
   exact MeasurableSet.biInter J.countable_toSet fun q _ =>
     measurable_pi_apply q (measurableSet_singleton _)
 
+omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 theorem isPiSystem_ptCyls : IsPiSystem (ptCyls (S := S)) := by
   classical
   rintro _ ⟨J₁, s₁, rfl⟩ _ ⟨J₂, s₂, rfl⟩ ⟨ξ₀, hξ₁, hξ₂⟩

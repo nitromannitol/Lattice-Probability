@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability
 import Mathlib.Combinatorics.SimpleGraph.Metric
 
@@ -214,6 +214,7 @@ noncomputable def labelBallTerm (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) 
     min 1 ‖(Θ ω n - Θ ω r) - Ψ ω n‖
   else 0
 
+omit [MeasurableSpace Ω] in
 theorem labelBallTerm_le_one (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (radius : ℕ)
     (ω : Ω) (r n : ℕ) : labelBallTerm E Θ Ψ radius ω r n ≤ 1 := by
   unfold labelBallTerm
@@ -226,6 +227,7 @@ noncomputable def labelNeighborhoodError (E : Ω → Env) (Θ Ψ : Ω → ℕ �
     (ω : Ω) (r : ℕ) : ℝ :=
   ⨆ n : ℕ, labelBallTerm E Θ Ψ radius ω r n
 
+omit [MeasurableSpace Ω] in
 theorem bddAbove_labelBallTerm (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (radius : ℕ)
     (ω : Ω) (r : ℕ) :
     BddAbove (Set.range fun n : ℕ => labelBallTerm E Θ Ψ radius ω r n) := by
@@ -233,6 +235,7 @@ theorem bddAbove_labelBallTerm (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (
   rintro x ⟨n, rfl⟩
   exact labelBallTerm_le_one E Θ Ψ radius ω r n
 
+omit [MeasurableSpace Ω] in
 /-- **From an absent root the label form vanishes.** -/
 theorem labelNeighborhoodError_of_absent (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (radius : ℕ)
     (ω : Ω) {r : ℕ} (hr : (E ω).val.1 r = none) :

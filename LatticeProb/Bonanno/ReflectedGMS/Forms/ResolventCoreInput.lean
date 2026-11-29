@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreInput at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreInput at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedResolventSquareMartingale
 
@@ -25,6 +25,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Every coefficient of a finite rational vertex coordinate is bounded by
 the sum of the absolute values of all its coefficients. -/
 theorem countableResolventCoreIndex_abs_le
@@ -39,6 +40,7 @@ theorem countableResolventCoreIndex_abs_le
     simp only [Rat.cast_zero, abs_zero]
     exact Finset.sum_nonneg fun y hy ↦ abs_nonneg ((q y : ℚ) : ℝ)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A finite rational vertex coordinate is in speed `L²` under summable
 positive speed. -/
 theorem countableResolventCoreIndex_hasSpeedL2
