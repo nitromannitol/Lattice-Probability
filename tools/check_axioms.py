@@ -172,7 +172,7 @@ def inspection_program(sources, phase, identity):
     modules = [r["module"] for r in sources]
     if len(modules) != len(set(modules)) or "LatticeProb" not in modules:
         raise GateError("invalid module selection")
-    # The program reads its module selection from its own direct imports (every selected module and Lean),
+    # The program reads its module selection from its own direct imports (every selected module, Lean and the prelude Init),
     # so that no literal of thousands of module names reaches the code generator.
     # A non-module inspector loads the full private import environment in Lean
     # 4.32, including legacy and module-system sources. It retains every kernel
@@ -181,7 +181,7 @@ def inspection_program(sources, phase, identity):
     body = r'''open Lean Elab Command
 run_cmd liftCoreM do
   let env ← getEnv
-  let selected : Array Name := (env.header.imports.map (·.module)).filter (· != `Lean)
+  let selected : Array Name := (env.header.imports.map (·.module)).filter (fun m => m != `Lean && m != `Init)
   let selectedSet : NameSet := selected.foldl (fun s m => s.insert m) {}
   for m in selected do
     IO.println ("LIB-MODULE " ++ (Json.str m.toString).compress)
