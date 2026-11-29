@@ -1,3 +1,4 @@
+import LatticeProb.Analysis.Elliptic.HolderDataBounds
 import LatticeProb.Analysis.Elliptic.HolderPatchAssembly
 import LatticeProb.Analysis.Elliptic.OddReflection
 import LatticeProb.Analysis.Schauder.CompactSchauderEstimate
@@ -20,33 +21,6 @@ open scoped ENNReal Topology
 noncomputable section
 
 variable {d : ℕ}
-
-private theorem supNorm_congr {S : Set (E d)} {f g : E d → ℝ} (h : EqOn f g S) :
-    supNorm S f = supNorm S g := by
-  unfold supNorm
-  exact iSup_congr fun x => iSup_congr fun hx => by rw [h hx]
-
-private theorem holderSeminorm_congr {S : Set (E d)} {f g : E d → ℝ}
-    (σ : ℝ) (h : EqOn f g S) : holderSeminorm σ S f = holderSeminorm σ S g := by
-  unfold holderSeminorm
-  exact iSup_congr fun x => iSup_congr fun hx => iSup_congr fun y =>
-    iSup_congr fun hy => iSup_congr fun _ => by rw [h hx, h hy]
-
-private theorem c2HolderNorm_congr_on_open {S : Set (E d)} (hS : IsOpen S)
-    {f g : E d → ℝ} (σ : ℝ) (h : EqOn f g S) :
-    c2HolderNorm σ S f = c2HolderNorm σ S g := by
-  have hn (x : E d) (hx : x ∈ S) : f =ᶠ[𝓝 x] g :=
-    Filter.eventually_of_mem (hS.mem_nhds hx) h
-  have h1 (i : Fin d) : EqOn (partialDeriv i f) (partialDeriv i g) S := by
-    intro x hx
-    unfold partialDeriv
-    rw [(hn x hx).fderiv_eq]
-  have h2 (i j : Fin d) : EqOn (secondPartial i j f) (secondPartial i j g) S := by
-    intro x hx
-    unfold secondPartial
-    rw [((hn x hx).iteratedFDeriv ℝ 2).eq_of_nhds]
-  simp only [c2HolderNorm, supNorm_congr h, supNorm_congr (h1 _),
-    supNorm_congr (h2 _ _), holderSeminorm_congr σ (h2 _ _)]
 
 private def reflectionHomeomorph (i : Fin d) : E d ≃ₜ E d where
   toFun := reflect i 1
