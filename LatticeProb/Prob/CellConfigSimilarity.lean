@@ -1,6 +1,6 @@
 import LatticeProb.Prob.DyadicCellConfig
 import LatticeProb.Prob.DyadicCappedCovariance
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-!
 # Cell masses and capped squares of a similar cell configuration

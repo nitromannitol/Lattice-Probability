@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CoupledClockedPeanosphereStrict
 import LatticeProb.LQG.ShiftedWindowInfiniteContact
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.PrimeReconstructionAdapter
+import LatticeProb.LQG.MatedCRT.GMS4c.PrimeReconstructionAdapter
 
 /-! # Infinite contact for coupled area-clock cells -/
 

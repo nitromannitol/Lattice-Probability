@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeAllLevelAttainment
 import LatticeProb.LQG.LastLevelIncrement
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
 
 /-! # All increments of cone radial last-level times -/
 

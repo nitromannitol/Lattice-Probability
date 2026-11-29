@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CountableStoppedCurveMeasurable
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveProperties
+import LatticeProb.Prob.BrownianBalls.StoppedCurveProperties
 import Mathlib.Topology.Instances.ENat
 
 /-! # Joint laws of stopped curves and their exit points -/

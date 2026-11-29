@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CouplingShiftedSideStrict
 import LatticeProb.LQG.PeanosphereCellEmbedding
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 
 /-! # Product-almost-everywhere shifted cellular embeddings -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianGoodEvent
+import LatticeProb.Prob.BrownianBalls.WalkBrownianGoodEvent
 import LatticeProb.Lattice.Euclidean.SeparatedAbsorbedIndexGap
 
 /-! # Terminal indices of matched excursion endpoints -/

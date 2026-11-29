@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianContinuityCells
+import LatticeProb.Prob.BrownianBalls.BrownianContinuityCells
 import LatticeProb.Prob.FiniteDomainCellComparison
 
 /-! # Common Brownian exit continuity cells and uniform mass comparison -/

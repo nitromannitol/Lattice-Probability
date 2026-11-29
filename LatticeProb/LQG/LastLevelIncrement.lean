@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.LastLevel
+import LatticeProb.LQG.MatedCRT.ConeScaling.LastLevel
 
 /-! # Increments of last-level times -/
 

@@ -1,7 +1,7 @@
 import LatticeProb.LQG.AreaTimeExitWitnessTail
 import LatticeProb.LQG.AreaTimeExitWitnessScaling
 import LatticeProb.Topology.MeasurableComplexExitWitness
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 
 /-! # Scale-uniform area-time exit witnesses -/
 

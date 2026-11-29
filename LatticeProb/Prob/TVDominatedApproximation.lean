@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Section5.TVLocal
+import LatticeProb.LQG.QuantumZipper.Proofs.Section5.TVLocal
 import Mathlib.MeasureTheory.Measure.Sub
 
 /-! Total variation convergence for dominated finite-measure approximations. -/

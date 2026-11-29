@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ShiftedMeshEdgeCode
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.MeshMeasurableWalkWeights
+import LatticeProb.LQG.MatedCRT.CellScaling.MeshMeasurableWalkWeights
 
 /-! # Measurable walk weights on a shifted mesh -/
 

@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellConfigInnerBoundary
 import LatticeProb.Walk.CellConfigExitRestart
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExcursionRange
+import LatticeProb.Prob.BrownianBalls.BrownianExcursionRange
 
 /-!
 # Inner-boundary confinement and exit restart

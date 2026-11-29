@@ -1,5 +1,5 @@
 import LatticeProb.LQG.MatedCRTSideBarriers
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTIsLocallyFinite
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
 
 /-! # Local finiteness from real-time lower excursions -/
 

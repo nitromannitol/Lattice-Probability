@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OCurveScale
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.IGLaw.OCurveScale
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-! # Area clocks for the zero-cone curve -/
 

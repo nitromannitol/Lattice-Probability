@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianActiveTransfer
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.WalkBrownianActiveTransfer
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
 
 /-! # Coupled stopping and outer-endpoint failure -/
 

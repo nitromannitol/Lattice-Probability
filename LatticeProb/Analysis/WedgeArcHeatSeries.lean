@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.WedgeArcSineEigenmodes
-import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen
+import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen
 
 /-! # The interval heat series in circular arc coordinates -/
 

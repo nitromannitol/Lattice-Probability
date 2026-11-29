@@ -1,7 +1,7 @@
-import LatticeProb.Bonanno.LQGMetric.Meas.LocalEventRandom
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2FiltA
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
+import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
+import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+import LatticeProb.LQG.Metric.Field.GFFLaw
 
 /-! # Normalized test functions on dyadic hull neighborhoods -/
 

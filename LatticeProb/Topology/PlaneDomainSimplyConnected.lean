@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.HoloLog
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.RMTStep3
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.HoloLog
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep3
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import Mathlib.Analysis.Normed.Module.Connected
 

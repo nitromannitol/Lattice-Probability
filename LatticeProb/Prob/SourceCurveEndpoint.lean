@@ -1,5 +1,5 @@
 import LatticeProb.Topology.CurveSpaceComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 import LatticeProb.Prob.NormalizedPrefixCurve
 
 /-! # Endpoints in the two finite curve spaces -/

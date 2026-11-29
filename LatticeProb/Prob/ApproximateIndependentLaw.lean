@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Ind
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Ind
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
 /-! # Independent weak limits of nearby laws

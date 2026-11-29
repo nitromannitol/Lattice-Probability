@@ -1,6 +1,6 @@
 import LatticeProb.Walk.RepresentativeCollarExit
-import LatticeProb.Bonanno.BouRabeeGwynne.MonotoneStoppedPrefixes
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkSegmentRestriction
+import LatticeProb.Prob.BrownianBalls.MonotoneStoppedPrefixes
+import LatticeProb.Prob.BrownianBalls.WalkSegmentRestriction
 
 /-! # Stopped polygonal curves from monotone-clock prefixes -/
 

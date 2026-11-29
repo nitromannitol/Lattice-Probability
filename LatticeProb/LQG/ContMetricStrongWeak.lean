@@ -2,9 +2,9 @@ import LatticeProb.LQG.ContMetricLSCCoordChange
 import LatticeProb.LQG.ContMetricInternalFinite
 import LatticeProb.LQG.ContMetricLSCInternal
 import LatticeProb.LQG.ContMetricLSCMeasurable
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.XiQBound
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Strong.WeakOfStrong
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Strong.Bridge
+import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.WeakOfStrong
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
 import LatticeProb.LQG.DistExpXiGamma
 
 /-!

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeInnerWindowScaling
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeMoment
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeMoment
 
 /-! # Cone mass and inner-window power tails -/
 

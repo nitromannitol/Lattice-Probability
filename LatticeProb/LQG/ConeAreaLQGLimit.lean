@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LQGMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Transform
+import LatticeProb.LQG.MatedCRT.LQGCoord.Transform
 
 /-! # Identification of dyadic LQG area measures -/
 

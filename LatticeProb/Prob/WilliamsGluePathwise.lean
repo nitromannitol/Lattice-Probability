@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W0
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W0
 import LatticeProb.Prob.UpcrossGlue
 
 /-!

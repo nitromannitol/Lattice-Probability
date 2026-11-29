@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOFinal
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOFinal
 
 /-! # Joint scaling for the cone field and its area-parametrized curve -/
 

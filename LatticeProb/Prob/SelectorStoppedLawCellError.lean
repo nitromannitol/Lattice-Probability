@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorStoppedLawComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianFailure
+import LatticeProb.Prob.BrownianBalls.WalkBrownianFailure
 
 /-! # Stopped law comparison with finite coupling errors -/
 

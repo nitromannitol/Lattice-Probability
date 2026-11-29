@@ -1,8 +1,8 @@
 import LatticeProb.LQG.Estimates.WeakLQGMetricExponent
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Polylog.P6Closing
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointIface
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.QPosClosure
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RProved
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P6Closing
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointIface
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.QPosClosure
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RProved
 
 /-!
 # The exponent of a weak LQG metric is `Q(ξ)`, unconditionally

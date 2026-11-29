@@ -1,5 +1,5 @@
 import LatticeProb.Prob.UniformCellScaling
-import LatticeProb.Bonanno.ReflectedGMS.Geometry.UniformGridTranslationInvariance
+import LatticeProb.Walk.ReflectedGMS.Geometry.UniformGridTranslationInvariance
 
 /-! The phase of Lebesgue measure on an interval of one complete period. -/
 

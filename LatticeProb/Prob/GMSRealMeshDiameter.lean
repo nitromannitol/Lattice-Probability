@@ -1,7 +1,7 @@
 import LatticeProb.Prob.IndexedCellRealMeshDiameter
-import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
-import LatticeProb.Bonanno.ReflectedGMS.Environment.GeneralLawTransfer
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.GeneralGraphLocalFiniteness
+import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
+import LatticeProb.Walk.ReflectedGMS.Environment.GeneralLawTransfer
+import LatticeProb.Walk.ReflectedGMS.Spatial.GeneralGraphLocalFiniteness
 
 /-! # Diameter decay for cell configuration laws -/
 

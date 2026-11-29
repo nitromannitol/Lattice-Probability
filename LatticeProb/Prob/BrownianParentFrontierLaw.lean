@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlockExitGeometry
-import LatticeProb.Bonanno.BouRabeeGwynne.HarmonicNearClosureBrownianExit
+import LatticeProb.Prob.BrownianBalls.HarmonicNearClosureBrownianExit
 
 /-! # Brownian exit law on a parent-block frontier -/
 

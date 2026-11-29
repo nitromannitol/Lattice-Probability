@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
 
 /-! # Brownian oscillation under a joint excursion law -/
 

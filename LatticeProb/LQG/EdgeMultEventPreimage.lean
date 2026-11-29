@@ -1,6 +1,6 @@
 import LatticeProb.LQG.Lemma311GoodRealCongr
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsAProp210
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBMain
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBMain
 
 /-!
 # The Proposition 2.10 failure event and the Lemma 3.11 good event are preimages of sets of (curve, edge multiplicities)

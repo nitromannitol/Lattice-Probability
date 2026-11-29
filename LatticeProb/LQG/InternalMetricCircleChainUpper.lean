@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P3_1Up
+import LatticeProb.LQG.Metric.Papers.DFGPS.P3_1Up
 import LatticeProb.LQG.LQGMetricMeasurable
 
 /-! # Chaining along a path through good circles: the upper bound for the internal distance of two sets

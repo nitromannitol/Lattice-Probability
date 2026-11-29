@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
+import LatticeProb.LQG.Metric.Field.GFFLaw
 import Mathlib.Algebra.Order.ToIntervalMod
 
 /-! # Local observations of a field modulo a discrete group of constants -/

@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_2Main
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_5
+import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Main
+import LatticeProb.LQG.Metric.Papers.DFGPS.L3_5
 
 /-! # No good scale among many: iterating events that are local on annuli
 

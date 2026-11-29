@@ -1,6 +1,6 @@
 import LatticeProb.Walk.DiscreteBallExitPerturbation
 import LatticeProb.Walk.NestedStoppedCurveLaw
-import LatticeProb.Bonanno.BouRabeeGwynne.HarmonicMeasureBridge
+import LatticeProb.Prob.BrownianBalls.HarmonicMeasureBridge
 import LatticeProb.Prob.StoppedPathCoupling
 
 /-! # Exit distributions under perturbations of vertex positions -/

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CircleSupremumDyadic
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.CircleCover
+import LatticeProb.LQG.MatedCRT.GMCUpper.CircleCover
 
 /-! # Dyadic circle-average bounds for normalized whole-plane fields -/
 

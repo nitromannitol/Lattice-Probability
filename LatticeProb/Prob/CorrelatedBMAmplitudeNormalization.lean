@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.TransferScaling
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianLaw
+import LatticeProb.LQG.MatedCRT.MesoModel.TransferScaling
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianLaw
 
 /-! # Amplitude normalization of a Gaussian path pair -/
 

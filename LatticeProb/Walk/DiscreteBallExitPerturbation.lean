@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkAdaptiveStopping
+import LatticeProb.Prob.BrownianBalls.WalkAdaptiveStopping
 
 /-! # Discrete ball exits under perturbations of vertex positions -/
 

@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Lemma28
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma28
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
 
 /-! # Lower tails for locally dominated LQG ball masses -/
 

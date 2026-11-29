@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CorrelatedBMRecenter
 import LatticeProb.Prob.ConeWindowShiftLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.IsCorrelatedBM2Unique
+import LatticeProb.LQG.MatedCRT.MatedCRT.IsCorrelatedBM2Unique
 
 /-! # Stationarity of correlated Brownian cone-window coverage -/
 

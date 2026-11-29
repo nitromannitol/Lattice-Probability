@@ -1,6 +1,6 @@
 import LatticeProb.Topology.FirstExitBallTranslate
 import LatticeProb.Topology.ProperCurveFiniteExit
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Window
+import LatticeProb.LQG.MatedCRT.GMS4b.Window
 
 /-! # First-hit exit traces of proper plane curves -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Topo.CrosscutRadial
+import LatticeProb.LQG.Metric.Topo.CrosscutRadial
 
 /-! The inverse of a punctured topological disk retracts onto its boundary. -/
 

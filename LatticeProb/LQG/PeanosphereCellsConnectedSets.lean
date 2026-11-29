@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ShiftedSidedContact
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 
 /-!
 # Cells of the mated-CRT map meeting a connected set

@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.HasBoundedConvexity
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.DirichletEnergy
+import LatticeProb.LQG.MatedCRT.Frozen.HasBoundedConvexity
+import LatticeProb.LQG.MatedCRT.Frozen.DirichletEnergy
 import LatticeProb.Analysis.AnnulusShortPath
 import LatticeProb.Analysis.AnnulusThickeningVolume
 import LatticeProb.Analysis.AnnulusLogRegularity

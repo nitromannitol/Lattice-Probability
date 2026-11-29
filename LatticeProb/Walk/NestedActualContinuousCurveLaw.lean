@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.ActualStoppedLawComparison
+import LatticeProb.Prob.BrownianBalls.ActualStoppedLawComparison
 import LatticeProb.Walk.FiniteSourceSharpMeshCurveLaw
 import LatticeProb.Walk.NestedFrontierContinuousCurveLaw
 

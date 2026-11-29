@@ -1,5 +1,5 @@
 import LatticeProb.Prob.NormalizedExitTransform
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 
 /-! # Area-time scaling of restricted planar paths -/
 

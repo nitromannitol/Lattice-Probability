@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOMain
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeScale
 
 /-! # Independence of the cone scale and the Lebesgue-time curve -/
 

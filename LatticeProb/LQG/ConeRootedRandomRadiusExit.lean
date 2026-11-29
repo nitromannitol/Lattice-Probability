@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeRandomRadiusExit
 import LatticeProb.Topology.FirstHitExitRadius
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOMain
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
 
 /-! # First-hit exit-ball estimates at a cone scale -/
 

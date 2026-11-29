@@ -1,6 +1,6 @@
 import LatticeProb.LQG.MatingOfTreesCouplingData
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+import LatticeProb.LQG.Metric.Field.MeasurableAvg
 
 /-!
 # Law transfer for mating-of-trees couplings

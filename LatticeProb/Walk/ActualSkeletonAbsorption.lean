@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkSkeletonObservation
+import LatticeProb.Prob.BrownianBalls.WalkSkeletonObservation
 import LatticeProb.Prob.BrownianFirstAbsorption
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonExcursion
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonExcursion
 
 /-! # Absorption of excursion skeleton endpoints -/
 

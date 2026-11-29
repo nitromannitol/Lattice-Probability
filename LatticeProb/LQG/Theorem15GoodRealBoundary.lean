@@ -1,7 +1,7 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBMain
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.MainResultsDraft
-import LatticeProb.Bonanno.MatedCRTHarmonic.Implementation.MatedCRTGraphConnected
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.BPointConnected
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBMain
+import LatticeProb.LQG.MatedCRT.GMSMain.MainResultsDraft
+import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+import LatticeProb.LQG.MatedCRT.RouteM.BPointConnected
 import LatticeProb.LQG.Theorem15DiscreteBoundaryGood
 
 /-!

@@ -1,5 +1,5 @@
 import LatticeProb.Walk.AdjacentPrefixExtension
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
+import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
 
 /-! # Holding clocks of finite-prefix extensions -/
 

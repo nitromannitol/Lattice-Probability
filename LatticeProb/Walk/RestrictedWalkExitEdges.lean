@@ -1,6 +1,6 @@
 import LatticeProb.Walk.ActiveConductanceStep
 import LatticeProb.Prob.FiniteConductanceRestriction
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-! # Edges of a restricted walk before exit -/
 

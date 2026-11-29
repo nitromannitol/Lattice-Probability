@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.JointExcursionPasting
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkCanonicalStopping
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.JointExcursionPasting
+import LatticeProb.Prob.BrownianBalls.WalkCanonicalStopping
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
 
 /-! # Observable distance between pasted excursion curves -/
 

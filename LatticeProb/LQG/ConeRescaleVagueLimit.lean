@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Main
+import LatticeProb.LQG.MatedCRT.LQGCoord.Main
 
 /-!
 # Existence of the area limit for affinely transformed quantum cone fields

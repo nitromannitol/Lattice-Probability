@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LocalConeAreaIndependence
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108P2
+import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2
 
 /-! # Joint observations of a local field and area -/
 

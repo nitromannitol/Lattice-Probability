@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.CircleCov
+import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
 
 /-! # Gaussian law of a recentred circle average -/
 

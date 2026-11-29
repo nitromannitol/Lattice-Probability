@@ -1,12 +1,12 @@
 import LatticeProb.LQG.LGDDensitySandwichAE
 import LatticeProb.LQG.LGDWalledUpperRate
 import LatticeProb.LQG.LGDRandomSandwichExponent
-import LatticeProb.Bonanno.LQGMetric.Assembly.MainFinal
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53W1
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5InputsW1
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5ChiB2
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D123
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61C
+import LatticeProb.LQG.Metric.Assembly.MainFinal
+import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+import LatticeProb.LQG.Metric.Papers.DZZ.S5InputsW1
+import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB2
+import LatticeProb.LQG.Metric.Papers.DZZ.S5D123
+import LatticeProb.LQG.Metric.Papers.DZZ.S6L61C
 
 /-!
 # The Liouville graph distance exponent of a measure with a continuous LQG density

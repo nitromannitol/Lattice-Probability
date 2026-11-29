@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.SelectedExcursionOscillation
+import LatticeProb.Prob.BrownianBalls.SelectedExcursionOscillation
 
 /-! # Oscillation of clocked walk excursions with bounded steps
 

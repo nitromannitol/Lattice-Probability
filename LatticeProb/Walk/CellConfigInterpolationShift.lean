@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
+import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
 
 /-!
 # Restarting a cell walk's interpolation

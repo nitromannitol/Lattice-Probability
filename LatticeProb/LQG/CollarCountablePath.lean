@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CollarCodeLocalDetermination
 import LatticeProb.LQG.DiscreteFieldReadout
-import LatticeProb.Bonanno.SupercriticalConformalCovariance.TV.LocalCountablePath
+import LatticeProb.LQG.Supercritical.ConformalCovariance.TV.LocalCountablePath
 
 /-! # Collar observations and local mean-zero coordinates -/
 

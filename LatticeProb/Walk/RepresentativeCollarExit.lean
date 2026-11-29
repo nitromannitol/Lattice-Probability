@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteStoppedCurveComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.PolygonalVertexExitGeometry
+import LatticeProb.Prob.BrownianBalls.FiniteStoppedCurveComparison
+import LatticeProb.Prob.BrownianBalls.PolygonalVertexExitGeometry
 import LatticeProb.Walk.StoppedCurveRepresentativeDistance
 
 /-! # Exit comparison for nearby polygonal representatives -/

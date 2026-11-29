@@ -1,6 +1,6 @@
 import LatticeProb.Topology.CrosscutSeparation
 import LatticeProb.Topology.ComplementComponents
-import LatticeProb.Bonanno.MatedCRTHarmonic.Topology.PlanarCore
+import LatticeProb.LQG.MatedCRT.Topology.PlanarCore
 
 /-!
 # Crosscuts of complementary domains: arcs and frontier bookkeeping

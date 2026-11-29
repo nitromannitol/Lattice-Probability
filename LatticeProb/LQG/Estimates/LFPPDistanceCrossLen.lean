@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.LQGDimension.LFPP.TreeInequalityAux
-import LatticeProb.Bonanno.LQGDimension.LFPP.UpperAssemblyAux1
-import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenBasic
+import LatticeProb.LQG.Dimension.LFPP.TreeInequalityAux
+import LatticeProb.LQG.Dimension.LFPP.UpperAssemblyAux1
+import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
 
 /-!
 # The point-to-point LFPP distance as an LFPP crossing length

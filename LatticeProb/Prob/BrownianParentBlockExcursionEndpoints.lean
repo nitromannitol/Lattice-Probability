@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianActiveClockExit
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonExcursion
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonExcursion
 import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Full endpoints of parent-block excursions -/

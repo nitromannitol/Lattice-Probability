@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 
 /-! # Time translation of Peanosphere relations -/
 

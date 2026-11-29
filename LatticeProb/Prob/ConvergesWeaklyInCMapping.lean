@@ -1,5 +1,5 @@
 import Mathlib.Topology.Metrizable.ContinuousMap
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 import LatticeProb.Prob.ContinuousMappingAECont
 
 /-!

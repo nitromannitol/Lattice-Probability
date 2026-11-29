@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.LipschitzExteriorGeometry
+import LatticeProb.Prob.BrownianBalls.LipschitzExteriorGeometry
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
 /-!

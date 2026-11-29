@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorBrownianStoppedEndpoint
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteStoppedCurveComparison
+import LatticeProb.Prob.BrownianBalls.FiniteStoppedCurveComparison
 
 /-! # Stopped curves under a joint excursion law -/
 

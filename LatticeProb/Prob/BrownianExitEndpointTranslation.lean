@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianStoppedPathClock
-import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
+import LatticeProb.Prob.BrownianBalls.ContinuousExitProperties
 
 /-! # Translation of stopped Brownian endpoint laws -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeSplicePairing
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.ConeLaw
+import LatticeProb.LQG.MatedCRT.GMSCase.ConeLaw
 
 /-! # Restrictions of a cone and a radial splice -/
 

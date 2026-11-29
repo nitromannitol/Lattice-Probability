@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 
 /-! # Outer buffers for active selectors -/
 

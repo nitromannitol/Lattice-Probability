@@ -3,7 +3,7 @@ import LatticeProb.LQG.CircleIncrementTripleIndependence
 import LatticeProb.LQG.LQGOnePieceScaling
 import LatticeProb.LQG.LQGMassMoment
 import LatticeProb.LQG.RecentredSquareGeometry
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.OuterMoment
+import LatticeProb.LQG.MatedCRT.GMCFacts.OuterMoment
 import LatticeProb.LQG.RecentredSquareCountableSupFiniteness
 import LatticeProb.LQG.LQGBallMassRatioUniform
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-!
 # Coupled paths up to a hitting time

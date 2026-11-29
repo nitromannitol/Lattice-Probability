@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianFiniteDomainSkeleton
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonExcursion
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonExcursion
 
 /-! # Uniform active-skeleton tails on coupled sequence spaces -/
 

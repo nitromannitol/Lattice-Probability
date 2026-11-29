@@ -1,7 +1,7 @@
 import LatticeProb.Prob.CellConfigOriginSquares
 import LatticeProb.Prob.CellConfigCellDiameterSublinear
 import LatticeProb.Prob.CellConfigCovariantDyadicRelatives
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
+import LatticeProb.Walk.ReflectedGMS.Spatial.RootedMassBounds
 
 /-!
 # Diameter squared times degree of the cells meeting the dyadic squares around the origin

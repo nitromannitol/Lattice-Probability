@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Uniform oscillation for a shifted Brownian skeleton -/
 

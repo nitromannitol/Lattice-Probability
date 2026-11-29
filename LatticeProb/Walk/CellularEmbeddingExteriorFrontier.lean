@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
+import LatticeProb.LQG.MatedCRT.GMS3.Cells
 
 /-!
 # Frontier cells with representatives outside a bounded set

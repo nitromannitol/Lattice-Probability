@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.ActualWalkSkeleton
+import LatticeProb.Prob.BrownianBalls.ActualWalkSkeleton
 
 /-! # Pre-exit containment for successive walk stages -/
 

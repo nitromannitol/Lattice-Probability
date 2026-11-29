@@ -4,7 +4,7 @@ import LatticeProb.Prob.CrossingTimesClock11
 import LatticeProb.Prob.CondIndepEvChain
 import LatticeProb.Prob.ConditionalConstIncrement
 import LatticeProb.Prob.ICondIndepFunCongr
-import LatticeProb.Bonanno.LQGMetric.Prob.PolishContinuousMap
+import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
 
 /-!
 # The inverse crossing clock at a rational time is determined by the path read in its clock

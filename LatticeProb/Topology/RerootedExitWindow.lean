@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTAffineReroot
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTAffineReroot
 
 /-! # Exit times and windows of a re-rooted, rescaled plane curve
 

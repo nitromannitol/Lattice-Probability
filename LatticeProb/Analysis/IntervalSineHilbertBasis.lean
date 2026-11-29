@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.ClassicalIntervalGradientDense
-import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen5
+import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen5
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-! # Sine Hilbert basis on an interval -/

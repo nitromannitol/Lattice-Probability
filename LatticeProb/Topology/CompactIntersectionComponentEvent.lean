@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
+import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
 import LatticeProb.Prob.AnalyticUniversalMeasurable
 import LatticeProb.Topology.CompactComponentWitness
 import Mathlib.Topology.UniformSpace.Closeds

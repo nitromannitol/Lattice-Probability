@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 import LatticeProb.Prob.ParentBlockDyadicFiniteSelector
 
 /-! # Refining partitions by selector fibers -/

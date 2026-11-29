@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.LocalMinCountable
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0
 
 /-!
 # Local minima of correlated Brownian coordinates

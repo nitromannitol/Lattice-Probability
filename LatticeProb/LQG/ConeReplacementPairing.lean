@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeRadialPath
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeRadialPath
 
 /-! # Cone and radial replacement pairings -/
 

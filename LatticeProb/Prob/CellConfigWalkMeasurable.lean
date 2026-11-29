@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
+import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
 
 /-!
 # The rescaled walk on a recurrent cell configuration is a random path

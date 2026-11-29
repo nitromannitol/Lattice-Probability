@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianOpenExit
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 import LatticeProb.Walk.CellConfigRepresentativeDistance
 
 /-! # Ball exit times under bounded perturbations -/

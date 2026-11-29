@@ -1,6 +1,6 @@
 import LatticeProb.LQG.StandardBorelConeDrivers
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.GFFWP
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P0
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFFWP
+import LatticeProb.LQG.Metric.Papers.DFGPS.T12P0
 
 /-! # Independent cone and imaginary-geometry drivers
 

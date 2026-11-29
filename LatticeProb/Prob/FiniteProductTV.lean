@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Zipper.D3PlusLSCCInd
+import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.D3PlusLSCCInd
 import Mathlib.MeasureTheory.Constructions.Pi
 
 /-! Total variation of finite products of probability measures. -/

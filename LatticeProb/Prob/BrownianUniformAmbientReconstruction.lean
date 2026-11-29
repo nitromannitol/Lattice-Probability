@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Uniform stopped Brownian reconstruction in a bounded ambient set -/
 

@@ -1,7 +1,7 @@
 import LatticeProb.LQG.CoupledMeasurableHistory
 import LatticeProb.LQG.MatingOfTreesCouplingBoundaryLength
-import LatticeProb.Bonanno.MatedCRTHarmonic.BundleSec4.L46TInputs
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
+import LatticeProb.LQG.MatedCRT.BundleSec4.L46TInputs
+import LatticeProb.LQG.Metric.Field.CircleAvgRate
 
 /-! # A measurable imaginary-geometry field -/
 

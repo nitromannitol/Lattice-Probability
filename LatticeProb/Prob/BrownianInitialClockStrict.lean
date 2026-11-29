@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianActiveClockStrict
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitRestart
+import LatticeProb.Prob.BrownianBalls.BrownianExitRestart
 
 /-!
 # Strict initial Brownian excursion clocks

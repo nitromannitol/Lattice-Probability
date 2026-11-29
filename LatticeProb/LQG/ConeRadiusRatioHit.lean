@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeAllLevelHitTail
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeScale
 
 /-! # Hitting-time law for cone scale ratios -/
 

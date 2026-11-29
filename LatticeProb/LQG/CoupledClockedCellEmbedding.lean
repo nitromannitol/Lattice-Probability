@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CoupledClockedPeanosphereStrict
 import LatticeProb.LQG.PeanosphereCellEmbedding
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 
 /-! # Shifted embeddings for a coupled reference clock -/
 

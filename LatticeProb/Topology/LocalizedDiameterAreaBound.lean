@@ -1,5 +1,5 @@
 import LatticeProb.Topology.LocalizedSegmentRatio
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Localized
+import LatticeProb.LQG.MatedCRT.GMS4b.Localized
 
 /-! # Localized diameter-to-area estimates -/
 

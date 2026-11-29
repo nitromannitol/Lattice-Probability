@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteExit
+import LatticeProb.Prob.BrownianBalls.FiniteExit
 import LatticeProb.Walk.SourceStoppedCurveFinalEdge
 import LatticeProb.Walk.AmbientRestrictedExitEdges
 

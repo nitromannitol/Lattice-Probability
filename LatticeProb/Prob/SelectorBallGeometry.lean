@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FixedBallCover
+import LatticeProb.Prob.BrownianBalls.FixedBallCover
 
 /-! # Finite ball geometry for excursion selectors -/
 

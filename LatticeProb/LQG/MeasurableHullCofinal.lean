@@ -1,5 +1,5 @@
 import LatticeProb.LQG.DyadicHullNeighborhoods
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
+import LatticeProb.LQG.Metric.Papers.CONF.S3D114U1
 
 /-! # Measurable selection of cofinal dyadic hulls -/
 

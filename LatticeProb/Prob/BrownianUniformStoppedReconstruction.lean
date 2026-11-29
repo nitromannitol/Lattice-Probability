@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianFiniteDomainSkeleton
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Uniform approximation of stopped Brownian curve laws -/
 

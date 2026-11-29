@@ -1,5 +1,5 @@
 import LatticeProb.Topology.DiskMobiusAction
-import LatticeProb.Bonanno.LQGMetric.Complex.JordanMap
+import LatticeProb.LQG.Metric.Complex.JordanMap
 
 /-! # Holomorphic disk Möbius maps -/
 

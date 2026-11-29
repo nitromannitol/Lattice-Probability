@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ShiftedMeshWalkDomain
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.MeshMeasurableLawCylinders
+import LatticeProb.LQG.MatedCRT.CellScaling.MeshMeasurableLawCylinders
 import LatticeProb.Prob.CountablePathMeasureKernel
 
 /-! # Coded walk laws on shifted meshes -/

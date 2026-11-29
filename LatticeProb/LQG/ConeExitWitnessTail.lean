@@ -1,6 +1,6 @@
 import LatticeProb.Topology.SegmentBallExitReversal
 import LatticeProb.Topology.FirstExitTraceTimeChange
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 
 /-! # Joint first-exit witness bounds for the coupled cone curve -/
 

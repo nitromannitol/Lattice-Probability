@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqKer
+import LatticeProb.LQG.Metric.Field.KilledHeatSqKer
 
 /-! # Positive total mass of the killed heat kernel on a square -/
 

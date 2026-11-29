@@ -1,5 +1,5 @@
 import LatticeProb.LQG.DirectRelTimeChange
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 
 /-! # Contour identifications for coupled area parametrizations -/
 

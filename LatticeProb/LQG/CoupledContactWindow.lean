@@ -1,5 +1,5 @@
 import LatticeProb.LQG.PeanosphereContactWindow
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.VisitBoundQuantum
+import LatticeProb.LQG.MatedCRT.GMS4c.VisitBoundQuantum
 
 /-! # Contact paths for coupled area-parametrized curves -/
 

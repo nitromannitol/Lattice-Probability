@@ -1,6 +1,6 @@
 import LatticeProb.Analysis.ClockedCellWindowStrict
 import LatticeProb.Analysis.CorrelatedBMHolder
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0
 import LatticeProb.LQG.CoupledClockedBrownianPath
 
 /-! # Strict cell windows for clocked Brownian paths -/

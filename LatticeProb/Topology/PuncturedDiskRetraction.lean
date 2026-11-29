@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Topo.CrosscutRadial
+import LatticeProb.LQG.Metric.Topo.CrosscutRadial
 
 /-! A punctured topological closed disk retracts continuously onto its boundary. -/
 

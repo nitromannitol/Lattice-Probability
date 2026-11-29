@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CellConfigKernelCovariance
 import LatticeProb.Prob.CellConfigKernelReverse
-import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransfer
+import LatticeProb.Walk.ReflectedGMS.GMS.HypothesisTransfer
 
 /-!
 # Mass transport for the capped squares of the uniform dyadic system

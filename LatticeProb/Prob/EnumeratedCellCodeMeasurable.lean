@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
-import LatticeProb.Bonanno.ReflectedGMS.Environment.CanonicalSimilarityMeasurable
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.Environment.CanonicalSimilarityMeasurable
 
 /-! # Measurability of codes of enumerated cell configurations -/
 

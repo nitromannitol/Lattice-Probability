@@ -2,7 +2,7 @@
    source module MatedCRTHarmonic.GMSMain.EpsBUniform at commit fdb5cad. The proofs are copied; in the statements
    the exponent `β` is an explicit parameter instead of an existential witness chosen after the radius. -/
 import LatticeProb.LQG.ScaledGridExplicitExponent
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBUniform
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBUniform
 
 /-!
 # Lemma 3.11 at every real mesh with a scale exponent independent of the radius

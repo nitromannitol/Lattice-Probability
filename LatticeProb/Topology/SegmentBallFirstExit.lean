@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTSegmentsContainBalls
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSegmentsContainBalls
 
 /-! # Ball witnesses in first-exit traces -/
 

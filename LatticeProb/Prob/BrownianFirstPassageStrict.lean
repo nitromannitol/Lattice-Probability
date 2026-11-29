@@ -1,7 +1,7 @@
 import LatticeProb.Prob.ExcursionCountRestartLaw
 import LatticeProb.Prob.BrownianDriftConditionedRestart
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0NearZero
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianPathFacts
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0NearZero
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianPathFacts
 
 /-!
 # The strict first passage of a Brownian motion below a level is its hitting time

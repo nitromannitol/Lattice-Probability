@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.HarmonicInfinity.Chain
+import LatticeProb.LQG.MatedCRT.HarmonicInfinity.Chain
 
 /-! # Relabelling hitting times and traces -/
 

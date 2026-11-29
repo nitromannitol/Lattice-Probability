@@ -1,5 +1,5 @@
 import LatticeProb.Prob.ScaleInvariantNestedExitTrial
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OPositiveRadii
+import LatticeProb.LQG.MatedCRT.IGLaw.OPositiveRadii
 
 /-!
 # Nested exit trials of whole-plane space-filling SLE after a first hit

@@ -2,7 +2,7 @@ import LatticeProb.LQG.LQGBallMassRatioTail
 import LatticeProb.LQG.GMCCircleLaw
 import LatticeProb.LQG.GMCThickPart
 import LatticeProb.Analysis.LogKernel
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.FractionalMoments
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
 
 /-!
 # A fractional moment of the LQG integral of a log-singular weight

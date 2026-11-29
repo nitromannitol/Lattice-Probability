@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqKer
+import LatticeProb.LQG.Metric.Field.KilledHeatSqKer
 
 /-! # Translation and local comparison of killed heat kernels -/
 

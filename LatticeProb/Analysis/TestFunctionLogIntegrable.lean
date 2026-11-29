@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import LatticeProb.Analysis.DistributionalLaplacian
-import LatticeProb.Bonanno.LQGMetric.Field.WholePlaneCov
+import LatticeProb.LQG.Metric.Field.WholePlaneCov
 import LatticeProb.Analysis.RotationalAverage
 import LatticeProb.Analysis.LogPotentialCircle
 

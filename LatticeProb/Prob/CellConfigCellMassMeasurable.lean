@@ -1,7 +1,7 @@
 import LatticeProb.Prob.DyadicCellConfig
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.NullBoundaryRoots
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurable
+import LatticeProb.Walk.ReflectedGMS.Spatial.NullBoundaryRoots
 
 /-!
 # Measurability of the cell mass of a cell configuration

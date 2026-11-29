@@ -1,8 +1,8 @@
 import LatticeProb.LQG.MatingOfTreesCouplingTransfer
 import LatticeProb.LQG.MatingOfTreesCouplingIgMapTransfer
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ExcursionMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Lemma49Core
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.GMS4c.ExcursionMeasurable
+import LatticeProb.LQG.MatedCRT.GMS4cO.Lemma49Core
 
 /-!
 # Brownian rescalings of a mating-of-trees coupling

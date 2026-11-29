@@ -1,7 +1,7 @@
 import Mathlib
 import LatticeProb.Gauss.CameronMartinDerived2
 import LatticeProb.Gauss.RegressionResidual
-import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.Polar
+import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
 
 /-!
 # Energy bound for pairings of the whole-plane Gaussian free field against smooth shifts

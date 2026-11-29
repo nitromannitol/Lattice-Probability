@@ -1,6 +1,6 @@
 import LatticeProb.Prob.BrownianContAll
-import LatticeProb.Bonanno.QuantumZipper.Proofs.NonVacuity
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Defs
+import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
 
 /-! # Independent continuous Brownian paths starting at zero -/
 

@@ -1,6 +1,6 @@
 import LatticeProb.Topology.InjectiveCurveMeasurable
 import LatticeProb.Prob.AnalyticUniversalMeasurable
-import LatticeProb.Bonanno.LQGMetric.Prob.PolishContinuousMap
+import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
 
 /-! # Arc witnesses in compact images -/
 

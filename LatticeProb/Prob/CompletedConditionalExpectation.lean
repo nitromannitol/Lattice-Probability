@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CompletedHistoryCondExp
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412jComp
+import LatticeProb.LQG.Metric.Papers.GM.S4.P412jComp
 
 /-! # Conditional expectation on a completed probability space -/
 

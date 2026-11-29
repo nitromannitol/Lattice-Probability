@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Selector conditions for stopped walk and Brownian paths -/
 

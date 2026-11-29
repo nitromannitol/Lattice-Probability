@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RecentredIncrementCovariance
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea6C
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6C
 
 /-! # Vanishing covariances of circle-average increments -/
 

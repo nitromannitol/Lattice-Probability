@@ -1,7 +1,7 @@
 import LatticeProb.Walk.StoppedCurveRepresentativeDistance
 import LatticeProb.Prob.SelectorFrontierCoupling
-import LatticeProb.Bonanno.BouRabeeGwynne.ReconstructedLawComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveMeasurable
+import LatticeProb.Prob.BrownianBalls.ReconstructedLawComparison
+import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable
 
 /-! # Stopped curve laws for nearby representatives -/
 

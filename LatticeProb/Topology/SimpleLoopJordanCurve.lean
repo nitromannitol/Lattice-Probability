@@ -1,6 +1,6 @@
 import LatticeProb.Topology.BoundaryAccessRay
-import LatticeProb.Bonanno.LQGMetric.Complex.JordanMapCurve
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Schoenflies.Disc
+import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Schoenflies.Disc
 
 /-!
 # Simple loops and Jordan curves

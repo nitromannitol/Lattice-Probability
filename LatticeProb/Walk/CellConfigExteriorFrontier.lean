@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-!
 # Frontier cells outside a bounded representative region

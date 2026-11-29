@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellConfigExteriorFrontier
 import LatticeProb.Walk.CellConfigFiniteExit
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-!
 # Finite exit from frontier hitting

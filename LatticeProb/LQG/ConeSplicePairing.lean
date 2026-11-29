@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeReplacementPairing
 import LatticeProb.LQG.SpliceRadialIntegrability
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCone.AreaBridge
+import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
 
 /-! # Cone and Brownian splice pairings -/
 

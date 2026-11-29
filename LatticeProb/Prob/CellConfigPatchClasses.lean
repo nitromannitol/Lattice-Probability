@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GeomTop.GMSTopologyTriangle
+import LatticeProb.Walk.ReflectedGMS.GeomTop.GMSTopologyTriangle
 import LatticeProb.Prob.CellConfigStableInvariantCountable
 
 /-! # Cell configuration patch classes -/

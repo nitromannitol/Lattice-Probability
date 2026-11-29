@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedEndpoint
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedEndpoint
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Stopped Brownian endpoints under a joint excursion law -/
 

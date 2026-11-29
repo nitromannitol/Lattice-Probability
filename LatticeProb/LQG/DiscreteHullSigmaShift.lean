@@ -1,6 +1,6 @@
 import LatticeProb.LQG.LocalHullFieldPhase
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D110A
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+import LatticeProb.LQG.Metric.Field.GFFInvariance
 
 /-! # Discrete-period invariance of local hull observations -/
 

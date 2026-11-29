@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonClock
-import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonClock
+import LatticeProb.Prob.BrownianBalls.ContinuousExitProperties
 
 /-!
 # Successive exits of an unbounded continuous path

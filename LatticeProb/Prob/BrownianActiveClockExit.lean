@@ -1,6 +1,6 @@
 /- The active-step argument adapts Leonardo Bonanno, BouRabeeGwynne.BrownianActiveSkeletonTail,
    https://github.com/leobon12/lean-formalizations, commit fdb5cad. -/
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianActiveSkeletonTail
+import LatticeProb.Prob.BrownianBalls.BrownianActiveSkeletonTail
 
 /-!
 # Active successive exit clocks

@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTLastZeroR
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLastZeroR
 
 /-!
 # Continuous paths, last zeros and entrance densities

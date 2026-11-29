@@ -1,7 +1,7 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.Chain
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.WalkKernelIsMarkov
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.WalkLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.VertexPath
+import LatticeProb.LQG.MatedCRT.Markov.Chain
+import LatticeProb.LQG.MatedCRT.Frozen.WalkKernelIsMarkov
+import LatticeProb.LQG.MatedCRT.Frozen.WalkLaw
+import LatticeProb.LQG.MatedCRT.Frozen.VertexPath
 
 /-!
 # Lumping of Markov chains, and the vertex path of the edge-end walk

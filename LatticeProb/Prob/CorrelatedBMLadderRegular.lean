@@ -1,6 +1,6 @@
 import LatticeProb.Analysis.ContourRigidity
 import LatticeProb.Analysis.CorrelatedBMHolder
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0
 
 /-!
 # Ladder regularity of the coordinates of a correlated Brownian pair

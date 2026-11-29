@@ -1,5 +1,5 @@
 import LatticeProb.Topology.CurveSpace
-import LatticeProb.Bonanno.BouRabeeGwynne.CurveSpace
+import LatticeProb.Prob.BrownianBalls.CurveSpace
 
 /-! # Comparison of Fréchet curve spaces -/
 

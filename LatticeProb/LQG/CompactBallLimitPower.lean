@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CompactBallApproximantPower
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
 
 /-! # Compact-center bounds for vague limits -/
 

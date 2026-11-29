@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsCayley
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
 import LatticeProb.Prob.FiniteMeasureContinuousAction
 
 /-! # Continuous disk Möbius actions -/

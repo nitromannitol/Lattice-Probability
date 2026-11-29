@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
+import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
 
 /-! # Comparison of a cell walk and its holding-time interpolation -/
 

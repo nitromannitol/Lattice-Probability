@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 import LatticeProb.Prob.SelectorOuterRestriction
 
 /-! # Physical first-exit reconstruction for restricted selectors -/

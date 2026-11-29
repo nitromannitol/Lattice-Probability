@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1B
-import LatticeProb.Bonanno.LQGMetric.Meas.LocalEventRandom
+import LatticeProb.LQG.Metric.Papers.CONF.L2_1B
+import LatticeProb.LQG.Metric.Meas.LocalEventRandom
 
 /-! # Neighborhoods of compact sets and dyadic hulls -/
 

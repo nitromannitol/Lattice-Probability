@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorStoppingConditions
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianActiveTransfer
+import LatticeProb.Prob.BrownianBalls.WalkBrownianActiveTransfer
 
 /-! # Stopping conditions and activity budget for a coupled walk -/
 

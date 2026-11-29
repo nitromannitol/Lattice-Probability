@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 
 /-! # Contour identifications under increasing changes of time -/
 

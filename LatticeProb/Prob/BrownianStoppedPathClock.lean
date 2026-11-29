@@ -1,5 +1,5 @@
 import LatticeProb.Prob.NormalizedPrefixCurveEndpointLaw
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExcursionKernel
+import LatticeProb.Prob.BrownianBalls.BrownianExcursionKernel
 
 /-! # Brownian stopped endpoints and path-clock laws -/
 

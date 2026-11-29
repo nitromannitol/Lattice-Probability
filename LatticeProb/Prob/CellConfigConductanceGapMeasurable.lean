@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurable
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 
 /-! # Measurability of a conductance lower bound -/
 

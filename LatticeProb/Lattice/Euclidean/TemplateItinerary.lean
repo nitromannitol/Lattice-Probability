@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.PolarTemplateArcDiam
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.RItinerary
+import LatticeProb.LQG.MatedCRT.RouteM.RItinerary
 
 /-!
 # Template itineraries from a uniform approximation of the moved polar template

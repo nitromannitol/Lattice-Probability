@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Interfaces
+import LatticeProb.LQG.MatedCRT.GMS4b.Interfaces
 import LatticeProb.LQG.GMCRatioLimit
 
 /-! # Dyadic bounds for circle averages -/

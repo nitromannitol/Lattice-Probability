@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianActiveClockExit
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitRestart
+import LatticeProb.Prob.BrownianBalls.BrownianExitRestart
 
 /-!
 # Strict clocks for excursions from open domains

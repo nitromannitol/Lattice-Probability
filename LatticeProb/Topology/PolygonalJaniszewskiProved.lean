@@ -12,8 +12,8 @@ large disk; so the two-point form of Janiszewski's theorem applied to `p` and a
 far point gives the statement at a point.
 -/
 import LatticeProb.Topology.PolygonalTopology
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoJaniszewski
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoSep
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
 
 noncomputable section
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CoupledClockedStrictProduct
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 
 /-! # Strict sides for shifted cell windows -/
 

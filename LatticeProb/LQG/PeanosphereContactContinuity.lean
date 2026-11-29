@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiContinuity
+import LatticeProb.LQG.MatedCRT.RouteM.PsiContinuity
 
 /-! # Continuity of Peanosphere contact images -/
 

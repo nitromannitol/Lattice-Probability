@@ -1,7 +1,7 @@
 import LatticeProb.Prob.ExitEndpointTransform
 import LatticeProb.Prob.BrownianStoppedPathClock
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianScaling
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteExit
+import LatticeProb.Prob.BrownianBalls.BrownianScaling
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteExit
 
 /-! # Brownian exit endpoints under affine scaling -/
 

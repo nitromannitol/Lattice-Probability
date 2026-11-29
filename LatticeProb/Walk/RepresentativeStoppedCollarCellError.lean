@@ -1,5 +1,5 @@
 import LatticeProb.Walk.RepresentativeStoppedCollarBudget
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianFailure
+import LatticeProb.Prob.BrownianBalls.WalkBrownianFailure
 
 /-! # Representative stopped laws with a stopped collar budget -/
 

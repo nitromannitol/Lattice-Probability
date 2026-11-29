@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBMFixedTimeDescent
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 
 /-!
 # Singleton contour classes at a fixed time

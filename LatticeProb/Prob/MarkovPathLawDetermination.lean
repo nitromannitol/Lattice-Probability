@@ -1,5 +1,5 @@
 import LatticeProb.Prob.MarkovFiniteDimensionalLaw
-import LatticeProb.Bonanno.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
+import LatticeProb.Walk.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
 
 /-!
 # Determination of Markov path laws

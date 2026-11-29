@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigExteriorFrontier
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-! # Simultaneous exterior hits for shifted cell walks -/
 

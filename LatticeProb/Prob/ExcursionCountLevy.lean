@@ -1,7 +1,7 @@
 import LatticeProb.Prob.ExcursionCountKappa
 import LatticeProb.Prob.ExcursionCountAsLimit
 import LatticeProb.Analysis.ExcursionCountSandwich
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianPathFacts
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianPathFacts
 
 /-!
 # Lévy's excursion-count formula for Brownian motion

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Probability
+import LatticeProb.LQG.MatedCRT.GMS4.Probability
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 

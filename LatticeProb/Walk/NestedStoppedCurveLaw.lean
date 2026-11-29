@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkAbsorption
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveMeasurable
+import LatticeProb.Prob.BrownianBalls.WalkAbsorption
+import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable
 
 /-! # Stopped curve laws for nested absorbing sets -/
 

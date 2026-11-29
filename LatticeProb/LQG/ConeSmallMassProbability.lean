@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeSmallMassRadius
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
 import Mathlib.MeasureTheory.Integral.Indicator
 
 /-! # Probability tails for small quantum-cone scales -/

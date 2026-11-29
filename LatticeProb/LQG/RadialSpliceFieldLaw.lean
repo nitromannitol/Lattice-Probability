@@ -1,7 +1,7 @@
 import LatticeProb.LQG.RadialSpliceJointLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedArea
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldDecomp
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgLaw
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldDecomp
+import LatticeProb.LQG.Metric.Field.CircleAvgLaw
 
 /-! # Law of the field obtained by replacing the interior radial path -/
 

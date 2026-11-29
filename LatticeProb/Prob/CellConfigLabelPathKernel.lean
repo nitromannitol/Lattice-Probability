@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CellConfigLabelKernel
-import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
+import LatticeProb.Walk.Reflected.ApproximatingChain
 import Mathlib.Probability.Kernel.Composition.Prod
 
 /-! # Path kernel for labelled cell walks -/

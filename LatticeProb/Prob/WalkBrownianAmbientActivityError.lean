@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WalkBrownianAmbientActiveTail
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianFailure
+import LatticeProb.Prob.BrownianBalls.WalkBrownianFailure
 
 /-! # Uniform walk activity bounds from endpoint estimates -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.NetworkBackwardCellErrors
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianFailure
+import LatticeProb.Prob.BrownianBalls.WalkBrownianFailure
 
 /-! # First-failure bounds from backward endpoint cells -/
 

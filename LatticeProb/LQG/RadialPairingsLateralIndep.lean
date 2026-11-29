@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RadialLateralIndep
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedDefs
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedDefs
 
 /-! # Independence of radial pairings and the lateral field -/
 

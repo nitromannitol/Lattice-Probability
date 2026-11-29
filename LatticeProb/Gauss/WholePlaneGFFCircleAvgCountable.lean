@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgKolm
+import LatticeProb.LQG.Metric.Field.CircleAvgKolm
 
 /-!
 # Circle averages of the whole-plane GFF along a countable set of centres

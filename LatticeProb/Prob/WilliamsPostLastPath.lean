@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Fin3
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W4
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin3
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W4
 import LatticeProb.Topology.ContinuousMapBorel
 
 /-! # Continuous paths after the last zero of a drifted Brownian motion -/

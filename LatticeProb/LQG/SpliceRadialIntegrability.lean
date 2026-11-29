@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeRadialPath
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMLLN
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeRadialPath
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
 
 /-! # Local integrability of a Brownian radial splice -/
 

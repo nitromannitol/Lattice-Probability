@@ -1,5 +1,5 @@
 import LatticeProb.LQG.JointFieldCurveLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OCurveScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OCurveScale
 
 /-! # Joint field and curve law for zero-cone radial scaling -/
 

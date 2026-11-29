@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WalkBrownianActualActiveTail
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianFailure
+import LatticeProb.Prob.BrownianBalls.WalkBrownianFailure
 
 /-! # Brownian activity and coupling failures -/
 

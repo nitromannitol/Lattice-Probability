@@ -1,7 +1,7 @@
 import LatticeProb.LQG.CellWindowSideStrict
 import LatticeProb.LQG.PeanosphereTimeChange
 import LatticeProb.LQG.CoupledAreaTimeChange
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveAdapters
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveAdapters
 
 /-! # Clocked Peanosphere and strict shifted sides -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea3
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
 
 /-!
 # Weyl scaling of vague limits of exponential-density approximations

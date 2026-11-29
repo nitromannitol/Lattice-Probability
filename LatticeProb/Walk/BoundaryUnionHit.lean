@@ -1,5 +1,5 @@
 import LatticeProb.Graph.Boundary
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-!
 # Hitting the inner boundary before exit

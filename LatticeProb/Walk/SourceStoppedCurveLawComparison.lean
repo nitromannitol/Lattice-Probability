@@ -1,5 +1,5 @@
 import LatticeProb.Walk.SourceStoppedCurveFinalEdge
-import LatticeProb.Bonanno.BouRabeeGwynne.ReconstructedLawComparison
+import LatticeProb.Prob.BrownianBalls.ReconstructedLawComparison
 
 /-! # Laws of continuous and polygonal exit curves -/
 

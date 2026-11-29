@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeSpliceRestriction
 import LatticeProb.LQG.ConeAreaRandomMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cM.Cert
+import LatticeProb.LQG.MatedCRT.GMS4cM.Cert
 
 /-! # Local area limits of a radial splice -/
 

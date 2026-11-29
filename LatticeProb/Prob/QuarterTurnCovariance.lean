@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.StatementIngredients
+import LatticeProb.Walk.ReflectedGMS.StatementIngredients
 
 /-! # Quarter-turn invariant planar covariance matrices -/
 

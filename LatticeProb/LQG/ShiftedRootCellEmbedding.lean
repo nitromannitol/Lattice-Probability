@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 
 /-! # Cellular embeddings for shifted curve cells -/
 

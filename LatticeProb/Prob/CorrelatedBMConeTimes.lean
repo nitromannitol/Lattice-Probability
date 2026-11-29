@@ -1,6 +1,6 @@
 import Mathlib
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 import LatticeProb.Gauss.UncorrelatedIndependence
 import LatticeProb.Prob.BrownianAbsMoments
 import LatticeProb.Prob.BrownianSurvivalUpper

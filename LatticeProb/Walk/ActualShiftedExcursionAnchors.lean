@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkSkeletonObservation
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonExcursion
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianGoodEvent
+import LatticeProb.Prob.BrownianBalls.WalkSkeletonObservation
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonExcursion
+import LatticeProb.Prob.BrownianBalls.WalkBrownianGoodEvent
 
 /-! # Anchors of actual excursion skeletons
 

@@ -1,10 +1,10 @@
-import LatticeProb.Bonanno.LQGMetric.Assembly.MainFinal
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.Adapter
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.XiQBound
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3Wire3
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L37Q1
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16D3
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53W1
+import LatticeProb.LQG.Metric.Assembly.MainFinal
+import LatticeProb.LQG.Metric.Papers.DG.Adapter
+import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+import LatticeProb.LQG.Metric.Papers.DG.S3Wire3
+import LatticeProb.LQG.Metric.Papers.DG.S3L37Q1
+import LatticeProb.LQG.Metric.Papers.DG.S3P16D3
+import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
 
 /-!
 # The LFPP distance exponent at `ξ = γ / d_γ`

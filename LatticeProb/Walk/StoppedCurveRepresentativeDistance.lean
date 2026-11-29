@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkExcursionKernel
+import LatticeProb.Prob.BrownianBalls.WalkExcursionKernel
 
 /-! # Stability of stopped polygonal curves under changes of representative -/
 

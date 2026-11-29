@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.LastLevelSmallScale
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
 import LatticeProb.Prob.ContinuousPathLaw
 
 /-! # Small-mass scales of quantum cones -/

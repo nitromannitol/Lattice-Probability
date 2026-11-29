@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.LocalMinCountable
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 
 /-! # Grid phases avoiding coordinate local minima -/
 

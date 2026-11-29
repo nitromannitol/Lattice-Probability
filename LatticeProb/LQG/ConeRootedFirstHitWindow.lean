@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeFirstHitPowerWindow
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOMain
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
 
 /-! # First-hit diameter estimates for a rooted coupling curve -/
 

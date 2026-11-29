@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianActiveSkeletonTail
+import LatticeProb.Prob.BrownianBalls.BrownianActiveSkeletonTail
 
 /-!
 # Brownian skeletons with finitely many exit domains

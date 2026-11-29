@@ -1,6 +1,6 @@
 import LatticeProb.Topology.CompactIntersectionComponentEvent
 import LatticeProb.Topology.CompactCurveRange
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Jordan.Arcs
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Jordan.Arcs
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 

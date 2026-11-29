@@ -1,5 +1,5 @@
 import LatticeProb.Prob.FiniteConductanceRestriction
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteDirichlet
+import LatticeProb.Prob.BrownianBalls.FiniteDirichlet
 
 /-! # Boundary accessibility of finite restrictions -/
 

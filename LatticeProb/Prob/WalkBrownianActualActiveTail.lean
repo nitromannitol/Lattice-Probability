@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CoupledSkeletonActiveTail
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Brownian activity under the walk coupling -/
 

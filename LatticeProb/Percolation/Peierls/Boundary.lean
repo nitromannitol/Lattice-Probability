@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Site
-import LatticeProb.Bonanno.HigherDimLFPP.Perc.Poincare
+import LatticeProb.LQG.HigherDim.LFPP.Perc.Poincare
 
 /-!
 # Star-connected boundaries on integer lattices

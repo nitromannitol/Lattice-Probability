@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.GreenFnSquare
+import LatticeProb.LQG.Metric.Field.GreenFnSquare
 
 /-! # Filled hulls and convex sets -/
 

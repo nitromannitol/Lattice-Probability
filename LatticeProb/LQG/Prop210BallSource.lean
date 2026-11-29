@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsASource
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsASource
 import LatticeProb.LQG.Prop210BallAdmissible
 
 /-!

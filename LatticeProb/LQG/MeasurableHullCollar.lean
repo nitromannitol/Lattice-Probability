@@ -1,5 +1,5 @@
 import LatticeProb.LQG.MeasurableHullCofinal
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE9
+import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE9
 
 /-! # Measurable collars for random dyadic hulls -/
 

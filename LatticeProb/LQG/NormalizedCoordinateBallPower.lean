@@ -1,6 +1,6 @@
 import LatticeProb.LQG.SingularApproximantBallPower
 import LatticeProb.LQG.CompactBallApproximantPower
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgBridge
+import LatticeProb.LQG.Metric.Field.CircleAvgBridge
 
 /-!
 # Ball power bounds for the approximants of selected whole-plane coordinates

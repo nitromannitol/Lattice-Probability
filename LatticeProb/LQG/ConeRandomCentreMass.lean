@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LowerTail
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Lemma28
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
+import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma28
 
 /-! # Small-ball mass at a random centre for a quantum cone -/
 

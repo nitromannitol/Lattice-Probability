@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Section5.TVLocal
+import LatticeProb.LQG.QuantumZipper.Proofs.Section5.TVLocal
 import Mathlib.Probability.Kernel.Composition.MeasureComp
 
 /-!

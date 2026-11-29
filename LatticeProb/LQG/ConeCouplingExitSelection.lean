@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOMain
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
 import LatticeProb.LQG.ConeScaleSelectionMeasurable
 import LatticeProb.Prob.IndependentFiniteSelection
 import LatticeProb.Topology.FirstExitBallDirectional

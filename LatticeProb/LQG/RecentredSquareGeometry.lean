@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.LogCorrFamily
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistence
+import LatticeProb.LQG.MatedCRT.GMCFacts.LogCorrFamily
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence
 
 /-! # Geometry of centred dyadic squares -/
 

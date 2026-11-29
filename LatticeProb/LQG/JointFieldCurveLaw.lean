@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOLaw
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOLaw
 
 /-! # Joint laws of fields and area-parametrized curves -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Meas.UM
+import LatticeProb.LQG.Metric.Meas.UM
 import Mathlib.MeasureTheory.Measure.Continuity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 

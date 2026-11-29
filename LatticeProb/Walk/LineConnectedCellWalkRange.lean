@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
+import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedPoint
 import LatticeProb.Prob.CellConfigWalkMeasurable
 import LatticeProb.Prob.DyadicCellMass
 import LatticeProb.Walk.CellConfigSRWChain

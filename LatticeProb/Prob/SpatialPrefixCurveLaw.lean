@@ -1,6 +1,6 @@
 import LatticeProb.Topology.LipschitzCurveMap
 import LatticeProb.Topology.CurveSpaceComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveLaws
+import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 import LatticeProb.Prob.NormalizedPrefixCurve
 import LatticeProb.Prob.LevyProkhorovLipschitz
 import LatticeProb.Prob.LevyProkhorovIsometricEmbedding

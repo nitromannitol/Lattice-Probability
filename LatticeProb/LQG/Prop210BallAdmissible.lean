@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsAProp210
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
 import LatticeProb.Analysis.AnnulusThickeningVolume
 
 /-!

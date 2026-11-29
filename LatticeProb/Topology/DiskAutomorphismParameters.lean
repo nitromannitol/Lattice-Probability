@@ -1,5 +1,5 @@
 import LatticeProb.Topology.DiskMobiusAction
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
 
 /-! # Parameters for holomorphic disk automorphisms -/
 

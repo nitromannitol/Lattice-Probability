@@ -1,5 +1,5 @@
 import LatticeProb.Walk.UniformVertexRepresentativeCollarAllIndices
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Uniform comparison with stopped Brownian curves -/
 

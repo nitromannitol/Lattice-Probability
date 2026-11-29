@@ -1,5 +1,5 @@
 import LatticeProb.LQG.JointShiftedWalkWitness
-import LatticeProb.Bonanno.LQGMetric.Prob.PolishContinuousMap
+import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
 import LatticeProb.Prob.WitnessRandomScale
 
 /-! # Shifted walk witnesses at random scales -/

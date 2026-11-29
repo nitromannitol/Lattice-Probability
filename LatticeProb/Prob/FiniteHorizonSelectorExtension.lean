@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 
 /-! # Extending finite families of cell selectors -/
 

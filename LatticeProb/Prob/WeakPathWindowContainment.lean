@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WeakConvergenceTransfer
+import LatticeProb.Walk.ReflectedGMS.GMS.WeakConvergenceTransfer
 
 /-! # Compact-window containment under weak convergence -/
 

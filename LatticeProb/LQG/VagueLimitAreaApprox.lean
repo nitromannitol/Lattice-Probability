@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent3Wn
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
+import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
 import LatticeProb.LQG.LQGMeasure
 
 /-!

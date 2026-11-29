@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkReconstructionLaw
+import LatticeProb.Prob.BrownianBalls.WalkReconstructionLaw
 
 /-! # Target exit before a stopped selector stage -/
 

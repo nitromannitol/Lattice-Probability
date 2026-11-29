@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.ClockedCellIntervalStrict
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0
 import LatticeProb.LQG.CoupledAreaTimeChange
 
 /-! # Clocked Brownian cell comparisons -/

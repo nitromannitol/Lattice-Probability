@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeAllLevelAttainment
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeScale
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeScale
 
 /-! # Ordering of cone scale radii -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Section5.TVLocal
+import LatticeProb.LQG.QuantumZipper.Proofs.Section5.TVLocal
 
 /-! Total variation bounds for sums of measures. -/
 

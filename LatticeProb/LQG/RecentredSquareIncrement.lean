@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RecentredSquareMoment
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea6B
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6B
 
 /-! # Increments of recentred circle-average approximations -/
 

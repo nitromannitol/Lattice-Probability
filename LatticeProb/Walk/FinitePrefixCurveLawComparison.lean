@@ -1,5 +1,5 @@
 import LatticeProb.Walk.FinitePrefixFinalEdge
-import LatticeProb.Bonanno.BouRabeeGwynne.ReconstructedLawComparison
+import LatticeProb.Prob.BrownianBalls.ReconstructedLawComparison
 
 /-! # Laws of exit curves from finite walk prefixes -/
 

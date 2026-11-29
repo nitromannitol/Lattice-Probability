@@ -1,5 +1,5 @@
 import LatticeProb.Walk.UniformVertexCellNetworkStoppedCollar
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Uniform stopped-collar comparison for finite cell networks -/
 

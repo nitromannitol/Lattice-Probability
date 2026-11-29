@@ -1,7 +1,7 @@
 import LatticeProb.Prob.PathClockParentFrontier
 import LatticeProb.Prob.LevyProkhorovIsometricEmbedding
 import LatticeProb.Topology.CurveSpaceComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.LevyProkhorovMaps
+import LatticeProb.Prob.BrownianBalls.LevyProkhorovMaps
 
 /-! # Parent-frontier distance and source curve laws -/
 

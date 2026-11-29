@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.HarmonicInfinity.Chain
+import LatticeProb.LQG.MatedCRT.HarmonicInfinity.Chain
 import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
 /-! # Graph separation under relabelling -/

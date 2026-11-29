@@ -1,6 +1,6 @@
 import LatticeProb.Topology.RandomCurveComponentEndpoints
 import LatticeProb.Analysis.VagueLimitCompactMass
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cM.PushArea
+import LatticeProb.LQG.MatedCRT.GMS4cM.PushArea
 
 /-! # Endpoints of components of area-parametrized curves -/
 

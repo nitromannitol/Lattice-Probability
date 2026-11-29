@@ -1,6 +1,6 @@
 /- The prefix measurability argument is adapted from Leonardo Bonanno,
    lean-formalizations, BouRabeeGwynne.StoppedCurveMeasurable, commit 31e74833. -/
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveMeasurable
+import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable
 
 /-! # Stopped polygonal curves on countable vertex spaces -/
 

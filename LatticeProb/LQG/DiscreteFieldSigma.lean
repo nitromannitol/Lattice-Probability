@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
-import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
+import LatticeProb.LQG.Metric.Field.GFFLaw
+import LatticeProb.LQG.Metric.Blueprint.M2Defs
 import LatticeProb.Prob.UniformModShift
 
 /-! # Local field observations modulo a discrete group of constants -/

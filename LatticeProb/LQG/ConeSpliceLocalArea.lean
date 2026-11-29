@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeSpliceRestriction
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4FO.Events
+import LatticeProb.LQG.MatedCRT.GMS4FO.Events
 
 /-! # Local area of a cone and a radial splice -/
 

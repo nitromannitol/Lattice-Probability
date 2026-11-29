@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 
 /-! # Crossing links in contour fibres -/
 

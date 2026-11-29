@@ -1,9 +1,9 @@
 import LatticeProb.LQG.MatingOfTreesCouplingVersion
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelRange
-import LatticeProb.Bonanno.LQGMetric.Prob.PolishContinuousMap
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.FieldDecomp
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.Lateral
+import LatticeProb.LQG.Metric.Field.StandardBorelRange
+import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+import LatticeProb.LQG.MatedCRT.ConeScaling.FieldDecomp
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.ConeScaling.Lateral
 
 /-!
 # The data of a mating-of-trees coupling as a random element of a standard Borel space

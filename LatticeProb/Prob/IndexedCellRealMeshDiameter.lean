@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
+import LatticeProb.Walk.ReflectedGMS.Spatial.LargeCellDiameterDecay
 
 /-! # Cell diameter decay at every real mesh -/
 

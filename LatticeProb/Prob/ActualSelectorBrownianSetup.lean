@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.TheoremACouplingSetup
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.TheoremACouplingSetup
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Brownian estimates for walk-selected excursions -/
 

@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.CellSlotMeasurable
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurable
+import LatticeProb.Walk.ReflectedGMS.Spatial.CellSlotMeasurable
 
 /-! # Measurable selection of a cell containing a point
 

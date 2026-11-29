@@ -1,5 +1,5 @@
 import LatticeProb.Prob.FiniteDomainCellComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellCouplingError
+import LatticeProb.Prob.BrownianBalls.FiniteCellCouplingError
 
 /-! # Uniform coupling bounds for continuity-cell partitions -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellularEmbeddingExteriorFrontier
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CBoundary
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CBoundary
 
 /-! # Exterior visits by walks on cellular embeddings -/
 

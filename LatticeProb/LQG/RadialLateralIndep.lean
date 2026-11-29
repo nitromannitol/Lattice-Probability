@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.Lateral
-import LatticeProb.Bonanno.LQGMetric.Field.Green
+import LatticeProb.LQG.MatedCRT.ConeScaling.Lateral
+import LatticeProb.LQG.Metric.Field.Green
 
 /-!
 # Independence of the radial and lateral parts of the whole-plane Gaussian free field

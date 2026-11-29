@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.CameronMartin
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
 
 /-!
 # Cameron–Martin shifts of a centred Gaussian family are equivalent to the unshifted law

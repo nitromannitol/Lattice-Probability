@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.AnnulusThickeningVolume
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsHarmonicExtension
+import LatticeProb.LQG.MatedCRT.Frozen.IsHarmonicExtension
 
 /-!
 # Test functions on an annulus from the discrete harmonic extension

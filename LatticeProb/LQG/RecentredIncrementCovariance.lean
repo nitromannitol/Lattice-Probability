@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.CircleCov
+import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
 
 /-! # Covariances of circle-average increments -/
 

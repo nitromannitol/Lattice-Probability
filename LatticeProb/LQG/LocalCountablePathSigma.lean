@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.SupercriticalConformalCovariance.TV.LocalCountablePath
-import LatticeProb.Bonanno.LQGMetric.Blueprint.M2Defs
+import LatticeProb.LQG.Supercritical.ConformalCovariance.TV.LocalCountablePath
+import LatticeProb.LQG.Metric.Blueprint.M2Defs
 
 /-! # Countable generators of the local field modulo constants -/
 

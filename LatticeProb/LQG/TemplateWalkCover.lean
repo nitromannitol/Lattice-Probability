@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.RItinerary
+import LatticeProb.LQG.MatedCRT.RouteM.RItinerary
 
 /-!
 # A cell of a template walk near every point of the circle

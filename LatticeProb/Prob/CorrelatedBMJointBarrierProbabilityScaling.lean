@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBMBarrierScaling
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.TransferScaling
+import LatticeProb.LQG.MatedCRT.MesoModel.TransferScaling
 
 /-! # Brownian scaling of joint barrier probabilities -/
 

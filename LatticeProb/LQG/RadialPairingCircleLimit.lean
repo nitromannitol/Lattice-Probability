@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedArea
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
 
 /-! # Recovering a radial path from circle-bump pairings -/
 

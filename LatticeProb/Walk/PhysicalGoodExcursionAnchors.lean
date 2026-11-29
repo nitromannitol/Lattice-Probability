@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ActualShiftedExcursionAnchors
 import LatticeProb.Walk.CellConfigFiniteExit
 import LatticeProb.Walk.CellConfigKnotComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonPrefix
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonPrefix
 
 /-! # Physical anchors of paired excursion skeletons -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.Estimates.LFPPExponentOfPointTight
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Iface.Statements
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
 import LatticeProb.Analysis.RpowComparableExponent
 
 /-!

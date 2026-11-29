@@ -1,6 +1,6 @@
 import LatticeProb.Prob.Scaling.CompactTestCover
-import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelTest
-import LatticeProb.Bonanno.LQGMetric.Statement.Field
+import LatticeProb.LQG.Metric.Field.StandardBorelTest
+import LatticeProb.LQG.Metric.Statement.Field
 
 /-! A countable family of smooth plane tests with support-controlled local density. -/
 

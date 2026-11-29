@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianDriftRestartHit
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeTranslation
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
 
 /-! # First-passage conventions for drifted paths -/
 

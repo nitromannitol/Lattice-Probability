@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
+import LatticeProb.LQG.Metric.Field.GFFLaw
 import LatticeProb.Prob.UniformModShift
 import LatticeProb.Topology.CompactThickeningEvent
 

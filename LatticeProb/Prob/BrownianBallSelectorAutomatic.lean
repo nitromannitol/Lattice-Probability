@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianBallSelectorUniform
-import LatticeProb.Bonanno.BouRabeeGwynne.HarmonicNearClosureBrownianExit
+import LatticeProb.Prob.BrownianBalls.HarmonicNearClosureBrownianExit
 
 /-! # Uniform Brownian ball selectors with endpoint support -/
 

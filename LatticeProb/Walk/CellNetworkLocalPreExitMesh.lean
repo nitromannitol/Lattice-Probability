@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellConfigLocalDiameter
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkEdgeSupport
-import LatticeProb.Bonanno.BouRabeeGwynne.ActualWalkSkeleton
+import LatticeProb.Prob.BrownianBalls.WalkEdgeSupport
+import LatticeProb.Prob.BrownianBalls.ActualWalkSkeleton
 
 /-! # Local mesh bounds before exit for a finite cell network -/
 

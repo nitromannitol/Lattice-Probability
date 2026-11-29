@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellConfigFiniteExit
 import LatticeProb.Walk.CellConfigInterpolationDiameter
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExcursionRange
+import LatticeProb.Prob.BrownianBalls.BrownianExcursionRange
 
 /-!
 # First exterior vertex and interpolated exit

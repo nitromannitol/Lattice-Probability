@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 import LatticeProb.Prob.ParentBlockDyadicFiniteSelector
 
 /-! # Dyadic parent-block choices for small partition cells -/

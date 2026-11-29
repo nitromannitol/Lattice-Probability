@@ -1,5 +1,5 @@
 import LatticeProb.Topology.FilledHullIntervalCover
-import LatticeProb.Bonanno.LQGDimension.LFPP.PolygonRiemann
+import LatticeProb.LQG.Dimension.LFPP.PolygonRiemann
 
 /-! # Filled hulls of uniform interval images -/
 

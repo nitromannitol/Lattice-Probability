@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ActualWalkBrownianJointLift
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianFiniteProbability
+import LatticeProb.Prob.BrownianBalls.BrownianFiniteProbability
 
 /-! # Coupling an original walk with a finite pasted curve -/
 

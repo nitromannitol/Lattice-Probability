@@ -1,9 +1,9 @@
-import LatticeProb.Bonanno.LQGMetric.Metric.WeylScaling
-import LatticeProb.Bonanno.LQGMetric.Metric.InternalLimitC
-import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.WeylScale
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.LSCMetricLen
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Support.LSCMetricInstCoeFun
+import LatticeProb.LQG.Metric.Metric.WeylScaling
+import LatticeProb.LQG.Metric.Metric.InternalLimitC
+import LatticeProb.LQG.Metric.Metric.InternalC
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricLen
+import LatticeProb.LQG.Supercritical.Uniqueness.Support.LSCMetricInstCoeFun
 
 /-!
 # Continuous metrics as lower semicontinuous extended metrics

@@ -1,7 +1,7 @@
 import LatticeProb.Prob.CorrelatedBMForwardConeGlobalDimension
 import LatticeProb.Prob.CorrelatedBMForwardConeUnseparatedDimension
 import LatticeProb.Prob.CorrelatedBMRecenter
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.TransferScaling
+import LatticeProb.LQG.MatedCRT.MesoModel.TransferScaling
 
 /-! # Global forward cone-vector dimension from a survival estimate -/
 

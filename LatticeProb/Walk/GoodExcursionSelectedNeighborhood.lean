@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianGoodEvent
+import LatticeProb.Prob.BrownianBalls.WalkBrownianGoodEvent
 import LatticeProb.Prob.SelectorCommonNeighborhood
 
 /-! # Selected neighborhoods for good excursion pairs -/

@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigExteriorFrontier
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-!
 # Finite exterior hits from frontier hitting

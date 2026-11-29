@@ -1,6 +1,6 @@
 import Mathlib
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
-import LatticeProb.Bonanno.BouRabeeGwynne.Upstream.BrownianMotion.Continuity.KolmogorovChentsov
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+import LatticeProb.Prob.BrownianBalls.Upstream.BrownianMotion.Continuity.KolmogorovChentsov
 
 /-!
 # Local Hölder continuity of the correlated Brownian pair

@@ -1,6 +1,6 @@
 import LatticeProb.LQG.RecentredSquareNormalizedIncrement
 import LatticeProb.LQG.RecentredSquareIncrementMoment
-import LatticeProb.Bonanno.QuantumZipper.Proofs.GMC.BdryMomentsSup
+import LatticeProb.LQG.QuantumZipper.Proofs.GMC.BdryMomentsSup
 
 /-! # Maximal moments of recentred square approximations -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.EventuallyCoupledLaw
-import LatticeProb.Bonanno.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
+import LatticeProb.Walk.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
 
 /-!
 # Continuous path laws under eventual coordinate coupling

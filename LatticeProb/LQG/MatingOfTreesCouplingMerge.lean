@@ -1,7 +1,7 @@
 import LatticeProb.LQG.MatingOfTreesCouplingLaw
 import LatticeProb.Prob.AnalyticUniversalMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTLrCoord
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
 
 /-!
 # The merge property of a mating-of-trees pair is a property of its law

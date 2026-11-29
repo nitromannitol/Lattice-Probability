@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.ValidCodeSet
+import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
 import LatticeProb.Prob.CellConfigCodeInjective
 
 /-! # Codes of line-connected cell configurations -/

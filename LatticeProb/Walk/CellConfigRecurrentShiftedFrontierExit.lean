@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigRecurrentShiftedExteriorBracket
-import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
+import LatticeProb.Prob.BrownianBalls.ContinuousExitProperties
 
 /-! # Frontier exit points for restarted cell walks -/
 

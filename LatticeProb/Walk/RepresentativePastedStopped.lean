@@ -1,5 +1,5 @@
 import LatticeProb.Walk.RepresentativeStoppedPrefix
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkCanonicalStopping
+import LatticeProb.Prob.BrownianBalls.WalkCanonicalStopping
 
 /-! # Representative exit curves and pasted walk excursions -/
 

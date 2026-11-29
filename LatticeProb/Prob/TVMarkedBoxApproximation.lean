@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DisjointMarkedBoxApproximation
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Section5.TVLocal
+import LatticeProb.LQG.QuantumZipper.Proofs.Section5.TVLocal
 
 /-! Total variation approximation of restrictions by marked boxes. -/
 

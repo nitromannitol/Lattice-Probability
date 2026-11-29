@@ -2,7 +2,7 @@ import LatticeProb.Topology.RerootedExitWindowLaw
 import LatticeProb.Prob.FirstHitSpacedExitTrial
 import LatticeProb.Prob.ContinuousStoppedPath
 import LatticeProb.Prob.BrownianOpenExit
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOMain
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
 
 /-!
 # The exit-window ball bound from the conditional bound for the first-hit path law

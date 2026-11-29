@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigExteriorHitBracket
-import LatticeProb.Bonanno.BouRabeeGwynne.ContinuousExitProperties
+import LatticeProb.Prob.BrownianBalls.ContinuousExitProperties
 
 /-! # The exterior hit of an interpolated cell walk -/
 

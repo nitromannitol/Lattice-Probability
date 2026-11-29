@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Planar.Topology.Schoenflies.Disc
+import LatticeProb.LQG.MatedCRT.Planar.Topology.Schoenflies.Disc
 
 /-! A based closed-disc parametrization of a bounded Jordan domain. -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LGDDensitySandwich
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32W2
+import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
 
 /-!
 # Almost sure Liouville graph distance sandwich for a measure with a continuous LQG density

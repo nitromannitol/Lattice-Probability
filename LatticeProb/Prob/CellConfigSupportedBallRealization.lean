@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 /-! # Measurable realizations from cell configuration ball tests -/

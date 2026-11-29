@@ -1,6 +1,6 @@
 import LatticeProb.Analysis.AdjacentIntervalMinima
 import LatticeProb.Analysis.IntervalMinUnique
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.DLevels
+import LatticeProb.LQG.MatedCRT.RouteM.DLevels
 
 /-! # Strict side inequalities from grid exclusions -/
 

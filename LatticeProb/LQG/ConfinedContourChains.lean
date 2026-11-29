@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTDirectRel
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 import Mathlib.Logic.Relation
 
 /-! # Contour identifications confined to an interval -/

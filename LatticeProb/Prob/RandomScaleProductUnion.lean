@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Probability
+import LatticeProb.LQG.MatedCRT.GMS4.Probability
 import Mathlib.MeasureTheory.Measure.Prod
 
 /-! # Finite random unions under product laws -/

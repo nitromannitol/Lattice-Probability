@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorStoppedWalkBudget
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkReconstructionLaw
+import LatticeProb.Prob.BrownianBalls.WalkReconstructionLaw
 
 /-! # Stopped walk reconstruction under a joint excursion law -/
 

@@ -4,7 +4,7 @@ import LatticeProb.Prob.CellConfigKernelExactCovariance
 import LatticeProb.Prob.CellConfigKernelReverse
 import LatticeProb.Prob.CellConfigCellMassMeasurable
 import LatticeProb.Prob.CondExpJointInvariant
-import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
+import LatticeProb.Walk.ReflectedGMS.Spatial.RootedMassBounds
 
 /-!
 # The cells of a cell configuration are small compared with the squares around the origin

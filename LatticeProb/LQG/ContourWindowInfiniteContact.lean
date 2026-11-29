@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.DLevels
+import LatticeProb.LQG.MatedCRT.RouteM.DLevels
 
 /-! # Contact points from contour windows -/
 

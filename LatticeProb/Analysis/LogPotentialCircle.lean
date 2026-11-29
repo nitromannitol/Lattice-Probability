@@ -1,6 +1,6 @@
 import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
-import LatticeProb.Bonanno.LQGMetric.Field.WholePlaneCov
+import LatticeProb.LQG.Metric.Field.WholePlaneCov
 
 /-!
 # Logarithmic potential of a circle and circle averages of the whole-plane covariance

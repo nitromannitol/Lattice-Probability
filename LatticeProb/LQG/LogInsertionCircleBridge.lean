@@ -1,7 +1,7 @@
 import LatticeProb.Gauss.GFF
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.ConeLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeOfFun
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ScaleKolm
+import LatticeProb.LQG.MatedCRT.GMSCase.ConeLaw
+import LatticeProb.LQG.MatedCRT.LQGCoord.ConeOfFun
+import LatticeProb.LQG.MatedCRT.LQGCoord.ScaleKolm
 
 /-! # Circle averages of logarithmically shifted fields -/
 

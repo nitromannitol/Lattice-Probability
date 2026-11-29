@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellConfigVisitPathLaw
 import LatticeProb.Prob.NormalizedPrefixCurve
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveProperties
+import LatticeProb.Prob.BrownianBalls.StoppedCurveProperties
 
 /-! # Polygonal curves as normalized path prefixes -/
 

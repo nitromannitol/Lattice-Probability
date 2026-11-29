@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DyadicExhaustion
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 
 /-!
 # Capped squares of a cell configuration

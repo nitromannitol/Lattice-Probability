@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
+import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
 import LatticeProb.Walk.ConstantStepInterpolation
 
 /-! # Spatial range of sequences of cells -/

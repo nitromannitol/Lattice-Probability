@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
+import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedPoint
 
 /-! # Connectivity for intersection-adjacent cell configurations -/
 

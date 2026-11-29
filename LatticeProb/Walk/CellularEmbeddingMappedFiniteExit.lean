@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellularEmbeddingIsometricExterior
 import LatticeProb.Walk.CellConfigFiniteExit
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15CBoundary
+import LatticeProb.LQG.MatedCRT.GMSMain.T15CBoundary
 
 /-! # Finite exit of mapped cellular graph walks -/
 

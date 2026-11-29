@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonPrefix
-import LatticeProb.Bonanno.BouRabeeGwynne.ExcursionOscillation
+import LatticeProb.Prob.BrownianBalls.BrownianSkeletonPrefix
+import LatticeProb.Prob.BrownianBalls.ExcursionOscillation
 
 /-! # Support of Brownian skeleton excursion marginals -/
 

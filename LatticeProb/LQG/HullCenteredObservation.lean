@@ -1,6 +1,6 @@
 import LatticeProb.LQG.HullGatedPairing
 import LatticeProb.LQG.HullContainmentEvent
-import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
+import LatticeProb.LQG.Metric.Field.GFFLaw
 
 /-! # Centered field observations in random dyadic hulls -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Meas.LocalEvent
+import LatticeProb.LQG.Metric.Meas.LocalEvent
 import Mathlib.MeasureTheory.Measure.Count
 
 /-! # Measurable descent of binary codes -/

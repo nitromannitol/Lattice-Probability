@@ -3,7 +3,7 @@ import LatticeProb.LQG.VagueLimitAreaApprox
 import LatticeProb.LQG.CircleUnifUniform
 import LatticeProb.LQG.CircleAvgDecompUnitSquare
 import LatticeProb.LQG.LQGLimitRestrictIdentify
-import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AtomlessUncond
+import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
 
 /-!
 # The LQG measure of the whole-plane GFF on the unit square

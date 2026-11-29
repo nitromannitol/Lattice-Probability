@@ -1,8 +1,8 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSMain.EpsBRateAnnulus38 at commit fdb5cad. The proofs are copied; in the
    statements the scale exponent `β` is an explicit parameter instead of an existential witness. -/
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBDiagonal
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15AModel
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBDiagonal
+import LatticeProb.LQG.MatedCRT.GMSMain.T15AModel
 
 /-!
 # Lemma 3.8 of Berestycki-Gwynne with an explicit scale exponent

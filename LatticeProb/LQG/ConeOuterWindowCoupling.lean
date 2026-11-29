@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeOuterWindowScaledMass
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FinalAdapters
+import LatticeProb.LQG.MatedCRT.MesoModel.FinalAdapters
 
 /-! # Scaled outer-window bounds for coupled quantum cones -/
 

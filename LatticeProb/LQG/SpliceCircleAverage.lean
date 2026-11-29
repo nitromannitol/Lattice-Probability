@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedArea
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
 
 /-! # Circle averages of a radial replacement -/
 

@@ -1,7 +1,7 @@
 import LatticeProb.LQG.InsertedAreaCurveNull
 import LatticeProb.LQG.ConeAreaRandomMeasure
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPArea
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.MatedCRT.LQGCoord.WPArea
 
 /-! # Field-independent traces and logarithmically inserted area -/
 

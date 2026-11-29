@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ShiftedMeshWalkWeights
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.MeshMeasurableGraph
+import LatticeProb.LQG.MatedCRT.CellScaling.MeshMeasurableGraph
 
 /-! # Measurable domains for walks on shifted grids -/
 

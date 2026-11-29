@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RadialSpliceFieldLaw
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P0
+import LatticeProb.LQG.Metric.Papers.DFGPS.T12P0
 
 /-! # Normalized whole-plane GFF from a radial splice -/
 

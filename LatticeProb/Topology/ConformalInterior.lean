@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.BasicsUnivalent
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
 
 /-! # Interior images under conformal maps -/
 

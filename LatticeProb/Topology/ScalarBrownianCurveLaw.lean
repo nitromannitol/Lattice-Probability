@@ -1,5 +1,5 @@
 import LatticeProb.Topology.UnboundedRayTimeChangeLaw
-import LatticeProb.Bonanno.ReflectedGMS.Process.QuenchedLimit
+import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
 
 /-! # Local curve laws of scalar Brownian motions -/
 

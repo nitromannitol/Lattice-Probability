@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DriftHitConvention
-import LatticeProb.Bonanno.MatedCRTHarmonic.IGLaw.OConeZero
+import LatticeProb.LQG.MatedCRT.IGLaw.OConeZero
 
 /-! # Negative levels of a cone radial path -/
 

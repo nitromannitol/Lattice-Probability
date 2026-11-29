@@ -1,5 +1,5 @@
 import LatticeProb.LQG.DyadicHullNeighborhoods
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
+import LatticeProb.LQG.Metric.Papers.CONF.S3D114S4
 
 /-! # Mean-zero field germs on compact sets -/
 

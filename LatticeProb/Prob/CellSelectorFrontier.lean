@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 import Mathlib.MeasureTheory.Measure.Portmanteau
 
 /-! # Continuity sets for selectors built from finite partitions -/

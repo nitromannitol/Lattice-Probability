@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CoupledAreaTimeChange
-import LatticeProb.Bonanno.MatedCRTHarmonic.Canon.ClockMeasurable
+import LatticeProb.LQG.MatedCRT.Canon.ClockMeasurable
 
 /-! # Coupled area clocks from the reference field -/
 

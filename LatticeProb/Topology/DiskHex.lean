@@ -18,7 +18,7 @@ Their intersection is the doubled copy of `Top`, which is preconnected; the radi
 subset of `closedBall x t \ K` containing `b` and `b'`.
 -/
 import LatticeProb.Topology.CompactSplit
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoJaniszewski
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
 
 open Set Metric
 

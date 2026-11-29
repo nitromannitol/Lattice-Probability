@@ -1,5 +1,5 @@
 import LatticeProb.Topology.PeanoContinuum
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoSep
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
 
 /-! # Uniform local connectedness and compact path images -/
 

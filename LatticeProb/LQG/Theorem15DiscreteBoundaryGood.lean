@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15BWiring
+import LatticeProb.LQG.MatedCRT.GMSMain.T15BWiring
 import LatticeProb.LQG.Theorem15DiscreteBoundary
 
 /-!

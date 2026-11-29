@@ -1,7 +1,7 @@
 /- The Fubini argument is adapted from Leonardo Bonanno’s lean-formalizations
    (https://github.com/leobon12/lean-formalizations), source module
    MatedCRTHarmonic.GMCFacts.ReplacedDefs, commit fdb5cad. -/
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedDefs
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedDefs
 
 /-! # Local integrability of a radial GFF version -/
 

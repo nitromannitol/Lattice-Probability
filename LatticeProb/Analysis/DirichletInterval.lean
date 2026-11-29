@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.LWBeurlingWirt
+import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingWirt
 
 /-! # Sharp Dirichlet inequality on an interval -/
 

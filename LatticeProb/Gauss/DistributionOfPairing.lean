@@ -1,5 +1,5 @@
 import LatticeProb.Gauss.GFF
-import LatticeProb.Bonanno.LQGMetric.Field.RandomDistVersion
+import LatticeProb.LQG.Metric.Field.RandomDistVersion
 
 /-!
 # Measurable decoding of a distribution from its pairings with test functions

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
+import LatticeProb.Walk.ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
 /-! # Uniqueness of limits of finite-coordinate tests -/

@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianActiveTransfer
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianActiveSkeletonTail
+import LatticeProb.Prob.BrownianBalls.WalkBrownianActiveTransfer
+import LatticeProb.Prob.BrownianBalls.BrownianActiveSkeletonTail
 
 /-! # Uniform walk activity bounds in bounded ambient sets -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.BrownianShiftedCellEmbedding
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveGeometry
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry
 
 /-! # Shifted cellular embeddings in mating-of-trees couplings -/
 

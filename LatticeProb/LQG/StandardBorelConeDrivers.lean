@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.TwoBrownianGFF
-import LatticeProb.Bonanno.LQGMetric.Field.ExistGFFStd
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.TwoBrownianGFF
+import LatticeProb.LQG.Metric.Field.ExistGFFStd
 
 /-! # Independent Brownian motions and a whole-plane Gaussian free field
 

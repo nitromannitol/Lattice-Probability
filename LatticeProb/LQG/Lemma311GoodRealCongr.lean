@@ -1,8 +1,8 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15ACore
-import LatticeProb.Bonanno.MatedCRTHarmonic.Harmonic.Graph
-import LatticeProb.Bonanno.MatedCRTHarmonic.Harmonic.Walk
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.Chain
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTGraph
+import LatticeProb.LQG.MatedCRT.GMSMain.T15ACore
+import LatticeProb.LQG.MatedCRT.Harmonic.Graph
+import LatticeProb.LQG.MatedCRT.Harmonic.Walk
+import LatticeProb.LQG.MatedCRT.Markov.Chain
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
 
 /-!
 # [18] Lemma 3.11's good event sees the boundary-length path only through the edge multiplicities

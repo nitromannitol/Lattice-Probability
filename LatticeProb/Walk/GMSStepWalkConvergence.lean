@@ -1,6 +1,6 @@
 import LatticeProb.Walk.GMSQuenchedStepInterpolation
 import LatticeProb.Walk.CellConfigStepWalkMeasurable
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WeakConvergenceTransfer
+import LatticeProb.Walk.ReflectedGMS.GMS.WeakConvergenceTransfer
 
 /-! # Convergence of cell step walks -/
 

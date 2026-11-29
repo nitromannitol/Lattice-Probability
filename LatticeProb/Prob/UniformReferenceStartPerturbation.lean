@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.Section4UniformExitTopology
+import LatticeProb.Prob.BrownianBalls.Section4UniformExitTopology
 
 /-! # Uniform comparison at nearby starting points -/
 

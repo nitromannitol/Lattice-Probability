@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CoupledContactArc
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.DDrawing
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0SideStrict
+import LatticeProb.LQG.MatedCRT.RouteM.DDrawing
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0SideStrict
 
 /-! # Sided contact sets of two cells
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GeomTop.GMSTopologyBounds
+import LatticeProb.Walk.ReflectedGMS.GeomTop.GMSTopologyBounds
 
 /-! # A lower bound for cell configuration distance -/
 

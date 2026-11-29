@@ -1,5 +1,5 @@
 import LatticeProb.Prob.UniformCellCoupling
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellSelector
+import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
 
 /-! # Coupled cell selectors and endpoint proximity -/
 

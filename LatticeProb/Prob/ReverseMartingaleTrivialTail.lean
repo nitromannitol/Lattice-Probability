@@ -1,5 +1,5 @@
 import LatticeProb.Prob.TrivialSigma
-import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseRationalAE
+import LatticeProb.Walk.ReflectedGMS.Limit.ReverseRationalAE
 
 /-!
 # Lévy's downward theorem along the integers, with a trivial tail

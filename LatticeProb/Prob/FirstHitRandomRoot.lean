@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.JointMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Window
+import LatticeProb.LQG.MatedCRT.GMS4b.JointMeasurable
+import LatticeProb.LQG.MatedCRT.GMS4b.Window
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! # Measurable paths rooted at a first hit -/

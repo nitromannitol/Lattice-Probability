@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.Theorem3_2
+import LatticeProb.LQG.MatedCRT.Frozen.Theorem3_2
 import LatticeProb.Analysis.AnnulusEnergyClass
 
 /-!

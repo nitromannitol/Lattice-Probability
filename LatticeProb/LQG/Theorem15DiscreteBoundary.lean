@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.T15BTheorem15
+import LatticeProb.LQG.MatedCRT.GMSMain.T15BTheorem15
 
 /-!
 # Hölder continuity of discrete harmonic functions with discrete Hölder boundary data

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LocalHullFieldPhase
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J5a
+import LatticeProb.LQG.Metric.Papers.CONF.S3T39J5a
 
 /-! # Nested discrete-period field observations -/
 

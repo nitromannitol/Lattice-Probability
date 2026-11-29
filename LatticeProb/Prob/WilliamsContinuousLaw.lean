@@ -1,6 +1,6 @@
 import LatticeProb.Prob.WilliamsContinuousGlueLaw
 import LatticeProb.Prob.UpcrossGlueCocycle
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Main
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Main
 
 /-! # Williams gluing as an equality of continuous-path laws -/
 

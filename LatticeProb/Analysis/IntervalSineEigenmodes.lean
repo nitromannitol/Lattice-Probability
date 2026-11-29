@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen4
+import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen4
 
 /-! # Classical Dirichlet sine modes on an interval -/
 

@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeActualJointScaling
 import LatticeProb.LQG.ConeJointPowerWindowLimit
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Theorem44
+import LatticeProb.LQG.MatedCRT.GMS4b.Theorem44
 
 /-! # Finiteness of the localized diameter-to-area ratio -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 import LatticeProb.Topology.FiberSharedFrontierArc
 
 /-! # Peanosphere curves with the same contour -/

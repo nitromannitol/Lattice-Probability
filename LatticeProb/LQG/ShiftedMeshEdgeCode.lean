@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.GraphMeasurability
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBRescale
+import LatticeProb.LQG.MatedCRT.MatedCRT.GraphMeasurability
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBRescale
 
 /-! # Measurable edge codes on shifted time grids -/
 

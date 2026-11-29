@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.ExcursionOscillation
+import LatticeProb.Prob.BrownianBalls.ExcursionOscillation
 
 /-! # Pasted excursion paths under a joint measure -/
 

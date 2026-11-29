@@ -1,6 +1,6 @@
 import LatticeProb.LQG.AreaReparamMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCM.ConeLocal
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.RadialPath
+import LatticeProb.LQG.MatedCRT.GMSCM.ConeLocal
+import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
 
 /-! # Measurability of cone area measures
 

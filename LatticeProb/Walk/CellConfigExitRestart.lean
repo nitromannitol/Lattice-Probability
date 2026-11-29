@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigInterpolationShift
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitRestart
+import LatticeProb.Prob.BrownianBalls.BrownianExitRestart
 
 /-!
 # Exit positions after restarting an interpolated walk

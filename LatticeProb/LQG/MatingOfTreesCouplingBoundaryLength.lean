@@ -1,6 +1,6 @@
 import LatticeProb.LQG.MatingOfTreesCouplingLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.Radial
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
+import LatticeProb.LQG.MatedCRT.CellScaling.Radial
 
 /-!
 # The boundary-length clause of a mating-of-trees coupling depends only on its law

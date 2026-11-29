@@ -1,5 +1,5 @@
 import LatticeProb.Prob.JointBrownianOscillation
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianActiveTransfer
+import LatticeProb.Prob.BrownianBalls.WalkBrownianActiveTransfer
 
 /-! # Exceptional mass for coupled excursions -/
 

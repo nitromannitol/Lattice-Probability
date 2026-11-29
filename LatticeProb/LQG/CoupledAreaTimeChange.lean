@@ -1,6 +1,6 @@
 import LatticeProb.LQG.AreaCurveContourClock
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.JointScalingOClock
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOClock
 
 /-! # Signed area clock between coupled curves -/
 

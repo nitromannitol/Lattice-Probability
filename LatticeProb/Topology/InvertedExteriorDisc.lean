@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8L2
+import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8L2
 
 /-! A based closed-disc parametrization of an inverted exterior. -/
 

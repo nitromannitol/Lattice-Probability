@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CollarCodeLocalDetermination
-import LatticeProb.Bonanno.SupercriticalConformalCovariance.TV.LocalCountablePath
+import LatticeProb.LQG.Supercritical.ConformalCovariance.TV.LocalCountablePath
 
 /-! # Fixed-open observations inside a random collar -/
 

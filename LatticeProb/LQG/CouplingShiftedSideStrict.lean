@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ShiftedSideStrictMeasurable
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CurveAdapters
+import LatticeProb.LQG.MatedCRT.MoTInput.CurveAdapters
 
 /-! # Shifted strict sides in mating-of-trees couplings -/
 

@@ -1,11 +1,11 @@
 import LatticeProb.LQG.Estimates.HeatCircleExponentCompare
 import LatticeProb.LQG.Estimates.LFPPDistanceCrossLen
 import LatticeProb.Prob.TightRatioExponent
-import LatticeProb.Bonanno.NV1Evidence
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.IsHeatSmoothing
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.IsTwoSidedTight
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.ExistsUnique_isLFPPNormalizer
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.ExistsUnique_isLFPPExponent
+import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsHeatSmoothing
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsTwoSidedTight
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ExistsUnique_isLFPPNormalizer
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ExistsUnique_isLFPPExponent
 
 /-!
 # The LFPP crossing exponent from point-to-point tightness

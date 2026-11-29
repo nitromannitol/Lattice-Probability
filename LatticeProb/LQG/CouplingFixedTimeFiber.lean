@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBMContourFiber
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 
 /-! # Fixed-time fibres in mating-of-trees couplings -/
 

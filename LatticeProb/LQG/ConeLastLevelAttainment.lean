@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.LastLevel
-import LatticeProb.Bonanno.MatedCRTHarmonic.CellScaling.Radial
+import LatticeProb.LQG.MatedCRT.ConeScaling.LastLevel
+import LatticeProb.LQG.MatedCRT.CellScaling.Radial
 
 /-! # Last levels of a cone radial path -/
 

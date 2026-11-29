@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
+import LatticeProb.LQG.Metric.Metric.InternalC
 import LatticeProb.LQG.LengthMetric
 
 /-! # Continuous length metrics are Euclidean length metrics

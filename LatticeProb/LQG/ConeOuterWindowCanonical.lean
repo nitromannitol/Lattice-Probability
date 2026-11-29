@@ -1,5 +1,5 @@
 import LatticeProb.LQG.ConeOuterWindowCoupling
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CellModel
+import LatticeProb.LQG.MatedCRT.MoTInput.CellModel
 
 /-! # Outer-window bounds for the canonical coupled quantum cone -/
 

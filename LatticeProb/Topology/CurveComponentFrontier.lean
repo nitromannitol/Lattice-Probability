@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Complex.TopoEilenberg
+import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
 
 /-! # Frontiers of interior components -/
 

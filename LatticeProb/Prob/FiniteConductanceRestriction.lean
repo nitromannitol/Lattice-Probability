@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedWalk
+import LatticeProb.Prob.BrownianBalls.StoppedWalk
 
 /-! # Finite restrictions of conductance networks
 

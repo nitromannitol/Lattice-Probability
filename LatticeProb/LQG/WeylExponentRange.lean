@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.BallMass
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.XiQBound
+import LatticeProb.LQG.Metric.Papers.DG.BallMass
+import LatticeProb.LQG.Metric.Papers.DG.XiQBound
 
 /-!
 # A Weyl exponent with the LFPP exponent of `γ ∈ (0, 2)` is of the form `γ' / d_γ'`

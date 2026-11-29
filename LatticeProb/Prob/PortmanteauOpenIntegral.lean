@@ -1,6 +1,6 @@
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.Topology.Metrizable.ContinuousMap
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
 
 /-!
 # The open-set half of the portmanteau theorem, without measurability of the random elements

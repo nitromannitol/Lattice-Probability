@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTSideCond
+import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSideCond
 
 /-! # Barriers for mated-CRT side edges -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.GlobalEntryHittingAfter
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.ExcursionCoverage
+import LatticeProb.LQG.MatedCRT.GMS4c.ExcursionCoverage
 
 /-! # Entry times of transient curves -/
 

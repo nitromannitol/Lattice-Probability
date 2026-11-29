@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMExistence
+import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
 
 /-!
 # Existence of a standard real Brownian motion

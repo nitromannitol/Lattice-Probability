@@ -1,6 +1,6 @@
 import LatticeProb.LQG.LocalDenseTestFamily
 import LatticeProb.LQG.DyadicHullAnchorFamily
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Field.GFFInvariance
 
 /-! # Local determination of distributions by anchored hull observations -/
 

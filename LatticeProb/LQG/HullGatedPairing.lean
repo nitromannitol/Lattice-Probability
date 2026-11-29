@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112M4
+import LatticeProb.LQG.Metric.Papers.CONF.S3D114U1
+import LatticeProb.LQG.Metric.Papers.CONF.S3D112M4
 
 /-! # Mean-zero pairings observed in a random dyadic hull -/
 

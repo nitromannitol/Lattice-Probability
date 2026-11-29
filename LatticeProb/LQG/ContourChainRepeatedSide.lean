@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.RouteM.PsiBundle
+import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
 import LatticeProb.Analysis.LocalMinCountable
 
 /-! # Repeated-side contour links -/

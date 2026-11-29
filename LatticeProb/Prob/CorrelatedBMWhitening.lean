@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
 
 /-!
 # Whitening of the correlated Brownian pair at a deterministic time

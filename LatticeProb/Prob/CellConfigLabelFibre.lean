@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CellConfigLabelPathKernel
-import LatticeProb.Bonanno.BouRabeeGwynne.TrajectoryCoupling
+import LatticeProb.Prob.BrownianBalls.TrajectoryCoupling
 
 /-! # Fixed-configuration labelled walk law -/
 

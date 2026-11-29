@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.ClockedWalkStopping
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedCurveMeasurable
+import LatticeProb.Prob.BrownianBalls.ClockedWalkStopping
+import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable
 import LatticeProb.Walk.AdjacentPrefixExtension
 
 /-! # Stopped polygonal curves under prefix replacement -/

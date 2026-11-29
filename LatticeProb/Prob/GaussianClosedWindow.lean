@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Brownian.OneStep
+import LatticeProb.LQG.MatedCRT.Brownian.OneStep
 
 /-! # Gaussian interval bound
 

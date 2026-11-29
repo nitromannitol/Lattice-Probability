@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellConfigInterpolationTimeBracket
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 import Mathlib.Topology.MetricSpace.Thickening
 
 /-! # A collar bound before the first exterior vertex -/

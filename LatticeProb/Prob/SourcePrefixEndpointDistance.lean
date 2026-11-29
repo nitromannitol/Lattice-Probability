@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SourceCurveEndpoint
-import LatticeProb.Bonanno.BouRabeeGwynne.LevyProkhorovMaps
+import LatticeProb.Prob.BrownianBalls.LevyProkhorovMaps
 
 /-! # Endpoint distance for source-curve prefixes -/
 

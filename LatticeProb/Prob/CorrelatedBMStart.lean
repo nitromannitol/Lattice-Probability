@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsCorrelatedBM2
+import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
 
 /-!
 # The correlated Brownian pair starts at the origin

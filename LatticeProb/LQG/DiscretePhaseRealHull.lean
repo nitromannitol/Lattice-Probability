@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LocalHullFieldPhase
-import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D110A
+import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
 
 /-! # Local discrete phase observations and real field observations -/
 

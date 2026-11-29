@@ -1,6 +1,6 @@
 import LatticeProb.Prob.FiniteConductanceStoppedRegion
-import LatticeProb.Bonanno.BouRabeeGwynne.StoppedWalk
-import LatticeProb.Bonanno.BouRabeeGwynne.TrajectoryCoupling
+import LatticeProb.Prob.BrownianBalls.StoppedWalk
+import LatticeProb.Prob.BrownianBalls.TrajectoryCoupling
 
 /-! # Trajectories in finite conductance regions -/
 

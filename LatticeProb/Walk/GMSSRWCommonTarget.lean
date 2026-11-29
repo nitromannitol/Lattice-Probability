@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116
+import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
 import LatticeProb.Prob.ConvergesWeaklyInCMapping
 import LatticeProb.Walk.CellConfigSRWValidPaths
 import LatticeProb.Walk.GMSStepWalkConvergence

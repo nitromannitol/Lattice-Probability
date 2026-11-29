@@ -1,5 +1,5 @@
 import LatticeProb.Prob.SelectorWalkReconstruction
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Stopped law comparison through excursion reconstructions -/
 

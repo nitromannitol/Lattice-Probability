@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.LQGMetric.Assembly.MainFinal
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53W1
-import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoise
+import LatticeProb.LQG.Metric.Assembly.MainFinal
+import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+import LatticeProb.LQG.Metric.Field.WhiteNoise
 
 /-!
 # The Liouville graph distance exponent exists

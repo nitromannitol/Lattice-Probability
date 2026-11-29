@@ -1,5 +1,5 @@
 import LatticeProb.Prob.JointObservationLift
-import LatticeProb.Bonanno.BouRabeeGwynne.WalkBrownianCoupling
+import LatticeProb.Prob.BrownianBalls.WalkBrownianCoupling
 
 /-! # Lifting the walk and Brownian excursion coupling -/
 

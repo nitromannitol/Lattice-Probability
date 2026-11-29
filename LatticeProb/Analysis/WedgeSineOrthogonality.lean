@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.WedgeSurfaceIntegral
-import LatticeProb.Bonanno.LQGMetric.Field.HeatKernelSquareGreen5
+import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen5
 
 /-! # Orthogonality of angular modes on a circular arc -/
 

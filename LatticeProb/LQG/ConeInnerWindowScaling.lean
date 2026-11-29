@@ -1,6 +1,6 @@
 import LatticeProb.LQG.ConeInnerWindowMass
-import LatticeProb.Bonanno.MatedCRTHarmonic.ConeScaling.AreaScalingHolds
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.ConeRealization
+import LatticeProb.LQG.MatedCRT.ConeScaling.AreaScalingHolds
+import LatticeProb.LQG.MatedCRT.MoTInput.ConeRealization
 
 /-! # Inner window containment and cone area scaling -/
 

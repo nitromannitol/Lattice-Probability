@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CorrelatedBMIndependentHalves
 import LatticeProb.Prob.CorrelatedBMWhitening
-import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatDens
+import LatticeProb.LQG.Metric.Field.KilledHeatDens
 
 /-! # Planar Brownian motion from an uncorrelated two-sided pair -/
 

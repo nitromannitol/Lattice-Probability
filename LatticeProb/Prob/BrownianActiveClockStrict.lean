@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianActiveSkeletonTail
+import LatticeProb.Prob.BrownianBalls.BrownianActiveSkeletonTail
 
 /-!
 # Strict active Brownian skeleton clocks

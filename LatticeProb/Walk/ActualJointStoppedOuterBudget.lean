@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CoupledStoppedOuterBudget
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedEndpoint
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedEndpoint
 
 /-! # Stopping and endpoint bounds for the joint excursion law -/
 

@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.SetupStop
+import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
 import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 

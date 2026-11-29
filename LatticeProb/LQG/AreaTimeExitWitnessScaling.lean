@@ -1,5 +1,5 @@
 import LatticeProb.Topology.FirstExitBallDilation
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.Theorem44
+import LatticeProb.LQG.MatedCRT.GMS4b.Theorem44
 
 /-! # Area-time scaling of first-exit witnesses -/
 

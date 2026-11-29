@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DrivenHistoryTransition
-import LatticeProb.Bonanno.BouRabeeGwynne.TrajectoryIdentification
+import LatticeProb.Prob.BrownianBalls.TrajectoryIdentification
 
 /-!
 # Trajectory law of an independently driven path

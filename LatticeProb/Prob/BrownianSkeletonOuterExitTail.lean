@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianFiniteDomainSkeleton
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
+import LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton
 
 /-! # Brownian skeletons reaching an outer exit -/
 

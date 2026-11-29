@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CollarOpenContainment
-import LatticeProb.Bonanno.SupercriticalConformalCovariance.TV.LocalCountablePath
+import LatticeProb.LQG.Supercritical.ConformalCovariance.TV.LocalCountablePath
 
 /-! # Countable quotient observations on collar containment events -/
 

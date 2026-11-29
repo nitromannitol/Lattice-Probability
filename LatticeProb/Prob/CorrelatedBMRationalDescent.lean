@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.Prob.BrownianFrequentPositivity
-import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianG0
+import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianG0
 
 /-!
 # Immediate descent of the correlated Brownian pair at rational times

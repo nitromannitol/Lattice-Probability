@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurableLocal
+import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurableLocal
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.DiscreteSubset
 

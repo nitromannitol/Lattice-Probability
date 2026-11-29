@@ -1,6 +1,6 @@
 import LatticeProb.Topology.RerootedExitWindowLaw
 import LatticeProb.Prob.IntegratedConditionalLowerBound
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cO.Lemma49Core
+import LatticeProb.LQG.MatedCRT.GMS4cO.Lemma49Core
 
 /-!
 # Nested exit trials after a first hit, given the re-rooted forward window

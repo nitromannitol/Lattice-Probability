@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.Main
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCase.ConeLaw
+import LatticeProb.LQG.MatedCRT.LQGCoord.Main
+import LatticeProb.LQG.MatedCRT.GMSCase.ConeLaw
 
 /-! # Area of a logarithmically singular whole-plane field -/
 

@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ReplacedDefs
-import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeCirc
+import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedDefs
+import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeCirc
 
 /-! # Locality of radial replacement -/
 

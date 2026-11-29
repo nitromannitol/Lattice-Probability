@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.Section4UniformExitCells
+import LatticeProb.Prob.BrownianBalls.Section4UniformExitCells
 
 /-! # Uniform continuity-cell comparison for finitely many domains -/
 

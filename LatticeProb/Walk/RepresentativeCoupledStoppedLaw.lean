@@ -1,6 +1,6 @@
 import LatticeProb.Walk.RepresentativePastedStopped
 import LatticeProb.Walk.NestedStoppedCurveLaw
-import LatticeProb.Bonanno.BouRabeeGwynne.ReconstructedLawComparison
+import LatticeProb.Prob.BrownianBalls.ReconstructedLawComparison
 
 /-! # Coupled laws of representative stopped curves -/
 

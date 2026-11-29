@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CountableCoordinatesMeasurable
-import LatticeProb.Bonanno.LQGMetric.Statement.Metric
-import LatticeProb.Bonanno.LQGMetric.Statement.Field
+import LatticeProb.LQG.Metric.Statement.Metric
+import LatticeProb.LQG.Metric.Statement.Field
 
 /-!
 # A measurable metric assignment does not see the version of a random distribution

@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CollarCodeReadout
 import LatticeProb.LQG.LocalDenseTestFamily
-import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
+import LatticeProb.LQG.Metric.Field.GFFInvariance
 
 /-! # Local determination by collar field observations -/
 

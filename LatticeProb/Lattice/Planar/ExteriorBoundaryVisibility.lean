@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Planar.ExteriorBoundaryCochain
-import LatticeProb.Bonanno.HigherDimLFPP.Perc.Clusters
+import LatticeProb.LQG.HigherDim.LFPP.Perc.Clusters
 
 /-!
 # Visibility from infinity

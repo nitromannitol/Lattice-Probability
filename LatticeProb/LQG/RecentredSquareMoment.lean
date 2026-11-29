@@ -1,5 +1,5 @@
 import LatticeProb.LQG.LQGMeasure
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.PosMoment
+import LatticeProb.LQG.MatedCRT.GMCFacts.PosMoment
 
 /-! # Positive moments of recentred square approximations -/
 

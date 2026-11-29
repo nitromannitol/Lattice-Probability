@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianActiveSkeletonTail
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExitInterval
-import LatticeProb.Bonanno.BouRabeeGwynne.BrownianExcursionKernel
+import LatticeProb.Prob.BrownianBalls.BrownianActiveSkeletonTail
+import LatticeProb.Prob.BrownianBalls.BrownianExitInterval
+import LatticeProb.Prob.BrownianBalls.BrownianExcursionKernel
 
 /-!
 # Confinement between successive exit clocks

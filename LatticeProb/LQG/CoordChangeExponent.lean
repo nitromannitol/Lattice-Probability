@@ -1,13 +1,13 @@
-import LatticeProb.Bonanno.LQGMetric.Assembly.MainFinal
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Eq115
-import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.FieldAux
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T1_5Asm
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperFinal
-import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M6
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3Wire3
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L37Q1
-import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16D3
-import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53W1
+import LatticeProb.LQG.Metric.Assembly.MainFinal
+import LatticeProb.LQG.Metric.Papers.GM.S1.Eq115
+import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
+import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperFinal
+import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+import LatticeProb.LQG.Metric.Papers.DG.S3Wire3
+import LatticeProb.LQG.Metric.Papers.DG.S3L37Q1
+import LatticeProb.LQG.Metric.Papers.DG.S3P16D3
+import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
 
 /-!
 # The coordinate-change exponent of an LQG metric is determined by its Weyl exponent

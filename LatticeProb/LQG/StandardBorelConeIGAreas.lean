@@ -1,5 +1,5 @@
 import LatticeProb.LQG.StandardBorelIGDrivers
-import LatticeProb.Bonanno.MatedCRTHarmonic.MesoModel.FrozenIdentities
+import LatticeProb.LQG.MatedCRT.MesoModel.FrozenIdentities
 
 /-! # Cone area limits with independent imaginary-geometry drivers
 

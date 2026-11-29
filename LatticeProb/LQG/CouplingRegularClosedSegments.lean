@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cM.PushArea
-import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.IsMatingOfTreesCoupling
+import LatticeProb.LQG.MatedCRT.GMS4cM.PushArea
+import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
 import LatticeProb.Topology.AreaCurveRegularClosed
 
 /-! # Regular closed segments of coupled curves -/

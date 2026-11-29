@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Walk
+import LatticeProb.LQG.MatedCRT.GMS3.Walk
 import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
 
 /-! # Infinite range of a connected Markov chain -/

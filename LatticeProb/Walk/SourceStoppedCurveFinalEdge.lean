@@ -1,5 +1,5 @@
 import LatticeProb.Walk.SourceFinalEdgeCurve
-import LatticeProb.Bonanno.MatedCRTHarmonic.Markov.HitTime
+import LatticeProb.LQG.MatedCRT.Markov.HitTime
 
 /-! # Discrete and continuous stopped curves -/
 

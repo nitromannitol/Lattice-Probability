@@ -1,8 +1,8 @@
 import LatticeProb.LQG.ContMetricLSC
-import LatticeProb.Bonanno.LQGMetric.Metric.LengthSpace
-import LatticeProb.Bonanno.LQGMetric.Metric.Internal
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.LSCMetricIsLengthSpace
-import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.LSCMetricInternal
+import LatticeProb.LQG.Metric.Metric.LengthSpace
+import LatticeProb.LQG.Metric.Metric.Internal
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricIsLengthSpace
+import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInternal
 
 /-!
 # Length spaces and internal metrics of continuous metrics as extended metrics

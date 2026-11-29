@@ -2,7 +2,7 @@
    source module MatedCRTHarmonic.GMSMain.EpsBRateCellFamily at commit fdb5cad. The proof is copied; in the
    statement the exponent `βᵢ` of the itinerary estimate is a parameter instead of an existential witness. -/
 import LatticeProb.LQG.Lemma38ExplicitScale
-import LatticeProb.Bonanno.MatedCRTHarmonic.GMSMain.EpsBRateCellFamily
+import LatticeProb.LQG.MatedCRT.GMSMain.EpsBRateCellFamily
 
 /-!
 # The itinerary estimate of Lemma 3.11 with an explicit exponent

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.ConstructedSelectorMassComparison
-import LatticeProb.Bonanno.BouRabeeGwynne.FiniteCellCouplingError
+import LatticeProb.Prob.BrownianBalls.FiniteCellCouplingError
 
 /-! # Coupling on constructed selector refinements -/
 

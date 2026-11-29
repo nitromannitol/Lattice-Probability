@@ -1,5 +1,5 @@
-import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkSRWLaw
-import LatticeProb.Bonanno.MatedCRTHarmonic.HarmonicInfinity.Chain
+import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
+import LatticeProb.LQG.MatedCRT.HarmonicInfinity.Chain
 
 /-!
 # The simple random walk of a cell configuration as a nearest-neighbour Markov chain

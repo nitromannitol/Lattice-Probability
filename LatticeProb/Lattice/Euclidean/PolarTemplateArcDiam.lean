@@ -1,4 +1,4 @@
-import LatticeProb.Bonanno.MatedCRTHarmonic.Core.CellInterfaces
+import LatticeProb.LQG.MatedCRT.Core.CellInterfaces
 
 /-!
 # Arcs of the polar crossing template have diameter bounded below

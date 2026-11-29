@@ -1,6 +1,6 @@
-import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedHeatEstimates
-import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_2
-import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgBridge
+import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedHeatEstimates
+import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
+import LatticeProb.LQG.Metric.Field.CircleAvgBridge
 import LatticeProb.Analysis.GaussianRadialAverage
 import LatticeProb.Prob.WeightedAverageSecondMoment
 import LatticeProb.LQG.Estimates.HeatCircleAverageGaussian
