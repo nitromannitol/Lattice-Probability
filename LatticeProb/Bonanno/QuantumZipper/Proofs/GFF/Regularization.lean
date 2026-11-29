@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.Regularization at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.Regularization at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.SmoothingConvergence
@@ -131,7 +131,7 @@ theorem ae_tendsto_smooth_single {X : Ω → Measure ℂ → ℝ} {P : Measure �
     refine (tsub_pos_of_lt ?_).ne'
     rw [← ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff one_pos).2 (by norm_num)
-  have hae := ae_lt_top' (AEMeasurable.ennreal_tsum fun k => (hfm k).aemeasurable) hsum
+  have hae := ae_lt_top' (AEMeasurable.tsum fun k => (hfm k).aemeasurable) hsum
   filter_upwards [hae] with ω hω
   have h1 : Tendsto (fun k => f k ω) atTop (𝓝 0) := by
     rw [← Nat.cofinite_eq_atTop]

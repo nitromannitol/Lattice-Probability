@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AllOffsets at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.LQG.AllOffsets at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Opens of namespaces with no copied declaration are removed (BdryVague, GaussTK). -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsetsModulus
@@ -211,6 +211,7 @@ def supG (γ : ℝ) (X : Ω → FieldSample) (R : ℝ) (g : ℝ → ℝ) (k : �
 theorem dpt_double (n i : ℕ) : dpt n i = dpt (n + 1) (2 * i) := by
   unfold dpt; push_cast; rw [pow_succ]; field_simp
 
+omit [MeasurableSpace Ω] in
 theorem level_mono (γ : ℝ) (X : Ω → FieldSample) (R : ℝ) (g : ℝ → ℝ) (k : ℕ) (ω : Ω) :
     Monotone (fun n : ℕ => ⨆ i : Fin (2 ^ n + 1),
       ENNReal.ofReal |bA γ X R g (dpt n i * radius k) ω - Lf γ X R g ω|) := by

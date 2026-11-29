@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGDimension.LFPP.BlockConstructionAux6 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed, unused section instances are omitted and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux5
 
 /-!
@@ -111,6 +111,7 @@ theorem mem_qC {k : ℕ} (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.gram_rel (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q')
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} (hp : p ∈ P.S k) :
@@ -119,6 +120,7 @@ theorem Good.gram_rel (hP : P.Good) (k : ℕ) {β : Tri → E}
   gram_eq_add4 (P.Qs (k + 1)) β hβ _ _ _ _ _ (mem_qT a hi hp) (XS_subset k (mem_qX a hi hp))
     (mem_qY1 a hi hp) (mem_qC a hi hp) (mem_qY2 a hi hp) fun q' _ => hP.kap_rel k a hi p q'
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.field_rel (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q') (x : E)
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} (hp : p ∈ P.S k) :
@@ -259,6 +261,7 @@ theorem Good.Cφ_loc (hP : P.Good) (k : ℕ) (a : Fin (P.K + 1)) (i : ℕ) (p : 
 
 /-! ## Orthogonality -/
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.orth_X (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q')
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} (hp : p ∈ P.S k) :
@@ -284,6 +287,7 @@ theorem Good.orth_X (hP : P.Good) (k : ℕ) {β : Tri → E}
     obtain ⟨h1, h2, h3⟩ := hP.Qs_band k q'' hq''
     exact hP.rr_mul_le_top a hi (by linarith [hP.eps_pos k]) h3
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.orth_BC (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q')
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) {p : ℂ} (hp : p ∈ P.S k) :
@@ -331,15 +335,14 @@ theorem Good.integral_Bφ (hP : P.Good) (k : ℕ) {β : Tri → E}
       have he := (hP.eps_pos k).ne'
       have hρ := hP.ρ_pos.ne'
       have hr' := hr.ne'
-      first
-        | (field_simp; ring)
-        | field_simp
+      field_simp
     · exact (div_pos hP.top_pos (mul_pos hr hP.ρ_pos)).ne'
     · exact (div_pos (mul_pos hr (hP.eps_pos k)) (hP.eps_pos _)).ne'
   rw [hnorm, Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 4)]
   congr 1
   ring
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem Good.gram_tau (hP : P.Good) (k : ℕ) {β : Tri → E}
     (hβ : ∀ q ∈ P.Qs (k + 1), ∀ q' ∈ P.Qs (k + 1), ⟪β q, β q'⟫ = kap q q')
     (a : Fin (P.K + 1)) {i : ℕ} (hi : i < P.M) :
@@ -359,11 +362,11 @@ theorem Good.integral_Cφ (hP : P.Good) (k : ℕ) {β : Tri → E}
 
 /-! ## Integrability of the terms -/
 
-theorem Good.integrable_Aφ (hP : P.Good) (k : ℕ) (β : Tri → E) (a : Fin (P.K + 1)) (i : ℕ)
+theorem Good.integrable_Aφ (_hP : P.Good) (k : ℕ) (β : Tri → E) (a : Fin (P.K + 1)) (i : ℕ)
     (p : ℂ) : Integrable (fun x => P.Aφ k a i p (Yf β x)) (stdGaussian E) := by
   refine integrable_of_le_exp (((measurable_Aφ k a i p).comp (measurable_Yf β)).aestronglyMeasurable)
     1 P.ξ (β (P.qX a i p)) fun x => ?_
-  simp only [Function.comp, Aφ, one_mul]
+  simp only [Aφ, one_mul]
   rw [abs_mul, abs_of_pos (Real.exp_pos _)]
   refine mul_le_of_le_one_left (Real.exp_pos _).le ?_
   split_ifs <;> norm_num

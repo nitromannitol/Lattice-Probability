@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea6 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea6 at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaLogSing
@@ -74,6 +74,7 @@ theorem measurable_massU (γ : ℝ) (S : Set ℂ) (δ : ℝ) (k : ℕ) {U : ℕ 
 
 variable [IsProbabilityMeasure P] {S : Set ℂ} {δ K : ℝ} {U : ℕ → ℂ → Ω → ℝ}
 
+omit [IsProbabilityMeasure P] in
 /-- One-point first moment of the rescaled density (QZ `integral_wDensC_inner_le`). -/
 theorem integral_wDensU_le (γ : ℝ) (hδ : 0 < δ) {k : ℕ} (h : LevelHyp P S δ K U k) {w : ℂ}
     (hw : w ∈ S) :
@@ -132,6 +133,7 @@ theorem integrable_massU_toReal (γ : ℝ) (hδ : 0 < δ) (hSf : volume S < ∞)
       (lintegral_massU_le γ hδ h))
 
 omit [IsProbabilityMeasure P] in
+omit [MeasurableSpace Ω] in
 /-- For a sample with finite mass, `W_k` is the Bochner integral of the density
 (QZ `integrableOn_wDensC_of_lt_top`). -/
 theorem integrableOn_wDensU_of_lt_top (γ : ℝ) (hδ : 0 < δ) (k : ℕ) {ω : Ω}

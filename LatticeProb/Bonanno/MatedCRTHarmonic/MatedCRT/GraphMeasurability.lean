@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.GraphMeasurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.MatedCRT.GraphMeasurability at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianLaw
 import LatticeProb.Bonanno.MatedCRTHarmonic.Frozen.MatedCRTIsEdge
 
@@ -118,13 +118,13 @@ private theorem measurableSet_isEdge (ε : ℝ) (e : ℤ × ℤ × Bool) :
   cases side
   · by_cases hxy : x < y
     · by_cases hsucc : y = x + 1
-      · simp [IsEdge, hxy, hsucc]
+      · simp [IsEdge, hsucc]
       · simpa [IsEdge, hxy, hsucc] using
           (by simpa [lrCoord] using measurable_sideCond_coordinate ε 0 x y)
     · simp [IsEdge, hxy]
   · by_cases hxy : x < y
     · by_cases hsucc : y = x + 1
-      · simp [IsEdge, hxy, hsucc]
+      · simp [IsEdge, hsucc]
       · simpa [IsEdge, hxy, hsucc] using
           (by simpa [lrCoord] using measurable_sideCond_coordinate ε 1 x y)
     · simp [IsEdge, hxy]

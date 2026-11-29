@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AllOffsetsBasic at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.AllOffsetsBasic at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSample
@@ -136,6 +136,7 @@ theorem measurable_zV (hX : IsFreeGFFModConstH X P) (R r : ℝ) :
   exact Measurable.comp (g := fun q : FieldSample × ℝ => evalReg q.1 (foldedCircle (q.2 : ℂ) r))
     (f := fun p : ℝ × Ω => (zField X R p.2, p.1)) (measurable_evalReg_fc_real r) h1
 
+omit [MeasurableSpace Ω] in
 /-- On a regular sample, `Z_r(t) = X_r(t) − X(fc(0,R))` at every circle. -/
 theorem zV_eq_of_regular {R : ℝ} {ω : Ω} {F : ℂ × ℝ → ℝ} (hF : IsRegularWith (X ω) F)
     (t : ℝ) {r : ℝ} (hr : 0 < r) :
@@ -145,6 +146,7 @@ theorem zV_eq_of_regular {R : ℝ} {ω : Ω} {F : ℂ × ℝ → ℝ} (hF : IsRe
   rw [hZ.evalReg_fc_of_mem (ofReal_mem_Hbar t) hr]
   ring
 
+omit [MeasurableSpace Ω] in
 theorem regular_zField {R : ℝ} {ω : Ω} {F : ℂ × ℝ → ℝ} (hF : IsRegularWith (X ω) F) :
     IsRegularWith (zField X R ω) (fun q => F q + -X ω (foldedCircle 0 R)) :=
   hF.addConst' _
@@ -169,6 +171,7 @@ theorem fcPairCov_incr_self_gen {t ρ r : ℝ} (hρ : 0 < ρ) (hρr : ρ ≤ r) 
 
 /-! ## A4. Densities, integrals and joint integrability -/
 
+omit [MeasurableSpace Ω] in
 theorem bdryDens_zField (γ R r t : ℝ) (ω : Ω) :
     bdryDens γ (zField X R ω) r t = r ^ (γ ^ 2 / 4) * exp (γ / 2 * zV X R r t ω) := rfl
 

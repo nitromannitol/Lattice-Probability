@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeRestriction at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.LQG.WedgeRestriction at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeToolkit
 
 /-!
@@ -109,6 +109,7 @@ section PreBrownian
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {W : ℝ≥0 → Ω → ℝ}
 
+omit [IsProbabilityMeasure P] in
 theorem memLp_preBrownian (hW : IsPreBrownianReal W P) (s : ℝ≥0) : MemLp (W s) 2 P :=
   (hW.isGaussianProcess.hasGaussianLaw_eval s).memLp_two
 
@@ -378,6 +379,7 @@ theorem map_gaussFam_eq₂ {X : Ω → FieldSample} {X' : Ω' → FieldSample}
   rw [e] at h2
   exact h1.unique h2
 
+omit [IsProbabilityMeasure P] [IsProbabilityMeasure P'] in
 /-- Two pre-Brownian motions with measurable paths have the same path law. -/
 theorem map_path_eq {W : ℝ≥0 → Ω → ℝ} {W' : ℝ≥0 → Ω' → ℝ} (hW : IsPreBrownianReal W P)
     (hW' : IsPreBrownianReal W' P') (hm : Measurable fun ω s => W s ω)

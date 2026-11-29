@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipSum at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Coupling
 
@@ -73,6 +73,7 @@ def vertexAvg (κ u t : ℝ) : Option W → ℝ
   | none => Real.exp (-2 * κ * u ^ 2)
   | some p => WiredConductances.flipBound (4 * κ * t) (4 * κ * Γ.toWired.green p p)
 
+omit [Fintype W] in
 theorem vertexTerm_nonneg (κ u : ℝ) (s : Soup (Excursion W)) (L : W → ℝ)
     (φ : EuclideanSpace ℝ W) (o : Option W) : 0 ≤ vertexTerm κ u s L φ o := by
   cases o with
@@ -83,6 +84,7 @@ theorem vertexTerm_nonneg (κ u : ℝ) (s : Soup (Excursion W)) (L : W → ℝ)
     · exact le_rfl
     · exact (Real.exp_pos _).le
 
+omit [Fintype W] in
 theorem vertexTerm_le_one {κ u : ℝ} (hκ : 0 ≤ κ) (s : Soup (Excursion W)) (L : W → ℝ)
     (hL : ∀ p, 0 ≤ L p) (φ : EuclideanSpace ℝ W) (o : Option W) : vertexTerm κ u s L φ o ≤ 1 := by
   cases o with
@@ -95,6 +97,7 @@ theorem vertexTerm_le_one {κ u : ℝ} (hκ : 0 ≤ κ) (s : Soup (Excursion W))
     · exact Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg (φ p), hL p])
 
 open Classical in
+omit [Fintype W] in
 theorem disSum_le_vertexTerms {u : ℝ} (hu : 0 ≤ u) (s : Soup (Excursion W)) (L : W → ℝ)
     (φ : EuclideanSpace ℝ W) :
     Γ.disSum u s (WiredConductances.aMap (WithLp.toLp 2 L) φ) ≤

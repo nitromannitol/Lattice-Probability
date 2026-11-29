@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Avoid at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Avoid at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2VisitGen
 
@@ -57,10 +57,12 @@ theorem exists_avoidHarmonic (hK : G.precision.PosDef) (A : Set V) [DecidablePre
  
 def avoidMult (A : Set V) [DecidablePred (· ∈ A)] (v : V) : ℂ := if v ∈ A then 0 else 1
 
+omit [Fintype V] [DecidableEq V] in
 theorem avoidMult_norm_le (A : Set V) [DecidablePred (· ∈ A)] (v : V) :
     ‖avoidMult A v‖ ≤ 1 := by
   unfold avoidMult; split_ifs <;> simp
 
+omit [Fintype V] [DecidableEq V] in
 theorem visitProduct_avoidMult (A : Set V) [DecidablePred (· ∈ A)] (γ : Excursion V) :
     visitProduct (avoidMult A) γ = if ∀ j, γ.2 j ∉ A then 1 else 0 := by
   unfold visitProduct avoidMult
@@ -143,6 +145,7 @@ theorem sum_boundary_single (hK : G.precision.PosDef) (x : V) :
     G.sum_boundary_mul_green hK x, mul_one]
   rfl
 
+omit [Fintype V] in
 theorem soupVisitCount_eq_zero_iff (s : Soup (Excursion V)) (x : V) :
     soupVisitCount s x = 0 ↔ ∀ i, (s.2 i) ∉ {γ : Excursion V | ∃ j, γ.2 j ∈ ({x} : Set V)} := by
   unfold soupVisitCount Excursion.visitCount

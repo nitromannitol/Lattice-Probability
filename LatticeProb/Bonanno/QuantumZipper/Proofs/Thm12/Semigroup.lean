@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm12.Semigroup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Thm12.Semigroup at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.CharFun
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.Generator
 
@@ -55,7 +55,7 @@ theorem abs_pushR (hinj : InjOn f H) (a : ℂ → ℝ) (w : ℂ) :
   · rw [pushR_of_not_mem _ hw, pushR_of_not_mem _ hw, abs_zero]
 
 theorem hasFDerivWithinAt_H (hf : DifferentiableOn ℂ f H) :
-    ∀ z ∈ H, HasFDerivWithinAt f (fderiv ℝ f z) H z := fun z hz =>
+    ∀ z ∈ H, HasFDerivWithinAt f (fderiv ℝ f z) H z := fun _z hz =>
   (hf.differentiableAt (isOpen_H.mem_nhds hz)).real_of_complex.hasFDerivAt.hasFDerivWithinAt
 
 theorem measurable_pushR (hf : DifferentiableOn ℂ f H) (hinj : InjOn f H) {a : ℂ → ℝ}

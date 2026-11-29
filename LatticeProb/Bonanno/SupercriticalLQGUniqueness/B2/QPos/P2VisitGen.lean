@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2VisitGen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2VisitGen at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2LocalTime
 
@@ -59,6 +59,7 @@ theorem sum_boundary_mul_green (hK : G.precision.PosDef) (x : V) :
  
 def oneVertexMult (x : V) (r : ℝ) (v : V) : ℂ := if v = x then (r : ℂ) else 1
 
+omit [Fintype V] in
 theorem oneVertexMult_norm_le (x : V) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (v : V) :
     ‖oneVertexMult x r v‖ ≤ 1 := by
   unfold oneVertexMult

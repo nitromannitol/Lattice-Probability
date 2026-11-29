@@ -1,7 +1,7 @@
 /- Adapted from Parking-Sharpness (https://github.com/nitromannitol/Parking-Sharpness),
    source module Parking.Support.Coupling at commit 66d817d. The module paths and the namespace `Parking`
    are renamed (to `LatticeProb.ParticleDrivenAgree`), and proofs are adapted to the Lean and Mathlib
-   versions of this repository where needed. -/
+   versions of this repository where needed; unused simp arguments are removed. -/
 import LatticeProb.ParticleDrivenAgree.Parallel
 
 /-!
@@ -173,8 +173,7 @@ label indices at each site. -/
 theorem candidates_mono {η η' : Site d → ℤ} (h : ∀ x, η x ≤ η' x) (y : Site d) (r : ℕ) :
     candidates η y r ⊆ candidates η' y r := by
   intro p hp
-  simp only [candidates, Finset.mem_biUnion, Finset.mem_map, Finset.mem_range,
-    Function.Embedding.coeFn_mk] at hp ⊢
+  simp only [candidates, Finset.mem_biUnion, Finset.mem_map, Finset.mem_range] at hp ⊢
   obtain ⟨x, hx, i, hi, rfl⟩ := hp
   exact ⟨x, hx, i, lt_of_lt_of_le hi (Int.toNat_le_toNat (h x)), rfl⟩
 

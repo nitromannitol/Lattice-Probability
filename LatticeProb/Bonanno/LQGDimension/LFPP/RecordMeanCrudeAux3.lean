@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.RecordMeanCrudeAux3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGDimension.LFPP.RecordMeanCrudeAux3 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.RecordMeanCrudeAux2
 
 /-!
@@ -399,7 +399,7 @@ lemma large_geom {M : ℕ} (hM : 16 ≤ M) {δ : ℝ} (hδ : δ ∈ Ioo (0 : ℝ
       _ ≤ _ := norm_add_le _ _
   refine ⟨by linarith, hq.trans h3, by linarith, by linarith, by linarith, by linarith⟩
 
-lemma cfgComb_large {x y x' y' : ℂ} (hxy : x ≠ y) (hxy' : x' ≠ y') :
+lemma cfgComb_large {x y x' y' : ℂ} (hxy : x ≠ y) (_hxy' : x' ≠ y') :
     cfgComb ([x, y], [x', y']) = (List.range 2).map (cfgG x y (vx [x', y']) (‖y' - x'‖)) := by
   rw [cfgComb_eq hxy [x', y']]
   have : plen (vx [x', y']) ([x', y'].length - 1) = ‖y' - x'‖ := by

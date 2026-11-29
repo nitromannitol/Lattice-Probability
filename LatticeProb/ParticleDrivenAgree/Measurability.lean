@@ -1,7 +1,7 @@
 /- Adapted from Parking-Sharpness (https://github.com/nitromannitol/Parking-Sharpness),
    source module Parking.Support.Measurability at commit 66d817d. The module paths and the namespace `Parking`
    are renamed (to `LatticeProb.ParticleDrivenAgree`), and proofs are adapted to the Lean and Mathlib
-   versions of this repository where needed. -/
+   versions of this repository where needed; unused simp arguments are removed. -/
 import LatticeProb.ParticleDrivenAgree.Transport
 import LatticeProb.Invariance
 import LatticeProb.Prob.CountableMeasurable
@@ -69,7 +69,7 @@ theorem candidates_eq_candidatesOf (η : Site d → ℤ) (z : Site d) (r : ℕ) 
     candidates η z r = candidatesOf z r (fun x => η (x : Site d)) := by
   ext p
   simp only [candidates, candidatesOf, Finset.mem_biUnion, Finset.mem_map, Finset.mem_range,
-    Function.Embedding.coeFn_mk, true_and, Finset.univ_eq_attach, Finset.mem_attach,
+    true_and, Finset.univ_eq_attach, Finset.mem_attach,
     Subtype.exists]
   constructor
   · rintro ⟨x, hx, i, hi, rfl⟩

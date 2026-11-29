@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.HalfDiscTV at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.K3.HalfDiscTV at commit 31e7483; only the module paths of local imports are changed; unused simp arguments are removed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.Polar
 
@@ -41,7 +41,7 @@ theorem laplacian_conj_eq {φ : ℂ → ℝ} (hφ : ContDiff ℝ 2 φ) (heven : 
   simp only
   rw [L.iteratedFDeriv_comp_right hφ z (by norm_num)]
   simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply, iteratedFDeriv_two_apply]
-  simp [hL, Complex.conjCLE_apply]
+  simp [hL]
 
 theorem norm_fderiv_conj_eq {φ : ℂ → ℝ} (heven : ∀ x, φ (conj x) = φ x) (z : ℂ) :
     ‖fderiv ℝ φ (conj z)‖ = ‖fderiv ℝ φ z‖ := by

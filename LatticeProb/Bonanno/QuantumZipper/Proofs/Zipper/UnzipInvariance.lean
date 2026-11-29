@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.UnzipInvariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.Zipper.UnzipInvariance at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.QuantumZipper.Statements.Thm15
 import LatticeProb.Bonanno.QuantumZipper.Statements.Thm12
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.CharFun
@@ -222,7 +222,7 @@ theorem continuousOn_h0rev_revMap (κ : ℝ) {W : ℝ → ℝ} (hW : Continuous 
 theorem continuousOn_log_deriv_revMap {W : ℝ → ℝ} (hW : Continuous W) {T : ℝ} (hT : 0 ≤ T) :
     ContinuousOn (fun z => Real.log ‖deriv (revMap W T) z‖) H :=
   ContinuousOn.log (((differentiableOn_revMap W hW hT).deriv isOpen_H).continuousOn.norm)
-    fun z hz => norm_ne_zero_iff.2 (deriv_revMap_ne_zero W hW hT hz)
+    fun _z hz => norm_ne_zero_iff.2 (deriv_revMap_ne_zero W hW hT hz)
 
 /-- `∫ 𝔥_T = ∫ 𝔥₀ ∘ f_T + Q ∫ log |f_T'|` against a test density. -/
 theorem integral_hTrev_split (κ : ℝ) {W : ℝ → ℝ} (hW : Continuous W) {T : ℝ} (hT : 0 ≤ T)
@@ -565,9 +565,7 @@ theorem unzip_invariance (h12 : theorem1_2) (κ : ℝ) (hκ : 0 < κ) {Ω : Type
       fun_prop
     have := hind₁.comp hΦ measurable_id
     convert this using 1
-    all_goals first
-      | rfl
-      | (funext ω s; simp [pathOf])
+    all_goals rfl
   set g := pathC t (revBM B₁ t.toNNReal) hB'c with hg_def
   have hgm : Measurable g := measurable_pathC t hB'm hB'c
   have hig : IndepFun g X P := indepFun_pathC t hind' hB'c

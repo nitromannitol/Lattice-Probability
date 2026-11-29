@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4ScaleVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4ScaleVariance at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4HarmonicCov
 
  
@@ -38,7 +38,7 @@ def inReg (n : ℕ) (z : ℤ × ℤ) (k : ℕ) (c : DGFFSite n) : Prop :=
 def GoodScale (n : ℕ) (z : ℤ × ℤ) (k : ℕ) : Prop :=
   k + 4 ≤ n ∧ sqBox z (2 ^ (n - k)) ⊆ interiorSites n
 
-theorem mem_scaleSites_of_inReg {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k)
+theorem mem_scaleSites_of_inReg {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (_hk : GoodScale n z k)
     {c : DGFFSite n} (hc : inReg n z k c) : c ∈ scaleSites n z k := by
   unfold scaleSites boxSites siteFilter
   rw [Finset.mem_filter]

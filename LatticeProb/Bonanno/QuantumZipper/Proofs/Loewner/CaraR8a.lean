@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.CaraR8a at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.CaraR8a at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR3Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraRZ
 import LatticeProb.Bonanno.QuantumZipper.Blueprint.ComplexAnalysis
@@ -61,7 +61,7 @@ theorem revMapBdry_eq_of_extension_R8 {W : ℝ → ℝ} {T : ℝ} {F : ℂ → �
 /-- **R8 (assembly).** The boundary structure of the extension `F` (nodes R3–R7) yields
 `Blueprint.IsCaratheodoryRevExt W T F`. -/
 theorem isCaratheodoryRevExt_of_structure {W : ℝ → ℝ} (hW : Continuous W) {T : ℝ} (hT : 0 < T)
-    {γ : ℝ → ℂ} (hγc : ContinuousOn γ (Icc 0 1)) (hγi : InjOn γ (Icc 0 1))
+    {γ : ℝ → ℂ} (_hγc : ContinuousOn γ (Icc 0 1)) (_hγi : InjOn γ (Icc 0 1))
     (hγH : ∀ u ∈ Ioc (0 : ℝ) 1, γ u ∈ H) (hK : revHull W T = γ '' Ioc 0 1) {F : ℂ → ℂ}
     (hF : RevExt W T γ F) (hγ0 : γ 0 = 0) {a b : ℝ} (ha0 : a < 0) (hb0 : 0 < b)
     (ha : F a = 0) (hb : F b = 0)

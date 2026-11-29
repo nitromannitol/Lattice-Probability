@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeToolkit at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.LQG.WedgeToolkit at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSample
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.GaussianToolkit
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.Regularization
@@ -733,6 +733,7 @@ section RegFixed
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample} {G : Ω → ℂ × ℝ → ℝ}
 
+omit [IsProbabilityMeasure P] in
 theorem IsRegVersion.continuousOn_slice (hG : IsRegVersion X P G) (ω : Ω) {r : ℝ}
     (hr : 0 < r) : ContinuousOn (fun u => G ω (u, r)) Hbar :=
   (hG.cont ω).comp (continuous_id.prodMk continuous_const).continuousOn fun _ hu => ⟨hu, hr⟩
@@ -777,6 +778,7 @@ theorem sq_c_radius (c : ℝ) (n : ℕ) : (c * radius n) ^ 2 = c ^ 2 * (4⁻¹ :
   rw [mul_pow, ← pow_mul, mul_comm n 2, pow_mul]
   norm_num
 
+omit [IsProbabilityMeasure P] in
 /-- Almost sure convergence `X ν_{c 2^{-k}} → X ν` for a good measure at positive height. -/
 theorem ae_tendsto_smooth_c (hX : IsFreeGFFModConstH X P) {M : ℝ≥0} {R δ : ℝ} (hδ : 0 < δ)
     {ν : Measure ℂ} (hν : SmoothConv.IsGoodSC M R ν) (him : ∀ᵐ w ∂ν, δ < w.im) {c : ℝ}
@@ -885,6 +887,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
   {α : Type*} [MeasurableSpace α] {ν : Measure α} [IsFiniteMeasure ν] {Z : α → Ω → ℝ}
   {b : α → ℝ}
 
+omit [IsFiniteMeasure ν] in
 theorem integrable_sq_prod' (hZ : Measurable (Function.uncurry Z))
     (hmom : ∀ᵐ z ∂ν, Integrable (fun ω => Z z ω ^ 2) P)
     (hB : ∀ᵐ z ∂ν, ∫ ω, Z z ω ^ 2 ∂P ≤ b z) (hb : Integrable b ν) :
@@ -1222,27 +1225,33 @@ section GaussLaw
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample}
 
+omit [IsProbabilityMeasure P] in
 theorem isGaussianProcess_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) :
     IsGaussianProcess (gaussFam X p) P :=
   hX.gaussian.comp_right p
 
+omit [IsProbabilityMeasure P] in
 theorem measurable_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) (i : I) :
     Measurable (gaussFam X p i) :=
   (hX.measurable_coord _).sub (hX.measurable_coord _)
 
+omit [IsProbabilityMeasure P] in
 theorem memLp_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) (i : I) :
     MemLp (gaussFam X p i) 2 P :=
   ((isGaussianProcess_gaussFam hX p).hasGaussianLaw_eval i).memLp_two
 
+omit [IsProbabilityMeasure P] in
 theorem integral_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) (i : I) :
     ∫ ω, gaussFam X p i ω ∂P = 0 :=
   hX.centered _ _ (p i).2.1 (p i).2.2.1 (p i).2.2.2
 
+omit [IsProbabilityMeasure P] in
 theorem cov_gaussFam (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) (i j : I) :
     cov[gaussFam X p i, gaussFam X p j; P] = kernelCov2 neumannH (p i).1 (p j).1 :=
   hX.covariance_eq (p i).1 (p j).1 (p i).2.1 (p i).2.2.1 (p i).2.2.2 (p j).2.1 (p j).2.2.1
     (p j).2.2.2
 
+omit [IsProbabilityMeasure P] in
 theorem measurable_gaussFam_pi (hX : IsFreeGFFModConstH X P) {I : Type*} (p : I → BPair) :
     Measurable (fun ω i => gaussFam X p i ω) :=
   measurable_pi_iff.2 fun i => measurable_gaussFam hX p i
@@ -1556,6 +1565,7 @@ section Lateral
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample} {G : Ω → ℂ × ℝ → ℝ}
 
+omit [IsProbabilityMeasure P] in
 theorem ae_add_X (hX : IsFreeGFFModConstH X P) {μ ν : Measure ℂ} (hμ : IsAdmissibleH μ)
     (hν : IsAdmissibleH ν) : ∀ᵐ ω ∂P, X ω (μ + ν) = X ω μ + X ω ν := by
   filter_upwards [hX.linear μ ν hμ hν 1 1] with ω h
@@ -1569,6 +1579,7 @@ theorem ae_lateral_X (hX : IsFreeGFFModConstH X P) (hG : IsRegVersion X P G) {μ
   filter_upwards [hG.ae_good, hE, ae_integral_radial hX hG hμ] with ω hg h1 h2
   rw [hg.lateralPart_eq (noAtoms_of_isAdmissibleH hμ 0), h1, h2.2]
 
+omit [IsProbabilityMeasure P] in
 theorem ae_evalReg_fc (hG : IsRegVersion X P G) (d : ℂ) {s : ℝ} (hs : 0 < s) :
     ∀ᵐ ω ∂P, evalReg (X ω) (foldedCircle d s) = X ω (foldedCircle d s) := by
   filter_upwards [hG.reg, hG.raw (foldH d) (foldH_mem_Hbar' d) s hs] with ω h1 h2
@@ -1607,6 +1618,7 @@ theorem ae_lateral_rescale (hX : IsFreeGFFModConstH X P) (hG : IsRegVersion X P 
     hmap, h2.2]
   ring
 
+omit [IsProbabilityMeasure P] in
 theorem ae_evalReg_rescale_fc (hG : IsRegVersion X P G) (Q : ℝ) {b : ℝ} (hb : 0 < b) (d : ℂ)
     {s : ℝ} (hs : 0 < s) :
     ∀ᵐ ω ∂P, evalReg (rescale (X ω) Q b) (foldedCircle d s) =
@@ -1664,6 +1676,7 @@ theorem ae_lateral_reflect (hX : IsFreeGFFModConstH X P) (hG : IsRegVersion X P 
     congr 1; funext z; rw [norm_neg, Complex.norm_conj, map_zero, neg_zero]
   rw [hmap, h2.2]
 
+omit [IsProbabilityMeasure P] in
 theorem ae_evalReg_reflect_fc (hG : IsRegVersion X P G) (d : ℂ) {s : ℝ} (hs : 0 < s) :
     ∀ᵐ ω ∂P, evalReg (RegClosure.reflectH (X ω)) (foldedCircle d s) =
       X ω ((foldedCircle d s).map fun u => -conj u) := by
@@ -1740,7 +1753,7 @@ theorem fieldLawFull_eq_map_latCoords {Ω : Type*} [MeasurableSpace Ω] {P : Mea
 
 /-- The Gaussian pairs representing the lateral coordinates, after a measure transform `T`. -/
 def latPair (T : Measure ℂ → Measure ℂ) (hTA : ∀ μ, IsAdmissibleH μ → IsAdmissibleH (T μ))
-    (hTU : ∀ μ, T μ Set.univ = μ Set.univ) : LatIdx → BPair
+    (_hTU : ∀ μ, T μ Set.univ = μ Set.univ) : LatIdx → BPair
   | .inl n => ⟨(T (fcN n), radSmear (T (fcN n))), hTA _ (fcN_admissible n),
       isAdmissibleH_radSmear (hTA _ (fcN_admissible n)), (radSmear_univ _).symm⟩
   | .inr ρ =>
@@ -1761,6 +1774,7 @@ section Assembly
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample}
 
+omit [IsProbabilityMeasure P] in
 /-- If every lateral coordinate at circles and densities is a.s. `X(Tμ) − X(rad(Tμ))`, the
 lateral coordinates are a.s. the Gaussian family `latPair T`. -/
 theorem latCoords_ae_eq (hX : IsFreeGFFModConstH X P) {Y : Ω → FieldSample}
@@ -1845,7 +1859,7 @@ theorem kernelCov2_latPairRef (i j : LatIdx) :
 theorem continuous_phi {a : ℝ} (ha : 0 < a) :
     Continuous fun x : ℂ => -2 * Real.log (max a ‖x‖) :=
   continuous_const.mul ((continuous_const.max continuous_norm).log
-    fun x => (ha.trans_le (le_max_left _ _)).ne')
+    fun _x => (ha.trans_le (le_max_left _ _)).ne')
 
 theorem integral_phi_radSmear {μ : Measure ℂ} (hμ : IsAdmissibleH μ) {a : ℝ} (ha : 0 < a) :
     ∫ x, -2 * Real.log (max a ‖x‖) ∂(radSmear μ) = ∫ x, -2 * Real.log (max a ‖x‖) ∂μ := by
@@ -1892,17 +1906,21 @@ section Main
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X : Ω → FieldSample}
 
+omit [IsProbabilityMeasure P] in
 theorem measurable_X_pi (hX : IsFreeGFFModConstH X P) : Measurable X :=
   measurable_pi_iff.2 hX.measurable_coord
 
+omit [IsProbabilityMeasure P] in
 theorem hY_X (hX : IsFreeGFFModConstH X P) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => X ω μ :=
   fun μ _ => hX.measurable_coord μ
 
+omit [IsProbabilityMeasure P] in
 theorem hY_rescale (hX : IsFreeGFFModConstH X P) (Q b : ℝ) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => rescale (X ω) Q b μ :=
   fun μ _ => (measurable_coordChange_apply (fun z => (b : ℂ) * z) Q μ).comp (measurable_X_pi hX)
 
+omit [IsProbabilityMeasure P] in
 theorem hY_reflect (hX : IsFreeGFFModConstH X P) :
     ∀ μ : Measure ℂ, IsFiniteMeasure μ → Measurable fun ω => RegClosure.reflectH (X ω) μ :=
   fun μ _ => (measurable_evalReg (μ.map fun z => -conj z)).comp (measurable_X_pi hX)

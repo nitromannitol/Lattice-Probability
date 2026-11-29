@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Coupling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Coupling at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused section instances are omitted and redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Connect
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipVertex
@@ -41,6 +41,7 @@ variable {W : Type*} [Fintype W] [DecidableEq W] (G : WiredConductances W)
 def aMap (x φ : EuclideanSpace ℝ W) : EuclideanSpace ℝ W :=
   WithLp.toLp 2 fun v => Real.sqrt (2 * x v + φ v ^ 2)
 
+omit [Fintype W] [DecidableEq W] in
 theorem continuous_aMap : Continuous fun q : EuclideanSpace ℝ W × EuclideanSpace ℝ W =>
     aMap q.1 q.2 := by
   unfold aMap
@@ -49,13 +50,15 @@ theorem continuous_aMap : Continuous fun q : EuclideanSpace ℝ W × EuclideanSp
     ((PiLp.continuous_apply 2 _ v).comp continuous_fst)).add
       (((PiLp.continuous_apply 2 _ v).comp continuous_snd).pow 2))
 
+omit [Fintype W] [DecidableEq W] in
 theorem aMap_nonneg (x φ : EuclideanSpace ℝ W) (v : W) : 0 ≤ aMap x φ v := by
-  unfold aMap; simp only [WithLp.ofLp_toLp]; exact Real.sqrt_nonneg _
+  unfold aMap; simp only; exact Real.sqrt_nonneg _
 
+omit [Fintype W] [DecidableEq W] in
 theorem aMap_sq_ge (x φ : EuclideanSpace ℝ W) (v : W) :
     2 * x v + φ v ^ 2 ≤ (aMap x φ v) ^ 2 := by
   unfold aMap
-  simp only [WithLp.ofLp_toLp]
+  simp only
   rcases le_or_gt 0 (2 * x v + φ v ^ 2) with h | h
   · rw [Real.sq_sqrt h]
   · nlinarith [sq_nonneg (Real.sqrt (2 * x v + φ v ^ 2))]
@@ -109,6 +112,7 @@ namespace EdgeGraph
 
 variable {W E : Type*} [Fintype W] [DecidableEq W] [Fintype E] (Γ : EdgeGraph W E)
 
+omit [DecidableEq W] in
 theorem measurableSet_circEvent (Pc : Set (Finset W)) : MeasurableSet (circEvent Pc) := by
   have : circEvent Pc = ⋃ c ∈ Pc, ⋂ x ∈ c, {z : EuclideanSpace ℝ W | 0 ≤ z x} := by
     ext z; simp [circEvent]
@@ -123,11 +127,13 @@ def disSum (u : ℝ) (s : Soup (Excursion W)) (a : EuclideanSpace ℝ W) : ℝ :
   ∑ e, (if VisOrB s (Γ.tail e) ∧ VisOrB s (Γ.head e) then Γ.disBound u a e else 0)
 
 open Classical in
+omit [Fintype W] in
 theorem disSum_nonneg (u : ℝ) (s : Soup (Excursion W)) (a : EuclideanSpace ℝ W) :
     0 ≤ Γ.disSum u s a :=
   Finset.sum_nonneg fun e _ => by split_ifs; exact Γ.disBound_nonneg u a e; exact le_rfl
 
 open Classical in
+omit [Fintype W] in
 theorem disSum_le_card (u : ℝ) (hu : 0 ≤ u) (s : Soup (Excursion W)) (a : EuclideanSpace ℝ W)
     (ha : ∀ x, 0 ≤ a x) : Γ.disSum u s a ≤ Fintype.card E := by
   unfold disSum
@@ -153,6 +159,7 @@ theorem disSum_le_card (u : ℝ) (hu : 0 ≤ u) (s : Soup (Excursion W)) (a : Eu
     _ = Fintype.card E := by simp
 
 open Classical in
+omit [Fintype W] in
 theorem continuous_disSum (u : ℝ) (s : Soup (Excursion W)) : Continuous (Γ.disSum u s) := by
   unfold disSum
   refine continuous_finsetSum _ fun e _ => ?_
@@ -215,6 +222,7 @@ theorem soupMassAt_pos_excursion (t : ℝ) (s : Soup (Excursion W))
   rw [Finset.prod_eq_zero (Finset.mem_univ i) (by rw [h0, mul_zero]), mul_zero] at hs
   exact lt_irrefl 0 hs
 
+omit [DecidableEq W] in
 theorem measurable_toLp_prod : Measurable fun q : (W → ℝ) × EuclideanSpace ℝ W =>
     ((WithLp.toLp 2 q.1 : EuclideanSpace ℝ W), q.2) :=
   ((PiLp.continuous_toLp 2 _).measurable.comp measurable_fst).prodMk measurable_snd
@@ -369,7 +377,7 @@ theorem shiftLaw_circEvent_lower (hK : Γ.toWired.precision.PosDef) {u : ℝ} (h
       Γ.circSignAverage_bounds hC u Pc _) (by linarith)
   have hInC : ∀ s : Soup (Excursion W), |(if SoupCirc Pc s then (1 : ℝ) else 0)| ≤
       Fintype.card E + 1 := fun s => by
-    split_ifs <;> simp <;> linarith
+    split_ifs <;> simp; linarith
   rw [← (hsumm _ hInC).tsum_sub (hsumm _ hInD)]
   refine Summable.tsum_le_tsum (fun s => ?_) ((hsumm _ hInC).sub (hsumm _ hInD)) (hsumm _ hInΨ)
   rw [← mul_sub]

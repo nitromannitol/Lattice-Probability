@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianG0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MatedCRT.BrownianG0 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianPathFacts
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Probability.BMLocalMin.Main
@@ -230,14 +230,12 @@ theorem ae_locMinDistinct {γ : ℝ} {μ : Measure Path2} (hμ : IsCorrelatedBM2
       (shiftedCoordinate i (p : ℝ)) ω (a - (p : ℝ)) =
       lrCoord i a ω - lrCoord i (p : ℝ) ω := by
     simp [MatedCRTHarmonic.MoTPort.BMLocalMin.path, shiftedCoordinate,
-      Real.toNNReal_of_nonneg (by linarith : 0 ≤ a - (p : ℝ)),
-      add_sub_cancel_right]
+      Real.toNNReal_of_nonneg (by linarith : 0 ≤ a - (p : ℝ))]
   have hbEq : MatedCRTHarmonic.MoTPort.BMLocalMin.path
       (shiftedCoordinate i (p : ℝ)) ω (b - (p : ℝ)) =
       lrCoord i b ω - lrCoord i (p : ℝ) ω := by
     simp [MatedCRTHarmonic.MoTPort.BMLocalMin.path, shiftedCoordinate,
-      Real.toNNReal_of_nonneg (by linarith : 0 ≤ b - (p : ℝ)),
-      add_sub_cancel_right]
+      Real.toNNReal_of_nonneg (by linarith : 0 ≤ b - (p : ℝ))]
   rw [haEq, hbEq, heq]
 
 namespace BrownianPathFacts

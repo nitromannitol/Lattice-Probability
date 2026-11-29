@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MeshOnly.MeshOnlyHeatBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MeshOnly.MeshOnlyHeatBound at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatLaw
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyHeatSurvivalScale
 import LatticeProb.Bonanno.MeshOnly.MeshOnlyNashKernelBound
@@ -19,7 +19,7 @@ universe u
 active set, mesh, initial vertex, and time. -/
 theorem heat_bound_from_defective_nash {d : ℕ} (hd : 1 ≤ d) {C : ℝ} (hC : 0 ≤ C) :
     ∃ K : ℝ, 0 < K ∧ ∀ {V : Type u} [Fintype V] [DecidableEq V]
-      (N : FiniteConductanceNetwork V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
+      (N : FiniteConductanceNetwork V) (m : V → ℝ) (_hm : ∀ v, 0 < m v)
       (S : Set V) (ε : ℝ), 0 < ε →
       (∀ f : V → ℝ, S.indicator f = f →
         (∑ v, m v * (f v)^2) ^ (2 + 2 / (d : ℝ)) ≤

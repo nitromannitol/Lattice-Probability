@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.F2WedgeCoupleFree at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Zipper.F2WedgeCoupleFree at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (WedgeTK). -/
@@ -102,6 +102,7 @@ theorem isGaussianProcess_sumElim_prod {S T : Type*} {Z₁ : S → Ω → ℝ} {
   rw [e]
   exact hG.map_fun L
 
+omit [IsProbabilityMeasure P] in
 theorem cov_comp_fst {f g : Ω → ℝ} (hf : MemLp f 2 P) (hg : MemLp g 2 P) :
     cov[fun ω : Ω × Ω' => f ω.1, fun ω => g ω.1; P.prod P'] = cov[f, g; P] := by
   have hmp := measurePreserving_fst (μ := P) (ν := P')

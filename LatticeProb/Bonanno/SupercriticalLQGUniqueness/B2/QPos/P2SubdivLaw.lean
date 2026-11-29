@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivLaw at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen
 
@@ -28,6 +28,7 @@ def restrictInl : EuclideanSpace ℝ (SubV V E M) →L[ℝ] EuclideanSpace ℝ V
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp] theorem restrictInl_apply (x : EuclideanSpace ℝ (SubV V E M)) (v : V) :
     restrictInl M x v = x (Sum.inl v) := rfl
 

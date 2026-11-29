@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.PaidDuality.PolygonTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.Exponent.PaidDuality.PolygonTrace at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and redundant tactic steps are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.PaidDuality.AnnularRect
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.PolygonCofinality
@@ -43,7 +43,7 @@ theorem concatPath_trace {P Q : ℝ → ℂ} (hjoin : P 1 = Q 0) :
     · refine ⟨(t + 1) / 2, ⟨by linarith [ht.1], by linarith [ht.2]⟩, ?_⟩
       have h := LQGMetric.LFPP.concatPath_eqOn_right hjoin
         (show (t + 1) / 2 ∈ Set.Ici (1 / 2) by change 1 / 2 ≤ (t + 1) / 2; linarith [ht.1])
-      convert h using 1 <;> ring
+      convert h using 1; ring
 
  
 theorem polygonPath_end (v : ℕ → ℂ) (n : ℕ) :
@@ -78,7 +78,7 @@ theorem polygonPath_trace (v : ℕ → ℂ) (n : ℕ) :
       change LQGMetric.LFPP.concatPath (Exponent.PolygonCofinality.polygonPath v n)
         (LQGMetric.LFPP.segPath (v n) (v (n + 1))) '' Set.Icc (0 : ℝ) 1 = _
       rw [concatPath_trace hjoin, ih, segPath_trace, Finset.range_add_one]
-      simp [Set.biUnion_insert, union_assoc, union_left_comm, union_comm]
+      simp [union_left_comm, union_comm]
 
 end SupercriticalLQGUniqueness.Exponent.PaidDuality
 

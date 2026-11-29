@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.SWCoreN2Main at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Zipper.SWCoreN2Main at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Zipper.SWCoreN2Chain
 
@@ -61,7 +61,7 @@ theorem swcn2_mem_box {s : ℝ} (hs : 0 < s) {θ : Fin d → ℝ} (hθ : θ ∈ 
   rw [e, abs_mul, abs_of_pos hs]
   nlinarith
 
-theorem swcn2_round_mem {s R : ℝ} (hs : 0 < s) (hR : 0 ≤ R) {θ : Fin d → ℝ} (hθR : ‖θ‖ ≤ R) :
+theorem swcn2_round_mem {s R : ℝ} (hs : 0 < s) (_hR : 0 ≤ R) {θ : Fin d → ℝ} (hθR : ‖θ‖ ≤ R) :
     (fun i => round (θ i / s)) ∈ Fintype.piFinset fun _ : Fin d =>
       Finset.Icc (-((⌈R / s⌉₊ + 1 : ℕ) : ℤ)) ((⌈R / s⌉₊ + 1 : ℕ) : ℤ) := by
   rw [Fintype.mem_piFinset]
@@ -96,6 +96,7 @@ theorem swcn2_rpow_facts {r : ℝ} (hr : 0 < r) (β : ℝ) :
   refine ⟨?_, h1.symm⟩
   rw [h1, ← Real.rpow_natCast, ← Real.rpow_mul hr.le]; congr 1; push_cast; ring
 
+omit [IsProbabilityMeasure P] in
 /-- Variance of a negated difference. -/
 theorem swcn2_var_neg_sub {Z₁ Z₂ : Ω → ℝ} :
     Var[fun ω => -Z₁ ω - -Z₂ ω; P] = Var[fun ω => Z₁ ω - Z₂ ω; P] := by
