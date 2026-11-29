@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.UniformGridOscillation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.UniformGridOscillation at commit fdb5cad; only the module paths of local imports are changed, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GridModulusProbability
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GridStoppingIncrement
 
@@ -159,7 +159,6 @@ theorem uniform_grid_oscillation_probability_le
       v * δr = q * (v / (v + 1)) := by
         dsimp [δr]
         field_simp
-        <;> ring
       _ ≤ q * 1 := mul_le_mul_of_nonneg_left hvdiv hq.le
       _ = q := mul_one q
   have hRsmall : ∀ᶠ n in atTop, (∫ ω, R n ω ∂P) < q :=
@@ -187,7 +186,6 @@ theorem uniform_grid_oscillation_probability_le
     have hcalc : (K : ℝ) * (3 * q / ε ^ 2) = 3 * ρ / 16 := by
       dsimp [q]
       field_simp
-      <;> ring
     calc
       (K : ℝ) * ((v * (((L : ℝ≥0) * d n : ℝ≥0) : ℝ) +
           2 * ∫ ω, R n ω ∂P) / ε ^ 2) ≤

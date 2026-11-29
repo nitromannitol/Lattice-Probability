@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.SimilarityBlockAveraging at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.SimilarityBlockAveraging at commit fdb5cad; only the module paths of local imports are changed, and class-valued definitions are marked instance_reducible. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalInequality
 
 /-!
@@ -77,7 +77,7 @@ def InvariantFun {β : Type*} (U : Ω → β) : Prop :=
   ∀ (s : ℝ), 0 < s → ∀ ω : Ω, U (S.dilate s ω) = U ω
 
 /-- The manuscript's sigma-field of events invariant under common scaling. -/
-def scaleSigma : MeasurableSpace Ω where
+@[instance_reducible] def scaleSigma : MeasurableSpace Ω where
   MeasurableSet' A := MeasurableSet A ∧ S.InvariantSet A
   measurableSet_empty := ⟨MeasurableSet.empty, fun _ _ _ => Iff.rfl⟩
   measurableSet_compl A hA := ⟨hA.1.compl, fun s hs ω => not_congr (hA.2 s hs ω)⟩
@@ -375,7 +375,7 @@ theorem blockScaleCovariant_of_blockScaleCovariantOn {S : ScaleAction R} {m : �
   fun s hs ω => h s hs ω (Set.mem_univ ω)
 
 /-- The sigma-field of events unchanged by common scaling **at the configurations of `G`**. -/
-def scaleSigmaOn (S : ScaleAction R) (G : Set Ω) : MeasurableSpace Ω where
+@[instance_reducible] def scaleSigmaOn (S : ScaleAction R) (G : Set Ω) : MeasurableSpace Ω where
   MeasurableSet' A := MeasurableSet A ∧ ∀ s : ℝ, 0 < s → ∀ ω ∈ G, (S.dilate s ω ∈ A ↔ ω ∈ A)
   measurableSet_empty := ⟨MeasurableSet.empty, fun _ _ _ _ => Iff.rfl⟩
   measurableSet_compl A hA := ⟨hA.1.compl, fun s hs ω hω => not_congr (hA.2 s hs ω hω)⟩

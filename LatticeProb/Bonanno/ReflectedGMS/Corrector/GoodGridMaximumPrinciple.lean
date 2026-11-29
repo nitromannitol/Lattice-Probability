@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GoodGridMaximumPrinciple at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.GoodGridMaximumPrinciple at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.UniformCorrectorSublinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyTraceBounds
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.BoundaryAnchoring
@@ -219,7 +219,7 @@ theorem carrier_gridRectangle (x₁ x₂ y₁ y₂ : ℝ) (hx : x₁ < x₂) (hy
     (gridRectangle x₁ x₂ y₁ y₂ hx hy).carrier = closedPatch x₁ x₂ y₁ y₂ := by
   ext z
   simp only [Rectangle.carrier, closedPatch, Set.mem_ofPred_eq, Fin.forall_fin_two,
-    gridRectangle, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    gridRectangle, Matrix.cons_val_zero, Matrix.cons_val_one]
   tauto
 
 /-! ### The patch argument -/

@@ -114,7 +114,7 @@ noncomputable def rawRow (φ : ℝ → ℝ) (r : RawCode) (n : ℕ) : ℝ≥0∞
 
 theorem measurable_rawRow {φ : ℝ → ℝ} (hφ : Measurable φ) (n : ℕ) :
     Measurable fun r : RawCode => rawRow φ r n :=
-  Measurable.ennreal_tsum fun m =>
+  Measurable.tsum fun m =>
     (hφ.comp ((measurable_pi_apply m).comp ((measurable_pi_apply n).comp measurable_snd))).ennreal_ofReal
 
 /-- Slot `n` is present and its cell has `0` in its interior. -/
@@ -148,7 +148,7 @@ theorem measurable_rawRootedRowDensity {φ : ℝ → ℝ} (hφ : Measurable φ) 
     Measurable (rawRootedRowDensity φ) := by
   classical
   refine Measurable.ite measurableSet_rawMask measurable_const ?_
-  exact Measurable.ennreal_tsum fun n =>
+  exact Measurable.tsum fun n =>
     Measurable.ite (measurableSet_rawRootSlot n)
       ((measurable_rawCellFactor n).mul (measurable_rawRow hφ n)) measurable_const
 

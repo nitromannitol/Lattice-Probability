@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockContinuity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.AreaClockContinuity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockLocalFiniteness
 
 /-!
@@ -162,18 +162,21 @@ noncomputable def areaClockPathDensity (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω) (r : ℝ) : ℝ≥0∞ :=
   (PF.X (Real.toNNReal r) ω).elim 0 (areaClockDensity F m)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_areaClockPathDensity (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω)
     (hX : Measurable fun r : ℝ => PF.X (Real.toNNReal r) ω) :
     Measurable (areaClockPathDensity F m PF ω) :=
   (measurable_of_countable fun p : Option V => p.elim 0 (areaClockDensity F m)).comp hX
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The actual area density `a_v / m(v)` is positive at every vertex. -/
 theorem areaClockDensity_pos (F : IndexedCells V) (hF : Geometry F) {m : V → ℝ}
     (hm : ∀ v, 0 < m v) (v : V) : 0 < areaClockDensity F m v := by
   rw [areaClockDensity, ENNReal.ofReal_pos]
   exact div_pos (StatementIngredients.cellArea_pos F hF v) (hm v)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Public bridge: a finite clock is a continuous clock.**  Pathwise finiteness
 at every horizon, as supplied by
 `AreaClockLocalFiniteness.areaClock_finite_on_compact_times`, already gives
@@ -184,6 +187,7 @@ theorem continuous_areaClock_of_finite (F : IndexedCells V) (m : V → ℝ)
     Continuous fun t : ℝ≥0 => areaClock F m PF t ω :=
   continuous_timeClock (areaClockPathDensity F m PF ω) hfin
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- Almost surely the path of the actual process agrees with its jointly
 measurable dyadic version at every time and spends Lebesgue-null time at `∞`. -/
 theorem ae_dyadicLimit_eq_and_sojournNone_eq_zero
@@ -213,6 +217,7 @@ theorem ae_dyadicLimit_eq_and_sojournNone_eq_zero
   rw [hv (Real.toNNReal r)]
   exact hr.2
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- On a path with null `∞`-sojourn, the actual area density is almost
 everywhere nonzero on every time interval below the horizon. -/
 theorem ae_areaClockPathDensity_ne_zero (F : IndexedCells V) (hF : Geometry F)
@@ -231,6 +236,7 @@ theorem ae_areaClockPathDensity_ne_zero (F : IndexedCells V) (hF : Geometry F)
   rw [areaClockPathDensity, hv] at hr0
   exact (areaClockDensity_pos F hF hm v).ne' hr0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Strict increase of the actual area clock along one path**, from finiteness,
 path measurability and null `∞`-sojourn. -/
 theorem strictMono_areaClock_of_path (F : IndexedCells V) (hF : Geometry F)
@@ -265,6 +271,7 @@ theorem timeClock_zero (f : ℝ → ℝ≥0∞) : timeClock f 0 = 0 := by
   refine setLIntegral_measure_zero _ _ ?_
   rw [NNReal.coe_zero, Real.volume_Icc, sub_self, ENNReal.ofReal_zero]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem areaClock_zero (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) : areaClock F m PF 0 ω = 0 :=
   timeClock_zero (areaClockPathDensity F m PF ω)
@@ -274,15 +281,18 @@ noncomputable def areaClockNN (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω) (t : ℝ≥0) : ℝ≥0 :=
   (areaClock F m PF t ω).toNNReal
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem coe_areaClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) {t : ℝ≥0} (ht : areaClock F m PF t ω ≠ ∞) :
     (areaClockNN F m PF ω t : ℝ≥0∞) = areaClock F m PF t ω :=
   ENNReal.coe_toNNReal ht
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem areaClockNN_zero (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) : areaClockNN F m PF ω 0 = 0 := by
   rw [areaClockNN, areaClock_zero, ENNReal.toNNReal_zero]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem continuous_areaClockNN (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω)
     (hfin : ∀ T : ℝ≥0, areaClock F m PF T ω < ∞) :
@@ -292,6 +302,7 @@ theorem continuous_areaClockNN (F : IndexedCells V) (m : V → ℝ)
     (continuous_areaClock_of_finite F m PF ω hfin).continuousAt
   exact (ENNReal.tendsto_toNNReal (hfin t₀).ne).comp hc
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem strictMono_areaClockNN (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω)
     (hfin : ∀ T : ℝ≥0, areaClock F m PF T ω < ∞)
@@ -299,6 +310,7 @@ theorem strictMono_areaClockNN (F : IndexedCells V) (m : V → ℝ)
     StrictMono (areaClockNN F m PF ω) := fun s t hst =>
   (ENNReal.toNNReal_lt_toNNReal (hfin s).ne (hfin t).ne).2 (hstrict hst)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Divergence of the clock plus continuity gives every value in `[0,∞)`. -/
 theorem surjective_areaClockNN (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (ω : PF.Ω)

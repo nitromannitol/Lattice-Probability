@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.LocalAreaSummability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.LocalAreaSummability at commit fdb5cad; only the module paths of local imports are changed, unused hypotheses are renamed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
@@ -23,9 +23,10 @@ namespace ReflectedGMS
 
 variable {V : Type*} [Countable V]
 
+omit [Countable V] in
 /-- A cell meeting `B_R` lies in `B_{R + D_R}` when `D_R` is finite. -/
 theorem cell_subset_closedBall_add_maxDiamHittingBall_toReal
-    (F : IndexedCells V) {R : ℝ} (hR : 0 ≤ R)
+    (F : IndexedCells V) {R : ℝ} (_hR : 0 ≤ R)
     (hD : Spatial.maxDiamHittingBall F R < ∞)
     (v : {v : V // Hits F (Metric.closedBall (0 : Plane) R) v}) :
     (F.cell v.1 : Set Plane) ⊆

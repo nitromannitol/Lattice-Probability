@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.ScaledConditionalTemporalAveraging at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.ScaledConditionalTemporalAveraging at commit fdb5cad; only the module paths of local imports are changed, and class-valued definitions are marked instance_reducible. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.ParabolicTemporalTransport
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.ConditionalTemporalAveraging
 
@@ -110,7 +110,7 @@ end Kernel
 
 /-- **The manuscript's `𝒢_m`**: the measurable events invariant under time re-rooting inside
 the origin block *and* under every parabolic scaling `S_C`.  Constructed, not postulated. -/
-def reRootScaleSigma (θ S : ℝ → Ω → Ω) (blk : Ω → ℝ → Set ℝ) : MeasurableSpace Ω where
+@[instance_reducible] def reRootScaleSigma (θ S : ℝ → Ω → Ω) (blk : Ω → ℝ → Set ℝ) : MeasurableSpace Ω where
   MeasurableSet' s := MeasurableSet s ∧ (∀ ω : Ω, ∀ t ∈ blk ω 0, (θ t ω ∈ s ↔ ω ∈ s)) ∧
     (∀ C : ℝ, 0 < C → ∀ ω : Ω, (S C ω ∈ s ↔ ω ∈ s))
   measurableSet_empty := ⟨MeasurableSet.empty, fun _ _ _ => Iff.rfl, fun _ _ _ => Iff.rfl⟩

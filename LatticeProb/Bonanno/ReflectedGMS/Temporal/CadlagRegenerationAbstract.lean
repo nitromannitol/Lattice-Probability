@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CadlagRegenerationAbstract at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CadlagRegenerationAbstract at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise
 import Mathlib.Probability.BorelCantelli
 
@@ -63,6 +63,7 @@ theorem cycleSum_mono (ρ : X → X) (C : X → Cyc) (len : Cyc → ℝ≥0∞) 
   exact Finset.sum_le_sum_of_subset (Finset.range_mono hab)
 
 omit mX in
+omit mC in
 /-- Infinitely many cycles of length at least `δ > 0` make the cycle sums unbounded. -/
 theorem mem_longRun_of_frequently {ρ : X → X} {C : X → Cyc} {len : Cyc → ℝ≥0∞} {δ : ℝ≥0∞}
     (hδ : δ ≠ 0) {x : X} (hfreq : ∃ᶠ j in atTop, δ ≤ len (cycleCoord ρ C j x)) :

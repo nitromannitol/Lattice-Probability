@@ -354,7 +354,7 @@ theorem measurable_ownerArea (Q : OwnedEdgeField R m) (hgrid : Measurable R.grid
           (fun ω : Ω => ENNReal.ofReal (side (R.grid ω) s.1 ^ 2)) ω :=
     funext fun ω => ownerArea_eq_tsum Q ω p
   rw [hEq]
-  refine Measurable.ennreal_tsum fun s => ?_
+  refine Measurable.tsum fun s => ?_
   exact (ENNReal.measurable_ofReal.comp
     (((measurable_gridSide s.1).comp hgrid).pow_const 2)).indicator (howner p s)
 
@@ -395,7 +395,7 @@ theorem measurable_endpointSpreadTransport (Q : OwnedEdgeField R m)
       Q.endpointSpreadTransport x.1 x.2.1 x.2.2 := by
   show Measurable fun x : Ω × Plane × Plane => ∑' p : ℕ × ℕ,
     Q.weight x.1 p / 2 * spread (R.env x.1) p.1 x.2.1 * Q.ownerSpread x.1 p x.2.2
-  refine Measurable.ennreal_tsum fun p => ?_
+  refine Measurable.tsum fun p => ?_
   have h1 : Measurable fun x : Ω × Plane × Plane => Q.weight x.1 p / 2 := by
     simp only [div_eq_mul_inv]
     exact ((hweight p).comp measurable_fst).mul_const _
@@ -474,12 +474,12 @@ theorem measurable_rootEndpointDensity (Q : OwnedEdgeField R m) (henv : Measurab
           (∑' k : ℕ, Q.weight ω (n, k)) / (2 * volume (labelCell (R.env ω) n))) ω :=
     funext fun ω => rootEndpointDensity_eq_tsum Q ω
   rw [hEq]
-  refine Measurable.ennreal_tsum fun n => ?_
+  refine Measurable.tsum fun n => ?_
   have hset : MeasurableSet {ω : Ω | (0 : Plane) ∈ interior (labelCell (R.env ω) n)} :=
     (measurable_id.prodMk (measurable_const : Measurable fun _ : Ω => (0 : Plane)))
       (measurableSet_labelCellInteriorGraph henv n)
   have hnum : Measurable fun ω : Ω => ∑' k : ℕ, Q.weight ω (n, k) :=
-    Measurable.ennreal_tsum fun k => hweight (n, k)
+    Measurable.tsum fun k => hweight (n, k)
   have hden : Measurable fun ω : Ω => (2 * volume (labelCell (R.env ω) n))⁻¹ :=
     ((measurable_labelCellVolume henv n).const_mul 2).inv
   have hfun : Measurable fun ω : Ω =>

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Geometry.DiameterBlockIndex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Geometry.DiameterBlockIndex at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicApproximation
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -112,10 +112,8 @@ theorem square_subset_parent (D : Grid) (s : SquareIndex) :
   have m2 := mul_le_mul_of_nonneg_left hq2' hside.le
   rw [square_lower_apply, square_upper_apply, side_parent, parent_fst, parent_snd]
   constructor
-  · push_cast at m1 ⊢
-    linarith
-  · push_cast at m2 ⊢
-    linarith
+  · linarith
+  · linarith
 
 /-! ### Monotonicity of the maximal cell diameter -/
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.LineConnectedMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GMS.LineConnectedMeasurable at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedPoint
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
 import Mathlib.Util.AssertNoSorry
@@ -246,7 +246,7 @@ theorem pointSetOccurs_of_coe_eq_labelsAt (hH : H.IsCellConfiguration) {z : Plan
     exact hm hmem
 
 /-- A nonempty label set passing the rational-point test is the label set of a point. -/
-theorem exists_coe_eq_labelsAt_of_pointSetOccurs (hH : H.IsCellConfiguration) {S : Finset ℕ}
+theorem exists_coe_eq_labelsAt_of_pointSetOccurs (_hH : H.IsCellConfiguration) {S : Finset ℕ}
     (hne : S.Nonempty) (hS : PointSetOccurs H.code S) :
     ∃ z : Plane, (S : Set ℕ) = H.labelsAt z := by
   obtain ⟨e, he⟩ := hS

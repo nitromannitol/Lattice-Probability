@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.MarkedBlockAveraging at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.MarkedBlockAveraging at commit fdb5cad; only the module paths of local imports are changed, and class-valued definitions are marked instance_reducible. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DiameterBlockIndex
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
@@ -290,7 +290,7 @@ def BlockInvariant (A : Set Ω) : Prop :=
 
 /-- The manuscript's `𝒢_m`: the measurable events that are unchanged by every
 allowed re-rooting inside the selected origin block. -/
-def blockSigma : MeasurableSpace Ω where
+@[instance_reducible] def blockSigma : MeasurableSpace Ω where
   MeasurableSet' A := MeasurableSet A ∧ R.BlockInvariant m A
   measurableSet_empty := ⟨MeasurableSet.empty, fun _ _ _ => Iff.rfl⟩
   measurableSet_compl A hA := ⟨hA.1.compl, fun ω w hw => not_congr (hA.2 ω w hw)⟩

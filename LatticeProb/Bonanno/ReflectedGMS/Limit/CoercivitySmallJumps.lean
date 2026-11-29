@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CoercivitySmallJumps at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CoercivitySmallJumps at commit fdb5cad; only the module paths of local imports are changed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 
@@ -114,7 +114,7 @@ assumed to meet the starting ball: its own cell touches the cell of `v`, which i
 contained in `B̄(0, 2L)`. -/
 theorem norm_gradient_le_of_norm_representative_le [Countable V] (F : IndexedCells V)
     (hF : Geometry F) (Φ z : V → Plane) (hz : CellRepresentatives F z)
-    {η L : ℝ} (hη : 0 ≤ η) (hη2 : η ≤ 1 / 2) (hL : 0 ≤ L)
+    {η L : ℝ} (_hη : 0 ≤ η) (hη2 : η ≤ 1 / 2) (hL : 0 ≤ L)
     (hsubL : ∀ u : V, Hits F (Metric.closedBall (0 : Plane) (2 * L)) u →
       ‖Φ u - z u‖ ≤ η * (2 * L))
     (hdiamL : ∀ u : V, Hits F (Metric.closedBall (0 : Plane) (2 * L)) u →
@@ -160,7 +160,7 @@ and each `δ > 0` there is `ε₀ > 0` such that for all `0 < ε ≤ ε₀`, eve
 theorem exists_pos_forall_neighbor_smallJump [Countable V] (F : IndexedCells V)
     (hF : Geometry F) (Φ z : V → Plane) (hz : CellRepresentatives F z)
     (hsub : UniformlySublinearError F Φ z) (hdiam : SubmacroscopicDiameters F)
-    {R : ℝ} (hR : 0 ≤ R) {δ : ℝ} (hδ : 0 < δ) :
+    {R : ℝ} (_hR : 0 ≤ R) {δ : ℝ} (hδ : 0 < δ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ ε₀ → ∀ v w : V, 0 < F.graph.c v w →
       ‖z v‖ ≤ R / ε → ε * ‖Φ w - Φ v‖ ≤ δ := by
   obtain ⟨R', hR'pos, hRR'le⟩ : ∃ R' : ℝ, 0 < R' ∧ R ≤ R' :=

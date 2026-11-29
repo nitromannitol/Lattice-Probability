@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaTimeChangeJumpLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.AreaTimeChangeJumpLaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClocks
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockContinuity
 
@@ -123,6 +123,7 @@ noncomputable def areaTimeChangedPath (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (t : ℝ≥0) (ω : PF.Ω) : Option V :=
   PF.X (inverseAreaClock F m PF ω t) ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- On a trajectory whose area clock is an order isomorphism, the canonical
 inverse clock is its inverse. -/
 theorem inverseAreaClock_eq_symm (F : IndexedCells V) (m : V → ℝ)

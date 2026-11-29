@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ThresholdStoppedMartingaleMoments at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ThresholdStoppedMartingaleMoments at commit fdb5cad; only the module paths of local imports are changed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CommonSquareLocalizer
 import LatticeProb.Bonanno.ReflectedGMS.Limit.UCPBracketLocalization
 
@@ -96,7 +96,7 @@ theorem indicator_stoppedProcess_memLp_two_and_second_moment_le
     (hrC : ∀ᵐ ω ∂P,
       IsRightContinuous (fun t => M t ω * M t ω - B t ω))
     (h2 : ∀ t, MemLp (M t) 2 P)
-    (hB0 : ∀ᵐ ω ∂P, B 0 ω = 0) (T : ℝ≥0) {K : ℝ} (hK : 0 ≤ K)
+    (hB0 : ∀ᵐ ω ∂P, B 0 ω = 0) (T : ℝ≥0) {K : ℝ} (_hK : 0 ≤ K)
     (hbound : ∀ᵐ ω ∂P,
       |stoppedProcess (fun s => {ω | ⊥ < τ ω}.indicator (B s)) τ T ω| ≤ K) :
     let N := stoppedProcess (fun s => {ω | ⊥ < τ ω}.indicator (M s)) τ

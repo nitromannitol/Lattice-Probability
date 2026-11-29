@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused hypotheses are renamed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.ExcursionBoundedRange
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 
@@ -60,6 +60,7 @@ The `n`-th return to the root is `targetReturnTime PF.X {o} n` and the `n`-th de
 `exitAfter PF.X (targetReturnTime PF.X {o} n)`; both are the actual objects of
 `Forms/TargetReturnRecursion.lean`, so the divergence and law results apply verbatim. -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The exit time from the position at `τ` is the hitting time of `{≠ o}` after `τ`, whenever
 `τ` is finite with value `o`. -/
 theorem exitAfter_eq_hittingAfter_of_eq {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
@@ -74,6 +75,7 @@ theorem exitAfter_eq_hittingAfter_of_eq {Ω : Type u} {X : ℝ≥0 → Ω → Op
   rw [hsv]
   exact hitAfter_coe ha
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The holding interval at the root.**  Strictly before the departure the path sits at the
 root. -/
 theorem eq_root_of_lt_exitAfter {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
@@ -84,6 +86,7 @@ theorem eq_root_of_lt_exitAfter {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
   have h := notMem_of_lt_hittingAfter ht hat
   simpa using h
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The excursion interval.**  Between the departure and the next return the path avoids the
 root. -/
 theorem ne_root_of_lt_targetReturnTime_succ {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
@@ -112,6 +115,7 @@ theorem toENNReal_le_toENNReal {a b : WithTop ℝ≥0} (h : a ≤ b) :
 
 theorem toENNReal_ne_top {a : WithTop ℝ≥0} (h : a ≠ ⊤) : toENNReal a ≠ ⊤ := h
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The retained holding times up to index `n` are dominated by the `n`-th return time. -/
 theorem sum_targetReturnHolding_le_targetReturnTime {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
     {ω : Ω} {o : V} (hfin : ∀ n : ℕ, targetReturnTime X ({o} : Finset V) n ω ≠ ⊤) (n : ℕ) :
@@ -181,6 +185,7 @@ theorem ae_forall_exists_targetReturnTime_gt (h : IsReflectedWalk G w hmin PF)
 
 end Process
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Every time before the `N`-th return lies in one of the first `N` return cycles. -/
 theorem exists_cycle_index {Ω : Type u} {X : ℝ≥0 → Ω → Option V} {ω : Ω} {o : V} (t : ℝ≥0) :
     ∀ N : ℕ, ((t : ℝ≥0) : WithTop ℝ≥0) < targetReturnTime X ({o} : Finset V) N ω →
@@ -219,6 +224,7 @@ def farExcursionTraj (o : V) (rho : V → ℝ) (R : ℝ) : Set (Trajectory V) :=
 def badExcursionTraj (o : V) (rho : V → ℝ) : Set (Trajectory V) :=
   ⋂ n : ℕ, farExcursionTraj o rho (rho o + n)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem measurableSet_farExcursionTraj (o : V) (rho : V → ℝ) (R : ℝ) :
     MeasurableSet (farExcursionTraj o rho R) := by
   refine MeasurableSet.biUnion denseTimes_countable fun t _ => ?_
@@ -242,10 +248,12 @@ theorem measurableSet_farExcursionTraj (o : V) (rho : V → ℝ) (R : ℝ) :
     exact ((measurable_dhit _ measurableSet_Iic).compl).union
       ((MeasurableSet.const _).union (measurable_evalProc s (measurableSet_option _)))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem measurableSet_badExcursionTraj (o : V) (rho : V → ℝ) :
     MeasurableSet (badExcursionTraj o rho) :=
-  MeasurableSet.iInter fun n => measurableSet_farExcursionTraj o rho _
+  MeasurableSet.iInter fun _ => measurableSet_farExcursionTraj o rho _
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The exit time of the trajectory shifted to a finite exit time of the original path. -/
 theorem exists_dhit_shiftedPath_eq {Ω : Type u} {X : ℝ≥0 → Ω → Option V}
     {o : V} {ω : Ω} (hω : RightRegularAt X ω) {a b : ℝ≥0}
@@ -268,6 +276,7 @@ theorem exists_dhit_shiftedPath_eq {Ω : Type u} {X : ℝ≥0 → Ω → Option 
       rw [hb] at hsh
       exact_mod_cast hsh.symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **From an unbounded excursion to the measurable surrogate.**  A single vertex-valued time
 of an excursion started at the finite time `a` (where the path is at `o`) with radius above
 `R ≥ rho o` puts the shifted trajectory in `farExcursionTraj`. -/
@@ -326,6 +335,7 @@ theorem mem_farExcursionTraj_futureAt {Ω : Type u} {X : ℝ≥0 → Ω → Opti
       rw [hγs]
       simpa using hyo
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **From the measurable surrogate back to the excursion event.**  At a right-regular
 outcome the surrogate is contained in the pathwise excursion event of
 `CountableTargetExcursion`, so the vanishing-energy bound applies to it. -/
@@ -393,6 +403,7 @@ section Transport
 
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The unbounded-excursion path event is null for the law started at the root: on the
 right-regular set it is contained in `excursionRangeUnbounded`, whose probability vanishes by
 the arbitrary-target excursion bound of `ExcursionBoundedRange`. -/

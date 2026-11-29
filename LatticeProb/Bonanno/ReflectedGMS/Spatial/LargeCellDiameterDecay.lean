@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.LargeCellDiameterDecay at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.LargeCellDiameterDecay at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
@@ -91,7 +91,7 @@ theorem measurableSet_cellScaledNeighborhood (k : ℝ) (K : CompactCell) :
 
 /-- A `k`-scaled neighbourhood sits in a ball of radius `(k+1) d_H` around any
 point of the cell. -/
-theorem cellScaledNeighborhood_subset_closedBall {k : ℝ} (hk : 0 ≤ k) {K : CompactCell}
+theorem cellScaledNeighborhood_subset_closedBall {k : ℝ} (_hk : 0 ≤ k) {K : CompactCell}
     {x : Plane} (hx : x ∈ (K : Set Plane)) :
     cellScaledNeighborhood k K ⊆
       Metric.closedBall x ((k + 1) * Metric.diam (K : Set Plane)) := by
@@ -158,17 +158,17 @@ noncomputable def cellScaledNeighborhoodTransport (k : ℝ) (K : CompactCell) (w
 theorem cellScaledNeighborhoodTransport_of_mem (k : ℝ) (K : CompactCell) {w z : Plane}
     (hw : w ∈ interior (K : Set Plane)) (hz : z ∈ cellScaledNeighborhood k K) :
     cellScaledNeighborhoodTransport k K w z = (volume (K : Set Plane))⁻¹ := by
-  simp [cellScaledNeighborhoodTransport, Set.indicator_apply, hw, hz]
+  simp [cellScaledNeighborhoodTransport, hw, hz]
 
 theorem cellScaledNeighborhoodTransport_of_notMem_interior (k : ℝ) (K : CompactCell)
     {w : Plane} (z : Plane) (hw : w ∉ interior (K : Set Plane)) :
     cellScaledNeighborhoodTransport k K w z = 0 := by
-  simp [cellScaledNeighborhoodTransport, Set.indicator_apply, hw]
+  simp [cellScaledNeighborhoodTransport, hw]
 
 theorem cellScaledNeighborhoodTransport_of_notMem_neighborhood (k : ℝ) (K : CompactCell)
     (w : Plane) {z : Plane} (hz : z ∉ cellScaledNeighborhood k K) :
     cellScaledNeighborhoodTransport k K w z = 0 := by
-  simp [cellScaledNeighborhoodTransport, Set.indicator_apply, hz]
+  simp [cellScaledNeighborhoodTransport, hz]
 
 theorem measurable_cellScaledNeighborhoodTransport_target (k : ℝ) (K : CompactCell)
     (w : Plane) :
@@ -315,7 +315,7 @@ theorem measurable_scaledNeighborhoodTransport (k : ℝ) :
       (((measurable_pi_apply n).comp
         (measurable_fst.comp measurable_inclusion)).comp measurable_fst).prodMk measurable_snd
     exact (measurable_slotScaledNeighborhoodTransport k).comp hmap
-  exact Measurable.ennreal_tsum hslot
+  exact Measurable.tsum hslot
 
 theorem scaledNeighborhoodTransport_eq_tsum_vertex (k : ℝ) (e : Env) (w z : Plane) :
     scaledNeighborhoodTransport k (e, w, z)
@@ -329,7 +329,7 @@ theorem scaledNeighborhoodTransport_eq_tsum_vertex (k : ℝ) (e : Env) (w z : Pl
         refine absurd (show (fun n : ℕ => slotScaledNeighborhoodTransport k (e.val.1 n) w z) n
           = 0 from ?_) hn
         simp [slotScaledNeighborhoodTransport, hcase]
-    | some K => simp [mem_ofPred_eq, hcase]
+    | some K => simp [hcase]
   have hterm : ∀ v : Vertex e.val,
       slotScaledNeighborhoodTransport k (e.val.1 v.val) w z
         = cellScaledNeighborhoodTransport k ((decode e).cell v) w z := by
@@ -378,7 +378,7 @@ theorem lintegral_cellScaledNeighborhoodTransport_target (k : ℝ) (K : CompactC
             (volume (K : Set Plane))⁻¹) z := by
     intro z
     by_cases hzN : z ∈ cellScaledNeighborhood k K <;>
-      simp [cellScaledNeighborhoodTransport, Set.indicator_apply, hzN, div_eq_mul_inv]
+      simp [cellScaledNeighborhoodTransport, hzN, div_eq_mul_inv]
   simp_rw [hz]
   rw [lintegral_indicator_const hN, div_eq_mul_inv]
   ring
@@ -395,7 +395,7 @@ theorem lintegral_cellScaledNeighborhoodTransport_source (k : ℝ) (K : CompactC
             (volume (K : Set Plane))⁻¹) w := by
     intro w
     by_cases hwI : w ∈ interior (K : Set Plane) <;>
-      simp [cellScaledNeighborhoodTransport, Set.indicator_apply, hwI, div_eq_mul_inv]
+      simp [cellScaledNeighborhoodTransport, hwI, div_eq_mul_inv]
   simp_rw [hw]
   rw [lintegral_indicator_const hI, volume_interior_eq_of_frontier_null hfront, mul_assoc,
     ENNReal.inv_mul_cancel hpos.ne' hfin.ne, mul_one]

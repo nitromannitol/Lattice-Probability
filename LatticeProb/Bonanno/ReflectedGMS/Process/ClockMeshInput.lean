@@ -259,7 +259,7 @@ theorem expFamily_le_abs_tsum_sub (c : (ℕ →₀ ℕ) → ℝ≥0∞) (hS : �
   have hTterm : ∀ b : ↥((F : Set (ℕ →₀ ℕ))ᶜ),
       Measurable fun E : (ℕ →₀ ℕ) → ℝ => ENNReal.ofReal (E b) * c b := fun b =>
     (ENNReal.measurable_ofReal.comp (measurable_pi_apply (b : ℕ →₀ ℕ))).mul_const _
-  have hTmeas : Measurable T := Measurable.ennreal_tsum hTterm
+  have hTmeas : Measurable T := Measurable.tsum hTterm
   have hTint : ∫⁻ E, T E ∂ReflectedWalk.expFamily
       = ∑' b : ↥((F : Set (ℕ →₀ ℕ))ᶜ), c b := by
     calc ∫⁻ E, T E ∂ReflectedWalk.expFamily
