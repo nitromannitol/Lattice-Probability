@@ -233,13 +233,13 @@ theorem _root_.LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_ho
               deriv_shrink_eq_one hθ hθ1 (hεpos n) (by linarith)
             rw [h1, Set.indicator_of_mem hxm]
             simp)
-    have hDCT' : Tendsto (fun n => ∫ x, (deriv (shrink θ (1 / ((n : ℝ) + 1))) (v 0 x) *
-        v i.succ x - {x | v 0 x ≠ 0}.indicator (fun x => v i.succ x) x) ^ 2
-        ∂(volume.restrict U)) atTop (nhds 0) := by simpa using hDCT
-    refine hDCT'.congr (fun n => ?_)
-    apply integral_congr_ae
-    filter_upwards [hwi n i, hziae i] with x h1 h2
-    rw [h1, h2]
+      have hDCT' : Tendsto (fun n : ℕ => ∫ x, (deriv (shrink θ (1 / ((n : ℝ) + 1))) (v 0 x) *
+          v i.succ x - {x | v 0 x ≠ 0}.indicator (fun x => v i.succ x) x) ^ 2
+          ∂(volume.restrict U)) atTop (nhds 0) := by simpa using hDCT
+      refine hDCT'.congr (fun n => ?_)
+      apply integral_congr_ae
+      filter_upwards [hwi n i, hziae i] with x h1 h2
+      rw [h1, h2]
   have hzcl : z ∈ closure (Set.range (TestFunction.graph (U := U))) := by
     have := mem_closure_of_tendsto hlim (Eventually.of_forall hwcl)
     rwa [closure_closure] at this

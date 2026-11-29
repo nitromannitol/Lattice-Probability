@@ -219,8 +219,8 @@ theorem chain_mem_closure {G : ℝ → ℝ} (hG : ContDiff ℝ (⊤ : ℕ∞) G)
       apply integral_congr_ae
       filter_upwards [((φ n).chain hG hG0).graph_succ_ae i, (φ n).graph_zero_ae,
         (φ n).graph_succ_ae i, hi i] with y h1 h2 h3 h4
-      beta_reduce
       rw [h1, h4, TestFunction.chain_deriv_val, h2, h3]
-  exact mem_closure_of_tendsto hlim (Eventually.of_forall fun n => Set.mem_range_self (φ n))
+  exact mem_closure_of_tendsto hlim
+    (Eventually.of_forall fun n => Set.mem_range_self ((φ n).chain hG hG0))
 
 end LatticeProb.Elliptic.WeakDirichlet
