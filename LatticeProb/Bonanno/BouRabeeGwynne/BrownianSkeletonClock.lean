@@ -101,6 +101,7 @@ private lemma clockUpdate_respectsFreezing (U : J → Set (Euc d))
         then (brownianClockUpdate U z selector state ω).2 else ∞) at he
     simpa only [ite_eq_left ht] using he
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 private lemma skeletonClock_respectsFreezing (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (n : ℕ) :

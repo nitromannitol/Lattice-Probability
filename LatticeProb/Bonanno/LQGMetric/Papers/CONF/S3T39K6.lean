@@ -160,8 +160,8 @@ end Iter
 section Transfer
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- `σ(B, h|_B)` modulo constants does not see the normalization -/
 omit [MeasurableSpace Ω] in
+/-- `σ(B, h|_B)` modulo constants does not see the normalization -/
 theorem t39k6_localSigma0_normIn (h : Ω → DistC) (ψ : TestC) (B : Ω → Set ℂ) :
     localSigma0 (normIn h ψ) B = localSigma0 h B := by
   unfold localSigma0 hullSigma0

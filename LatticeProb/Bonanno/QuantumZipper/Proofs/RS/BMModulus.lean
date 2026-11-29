@@ -37,8 +37,8 @@ namespace RS
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- An increment inside the window is bounded by the oscillation (continuous path). -/
 omit [MeasurableSpace Ω] in
+/-- An increment inside the window is bounded by the oscillation (continuous path). -/
 theorem abs_sub_le_bmOsc {X : ℝ≥0 → Ω → ℝ} {ω : Ω} (hc : Continuous (X · ω)) {t δ r : ℝ≥0}
     (hr : r ∈ Icc t (t + δ)) : |X r ω - X t ω| ≤ bmOsc X t δ ω := by
   rw [bmOsc_eq_iSup_subtype hc]

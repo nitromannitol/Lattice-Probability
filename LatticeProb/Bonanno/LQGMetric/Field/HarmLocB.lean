@@ -59,8 +59,8 @@ omit [IsProbabilityMeasure P] in
 lemma isNormalized_recF (hh : IsWholePlaneGFF h P) : IsNormalizedWPGFF (recF h) P :=
   DFGPS.isNormalizedAt_recenter hh one_pos 0
 
-/-- the germ spans of `h` and of `h − h_1(0)` agree -/
 omit [IsProbabilityMeasure P] in
+/-- the germ spans of `h` and of `h − h_1(0)` agree -/
 lemma germSpan_recF (hh : IsWholePlaneGFF h P) (O : Set ℂ) :
     germSpan (isNormalized_recF hh).1 O = germSpan hh O := by
   have e : (fun χ : TestC0 => (memLp_pair (isNormalized_recF hh).1 χ).toLp

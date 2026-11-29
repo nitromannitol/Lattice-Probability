@@ -78,8 +78,8 @@ lemma fieldSigma_le (hh : IsWholePlaneGFF h P) (O : Opens ℂ) :
     exact (measurable_pi_iff.2 fun φ => measurable_evalDist _).comap_le
   exact h2.comp hh.measurable
 
-/-- `S(O) ⊆ L²(σ(h|_O))` -/
 omit [IsProbabilityMeasure P] in
+/-- `S(O) ⊆ L²(σ(h|_O))` -/
 theorem germSpan_le_lpMeas (hh : IsWholePlaneGFF h P) (O : Opens ℂ) :
     germSpan hh O ≤ lpMeas ℝ ℝ (fieldSigma h O) 2 P := by
   refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 ?_)
@@ -89,6 +89,7 @@ theorem germSpan_le_lpMeas (hh : IsWholePlaneGFF h P) (O : Opens ℂ) :
   exact ⟨pairProc h χ, (GM.measurable_pair_fieldSigma h χ.1 hχ).stronglyMeasurable,
     (memLp_pair hh χ).coeFn_toLp⟩
 
+omit [IsProbabilityMeasure P] in
 /-- every element of `S(O)` has a `σ(h|_O)`-measurable version -/
 theorem exists_version_of_mem_germSpan (hh : IsWholePlaneGFF h P) (O : Opens ℂ)
     {v : Lp ℝ 2 P} (hv : v ∈ germSpan hh O) :

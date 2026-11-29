@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianSkeletonPrefix at commit fdb5cad; local import paths are adapted. -/
+   source module BouRabeeGwynne.BrownianSkeletonPrefix at commit fdb5cad; local import paths are adapted; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonClock
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianPhysicalSegments
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonLaw
@@ -15,6 +15,7 @@ namespace BouRabeeGwynne
 variable {d : ℕ} {J : Type*} [Countable J]
   [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)]
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 lemma brownianSkeletonClock_time_monotone (U : J → Set (Euc d)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (ω : BrownianPath d) :
     Monotone (fun n ↦ (brownianSkeletonClock U z j₀ selector n ω).2) :=
