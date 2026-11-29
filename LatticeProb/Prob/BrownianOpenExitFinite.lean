@@ -1,6 +1,7 @@
 /-
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
+Later edits: a deprecated Mathlib import is replaced by the imports that its deprecation names.
 -/
 
 import LatticeProb.Prob.BrownianOpenExit
