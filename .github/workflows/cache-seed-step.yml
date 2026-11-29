@@ -1,0 +1,64 @@
+name: Cache seed step
+# One step of the cache seed (cache-seed.yml): restore the build of the previous step, build the library for at most
+# the given number of minutes, and save the build, finished or not. Lake keeps every module it completed, so the next
+# step continues where this one stopped.
+on:
+  workflow_call:
+    inputs:
+      step:
+        description: Number of this step, from 1.
+        required: true
+        type: number
+      minutes:
+        description: Build time budget of this step in minutes.
+        required: false
+        type: number
+        default: 320
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Set the Lake lock path
+        run: echo "LAKE_LOCK=$RUNNER_TEMP/lean-build.lock" >> "$GITHUB_ENV"
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prefetch the pinned Lean toolchain with retries
+        run: python3 tools/prefetch_toolchain.py
+      - name: Install pinned project toolchain
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+          check-reservoir-eligibility: false
+      - name: Restore the build of the previous step
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .lake/build
+          key: library-v1-${{ runner.os }}-${{ runner.arch }}-seed-${{ github.run_id }}-${{ inputs.step }}
+          restore-keys: |
+            library-v1-${{ runner.os }}-${{ runner.arch }}-seed-${{ github.run_id }}-
+            library-v1-${{ runner.os }}-${{ runner.arch }}-
+      - name: Get dependency cache
+        run: /usr/bin/flock "$LAKE_LOCK" lake exe cache get
+      - name: Build the library within the time budget
+        run: |
+          set +e
+          timeout "${{ inputs.minutes }}m" /usr/bin/flock "$LAKE_LOCK" lake build LatticeProb
+          echo "lake build exit code: $?"
+      - name: Save the build
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .lake/build
+          key: library-v1-${{ runner.os }}-${{ runner.arch }}-seed-${{ github.run_id }}-${{ inputs.step }}

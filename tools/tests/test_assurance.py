@@ -259,7 +259,11 @@ class ConfigurationTests(unittest.TestCase):
                 altered=text.replace(old,new)
                 if altered!=text:
                     with self.subTest(name=name,mutation=old):self.assertTrue(hygiene.workflow_findings(altered,name=="comparator"))
-            self.assertNotIn("restore-keys:",text)
+            # restore-keys may name only the build-cache prefixes; a foreign prefix is rejected.
+            self.assertIn("restore-keys:",text)
+            foreign=text.replace("library-v1-${{ runner.os }}-${{ runner.arch }}-\n","other-v1-\n",1)
+            self.assertNotEqual(foreign,text)
+            self.assertTrue(hygiene.workflow_findings(foreign,name=="comparator"))
             for block in text.split("- name: "):
                 if "actions/cache/save@" in block:self.assertIn("if: success()",block)
 

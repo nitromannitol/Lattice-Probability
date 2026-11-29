@@ -1,0 +1,42 @@
+name: Cache seed
+# A cold build of the library takes longer than one GitHub-hosted job may run, so this workflow builds it in steps
+# that each save their progress in the Actions cache (cache-seed-step.yml). Its build is saved under a key that the
+# restore-keys of the CI workflow match; the next CI run on main restores it, completes and verifies the build, and
+# saves the verified build under its exact key. Run it once after a change of the toolchain or of Mathlib, or when the
+# cache of the CI workflow has been evicted.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cache-seed
+  cancel-in-progress: false
+jobs:
+  step1:
+    uses: ./.github/workflows/cache-seed-step.yml
+    with:
+      step: 1
+  step2:
+    needs: step1
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/cache-seed-step.yml
+    with:
+      step: 2
+  step3:
+    needs: step2
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/cache-seed-step.yml
+    with:
+      step: 3
+  step4:
+    needs: step3
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/cache-seed-step.yml
+    with:
+      step: 4
+  step5:
+    needs: step4
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/cache-seed-step.yml
+    with:
+      step: 5
