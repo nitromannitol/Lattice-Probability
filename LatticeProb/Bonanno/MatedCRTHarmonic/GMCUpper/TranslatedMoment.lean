@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.TranslatedMoment at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.GMCUpper.TranslatedMoment at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.Model
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.ConeCompare
@@ -57,7 +57,7 @@ private theorem normalized_recentered (hX : IsNormalizedWPGFF X P) (z : ℂ) :
 /-- The mass of a ball for the recentered field has the centered GMC law. -/
 theorem lintegral_recentered_ball_eq_origin
     (hX : IsNormalizedWPGFF X P) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
-    (z : ℂ) {ρ q : ℝ} (hρ : 0 < ρ) :
+    (z : ℂ) {ρ q : ℝ} (_hρ : 0 < ρ) :
     ∫⁻ ω, MatedCRTHarmonic.CellScaling.lqgArea γ (recentered X z ω) (ball 0 ρ) ^ q ∂P =
       ∫⁻ ω, MatedCRTHarmonic.CellScaling.lqgArea γ (X ω) (ball 0 ρ) ^ q ∂P := by
   let : IsProbabilityMeasure P := hX.1.gaussian.isProbabilityMeasure

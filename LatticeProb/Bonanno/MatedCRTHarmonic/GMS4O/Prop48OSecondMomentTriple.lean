@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4O.Prop48OSecondMomentTriple at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4O.Prop48OSecondMomentTriple at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OSecondMoment
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4O.Prop48OTripleMean
 
@@ -68,7 +68,7 @@ variable (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL �
   (hγ : γ ∈ Ioo (0 : ℝ) 2)
 
 /-- The a.s. bound `0 ≤ m ≤ A` gives `E[m_z m_w] ≤ A²` at centres of `B_ρ(0)`. -/
-lemma p48o_lintegral_condMeanTriple_mul_le {ε q ζ ρ A : ℝ} (hε : 0 ≤ ε) (hA : 0 ≤ A)
+lemma p48o_lintegral_condMeanTriple_mul_le {ε q ζ ρ A : ℝ} (_hε : 0 ≤ ε) (hA : 0 ≤ A)
     (hmean : ∀ z ∈ Metric.ball (0 : ℂ) ρ,
       Integrable (maskedUStar D hγ ε q ζ z) P ∧ ∀ᵐ ω ∂P, p48oCondMeanTriple D hγ ε q ζ ω z ≤ A)
     {z w : ℂ} (hz : z ∈ ball (0 : ℂ) ρ) (hw : w ∈ ball (0 : ℂ) ρ) :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAprioriWindow at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAprioriWindow at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSqrtAbsorb
 
  
@@ -23,7 +23,7 @@ theorem laneB_apriori_unit_quantile_window
     (p ζ : ℝ) (hp0 : 0 < p) (hp : p < 2⁻¹) (hζ : 0 < ζ) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ),
         c * (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q + ζ) * (m : ℝ)) ≤
           ellN (ξ : ℝ) W P m (ENNReal.ofReal p) ∧

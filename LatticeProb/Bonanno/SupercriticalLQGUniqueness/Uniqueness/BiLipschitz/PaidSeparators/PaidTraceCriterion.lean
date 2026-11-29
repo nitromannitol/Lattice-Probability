@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.AcrossLocalization
@@ -33,7 +33,7 @@ def sepAnn (x : ℂ) (r : ℝ) (hr : 0 < r) : EuclideanAnnulus :=
 
 theorem first_hit_stays_component {K : Set ℂ} (hK : IsClosed K)
     {P : ℝ → ℂ} {s T : ℝ} (hPc : ContinuousOn P (Icc s T))
-    (hsT : s ≤ T) (hstart : P s ∉ K)
+    (_hsT : s ≤ T) (hstart : P s ∉ K)
     (hhit : ∃ u ∈ Icc s T, P u ∈ K) :
     ∃ t ∈ Icc s T, s < t ∧ P t ∈ K ∧
       ∀ u ∈ Ico s t, P u ∈ connectedComponentIn Kᶜ (P s) := by
@@ -78,7 +78,7 @@ theorem no_hit_stays_component {K : Set ℂ}
  
 
 theorem no_infinite_paid_steps (D : LSCMetric) {P : ℝ → ℂ}
-    {T η : ℝ} (hη : 0 < η) (hT : 0 ≤ T)
+    {T η : ℝ} (hη : 0 < η) (_hT : 0 ≤ T)
     (hfin : D.len P 0 T ≠ ∞) (S : ℕ → ℝ)
     (hS0 : S 0 = 0) (hSI : ∀ n, S n ∈ Icc (0 : ℝ) T)
     (hstep : ∀ n, S n ≤ S (n + 1))
@@ -88,8 +88,7 @@ theorem no_infinite_paid_steps (D : LSCMetric) {P : ℝ → ℂ}
     intro n
     induction n with
     | zero =>
-        simpa [hS0, LSCMetric.len] using
-          (show (0 : ℝ≥0∞) ≤ D.len P 0 0 from bot_le)
+        simp [hS0, LSCMetric.len]
     | succ n ih =>
         have hn : 0 ≤ (n : ℝ) * η := mul_nonneg (Nat.cast_nonneg _) hη.le
         have hrec : ((↑(n + 1) : ℝ) * η) = (n : ℝ) * η + η := by
@@ -115,7 +114,7 @@ theorem no_infinite_paid_steps (D : LSCMetric) {P : ℝ → ℂ}
  
 
 theorem component_pair_close {V : Set ℂ} {x z w : ℂ} {r ε : ℝ}
-    (hr : 0 < r) (hrε : r ≤ ε)
+    (_hr : 0 < r) (hrε : r ≤ ε)
     (hV : V ⊆ ball x (3 * r)) (hz : z ∈ V) (hw : w ∈ V) :
     dist z w < 6 * ε := by
   have hz' : dist z x < 3 * r := hV hz

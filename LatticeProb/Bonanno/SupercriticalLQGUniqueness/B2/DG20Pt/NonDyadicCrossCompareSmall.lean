@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicCrossCompareSmall at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicCrossCompareSmall at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBoundedCompare
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiCrossingComparison
 
@@ -20,8 +20,8 @@ theorem dg20_non_dyadic_cross_compare_small
     (ξ : Ioi (0 : ℝ)) (ε : ℝ) (hε : 0 < ε) :
     ∃ a : ℝ, 0 ≤ a ∧
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (U A B : Set ℂ) (hUK : U ⊆ K)
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (U A B : Set ℂ) (_hUK : U ⊆ K)
         (n : ℕ) (s : ℝ), 0 < s → s ≤ 1 →
         let r : ℝ := (2 : ℝ) ^ s
         let W' := dg20ScaledNoise r (by positivity : 0 < r) W

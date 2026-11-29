@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalCompletion at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalCompletion at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48PrimedIntegral
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalMoments
@@ -36,7 +36,7 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 /-- One schema of thickened-field GMC readers, for the local balls used at
 all centres and scales. -/
 def ThickGMCReaders
-    (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) : Type :=
+    (_D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm) : Type :=
   ∀ (V : TopologicalSpace.Opens ℂ) (δ : ℝ), 0 < δ →
     GMS4.Prop48ThickLocalGMCFromFieldInput P γ
       (fun ω => coneField (X₀ ω)

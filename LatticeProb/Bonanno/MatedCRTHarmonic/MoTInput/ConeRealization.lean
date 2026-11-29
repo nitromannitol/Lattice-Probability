@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.MeshFamily
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.CellModel
@@ -103,6 +103,7 @@ abbrev BundleGeometry (w : Path2) (k : ℕ) :=
   Σ' h : IsLocallyFinite (CellFamily.mesh k) w,
     CellularEmbedding (MatedCRT.graph (CellFamily.mesh k) w h) 0
 
+omit [MeasurableSpace Ω] D in
 @[simp] theorem BundleGeometry.embedding_cell_cast {w w' : Path2} (k : ℕ) (h : w = w')
     (G : BundleGeometry w k) :
     (h ▸ G).2.cell = G.2.cell := by

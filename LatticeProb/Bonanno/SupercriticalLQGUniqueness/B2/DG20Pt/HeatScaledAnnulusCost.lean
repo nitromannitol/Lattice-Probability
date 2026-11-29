@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaledAnnulusCost at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaledAnnulusCost at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaledAnnulusCost
 
  
@@ -15,7 +15,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
 theorem dg20_scaled_annulus_cross_compare
     (ξ : ℝ) (F g : ℂ → ℝ) (z : ℂ) (d r C : ℝ)
-    (hr : 0 < r) (hr2 : r ≤ 2) (hC : 0 ≤ C)
+    (hr : 0 < r) (hr2 : r ≤ 2) (_hC : 0 ≤ C)
     (hfieldCross :
       crossLenIn ξ (fun x => g ((r : ℂ) * x))
         (closedBall z ((3 * d / 4) / r))

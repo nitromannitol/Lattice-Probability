@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalH3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalH3 at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalCorrected
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cP.PointP48
 
@@ -59,8 +59,8 @@ def prop48_primedBorelLocalFactor_holds
   by_cases hc : max |fieldCircleAverage D hγ (Canon.conditioningRadius ε q ζ) z ω|
       |igCircleAverage hIG₀ U (Canon.conditioningRadius ε q ζ) z ω| ≤
         2 * q * Real.log ε⁻¹
-  · simp [GMS4cP.circleCond, hc]
-  · simp [GMS4cP.circleCond, hc]
+  · simp [GMS4cP.circleCond]
+  · simp [GMS4cP.circleCond]
 
 end MatedCRTHarmonic.GMS4.Canonical
 

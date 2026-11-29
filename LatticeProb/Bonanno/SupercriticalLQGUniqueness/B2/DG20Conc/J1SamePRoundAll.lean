@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRoundAll at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRoundAll at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundCrossUnion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperUnion
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange
@@ -28,12 +28,12 @@ theorem j1_same_p_physical_round_all
       24 ≤ R₀ ∧ 0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n m : ℕ) (hK : 64 ≤ K) (hKn : K ≤ n)
-        (hmK : m ≤ K) (hR : R₀ ≤ (2 : ℝ)^m)
-        (hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n m : ℕ) (_hK : 64 ≤ K) (hKn : K ≤ n)
+        (_hmK : m ≤ K) (_hR : R₀ ≤ (2 : ℝ)^m)
+        (_hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
-        (T : ℝ) (hT : 3 < T),
+        (T : ℝ) (_hT : 3 < T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
             (j1SourceCross K m b)

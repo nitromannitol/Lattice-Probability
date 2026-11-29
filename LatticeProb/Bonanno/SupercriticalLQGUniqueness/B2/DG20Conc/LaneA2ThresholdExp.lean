@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ThresholdExp at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ThresholdExp at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LargeSameP
 
@@ -60,8 +60,8 @@ theorem laneA2_induction_shift_threshold
   have hx : 1 ≤ x := by
     dsimp [x]
     have hK : (0 : ℝ) ≤ K := Nat.cast_nonneg _
-    have h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ (K : ℝ) + 1 by linarith)
-    simpa using h
+    have _h := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ (K : ℝ) + 1 by linarith)
+    simp
   have hyx : y ≤ x := by
     dsimp [x, y]
     exact Real.sqrt_le_sqrt (by norm_num)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BoundedRange
 
  
@@ -18,8 +18,8 @@ theorem j1_cross_range_extension
     (hCN : 0 < CN) (hcN : 0 < cN) :
     ∃ C' c' : ℝ, 0 < C' ∧ 0 < c' ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        [IsProbabilityMeasure P] (K : ℕ) (hK : 64 ≤ K)
-        (T : ℝ) (hT : 3 < T) (E : Set Ω),
+        [IsProbabilityMeasure P] (K : ℕ) (_hK : 64 ≤ K)
+        (T : ℝ) (_hT : 3 < T) (E : Set Ω),
         (Real.exp (A * (C + 1) * Real.sqrt ((K : ℝ) + 1)) ≤ T →
           P E ≤ ENNReal.ofReal ((5 : ℝ)^K) *
             ENNReal.ofReal (CN * Real.exp (-cN * (Real.log T)^2))) →

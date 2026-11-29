@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnnulusTailLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnnulusTailLaw at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatRealAnnulusUniformLower
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaleArithmetic
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Law
@@ -23,7 +23,7 @@ theorem dg20_phi_annulus_normalized_lower_tail_law
     (hW : IsWhiteNoise Q W) (ξ : Ioi (0 : ℝ))
     (δ : Ioo (0 : ℝ) 1) (φ : Ω → C(ℂ, ℝ))
     (hφ : ∀ ω z, φ ω z = phiVer W Q δ 1 z ω)
-    (z : ℂ) (d : ℝ) (hd : 0 < d)
+    (z : ℂ) (d : ℝ) (_hd : 0 < d)
     (T η : ℝ) (hT : 3 < T)
     (htail : Q {ω | crossLenIn (ξ : ℝ)
       (fun y => phiVer W Q δ 1 y ω)

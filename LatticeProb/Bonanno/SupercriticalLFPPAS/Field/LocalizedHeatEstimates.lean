@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedPolarFormula
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedApproximation
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedTail
@@ -452,7 +452,7 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
     congr 1
     apply setIntegral_congr_fun measurableSet_Ioi
     intro r hr
-    simp [w]
+    simp
     ring
   let Z : ℝ := plZ q δ hδ
   let N : ℝ := polarInt (plProf q) (fun r z => H r z ω) (δ, z)

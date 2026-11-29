@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundCrossPoint at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundCrossPoint at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1SourceCrossLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1ShiftRate
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LargeSameP
@@ -25,13 +25,13 @@ theorem j1_source_round_cross_pointwise
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ CN cN : ℝ, 24 ≤ R₀ ∧ 0 < CN ∧ 0 < cN ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n m : ℕ) (hKn : K ≤ n) (hmK : m ≤ K)
-        (hR : R₀ ≤ (2 : ℝ)^m)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (K n m : ℕ) (_hKn : K ≤ n) (_hmK : m ≤ K)
+        (_hR : R₀ ≤ (2 : ℝ)^m)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (b : ℤ × ℤ) (T : ℝ)
-        (hT : Real.exp (6 * (C + 1) *
+        (_hT : Real.exp (6 * (C + 1) *
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
           (j1SourceCross K m b)

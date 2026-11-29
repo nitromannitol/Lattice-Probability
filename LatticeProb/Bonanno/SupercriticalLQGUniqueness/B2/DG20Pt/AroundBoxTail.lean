@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourCrossing
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PercBandTail
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.CoarseOscLog
@@ -32,7 +32,7 @@ private theorem exp_half_log_eq_sqrt {T : ℝ} (hT : 0 < T) :
  
 
 private theorem around_sqrt_threshold (ξ T r lam c : ℝ)
-    (hξ : 0 < ξ) (hT : 0 < T) (hr : 0 ≤ r) (hlam : 0 ≤ lam) :
+    (hξ : 0 < ξ) (hT : 0 < T) (hr : 0 ≤ r) (_hlam : 0 ≤ lam) :
     ENNReal.ofReal (Real.exp (|ξ| * (Real.log T / (2 * ξ)))) *
       (ENNReal.ofReal (Real.exp c) *
         (ENNReal.ofReal r * ENNReal.ofReal (Real.sqrt T * lam))) =
@@ -47,7 +47,7 @@ private theorem around_sqrt_threshold (ξ T r lam c : ℝ)
   have hT' : T = Real.sqrt T * Real.sqrt T := by
     nlinarith [Real.sq_sqrt hT.le]
   conv_rhs => rw [hT']
-  simp only [ENNReal.ofReal_mul hs, ENNReal.ofReal_mul hr]
+  simp only [ENNReal.ofReal_mul hs]
   have hreorder : Real.sqrt T * Real.sqrt T * r * lam =
       Real.sqrt T * (r * (Real.sqrt T * lam)) := by ring
   rw [hreorder, ENNReal.ofReal_mul hs, ENNReal.ofReal_mul hr,

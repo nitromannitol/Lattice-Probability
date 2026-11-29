@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2Inputs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance
@@ -71,7 +71,7 @@ theorem j2_condLogLen_ae_eq (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiS
   change T20B.fLen ξ _ = _
   rw [T20B.fLen_eq hcont (fun c => by
     rw [Fintype.sum_option]
-    simp only [Option.elim, fineBlocks, T20B.restrD, Finset.sum_apply])]
+    simp only [Option.elim, fineBlocks, T20B.restrD])]
   simp only [L23.logLen]
   congr 2
   refine rectLen_congr _ fun x hx => ?_

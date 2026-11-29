@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.Lemma38Source.OneScale at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.Lemma38Source.OneScale at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.Lemma38Source.Numerics
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop210
@@ -46,7 +46,7 @@ theorem fiveInputGood_subset_annulus38Good
     (hk : 1 ≤ k) (hrlow : CellFamily.mesh k ^ β ≤ r)
     (hball : ball z r ⊆ ball (0 : ℂ) ρ)
     (hρ : 0 < ρ) (hρgap : ρ < rhoG4) (hrho1 : rhoG4 < 1)
-    (hβ : 0 < β) (hβ' : 0 < β') (hbetaG4 : 0 < betaG4)
+    (hβ : 0 < β) (_hβ' : 0 < β') (hbetaG4 : 0 < betaG4)
     (hβ6 : 6 * β ≤ betaG4) (hβ'q : β' ≤ q)
     (hβ'G4 : β' ≤ betaG4)
     (hq20 : 20 * β ≤ q) (hβ'20 : 20 * β ≤ β')
@@ -131,7 +131,7 @@ event has the two source polynomial costs. -/
 theorem oneScaleBad_le_of_inputs
     (F : CellFamily.RandomCellFamily) (k j : ℕ) (z : ℂ)
     {r ρ rhoG4 q β β' betaG4 A α α27 C27 Cfail : ℝ}
-    (hk : 1 ≤ k) (hrlow : CellFamily.mesh k ^ β ≤ r) (hrρ : r ≤ ρ)
+    (hk : 1 ≤ k) (hrlow : CellFamily.mesh k ^ β ≤ r) (_hrρ : r ≤ ρ)
     (hball : ball z r ⊆ ball (0 : ℂ) ρ)
     (hρ : 0 < ρ) (hρgap : ρ < rhoG4) (hrho1 : rhoG4 < 1)
     (hβ : 0 < β) (hβ' : 0 < β') (hbetaG4 : 0 < betaG4)

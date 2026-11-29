@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffIndexed at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffIndexed at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundSourceFull
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1IndexedTransfer
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLogThreshold
@@ -24,7 +24,7 @@ theorem j1_cutoff_indexed_transfer
     (Ucross Uaround E F : ι → Set ℂ)
     (hUcross : ∀ i ∈ J, Ucross i ⊆ T20D.bigBox)
     (hUaround : ∀ i ∈ J, Uaround i ⊆ T20D.bigBox)
-    (w : ι → Ω → ℝ≥0∞) (δ T : ℝ) (hδ : 0 < δ) (hT : 1 < T)
+    (w : ι → Ω → ℝ≥0∞) (δ T : ℝ) (_hδ : 0 < δ) (hT : 1 < T)
     (tLow tHigh : ℝ≥0∞) :
     let e := ENNReal.ofReal (T ^ (δ * |ξ|))
     let bad := {ω | δ * Real.log T ≤ T20C.Xbig Q W P ω}
