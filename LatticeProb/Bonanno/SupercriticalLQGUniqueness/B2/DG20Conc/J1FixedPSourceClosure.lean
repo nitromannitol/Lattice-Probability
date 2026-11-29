@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPSourceClosure at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPSourceClosure at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BlockAroundScale
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange
@@ -34,16 +34,16 @@ theorem j1_source_fine_full_cutoff_fixed_p
     {ξ : ℝ} (hξ : 0 < ξ) (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
      :
     ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
-      ∀ (C : ℝ) (hC : 0 ≤ C),
+      ∀ (C : ℝ) (_hC : 0 ≤ C),
         ∃ C₀ c₀ : ℝ, ∃ K₀ : ℕ, ∃ Cf cf : ℝ, ∃ Kfine : ℕ,
       0 < C₀ ∧ 0 < c₀ ∧ 64 ≤ K₀ ∧
       0 < Cf ∧ 0 < cf ∧ 64 ≤ Kfine ∧
       (∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n : ℕ) (hK : Kfine ≤ K) (hKn : K ≤ n)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n : ℕ) (_hK : Kfine ≤ K) (hKn : K ≤ n)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
-        (T : ℝ) (hT : (2 : ℝ)^(Real.sqrt K) < T),
+        (T : ℝ) (_hT : (2 : ℝ)^(Real.sqrt K) < T),
         let m := laneBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
@@ -64,11 +64,11 @@ theorem j1_source_fine_full_cutoff_fixed_p
             (-cf * (Real.log T)^2 / Real.log (Real.log T)))) ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n : ℕ) (hK : K₀ ≤ K) (hKn : K ≤ n)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n : ℕ) (_hK : K₀ ≤ K) (_hKn : K ≤ n)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
-        (hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
+        (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
         let m := laneBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)

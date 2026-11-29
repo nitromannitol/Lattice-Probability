@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidRecursion
@@ -22,7 +22,7 @@ namespace SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators
 
  
 
-theorem mem_paid_interval_of_mem_prefix (S : ℕ → ℝ) (hS : Monotone S)
+theorem mem_paid_interval_of_mem_prefix (S : ℕ → ℝ) (_hS : Monotone S)
     (hS0 : S 0 = 0) (J : ℕ) {u : ℝ} (hu : u ∈ Ico 0 (S J)) :
     ∃ j < J, u ∈ Ico (S j) (S (j + 1)) := by
   induction J with

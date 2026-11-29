@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.SquareCrossQuantileWindow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.SquareCrossQuantileWindow at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.SquareCrossPercConcrete
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20BTight
 
@@ -20,7 +20,7 @@ theorem square_cross_quantile_window_of_tails
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (W : WNSpace → Ω → ℝ)
     (hW : IsWhiteNoise P W) (ξ : ℝ) (n : ℕ)
-    (p T : ℝ) (hp : 0 < p) (hp1 : p < 1) (hT : 0 < T)
+    (p T : ℝ) (hp : 0 < p) (hp1 : p < 1) (_hT : 0 < T)
     (hlo : P {ω | lenObs ξ (phiMN W P 0 n) (rectAB 1 1) ω <
       T⁻¹ * lambdaN ξ W P n} < ENNReal.ofReal p)
     (hhi : P {ω | T * lambdaN ξ W P n <

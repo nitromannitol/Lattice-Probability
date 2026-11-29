@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCShortGrid at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCShortGrid at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRepairedInputs
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DGeom
 
@@ -64,7 +64,7 @@ theorem laneC_short_grid_covers {z : ℂ}
   · simp only [laneCShortBlocks, Finset.mem_product, Finset.mem_Icc]
     exact ⟨⟨hxlo, hxhi⟩, hylo, hyhi⟩
   · simp only [T20.dyBlock, pow_succ, pow_zero, Complex.mem_reProdIm, mem_Icc]
-    constructor <;> constructor <;> dsimp [b] <;> push_cast <;>
+    constructor <;> constructor <;> dsimp [b] <;>
       nlinarith [Int.floor_le (8 * z.re), Int.lt_floor_add_one (8 * z.re),
         Int.floor_le (8 * z.im), Int.lt_floor_add_one (8 * z.im)]
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearRoundOsc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearRoundOsc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearbyIdx
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundShapes
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLargeAnnulusOsc
@@ -25,9 +25,9 @@ theorem j1_round_outer_radius_eq {K m : ℕ} (hmK : m ≤ K) :
 theorem j1_nearby_round_oscillation_bad_event :
     ∃ C σ : ℝ, 0 < C ∧ 0 < σ ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-      (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-      (K m : ℕ) (hmK : m + 1 ≤ K)
-      (x : ℝ) (hx : 0 ≤ x),
+      (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+      (K m : ℕ) (_hmK : m + 1 ≤ K)
+      (x : ℝ) (_hx : 0 ≤ x),
       P.real {ω | ∃ b ∈ j1NearbyIdx K,
         ∃ z ∈ j1SourceCross K m b,
           (2 : ℝ) ^ (m + 1) * x <

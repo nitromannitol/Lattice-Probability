@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundPolarScale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundPolarScale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail
 
  
@@ -170,7 +170,7 @@ theorem around_cfgOpens_translate (x : ℂ) {r : ℝ} (hr : 0 < r) (j : Fin 4) :
   rw [around_cfgOpens_scale x hr j, around_cfgOpens_scale 0 hr j, image_image]
   congr 1
   funext z
-  simp [Function.comp_def, add_comm]
+  simp [add_comm]
 
  
 theorem around_cfgSet₁_translate (x : ℂ) {r : ℝ} (hr : 0 < r) (j : Fin 4) :
@@ -179,7 +179,7 @@ theorem around_cfgSet₁_translate (x : ℂ) {r : ℝ} (hr : 0 < r) (j : Fin 4) 
   rw [around_cfgSet₁_scale x hr j, around_cfgSet₁_scale 0 hr j, image_image]
   congr 1
   funext z
-  simp [Function.comp_def, add_comm]
+  simp [add_comm]
 
  
 theorem around_cfgSet₂_translate (x : ℂ) {r : ℝ} (hr : 0 < r) (j : Fin 4) :
@@ -188,6 +188,6 @@ theorem around_cfgSet₂_translate (x : ℂ) {r : ℝ} (hr : 0 < r) (j : Fin 4) 
   rw [around_cfgSet₂_scale x hr j, around_cfgSet₂_scale 0 hr j, image_image]
   congr 1
   funext z
-  simp [Function.comp_def, add_comm]
+  simp [add_comm]
 
 end SupercriticalLQGUniqueness.B2.DG20Pt

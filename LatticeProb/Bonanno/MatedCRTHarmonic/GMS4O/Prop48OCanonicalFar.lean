@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4O.Prop48OCanonicalFar at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.GMS4O.Prop48OCanonicalFar at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalH3
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48ZeroIG
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4cS.WholePlaneFunctional
@@ -412,7 +412,7 @@ lemma p48o_exp_neg_le_factorial {y : ℝ} (hy : 0 < y) (n : ℕ) :
 
 /-- The real arithmetic turning the integrated A.3 bound into the source rate `ε^ζ` ([18] (4.36)). -/
 lemma p48o_far_rate_arith {ε ζ p p₀ q' C3 Kp K₀ Kq b : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
-    (hζ : 0 < ζ) (hp : 1 ≤ p) (hpp₀ : p < p₀) (hq' : 1 < q') (hC3 : 0 ≤ C3) (hKp : 0 ≤ Kp)
+    (hζ : 0 < ζ) (hp : 1 ≤ p) (_hpp₀ : p < p₀) (hq' : 1 < q') (hC3 : 0 ≤ C3) (hKp : 0 ≤ Kp)
     (hK₀ : 0 ≤ K₀) (hKq : 0 ≤ Kq) (hb : 0 < b) :
     (C3 * ((8 * ε ^ (4 * ζ)) ^ ((1 / 2 : ℝ) * p) * Kp +
         Real.exp (-(b / (8 * ε ^ (4 * ζ)) ^ ((1 : ℝ) - 1 / 2))) * K₀ ^ (p / p₀))) ^ (1 / p) *

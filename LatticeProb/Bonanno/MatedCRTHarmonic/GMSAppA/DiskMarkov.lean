@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.DiskMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.GMSAppA.DiskMarkov at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA4
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4N6
@@ -75,6 +75,7 @@ variable {h : Ω → DistC}
 lemma measurable_G (M : DiskMarkov P h) (hh : Measurable h) : Measurable M.G :=
   M.G_meas.mono (extSigma_le hh) le_rfl
 
+omit [MeasurableSpace Ω] in
 /-- the circle average `h_1(0)` is `σ(h|_{ℂ∖𝔻})`-measurable -/
 lemma measurable_circleAvg_one (h : Ω → DistC) :
     Measurable[extSigma h] fun ω => circleAvg (h ω) 1 0 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.AreaTestL1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.ConeLemmaA10.AreaTestL1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, linter-suggested tactic edits are applied and unused binder names are renamed.
    Changed for Lean v4.35: UniformIntegrable no longer contains the measurability of the family.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal and eLpNorm_eq_eLpNorm' take the measurability argument, eLpNorm_le_eLpNorm_of_exponent_le no longer does.
    Changed for Lean v4.35: the measurability argument of tendsto_integral_of_L1' (dropped from its signature) removed. -/
@@ -118,7 +118,7 @@ lemma uniformIntegrable_one_of_uniform_eLpNorm_gt_one
       calc
         eLpNorm (F k) 1 ν ≤
             eLpNorm (F k) q ν * ν Set.univ ^ a := by
-              convert hqcomp using 1 <;> simp [a]
+              convert hqcomp using 1; simp [a]
         _ ≤ C * δ ^ a := by
               exact mul_le_mul
                 ((eLpNorm_mono_measure (F k) hνle).trans (hbound k))
@@ -154,7 +154,7 @@ unit-disk mass. -/
 lemma approxTestIntegral_abs_le_diskMass
     (hH : LQGDimension.IsGFFCircleAverage H P) (f : ℂ → ℝ)
     (hfs : tsupport f ⊆ ball (0 : ℂ) 1) {B : ℝ}
-    (hB0 : 0 ≤ B) (hB : ∀ z, ‖f z‖ ≤ B) (k : ℕ) (ω : Ω) :
+    (_hB0 : 0 ≤ B) (hB : ∀ z, ‖f z‖ ≤ B) (k : ℕ) (ω : Ω) :
     |approxTestIntegral (γ := γ) (H := H) f k ω| ≤
       B * (MatedCRTHarmonic.GMSLemma27.lqgApprox γ H k ω
         (ball (0 : ℂ) 1)).toReal := by
@@ -194,7 +194,7 @@ theorem uniformIntegrable_approxTestIntegral
     by_cases hz : z ∈ tsupport f
     · have hzB : ‖f z‖ ≤ B₀ := by simpa using hB₀ z hz
       exact hzB.trans (le_max_left _ _)
-    · simpa [B, image_eq_zero_of_notMem_tsupport hz]
+    · simp [B, image_eq_zero_of_notMem_tsupport hz]
   obtain ⟨hp, C, hCtop, hmoment⟩ :=
     exists_unitDisk_approx_moment hH hHm hγ hγ2
   let p : ℝ := unitApproxMomentP γ
@@ -468,7 +468,7 @@ lemma integral_approxTestIntegral_eq_volume_of_fit
 /-- Compact support strictly inside the normalization disk gives a common positive margin, so
 all sufficiently fine approximations have the exact first moment. -/
 lemma eventually_fit_of_tsupport_subset_unitDisk {f : ℂ → ℝ}
-    (hf : Continuous f) (hfs : tsupport f ⊆ ball (0 : ℂ) 1) :
+    (_hf : Continuous f) (hfs : tsupport f ⊆ ball (0 : ℂ) 1) :
     ∀ᶠ k : ℕ in atTop, ∀ z ∈ tsupport f,
       ‖z‖ + MatedCRTHarmonic.GMSLemma27.dyadicRadius k ≤ 1 := by
   have hcompact : IsCompact (tsupport f) :=

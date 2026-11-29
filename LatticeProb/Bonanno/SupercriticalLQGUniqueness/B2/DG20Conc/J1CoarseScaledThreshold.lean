@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseScaledThreshold at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseScaledThreshold at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseThreshold
 
  
@@ -27,7 +27,7 @@ theorem j1_coarse_scaled_lower_threshold
 
 theorem j1_coarse_scaled_upper_threshold
     (ξ B T r L : ℝ) (hB : 0 ≤ B) (hT : 0 < T)
-    (hr : 0 ≤ r) :
+    (_hr : 0 ≤ r) :
     ENNReal.ofReal (Real.exp (|ξ| * B *
         Real.log (j1CoarseTailParameter ξ B T))) *
       ENNReal.ofReal (j1CoarseTailParameter ξ B T * (r * L)) =

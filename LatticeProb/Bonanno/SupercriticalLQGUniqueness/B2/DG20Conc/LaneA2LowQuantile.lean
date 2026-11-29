@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowQuantile at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowQuantile at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowGeom
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneALaw
 
@@ -20,7 +20,7 @@ theorem laneA2_low_quantile_bounds {ξ p : ℝ} (hp : 0 < p)
     (hpHalf : p < 2⁻¹) :
     ∃ E Q : ℝ, 0 < E ∧ 0 < Q ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ), m ≤ 2 →
         ellN ξ W P m (ENNReal.ofReal p) ≤ E ∧
         Q ≤ LambdaN ξ W P m (ENNReal.ofReal p) *

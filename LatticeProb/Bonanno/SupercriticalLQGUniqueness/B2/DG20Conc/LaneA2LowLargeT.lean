@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowThreshold
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2RateAbsorb
 
@@ -35,9 +35,9 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
     (hp : 0 < p) (hpHalf : p < 2⁻¹) :
     ∃ H C c : ℝ, 36 ≤ H ∧ 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (m : ℕ) (hm : m ≤ 2) (B : ℝ) (hB : 1 ≤ B)
-        (T : ℝ) (hT : H < T) (v : Circle) (z : ℂ),
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (m : ℕ) (_hm : m ≤ 2) (B : ℝ) (_hB : 1 ≤ B)
+        (T : ℝ) (_hT : H < T) (v : Circle) (z : ℂ),
         P {ω | T20B.mrectLen ξ (fun x => phiMN W P 0 m x ω) 3 v z 1 3 <
           (B^4 * T)⁻¹ * ellN ξ W P m (ENNReal.ofReal p)} ≤
           ENNReal.ofReal (C * Real.exp (-c * (Real.log T)^2)) ∧

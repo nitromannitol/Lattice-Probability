@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Rate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Rate at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2BridgeThreshold
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneAShift
 
@@ -44,6 +44,6 @@ theorem laneA2_sqrt_shifted_log_rate {S T : ℝ}
       · positivity
       · exact mul_le_mul_of_nonneg_left hll (by norm_num)
     _ ≤ (Real.log (S / 2))^2 / Real.log (Real.log (S / 2)) := by
-      convert hbase using 1 <;> norm_num
+      convert hbase using 1
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FineStart at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FineStart at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BlockAroundScale
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CrossRange
@@ -27,7 +27,7 @@ theorem j1_fine_start_gt_three {K : ℕ} (hK : 64 ≤ K)
     exact hh
   have hp : (2 : ℝ)^8 ≤ (2 : ℝ)^(Real.sqrt K) := by
     convert Real.rpow_le_rpow_of_exponent_le
-      (by norm_num : (1 : ℝ) ≤ 2) hs using 1 <;> norm_num
+      (by norm_num : (1 : ℝ) ≤ 2) hs using 1; norm_num
   norm_num at hp
   linarith
 

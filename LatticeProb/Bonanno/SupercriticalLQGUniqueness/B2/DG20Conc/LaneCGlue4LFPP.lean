@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCGlue4LFPP at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCGlue4LFPP at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Strong.Glue
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCDoublePrimeConnector
@@ -57,7 +57,7 @@ theorem laneC_concat4_eq_strong_glue4 (g₀ g₁ g₂ g₃ : ℝ → ℂ) :
       (fun t => Strong.glue4 g₀ g₁ g₂ g₃ (4 * t)) (Icc 0 1) := by
   intro t ht
   simp only [laneCConcat4, concatPath, Strong.glue4]
-  split_ifs <;> try (congr 1 <;> ring) <;> linarith
+  split_ifs <;> try (congr 1; ring) <;> linarith
 
  
 

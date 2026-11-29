@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CoarseSup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CoarseSup at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Motion3
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldMax
 
@@ -21,9 +21,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 theorem laneA2_coarse_sup_three :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
-        (ha1 : a ≤ 1) (hb1 : b ≤ 1) (M : ℝ) (hM : 0 < M),
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (a b : ℝ) (_ha : 0 ≤ a) (_hb : 0 ≤ b)
+        (_ha1 : a ≤ 1) (_hb1 : b ≤ 1) (M : ℝ) (_hM : 0 < M),
         P {ω | M < ⨆ z : (rectAB a b).toSet, |phiMN W P 0 3 z ω|} ≤
           ENNReal.ofReal (C * Real.exp (-((M / A) ^ 2 * 3 / Real.log 4))) := by
   obtain ⟨C₀, hC₀, htail⟩ := prop2_tail

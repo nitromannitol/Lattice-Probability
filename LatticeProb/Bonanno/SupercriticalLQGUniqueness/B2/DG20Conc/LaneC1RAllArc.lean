@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RAllArc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RAllArc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RQuadrant
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRefXCost
 
@@ -41,7 +41,7 @@ def LaneC1RDetour (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) (c : ℂ) (r :
       (t₁ = 1 ∧ α 1 ∈ (rectAB 1 1).side₂))
 
  
-def LaneC1RDetourHyp (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) (c : ℂ) (r : ℝ)
+def LaneC1RDetourHyp (_D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) (c : ℂ) (r : ℝ)
     (γ : ℝ → ℂ) : Prop :=
   a ≤ b ∧ ContinuousOn ρ (Icc a b) ∧ 0 < r ∧
     (∀ x ∈ Icc a b, r < dist (ρ x) c ∧ dist (ρ x) c < 2 * r) ∧

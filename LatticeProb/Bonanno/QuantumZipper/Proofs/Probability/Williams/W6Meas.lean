@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed; one proof step is completed after the replacement of a deprecated name.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Fin4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Glue
@@ -135,14 +135,14 @@ theorem measurable_hatKill_gen (hc : ∀ x, Continuous (f x)) (hm : ∀ t, Measu
     (a : ℝ) {n : ℕ} (u : Fin n → ℝ≥0) (U : ℝ≥0) {g : (Fin n → ℝ) → ℝ≥0∞} (hg : Measurable g) :
     Measurable fun x => hatKill a u U g (f x) :=
   Measurable.ite (measurableSet_lt measurable_const (measurable_lastPass_postLast_gen hc hm a))
-    (hg.comp (measurable_pi_iff.2 fun i => measurable_postLast_gen hc hm measurable_const))
+    (hg.comp (measurable_pi_iff.2 fun _i => measurable_postLast_gen hc hm measurable_const))
     measurable_const
 
 theorem measurable_revKill_gen (hc : ∀ x, Continuous (f x)) (hm : ∀ t, Measurable fun x => f x t)
     (a : ℝ) {n : ℕ} (u : Fin n → ℝ≥0) (U : ℝ≥0) {g : (Fin n → ℝ) → ℝ≥0∞} (hg : Measurable g) :
     Measurable fun x => revKill a u U g (f x) :=
   Measurable.ite (measurableSet_lt measurable_const (measurable_hitLevel_gen hc hm (-a)))
-    (hg.comp (measurable_pi_iff.2 fun i => measurable_revHit_gen hc hm a measurable_const))
+    (hg.comp (measurable_pi_iff.2 fun _i => measurable_revHit_gen hc hm a measurable_const))
     measurable_const
 
 theorem measurable_phiZ_gen (hc₁ : ∀ x, Continuous (f₁ x)) (hm₁ : ∀ t, Measurable fun x => f₁ x t)
@@ -210,7 +210,9 @@ theorem lintegral_hatKill_eq_revKill (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 <
   rw [lintegral_map hg hφ₁, lintegral_map hg hφ₂, ← lintegral_indicator hS₁,
     ← lintegral_indicator hS₂] at h
   convert h using 2 with ω ω
-  · simp only [hatKill, indicator, mem_setOf_eq]
-  · simp only [revKill, revHit, indicator, mem_setOf_eq]
+  · simp only [hatKill, indicator, Set.mem_ofPred_eq]
+  · simp only [revKill, revHit, indicator, Set.mem_ofPred_eq]
+    funext ω
+    split_ifs with h <;> simp [h]
 
 end QuantumZipper.Williams

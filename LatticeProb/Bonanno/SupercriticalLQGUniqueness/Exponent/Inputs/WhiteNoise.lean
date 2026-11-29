@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Inputs.WhiteNoise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.Exponent.Inputs.WhiteNoise at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Up0
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Law
@@ -20,6 +20,7 @@ open LQGMetric LQGMetric.WhiteNoise LQGMetric.DDDF
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 
  
+omit [MeasurableSpace Ω] in
 theorem square_crossing_pos_finite {ξ : ℝ} {Y : ℂ → Ω → ℝ}
     (hYc : ∀ ω, Continuous fun x => Y x ω) (ω : Ω) :
     0 < lenObs ξ Y (rectAB 1 1) ω ∧

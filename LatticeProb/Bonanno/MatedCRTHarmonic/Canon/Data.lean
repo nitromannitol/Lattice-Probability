@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.Canon.Data at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.Canon.Data at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CellModel
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.ConeRealization
@@ -73,8 +73,8 @@ theorem measurable_normalizedWholePlane
     (((LQGMetric.measurable_circleAvg_left 1 0).comp D.gff₀.measurable).neg)
 
 def referenceSample
-    (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
-    (hγ : γ ∈ Ioo (0 : ℝ) 2) (ω : Ω) : ReferenceSample :=
+    (_D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+    (_hγ : γ ∈ Ioo (0 : ℝ) 2) (ω : Ω) : ReferenceSample :=
   { wholePlaneGFF := normalizeWholePlane (X₀ ω)
     wholePlaneArea := CellScaling.lqgArea γ (normalizeWholePlane (X₀ ω))
     igField := hIG₀ ω

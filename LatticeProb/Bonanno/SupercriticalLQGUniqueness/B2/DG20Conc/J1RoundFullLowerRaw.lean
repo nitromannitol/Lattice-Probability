@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundFullLowerRaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundFullLowerRaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearRoundFullTransfer
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearRoundOsc
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseScaledThreshold
@@ -21,10 +21,10 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 theorem j1_round_full_lower_raw_of_fine_tail (ξ : ℝ) :
     ∃ C σ : ℝ, 0 < C ∧ 0 < σ ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-      (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-      (K n m : ℕ) (hKn : K ≤ n) (hmK : m + 1 ≤ K)
-      (T L : ℝ) (hT : 0 < T)
-      (hs : 3 < j1CoarseTailParameter ξ ((2 : ℝ) ^ (m + 1)) T)
+      (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+      (K n m : ℕ) (_hKn : K ≤ n) (_hmK : m + 1 ≤ K)
+      (T L : ℝ) (_hT : 0 < T)
+      (_hs : 3 < j1CoarseTailParameter ξ ((2 : ℝ) ^ (m + 1)) T)
       (A : ℝ≥0∞),
       (P {ω | ∃ b ∈ T20B.nearIdx K,
         crossLenIn ξ (fun z => phiMN W P K n z ω)

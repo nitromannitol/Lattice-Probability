@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundAroundScale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundAroundScale at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundAroundShape
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1AffineAround
 
@@ -50,17 +50,17 @@ theorem j1_source_round_around_le
       {z : ℂ | (2 : ℝ)^m < dist z 0 ∧
         dist z 0 < 2 * (2 : ℝ)^m} =
       LaneCInputs.sourceAround K m b := by
-    convert j1_round_around_image_source hmK b using 1 <;>
+    convert j1_round_around_image_source hmK b using 1;
       simp only [r, c, add_comm]
   have hE : (fun z : ℂ => c + (r : ℂ) * z) ''
       Metric.sphere (0 : ℂ) ((2 : ℝ)^m) =
       LaneCInputs.sourceInner K m b := by
-    convert j1_round_inner_image_source hmK b using 1 <;>
+    convert j1_round_inner_image_source hmK b using 1;
       simp only [r, c, add_comm]
   have hF : (fun z : ℂ => c + (r : ℂ) * z) ''
       Metric.sphere (0 : ℂ) (2 * (2 : ℝ)^m) =
       LaneCInputs.sourceOuter K m b := by
-    convert j1_round_outer_image_source hmK b using 1 <;>
+    convert j1_round_outer_image_source hmK b using 1;
       simp only [r, c, add_comm]
   rw [hU, hE, hF] at hh
   simpa only [r, c, add_comm] using hh

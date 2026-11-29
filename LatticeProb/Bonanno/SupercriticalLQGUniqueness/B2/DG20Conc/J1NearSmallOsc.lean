@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearSmallOsc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearSmallOsc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1NearbyIdx
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSmallAnnulusOsc
 
@@ -18,8 +18,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 theorem j1_nearby_small_oscillation_bad_event :
     ∃ C σ : ℝ, 0 < C ∧ 0 < σ ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-      (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-      (K : ℕ) (hK : 3 ≤ K) (x : ℝ) (hx : 0 ≤ x),
+      (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+      (K : ℕ) (_hK : 3 ≤ K) (x : ℝ) (_hx : 0 ≤ x),
       P.real {ω | ∃ i : Bool, ∃ b ∈ j1NearbyIdx K,
         ∃ z ∈ laneBBlockAnnulus i (T20.dyCenter K b) K,
           5 * x < |phiMN W P 0 K z ω -

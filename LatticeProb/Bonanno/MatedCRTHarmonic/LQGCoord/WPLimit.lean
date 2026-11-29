@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.WPLimit at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.LQGCoord.WPLimit at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPMass
 
@@ -43,7 +43,7 @@ theorem exists_ae_limit_of_summable {Ω : Type*} [MeasurableSpace Ω] {P : Measu
     rw [← ENNReal.ofReal_tsum_of_nonneg hb0 hb]
     exact ENNReal.ofReal_ne_top
   have hae : ∀ᵐ ω ∂P, ∑' j, ENNReal.ofReal (d j ω) ≠ ⊤ :=
-    (ae_lt_top' (AEMeasurable.ennreal_tsum hdm) hsum).mono fun ω h => h.ne
+    (ae_lt_top' (AEMeasurable.tsum hdm) hsum).mono fun ω h => h.ne
   have hsumm : ∀ᵐ ω ∂P, Summable fun j => d j ω := by
     filter_upwards [hae] with ω h
     have := ENNReal.summable_toReal h

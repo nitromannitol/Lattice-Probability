@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Thm18.RTMeas2CGlue at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.Thm18.RTMeas2CGlue at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and a deprecated import is replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.R18T6Defs
@@ -125,7 +125,7 @@ import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsets
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMLLN
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.FractionalMoments
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaOffsets
