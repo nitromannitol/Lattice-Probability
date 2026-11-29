@@ -1,12 +1,12 @@
 # Module path migration
 
 Lattice-Probability moved modules between folders. Declaration names and namespaces did not change; only
-module paths did. A dependent that bumps its pin rewrites its imports with
-`python3 lp4move.py dependent MIGRATION.md` (or by hand from the list below). Each line is
-`old module -> new module`, sorted by the old module.
+module paths did. A dependent that bumps its pin rewrites its imports, from its own checkout, with
+`python3 .lake/packages/lattice-probability/tools/move_modules.py dependent .lake/packages/lattice-probability/MIGRATION.md`
+(or by hand from the list below). Each line is `old module -> new module`, sorted by the old module.
 
-Stage note: stage A (LP-4): External statements next to their proofs, the loose top-level modules, Support, Data, Order, Euclidean, OpenAI, Vendor, ParticleDrivenAgree, Probability and Prob/Percolation moved to topic folders.
-Stage note: stage B (LP-4): the modules copied from Leonardo Bonanno's lean-formalizations (Bonanno/) and the top-level ReflectedGMS/ moved into the topic folders LQG (Metric, MatedCRT, QuantumZipper, Dimension, HigherDim, Supercritical), Walk (ReflectedGMS, Reflected), Prob/BrownianBalls, Network/MeshOnly and Gauss/GaussianLQG.lean; the aggregator modules LatticeProb.Bonanno, LatticeProb.MatedCRT and LatticeProb.ReflectedGMS are removed: import the umbrella of the folder (for example LatticeProb.LQG) or single modules
+Stage note: stage A: External statements next to their proofs, the loose top-level modules, Support, Data, Order, Euclidean, OpenAI, Vendor, ParticleDrivenAgree, Probability and Prob/Percolation moved to topic folders.
+Stage note: stage B: the modules copied from Leonardo Bonanno's lean-formalizations (Bonanno/) and the top-level ReflectedGMS/ moved into the topic folders LQG (Metric, MatedCRT, QuantumZipper, Dimension, HigherDim, Supercritical), Walk (ReflectedGMS, Reflected), Prob/BrownianBalls, Network/MeshOnly and Gauss/GaussianLQG.lean; the aggregator modules LatticeProb.Bonanno, LatticeProb.MatedCRT and LatticeProb.ReflectedGMS are removed: import the umbrella of the folder (for example LatticeProb.LQG) or single modules
 
 - `LatticeProb.Bonanno.BouRabeeGwynne.AbsorbingExcursionKernel` -> `LatticeProb.Prob.BrownianBalls.AbsorbingExcursionKernel`
 - `LatticeProb.Bonanno.BouRabeeGwynne.ActualStoppedLawComparison` -> `LatticeProb.Prob.BrownianBalls.ActualStoppedLawComparison`
