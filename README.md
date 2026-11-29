@@ -264,12 +264,12 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 <details>
 <summary>The modules adapted from Leonardo Bonanno's <code>lean-formalizations</code></summary>
 
-- `LatticeProb/Topology/ComponentVisitCodes/CurveSpace.lean`
+- `LatticeProb/Topology/StoppedKnotsAndSegments/CurveSpace.lean`
 - `LatticeProb/Prob/BrownianExcursions/BoundedStopping.lean`
 - `LatticeProb/Network/Dirichlet.lean`
 - `LatticeProb/Network/FiniteCalculus.lean`
 - `LatticeProb/Prob/SupportedLaw.lean`
-- `LatticeProb/Prob/WalkBrownianCoupling/LevyProkhorovMaps.lean`
+- `LatticeProb/Prob/LevyProkhorovDistance/LevyProkhorovMaps.lean`
 - `LatticeProb/Prob/WalkBrownianCoupling/DependentKernelMap.lean`
 - `LatticeProb/Prob/TotalVariationAndPhaseConvergence/SubcouplingCompletion.lean`
 - `LatticeProb/Prob/TotalVariationAndPhaseConvergence/MatchedCellCoupling.lean`
@@ -299,7 +299,7 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Prob/BrownianExitEstimates/BrownianStoppedLimit.lean`
 - `LatticeProb/Prob/BrownianExitEstimates/BrownianPathHarmonicExit.lean`
 - `LatticeProb/Prob/QuantilesAndStieltjesMeasures/Quantile.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/BinomialTail.lean`
+- `LatticeProb/Prob/BernsteinMomentBounds/BinomialTail.lean`
 - `LatticeProb/Prob/WeakConvergenceAndTightness/SkorokhodPartition.lean`
 - `LatticeProb/Prob/WeakConvergenceAndTightness/SkorokhodMix.lean`
 - `LatticeProb/Prob/HittingAndExitTimes/TrivialSigma.lean`
