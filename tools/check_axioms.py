@@ -172,8 +172,8 @@ def inspection_program(sources, phase, identity):
     modules = [r["module"] for r in sources]
     if len(modules) != len(set(modules)) or "LatticeProb" not in modules:
         raise GateError("invalid module selection")
-    # JSON string literals are also Lean string literals for the module paths here.
-    quoted = ", ".join(json.dumps(m, ensure_ascii=False) for m in modules)
+    # The program reads its module selection from its own direct imports (every selected module and Lean),
+    # so that no literal of thousands of module names reaches the code generator.
     # A non-module inspector loads the full private import environment in Lean
     # 4.32, including legacy and module-system sources. It retains every kernel
     # declaration; `import all` is forbidden without a `module` header.
@@ -181,14 +181,15 @@ def inspection_program(sources, phase, identity):
     body = r'''open Lean Elab Command
 run_cmd liftCoreM do
   let env ← getEnv
-  let selected : List String := [MODULES]
+  let selected : Array Name := (env.header.imports.map (·.module)).filter (· != `Lean)
+  let selectedSet : NameSet := selected.foldl (fun s m => s.insert m) {}
   for m in selected do
-    IO.println ("LIB-MODULE " ++ (Json.str m).compress)
+    IO.println ("LIB-MODULE " ++ (Json.str m.toString).compress)
   let mut count := 0
   for (n, ci) in env.constants.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let some m := env.header.moduleNames[idx.toNat]? | throwError "invalid module index"
-    if !selected.contains m.toString then continue
+    if !selectedSet.contains m then continue
     let kind := match ci with
       | .defnInfo _ => "definition"
       | .thmInfo _ => "theorem"
@@ -206,12 +207,12 @@ CLOSURE
   if count == 0 then throwError "empty production constant census"
   IO.println ("LIB-END " ++ (Json.mkObj [("phase", Json.str "PHASE"),
     ("identity", Json.str "IDENTITY"), ("count", toJson count),
-    ("module_count", toJson selected.length)]).compress)
+    ("module_count", toJson selected.size)]).compress)
 '''
     closure = '''    let axioms ← collectAxioms n
     IO.println ("LIB-AXIOMS " ++ (Json.mkObj [("name", Json.str n.toString),
       ("axioms", toJson (axioms.map (·.toString)))]).compress)'''
-    return imports + body.replace("MODULES", quoted).replace("CLOSURE", closure if phase == "closure" else "").replace("PHASE", phase).replace("IDENTITY", identity)
+    return imports + body.replace("CLOSURE", closure if phase == "closure" else "").replace("PHASE", phase).replace("IDENTITY", identity)
 
 
 def parse_inspection(result, sources, phase, identity):
