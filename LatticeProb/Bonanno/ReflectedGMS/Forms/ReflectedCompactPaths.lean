@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedCompactPaths at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.ReflectedCompactPaths at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicSupport
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicLeftLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicDensity
@@ -127,6 +127,7 @@ end ResolventCompactSpace
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem exists_compact_limit_of_vertex_coordinate_limits [DecidableEq V]
     {G : ConductanceGraph V} {m : V → ℝ} (hm : ∀ v, 0 < m v)
     {A : Type*} (path : A → V) (l : Filter A) [NeBot l]
@@ -152,6 +153,7 @@ private theorem exists_compact_limit_of_vertex_coordinate_limits [DecidableEq V]
       G m hm path l iLim rLim hiLim hr
   exact ⟨p, hp.1⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem undiscountedPotential_limit [DecidableEq V]
     {G : ConductanceGraph V} {m : V → ℝ} {PF : ProcessFamily V}
     (z y : V) (ω : PF.Ω) (S : Set ℝ≥0) (t : ℝ≥0)
@@ -174,6 +176,7 @@ private theorem undiscountedPotential_limit [DecidableEq V]
   rw [← Real.exp_add]
   simp
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem compact_right_limit [DecidableEq V]
     {G : ConductanceGraph V} {m : V → ℝ} (hm : ∀ v, 0 < m v)
     {PF : ProcessFamily V} (z : V) (ω : PF.Ω)
@@ -203,6 +206,7 @@ private theorem compact_right_limit [DecidableEq V]
       undiscountedPotential_limit z y ω _ t
         (fun s hs => hdefined s hs.1) hc⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem compact_left_limit [DecidableEq V]
     {G : ConductanceGraph V} {m : V → ℝ} (hm : ∀ v, 0 < m v)
     {PF : ProcessFamily V} (z : V) (ω : PF.Ω)

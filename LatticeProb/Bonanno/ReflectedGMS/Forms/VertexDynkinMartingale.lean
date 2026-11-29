@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexDynkinMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexDynkinMartingale at commit fdb5cad; the module paths of local imports are changed, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedStateOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedTrajectoryConditional
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
@@ -48,6 +48,7 @@ noncomputable def trajectoryStateIntegral
   ∫ r : ℝ in Icc 0 (t : ℝ),
     f (dyadicLimit (evalProc V) (Real.toNNReal r) γ)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem measurable_trajectoryStateIntegral
     (f : Option V → ℝ) (t : ℝ≥0) :
     Measurable (trajectoryStateIntegral (V := V) f t) := by
@@ -70,6 +71,7 @@ theorem measurable_trajectoryStateIntegral
       hjoint.stronglyMeasurable.integral_prod_right
   exact hsm.measurable
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem norm_trajectoryStateIntegral_le
     (f : Option V → ℝ) (t : ℝ≥0) {C : ℝ} (hf : ∀ q, ‖f q‖ ≤ C)
     (γ : Trajectory V) :
@@ -82,6 +84,7 @@ private theorem norm_trajectoryStateIntegral_le
       norm_setIntegral_le_of_norm_le_const measure_Icc_lt_top (fun r _ ↦ hf _)
     _ = (t : ℝ) * C := by simp [mul_comm]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A canonical bounded-state occupation has the expected deterministic
 finite-horizon bound. -/
 theorem norm_boundedStateOccupationVersion_le
@@ -96,6 +99,7 @@ theorem norm_boundedStateOccupationVersion_le
       norm_setIntegral_le_of_norm_le_const measure_Icc_lt_top (fun r _ ↦ hf _)
     _ = (t : ℝ) * C := by simp [mul_comm]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem vertexDynkinIntegrand_bound [DecidableEq V]
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     {alpha : ℝ} (ha : 0 < alpha) (y : V) (q : Option V) :
@@ -118,6 +122,7 @@ theorem vertexDynkinIntegrand_bound [DecidableEq V]
       rw [abs_le]
       constructor <;> linarith
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem measurable_vertexDynkinTrajectoryIncrement [DecidableEq V]
     (G : ConductanceGraph V) (m : V → ℝ) (alpha : ℝ) (y : V) (t : ℝ≥0) :
     Measurable (fun γ : Trajectory V ↦
@@ -128,6 +133,7 @@ private theorem measurable_vertexDynkinTrajectoryIncrement [DecidableEq V]
       (measurable_pi_apply t)).sub
     (measurable_trajectoryStateIntegral (vertexDynkinIntegrand G m alpha y) t)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem norm_vertexDynkinTrajectoryIncrement_le [DecidableEq V]
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     {alpha : ℝ} (ha : 0 < alpha) (y : V) (t : ℝ≥0) (γ : Trajectory V) :
@@ -151,6 +157,7 @@ private theorem norm_vertexDynkinTrajectoryIncrement_le [DecidableEq V]
       · exact norm_trajectoryStateIntegral_le _ t
           (vertexDynkinIntegrand_bound G m hm ha y) γ
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem unweight_vertexDynkinGenerator [DecidableEq V]
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     {alpha : ℝ} (ha : 0 < alpha) (y x : V) :
@@ -310,7 +317,7 @@ private theorem integral_vertexDynkinTrajectoryIncrement_law [DecidableEq V]
         change (PF.X t ω).elim 0 (vertexOccupationPotential G m alpha · y) =
           (PF.X t ω).elim 0 (unweight m U)
         cases hq : PF.X t ω with
-        | none => simp [hq]
+        | none => simp
         | some z =>
             simpa only [hq, Option.elim_some, U] using
               (unweight_vertexOccupationPotentialValue G m ha z y).symm
@@ -323,6 +330,7 @@ private theorem integral_vertexDynkinTrajectoryIncrement_law [DecidableEq V]
   dsimp only [U, A]
   linarith
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem trajectoryStateIntegral_shiftedPath_eq
     (PF : ProcessFamily V) (f : Option V → ℝ) (s t : ℝ≥0) (ω : PF.Ω)
     (hω : RightRegularAt PF.X ω) :
@@ -338,6 +346,7 @@ theorem trajectoryStateIntegral_shiftedPath_eq
   rw [dyadicLimit_eq_of_rightRegular hshift]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem boundedStateOccupationVersion_add_increment_ae
     {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
     {PF : ProcessFamily V} (h : IsReflectedWalk G w hmin PF)
@@ -393,6 +402,7 @@ private theorem boundedStateOccupationVersion_add_increment_ae
   exact (intervalIntegral.integral_add_adjacent_intervals
     (hHint 0 (s : ℝ)) (hHint (s : ℝ) (t : ℝ))).symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem vertexDynkinMartingale_increment_ae [DecidableEq V]
     {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
     {PF : ProcessFamily V}
@@ -464,9 +474,9 @@ theorem vertexDynkinMartingale_isMartingale [DecidableEq V]
     apply hce.trans
     filter_upwards [] with ω
     cases hx : PF.X s ω with
-    | none => simp [hx]
+    | none => simp
     | some x =>
-        simp only [hx, Option.elim_some]
+        simp only [Option.elim_some]
         exact integral_vertexDynkinTrajectoryIncrement_law
           h hG hm hmsum ha (t - s) x y
   have hΦint : Integrable (fun ω ↦ Φ (shiftedPath PF.X s ω)) (PF.P z) := by

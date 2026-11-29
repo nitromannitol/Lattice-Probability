@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceLaplaceResolvent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FiniteTraceLaplaceResolvent at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpPathOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceLaplaceConvergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceOccupationPotential
@@ -28,6 +28,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [Countable V]
   [MeasurableSingletonClass V] [Nontrivial V]
 
+omit [Nontrivial V] in
 private theorem lintegral_discountedVertexOccupation_jumpPath
     (P : Measure ((ℕ → V) × (ℕ → ℝ))) [SFinite P]
     (alpha : ℝ) (y : V) :
@@ -60,6 +61,7 @@ private theorem lintegral_discountedVertexOccupation_jumpPath
     (measurable_prodMk_left
       (TraceLaplaceConvergence.measurableSet_jumpPath_real_eq_some y)) _
 
+omit [Nontrivial V] in
 private theorem expected_jumpPathOccupation_eq_expectedSeries
     (κ : Kernel V V) [IsMarkovKernel κ] (w : V → ℝ) (hw : ∀ z, 0 < w z)
     {alpha : ℝ} (halpha : 0 < alpha) (x y : V) :
@@ -83,6 +85,7 @@ private theorem expected_jumpPathOccupation_eq_expectedSeries
   filter_upwards [hnonneg] with p hT
   exact discountedVertexOccupation_jumpPath_eq_series p halpha hT y
 
+omit [Nontrivial V] in
 private theorem jumpPath_laplace_eq_expectedOccupation
     (κ : Kernel V V) [IsMarkovKernel κ] (w : V → ℝ) (hw : ∀ z, 0 < w z)
     {alpha : ℝ} (halpha : 0 < alpha) (x y : V) :

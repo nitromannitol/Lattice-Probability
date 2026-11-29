@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupKernelLaplace at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SemigroupKernelLaplace at commit fdb5cad; the module paths of local imports are changed, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupAlphaLaplace
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupKernel
 
@@ -38,7 +38,7 @@ theorem integrableOn_exp_neg_alpha_mul_semigroupKernel
     semigroupKernel G m (Real.toNNReal t) x y) (volume.restrict (Ioi 0))
   convert hv using 1
   ext t
-  simp only [Function.comp_def, map_smul, vertexEvaluation_apply,
+  simp only [map_smul, vertexEvaluation_apply,
     smul_eq_mul, semigroupKernel, u]
 
 /-- The vertex-kernel transform equals the decoded full-domain resolvent at

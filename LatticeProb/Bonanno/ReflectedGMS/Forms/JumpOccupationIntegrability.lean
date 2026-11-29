@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.JumpOccupationIntegrability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.JumpOccupationIntegrability at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryJumpOccupation
 
 /-! Positive speed mass upgrades the stationary jump-occupation estimate to
@@ -17,6 +17,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [Nontrivial V] in
 theorem smul_start_le_reflectedSpeedLaw (PF : ProcessFamily V) (m : V → ℝ) (z : V) :
     ENNReal.ofReal (m z) • PF.P z ≤ reflectedSpeedLaw PF m := by
   unfold reflectedSpeedLaw

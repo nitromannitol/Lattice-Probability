@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ComplexResolvent at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.ComplexResolvent at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ComplexifiedOperator
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventRange
 
@@ -28,7 +28,8 @@ theorem inner_decomposition {V : Type*} (z w : ComplexL2 V) :
   nth_rw 1 [← reconstruction V w]
   simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
     ofReal_inner]
-  apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
+  apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+  ring
 
 end ReflectedGMS.ComplexSequenceSpace
 

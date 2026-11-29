@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationarySpeedMeasure at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationarySpeedMeasure at commit fdb5cad; the module paths of local imports are changed, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupProbabilityKernel
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexCarreDuChamp
 import Mathlib.Probability.Kernel.Composition.MeasureComp
@@ -22,11 +22,13 @@ variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
 noncomputable def vertexSpeedMeasure (m : V → ℝ) : Measure V :=
   Measure.sum (fun x => ENNReal.ofReal (m x) • Measure.dirac x)
 
+omit [Countable V] in
 @[simp] theorem vertexSpeedMeasure_singleton (m : V → ℝ) (x : V) :
     vertexSpeedMeasure m {x} = ENNReal.ofReal (m x) := by
   simp [vertexSpeedMeasure, Measure.sum_apply, Measure.smul_apply,
-    Measure.dirac_apply, Pi.single_apply]
+    Pi.single_apply]
 
+omit [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 theorem vertexSpeedMeasure_isFinite (m : V → ℝ) (hmsum : Summable m) :
     IsFiniteMeasure (vertexSpeedMeasure m) := by
   constructor

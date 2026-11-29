@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnKernelLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.TargetReturnKernelLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused or redundant tactics are removed, unused hypothesis names are prefixed with an underscore, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnConditional
 
 /-!
@@ -27,12 +27,13 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private lemma nullMeasurableSet_inter_stopEvent_of_stopped
     {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ℝ≥0 → Ω → Option V} (hX : ∀ t, Measurable (X t))
     (hii : RightContinuous P X) (hR : RightContinuousAtInfty P X)
     {σ : Ω → WithTop ℝ≥0} (hσm : AEMeasurable σ P)
-    (hσ : IsAEStoppingTime (naturalFiltration X hX) P σ)
+    (_hσ : IsAEStoppingTime (naturalFiltration X hX) P σ)
     {K : Set Ω} (hK : AEMeasurableSetStopped (naturalFiltration X hX) P σ K)
     (v : V) : NullMeasurableSet (K ∩ stopEvent X σ v) P := by
   choose H hHm hHe using hK
@@ -56,6 +57,7 @@ private lemma nullMeasurableSet_inter_stopEvent_of_stopped
     (pastSigma_le hX _ _ (hHm n)).nullMeasurableSet.congr (hHe n).symm
   exact hn.inter hstop
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- The conditional joint law of the holding time at `x` and the next vertex
 of the trace on `A`, after an arbitrary completed stopping time. -/
 theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
@@ -110,9 +112,9 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
     apply Set.disjoint_left.2
     intro ω hv hv'
     by_cases hvA : v ∈ A
-    · simpa [E, hvA] using hv
+    · simp [E, hvA] at hv
     by_cases hv'A : v' ∈ A
-    · simpa [E, hv'A] using hv'
+    · simp [E, hv'A] at hv'
     simp only [E, ite_eq_right hvA] at hv
     simp only [E, ite_eq_right hv'A] at hv'
     exact hvv' (Option.some_inj.1 (hv.1.2.2.2.symm.trans hv'.1.2.2.2))
@@ -120,7 +122,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
     apply Set.disjoint_left.2
     intro ω hd he
     by_cases hvA : v ∈ A
-    · simpa [E, hvA] using he
+    · simp [E, hvA] at he
     simp only [E, ite_eq_right hvA] at he
     have hyv : stoppedValue PF.X ρ ω = some y := hd.2.2.2
     have hvv : stoppedValue PF.X ρ ω = some v := he.1.2.2.2
@@ -269,7 +271,7 @@ theorem measure_targetReturn_completed (h : IsReflectedWalk G w hmin PF)
         exact ⟨hd.1, hexit ▸ hd.2.1, by simpa [hstart, htime] using hystop.1, hval⟩
       · obtain ⟨v, hev⟩ := Set.mem_iUnion.1 he
         by_cases hvA : v ∈ A
-        · simpa [E, hvA] using hev
+        · simp [E, hvA] at hev
         simp only [E, ite_eq_right hvA] at hev
         have hstop : ω ∈ stopEvent PF.X τ x := hev.1.1.2
         have hexit := exit_eq hstop

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SpatialCutoffFromLocalMass at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SpatialCutoffFromLocalMass at commit fdb5cad; the module paths of local imports are changed, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpatialHarmonicCutoff
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpatialRadiusEnergy
 
@@ -116,7 +116,7 @@ theorem restrictGraph_hasFiniteEnergy_norm_representative_of_localPiMass [Counta
     ((hfirst.add hsecond).mul_left 2)
   intro p
   by_cases hc : F.graph.c p.1.1 p.2.1 = 0
-  · simp [ReflectedWalk.ConductanceGraph.gradSq, restrictGraph, hc, Metric.diam_nonneg]
+  · simp [ReflectedWalk.ConductanceGraph.gradSq, restrictGraph, hc]
   · have hadj : F.graph.toSimpleGraph.Adj p.1.1 p.2.1 :=
       lt_of_le_of_ne (F.graph.c_nonneg _ _) (Ne.symm hc)
     have hinc := abs_norm_sub_norm_le_cellDiameters F hF z hz hadj

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.JumpOccupationL1Continuity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.JumpOccupationL1Continuity at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1StateTimeIntegrability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpRateEnergyContinuity
@@ -27,6 +27,7 @@ universe u_1
 variable {V : Type u_1} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [Nontrivial V][DecidableEq V] in
 private theorem integrable_stateVertexCarreDuChamp_toReal
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ x, 0 < m x)
     {u : V → ℝ} (hu : G.HasFiniteEnergy u) :

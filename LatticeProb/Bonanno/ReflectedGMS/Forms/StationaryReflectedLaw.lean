@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryReflectedLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryReflectedLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationarySpeedMeasure
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 
@@ -31,6 +31,7 @@ instance reflectedStartKernel_isMarkov (PF : ProcessFamily V) :
 noncomputable def reflectedSpeedLaw (PF : ProcessFamily V) (m : V → ℝ) : Measure PF.Ω :=
   reflectedStartKernel PF ∘ₘ vertexSpeedMeasure m
 
+omit [Nontrivial V][DecidableEq V] in
 theorem reflectedSpeedLaw_isFinite (PF : ProcessFamily V) (m : V → ℝ)
     (hmsum : Summable m) : IsFiniteMeasure (reflectedSpeedLaw PF m) := by
   let := vertexSpeedMeasure_isFinite m hmsum

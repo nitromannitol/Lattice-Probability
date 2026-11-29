@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedSemigroupAction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedSemigroupAction at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
@@ -30,6 +30,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 
 namespace FullNetworkForm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem semigroup_indic_apply_eq_sqrt_mul_kernel
     (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (t : ℝ≥0) (x y : V) :
@@ -40,6 +41,7 @@ private theorem semigroup_indic_apply_eq_sqrt_mul_kernel
   have hs : Real.sqrt (m x) ≠ 0 := (Real.sqrt_pos.2 (hm x)).ne'
   field_simp [hs]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem inner_indic_eq_mass_mul_unweight [DecidableEq V]
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (u : ValueSpace V) (x : V) :
@@ -51,6 +53,7 @@ private theorem inner_indic_eq_mass_mul_unweight [DecidableEq V]
   field_simp [hs]
   rw [Real.sq_sqrt (hm x).le]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A full weighted `L²(m)` vector is absolutely summable against every row
 of the semigroup kernel. -/
 theorem summable_semigroupKernel_mul_unweight [DecidableEq V]
@@ -80,6 +83,7 @@ theorem summable_semigroupKernel_mul_unweight [DecidableEq V]
             (f z / Real.sqrt (m z))) := by ring
   exact (summable_mul_left_iff (hm x).ne').mp hscaled
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Pointwise kernel action equals the decoded full-form semigroup action on
 the entire weighted `L²(m)` space. -/
 theorem tsum_semigroupKernel_mul_unweight_eq [DecidableEq V]
@@ -119,6 +123,7 @@ theorem tsum_semigroupKernel_mul_unweight_eq [DecidableEq V]
         inner_indic_eq_mass_mul_unweight G m hm _ x
   exact (mul_left_cancel₀ (hm x).ne' (hseries.symm.trans hsemigroup))
 
+omit [Nontrivial V] in
 /-- Every full weighted `L²(m)` vector is integrable against a semigroup
 probability-kernel row. -/
 theorem integrable_unweight_semigroupProbabilityKernel [DecidableEq V]
@@ -139,6 +144,7 @@ theorem integrable_unweight_semigroupProbabilityKernel [DecidableEq V]
   simpa only [μ, semigroupProbabilityKernel_apply_singleton,
     ENNReal.toReal_ofReal (semigroupKernel_nonneg G m hm t x _)] using hnorm
 
+omit [Nontrivial V] in
 /-- Integration against a semigroup probability-kernel row is the decoded
 full-form semigroup action. -/
 theorem integral_unweight_semigroupProbabilityKernel [DecidableEq V]

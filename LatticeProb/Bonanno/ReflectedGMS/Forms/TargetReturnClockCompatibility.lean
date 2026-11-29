@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnClockCompatibility at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetReturnClockCompatibility at commit fdb5cad; the module paths of local imports are changed, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnPairProcessLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetOccupationClock
 import LatticeProb.Bonanno.ReflectedWalk.TimeChange
@@ -76,7 +76,7 @@ theorem occupationClock_eq_of_notMem_Ioo (A : Set V)
     occupationClock A X b ω = occupationClock A X a ω := by
   apply measure_congr
   filter_upwards [volume.ae_ne (b : ℝ)] with s hsb
-  simp only [Set.mem_ofPred_eq, Set.mem_Icc]
+  simp only [Set.mem_Icc]
   apply propext
   constructor
   · intro hs
@@ -106,22 +106,26 @@ noncomputable def targetExitAt (X : ℝ≥0 → Ω → Option V)
     (A : Finset V) (n : ℕ) (ω : Ω) : ℝ≥0 :=
   (exitAfter X (targetReturnTime X A n) ω).untopA
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma coe_targetReturnAt {X : ℝ≥0 → Ω → Option V} {A : Finset V} {n : ℕ} {ω : Ω}
     (hfin : targetReturnTime X A n ω ≠ ⊤) :
     ((targetReturnAt X A n ω : ℝ≥0) : WithTop ℝ≥0) = targetReturnTime X A n ω := by
   exact ReflectedWalk.Theorem16.TimeChange.coe_untopA hfin
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetExit_ne_top {X : ℝ≥0 → Ω → Option V} {A : Finset V} {n : ℕ} {ω : Ω}
     (hfin : targetReturnTime X A (n + 1) ω ≠ ⊤) :
     exitAfter X (targetReturnTime X A n) ω ≠ ⊤ :=
   ne_top_of_le_ne_top hfin (exitAfter_targetReturnTime_le_succ X A n ω)
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma coe_targetExitAt {X : ℝ≥0 → Ω → Option V} {A : Finset V} {n : ℕ} {ω : Ω}
     (hfin : exitAfter X (targetReturnTime X A n) ω ≠ ⊤) :
     ((targetExitAt X A n ω : ℝ≥0) : WithTop ℝ≥0) =
       exitAfter X (targetReturnTime X A n) ω := by
   exact ReflectedWalk.Theorem16.TimeChange.coe_untopA hfin
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetReturnAt_le_exitAt {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     targetReturnAt X A n ω ≤ targetExitAt X A n ω := by
@@ -129,6 +133,7 @@ lemma targetReturnAt_le_exitAt {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     coe_targetExitAt (targetExit_ne_top (hfin (n + 1)))]
   exact le_hitAfter ω
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetExitAt_le_succ {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     targetExitAt X A n ω ≤ targetReturnAt X A (n + 1) ω := by
@@ -136,14 +141,17 @@ lemma targetExitAt_le_succ {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     coe_targetReturnAt (hfin (n + 1))]
   exact exitAfter_targetReturnTime_le_succ X A n ω
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetReturnAt_zero {X : ℝ≥0 → Ω → Option V} {A : Finset V} {ω : Ω} :
     targetReturnAt X A 0 ω = 0 := rfl
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetReturnAt_le_succ {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     targetReturnAt X A n ω ≤ targetReturnAt X A (n + 1) ω :=
   (targetReturnAt_le_exitAt hfin).trans (targetExitAt_le_succ hfin)
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetReturnAt_mono {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {j k : ℕ} {ω : Ω} (hfin : ∀ n, targetReturnTime X A n ω ≠ ⊤) (hjk : j ≤ k) :
     targetReturnAt X A j ω ≤ targetReturnAt X A k ω := by
@@ -154,6 +162,7 @@ lemma targetReturnAt_mono {X : ℝ≥0 → Ω → Option V} {A : Finset V}
       · exact (ih (Nat.lt_succ_iff.1 h)).trans (targetReturnAt_le_succ hfin)
       · rw [Nat.le_antisymm hjk h]
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma eq_stoppedValue_of_mem_target_hold {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤)
     {s : ℝ≥0} (h1 : targetReturnAt X A n ω ≤ s) (h2 : s < targetExitAt X A n ω) :
@@ -169,6 +178,7 @@ lemma eq_stoppedValue_of_mem_target_hold {X : ℝ≥0 → Ω → Option V} {A : 
   simpa using notMem_of_lt_hittingAfter
     (u := X) (s := {o : Option V | o ≠ stoppedValue X (targetReturnTime X A n) ω}) h2' h1
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma notMem_target_of_between_exit_return {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤)
     {s : ℝ≥0} (h1 : targetExitAt X A n ω ≤ s)
@@ -184,6 +194,7 @@ lemma notMem_target_of_between_exit_return {X : ℝ≥0 → Ω → Option V} {A 
   rw [he] at h2'
   exact notMem_of_lt_hittingAfter h2' h1
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma targetHolding_eq_coe {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     targetReturnHolding X A n ω =
@@ -197,6 +208,7 @@ lemma targetHolding_eq_coe {X : ℝ≥0 → Ω → Option V} {A : Finset V}
   rw [targetReturnHolding, h1, h2, ENNReal.coe_sub]
   rfl
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma ofReal_targetHoldingSeq_eq_coe {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     ENNReal.ofReal (targetReturnHoldingSeq X A ω n) =
@@ -204,6 +216,7 @@ lemma ofReal_targetHoldingSeq_eq_coe {X : ℝ≥0 → Ω → Option V} {A : Fins
   rw [targetReturnHoldingSeq, targetHolding_eq_coe hfin]
   simp
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma jumpClock_targetReturnPair_succ {X : ℝ≥0 → Ω → Option V} {A : Finset V}
     {default : V} {n : ℕ} {ω : Ω} (hfin : ∀ j, targetReturnTime X A j ω ≠ ⊤) :
     ContinuousTimeChain.jumpClock (targetReturnPair X A default ω).2 (n + 1) =
@@ -214,6 +227,7 @@ lemma jumpClock_targetReturnPair_succ {X : ℝ≥0 → Ω → Option V} {A : Fin
   simp only [targetReturnPair]
   rw [ofReal_targetHoldingSeq_eq_coe hfin]
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- At each original return time, the true occupation clock equals the sum of
 the retained target holding times. -/
 theorem occupationClock_targetReturnAt {X : ℝ≥0 → Ω → Option V} {A : Finset V}
@@ -248,6 +262,7 @@ theorem occupationClock_targetReturnAt {X : ℝ≥0 → Ω → Option V} {A : Fi
         occupationClock_eq_add_of_mem_Ico (A : Set V) X ω hae hstay, ih,
         jumpClock_targetReturnPair_succ hfin]
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The original return times cover every finite time once the retained
 holding-time sum diverges. -/
 theorem exists_targetReturn_interval {X : ℝ≥0 → Ω → Option V} {A : Finset V}
@@ -286,6 +301,7 @@ theorem exists_targetReturn_interval {X : ℝ≥0 → Ω → Option V} {A : Fins
   rw [show Nat.find hex - 1 + 1 = Nat.find hex by omega]
   exact hspec
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The target-return jump path, read at the true target occupation clock,
 recovers the original path whenever the latter is in the target. -/
 theorem targetTrace_at_occupationClock {X : ℝ≥0 → Ω → Option V} {A : Finset V}

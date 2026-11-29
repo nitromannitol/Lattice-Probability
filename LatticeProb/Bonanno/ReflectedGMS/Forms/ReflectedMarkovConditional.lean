@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedMarkovConditional at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedMarkovConditional at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedTrajectoryConditional
 
 /-! Deterministic-time vertex-observable Markov identities, specialized from
@@ -20,10 +20,12 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private lemma measurable_trajectory_vertexTest (r : ℝ≥0) (f : V → ℝ) :
     Measurable (fun γ : Trajectory V => (γ r).elim 0 f) :=
   (measurable_of_countable (fun q : Option V => q.elim 0 f)).comp (measurable_pi_apply r)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 private lemma norm_trajectory_vertexTest_le (r : ℝ≥0) (f : V → ℝ) (C : ℝ)
     (hf : ∀ x, ‖f x‖ ≤ C) (γ : Trajectory V) : ‖(γ r).elim 0 f‖ ≤ C := by
   cases γ r with
@@ -32,6 +34,7 @@ private lemma norm_trajectory_vertexTest_le (r : ℝ≥0) (f : V → ℝ) (C : �
       simpa using hC
   | some x => exact hf x
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private lemma integral_law_vertexTest (r : ℝ≥0) (f : V → ℝ) (x : V) :
     (∫ γ, (γ r).elim 0 f ∂PF.law x) = ∫ ω, (PF.X r ω).elim 0 f ∂PF.P x := by
   have htraj : Measurable PF.trajectory := measurable_pi_iff.mpr PF.measurable_X
@@ -39,6 +42,7 @@ private lemma integral_law_vertexTest (r : ℝ≥0) (f : V → ℝ) (x : V) :
     (measurable_trajectory_vertexTest r f).aestronglyMeasurable]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem setIntegral_vertexFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
     {s t : ℝ≥0} (hst : s ≤ t) (f : V → ℝ) (C : ℝ)
     (hf : ∀ y, ‖f y‖ ≤ C) {F : Set PF.Ω}
@@ -52,6 +56,7 @@ theorem setIntegral_vertexFiber (h : IsReflectedWalk G w hmin PF) (z x : V)
     (norm_trajectory_vertexTest_le (t - s) f C hf) hF
   simpa only [shiftedPath, tsub_add_cancel_of_le hst, integral_law_vertexTest] using hgeneric
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem condExp_vertex_test (h : IsReflectedWalk G w hmin PF) (z : V)
     {s t : ℝ≥0} (hst : s ≤ t) (f : V → ℝ) (C : ℝ)
     (hf : ∀ x, ‖f x‖ ≤ C) :
