@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P29WN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.S6P29WN at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare2
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P29Third
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoise
@@ -47,7 +48,7 @@ lemma measurable_tsum_gauss1_joint {α : Type*} [MeasurableSpace α] (L : ℝ) {
     rw [ENNReal.tsum_toReal_eq (fun _ => ENNReal.ofReal_ne_top)]
     simp [ENNReal.toReal_ofReal (gauss1_nonneg _ _)]
   rw [e]
-  refine (Measurable.ennreal_tsum fun n => ENNReal.measurable_ofReal.comp ?_).ennreal_toReal
+  refine (Measurable.tsum fun n => ENNReal.measurable_ofReal.comp ?_).ennreal_toReal
   exact measurable_gauss1_joint.comp (hs.prodMk (hc.add_const _))
 
 /-- joint measurability of `(s, y', y) ↦ 1_{s>0} p^D_s(y', y)` -/

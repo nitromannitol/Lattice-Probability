@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SignKernel at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SignKernel at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2RayKnight
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GaussDensity
@@ -66,11 +66,12 @@ theorem shiftLaw_eq_withDensity (hK : G.precision.PosDef) (u : ℝ) :
     ((Matrix.isUnit_iff_isUnit_det _).mp hK.isUnit)]
   rfl
 
-theorem isProbabilityMeasure_shiftLaw (hK : G.precision.PosDef) (u : ℝ) :
+theorem isProbabilityMeasure_shiftLaw (_hK : G.precision.PosDef) (u : ℝ) :
     IsProbabilityMeasure (G.shiftLaw u) := by
   unfold shiftLaw
   infer_instance
 
+omit [Fintype W] [DecidableEq W] in
 theorem signApply_ofLp (s : W → Bool) (a : EuclideanSpace ℝ W) (i : W) :
     (signApply s a) i = spin (s i) * a i := by
   unfold signApply

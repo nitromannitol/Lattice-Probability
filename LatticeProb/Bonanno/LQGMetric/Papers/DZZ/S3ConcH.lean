@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcH at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcH at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcG
 
 /-!
@@ -78,7 +78,7 @@ theorem goodSet_of_core_net [IsFiniteMeasure P] {γ δ : ℝ} {A B : Set ℂ} {�
     (s₂ := {ω | (fun s => coarseField W (dzzCmc γ) δ s ω) ∉ 𝒜} ∪
       {ω | (fun s => coarseField W (dzzCmc γ) δ s ω) ∉ ℛ})
     (fun ω hω => by
-      simp only [mem_setOf_eq, mem_inter_iff, not_and_or] at hω
+      simp only [Set.mem_ofPred_eq, mem_inter_iff, not_and_or] at hω
       exact hω) (measure_ne_top P _)
   have h2 := measureReal_union_le (μ := P)
     {ω | (fun s => coarseField W (dzzCmc γ) δ s ω) ∉ 𝒜}

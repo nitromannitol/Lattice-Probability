@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_7V4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_7V4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_7V3
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P1A
 
@@ -128,7 +128,7 @@ theorem t17v_piece_le {d : ContMetric} {n : ℕ} {r κ : ℝ}
     have h4 : t17Piece d P 0 1 ε θ k ≤ (d.len P s u).toReal :=
       ENNReal.toReal_mono hlsu h1
     linarith
-  · push_neg at hex
+  · push Not at hex
     have : Icc (0 : ℝ) 1 ∩ P ⁻¹' t17Square ε θ k = ∅ :=
       eq_empty_of_forall_notMem fun t ⟨ht, hPt⟩ => hex t ht (t17v_square_sub_csq ε θ k hPt)
     rw [t17Piece, this, measure_empty, ENNReal.toReal_zero]

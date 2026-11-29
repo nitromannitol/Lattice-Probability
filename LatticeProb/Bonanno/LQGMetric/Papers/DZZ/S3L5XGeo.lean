@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5XGeo at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5XGeo at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5XAdj
 
 /-!
@@ -41,9 +41,9 @@ lemma rtg_to_fun {α : Type*} {R : α → α → Prop} {a b : α} (h : Relation.
     obtain ⟨M, f, h0, hM, hs⟩ := ih
     refine ⟨M + 1, fun t => if t ≤ M then f t else c, by simp [h0], by simp, fun t ht => ?_⟩
     rcases Nat.lt_or_ge t M with h | h
-    · simp only [if_pos h.le, if_pos (show t + 1 ≤ M by omega)]; exact hs t h
+    · simp only [ite_eq_left h.le, ite_eq_left (show t + 1 ≤ M by omega)]; exact hs t h
     · obtain rfl : t = M := by omega
-      simp only [le_refl, if_true, show ¬ t + 1 ≤ t by omega, if_false, hM]; exact hbc
+      simp only [le_refl, ite_true, show ¬ t + 1 ≤ t by omega, ite_false, hM]; exact hbc
 
 /-- Horizontal 4-paths along a segment of a row whose squares satisfy `P`. -/
 lemma row_seg {N q : ℕ} (hq : q < 2 ^ N) (P : DyBox → Prop) :

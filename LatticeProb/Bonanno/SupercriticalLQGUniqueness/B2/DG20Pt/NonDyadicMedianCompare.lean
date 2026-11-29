@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianCompare at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianCompare at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.SquareCrossQuantileRatio
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Eq698Main
 
@@ -28,7 +28,7 @@ theorem dg20_non_dyadic_median_compare_of_perc
           LambdaN ξ W P n (ENNReal.ofReal p) ≤ B := by
     refine ⟨1 / 4, by norm_num, ?_⟩
     intro p hp hpp
-    haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+    have : IsProbabilityMeasure P := hW.isProbabilityMeasure
     obtain ⟨B, hB, hratio⟩ :=
       dg20_all_small_quantile_ratio_of_perc hPerc ξ p hp (by linarith)
     refine ⟨B, ?_⟩

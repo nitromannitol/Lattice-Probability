@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.KilledHeatSqKer at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Field.KilledHeatSqKer at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatSqOpen
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatCK
@@ -102,7 +102,7 @@ theorem integral_sqDirKernel_sqMode {a L s : ℝ} (hs : 0 < s) (hL : 0 < L) (p :
           (I y * sqMode a L p y)) = fun y ↦ (4 / L ^ 2 * sqDecay L s q * sqMode a L q z) *
           (sqOpen a L).indicator (fun y ↦ sqMode a L q y * sqMode a L p y) y := by
         funext y
-        by_cases hy : y ∈ sqOpen a L <;> simp [hI, hy] <;> ring
+        by_cases hy : y ∈ sqOpen a L <;> simp [hI, hy]; ring
       rw [e, integral_const_mul, integral_indicator hQ, integral_sqOpen_sqMode_mul hL hp.1 hp.2]
       split_ifs with hqp
       · subst hqp; field_simp; ring

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_6Main at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_6Main at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_6Cross
 import LatticeProb.Bonanno.LQGMetric.Blueprint.LMResults
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalC
@@ -65,7 +65,7 @@ def LMLem4_2 (p : ℝ) : Prop :=
 
 /-- LM (4.3), first inequality (l. 852–856): on `E_r(w)`, `D̃(u,v) ≤ C D(q₁,q₂)` for
 `u, v ∈ ∂B_r(w)`, `q₁ ∈ ∂B_{r/2}(w)`, `q₂ ∈ ∂B_r(w)`. -/
-theorem lmGoodE_bound {D D' : ContMetric} {C : ℝ} (hC : 0 ≤ C) {w : ℂ} {r : ℝ} (hr : 0 < r)
+theorem lmGoodE_bound {D D' : ContMetric} {C : ℝ} (hC : 0 ≤ C) {w : ℂ} {r : ℝ} (_hr : 0 < r)
     (hE : lmGoodE D D' C w r) {q₁ q₂ : ℂ} (hq₁ : q₁ ∈ sphere w (r / 2)) (hq₂ : q₂ ∈ sphere w r)
     {u v : ℂ} (hu : u ∈ sphere w r) (hv : v ∈ sphere w r) :
     D'.1 (u, v) ≤ C * D.1 (q₁, q₂) := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HeatMollifyKolm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.HeatMollifyKolm at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyLip
 import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm18.G1FMKolm5
@@ -81,6 +81,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω → DistC}
 def gaussDiffProc (h : Ω → DistC) (s : ℝ) (n : ℕ) (q : Fin 2 → ℝ) (ω : Ω) : ℝ :=
   h ω (meanZeroPart (heatDiff s (cplxOf q) n)).1
 
+omit [MeasurableSpace Ω] in
 lemma continuous_gaussDiffProc (s : ℝ) (n : ℕ) (ω : Ω) :
     Continuous fun q => gaussDiffProc h s n q ω := by
   have hT : ∀ m, Continuous fun z => h ω (heatTrunc s z m) := fun m =>
@@ -108,6 +109,7 @@ lemma measurable_gaussDiffProc (hh : IsWholePlaneGFF h P) (s : ℝ) (n : ℕ) (q
     Measurable (gaussDiffProc h s n q) :=
   (measurable_distOn_apply _).comp hh.measurable
 
+omit [MeasurableSpace Ω] in
 lemma gaussDiffProc_sub (s : ℝ) (n : ℕ) (q q' : Fin 2 → ℝ) (ω : Ω) :
     gaussDiffProc h s n q ω - gaussDiffProc h s n q' ω =
       h ω (meanZeroPart (heatDiff s (cplxOf q) n - heatDiff s (cplxOf q') n)).1 := by
@@ -227,7 +229,7 @@ theorem IsWholePlaneGFF.ae_eventually_gaussDiffProc_le (hh : IsWholePlaneGFF h P
     exact ENNReal.ofReal_ne_top
   filter_upwards [ae_eventually_notMem hBC] with ω hω
   filter_upwards [hω] with n hn q hq
-  simp only [mem_ofPred_eq, not_exists, not_and, not_lt] at hn
+  simp only [not_exists, not_and, not_lt] at hn
   have := hn q hq
   norm_num at this
   simpa [l] using this

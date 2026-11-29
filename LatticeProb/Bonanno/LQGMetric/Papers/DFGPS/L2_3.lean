@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_3 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_3Tail
 import Mathlib.Analysis.PSeries
 
@@ -192,12 +192,11 @@ theorem lem2_3 (hh : IsWholePlaneGFF h P) (hH : IsCircleAvgVersion h P H) (R : �
   have e1 : Real.sqrt (4 * (2 + 4 * R') * Real.log (k + 1)) ≤ 2 * Real.sqrt σ2 * Real.sqrt X := by
     refine le_trans (Real.sqrt_le_sqrt (?_ : _ ≤ (2 * σ2) * X)) (sqrt_mul_le' hX
       (by positivity) ?_)
-    · push_cast; simp only [σ2] at *; nlinarith
+    · simp only [σ2] at *; nlinarith
     · rw [mul_pow, Real.sq_sqrt hσ]; nlinarith
   have e2 : ptLev k ≤ 5 * Real.sqrt X := by
     refine le_trans (Real.sqrt_le_sqrt (?_ : _ ≤ 24 * X)) (sqrt_mul_le' hX (by norm_num)
       (by norm_num))
-    push_cast
     have : ((k : ℝ) + 1) * Real.log ((k : ℝ) + 1) ≤ (6 * Real.log r) * Real.log (6 * Real.log r) :=
       mul_le_mul hkL hlk hlk0 (by linarith)
     simp only [X]; nlinarith

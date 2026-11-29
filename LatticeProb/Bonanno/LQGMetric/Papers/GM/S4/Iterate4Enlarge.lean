@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4Enlarge at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.GM.S4.Iterate4Enlarge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Pair
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L420F
@@ -59,7 +59,7 @@ theorem gm_stopLastExit_stop (η : C(unitInterval, ℂ)) {K K' : Set ℂ} (hKK' 
   · have hset : {t : ℝ | ∃ v : unitInterval, (v : ℝ) = t ∧ η v ∈ K} =
         T' • {t : ℝ | ∃ v : unitInterval, (v : ℝ) = t ∧ ξ v ∈ K} := by
       ext t
-      simp only [Set.mem_smul_set, mem_setOf_eq, smul_eq_mul]
+      simp only [Set.mem_smul_set, Set.mem_ofPred_eq, smul_eq_mul]
       constructor
       · rintro ⟨v, rfl, hv⟩
         have hvT := hle v hv

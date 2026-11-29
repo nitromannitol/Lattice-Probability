@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.RampTestExhaustion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.RampTestExhaustion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.AreaExactMass
 
 /-!
@@ -89,7 +89,7 @@ theorem integral_openBall_mul_of_test_expectations
   have hmassPoint : ∀ᵐ ω ∂P,
       Tendsto (fun n => g n ω) atTop (𝓝 ((μ ω U).toReal)) := by
     filter_upwards [hLoc] with ω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hUfinite : μ ω U < ⊤ :=
       (measure_mono (ball_subset_closedBall : U ⊆ closedBall (0 : ℂ) R)).trans_lt
         hclosed.measure_lt_top
@@ -146,7 +146,7 @@ theorem integral_openBall_mul_of_test_expectations
   have hbound : ∀ n, ∀ᵐ ω ∂P, ‖q n ω‖ ≤ B * (μ ω (ball (0 : ℂ) 1)).toReal := by
     intro n
     filter_upwards [hFbound, hLoc] with ω hFω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hfull : (μ ω (ball (0 : ℂ) 1)).toReal ≥ 0 := ENNReal.toReal_nonneg
     have hfinite : μ ω (ball (0 : ℂ) 1) ≠ ⊤ := by
       exact ne_of_lt ((measure_mono (ball_subset_closedBall :
@@ -195,7 +195,7 @@ theorem integral_openBall_mul_of_test_expectations
   have hlimBound : ∀ᵐ ω ∂P,
       ‖F ω * (μ ω U).toReal‖ ≤ B * (μ ω (ball (0 : ℂ) 1)).toReal := by
     filter_upwards [hFbound, hLoc] with ω hFω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hfinite : μ ω (ball (0 : ℂ) 1) ≠ ⊤ := by
       exact ne_of_lt ((measure_mono (ball_subset_closedBall :
         ball (0 : ℂ) 1 ⊆ closedBall (0 : ℂ) 1)).trans_lt
@@ -365,7 +365,7 @@ theorem integral_unitDisk_mul_of_test_expectations
       Tendsto (fun n => (μ ω (ball (0 : ℂ) (R n))).toReal) atTop
         (𝓝 ((μ ω (ball (0 : ℂ) 1)).toReal)) := by
     filter_upwards [hLoc] with ω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hfull : μ ω (ball (0 : ℂ) 1) ≠ ⊤ := by
       exact ne_of_lt ((measure_mono (ball_subset_closedBall :
         ball (0 : ℂ) 1 ⊆ closedBall (0 : ℂ) 1)).trans_lt
@@ -385,7 +385,7 @@ theorem integral_unitDisk_mul_of_test_expectations
       B * (μ ω (ball (0 : ℂ) 1)).toReal := by
     intro n
     filter_upwards [hFbound, hLoc] with ω hFω hloc
-    letI : IsLocallyFiniteMeasure (μ ω) := hloc
+    let : IsLocallyFiniteMeasure (μ ω) := hloc
     have hfull : (μ ω (ball (0 : ℂ) 1)).toReal ≥ 0 := ENNReal.toReal_nonneg
     have hfullFinite : μ ω (ball (0 : ℂ) 1) ≠ ⊤ := by
       exact ne_of_lt ((measure_mono (ball_subset_closedBall :

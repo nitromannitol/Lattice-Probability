@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WalkSRWLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GMS.WalkSRWLaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.Theorem116Statement
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.MeasureTheory.Constructions.Projective
@@ -257,7 +257,7 @@ theorem interpolatedPath_eq_of_mem (hpos : ∀ K, 0 < H.holding K) {n : ℕ} {s 
     H.interpolatedPath p ω s = H.affinePiece p ω n s := by
   rw [interpolatedPath_eq_affinePiece, H.jumpCount_eq_of_mem hpos h1 h2]
 
-theorem exists_mem_Ico (hpos : ∀ K, 0 < H.holding K) (hunb : H.JumpTimesUnbounded ω) {s : ℝ}
+theorem exists_mem_Ico (_hpos : ∀ K, 0 < H.holding K) (hunb : H.JumpTimesUnbounded ω) {s : ℝ}
     (hs : 0 ≤ s) : ∃ n, H.jumpTime ω n ≤ s ∧ s < H.jumpTime ω (n + 1) := by
   classical
   have hex : ∃ n, s < H.jumpTime ω n := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_17Core2C at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_17Core2C at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2B
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17CoreSt
 
@@ -51,7 +51,7 @@ theorem continuous_famProj (𝒲 : Finset dyadicDomainsC) : Continuous (famProj 
 theorem comap_famT_le {Ω : Type*} {m : MeasurableSpace Ω} {𝒲 : Finset dyadicDomainsC}
     (F : Ω → FamT 𝒲) (hF : ∀ W : 𝒲, Measurable[m] fun ω => F ω W) :
     MeasurableSpace.comap F inferInstance ≤ m :=
-  measurable_iff_comap_le.1 (@measurable_pi_lambda Ω 𝒲 _ m _ F hF)
+  measurable_iff_comap_le.1 (@Measurable.of_eval Ω 𝒲 _ m _ F hF)
 
 /-- **(eqn-limit-metric-ind) at one stage** (T:1257–1264, D80 P-D) -/
 theorem indep_stage_limit (h28 : Lem2_8) (HG : Lem2_1GffApprox.{0}) {γ : ℝ} (hγ : 0 < γ)

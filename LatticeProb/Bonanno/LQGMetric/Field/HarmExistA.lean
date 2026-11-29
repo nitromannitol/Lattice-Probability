@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HarmExistA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HarmExistA at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L33M
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D110A
 import Mathlib.Probability.ConditionalExpectation
@@ -58,7 +58,7 @@ theorem fieldSigmaClosed_addConst_le (k : Ω → DistC) (F : Ω → ℝ) (K : Se
   set V := nbhdO ε K
   have hFV : Measurable[fieldSigma k V] F :=
     hF.mono ((iInf_le _ ε).trans (iInf_le _ hε)) le_rfl
-  letI : MeasurableSpace Ω := fieldSigma k V
+  let : MeasurableSpace Ω := fieldSigma k V
   have hm : Measurable fun ω => restrictTo V (addConst (k ω) (F ω)) := by
     refine measurable_distOn_iff.2 fun φ => ?_
     set ψ : TestC := TestFunction.monoCLM ℝ (n₁ := ⊤) (n₂ := ⊤) (Ω₁ := V) (Ω₂ := ⊤) φ
@@ -105,9 +105,9 @@ theorem exists_isHarmPartRaw_of_normAt {g : Ω → DistC} (hg : IsWholePlaneGFF 
   refine ⟨Hf, fun ω => ?_, fun φ ψ hφ hψ hψ1 => ?_⟩
   · by_cases hω : ∃ f : ℂ → ℝ, InnerProductSpace.HarmonicOnNhd f U ∧
       ∀ φ : TestOn V, restrictTo V (hh₀ ω) φ = ∫ x, f x * φ x
-    · simp only [hHf, dif_pos hω]
+    · simp only [hHf, dite_eq_left hω]
       exact hω.choose_spec.1
-    · simp only [hHf, dif_neg hω]
+    · simp only [hHf, dite_eq_right hω]
       exact InnerProductSpace.harmonicOnNhd_const (s := U) (0 : ℝ)
   set χ : TestC := φ - (∫ x, φ x) • ψ
   have hzψ : ∀ ω, hz ω ψ = 0 := fun ω => by
@@ -154,7 +154,7 @@ theorem exists_isHarmPartRaw_of_normAt {g : Ω → DistC} (hg : IsWholePlaneGFF 
     filter_upwards [hharm, hhG] with ω hω h1
     have hrep : hh₀ ω φ = ∫ x, hω.choose x * φ x :=
       (restrictTo_testOnHE V _ φ hφ).symm.trans (hω.choose_spec.2 _)
-    have e : Hf ω = hω.choose := dif_pos hω
+    have e : Hf ω = hω.choose := dite_eq_left hω
     rw [e, ← h1, ← hrep, hdec ω]
     show hh₀ ω φ - (∫ x, φ x) * (hh₀ ω ψ + hz ω ψ) = hh₀ ω χ
     simp only [χ, map_sub, map_smul, hzψ ω, add_zero, smul_eq_mul]

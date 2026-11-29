@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.Measurability at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.Measurability at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.GoodSample
 import Mathlib.MeasureTheory.Measure.GiryMonad
 
@@ -269,7 +269,7 @@ theorem measurable_measure_of_open {X α : Type*} [MeasurableSpace X] [Topologic
           (fun i j hij => (hd hij).mono inter_subset_left inter_subset_left)
           (fun i => (hfm i).inter (hVm N))]
       simp_rw [heq]
-      exact Measurable.ennreal_tsum ih
+      exact Measurable.tsum ih
   have heq : ∀ x, M x s = ⨆ N, M x (s ∩ V N) := by
     intro x
     rw [← measure_inter_conull (s := s) (hnull x), inter_iUnion]

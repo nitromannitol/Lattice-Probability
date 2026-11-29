@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L8Tele at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L8Tele at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L8Sum
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Tele
 
@@ -110,7 +110,7 @@ theorem dzz_lemma28 {C₀ : ℝ} (hC0 : 0 ≤ C₀) (hC : BridgeShellBound C₀)
       Z j x ω = ∑ i ∈ Finset.range (j + 1), Y i x ω := by
     filter_upwards [hall] with ω hω j
     have hS : Continuous fun x => ∑ i ∈ Finset.range (j + 1), Y i x ω :=
-      continuous_finset_sum _ fun i _ => hYc i ω
+      continuous_finsetSum _ fun i _ => hYc i ω
     have := denseRange_ratPt'.equalizer (hZc j ω) hS (funext fun q => hω j q)
     exact fun x => congrFun this x
   have hsub : {ω | ∃ v ∈ ferniqueBox ⟨ξ, ξ⟩ (1 - 2 * ξ), ∃ j : ℕ, lam ≤ |Z j v ω|} ≤ᵐ[P]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412cStep3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412cStep3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412cLC
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412bL414
 
@@ -34,7 +34,7 @@ theorem p412c_cc_subset_dcSetC {K X : Set ℂ} {y v : ℂ} {ε : ℝ} (hX : X �
     (hXc : IsConnected X) (hXd : Metric.ediam X ≤ ENNReal.ofReal ε) (hv : v ∉ X ∪ K)
     (hb : Bornology.IsBounded (connectedComponentIn (X ∪ K)ᶜ v))
     (hy : y ∈ closure (connectedComponentIn (X ∪ K)ᶜ v)) :
-    connectedComponentIn (X ∪ K)ᶜ v ⊆ dcSetC K y ε := fun p hp =>
+    connectedComponentIn (X ∪ K)ᶜ v ⊆ dcSetC K y ε := fun _p hp =>
   ⟨fun hpK => connectedComponentIn_subset _ _ hp (Or.inr hpK), X, hX, hXc, hXd, v, hv, hb,
     subset_closure hp, hy⟩
 

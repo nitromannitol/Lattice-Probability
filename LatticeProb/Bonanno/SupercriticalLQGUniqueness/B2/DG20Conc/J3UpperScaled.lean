@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperScaled at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperScaled at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperGeom
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.ConnectedDomain
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Scale
@@ -36,7 +36,7 @@ theorem j3_far_point {K : Set ℂ} (hK : K.Nontrivial) (z : ℂ) :
     by_cases h : dist x x' / 2 ≤ dist z' x
     · exact ⟨x, hx, h⟩
     · refine ⟨x', hx', ?_⟩
-      push_neg at h
+      push Not at h
       have := dist_triangle_left x x' z'
       linarith
   obtain ⟨y, hy, hzy⟩ := key z

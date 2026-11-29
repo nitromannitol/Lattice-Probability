@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.Positivity.Witnesses.AX9 at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Uniqueness.Positivity.Witnesses.AX9 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.Positivity.Witnesses.AX3
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.Toolkit.FieldTranslations
@@ -32,10 +32,10 @@ theorem exists_canonical_normalized_law :
     ∃ μ : Measure DistC, IsProbabilityMeasure μ ∧
       IsNormalizedWholePlaneGFF (id : DistC → DistC) μ := by
   obtain ⟨Ω, mΩ, P, hP, h, hh⟩ := exists_normalizedGFF
-  letI : MeasurableSpace Ω := mΩ
-  letI : IsProbabilityMeasure P := hP
+  let : MeasurableSpace Ω := mΩ
+  let : IsProbabilityMeasure P := hP
   let μ : Measure DistC := P.map h
-  haveI : IsProbabilityMeasure μ :=
+  have : IsProbabilityMeasure μ :=
     (Measure.isProbabilityMeasure_map_iff hh.1.measurable.aemeasurable).2 inferInstance
   have hold := isNormalizedWholePlaneGFF_iff_old.mp hh
   have hμold : LQGMetric.IsNormalizedWPGFF (id : DistC → DistC) μ := by

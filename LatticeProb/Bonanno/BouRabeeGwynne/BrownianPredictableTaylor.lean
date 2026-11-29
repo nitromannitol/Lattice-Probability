@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianPredictableTaylor at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module BouRabeeGwynne.BrownianPredictableTaylor at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianPredictableMoments
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianTaylorBound
 
@@ -56,7 +56,7 @@ theorem standardBrownianLaw_predictable_taylor_bound {d : ℕ}
     (hiL : ∀ i, Integrable (L i) μ) (hiH : ∀ i j, Integrable (H i j) μ)
     (htrace : ∀ ω, ∑ i, H i i ω = 0)
     {F : BrownianPath d → ℝ} (hmF : AEStronglyMeasurable F μ)
-    {ε C : ℝ} (hε : 0 ≤ ε) (hC : 0 ≤ C)
+    {ε C : ℝ} (_hε : 0 ≤ ε) (hC : 0 ≤ C)
     (hR : ∀ ω,
       |F ω - (∑ i, L i ω * (ω (t + s) i - ω t i)) - (1 / 2 : ℝ) *
         (∑ i, ∑ j, H i j ω *

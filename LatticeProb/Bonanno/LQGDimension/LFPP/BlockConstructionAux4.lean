@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.BlockConstructionAux4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGDimension.LFPP.BlockConstructionAux4 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.BlockConstructionAux3
 
 /-!
@@ -302,7 +302,7 @@ theorem pVert_zero (M : ℕ) (δ : ℝ) (f : ℝ → ℝ) (hf : f 0 = 0) : pVert
 
 theorem pVert_M (M : ℕ) (hM : M ≠ 0) (δ : ℝ) (f : ℝ → ℝ) (hf : f 1 = 0) : pVert M δ f M = 1 := by
   have : (M : ℝ) / M = 1 := div_self (by exact_mod_cast hM)
-  simp [pVert, this, hf, hM]
+  simp [pVert, hf, hM]
 
 theorem app_sim_zero (a : Fin (P.K + 1)) (i : ℕ) :
     app (P.sim a i) 0 = pVert P.M P.δ (P.fe a) i := by

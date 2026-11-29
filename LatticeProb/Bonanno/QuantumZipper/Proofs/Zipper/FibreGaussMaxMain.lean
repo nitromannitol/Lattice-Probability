@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.FibreGaussMaxMain at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Zipper.FibreGaussMaxMain at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (RegCont). -/
 import Mathlib.MeasureTheory.Measure.Continuity
@@ -206,7 +206,7 @@ import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsets
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistenceVague
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeMeasND
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeCanonical4

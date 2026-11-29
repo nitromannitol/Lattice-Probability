@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2Inputs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance
@@ -34,7 +34,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω 
  
 theorem j2_measurable_condLogLen (hW : IsWhiteNoise P W) (Qψ : PsiParams) (ξ : ℝ) (K : ℕ) :
     Measurable (condLogLen ξ Qψ W P K) := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have h0K := isPsiVersion_psiMN (Q := Qψ) hW (Nat.zero_le K)
   have hYc : Measurable fun ω' : Ω => T20B.restrD (fun x => psiMN Qψ W P 0 K x ω') :=
     T20B.measurable_restrD.comp (measurable_pi_iff.2 h0K.meas)
@@ -91,7 +91,7 @@ theorem j2_efron_stein (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiSmall 
       ∑ b : T20B.nearIdx K,
         ∫ z, max (efronDiff ξ Qψ W P K n b z) 0 ^ 2 ∂(P.prod P) := by
   classical
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hB := fun b => T20B.blkKn_spec hW Qψ hKn b
   let R : T20B.nearIdx K → Ω → (T20B.dyD → ℝ) := fun b ω => fineBlocks Qψ W P K n ω b
   have hR : ∀ b, Measurable (R b) := fun b =>

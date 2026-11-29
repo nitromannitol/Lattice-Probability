@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CompleteCycleReversalGrid at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.CompleteCycleReversalGrid at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleReversal
 import Mathlib.MeasureTheory.Integral.Indicator
 
@@ -282,10 +282,10 @@ theorem measurableSet_revSetT (v N : ℕ) (F : Finset (ℝ≥0 × ℕ)) (s : ℝ
 
 theorem dcyc_gridSeq_of_wext {v N a n : ℕ} {x : Trajectory ℕ}
     (h : DCyc v a n (wext (gridWord N n x))) : DCyc v a n (gridSeq N x) :=
-  h.congr fun k hk => wext_gridWord hk x
+  h.congr fun _ hk => wext_gridWord hk x
 
 theorem pairwise_disjoint_pieces {α : Type*} (X : α → Trajectory ℕ) (v N : ℕ)
-    (S : ∀ a n : ℕ, Set (Fin (n + 1) → Option ℕ))
+    (S : ∀ _a n : ℕ, Set (Fin (n + 1) → Option ℕ))
     (hS : ∀ a n w, w ∈ S a n → DCyc v a n (wext w)) :
     Pairwise (Function.onFun Disjoint fun p : ℕ × ℕ => (gridWord N p.2 ∘ X) ⁻¹' S p.1 p.2) := by
   intro p q hpq
@@ -440,7 +440,7 @@ theorem GoodCyc.eventually_dcyc (hx : GoodCyc v x h L) :
   · exact hb _ (le_ci_mul N L) ((ci_mul_lt N L).trans h1)
 
 /-- The length bound of the discrete cycle converges. -/
-theorem GoodCyc.eventually_len (hx : GoodCyc v x h L) (s : ℝ≥0) :
+theorem GoodCyc.eventually_len (_hx : GoodCyc v x h L) (s : ℝ≥0) :
     ∀ᶠ N in atTop, ((ci N L : ℝ≥0) * gδ N < s ↔ L < s) := by
   by_cases hLs : L < s
   · filter_upwards [eventually_add_mul_gδ_lt hLs 1] with N hN
@@ -491,7 +491,7 @@ theorem GoodCyc.eventually_dRead (hx : GoodCyc v x h L) (t : ℝ≥0) (j : ℕ) 
     rfl
 
 /-- The reversed cycle path of a good path, evaluated. -/
-theorem GoodCyc.cycRevPath_of_mid (hx : GoodCyc v x h L) {t : ℝ≥0} (hht : h ≤ t) (htL : t < L) :
+theorem GoodCyc.cycRevPath_of_mid (_hx : GoodCyc v x h L) {t : ℝ≥0} (hht : h ≤ t) (htL : t < L) :
     cycRevPath (glue x L cem) v h L t = leftLim x (L - (t - h)) := by
   have h1 : t - h < L - h := (tsub_lt_tsub_iff_right hht).2 htL
   rw [cycRevPath, glue_of_le hht, glue_of_lt h1,

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiLower at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiLower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Pathwise
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Arith
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBUnitSquareTails
@@ -74,7 +74,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
   refine ⟨CO + 36 * Cneg + Cna, a, Real.exp y₀, max K₁ 2, by positivity, ha,
     by rw [← Real.exp_zero]; exact Real.exp_lt_exp.mpr (by linarith), ?_⟩
   intro Ω _ P W hW K n hK hKn hH T hT
-  letI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   obtain ⟨m', rfl⟩ : ∃ m', n = m' + K := ⟨n - K, by omega⟩
   have hm' : 1 ≤ m' := by omega
   simp only [Nat.add_sub_cancel] at hH ⊢
@@ -164,7 +164,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
           (laneB3ShortFamily_nonempty K) ω := by
       refine Finset.le_inf' _ _ fun j hj => ?_
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       apply h2
       refine ⟨j, hj, ?_⟩
       simp only [Nat.add_sub_cancel]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.NullBoundaryRoots at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.NullBoundaryRoots at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Environment.Laws
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.CellSlotMeasurable
@@ -209,17 +209,17 @@ noncomputable def cellBoundaryTransport (K : CompactCell) (w z : Plane) : ℝ≥
 theorem cellBoundaryTransport_of_mem (K : CompactCell) {w z : Plane}
     (hw : w ∈ frontier (K : Set Plane)) (hz : z ∈ (K : Set Plane)) :
     cellBoundaryTransport K w z = (volume (K : Set Plane))⁻¹ := by
-  simp [cellBoundaryTransport, Set.indicator_apply, hw, hz]
+  simp [cellBoundaryTransport, hw, hz]
 
 theorem cellBoundaryTransport_of_notMem_frontier (K : CompactCell) {w : Plane} (z : Plane)
     (hw : w ∉ frontier (K : Set Plane)) :
     cellBoundaryTransport K w z = 0 := by
-  simp [cellBoundaryTransport, Set.indicator_apply, hw]
+  simp [cellBoundaryTransport, hw]
 
 theorem cellBoundaryTransport_of_notMem_cell (K : CompactCell) (w : Plane) {z : Plane}
     (hz : z ∉ (K : Set Plane)) :
     cellBoundaryTransport K w z = 0 := by
-  simp [cellBoundaryTransport, Set.indicator_apply, hz]
+  simp [cellBoundaryTransport, hz]
 
 /-- Measurability of the cell transport in the target point alone. -/
 theorem measurable_cellBoundaryTransport_target (K : CompactCell) (w : Plane) :
@@ -372,7 +372,7 @@ theorem measurable_boundaryTransport : Measurable boundaryTransport := by
       (((measurable_pi_apply n).comp
         (measurable_fst.comp measurable_inclusion)).comp measurable_fst).prodMk measurable_snd
     exact measurable_slotBoundaryTransport.comp hmap
-  exact Measurable.ennreal_tsum hslot
+  exact Measurable.tsum hslot
 
 /-- The slot sum is exactly the sum over the actual cells of the environment. -/
 theorem boundaryTransport_eq_tsum_vertex (e : Env) (w z : Plane) :
@@ -385,7 +385,7 @@ theorem boundaryTransport_eq_tsum_vertex (e : Env) (w z : Plane) :
     | none =>
         refine absurd (show (fun n : ℕ => slotBoundaryTransport (e.val.1 n) w z) n = 0 from ?_) hn
         simp [slotBoundaryTransport, hcase]
-    | some K => simp [mem_ofPred_eq, hcase]
+    | some K => simp [hcase]
   have hterm : ∀ v : Vertex e.val,
       slotBoundaryTransport (e.val.1 v.val) w z
         = cellBoundaryTransport ((decode e).cell v) w z := by
@@ -436,7 +436,7 @@ theorem lintegral_cellBoundaryTransport_target (K : CompactCell) (w : Plane)
             (volume (K : Set Plane))⁻¹) z := by
     intro z
     by_cases hzK : z ∈ (K : Set Plane) <;>
-      simp [cellBoundaryTransport, Set.indicator_apply, hzK, div_eq_mul_inv]
+      simp [cellBoundaryTransport, hzK, div_eq_mul_inv]
   simp_rw [hz]
   rw [lintegral_indicator_const hK, mul_assoc, ENNReal.inv_mul_cancel hpos.ne' hfin.ne, mul_one]
 
@@ -452,7 +452,7 @@ theorem lintegral_cellBoundaryTransport_source (K : CompactCell) (z : Plane)
             (volume (K : Set Plane))⁻¹) w := by
     intro w
     by_cases hwF : w ∈ frontier (K : Set Plane) <;>
-      simp [cellBoundaryTransport, Set.indicator_apply, hwF, div_eq_mul_inv]
+      simp [cellBoundaryTransport, hwF, div_eq_mul_inv]
   simp_rw [hw]
   rw [lintegral_indicator_const hF, hfront, mul_zero]
 

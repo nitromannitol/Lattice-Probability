@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerationKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.RegenerationKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedRegenerationCoding
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedBallEnergyGeometry
 import Mathlib.Probability.Kernel.Composition.Prod
@@ -331,10 +331,10 @@ theorem measurable_slotLaw_vertexCylinder (G : Set Env) (hG : MeasurableSet G)
         add_zero, slotLaw_apply_of_mem h.1 h.2 (measurableSet_vertexCylinder I g),
         labelTraj_preimage_vertexCylinder]
       by_cases hact' : ∀ i ∈ I, (e.val.1 (g i)).isSome
-      · rw [if_pos hact', Set.indicator_of_mem (show e ∈ {e : Env | ∀ i ∈ I, (e.val.1 (g i)).isSome}
+      · rw [ite_eq_left hact', Set.indicator_of_mem (show e ∈ {e : Env | ∀ i ∈ I, (e.val.1 (g i)).isSome}
           from hact'), walkMass_of_mem h.1 h.2]
         rfl
-      · rw [if_neg hact', Set.indicator_of_notMem
+      · rw [ite_eq_right hact', Set.indicator_of_notMem
           (show e ∉ {e : Env | ∀ i ∈ I, (e.val.1 (g i)).isSome} from hact'),
           Set.preimage_empty, measure_empty]
     · have hmem : e ∉ {e : Env | e ∈ G ∧ (e.val.1 n).isSome} := h
@@ -431,7 +431,7 @@ theorem measurable_rootLabel : Measurable rootLabel := by
     | some v =>
       rw [rootLabel_of_some hroot]
       simp only [Option.elim_some]
-      rw [if_pos v.property]
+      rw [ite_eq_left v.property]
       constructor
       · intro h
         exact Or.inl (by rw [h])

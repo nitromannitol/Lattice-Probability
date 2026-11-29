@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K8d at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K8d at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8c
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J1
 
@@ -32,11 +32,11 @@ theorem k8_einf (v : ℝ) (P : ℚ → Prop) (hP : ∀ b : ℚ, P b ↔ v < b) :
   classical
   refine le_antisymm ?_ (le_iInf fun b => ?_)
   · by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     obtain ⟨a, ha₁, ha₂⟩ := EReal.lt_iff_exists_rat_btwn.1 hlt
     have hva : v < a := by exact_mod_cast ha₁
     have := iInf_le (fun b : ℚ => if P b then ((b : ℝ) : EReal) else ⊤) a
-    rw [if_pos ((hP a).2 hva)] at this
+    rw [ite_eq_left ((hP a).2 hva)] at this
     exact absurd (lt_of_le_of_lt this ha₂) (lt_irrefl _)
   · split_ifs with h
     · exact_mod_cast ((hP b).1 h).le

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3CMW1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3CMW1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3CM3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317E
 
@@ -134,7 +134,7 @@ theorem approxDistSetOn_le_iff (A B : Set ℂ) (K : ℕ) :
     refine ⟨b, b', p.support, ⟨⟨x, hx, hbx⟩, ⟨y, hy, hby⟩, ?_, ?_, ?_, ?_⟩,
       cmw_walk_support S m δ p ⟨hb, hbS⟩⟩
     · cases p <;> simp
-    · rw [List.getLast?_eq_getLast p.support_ne_nil, SimpleGraph.Walk.getLast_support]
+    · rw [List.getLast?_eq_some_getLast p.support_ne_nil, SimpleGraph.Walk.getLast_support]
     · exact p.isChain_adj_support.imp fun _ _ h => h.1.2.2
     · rw [SimpleGraph.Walk.length_support]
       rw [← hp] at h

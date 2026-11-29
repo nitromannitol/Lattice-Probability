@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent6Sq at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent6Sq at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent6Grid
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentNeg3Cov
 
@@ -83,7 +83,7 @@ lemma lintegral_cell0_eq (G : ℂ → ℝ≥0∞) (hG : Measurable G) (j : ℕ) 
     _ = ∫⁻ z, ∑ i ∈ grid j, (cell j i).indicator G z :=
         lintegral_congr fun z => indicator_cell0_eq_sum G j z
     _ = ∑ i ∈ grid j, ∫⁻ z in cell j i, G z := by
-        rw [lintegral_finset_sum _ fun i _ => hG.indicator (measurableSet_cell j i)]
+        rw [MeasureTheory.lintegral_finsetSum _ fun i _ => hG.indicator (measurableSet_cell j i)]
         exact Finset.sum_congr rfl fun i _ => lintegral_indicator (measurableSet_cell j i) G
     _ = ∑ i ∈ grid j, ENNReal.ofReal ((4 : ℝ)⁻¹ ^ j) * ∫⁻ t in cell0, G (cellMap j i t) :=
         Finset.sum_congr rfl fun i _ => lintegral_cell G hG j i
@@ -91,7 +91,7 @@ lemma lintegral_cell0_eq (G : ℂ → ℝ≥0∞) (hG : Measurable G) (j : ℕ) 
         symm
         have hm : ∀ i ∈ grid j, Measurable fun t => ENNReal.ofReal ((4 : ℝ)⁻¹ ^ j) *
             G (cellMap j i t) := fun i _ => (hG.comp (measurable_cellMap j i)).const_mul _
-        rw [lintegral_finset_sum _ hm]
+        rw [MeasureTheory.lintegral_finsetSum _ hm]
         exact Finset.sum_congr rfl fun i _ => lintegral_const_mul _ (hG.comp (measurable_cellMap j i))
 
 variable {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} {W : WNSpace → Ω' → ℝ}
@@ -132,7 +132,7 @@ theorem lintegral_square_rpow_le (hW : IsWhiteNoise P' W) (γ : ℝ) {Z : ℕ �
       ((lintegral_gridSum_rpow_le (a := a) hW γ hmn hL hδL hj.le t hZ hq').trans
         (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (hC₀ j) (Real.exp_pos _).le)))
     have hpos : 0 < ∑ i : ↥(grid j), (4 : ℝ)⁻¹ ^ j * fineDens W γ m n (rPt a L j t i) ω := by
-      haveI := DGMC.grid_nonempty j
+      have := DGMC.grid_nonempty j
       exact Finset.sum_pos (fun i _ => mul_pos (by positivity) (fineDens_pos γ m n _ ω))
         Finset.univ_nonempty
     rw [← ENNReal.ofReal_rpow_of_pos hpos]

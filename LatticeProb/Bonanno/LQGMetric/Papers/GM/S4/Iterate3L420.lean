@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate3L420 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate3L420 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3E
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2L419B
 
@@ -64,13 +64,13 @@ theorem gm_zkE_pair_aeEventIn [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem
           {ω | (range (sel 𝕫 𝕨 (h ω)) ∩ ball z (R.lam 1 * r)).Nonempty} ∩
           gmFk D h R 𝕫 𝕨 𝕣 ε β k) := by
       ext ω
-      simp only [zkE, gmStabEv, mem_inter_iff, mem_setOf_eq, mem_preimage]
+      simp only [zkE, gmStabEv, mem_inter_iff, Set.mem_ofPred_eq, mem_preimage]
       tauto
     rw [e]
     exact gm_aeEventIn_inter (gm_aeEventIn_inter H1 H2) H3
   · have e : {ω | (z, r) ∈ zkE D sel h R 𝕫 𝕨 𝕣 ε β k ω} ∩ gmFk D h R 𝕫 𝕨 𝕣 ε β k = ∅ := by
       ext ω
-      simp only [mem_inter_iff, mem_setOf_eq, mem_empty_iff_false, iff_false]
+      simp only [mem_inter_iff, Set.mem_ofPred_eq, mem_empty_iff_false, iff_false]
       rintro ⟨⟨⟨-, -, hr', -⟩, -⟩, -⟩
       exact hr hr'
     rw [e]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Event3Loc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Event3Loc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event3Inv
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event3Sat2
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event2Fin
@@ -131,7 +131,7 @@ theorem gm_L5_9loc_of_meas (h38 : DFGPSLem3_8) (hM : L5_9meas) : L5_9loc := by
     show r / 4 < ‖w - 0‖ ∧ ‖w - 0‖ < 4 * r
     rw [sub_zero]; constructor <;> linarith
   have hVm : Measurable[fieldSigma h A] V := by
-    letI : MeasurableSpace Ω := fieldSigma h A
+    let : MeasurableSpace Ω := fieldSigma h A
     have hG : Measurable fun ω => restrictTo A (h ω) := Measurable.of_comap_le le_rfl
     refine Measurable.prodMk (Measurable.prodMk (measurable_pi_iff.2 fun p => ?_)
       (measurable_pi_iff.2 fun p => ?_)) (Measurable.prodMk ?_ (measurable_pi_iff.2 fun n => ?_))

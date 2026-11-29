@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.GaussianToolkit at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.GaussianToolkit at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.KernelIdentities
 import LatticeProb.Bonanno.QuantumZipper.GFF.Defs
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
@@ -110,6 +110,7 @@ theorem indepFun_fcPair (hX : IsFreeGFFModConstH X P) {S T : Type*}
 
 /-! ### The normalized field `Z = addConst X (−X(fc(0,R)))` -/
 
+omit [MeasurableSpace Ω] in
 theorem addConst_fc_eq_fcPairVal (R : ℝ) (a : ℂ) (r : ℝ) (ω : Ω) :
     addConst (X ω) (-X ω (foldedCircle 0 R)) (foldedCircle a r) = fcPairVal X (a, r, 0, R) ω := by
   simp only [addConst, fcPairVal, measure_univ, ENNReal.toReal_one, mul_one]
@@ -158,7 +159,7 @@ theorem fcPairCov_incr_Zsame {t ε ε' R : ℝ} (hε : 0 < ε) (hεε' : ε ≤ 
 
 /-- `Δ_t` is uncorrelated with `Z_r(u)` when `|t − u| ≥ ε' + r`. -/
 theorem fcPairCov_incr_Zfar {t u ε ε' r R : ℝ} (hε : 0 < ε) (hεε' : ε ≤ ε') (hr : 0 < r)
-    (hR : |t| + ε' ≤ R) (hu : |u| + r ≤ R) (htu : ε' + r ≤ |t - u|) :
+    (hR : |t| + ε' ≤ R) (_hu : |u| + r ≤ R) (htu : ε' + r ≤ |t - u|) :
     fcPairCov ((t : ℂ), ε, (t : ℂ), ε') ((u : ℂ), r, 0, R) = 0 := by
   have hε' : 0 < ε' := hε.trans_le hεε'
   simp only [fcPairCov, kernelCov2]

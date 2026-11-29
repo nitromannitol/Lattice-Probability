@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53UF2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53UF2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53M4
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53L2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53P1
@@ -49,7 +49,7 @@ lemma l53uf_near_sq (c : ℂ) {t : ℝ} (ht : 0 < t) (z : ℂ) (r : ℝ) :
       rw [dist_comm, dist_eq_norm, ← Complex.sub_re]; exact Complex.abs_re_le_norm _
     have h2 : |z'.im - z.im| ≤ dist z z' := by
       rw [dist_comm, dist_eq_norm, ← Complex.sub_im]; exact Complex.abs_im_le_norm _
-    simp only [mem_setOf_eq] at hd
+    simp only [Set.mem_ofPred_eq] at hd
     rw [abs_le] at h1 h2
     simp only [mem_union, Complex.mem_reProdIm, mem_singleton_iff] at hz'
     rcases hz' with ((⟨-, h⟩ | ⟨h, -⟩) | ⟨-, h⟩) | ⟨h, -⟩

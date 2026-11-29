@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.L6KerGeom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.L6KerGeom at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.L6VarG
 
 /-!
@@ -37,7 +37,7 @@ lemma norm_F_sub_le (h : ConfHyp F U) (hU : Convex ℝ U) {M : ℝ}
     (hM : ∀ y ∈ U, ‖deriv F y‖ ≤ M) {x y : ℂ} (hx : x ∈ U) (hy : y ∈ U) :
     ‖F x - F y‖ ≤ M * ‖x - y‖ :=
   hU.norm_image_sub_le_of_norm_deriv_le
-    (fun z hz => h.diff.differentiableAt (h.isOpen.mem_nhds hz)) hM hy hx
+    (fun _z hz => h.diff.differentiableAt (h.isOpen.mem_nhds hz)) hM hy hx
 
 /-- Taylor inequality (DDDF l. 597): `|F x − F y − F'(y)(x − y)| ≤ M₂ |x − y|²`. -/
 lemma norm_taylor_le (h : ConfHyp F U) (hU : Convex ℝ U) {M₂ : ℝ}

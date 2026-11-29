@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea3B at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea3B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea3
@@ -49,9 +49,9 @@ lemma ofFunC_congr_ae {f f' : ℂ → ℝ} (h : f =ᵐ[volume] f') : ofFunC f = 
   rw [ofFunC, ofFunC, Distribution.ofFun_apply_eq_ite, Distribution.ofFun_apply_eq_ite]
   simp only [TopologicalSpace.Opens.coe_top, locallyIntegrableOn_univ]
   by_cases hf : LocallyIntegrable f volume
-  · rw [if_pos hf, if_pos (hf.congr h)]
+  · rw [ite_eq_left hf, ite_eq_left (hf.congr h)]
     exact integral_congr_ae (h.mono fun x hx => by simp only [hx])
-  · rw [if_neg hf, if_neg fun h' => hf (h'.congr h.symm)]
+  · rw [ite_eq_right hf, ite_eq_right fun h' => hf (h'.congr h.symm)]
 
 /-- the radial part of the cone field written through a version `R` of `r ↦ x_r(0)` -/
 def coneShift (a : ℝ → ℝ) (Q : ℝ) (R : ℝ → ℝ) : ℂ → ℝ :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RExt at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RExt at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RHit
 
  
@@ -58,7 +58,7 @@ def laneC1RExtGood (e₁ e₂ z : ℂ) : Prop :=
     z.re < 1 ∧ (e₁.re ≠ 0 → e₂.re ≠ 0 → 0 < z.re ∨ z.im = 2)
 
 theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
-    (hs1 : s ≤ 1) :
+    (_hs1 : s ≤ 1) :
     let z := e + (s : ℂ) * (laneC1ROut e - e)
     (z.re ≤ 0 ∨ 1 ≤ z.im) ∧
       ((0 ≤ z.re ∧ z.re ≤ 1 ∧ 0 ≤ z.im ∧ z.im ≤ 1) → z = e) ∧
@@ -88,7 +88,7 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
     simp
 
 theorem laneC1R_rim_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
-    (hs1 : s ≤ 1) :
+    (_hs1 : s ≤ 1) :
     let z := laneC1ROut e + (s : ℂ) * (laneC1RCorner - laneC1ROut e)
     (z.re ≤ 0 ∨ 1 ≤ z.im) ∧
       ¬(0 ≤ z.re ∧ z.re ≤ 1 ∧ 0 ≤ z.im ∧ z.im ≤ 1) ∧

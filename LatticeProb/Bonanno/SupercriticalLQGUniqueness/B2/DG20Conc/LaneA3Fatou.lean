@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Fatou at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Fatou at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Persistent
 import Mathlib.Order.LiminfLimsup
 
@@ -54,9 +54,9 @@ theorem laneA3_fatou_eventual_visit_sum
     apply Finset.sum_le_sum
     intro i hi
     by_cases hpi : persistent i
-    · simp only [if_pos hpi, if_pos (hN j hj i hi hpi)]
+    · simp only [ite_eq_left hpi, ite_eq_left (hN j hj i hi hpi)]
       exact le_refl _
-    · simp only [if_neg hpi]
+    · simp only [ite_eq_right hpi]
       exact bot_le
   exact le_liminf_of_le (h := hev)
 

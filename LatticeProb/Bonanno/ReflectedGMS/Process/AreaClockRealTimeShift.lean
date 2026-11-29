@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockRealTimeShift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.AreaClockRealTimeShift at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, unused tactics are removed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaTransitionReversibility
 import LatticeProb.Bonanno.ReflectedWalk.TransitionUniqueness
 
@@ -112,6 +112,7 @@ def cyl (PF : ProcessFamily V) {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0
 def trajCyl {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0) (g : ι → V) : Set (Trajectory V) :=
   {γ | ∀ i ∈ J, γ (τ i) = some (g i)}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurableSet_cyl (PF : ProcessFamily V) {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0)
     (g : ι → V) : MeasurableSet (cyl PF J τ g) := by
   have hset : cyl PF J τ g = ⋂ i ∈ (J : Set ι), {ω | PF.X (τ i) ω = some (g i)} := by
@@ -121,6 +122,7 @@ theorem measurableSet_cyl (PF : ProcessFamily V) {ι : Type*} (J : Finset ι) (�
   exact MeasurableSet.biInter J.countable_toSet fun i _ =>
     PF.measurable_X _ (measurableSet_singleton _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurableSet_trajCyl {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0) (g : ι → V) :
     MeasurableSet (trajCyl J τ g) := by
   have hset : trajCyl J τ g = ⋂ i ∈ (J : Set ι), {γ : Trajectory V | γ (τ i) = some (g i)} := by
@@ -130,11 +132,13 @@ theorem measurableSet_trajCyl {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0)
   exact MeasurableSet.biInter J.countable_toSet fun i _ =>
     measurable_pi_apply (τ i) (measurableSet_singleton _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem law_trajCyl (PF : ProcessFamily V) (z : V) {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0)
     (g : ι → V) : PF.law z (trajCyl J τ g) = PF.P z (cyl PF J τ g) := by
   rw [ProcessFamily.law, Measure.map_apply PF.measurable_trajectory (measurableSet_trajCyl J τ g)]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem law_univ (PF : ProcessFamily V) (z : V) : PF.law z univ = 1 := by
   rw [ProcessFamily.law, Measure.map_apply PF.measurable_trajectory MeasurableSet.univ,
     preimage_univ, measure_univ]
@@ -144,6 +148,7 @@ section Markov
 variable {G : ConductanceGraph V} {rate : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Property (iv) with a finite past cylinder.**  If the time `τ j` is the latest time of
 the cylinder, the future after `τ j` is independent of the cylinder with law
 `ℙ^{g j}`. -/
@@ -190,6 +195,7 @@ theorem measure_cyl_inter_shiftedPath (h : IsReflectedWalk G rate hmin PF) (x : 
   rw [hpre, hpre'] at hM
   exact hM
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Splitting a finite cylinder at its earliest time** (property (iv) at that time). -/
 theorem measure_cyl_split_min (h : IsReflectedWalk G rate hmin PF) (z : V)
     {ι : Type*} (J : Finset ι) (τ : ι → ℝ≥0) (g : ι → V) {j : ι} (hj : j ∈ J)
@@ -219,6 +225,7 @@ theorem measure_cyl_split_min (h : IsReflectedWalk G rate hmin PF) (z : V)
   rw [hc]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Summing over the state at a fixed time** (Chapman–Kolmogorov in path form). -/
 theorem measure_shiftedPath_preimage (h : IsReflectedWalk G rate hmin PF) (x : V) (s : ℝ≥0)
     {B : Set (Trajectory V)} (hB : MeasurableSet B) :
@@ -257,17 +264,19 @@ theorem measure_shiftedPath_preimage (h : IsReflectedWalk G rate hmin PF) (x : V
   rw [hz]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The transition probabilities out of a vertex sum to one (property (i)). -/
 theorem tsum_transition_eq_one (h : IsReflectedWalk G rate hmin PF) (x : V) (s : ℝ≥0) :
     ∑' z : V, PF.transition x s z = 1 := by
   have hs := measure_shiftedPath_preimage h x s MeasurableSet.univ
-  simp only [preimage_univ, measure_univ, law_univ, mul_one] at hs
+  simp only [preimage_univ, measure_univ, mul_one] at hs
   exact hs.symm
 
 end Markov
 
 /-! ## Detailed balance in `ℝ≥0∞` form -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- The two-point detailed balance of `TwoSided.ProcessTransitionReversible`, transported to
 the `ℝ≥0∞` transition function of the family. -/
 theorem ofReal_mul_transition_comm (PF : ProcessFamily V) (w : V → ℝ) (hw : ∀ x, 0 ≤ w x)
@@ -291,10 +300,12 @@ def fwdCyl (PF : ProcessFamily V) (c : ℝ) (J : Finset ℝ) (g : ℝ → V) : S
 def bwdCyl (PF : ProcessFamily V) (c : ℝ) (J : Finset ℝ) (g : ℝ → V) : Set PF.Ω :=
   cyl PF J (fun i => (c - i).toNNReal) g
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurableSet_fwdCyl (PF : ProcessFamily V) (c : ℝ) (J : Finset ℝ) (g : ℝ → V) :
     MeasurableSet (fwdCyl PF c J g) :=
   measurableSet_cyl PF J _ g
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurableSet_bwdCyl (PF : ProcessFamily V) (c : ℝ) (J : Finset ℝ) (g : ℝ → V) :
     MeasurableSet (bwdCyl PF c J g) :=
   measurableSet_cyl PF J _ g
@@ -304,6 +315,7 @@ section Readings
 variable {G : ConductanceGraph V} {rate : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Splitting a forward reading at its earliest time. -/
 theorem measure_fwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : ℝ)
     (J : Finset ℝ) (g : ℝ → V) {m : ℝ} (hm : m ∈ J) (hmle : ∀ i ∈ J, m ≤ i) (hcm : c ≤ m) :
@@ -317,6 +329,7 @@ theorem measure_fwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : �
   refine forall₂_congr fun i hi => ?_
   rw [toNNReal_sub_tsub_toNNReal_sub_left hcm (hmle i hi)]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Splitting a backward reading at its latest prescribed time (its earliest reading). -/
 theorem measure_bwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : ℝ)
     (J : Finset ℝ) (g : ℝ → V) {M : ℝ} (hM : M ∈ J) (hMle : ∀ i ∈ J, i ≤ M) (hMc : M ≤ c) :
@@ -330,6 +343,7 @@ theorem measure_bwdCyl_split (h : IsReflectedWalk G rate hmin PF) (z : V) (c : �
   refine forall₂_congr fun i hi => ?_
   rw [toNNReal_sub_tsub_toNNReal_sub_right (hMle i hi) hMc]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Path reversal.**  Under detailed balance at every time, the weighted backward reading
 of a finite time set from its latest vertex equals the weighted forward reading from its
 earliest vertex:
@@ -434,6 +448,7 @@ end Readings
 noncomputable def twoSidedReal (PF : ProcessFamily V) (ω : PF.Ω × PF.Ω) (t : ℝ) : Option V :=
   if 0 ≤ t then PF.X t.toNNReal ω.1 else PF.X (-t).toNNReal ω.2
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_twoSidedReal (PF : ProcessFamily V) (t : ℝ) :
     Measurable fun ω : PF.Ω × PF.Ω => twoSidedReal PF ω t := by
   unfold twoSidedReal
@@ -445,6 +460,7 @@ theorem measurable_twoSidedReal (PF : ProcessFamily V) (t : ℝ) :
 def realCyl (PF : ProcessFamily V) (I : Finset ℝ) (g : ℝ → V) : Set (PF.Ω × PF.Ω) :=
   {ω | ∀ i ∈ I, twoSidedReal PF ω i = some (g i)}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem realCyl_eq_prod (PF : ProcessFamily V) (I : Finset ℝ) (g : ℝ → V) :
     realCyl PF I g = fwdCyl PF 0 (I.filter fun i => 0 ≤ i) g ×ˢ
       bwdCyl PF 0 (I.filter fun i => ¬ 0 ≤ i) g := by
@@ -468,6 +484,7 @@ section TwoSidedLaw
 variable {G : ConductanceGraph V} {rate : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [Nontrivial V] in
 /-- **The closed form of a real-time two-sided cylinder mass.**  With `m` the earliest
 prescribed time, the area-weighted two-sided mass is the weight of the earliest vertex times
 the forward fdd from it at the relative times.  Only detailed balance at every time, the
@@ -577,6 +594,7 @@ theorem twoSidedSpeedLaw_realCyl (h : IsReflectedWalk G rate hmin PF) (w : V →
       _ = ENNReal.ofReal (w (g m)) * PF.P (g m) (fwdCyl PF m I g) := by
           rw [hrevIn, hsplit, mul_assoc]
 
+omit [Nontrivial V] in
 /-- The one-time marginal of the area-weighted two-sided law is the weight, at **every** real
 time: `𝕢(X_t = x) = w x`.  (Sanity check of the closed form; it already fails to follow from
 the grid statement when `t` is off the grid.) -/
@@ -587,7 +605,6 @@ theorem twoSidedSpeedLaw_realCyl_singleton (h : IsReflectedWalk G rate hmin PF) 
     twoSidedSpeedLaw PF w (realCyl PF {t} fun _ => x) = ENNReal.ofReal (w x) := by
   rw [twoSidedSpeedLaw_realCyl h w hrev {t} (fun _ => x) (Finset.mem_singleton_self t)
     (fun i hi => le_of_eq (Finset.mem_singleton.1 hi).symm)]
-  beta_reduce
   have hset : fwdCyl PF t {t} (fun _ => x) = {ω | PF.X 0 ω = some x} := by
     ext ω
     simp [fwdCyl, cyl]
@@ -601,6 +618,7 @@ theorem twoSidedSpeedLaw_realCyl_singleton (h : IsReflectedWalk G rate hmin PF) 
     exact (prob_compl_eq_zero_iff hmeas).1 hcompl
   rw [hone, mul_one]
 
+omit [Nontrivial V] in
 /-- **Invariance of the weighted two-sided law under every real time shift**, on
 finite-dimensional cylinders at arbitrary real times. -/
 theorem twoSidedSpeedLaw_realCyl_shift (h : IsReflectedWalk G rate hmin PF) (w : V → ℝ)

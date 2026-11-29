@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5D123 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5D123 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54F3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317E
 
@@ -95,7 +95,7 @@ lemma closedBall_subset_legSq {u w : ℂ} {l : ℝ} {j : Fin 4} (hw : w ∈ sqSi
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
     Matrix.head_cons, Matrix.tail_cons] at hw ⊢ <;> rw [Complex.mem_reProdIm] at hw <;>
     simp only [mem_Icc, mem_singleton_iff] at hw <;>
-    simp only [sqBox, mem_setOf_eq, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    simp only [sqBox, Set.mem_ofPred_eq, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
       Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, Complex.neg_im, Complex.I_re,
       Complex.I_im, Complex.one_re, Complex.one_im] <;>
     refine ⟨?_, ?_⟩ <;> rw [abs_le] <;> constructor <;> nlinarith [hw.1, hw.2]
@@ -106,7 +106,7 @@ lemma sqBox_subset_legSq (u : ℂ) {l : ℝ} (hl : 0 ≤ l) (j : Fin 4) : sqBox 
   fin_cases j <;> simp only [legSq, legDir, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
     Matrix.head_cons, Matrix.tail_cons] <;>
-    simp only [sqBox, mem_setOf_eq, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    simp only [sqBox, Set.mem_ofPred_eq, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
       Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, Complex.neg_im, Complex.I_re,
       Complex.I_im, Complex.one_re, Complex.one_im] <;>
     refine ⟨?_, ?_⟩ <;> rw [abs_le] <;> constructor <;> nlinarith

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3CM7 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DZZ.S3CM7 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module, DZZCrudeMomentsEv and dzzProp317_of_approxEv. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317B
 
@@ -61,10 +61,10 @@ theorem abs_integral_sub_le_of_highProb_ev {P : Measure Ω} [IsProbabilityMeasur
       ∫ ω, (fun δ => if δ < δ₁ then Z δ else 0) δ ω ^ 2 ∂P ≤ max K 0 * Real.log δ⁻¹ ^ 2 := by
     intro Z hZ δ hδ
     by_cases h : δ < δ₁
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       exact ⟨(hZ δ ⟨hδ.1, h⟩).1, (hZ δ ⟨hδ.1, h⟩).2.trans
         (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))⟩
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       refine ⟨MemLp.zero, ?_⟩
       simp only [Pi.zero_apply, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         integral_zero]
@@ -73,15 +73,15 @@ theorem abs_integral_sub_le_of_highProb_ev {P : Measure Ω} [IsProbabilityMeasur
       C * Real.log δ⁻¹ ^ (0.9 : ℝ) := by
     intro δ hδ ω hω
     by_cases h : δ < δ₁
-    · simp only [hX', hY', if_pos h]; exact hE δ hδ ω hω
-    · simp only [hX', hY', if_neg h, Pi.zero_apply, sub_zero, abs_zero]
+    · simp only [hX', hY', ite_eq_left h]; exact hE δ hδ ω hω
+    · simp only [hX', hY', ite_eq_right h, Pi.zero_apply, sub_zero, abs_zero]
       exact mul_nonneg hC (Real.rpow_nonneg (hL δ hδ) _)
   obtain ⟨K', δ₀, hδ₀, hK'⟩ := abs_integral_sub_le_of_highProb hC hgood hE' (hmom X hX)
     (hmom Y hY)
   refine ⟨K', min δ₀ δ₁, lt_min hδ₀ hδ₁, fun δ hδ => ?_⟩
   have h := hK' δ ⟨hδ.1, hδ.2.trans_le (min_le_left _ _)⟩
   have hlt : δ < δ₁ := hδ.2.trans_le (min_le_right _ _)
-  simpa only [hX', hY', if_pos hlt] using h
+  simpa only [hX', hY', ite_eq_left hlt] using h
 
 set_option maxHeartbeats 1000000 in
 /-- **DZZ Proposition 3.17 from Proposition 3.2, the crude moments for small `δ` and the

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DiagonalCompensatedSquaresProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.DiagonalCompensatedSquaresProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DiagonalCompensatedSquares
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoordinateLocallySquareIntegrableWeld
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedDomainDensity
@@ -197,7 +197,7 @@ theorem ae_diagonalCompensatedSquares (ν : Measure Env) [IsProbabilityMeasure �
     CanonicalOccupationDischarge.ae_canonicalOccupationLocallyFinite ν hmt hFE Φ hΦ]
     with e hcutE hdiam hlog hΦe hoccE
   intro hnt D hG hdat start Xexp Xexact M hpcc
-  letI := hnt
+  let := hnt
   obtain ⟨Rc, -, hcutR⟩ := hcutE
   obtain ⟨Rd, -, hdiamR⟩ := hdiam
   obtain ⟨Rs, -, hsub⟩ := hΦe.2.2.2.2.2 (lexMinField.at e) (isCellRepresentative_lexMinField e)

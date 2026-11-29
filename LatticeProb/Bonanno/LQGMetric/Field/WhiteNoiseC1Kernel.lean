@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.WhiteNoiseC1Kernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.WhiteNoiseC1Kernel at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseKernel
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -78,7 +78,7 @@ lemma hasFDerivAt_gkD {s : ℝ} (hs : s ≠ 0) (e v : ℂ) :
   exact (((innerSL ℝ e).hasFDerivAt).mul (hasFDerivAt_gk hs v)).const_mul _
 
 /-- `X e^{−X/c} ≤ 2c e^{−X/(2c)}` (from `y ≤ e^y`). -/
-lemma mul_exp_neg_div_le {X c : ℝ} (hX : 0 ≤ X) (hc : 0 < c) :
+lemma mul_exp_neg_div_le {X c : ℝ} (_hX : 0 ≤ X) (hc : 0 < c) :
     X * Real.exp (-X / c) ≤ 2 * c * Real.exp (-X / (2 * c)) := by
   have h1 : X / (2 * c) ≤ Real.exp (X / (2 * c)) := by
     have := Real.add_one_le_exp (X / (2 * c)); linarith
@@ -126,7 +126,7 @@ lemma abs_gkD_le {s : ℝ} (hs : 0 < s) {e : ℂ} (he : ‖e‖ ≤ 1) (v : ℂ)
   calc |⟪e, v⟫| / s * ((2 * Real.pi * s)⁻¹ * E)
       ≤ (1 + ‖v‖ ^ 2) / s * ((2 * Real.pi * s)⁻¹ * E) := by gcongr
     _ = (E + ‖v‖ ^ 2 * E) / (2 * Real.pi * s ^ 2) := by field_simp
-    _ ≤ (E4 + 4 * s * E4) / (2 * Real.pi * s ^ 2) := by gcongr <;> linarith
+    _ ≤ (E4 + 4 * s * E4) / (2 * Real.pi * s ^ 2) := by gcongr
     _ ≤ gkB s * E4 := by
         rw [gkB, div_mul_eq_mul_div]
         gcongr

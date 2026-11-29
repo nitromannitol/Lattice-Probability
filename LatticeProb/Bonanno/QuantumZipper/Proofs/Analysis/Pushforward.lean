@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Analysis.Pushforward at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.Analysis.Pushforward at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
@@ -68,7 +68,7 @@ private theorem hasFDerivWithinAt_of_holo (hU : IsOpen U) (hf : DifferentiableOn
 /-- Change of variables for the Lebesgue integral along an injective holomorphic map: the
 Jacobian is `‖f'‖²`. -/
 theorem lintegral_comp_holo (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
-    (hinj : Set.InjOn f U) (hderiv : ∀ z ∈ U, deriv f z ≠ 0)
+    (hinj : Set.InjOn f U) (_hderiv : ∀ z ∈ U, deriv f z ≠ 0)
     {s : Set ℂ} (hs : MeasurableSet s) (hsU : s ⊆ U) (g : ℂ → ℝ≥0∞) :
     ∫⁻ w in f '' s, g w = ∫⁻ z in s, ENNReal.ofReal (‖deriv f z‖ ^ 2) * g (f z) := by
   have hfd := hasFDerivWithinAt_of_holo hU hf hsU
@@ -104,7 +104,7 @@ along `f` is again a Lebesgue density, given by `pushDensity`. -/
 theorem map_withDensity_eq (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hinj : Set.InjOn f U) (hfm : Measurable f) (hderiv : ∀ z ∈ U, deriv f z ≠ 0)
     {s : Set ℂ} (hs : MeasurableSet s) (hsU : s ⊆ U)
-    {ρ : ℂ → ℝ≥0∞} (hρ : Measurable ρ) (hρs : ∀ z, z ∉ s → ρ z = 0) :
+    {ρ : ℂ → ℝ≥0∞} (_hρ : Measurable ρ) (hρs : ∀ z, z ∉ s → ρ z = 0) :
     (volume.withDensity ρ).map f = volume.withDensity (pushDensity f s ρ) := by
   have hinjs : Set.InjOn f s := hinj.mono hsU
   have hleft := hinjs.leftInvOn_invFunOn
@@ -152,7 +152,7 @@ theorem bounded_density (hU : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (hinj : Set.InjOn f U) (hderiv : ∀ z ∈ U, deriv f z ≠ 0)
     {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ U)
     {s : Set ℂ} (hsK : s ⊆ K)
-    {ρ : ℂ → ℝ≥0∞} (hρs : ∀ z, z ∉ s → ρ z = 0)
+    {ρ : ℂ → ℝ≥0∞} (_hρs : ∀ z, z ∉ s → ρ z = 0)
     {M : ℝ≥0∞} (hρM : ∀ z ∈ s, ρ z ≤ M) :
     ∃ c : ℝ, 0 < c ∧ (∀ w, pushDensity f s ρ w ≤ M / ENNReal.ofReal c) ∧
       IsCompact (f '' K) ∧ ∀ w, w ∉ f '' K → pushDensity f s ρ w = 0 := by

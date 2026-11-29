@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegSwap at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegSwap at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.SmoothingConvergence
 
@@ -88,7 +88,7 @@ theorem measure_eq_of_integral_indicator {μ ν : Measure ℂ} [IsFiniteMeasure 
   exact (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).1 this
 
 theorem foldedCircle_foldH (c : ℂ) (ρ : ℝ) : foldedCircle (foldH c) ρ = foldedCircle c ρ :=
-  measure_eq_of_integral_indicator fun A hA =>
+  measure_eq_of_integral_indicator fun _A hA =>
     integral_foldedCircle_foldH (measurable_const.indicator hA) c ρ
 
 theorem measurable_integral_foldedCircle {g : ℂ → ℝ} (hg : Measurable g) (ρ : ℝ) :

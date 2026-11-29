@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.BracketLLNPolarizedWeld at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.BracketLLNPolarizedWeld at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BracketLLNRootChain
 
 /-!
@@ -79,16 +79,16 @@ theorem polarMatrix_apply (a b c : ℝ) (i j : Fin 2) :
       if i = j then (if i = 0 then a else b) else (c - a - b) / 2 := rfl
 
 theorem polarMatrix_zero_zero (a b c : ℝ) : polarMatrix a b c 0 0 = a := by
-  rw [polarMatrix_apply, if_pos rfl, if_pos rfl]
+  rw [polarMatrix_apply, ite_eq_left rfl, ite_eq_left rfl]
 
 theorem polarMatrix_one_one (a b c : ℝ) : polarMatrix a b c 1 1 = b := by
-  rw [polarMatrix_apply, if_pos rfl, if_neg (by decide : ¬((1 : Fin 2) = 0))]
+  rw [polarMatrix_apply, ite_eq_left rfl, ite_eq_right (by decide : ¬((1 : Fin 2) = 0))]
 
 theorem polarMatrix_zero_one (a b c : ℝ) : polarMatrix a b c 0 1 = (c - a - b) / 2 := by
-  rw [polarMatrix_apply, if_neg (by decide : ¬((0 : Fin 2) = 1))]
+  rw [polarMatrix_apply, ite_eq_right (by decide : ¬((0 : Fin 2) = 1))]
 
 theorem polarMatrix_one_zero (a b c : ℝ) : polarMatrix a b c 1 0 = (c - a - b) / 2 := by
-  rw [polarMatrix_apply, if_neg (by decide : ¬((1 : Fin 2) = 0))]
+  rw [polarMatrix_apply, ite_eq_right (by decide : ¬((1 : Fin 2) = 0))]
 
 /-- **The polarization matrix is symmetric**, so the `hSsymm` hypothesis of every consumer in
 the bracket lane is discharged for it. -/
@@ -96,7 +96,7 @@ theorem polarMatrix_symm (a b c : ℝ) (i j : Fin 2) :
     polarMatrix a b c i j = polarMatrix a b c j i := by
   rcases eq_or_ne i j with rfl | hne
   · rfl
-  · rw [polarMatrix_apply, polarMatrix_apply, if_neg hne, if_neg (Ne.symm hne)]
+  · rw [polarMatrix_apply, polarMatrix_apply, ite_eq_right hne, ite_eq_right (Ne.symm hne)]
 
 theorem dirForm_polarMatrix_one_zero (a b c : ℝ) :
     dirForm (polarMatrix a b c) (dirVec 1 0) = a := by

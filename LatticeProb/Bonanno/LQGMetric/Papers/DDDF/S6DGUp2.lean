@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DGUp2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DGUp2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DGLow
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DGUp1
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperFinal
@@ -46,7 +46,7 @@ theorem lambdaN_le_of_prob_lt (hW : IsWhiteNoise P W) {ξ : ℝ} {K : ℕ} {c : 
   have hv := isPhiVersion_phiMN hW (Nat.zero_le K)
   have hm : Measurable (lenN ξ W P 1 1 K) := measurable_lenObs hv.cont hv.meas _
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hmed := (isMedian_iff.1 (isMedian_lowerMedianLaw (μ := P.map (lenN ξ W P 1 1 K)))).2
   rw [Measure.map_apply hm measurableSet_Ici] at hmed
   exact absurd (hmed.trans (measure_mono fun ω hω => lt_of_lt_of_le hlt hω)) (not_le.2 h)
@@ -142,9 +142,9 @@ theorem prob_lenObs_gt_lt_half (hP3 : DGProp3_21) {γ : ℝ} (hγ : 0 < γ) (hγ
         ≤ δ ^ (-ξ * Q γ - ζ₂) * Real.exp (ξ * circleAvg (h ω) 1 0)}) ∪
       {ω | ¬ (circleAvg (h ω) 1 0 = 0 ∧ ∀ x ∈ gridPts δ, hc δ x ω = circleAvg (h ω) δ x)} := by
     intro ω hω
-    simp only [mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     by_contra hn
-    simp only [mem_union, mem_setOf_eq, not_or, not_not] at hn
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not] at hn
     obtain ⟨⟨hA', hB'⟩, hN1, hN2⟩ := hn
     rw [hN1, mul_zero, Real.exp_zero, mul_one] at hB'
     set M := δ ^ (-ξ * Q γ - ζ₂) with hM

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalMoments at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalMoments at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalStatement
 
@@ -157,7 +157,7 @@ theorem Lemma49ConditionalMoments.area_integral_le
     ∃ K : ℝ, 0 ≤ K ∧ ∀ ε : ℝ, ε ∈ Ioc (0 : ℝ) H.epsilonStar →
       ∀ z ∈ Metric.ball (0 : ℂ) ρ,
         ∫ ω, areaMomentVariable D hγ ε q ζ p z ω ∂P ≤ K := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨K, hK, hbound⟩ := H.area p hp
   refine ⟨K, hK, ?_⟩
   intro ε hε z hz
@@ -217,7 +217,7 @@ theorem Lemma49ConditionalMoments.density_integral_le
     ∃ K : ℝ, 0 ≤ K ∧ ∀ ε : ℝ, ε ∈ Ioc (0 : ℝ) H.epsilonStar →
       ∀ z ∈ Metric.ball (0 : ℂ) ρ,
         ∫ ω, densityMomentVariable D hγ ε q ζ p z ω ∂P ≤ K := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨K, hK, hbound⟩ := H.density p hp hpγ
   refine ⟨K, hK, ?_⟩
   intro ε hε z hz
@@ -278,7 +278,7 @@ theorem Lemma49ConditionalMoments.conditionalMean_le
       ∀ z ∈ Metric.ball (0 : ℂ) ρ,
         Integrable (maskedUStar D hγ ε q ζ z) P ∧
         ∀ᵐ ω ∂P, conditionalMean D hγ ε q ζ ω z ≤ A := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   obtain ⟨K, hK, hbound⟩ := H.density p hp hpγ
   refine ⟨max 1 K, by positivity, ?_⟩
   intro ε hε z hz

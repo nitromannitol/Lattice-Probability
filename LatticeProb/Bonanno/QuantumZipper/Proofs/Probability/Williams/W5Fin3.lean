@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Fin3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Fin3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Fin2
 
@@ -140,7 +140,7 @@ theorem killed_fd_eq_postLast_revHit (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 <
         (fun ω => (g (fun i => postLast (dpath σ μ b ω) 0 (u i)) : ℝ≥0∞)) ω ∂P
       = ∫⁻ ω, {ω | U < (revHit (dpath σ (-μ) b ω) c).1}.indicator
         (fun ω => (g (fun i => (revHit (dpath σ (-μ) b ω) c).2 (u i)) : ℝ≥0∞)) ω ∂P := by
-  haveI : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
+  have : IsProbabilityMeasure P := isProbabilityMeasure_of_goodBM hb
   have hT : Measurable fun ω => hitLevel (dpath σ (-μ) b ω) (-c) :=
     measurable_hitLevel_dpath hb σ (-μ) (-c)
   have hL₁ := measurable_lastPass_postLast hb σ μ c

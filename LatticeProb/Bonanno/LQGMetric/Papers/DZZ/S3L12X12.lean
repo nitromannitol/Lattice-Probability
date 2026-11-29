@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X12 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12X12 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X11
 
 /-!
@@ -80,22 +80,22 @@ theorem side_pkg {C : DyBox} {k h : ℕ} (hC : 1 ≤ C.n) (hK : 2 ^ k = 2 * h) (
     refine ⟨hzG, fun P hP hsub => ?_⟩
     by_cases hzs : annLong e z < s
     · have hcl' := (hreg z cl hzR hcl (hregL z hzR hzs) P hP).1 hsub
-      have : t₁ = s := by simp only [t₁]; rw [if_pos ⟨P, hP, hcl'⟩]
+      have : t₁ = s := by simp only [t₁]; rw [ite_eq_left ⟨P, hP, hcl'⟩]
       omega
     · push Not at hzs
       have hch' := (hreg z ch hzR hch (hregH z hzR hzs) P hP).1 hsub
-      have : t₂ = s := by simp only [t₂]; rw [if_pos ⟨P, hP, hch'⟩]
+      have : t₂ = s := by simp only [t₂]; rw [ite_eq_left ⟨P, hP, hch'⟩]
       omega
   · intro z hz
     have hzR := hR z (by simp [hz])
     have h1 := hA z hz
     have hact : act cl := by
       by_contra hn
-      have : t₁ = -N := by simp only [t₁]; rw [if_neg hn]
+      have : t₁ = -N := by simp only [t₁]; rw [ite_eq_right hn]
       have := hzR.1; obtain ⟨a1, a2, a3, a4⟩ := this
       cases e <;> simp only [annLong] at h1 <;> omega
     have hzs : annLong e z < s := by
-      have : t₁ = s := by simp only [t₁]; rw [if_pos hact]
+      have : t₁ = s := by simp only [t₁]; rw [ite_eq_left hact]
       omega
     obtain ⟨P, hP, hPc⟩ := hact
     exact ⟨⟨P, hP, (hreg z cl hzR hcl (hregL z hzR hzs) P hP).2 hPc⟩,
@@ -105,18 +105,18 @@ theorem side_pkg {C : DyBox} {k h : ℕ} (hC : 1 ≤ C.n) (hK : 2 ^ k = 2 * h) (
     have h1 := hB z hz
     have hact : act ch := by
       by_contra hn
-      have : t₂ = N + 1 := by simp only [t₂]; rw [if_neg hn]
+      have : t₂ = N + 1 := by simp only [t₂]; rw [ite_eq_right hn]
       have := hzR.1; obtain ⟨a1, a2, a3, a4⟩ := this
       cases e <;> simp only [annLong] at h1 <;> omega
     have hzs : s ≤ annLong e z := by
-      have : t₂ = s := by simp only [t₂]; rw [if_pos hact]
+      have : t₂ = s := by simp only [t₂]; rw [ite_eq_left hact]
       omega
     obtain ⟨P, hP, hPc⟩ := hact
     exact ⟨⟨P, hP, (hreg z ch hzR hch (hregH z hzR hzs) P hP).2 hPc⟩,
       fun P hP => hreg z ch hzR hch (hregH z hzR hzs) P hP⟩
   · intro hl hh'
-    have e1 : t₁ = s := by simp only [t₁]; rw [if_pos hl]
-    have e2 : t₂ = s := by simp only [t₂]; rw [if_pos hh']
+    have e1 : t₁ = s := by simp only [t₁]; rw [ite_eq_left hl]
+    have e2 : t₂ = s := by simp only [t₂]; rw [ite_eq_left hh']
     exact List.eq_nil_iff_forall_not_mem.2 fun z hz => by
       have := hM z hz; omega
   · intro z hz hzs
@@ -124,11 +124,11 @@ theorem side_pkg {C : DyBox} {k h : ℕ} (hC : 1 ≤ C.n) (hK : 2 ^ k = 2 * h) (
     rcases hz with (hz | hz) | hz
     · exact Or.inl hz
     · by_cases hl : act cl
-      · have e1 : t₁ = s := by simp only [t₁]; rw [if_pos hl]
+      · have e1 : t₁ = s := by simp only [t₁]; rw [ite_eq_left hl]
         have := hM z hz; omega
       · right
         refine ⟨List.eq_nil_iff_forall_not_mem.2 fun y hy => ?_, hz⟩
-        have e1 : t₁ = -N := by simp only [t₁]; rw [if_neg hl]
+        have e1 : t₁ = -N := by simp only [t₁]; rw [ite_eq_right hl]
         have hyR := hR y (by simp [hy])
         have := hA y hy; obtain ⟨a1, a2, a3, a4⟩ := hyR.1
         cases e <;> simp only [annLong] at this <;> omega
@@ -142,11 +142,11 @@ theorem side_pkg {C : DyBox} {k h : ℕ} (hC : 1 ≤ C.n) (hK : 2 ^ k = 2 * h) (
       have : t₁ ≤ s := by simp only [t₁]; split_ifs <;> omega
       omega
     · by_cases hl : act ch
-      · have e2 : t₂ = s := by simp only [t₂]; rw [if_pos hl]
+      · have e2 : t₂ = s := by simp only [t₂]; rw [ite_eq_left hl]
         have := hM z hz; omega
       · right
         refine ⟨List.eq_nil_iff_forall_not_mem.2 fun y hy => ?_, hz⟩
-        have e2 : t₂ = N + 1 := by simp only [t₂]; rw [if_neg hl]
+        have e2 : t₂ = N + 1 := by simp only [t₂]; rw [ite_eq_right hl]
         have hyR := hR y (by simp [hy])
         have := hB y hy; obtain ⟨a1, a2, a3, a4⟩ := hyR.1
         cases e <;> simp only [annLong] at this <;> omega

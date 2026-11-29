@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412jEDet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412jEDet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iCond
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_2Meas
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3GeoA
@@ -83,7 +83,7 @@ theorem p412j_isClosed_confSq (ε : ℝ) (z : ℂ) (k : ℤ × ℤ) : IsClosed (
   have him : Continuous fun w : ℂ => w.im := Complex.continuous_im
   have e : confSq ε z k = ({w : ℂ | z.re + k.1 * ε ≤ w.re} ∩ {w : ℂ | w.re ≤ z.re + (k.1 + 1) * ε})
       ∩ ({w : ℂ | z.im + k.2 * ε ≤ w.im} ∩ {w : ℂ | w.im ≤ z.im + (k.2 + 1) * ε}) := by
-    ext w; simp only [confSq, mem_inter_iff, mem_setOf_eq, and_assoc]
+    ext w; simp only [confSq, mem_inter_iff, Set.mem_ofPred_eq, and_assoc]
   rw [e]
   exact ((isClosed_le continuous_const hre).inter (isClosed_le hre continuous_const)).inter
     ((isClosed_le continuous_const him).inter (isClosed_le him continuous_const))
@@ -230,7 +230,7 @@ theorem p412j_cond3 (hHL : P412jHarmLoc) (P : Measure Ω) [IsProbabilityMeasure 
         {_ω | True} := by
       ext ω
       simp only [not_nonempty_iff_eq_empty.1 hne, mem_empty_iff_false, IsEmpty.forall_iff,
-        forall_const, mem_setOf_eq, implies_true]
+        forall_const, Set.mem_ofPred_eq, implies_true]
     rw [e]; exact p412j_aeEventIn_const True
   obtain ⟨q, hqS, hqD⟩ := DFGPS.L32M.exists_denseSeq hne
   have hq : ∀ n, q n ∈ U := fun n => (hqS n).1
@@ -238,7 +238,7 @@ theorem p412j_cond3 (hHL : P412jHarmLoc) (P : Measure Ω) [IsProbabilityMeasure 
   have key : {ω | ∀ u ∈ innerPart U ε, |harmPart P h U ω u - circleAvg (h ω) ρ w| ≤ A} =
       ⋂ n, {ω | |harmPart P h U ω (q n) - circleAvg (h ω) ρ w| ≤ A} := by
     ext ω
-    simp only [mem_setOf_eq, mem_iInter]
+    simp only [Set.mem_ofPred_eq, mem_iInter]
     refine ⟨fun H n => H _ (hqS n), fun H u hu => ?_⟩
     by_contra hlt
     have hc : ContinuousAt (fun v => |harmPart P h U ω v - circleAvg (h ω) ρ w|) u :=
@@ -270,7 +270,7 @@ theorem p412j_confEU (hHL : P412jHarmLoc) {γ : ℝ} {D : DistC → ContMetric} 
       {ω | ∀ u ∈ innerPart (confU r p.δ z T) (p.δ * r / 4),
         |harmPart P h (confU r p.δ z T) ω u - circleAvg (h ω) r z| ≤ p.A}) := by
     ext ω
-    simp only [confEU, mem_setOf_eq, mem_inter_iff, mem_iInter, Subtype.forall]
+    simp only [confEU, Set.mem_ofPred_eq, mem_inter_iff, mem_iInter, Subtype.forall]
   rw [e]
   have h4 : closedBall z (4 * r) ⊆ V := (closedBall_subset_closedBall (by linarith)).trans hBV
   refine p412j_aeEventIn_inter (p412j_cond1 hD P h hh ξ cc hr z V hV hBV p.c)

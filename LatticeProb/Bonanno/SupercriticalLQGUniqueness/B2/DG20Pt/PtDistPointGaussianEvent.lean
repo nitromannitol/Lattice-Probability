@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistPointGaussianEvent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistPointGaussianEvent at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistPointGaussian
 
  
@@ -33,7 +33,7 @@ theorem pt_dist_point_field_finite_tail {Ω : Type*} [MeasurableSpace Ω]
       ⋃ k ∈ Finset.Icc 1 n,
         {ω | (L + β * (k : ℝ)) / ξ ≤ |phiMN W P 0 k z ω|} := by
     ext ω
-    simp only [ptDistPointFieldGood, mem_compl_iff, mem_setOf_eq,
+    simp only [ptDistPointFieldGood, mem_compl_iff, Set.mem_ofPred_eq,
       not_forall, not_lt, mem_iUnion]
   rw [hbad]
   calc

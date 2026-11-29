@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedCycleSplice at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.TwoSidedCycleSplice at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationCoding
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationActual
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.BernoulliCycleInvariant
@@ -913,8 +913,8 @@ theorem measurableSet_unbounded {α : Type*} [MeasurableSpace α] {len : α → 
     measurableSet_lt measurable_const (hps k)
 
 theorem measurableSet_goodSeq : MeasurableSet {ω : ℤ → Cyc v | GoodSeq ω} :=
-  (measurableSet_unbounded (len := fwdLens) fun k => measurable_cyc_len _).inter
-    (measurableSet_unbounded (len := bwdLens) fun k => measurable_cyc_len _)
+  (measurableSet_unbounded (len := fwdLens) fun _ => measurable_cyc_len _).inter
+    (measurableSet_unbounded (len := bwdLens) fun _ => measurable_cyc_len _)
 
 theorem measurable_fwdPath : Measurable (fwdPath (v := v)) := by
   refine measurable_pi_iff.2 fun t => ?_

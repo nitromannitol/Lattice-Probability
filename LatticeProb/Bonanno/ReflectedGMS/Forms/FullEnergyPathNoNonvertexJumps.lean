@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPotentialPathLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPairIncrement
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournOccupationLowerBound
@@ -236,7 +236,7 @@ theorem ae_sojourn_jump_data (z : V) (T : ℝ≥0) :
       · rw [← hρcoe]
         exact ENNReal.coe_lt_coe.2 hs.2
     have hρpos : 0 < (ENNReal.toNNReal (sojournEnd PF z x n ω)) := lt_of_le_of_lt zero_le hτρ
-    haveI : (𝓝[<] (ENNReal.toNNReal (sojournEnd PF z x n ω))).NeBot :=
+    have : (𝓝[<] (ENNReal.toNNReal (sojournEnd PF z x n ω))).NeBot :=
       nhdsLT_neBot_of_exists_lt ⟨0, hρpos⟩
     have hleft : Function.leftLim (fun s => fullEnergyPotentialPathLimit G m hm PF default U s ω)
         (ENNReal.toNNReal (sojournEnd PF z x n ω)) =

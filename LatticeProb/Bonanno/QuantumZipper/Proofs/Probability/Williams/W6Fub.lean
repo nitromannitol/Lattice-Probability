@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Fub at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.Probability.Williams.W6Fub at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W6Meas
 
@@ -65,18 +65,18 @@ theorem phiR_eq_revKill (hTU : hitLevel x (-c) ≤ U) (x' : ℝ≥0 → ℝ) :
 theorem phiZ_of_lt (hUT : U < hitLevel x (-c)) (y : ℝ≥0 → ℝ) (hu : ∀ i, u i ≤ U) :
     phiZ c d u U g x y = g (fun i => (revHit x c).2 (u i)) := by
   unfold phiZ glued
-  rw [if_pos (lt_of_lt_of_le hUT le_self_add)]
+  rw [ite_eq_left (lt_of_lt_of_le hUT le_self_add)]
   congr 1
   funext i
-  rw [if_pos ((hu i).trans hUT.le)]
+  rw [ite_eq_left ((hu i).trans hUT.le)]
 
 theorem phiR_of_lt (hUT : U < hitLevel x (-c)) (x' : ℝ≥0 → ℝ) (hu : ∀ i, u i ≤ U) :
     phiR c d u U g x x' = g (fun i => (revHit x c).2 (u i)) := by
   unfold phiR concatPre
-  rw [if_pos (lt_of_lt_of_le hUT le_self_add)]
+  rw [ite_eq_left (lt_of_lt_of_le hUT le_self_add)]
   congr 1
   funext i
-  exact if_pos (show u i ≤ hitLevel x (-c) from (hu i).trans hUT.le)
+  exact ite_eq_left (show u i ≤ hitLevel x (-c) from (hu i).trans hUT.le)
 
 end Det
 

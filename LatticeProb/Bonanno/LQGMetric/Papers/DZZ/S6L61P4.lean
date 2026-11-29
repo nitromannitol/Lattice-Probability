@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61P4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61P4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61P3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61H3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61E
@@ -71,14 +71,14 @@ theorem dzzLem61Lower_dzzMuIn {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       DZZProp317In P (fun ω => dzzWall (tildeBox ringU₀ ringV₀) (dzzMuIn γ W ω))
         (tildeBox ringU₀ ringV₀) ξ) :
     DZZLem61Lower P (dzzMuIn γ W) α χ := by
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   by_cases hχ : χ ≤ 0
   · intro u _ ε hε
     filter_upwards [Ioo_mem_nhdsGT one_pos] with δ hδ
     have hL : 0 < Real.log δ⁻¹ := Real.log_pos ((one_lt_inv₀ hδ.1).mpr hδ.2)
     exact (by linarith : χ - ε < 0).trans_le
       (div_nonneg (integral_nonneg fun ω => logMinLGD_nonneg _ _ _ _) hL.le)
-  push_neg at hχ
+  push Not at hχ
   obtain ⟨ξ, hξ, hξ1, h317⟩ := h317w
   have hμ : ∀ (c : ℂ) (r : ℝ), AEMeasurable (fun ω => dzzMuIn γ W ω (Metric.ball c r)) P :=
     fun c r => by

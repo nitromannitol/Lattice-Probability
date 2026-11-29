@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.AreaTestL1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.ConeLemmaA10.AreaTestL1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: UniformIntegrable no longer contains the measurability of the family.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal and eLpNorm_eq_eLpNorm' take the measurability argument, eLpNorm_le_eLpNorm_of_exponent_le no longer does.
    Changed for Lean v4.35: the measurability argument of tendsto_integral_of_L1' (dropped from its signature) removed. -/
@@ -159,9 +159,9 @@ lemma approxTestIntegral_abs_le_diskMass
       B * (MatedCRTHarmonic.GMSLemma27.lqgApprox γ H k ω
         (ball (0 : ℂ) 1)).toReal := by
   let ν := MatedCRTHarmonic.GMSLemma27.lqgApprox γ H k ω
-  letI : IsLocallyFiniteMeasure ν := isLocallyFiniteMeasure_lqgApprox hH γ k ω
+  let : IsLocallyFiniteMeasure ν := isLocallyFiniteMeasure_lqgApprox hH γ k ω
   have hmass_top : ν (ball (0 : ℂ) 1) ≠ ⊤ := measure_ball_ne_top
-  haveI : IsFiniteMeasure (ν.restrict (ball (0 : ℂ) 1)) :=
+  have : IsFiniteMeasure (ν.restrict (ball (0 : ℂ) 1)) :=
     isFiniteMeasure_restrict.mpr hmass_top
   have hzero : ∀ z, z ∉ ball (0 : ℂ) 1 → f z = 0 := by
     intro z hz
@@ -184,7 +184,7 @@ theorem uniformIntegrable_approxTestIntegral
     (hfs : tsupport f ⊆ ball (0 : ℂ) 1) :
     UniformIntegrable
       (fun k ω => approxTestIntegral (γ := γ) (H := H) f k ω) 1 P := by
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hfc : HasCompactSupport f := hasCompactSupport_of_tsupport_subset_unitDisk hfs
   obtain ⟨B₀, hB₀⟩ := hfc.exists_bound_of_continuousOn hf.norm.continuousOn
   let B : ℝ := max B₀ 0
@@ -233,7 +233,7 @@ theorem uniformIntegrable_approxTestIntegral
         ENNReal.ofReal B * ‖X k ω‖ₑ := by
     intro k ω
     have hmassTop : X k ω ≠ ⊤ := by
-      haveI : IsLocallyFiniteMeasure
+      have : IsLocallyFiniteMeasure
           (MatedCRTHarmonic.GMSLemma27.lqgApprox γ H k ω) :=
         isLocallyFiniteMeasure_lqgApprox hH γ k ω
       dsimp [X]
@@ -298,7 +298,7 @@ theorem tendsto_approxTestIntegral_L1
         (fun ω => approxTestIntegral (γ := γ) (H := H) f k ω -
           areaTestIntegral (μ := μ) f ω) 1 P)
       atTop (𝓝 0) := by
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hfc : HasCompactSupport f := hasCompactSupport_of_tsupport_subset_unitDisk hfs
   have hconv : ∀ᵐ ω ∂P, Tendsto
       (fun k => approxTestIntegral (γ := γ) (H := H) f k ω) atTop
@@ -368,7 +368,7 @@ lemma integral_approxTestIntegral_eq_volume_of_fit
     (hfit : ∀ z ∈ tsupport f,
       ‖z‖ + MatedCRTHarmonic.GMSLemma27.dyadicRadius k ≤ 1) :
     ∫ ω, approxTestIntegral (γ := γ) (H := H) f k ω ∂P = ∫ z, f z := by
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hfc : HasCompactSupport f := hasCompactSupport_of_tsupport_subset_unitDisk hfs
   have hr : 0 < MatedCRTHarmonic.GMSLemma27.dyadicRadius k := by
     rw [dyadicRadius_eq_radius]
@@ -390,7 +390,7 @@ lemma integral_approxTestIntegral_eq_volume_of_fit
             Real.exp (γ * H (MatedCRTHarmonic.GMSLemma27.dyadicRadius k) z ω)) ∂volume := by
     intro ω
     let ν := MatedCRTHarmonic.GMSLemma27.lqgApprox γ H k ω
-    haveI : IsLocallyFiniteMeasure ν := isLocallyFiniteMeasure_lqgApprox hH γ k ω
+    have : IsLocallyFiniteMeasure ν := isLocallyFiniteMeasure_lqgApprox hH γ k ω
     have hfi : Integrable f ν := hf.integrable_of_hasCompactSupport hfc
     have hnonneg : 0 ≤ᵐ[ν] f := ae_of_all ν hf_nonneg
     have hdν : AEMeasurable (fun z => ENNReal.ofReal
@@ -512,7 +512,7 @@ theorem integral_areaTestIntegral_eq_volume
     (hf_nonneg : ∀ z, 0 ≤ f z) :
     Integrable (areaTestIntegral (μ := μ) f) P ∧
       (∫ ω, areaTestIntegral (μ := μ) f ω ∂P = ∫ z, f z) := by
-  letI : IsProbabilityMeasure P := hH.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hH.isProbabilityMeasure
   have hfc : HasCompactSupport f := hasCompactSupport_of_tsupport_subset_unitDisk hfs
   have hconv : ∀ᵐ ω ∂P, Tendsto
       (fun k => approxTestIntegral (γ := γ) (H := H) f k ω) atTop

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability
 import Mathlib.Combinatorics.SimpleGraph.Metric
 
@@ -239,7 +239,7 @@ theorem labelNeighborhoodError_of_absent (E : Ω → Env) (Θ Ψ : Ω → ℕ �
     labelNeighborhoodError E Θ Ψ radius ω r = 0 := by
   have hz : ∀ n : ℕ, labelBallTerm E Θ Ψ radius ω r n = 0 := by
     intro n
-    refine if_neg ?_
+    refine ite_eq_right ?_
     rintro ⟨hn, hreach⟩
     have hnr : n = r := eq_of_lazyReach_of_absent hr radius n hreach
     rw [hnr, hr] at hn
@@ -266,7 +266,7 @@ theorem labelNeighborhoodError_eq (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane
     refine ⟨1, ?_⟩
     rintro x ⟨v, rfl⟩
     exact min_le_left _ _
-  haveI : Nonempty
+  have : Nonempty
       ↥((decode (E ω)).graph.toSimpleGraph.ball r ((radius + 1 : ℕ) : ℕ∞)) := ⟨⟨r, hball⟩⟩
   have hterm : ∀ (n : ℕ) (hn : ((E ω).val.1 n).isSome),
       LazyReach (E ω) r.val radius n →
@@ -274,7 +274,7 @@ theorem labelNeighborhoodError_eq (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane
           = min 1 ‖f (⟨n, hn⟩ : Vertex (E ω).val) - g ⟨n, hn⟩‖ := by
     intro n hn hreach
     rw [hf ⟨n, hn⟩, hg ⟨n, hn⟩]
-    exact if_pos ⟨hn, hreach⟩
+    exact ite_eq_left ⟨hn, hreach⟩
   show (⨆ n : ℕ, labelBallTerm E Θ Ψ radius ω r.val n) = _
   refine le_antisymm (ciSup_le fun n => ?_) (ciSup_le fun v => ?_)
   · by_cases hcond : ((E ω).val.1 n).isSome ∧ LazyReach (E ω) r.val radius n
@@ -283,7 +283,7 @@ theorem labelNeighborhoodError_eq (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane
         (mem_ball_iff_lazyReach (E ω) r ⟨n, hcond.1⟩ radius).2 hcond.2
       rw [hterm n hcond.1 hcond.2]
       exact le_ciSup hbdd2 ⟨⟨n, hcond.1⟩, hmem⟩
-    · have h0 : labelBallTerm E Θ Ψ radius ω r.val n = 0 := if_neg hcond
+    · have h0 : labelBallTerm E Θ Ψ radius ω r.val n = 0 := ite_eq_right hcond
       rw [h0]
       refine le_trans ?_ (le_ciSup hbdd2 ⟨r, hball⟩)
       exact le_min zero_le_one (norm_nonneg _)
@@ -312,13 +312,13 @@ theorem measurableSet_lazyReach {E : Ω → Env} (hE : Measurable E) (r : ℕ) :
       by_cases h : n = r
       · have hset : {ω : Ω | LazyReach (E ω) r 0 n} = Set.univ := by
           ext ω
-          simp only [Set.mem_setOf_eq, Set.mem_univ, iff_true]
+          simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
           exact h
         rw [hset]
         exact MeasurableSet.univ
       · have hset : {ω : Ω | LazyReach (E ω) r 0 n} = ∅ := by
           ext ω
-          simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+          simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
           exact h
         rw [hset]
         exact MeasurableSet.empty
@@ -329,7 +329,7 @@ theorem measurableSet_lazyReach {E : Ω → Env} (hE : Measurable E) (r : ℕ) :
             ⋃ u : ℕ, ({ω : Ω | LazyReach (E ω) r k u} ∩
               {ω : Ω | 0 < (E ω).val.2 u n}) := by
         ext ω
-        simp only [Set.mem_setOf_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_iUnion, Set.mem_inter_iff]
         exact lazyReach_succ (E ω) r k n
       rw [hEq]
       refine (ih n).union (MeasurableSet.iUnion fun u => (ih u).inter ?_)

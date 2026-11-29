@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Sub at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5Sub at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Order.LiminfLimsup
@@ -48,7 +48,7 @@ private lemma two_pow_rpow_neg (j : ℕ) (θ : ℝ) :
 
 /-- Binary doubling: `a(2^j m)/(2^j m) ≤ a m/m + C m^{−θ} T (1 − ρ^j)`, `ρ = 2^{−θ}`,
 `T = 1/(1−ρ)`. -/
-lemma doubling_bound (hθ : 0 < θ) (hC : 0 ≤ C)
+lemma doubling_bound (hθ : 0 < θ) (_hC : 0 ≤ C)
     (hsub : ∀ k l : ℕ, k₀ ≤ k → 1 ≤ l → l ≤ k →
       a (k + l) ≤ a k + a l + C * ((k : ℝ) + l) * (k : ℝ) ^ (-θ))
     {m : ℕ} (hm : 1 ≤ m) (hm₀ : k₀ ≤ m) (j : ℕ) :

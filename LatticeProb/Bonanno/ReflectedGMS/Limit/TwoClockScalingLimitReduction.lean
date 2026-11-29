@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.TwoClockScalingLimitReduction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.TwoClockScalingLimitReduction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.InterpolatedTwoClockReduction
 import LatticeProb.Bonanno.ReflectedGMS.Limit.QuenchedPathLimitReduction
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.EnvironmentWalkDataProducer
@@ -174,9 +174,9 @@ theorem halfLineSizeFailure_subset_of_modulus (e₀ : E) {m : ℕ} {c d : ℝ} {
       halfLineModulusFailure (E := E) m c d ∪
         {f : C(ℝ≥0, E) | r < dist (f 0) e₀} := by
   intro f hfsize
-  simp only [halfLineSizeFailure, Set.mem_setOf_eq] at hfsize
+  simp only [halfLineSizeFailure, Set.mem_ofPred_eq] at hfsize
   by_contra hcon
-  simp only [Set.mem_union, not_or, Set.mem_setOf_eq] at hcon
+  simp only [Set.mem_union, not_or, Set.mem_ofPred_eq] at hcon
   obtain ⟨hmodf, hstartf⟩ := hcon
   obtain ⟨t, ht, hlt⟩ := hfsize
   have h1 : dist (f t) (f 0) ≤ (N : ℝ) * c :=
@@ -340,7 +340,7 @@ theorem rescaled_start_failure_eq_zero {Ω : Type*} [MeasurableSpace Ω] (P : Me
       ((BouRabeeGwynne.measurable_scaledBrownianPath (d := 2) ε⁻¹).comp hI) hSmeas]
   refine measure_mono_null ?_ (ae_iff.mp h0)
   intro x hx
-  simp only [Set.mem_preimage, Function.comp_apply, Set.mem_setOf_eq] at hx
+  simp only [Set.mem_preimage, Function.comp_apply, Set.mem_ofPred_eq] at hx
   intro hEq
   rw [StatementIngredients.scaledBrownianPath_inv_apply ε hε (I x) 0, mul_zero, hEq,
     dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg ε.coe_nonneg] at hx

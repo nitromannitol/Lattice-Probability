@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.ActualDyadicTemporalBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.ActualDyadicTemporalBlocks at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DyadicGridTranslation
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks
 
@@ -138,7 +138,6 @@ theorem timeIndexAt_eq_of_mem {D : Grid} {k : ℤ} {s t : ℝ} (h : t ∈ timeBl
   · rw [timeCoord, le_div_iff₀ hσ]
     linarith
   · rw [timeCoord, div_lt_iff₀ hσ]
-    push_cast
     linarith
 
 /-- **The level-`k` partition identity.** -/

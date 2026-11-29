@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D114T3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114T2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114W
 
@@ -54,7 +54,7 @@ theorem conf36_aeEventIn_of_null {P : Measure Ω} {E : Set Ω} (hE : NullMeasura
 theorem conf36_null_of_aeEventIn {P : Measure Ω} {m : MeasurableSpace Ω}
     (hm : m ≤ mΩ) {E : Set Ω} (hE : @AEEventIn Ω mΩ P m E) : @NullMeasurableSet Ω mΩ E P := by
   obtain ⟨F, hF, hEF⟩ := hE
-  letI : MeasurableSpace Ω := mΩ
+  let : MeasurableSpace Ω := mΩ
   exact (hm _ hF).nullMeasurableSet.congr hEF.symm
 
 end Null

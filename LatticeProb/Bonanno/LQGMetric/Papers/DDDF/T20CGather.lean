@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20CGather at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20CGather at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20CSplit
 
 /-!
@@ -190,8 +190,8 @@ theorem t20Step4Pathwise_of_num_den (hW : IsWhiteNoise P W) (Q : PsiParams) {ξ 
     rw [ENNReal.ofReal_sum_of_nonneg (fun b _ => sq_nonneg _), hV, Finset.sum_filter]
     refine Finset.sum_congr rfl fun b _ => ?_
     by_cases h : z ∈ visSet γ n K b s
-    · rw [indicator_of_mem h, if_pos h]
-    · rw [indicator_of_notMem h, if_neg h]
+    · rw [indicator_of_mem h, ite_eq_left h]
+    · rw [indicator_of_notMem h, ite_eq_right h]
   rw [hL]
   refine le_trans (ENNReal.ofReal_le_ofReal ?_) ENNReal.ofReal_add_le
   set X := Xbig Q W P z.1 with hXd
@@ -224,7 +224,7 @@ theorem t20Step4Pathwise_of_num_den (hW : IsWhiteNoise P W) (Q : PsiParams) {ξ 
         Real.exp (ξ * psiMN Q W P 0 K (T20.dyCenter K (g b)) z.1) * M / L := by
     intro b hb
     have := Classical.choose_spec (hspec b hb)
-    simp only [g, dif_pos hb]
+    simp only [g, dite_eq_left hb]
     exact this
   set S1 := ∑ P' ∈ T20.coarseBlocks K (γ n z.1), Real.exp (ξ * psiMN Q W P 0 K (T20.dyCenter K P') z.1)
   set S2 := ∑ P' ∈ T20.coarseBlocks K (γ n z.1),

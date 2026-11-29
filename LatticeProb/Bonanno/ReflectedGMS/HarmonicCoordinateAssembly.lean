@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.HarmonicCoordinateAssembly at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.HarmonicCoordinateAssembly at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.UnmarkedCoordinateDescent
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicMainStatement
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
@@ -412,7 +412,7 @@ theorem baseLabel_eq_of_rootAt {e : Env} {v : Vertex e.val} (h : rootAt (decode 
   apply le_antisymm
   · exact baseLabel_le hvbase
   · by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hne : baseVertex e ≠ v := by
       intro hwv
       have : (baseVertex e).val = v.val := congrArg Subtype.val hwv
@@ -451,14 +451,14 @@ theorem measurableSet_isBaseLabelOrLeast (n : ℕ) :
     have hrw : {e : Env | ∃ m : ℕ, IsBaseLabel e m}
         = ⋃ m : ℕ, {e : Env | IsBaseLabel e m} := by
       ext e
-      simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+      simp only [Set.mem_ofPred_eq, Set.mem_iUnion]
     rw [hrw]
     exact MeasurableSet.iUnion fun m => measurableSet_isBaseLabel m
   have hrw : {e : Env | IsBaseLabelOrLeast e n}
       = {e : Env | IsBaseLabel e n} ∪
         ({e : Env | ∃ m : ℕ, IsBaseLabel e m}ᶜ ∩ {e : Env | (e.val.1 n).isSome}) := by
     ext e
-    simp only [IsBaseLabelOrLeast, Set.mem_setOf_eq, Set.mem_union, Set.mem_inter_iff,
+    simp only [IsBaseLabelOrLeast, Set.mem_ofPred_eq, Set.mem_union, Set.mem_inter_iff,
       Set.mem_compl_iff]
   rw [hrw]
   exact (measurableSet_isBaseLabel n).union (hany.compl.inter hsome)
@@ -469,7 +469,7 @@ theorem measurable_baseLabel : Measurable baseLabel := by
       ⋂ n : ℕ, ⋂ _ : n < k, {e : Env | IsBaseLabelOrLeast e n}ᶜ := by
     ext e
     simp only [Set.mem_preimage, Set.mem_singleton_iff, baseLabel_eq_iff, Set.mem_inter_iff,
-      Set.mem_iInter, Set.mem_compl_iff, Set.mem_setOf_eq]
+      Set.mem_iInter, Set.mem_compl_iff, Set.mem_ofPred_eq]
   rw [hset]
   exact (measurableSet_isBaseLabelOrLeast k).inter
     (MeasurableSet.iInter fun n =>
@@ -603,12 +603,12 @@ noncomputable def gatedApproximant (m : ℕ) (ω : MarkedEnvironment) (n : ℕ) 
 theorem gatedApproximant_of_mem (m : ℕ) {ω : MarkedEnvironment} (hG : ω.1 ∈ SublinearEvent)
     (n : ℕ) : gatedApproximant m ω n = approximationAtLabel m ω n := by
   unfold gatedApproximant
-  rw [if_pos hG]
+  rw [ite_eq_left hG]
 
 theorem gatedApproximant_of_notMem (m : ℕ) {ω : MarkedEnvironment} (hG : ω.1 ∉ SublinearEvent)
     (n : ℕ) : gatedApproximant m ω n = 0 := by
   unfold gatedApproximant
-  rw [if_neg hG]
+  rw [ite_eq_right hG]
 
 /-- On the marked law the gated interpolant is the concrete one almost surely. -/
 theorem ae_gatedApproximant_eq (ν : Measure Env) [SFinite ν] (hν : MassTransport ν)
@@ -630,7 +630,7 @@ noncomputable def differenceApproximant (ms : ℕ → ℕ) (j : ℕ) (ω : Marke
 theorem approximationAtLabel_vertex (m : ℕ) (ω : MarkedEnvironment) (v : Vertex ω.1.val) :
     approximationAtLabel m ω v.val = phi (decode ω.1) ω.2 m v := by
   unfold approximationAtLabel
-  rw [dif_pos v.property]
+  rw [dite_eq_left v.property]
 
 theorem differenceApproximant_pair (ms : ℕ → ℕ) (j : ℕ) (ω : MarkedEnvironment)
     (hG : ω.1 ∈ SublinearEvent) (v w : Vertex ω.1.val) :
@@ -638,7 +638,7 @@ theorem differenceApproximant_pair (ms : ℕ → ℕ) (j : ℕ) (ω : MarkedEnvi
       = phi (decode ω.1) ω.2 (ms j) w - phi (decode ω.1) ω.2 (ms j) v := by
   unfold differenceApproximant
   rw [Nat.unpair_pair]
-  simp only [v.property, w.property, and_self, if_true]
+  simp only [v.property, w.property, and_self, ite_true]
   rw [gatedApproximant_of_mem _ hG, gatedApproximant_of_mem _ hG,
     approximationAtLabel_vertex, approximationAtLabel_vertex]
 
@@ -650,7 +650,7 @@ theorem differenceApproximant_of_not (ms : ℕ → ℕ) (j : ℕ) (ω : MarkedEn
   by_cases hG : ω.1 ∈ SublinearEvent
   · have hs : ¬ ((ω.1.val.1 (Nat.unpair k).1).isSome ∧ (ω.1.val.1 (Nat.unpair k).2).isSome) :=
       fun h => hk ⟨hG, h⟩
-    rw [if_neg hs]
+    rw [ite_eq_right hs]
   · rw [gatedApproximant_of_notMem _ hG, gatedApproximant_of_notMem _ hG, sub_self, ite_self]
 
 /-- Off the good event the approximants vanish identically. -/
@@ -791,7 +791,7 @@ theorem harmonicCellField_at (ms : ℕ → ℕ)
     (harmonicCellField ms hmeas).at e v
       = unmarkedDifferenceField ms e (Nat.pair (baseLabel e) v.val) := by
   show (if (e.val.1 v.val).isSome then _ else _) = _
-  rw [if_pos v.property]
+  rw [ite_eq_left v.property]
 
 /-- **Root normalization holds everywhere**: at the root label the field is the diagonal
 value of a difference field. -/
@@ -866,7 +866,7 @@ theorem pairTransport_pair (s : ℝ) {e e' : Env} (relabel : Vertex e.val ≃ Ve
       (e'.val.1 (Nat.unpair (Nat.pair (relabel v).val (relabel w).val)).2).isSome := by
     rw [hk.1, hk.2]
     exact ⟨(relabel v).property, (relabel w).property⟩
-  rw [dif_pos hpos]
+  rw [dite_eq_left hpos]
   have h1 : (⟨(Nat.unpair (Nat.pair (relabel v).val (relabel w).val)).1, hpos.1⟩ : Vertex e'.val)
       = relabel v := Subtype.ext hk.1
   have h2 : (⟨(Nat.unpair (Nat.pair (relabel v).val (relabel w).val)).2, hpos.2⟩ : Vertex e'.val)
@@ -892,7 +892,7 @@ theorem differenceApproximant_pairTransport (ms : ℕ → ℕ) {s : ℝ} {e e' :
             (Nat.pair (relabel.symm ⟨(Nat.unpair k).1, hk.1⟩).val
               (relabel.symm ⟨(Nat.unpair k).2, hk.2⟩).val) := by
         unfold pairTransport
-        rw [dif_pos hk]
+        rw [dite_eq_left hk]
       rw [hR, differenceApproximant_pair ms j (e, D) hG]
       have hL : differenceApproximant ms j (e', act D) k
           = phi (decode e') (act D) (ms j) (relabel (relabel.symm ⟨(Nat.unpair k).2, hk.2⟩))
@@ -905,7 +905,7 @@ theorem differenceApproximant_pairTransport (ms : ℕ → ℕ) {s : ℝ} {e e' :
       rw [hL, hact hG]
     · have hR : pairTransport s relabel (differenceApproximant ms j (e, D)) k = 0 := by
         unfold pairTransport
-        rw [dif_neg hk]
+        rw [dite_eq_right hk]
       rw [hR]
       exact differenceApproximant_of_not ms j (e', act D) k fun h => hk h.2
   · have hG' : e' ∉ SublinearEvent := fun h => hG (hGG.2 h)
@@ -952,7 +952,7 @@ theorem mem_limitGood_iff_of_pairTransport (ms : ℕ → ℕ) {s : ℝ} (hs : s 
         intro j
         rw [hrel j k']
         unfold pairTransport
-        rw [dif_pos hk]
+        rw [dite_eq_left hk]
       obtain ⟨c, hc⟩ := mem_limitGood_iff.1 hg _
       refine ⟨s • c, ?_⟩
       simp only [hrel']
@@ -1006,15 +1006,15 @@ theorem markedDifferenceField_pairTransport (ms : ℕ → ℕ) {s : ℝ} (hs : s
             (Nat.pair (relabel.symm ⟨(Nat.unpair k').1, hk.1⟩).val
               (relabel.symm ⟨(Nat.unpair k').2, hk.2⟩).val) := by
         unfold pairTransport
-        rw [dif_pos hk]
+        rw [dite_eq_left hk]
       rw [hR]
       refine limitValue_smul_of_forall hs fun j => ?_
       rw [hrel j k']
       unfold pairTransport
-      rw [dif_pos hk]
+      rw [dite_eq_left hk]
     · have hR : pairTransport s relabel (limitValue (differenceApproximant ms) (e, D)) k' = 0 := by
         unfold pairTransport
-        rw [dif_neg hk]
+        rw [dite_eq_right hk]
       rw [hR]
       exact limitValue_eq_zero_of_approximants_zero
         fun j => differenceApproximant_of_not ms j (e', D') k' fun h => hk h.2
@@ -1144,7 +1144,7 @@ theorem isBlockInterpolation_unique {V : Type*} [Countable V] (F : IndexedCells 
     f = g := by
   by_cases hm : m = 0
   · subst hm
-    rw [IsBlockInterpolation, if_pos rfl] at hf hg
+    rw [IsBlockInterpolation, ite_eq_left rfl] at hf hg
     rw [hf, hg]
   · funext v
     obtain ⟨z, hz⟩ := (F.cell v).nonempty

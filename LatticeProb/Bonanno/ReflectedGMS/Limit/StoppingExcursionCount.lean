@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.StoppingExcursionCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.StoppingExcursionCount at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppingIncrementProbability
 
 set_option autoImplicit false
@@ -163,7 +163,6 @@ theorem measure_count_ge_le_of_mul_integral_le
   have heq : (∫ ω, C ω ∂P) / K * (a * K) =
       a * (∫ ω, C ω ∂P) := by
     field_simp [ne_of_gt hK]
-    <;> ring
   rw [heq]
   exact hmean
 

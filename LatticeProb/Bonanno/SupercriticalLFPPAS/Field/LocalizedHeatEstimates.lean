@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedPolarFormula
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedApproximation
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedTail
@@ -191,12 +191,12 @@ theorem abs_polarInt_gauss_tail_le {ε a A C : ℝ} (hε : 0 < ε) (hε1 : ε �
         Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg
           (neg_nonpos.mpr harg) (by positivity))
       dsimp [w']
-      rw [if_pos hr, abs_mul, abs_of_pos (Real.exp_pos _)]
+      rw [ite_eq_left hr, abs_mul, abs_of_pos (Real.exp_pos _)]
       calc |w r| * Real.exp (-((3 / 4 : ℝ) * r ^ 2 - a ^ 2 / 2) / ε ^ 2)
           ≤ 1 * 1 := mul_le_mul (hw r) hexp (Real.exp_pos _).le (by norm_num)
         _ = 1 := by ring
     · dsimp [w']
-      rw [if_neg hr]
+      rw [ite_eq_right hr]
       norm_num
   have hpoint : ∀ r ∈ Ioi (0 : ℝ),
       r * F r * w r * Real.exp (-r ^ 2 / ε ^ 2) =
@@ -213,7 +213,7 @@ theorem abs_polarInt_gauss_tail_le {ε a A C : ℝ} (hε : 0 < ε) (hε1 : ε �
         field_simp
         ring
       dsimp [w']
-      rw [if_pos hle, ← hres]
+      rw [ite_eq_left hle, ← hres]
       ring
     · have hrlt : r < a := lt_of_not_ge hle
       have hwzero := hw0 r hr (le_of_lt hrlt)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedCycleSpliceKernel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TwoSidedCycleSpliceKernel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedCycleReversal
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationKernel
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexIndicatorLeftLimits
@@ -88,9 +88,9 @@ theorem exists_lift_of_ae {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [Is
   have hg : ∀ ω, p (g ω) := by
     intro ω
     by_cases hω : ω ∈ G₀
-    · simp only [hgdef, if_pos hω]
+    · simp only [hgdef, ite_eq_left hω]
       exact hgood ω hω
-    · simp only [hgdef, if_neg hω]
+    · simp only [hgdef, ite_eq_right hω]
       exact hgood ω₀ hω₀
   have hgm : Measurable g := Measurable.ite hG₀m hf measurable_const
   have hlift : Measurable fun ω => (⟨g ω, hg ω⟩ : {y // p y}) := hgm.subtype_mk
@@ -99,7 +99,7 @@ theorem exists_lift_of_ae {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [Is
   refine Measure.map_congr ?_
   filter_upwards [hae] with ω hω
   show g ω = f ω
-  simp only [hgdef, if_pos hω]
+  simp only [hgdef, ite_eq_left hω]
 
 /-- **A kernel whose fibres all lift to a subtype lifts to the subtype.**  Measurability in the
 parameter comes from the original kernel (a law on the subtype is determined by its image). -/
@@ -173,12 +173,12 @@ theorem leftAlt_of_tendsto {V : Type*} [DecidableEq V] {x : Trajectory V} {y : V
     by_contra hne
     have h1 : |(if x s₀ = some y then (1 : ℝ) else 0) - l| < 1 / 2 := ha hs₀
     have h2 : |(if x s = some y then (1 : ℝ) else 0) - l| < 1 / 2 := ha hs
-    rw [if_pos hxs₀] at h1
-    rw [if_neg hne] at h2
+    rw [ite_eq_left hxs₀] at h1
+    rw [ite_eq_right hne] at h2
     have h1' := abs_sub_lt_iff.1 h1
     have h2' := abs_sub_lt_iff.1 h2
     linarith [h1'.1, h1'.2, h2'.1, h2'.2]
-  · push_neg at hex
+  · push Not at hex
     exact ⟨a, hat, Or.inr hex⟩
 
 theorem hasLeftLimits_labelTraj {r : RawCode} {x : Trajectory (Vertex r)}
@@ -211,7 +211,7 @@ every admissible environment and every start. -/
 theorem ae_isRegLL_label (e : Env) (he : EnvironmentAreaClockAdmissible e) (z : Vertex e.val) :
     ∀ᵐ ω ∂(areaFamily e).P z, IsRegLL (labelTraj ((areaFamily e).trajectory ω)) := by
   have hw := isReflectedWalk_areaFamily e he
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   filter_upwards [ae_rightRegularAt (hw z).2.2.1 (hw z).2.2.2.1,
     reflected_vertexIndicators_ae_tendsto_nhdsLT hw (decode_connected e) (areaRate_pos e) z]
     with ω hreg hll

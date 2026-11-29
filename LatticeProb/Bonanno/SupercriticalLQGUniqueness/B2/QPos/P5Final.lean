@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5Final at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5Final at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5OneStep
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5InductionEngine
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5CircuitBase
@@ -106,7 +106,7 @@ theorem budget_real (j : ℕ) (hj : 2 ≤ j) :
   norm_num
 
  
-theorem budget (c : ℝ) (hc : 0 < c) (j : ℕ) (hj : 2 ≤ j) (A u : ℝ)
+theorem budget (c : ℝ) (_hc : 0 < c) (j : ℕ) (hj : 2 ≤ j) (A u : ℝ)
     (hA : Real.exp (-c * A ^ 2) ≤ (1 / 2 : ℝ) ^ 41)
     (hu : Real.exp (-c * u ^ 2) ≤ (1 / 2 : ℝ) ^ 128) :
     ENNReal.ofReal (Real.exp (-c * A ^ 2)) +

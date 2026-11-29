@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGermVer2S at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGermVer2S at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer2A
 
 /-!
@@ -53,7 +53,7 @@ lemma integral_schurKer {R : ℝ} (hR : 0 ≤ R) :
   simp only [smul_eq_mul, measureReal_def, volume_closedBall_toReal _ (by positivity : (0:ℝ) ≤ 2 * R)]
   ring
 
-lemma abs_log_le_schurKer {R : ℝ} (hR : 0 ≤ R) {x y : ℂ} (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
+lemma abs_log_le_schurKer {R : ℝ} (_hR : 0 ≤ R) {x y : ℂ} (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
     |Real.log ‖x - y‖| ≤ schurKer R (x - y) := by
   have h2 : ‖x - y‖ ≤ 2 * R := (norm_sub_le _ _).trans (by linarith)
   unfold schurKer

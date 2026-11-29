@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexDynkinEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexDynkinEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinSquareCompensation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupationMoments
@@ -65,7 +65,7 @@ theorem integral_reflectedSpeedLaw
     {f : PF.Ω → ℝ} (hf : Integrable f (reflectedSpeedLaw PF m)) :
     (∫ ω, f ω ∂reflectedSpeedLaw PF m) =
       ∫ z, (∫ ω, f ω ∂PF.P z) ∂vertexSpeedMeasure m := by
-  letI := vertexSpeedMeasure_isFinite m hmsum
+  let := vertexSpeedMeasure_isFinite m hmsum
   change Integrable f (reflectedStartKernel PF ∘ₘ vertexSpeedMeasure m) at hf
   rw [Measure.comp_eq_comp_const_apply] at hf
   change (∫ ω, f ω ∂(reflectedStartKernel PF ∘ₘ vertexSpeedMeasure m)) = _

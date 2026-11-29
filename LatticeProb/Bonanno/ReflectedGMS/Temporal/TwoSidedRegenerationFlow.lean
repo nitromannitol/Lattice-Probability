@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedRegenerationFlow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TwoSidedRegenerationFlow at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TrajectoryCoding
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.ScaledConditionalTemporalAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedSimilarityActionLaws
@@ -136,11 +136,11 @@ noncomputable def simLabel (s : ℝ) (u : Plane) (hs : 0 < s) (e : Env) (n : ℕ
 theorem simLabel_of_isSome {s : ℝ} {u : Plane} {hs : 0 < s} {e : Env} {n : ℕ}
     (h : (e.val.1 n).isSome) :
     simLabel s u hs e n = (LabelBijectionProducer.similarityRelabel s u hs e ⟨n, h⟩).val :=
-  dif_pos h
+  dite_eq_left h
 
 theorem simLabel_of_inact {s : ℝ} {u : Plane} {hs : 0 < s} {e : Env} {n : ℕ} (h : Inact e n) :
     simLabel s u hs e n = Nat.nth (Inact (similarityTargetEnv s u hs e)) (Nat.count (Inact e) n) :=
-  dif_neg h
+  dite_eq_right h
 
 theorem leastInteriorLabel_unique {K : CompactCell} {n m : ℕ} (hn : LeastInteriorLabel K n)
     (hm : LeastInteriorLabel K m) : n = m := by
@@ -281,9 +281,9 @@ theorem measurable_count_inact (n : ℕ) : Measurable fun e : Env => Nat.count (
       congr 1
       by_cases h : (e.val.1 n).isSome
       · have hn : ¬ Inact e n := fun h' => h' h
-        rw [if_neg hn, if_pos h]
+        rw [ite_eq_right hn, ite_eq_left h]
       · have hn : Inact e n := h
-        rw [if_pos hn, if_neg h]
+        rw [ite_eq_left hn, ite_eq_right h]
     rw [heq]
     exact hg.comp hpair
 
@@ -291,7 +291,7 @@ theorem measurableSet_eq_nat {α : Type*} [MeasurableSpace α] {f g : α → ℕ
     (hg : Measurable g) : MeasurableSet {a | f a = g a} := by
   have hset : {a | f a = g a} = ⋃ k : ℕ, f ⁻¹' {k} ∩ g ⁻¹' {k} := by
     ext a
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage,
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage,
       Set.mem_singleton_iff]
     exact ⟨fun h => ⟨f a, rfl, h.symm⟩, fun ⟨_, h1, h2⟩ => h1.trans h2.symm⟩
   rw [hset]
@@ -479,16 +479,16 @@ noncomputable def reScale (C : ℝ) (ω : FlowSpace) : FlowSpace :=
 
 theorem reScale_fst {C : ℝ} (hC : 0 < C) (ω : FlowSpace) :
     (reScale C ω).1 = similarityTargetEnv C 0 hC ω.1 := by
-  rw [reScale, dif_pos hC]
+  rw [reScale, dite_eq_left hC]
 
 theorem reScale_label {C : ℝ} (hC : 0 < C) (ω : FlowSpace) (s : ℝ) :
     (reScale C ω).2.1.toFun s = liftLabel (simLabel C 0 hC ω.1) (ω.2.1.toFun ((C ^ 2)⁻¹ * s)) := by
-  rw [reScale, dif_pos hC]
+  rw [reScale, dite_eq_left hC]
   rfl
 
 theorem reScale_pos {C : ℝ} (hC : 0 < C) (ω : FlowSpace) (s : ℝ) :
     (reScale C ω).2.2.toFun s = C • ω.2.2.toFun ((C ^ 2)⁻¹ * s) := by
-  rw [reScale, dif_pos hC]
+  rw [reScale, dite_eq_left hC]
   rfl
 
 theorem displacement_zero (ω : FlowSpace) : displacement ω 0 = 0 := sub_self _
@@ -688,7 +688,7 @@ theorem measurableSet_coupled {rep : Env → ℕ → Plane} (hrep : ∀ n, Measu
       ({ω : FlowSpace | ω.2.1.toFun q = n}ᶜ ∪ {ω : FlowSpace | ¬ (ω.1.val.1 n).isSome})
         ∪ {ω : FlowSpace | ω.2.2.toFun q = rep ω.1 n} := by
     ext ω
-    simp only [Coupled, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_union, Set.mem_compl_iff]
+    simp only [Coupled, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_union, Set.mem_compl_iff]
     constructor
     · intro h q n
       by_cases h1 : ω.2.1.toFun q = n

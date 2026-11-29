@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.NeighborhoodConvergenceFromSpecificEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.NeighborhoodConvergenceFromSpecificEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedBallEnergyConvergence
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.DiscreteBallPoincare
 
@@ -157,7 +157,7 @@ theorem markedGraphNeighborhoodError_lt (ms : ℕ → ℕ) (m R M : ℕ) (hM : 0
         have h1 : invConductance ω.1 x.val y.val ≤ (M : ℝ≥0∞) :=
           (invConductance_le_rootedGeom hr hx y.val).trans hgeom
         unfold invConductance at h1
-        rw [if_pos hpos, ← ENNReal.ofReal_natCast] at h1
+        rw [ite_eq_left hpos, ← ENNReal.ofReal_natCast] at h1
         have h2 : (ω.1.val.2 x.val y.val)⁻¹ ≤ (M : ℝ) :=
           (ENNReal.ofReal_le_ofReal_iff hMpos.le).1 h1
         rw [one_div]
@@ -209,7 +209,7 @@ theorem markedNeighborhoodConvergence_of_specificEnergyConvergence (ν : Measure
         ∪ {ω : MarkedEnvironment | ENNReal.ofReal ρ₀ ≤ markedBallEnergyError ms R m ω} := by
     intro ω hmem
     by_contra hnot
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_lt, not_le] at hnot
+    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_lt, not_le] at hnot
     have hlt := markedGraphNeighborhoodError_lt ms m R M hMpos hρ₀.le hconst hδ hnot.1 hnot.2
     have hnn := markedGraphNeighborhoodError_nonneg ms R m ω
     have hmem' : ε ≤ edist (markedGraphNeighborhoodError ms R m ω) 0 := hmem

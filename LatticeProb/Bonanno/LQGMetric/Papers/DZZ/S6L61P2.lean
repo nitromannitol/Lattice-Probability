@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61P2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61P2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61P1
 
 /-!
@@ -90,7 +90,7 @@ theorem ptBdry_key {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW : IsWhiteNo
   obtain ⟨a₁, b₁, ha₁, hb₁, hm⟩ := lintegral_sq_logMin_dzzWall_le hW hγ hγ2 hξ
   obtain ⟨a₂, b₂, ha₂, hb₂, hm2⟩ := lintegral_sq_logMin_dzzMuIn_le hW hγ hγ2 hξ
   refine ⟨C, a₁, b₁, hC, ha₁, hb₁, fun v hv δ lam t₁ t₂ hδ hδ2 hlam hδ'2 ht₁ ht₂ => ?_⟩
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   -- geometry of the moving centre
   have hvb : v ∈ sqBox u (α / 20) := (isClosed_sqBox _ _).closure_eq ▸ frontier_subset_closure hv
   obtain ⟨hu1, hu2⟩ := near_of_mem_dzzVbar hu
@@ -166,7 +166,7 @@ theorem ptBdry_key {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW : IsWhiteNo
     rw [simMap_image_frontier ha0, simMap_ofReal_image_sqBox hr, hθc, hκdef]; congr 2; ring
   have hθs : simMap ((1 - α : ℝ) : ℂ) b '' {ptCentre} = {v} := by rw [image_singleton, hθc]
   obtain ⟨Ω', _, P', W₁, W₂, hW₁, hW₂, hcp⟩ := hcpl b (hθK ▸ hθKξ')
-  haveI := hW₁.isProbabilityMeasure
+  have := hW₁.isProbabilityMeasure
   set δ' := δ * Real.exp lam / (1 - α) with hδ'def
   have hδ' : 0 < δ' := by positivity
   have hsc : ‖((1 - α : ℝ) : ℂ)‖ * δ' * Real.exp (-lam) = δ := by

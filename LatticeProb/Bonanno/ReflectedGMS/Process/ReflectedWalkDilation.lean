@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ReflectedWalkDilation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.ReflectedWalkDilation at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedWalk.Existence
 
 /-!
@@ -148,7 +148,7 @@ noncomputable def dilateTraj (f : V → V') (a : ℝ≥0) (γ : Trajectory V) : 
     dilateTraj f a γ t = (γ (a⁻¹ * t)).map f := rfl
 
 theorem measurable_dilateTraj (f : V → V') (a : ℝ≥0) : Measurable (dilateTraj f a) :=
-  measurable_pi_iff.2 fun t =>
+  measurable_pi_iff.2 fun _ =>
     (measurable_of_option fun o : Option V => o.map f).comp (measurable_pi_apply _)
 
 /-- The dilated process `X'_t = f(X_{t/a})`. -/
@@ -479,7 +479,7 @@ theorem measurable_pastMap (f : V → V') {a : ℝ≥0} (t : ℝ≥0) :
   measurable_pi_iff.2 fun _ =>
     (measurable_of_option fun o : Option V => o.map f).comp (measurable_pi_apply _)
 
-theorem markovProperty_dilate (σ : V ≃ V') {a : ℝ≥0} (ha : 0 < a)
+theorem markovProperty_dilate (σ : V ≃ V') {a : ℝ≥0} (_ha : 0 < a)
     {μ : V → Measure (Trajectory V)} [∀ x, SigmaFinite (μ x)] {P : Measure Ω}
     [IsFiniteMeasure P] {X : ℝ≥0 → Ω → Option V} (hX : ∀ t, Measurable (X t))
     (h : MarkovProperty μ P X) :
@@ -522,7 +522,7 @@ noncomputable def dilateFamily (𝓧 : ProcessFamily V) (σ : V ≃ V') (a : ℝ
     ProcessFamily V' where
   Ω := 𝓧.Ω
   X := dilateProc σ a 𝓧.X
-  measurable_X t := (measurable_of_option fun o : Option V => o.map σ).comp (𝓧.measurable_X _)
+  measurable_X _ := (measurable_of_option fun o : Option V => o.map σ).comp (𝓧.measurable_X _)
   P z' := 𝓧.P (σ.symm z')
   isProbabilityMeasure z' := 𝓧.isProbabilityMeasure (σ.symm z')
 

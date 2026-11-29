@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108L1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.CONF.S3D108L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108K5
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
@@ -113,7 +113,7 @@ def zbProc (X : Ω → DistC) : TestC → Ω → ℝ := fun j ω => X ω j
 lemma pair_addFun_testCont (g : DistC) (F : TestC) (t : ℝ) (j : TestC) :
     addFun g (t • testCont F) j = g j + t * ∫ x, j x * F x := by
   simp only [addFun, ofCont]
-  rw [ContinuousLinearMap.add_apply,
+  rw [add_apply,
     Distribution.ofFun_apply ((t • testCont F).continuous.locallyIntegrable.locallyIntegrableOn _),
     ← integral_const_mul]
   congr 1

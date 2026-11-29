@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalizedArrayProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.LocalizedArrayProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.WindowModulusGridTransfer
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedCadlagPaths
 
@@ -135,7 +135,7 @@ theorem tendsto_indicator_stopped_disagree
     refine measure_mono ?_
     rintro ω ⟨t, htT, hne⟩
     by_contra hω
-    simp only [Set.mem_setOf_eq, not_le] at hω
+    simp only [Set.mem_ofPred_eq, not_le] at hω
     have htau : ((t : ℝ≥0) : WithTop ℝ≥0) ≤ τ n ω :=
       le_of_lt (lt_of_le_of_lt (by exact_mod_cast htT) hω)
     have hmem : ω ∈ {ω | ⊥ < τ n ω} := lt_of_le_of_lt bot_le hω

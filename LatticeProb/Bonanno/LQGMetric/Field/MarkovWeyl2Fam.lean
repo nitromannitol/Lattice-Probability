@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovWeyl2Fam at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovWeyl2Fam at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovWeyl2Rad
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgIntegral
 
@@ -30,6 +30,7 @@ variable {K : Compacts ℂ} {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ((⊤ : ℕ�
   (hqK : ∀ x, closedBall (q x) s ⊆ K)
 
 include hρs hqK in
+omit [PseudoMetricSpace X] in
 lemma support_trans_subset (x : X) : Function.support (fun y => ρ (y - q x)) ⊆ K := by
   intro y hy
   refine hqK x ?_
@@ -41,6 +42,7 @@ def transFam (x : X) : 𝓓^{⊤}_{K}(ℂ, ℝ) :=
   ContDiffMapSupportedIn.of_support_subset (hρ.comp (contDiff_id.sub contDiff_const))
     (support_trans_subset hρs hqK x)
 
+omit [PseudoMetricSpace X] in
 lemma transFam_apply (x : X) (y : ℂ) : transFam hρ hρs hqK x y = ρ (y - q x) := rfl
 
 include hρs in

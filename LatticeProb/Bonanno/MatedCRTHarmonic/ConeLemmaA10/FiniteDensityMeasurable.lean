@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.FiniteDensityMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.GaussianTilt
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea3B
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgLimit
@@ -43,7 +43,7 @@ private lemma measurable_finiteCircleIncrement (hh : IsNormalizedWPGFF h P) (n :
 private lemma measurable_finiteCircleVariance (hh : IsNormalizedWPGFF h P) (n : ℕ)
     (ε : ℝ) : Measurable fun z : ℂ =>
       logCov (finiteCircleIndex n z ε).1 (finiteCircleIndex n z ε).1 := by
-  letI := hh.1.gaussian.isProbabilityMeasure
+  let := hh.1.gaussian.isProbabilityMeasure
   let inc : Ω × ℂ → ℝ := fun p =>
     mollAvg (h p.1) n p.2 ε - mollAvg (h p.1) n 0 1
   have hinc : Measurable inc := measurable_finiteCircleIncrement hh n ε

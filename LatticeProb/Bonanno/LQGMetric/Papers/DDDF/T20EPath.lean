@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.T20EPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EConn
 
 /-!
@@ -104,11 +104,11 @@ theorem path_meet {K : ℕ} {pc : Circle × ℂ → ℝ → ℂ} {i₁ i₂ j₁
       push_cast; linarith
     obtain ⟨n, hn, r, hr', s, hs, e⟩ := hStrip_meet (pc := pc) (lo i₁) j₂ _ lx3
       (fun n hn => hpc _ (by
-        simp only [circR, Finset.mem_union, if_neg c]
+        simp only [circR, Finset.mem_union, ite_eq_right c]
         exact Or.inl (Or.inl (Or.inr (mem_hSet.2 ⟨n, hn, rfl⟩))))) huv.le hγ'
       (fun r h => ⟨hxr r h, ⟨hr r h, hB r h⟩⟩) (Or.inr ⟨e1, by push_cast; linarith⟩)
     refine ⟨r, hsub hr', _, ?_, s, hs, e⟩
-    simp only [circR, Finset.mem_union, if_neg c]
+    simp only [circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inl (Or.inr (mem_hSet.2 ⟨n, hn, rfl⟩)))
   · -- bottom strip
     by_cases c : j₁ < 3
@@ -120,12 +120,12 @@ theorem path_meet {K : ℕ} {pc : Circle × ℂ → ℝ → ℂ} {i₁ i₂ j₁
       push_cast; linarith
     obtain ⟨n, hn, r, hr', s, hs, e⟩ := hStrip_meet (pc := pc) (lo i₁) (j₁ - 3) _ lx3
       (fun n hn => hpc _ (by
-        simp only [circR, Finset.mem_union, if_neg c]
+        simp only [circR, Finset.mem_union, ite_eq_right c]
         exact Or.inl (Or.inl (Or.inl (mem_hSet.2 ⟨n, hn, rfl⟩))))) huv.le hγ'
       (fun r h => ⟨hxr r h, ⟨hB r h, by push_cast; linarith [hr r h]⟩⟩)
       (Or.inl ⟨by push_cast; linarith, by push_cast; linarith⟩)
     refine ⟨r, hsub hr', _, ?_, s, hs, e⟩
-    simp only [circR, Finset.mem_union, if_neg c]
+    simp only [circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inl (Or.inl (mem_hSet.2 ⟨n, hn, rfl⟩)))
   · -- right strip
     by_cases c : (2 : ℤ) ^ K < i₂ + 3
@@ -137,11 +137,11 @@ theorem path_meet {K : ℕ} {pc : Circle × ℂ → ℝ → ℂ} {i₁ i₂ j₁
       push_cast; linarith
     obtain ⟨n, hn, r, hr', s, hs, e⟩ := vStrip_meet (pc := pc) i₂ (lo j₁) _ ly3
       (fun n hn => hpc _ (by
-        simp only [circR, Finset.mem_union, if_neg c]
+        simp only [circR, Finset.mem_union, ite_eq_right c]
         exact Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩))) huv.le hγ'
       (fun r h => ⟨⟨hr r h, hB r h⟩, hyr r h⟩) (Or.inl ⟨e1, by push_cast; linarith⟩)
     refine ⟨r, hsub hr', _, ?_, s, hs, e⟩
-    simp only [circR, Finset.mem_union, if_neg c]
+    simp only [circR, Finset.mem_union, ite_eq_right c]
     exact Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩)
   · -- left strip
     by_cases c : i₁ < 3
@@ -153,12 +153,12 @@ theorem path_meet {K : ℕ} {pc : Circle × ℂ → ℝ → ℂ} {i₁ i₂ j₁
       push_cast; linarith
     obtain ⟨n, hn, r, hr', s, hs, e⟩ := vStrip_meet (pc := pc) (i₁ - 3) (lo j₁) _ ly3
       (fun n hn => hpc _ (by
-        simp only [circR, Finset.mem_union, if_neg c]
+        simp only [circR, Finset.mem_union, ite_eq_right c]
         exact Or.inl (Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩)))) huv.le hγ'
       (fun r h => ⟨⟨hB r h, by push_cast; linarith [hr r h]⟩, hyr r h⟩)
       (Or.inr ⟨by push_cast; linarith, by push_cast; linarith⟩)
     refine ⟨r, hsub hr', _, ?_, s, hs, e⟩
-    simp only [circR, Finset.mem_union, if_neg c]
+    simp only [circR, Finset.mem_union, ite_eq_right c]
     exact Or.inl (Or.inr (mem_vSet.2 ⟨n, hn, rfl⟩))
 
 end T20E

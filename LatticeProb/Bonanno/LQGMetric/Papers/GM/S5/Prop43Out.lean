@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Prop43Out at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Prop43Out at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Prop43CM
 
 /-!
@@ -34,10 +34,12 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
 
 -- `fieldSigma0On`, `fieldSigmaClosed0` are defined in `Papers/GM/S3/SigmaMod.lean` (D79)
 
+omit [IsProbabilityMeasure P] in
 lemma fieldSigma0On_le (hh : IsWholePlaneGFF h P) (V : Set ℂ) : fieldSigma0On h V ≤ mΩ := by
   rw [fieldSigma0On, ← measurable_iff_comap_le]
   exact measurable_pi_iff.2 fun ψ => (measurable_evalDist ψ.1.1).comp hh.measurable
 
+omit [IsProbabilityMeasure P] in
 lemma fieldSigmaClosed0_le (hh : IsWholePlaneGFF h P) (K : Set ℂ) :
     fieldSigmaClosed0 h K ≤ mΩ :=
   (iInf₂_le (1 : ℝ) one_pos).trans (fieldSigma0On_le hh _)
@@ -76,6 +78,7 @@ lemma pair0_subTest_of_disjoint (g : DistC) (φ : TestC) {V : Set ℂ}
   convert add_zero (pair0 g ψ) using 2
   exact integral_eq_zero_of_ae (Filter.Eventually.of_forall this)
 
+omit mΩ in
 /-- the events of `σ(h|_K)` modulo constants are invariant under `h ↦ h − φ`, `φ ∈ G`, when the
 supports of `G` are at positive distance from `K` -/
 theorem shiftInv_fieldSigmaClosed0 (K : Set ℂ) (G : Finset TestC)

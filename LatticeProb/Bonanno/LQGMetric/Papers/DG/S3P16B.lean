@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P16B at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P16B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16A
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P22Det
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P17S3
@@ -194,14 +194,14 @@ theorem p16_upper_chain {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 
     intro i hi
     constructor
     · by_cases h0 : i = 0
-      · subst h0; simp only [V, if_true]; rw [hg0]; exact hz0
-      · simp only [V, h0, if_false, hi, if_true]
+      · subst h0; simp only [V, ite_true]; rw [hg0]; exact hz0
+      · simp only [V, h0, ite_false, hi, ite_true]
         have := (p16Mid_mem (m := m) (hadj (i - 1) (by omega))).2
         rwa [show i - 1 + 1 = i by omega] at this
     · by_cases h1 : i + 1 < n
-      · simp only [V, Nat.add_one_ne_zero, if_false, h1, if_true, Nat.add_sub_cancel]
+      · simp only [V, Nat.add_one_ne_zero, ite_false, h1, ite_true, Nat.add_sub_cancel]
         exact (p16Mid_mem (hadj i h1)).1
-      · simp only [V, Nat.add_one_ne_zero, if_false, h1]
+      · simp only [V, Nat.add_one_ne_zero, ite_false, h1]
         rw [show i = n - 1 by omega, hgl]; exact hw1
   have hVS : ∀ i ≤ n, V i ∈ closedUnitSquare := by
     intro i hi
@@ -253,7 +253,7 @@ theorem p16_upper_det {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 0 
     {z w : ℂ} (hz : z ∈ closedUnitSquare) (hw : w ∈ closedUnitSquare) :
     dgLFPP ξ φ closedUnitSquare z w ≤
       2 * Real.exp (ξ * (η * Real.log δ⁻¹)) * dgApproxLFPP ξ δ φh z w := by
-  haveI := p17_exists_chain (dgM δ) hz hw
+  have := p17_exists_chain (dgM δ) hz hw
   have hE : 0 < 2 * Real.exp (ξ * (η * Real.log δ⁻¹)) := by positivity
   have h : dgLFPP ξ φ closedUnitSquare z w / (2 * Real.exp (ξ * (η * Real.log δ⁻¹))) ≤
       dgApproxLFPP ξ δ φh z w := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L47kN at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L47kN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47kC
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ConditionalL48
 
@@ -63,7 +63,7 @@ theorem gm_h47_count (R : RegPar) {𝕫 𝕨 : ℂ} (h𝕫𝕨 : 𝕫 ≠ 𝕨)
   refine ENNReal.toReal_le_of_le_ofReal hδ (le_trans (measure_mono_ae ?_) hL48)
   filter_upwards [hη] with ω hω hbad hgood
   obtain ⟨hlt, hsub, hw⟩ := hbad
-  simp only [mem_setOf_eq] at hlt hsub hw hgood
+  simp only [Set.mem_ofPred_eq] at hlt hsub hw hgood
   set t := s4T D h 𝕫 R.ℓ 𝕣 ε β k ω
   have ht : 0 < t := by
     simp only [t]; rw [gm_s4T_eq]
@@ -105,7 +105,7 @@ theorem gm_h47_count (R : RegPar) {𝕫 𝕨 : ℂ} (h𝕫𝕨 : 𝕫 ≠ 𝕨)
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg (Nat.cast_nonneg _) hX)] at hcnt
   have hN : ∑ i ∈ S, {ω | i ∈ zkF D sel h R Ef 𝕫 𝕨 𝕣 ε β k ω}.indicator (fun _ => (1 : ℝ)) ω =
       (S'.card : ℝ) := by
-    simp only [Set.indicator_apply, mem_setOf_eq, S']
+    simp only [Set.indicator_apply, Set.mem_ofPred_eq, S']
     rw [Finset.sum_boole]
   rw [hN] at hlt
   have : (S'.card : ℝ) ≤ Rads.card * X / σ ^ 2 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TemporalMassTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TemporalMassTransport at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedStationaryLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -108,6 +108,7 @@ theorem measurable_incoming (W : Ω → T → T → α)
     Measurable fun p : Ω × T => W p.1 p.2 0 :=
   hW.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const))
 
+omit [MeasurableSpace Ω] [MeasurableSpace T] [MeasurableSpace α] in
 /-- The covariant reflection of a transport kernel, `W' ω s t = W ω t s`.  It is
 again covariant, and its outgoing integrand is the incoming integrand of `W`;
 this is what turns the one-sided transport identity into an equivalence. -/

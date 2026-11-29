@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
@@ -105,8 +105,8 @@ theorem measurable_normalizedLFPPMetric_comp
     (ξ : ℝ) (a : Set.Ioi (0 : ℝ))
     {X : Ω → C(ℂ, ℝ)} (hX : ∀ z, Measurable fun ω => X ω z) :
     Measurable fun ω => PfeWeyl.normalizedLFPPMetric ξ a (X ω) := by
-  letI : MeasurableSpace LSCFun := borel LSCFun
-  letI : BorelSpace LSCFun := ⟨rfl⟩
+  let : MeasurableSpace LSCFun := borel LSCFun
+  let : BorelSpace LSCFun := ⟨rfl⟩
   apply B2.LscTop.measurable_iff_toLSCFun.mpr
   have h := B2.LscTop.measurable_rescaledLFPPFun_comp ξ a hX
   convert h using 1

@@ -16,8 +16,9 @@ namespace ReflectedGMS.GMS
 
 open Code ValidCodeSet
 
-noncomputable local instance : MeasurableSpace Cell := borel _
-local instance : BorelSpace Cell := ⟨rfl⟩
+noncomputable local instance instBorelCellVariableRadiusCodedAdmissible :
+    MeasurableSpace Cell := borel _
+local instance instBorelSpaceCellVariableRadiusCodedAdmissible : BorelSpace Cell := ⟨rfl⟩
 
 /-- Exact image matching is measurable for measurable maps and compact cells. -/
 private theorem measurableSet_plane_compact_image_eq

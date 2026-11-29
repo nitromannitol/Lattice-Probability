@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J7
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S2
 
@@ -86,7 +86,7 @@ theorem t39j8_measurable_infEDist [IsFiniteMeasure P] (hDm : Measurable fun ω =
   have e : (fun ω => Metric.infEDist x (filledBall (D (h ω)) z₀ (s ω))) ⁻¹' Iio t =
       {ω | (filledBall (D (h ω)) z₀ (s ω) ∩ Metric.eball x t).Nonempty} := by
     ext ω
-    simp only [mem_preimage, mem_Iio, mem_setOf_eq, Metric.infEDist_lt_iff]
+    simp only [mem_preimage, mem_Iio, Set.mem_ofPred_eq, Metric.infEDist_lt_iff]
     constructor
     · rintro ⟨y, hy, hxy⟩; exact ⟨y, hy, by rwa [Metric.mem_eball, edist_comm]⟩
     · rintro ⟨y, hy, hxy⟩; exact ⟨y, hy, by rwa [Metric.mem_eball, edist_comm] at hxy⟩
@@ -117,7 +117,7 @@ theorem t39j8_measurable_confRK (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlane
   have hH : MeasurableSet H := by
     have e : H = {ω | (filledBall (D (h ω)) z₀ (s ω) ∩ ball w (ε * R)).Nonempty} := by
       ext ω
-      simp only [H, mem_setOf_eq, mem_thickening_iff]
+      simp only [H, Set.mem_ofPred_eq, mem_thickening_iff]
       constructor
       · rintro ⟨y, hy, hd⟩; exact ⟨y, hy, by rwa [mem_ball, dist_comm]⟩
       · rintro ⟨y, hy, hd⟩; exact ⟨y, hy, by rwa [mem_ball, dist_comm] at hd⟩
@@ -157,11 +157,11 @@ theorem t39j8_measurable_confSigma (hD : IsWeakLQGMetric γ D c) (hh : IsWholePl
     have e : C q = ⋂ i, ({ω | Metric.infEDist (denseSeq ℂ i) (filledBall (D (h ω)) z₀ (s ω)) <
         ρ ω}ᶜ ∪ {ω | denseSeq ℂ i ∈ filledBall (D (h ω)) z₀ q}) := by
       ext ω
-      simp only [C, mem_setOf_eq, mem_iInter, mem_union, mem_compl_iff]
+      simp only [C, Set.mem_ofPred_eq, mem_iInter, mem_union, mem_compl_iff]
       rw [t39j8_open_subset_closed_iff (O := enbhd (ρ ω) (filledBall (D (h ω)) z₀ (s ω)))
         (isOpen_lt Metric.continuous_infEDist continuous_const) (gm_filledBall_isClosed _ _ _)]
       refine forall_congr' fun i => ?_
-      simp only [enbhd, mem_setOf_eq]
+      simp only [enbhd, Set.mem_ofPred_eq]
       tauto
     rw [e]
     refine MeasurableSet.iInter fun i => (measurableSet_lt
@@ -175,7 +175,7 @@ theorem t39j8_measurable_confSigma (hD : IsWeakLQGMetric γ D c) (hh : IsWholePl
   have e : (fun ω => confSigma (xiGamma γ) c D P h p z₀ R ε (s ω) ω) ⁻¹' Iio x =
       ⋃ q : ℚ, ({ω | s ω < q} ∩ {_ω | ENNReal.ofReal q < x} ∩ C q) := by
     ext ω
-    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_inter_iff, mem_setOf_eq, confSigma]
+    simp only [mem_preimage, mem_Iio, mem_iUnion, mem_inter_iff, Set.mem_ofPred_eq, confSigma]
     constructor
     · intro hlt
       obtain ⟨s', hlt⟩ := iInf_lt_iff.1 hlt

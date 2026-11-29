@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L11R2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L11R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11R1
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11Sc
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L12
@@ -42,7 +42,7 @@ lemma l311_unit_mids : sqMids (1 / 32) l311UnitB (0, 0) ⊆ l312Vbar := by
   intro u hu
   simp only [sqMids, mem_insert_iff, mem_singleton_iff] at hu
   rcases hu with rfl | rfl | rfl | rfl <;>
-    simp only [l312Vbar, l312Box, sqX, sqY, l311UnitB, mem_setOf_eq] <;> norm_num [abs_le]
+    simp only [l312Vbar, l312Box, sqX, sqY, l311UnitB, Set.mem_ofPred_eq] <;> norm_num [abs_le]
 
 lemma l311_unit_sub_int : sqOne (1 / 32) l311UnitB (0, 0) ⊆ interior l311K0 := by
   unfold l311K0 ferniqueBox

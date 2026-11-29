@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P16D3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P16D3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16D2
 
 set_option autoImplicit false
@@ -95,9 +95,9 @@ theorem p16_lower_of_coupling {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   refine (p16d_union_bound (fun ω hω => ?_) (hb δ ⟨hδ0, hδδ₁⟩) (hb3 δ ⟨hδ0, hδδ₃⟩)).trans
     (ENNReal.ofReal_le_ofReal ?_)
   · by_contra hn
-    simp only [mem_union, mem_setOf_eq, not_or, not_not, not_exists, not_and, not_lt] at hn
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not, not_exists, not_and, not_lt] at hn
     obtain ⟨hn1, hn2⟩ := hn
-    simp only [mem_setOf_eq] at hω
+    simp only [Set.mem_ofPred_eq] at hω
     apply hω
     intro z hzS w hwS
     have hcont : ContinuousOn (fun x => hc δ x ω) closedUnitSquare :=
@@ -173,7 +173,7 @@ theorem p16_upper_for {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     rw [hδ₂_def, Real.log_exp] at this
     rw [Real.log_inv]; linarith
   refine (measure_mono fun ω hω => ?_).trans (hb δ ⟨hδ0, hδδ₁⟩)
-  simp only [mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   intro hgood
   apply hω
   intro z hzS w hwS
@@ -203,8 +203,8 @@ theorem dgProp3_16_of_lem37 (h37 : Blueprint.DGLem3_7) : Blueprint.DGProp3_16 :=
   refine (p16d_union_bound (fun ω hω => ?_) (h₁ δ hδ1) (h₂ δ hδ2)).trans
     (ENNReal.ofReal_le_ofReal ?_)
   · by_contra hn
-    simp only [mem_union, mem_setOf_eq, not_or, not_not] at hn
-    simp only [mem_setOf_eq] at hω
+    simp only [mem_union, Set.mem_ofPred_eq, not_or, not_not] at hn
+    simp only [Set.mem_ofPred_eq] at hω
     exact hω fun z hzS w hwS => ⟨hn.1 z hzS w hwS, hn.2 z hzS w hwS⟩
   · have a1 : max (K₁ * δ ^ (1 : ℝ)) 0 ≤ max K₁ 0 * δ ^ (1 : ℝ) :=
       max_le (mul_le_mul_of_nonneg_right (le_max_left _ _) hpos)

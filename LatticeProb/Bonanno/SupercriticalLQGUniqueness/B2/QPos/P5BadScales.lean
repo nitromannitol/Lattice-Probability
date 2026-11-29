@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P5BadScales at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P5BadScales at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5Events
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P5IndependentTail
 
@@ -101,7 +101,7 @@ theorem bad_scales_prob (c : ℝ) (hc : 0 < c)
       boxDGFF n {h | (1 / 8 : ℝ) * K / 4 < ((W.filter fun k => C₂ < osc n z k (A k) h).card : ℝ)} ≤
         ENNReal.ofReal ((1 / 8 : ℝ) ^ K))
     (K n : ℕ) (hK32 : 32 ∣ K) (hK : 32 ≤ K) (hn : K + 3 ≤ n) (z : ℤ × ℤ)
-    (hz : ∀ k ∈ scaleWindow K, GoodScale n z k) (A u : ℝ) (hA : 0 < A) (hu : 0 < u) :
+    (hz : ∀ k ∈ scaleWindow K, GoodScale n z k) (A u : ℝ) (_hA : 0 < A) (hu : 0 < u) :
     boxDGFF n (bad35 n z K A (A + 1 + u + C₂)) ≤
       ((Nat.choose (K / 2) (K / 32) : ℝ≥0∞)) * (ENNReal.ofReal (Real.exp (-c * u ^ 2))) ^ (K / 32) +
         ENNReal.ofReal ((1 / 8 : ℝ) ^ K) := by

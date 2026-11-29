@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.MeshFamily at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTInput.MeshFamily at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CellCoupling
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.ProducersCellCoupling
@@ -26,7 +26,7 @@ variable {γ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   {ηL η η₀ : Ω → C(ℝ, ℂ)} {bm : Ω → Path2}
 
 /-- The full-measure event on which every dyadic mesh has its curve-cell embedding. -/
-def MeshEmbeddingGood (D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
+def MeshEmbeddingGood (_D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm)
     (ω : Ω) : Prop :=
   (∃ h : IsLocallyFinite 1 (bm ω),
     ∃ H : CellularEmbedding (MatedCRT.graph 1 (bm ω) h) 0,

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1PolarJointKolm at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1PolarJointKolm at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarJointLip
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1Cont
 import LatticeProb.Bonanno.LQGMetric.Field.HeatMollifyKolm
@@ -90,6 +90,7 @@ lemma pair_meanZeroPart_heatDiff (T : DistC) (s : ℝ) (z : ℂ) (n : ℕ) :
   simp only [heatDiff, map_sub] at e ⊢
   linarith
 
+omit [MeasurableSpace Ω] in
 lemma continuous_gaussDiff3 (n : ℕ) (ω : Ω) : Continuous fun q => gaussDiff3 h n q ω := by
   have hT : ∀ m, Continuous fun p : ℝ × ℂ => h ω (heatTrunc (Real.exp p.1) p.2 m) := fun m =>
     (h ω).continuous.comp (continuous_heatTruncE m)
@@ -104,6 +105,7 @@ lemma measurable_gaussDiff3 (hh : IsWholePlaneGFF h P) (n : ℕ) (q : Fin 3 → 
     Measurable (gaussDiff3 h n q) :=
   (measurable_distOn_apply _).comp hh.measurable
 
+omit [MeasurableSpace Ω] in
 lemma gaussDiff3_sub (n : ℕ) (q q' : Fin 3 → ℝ) (ω : Ω) :
     gaussDiff3 h n q ω - gaussDiff3 h n q' ω =
       h ω (meanZeroPart (heatDiff (Real.exp (sz3 q).1) (sz3 q).2 n -

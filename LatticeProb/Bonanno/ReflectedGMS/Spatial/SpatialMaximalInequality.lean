@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.SpatialMaximalInequality at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.SpatialMaximalInequality at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused hypotheses are renamed, and class-valued definitions are marked instance_reducible. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.MarkedBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ReverseRationalMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
@@ -458,7 +458,7 @@ It is *larger* than `blockSigma m` (`blockSigma_le_blockSigmaOn`) and equal to i
 under full covering.  Being larger is exactly what the consumers need: the block average has to
 be measurable for it (easier), while the transport identity it is tested against holds for every
 measurable scale-invariant test function and does not see the gate at all. -/
-def blockSigmaOn (R : MarkedReRooting Ω) (G : Set Ω) (m : ℝ) : MeasurableSpace Ω where
+@[instance_reducible] def blockSigmaOn (R : MarkedReRooting Ω) (G : Set Ω) (m : ℝ) : MeasurableSpace Ω where
   MeasurableSet' A := MeasurableSet A ∧
     ∀ ω ∈ G, ∀ w : Plane, w ∈ R.blockSetAt m ω → (R.shift w ω ∈ A ↔ ω ∈ A)
   measurableSet_empty := ⟨MeasurableSet.empty, fun _ _ _ _ => Iff.rfl⟩
@@ -569,7 +569,7 @@ theorem measure_exists_originAverage_gt_le_of_chain (R : MarkedReRooting Ω) {μ
     (hcfin : ∀ (ω : Ω) (k : ℤ), originBlockIndex R ω k ≠ ∞)
     (hcmono : ∀ ω : Ω,
       StrictMono fun k : ℤ => blockIndex (decode (R.env ω)) (R.grid ω) (originIndex k))
-    {F : Ω → ℝ} (hF : Measurable F) (hF0 : ∀ ω, 0 ≤ F ω) (hFint : Integrable F μ)
+    {F : Ω → ℝ} (hF : Measurable F) (hF0 : ∀ ω, 0 ≤ F ω) (_hFint : Integrable F μ)
     (𝒢 : ℚ → MeasurableSpace Ω) (hanti : Antitone 𝒢)
     (hle : ∀ q : ℚ, 𝒢 q ≤ ‹MeasurableSpace Ω›)
     (hcond : ∀ q : ℚ, R.blockAverage (param q) F =ᵐ[μ] μ[F|𝒢 q])
@@ -922,7 +922,7 @@ theorem measure_goodGridAt {ν : Measure Grid} (hlaw : UniformGridLaw ν) (r : �
     hlaw.2 k 0]
   exact measure_goodCyl r k
 
-theorem volume_phase_window_lower {d : ℝ} (hd0 : d ≤ 0) (hd1 : -1 < d) :
+theorem volume_phase_window_lower {d : ℝ} (hd0 : d ≤ 0) (_hd1 : -1 < d) :
     volume (Set.Ico d (d + 1) ∩ Set.Ico (0 : ℝ) 1) = ENNReal.ofReal (d + 1) := by
   have hset : Set.Ico d (d + 1) ∩ Set.Ico (0 : ℝ) 1 = Set.Ico (0 : ℝ) (d + 1) := by
     ext x
@@ -936,7 +936,7 @@ theorem volume_phase_window_lower {d : ℝ} (hd0 : d ≤ 0) (hd1 : -1 < d) :
   congr 1
   ring
 
-theorem volume_phase_window_upper {d : ℝ} (hd0 : d ≤ 0) (hd1 : -1 < d) :
+theorem volume_phase_window_upper {d : ℝ} (_hd0 : d ≤ 0) (hd1 : -1 < d) :
     volume (Set.Ico (d + 1) (d + 1 + 1) ∩ Set.Ico (0 : ℝ) 1) = ENNReal.ofReal (-d) := by
   have hset : Set.Ico (d + 1) (d + 1 + 1) ∩ Set.Ico (0 : ℝ) 1 = Set.Ico (d + 1) (1 : ℝ) := by
     ext x

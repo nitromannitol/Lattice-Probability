@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127I4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127I4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127I3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127G6
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3Sec3W2
@@ -80,7 +80,7 @@ theorem confZBCoarseModel_of {U : Set ℂ} (hU : IsOpen U) {c : ℂ} {R : ℝ} (
   have hSm' : Measurable S := hSm.mono (ℱ.le n) le_rfl
   set Rf : (ℕ → ℝ) → DistC := fun ω => X ω - ofCont (S ω) with hRf
   have hRm : Measurable Rf := measurable_distOn_iff.2 fun φ => by
-    simp only [hRf, ContinuousLinearMap.sub_apply]
+    simp only [hRf, sub_apply]
     exact ((measurable_distOn_apply φ).comp hXm).sub ((measurable_ofCont_apply φ).comp hSm')
   -- the fine pairings
   set V : TestC → (ℕ → ℝ) → ℝ := fun φ ω =>
@@ -94,7 +94,7 @@ theorem confZBCoarseModel_of {U : Set ℂ} (hU : IsOpen U) {c : ℂ} {R : ℝ} (
       hW.add_ae (uKerL2 U (Ioc 0 t) (U.indicator φ)) (uKerL2 U (Ioi t) (U.indicator φ)),
       hW.smul_ae (Real.sqrt Real.pi) (uKerL2 U (Ioi t) (U.indicator φ))] with ω e1 e2 e3 e4
     have e5 : ofCont (S ω) φ = ∫ x, φ x * Y x ω := ofCont_apply _ _
-    simp only [hRf, hV, ContinuousLinearMap.sub_apply, e5, e1, e2, e4, zbProcU]
+    simp only [hRf, hV, sub_apply, e5, e1, e2, e4, zbProcU]
     rw [hsplit, e3]
     ring
   have hsub : Ioc 0 t ×ˢ (univ : Set ℂ) ⊆ (GMCIdent.coarseSet n)ᶜ := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegPush at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegPush at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegFubini
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegSwap
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegLog
@@ -304,7 +304,7 @@ theorem logBounded_log_norm_deriv_revMap :
     LogBounded fun u => Real.log ‖deriv (revMap W T) u‖ :=
   ⟨Real.measurable_log.comp (measurable_deriv _).norm,
     ContinuousOn.log (((differentiableOn_revMap W hW hT).deriv isOpen_H).continuousOn.norm)
-      fun z hz => norm_ne_zero_iff.2 (deriv_revMap_ne_zero W hW hT hz),
+      fun _z hz => norm_ne_zero_iff.2 (deriv_revMap_ne_zero W hW hT hz),
     fun R => ⟨|Real.log (Real.sqrt (R ^ 2 + 4 * T))|, abs_nonneg _, fun u hu huR =>
       TwoPoint.abs_log_norm_deriv_revMap_le hW hT hu ((Complex.im_le_norm u).trans huR)⟩⟩
 

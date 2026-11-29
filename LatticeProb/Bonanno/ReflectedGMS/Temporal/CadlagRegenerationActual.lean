@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CadlagRegenerationActual at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CadlagRegenerationActual at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationCoding
 
 /-!
@@ -63,11 +63,13 @@ variable {V : Type u}
 variable [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem measurable_trajectory : Measurable PF.trajectory :=
   measurable_pi_iff.2 fun t => PF.measurable_X t
 
 /-! ### The actual trajectory lies in the coding almost surely -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The actual walk leaves `v` at arbitrarily large times.**  At each integer time `n`,
 property (iv) makes the future after `n` on `{X_n = v}` a fresh copy of the walk from `v`, whose
 exit time from `v` is a.s. finite (property (iii)); by right regularity the exit is seen along a
@@ -126,6 +128,7 @@ theorem ae_leaves (h : IsReflectedWalk G w hmin PF) (v : V) :
   obtain ⟨t, hnt, ht⟩ := h1
   exact ⟨t, (Nat.le_ceil T).trans hnt, ht⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The actual trajectory lies in the regenerative coding almost surely.** -/
 theorem ae_isRegenPath (h : IsReflectedWalk G w hmin PF) (v : V) :
     ∀ᵐ ω ∂PF.P v, IsRegenPath v (PF.trajectory ω) := by

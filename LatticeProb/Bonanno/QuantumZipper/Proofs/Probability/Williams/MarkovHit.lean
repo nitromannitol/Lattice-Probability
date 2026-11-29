@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.MarkovHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.Probability.Williams.MarkovHit at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Markov
 
@@ -63,6 +63,7 @@ theorem untopA_min_coe (x y : ℝ≥0) :
   · rw [min_eq_right (WithTop.coe_le_coe.2 h), min_eq_right h]
     exact untopA_coe_nnreal y
 
+omit mΩ in
 /-- A hitting time of a closed set is a hitting *place*, when the set is hit in `[0, m]`. -/
 theorem mem_hittingBtwn_of_isClosed {β : Type*} [PseudoMetricSpace β] {u : ℝ≥0 → Ω → β}
     (hc : ∀ ω, Continuous (u · ω)) {K : Set β} (hK : IsClosed K) {m : ℝ≥0} {ω : Ω}

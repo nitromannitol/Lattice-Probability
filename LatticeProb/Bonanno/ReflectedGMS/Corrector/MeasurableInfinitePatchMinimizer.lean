@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableBlockMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
@@ -219,7 +219,7 @@ theorem measurableSet_isChain {G : Ω → ReflectedWalk.ConductanceGraph V}
   | nil =>
       have hset : {ω : Ω | ([] : List V).IsChain (G ω).toSimpleGraph.Adj} = Set.univ := by
         ext ω
-        simp [List.isChain_nil]
+        simp
       rw [hset]
       exact MeasurableSet.univ
   | cons a t ih =>
@@ -227,7 +227,7 @@ theorem measurableSet_isChain {G : Ω → ReflectedWalk.ConductanceGraph V}
       | nil =>
           have hset : {ω : Ω | [a].IsChain (G ω).toSimpleGraph.Adj} = Set.univ := by
             ext ω
-            simp [List.isChain_singleton]
+            simp
           rw [hset]
           exact MeasurableSet.univ
       | cons b t' =>
@@ -332,6 +332,7 @@ variable {V : Type*} [Countable V] [DecidableEq V]
 /-- A fixed injective indexing of the countable vertex type. -/
 noncomputable def vertexIndex : V → ℕ := (Countable.exists_injective_nat V).choose
 
+omit [DecidableEq V] in
 theorem vertexIndex_injective : Function.Injective (vertexIndex : V → ℕ) :=
   (Countable.exists_injective_nat V).choose_spec
 
@@ -343,6 +344,7 @@ noncomputable def seedFinset (n : ℕ) : Finset V :=
 /-- The finitely many vertices of index at most `n`. -/
 noncomputable def seedUpTo (n : ℕ) : Finset V := (Finset.range (n + 1)).biUnion seedFinset
 
+omit [DecidableEq V] in
 theorem mem_seedFinset_self (x : V) : x ∈ (seedFinset (vertexIndex x) : Finset V) := by
   classical
   have hex : ∃ v : V, vertexIndex v = vertexIndex x := ⟨x, rfl⟩

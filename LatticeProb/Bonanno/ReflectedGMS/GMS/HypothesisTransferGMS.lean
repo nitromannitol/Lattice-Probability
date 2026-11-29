@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.HypothesisTransferGMS at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GMS.HypothesisTransferGMS at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransfer
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodingValid
 import LatticeProb.Bonanno.ReflectedGMS.GMS.LineConnectedMeasurable
@@ -133,6 +133,7 @@ section Instances
 
 variable {μ : Measure GMSSpace} [IsProbabilityMeasure μ]
 
+omit [IsProbabilityMeasure μ] in
 /-- `SupportedOnValidGeneral (μ.map codeMap)` from a measurable core. -/
 theorem supportedOnValidGeneral_map_gms (hL : ConnectedAlongLines μ) {C : Set RawCode}
     (hC : MeasurableSet C) (hCval : ∀ r ∈ C, ValidGeneral r)
@@ -140,6 +141,7 @@ theorem supportedOnValidGeneral_map_gms (hL : ConnectedAlongLines μ) {C : Set R
     SupportedOnValidGeneral (μ.map codeMap) :=
   supportedOnValidGeneral_map measurable_codeMap hL hC hCval hCgood
 
+omit [IsProbabilityMeasure μ] in
 /-- `SupportedOnValidGeneral (μ.map codeMap)` from Borel measurability of the set of GMS codes
 (`Code.ValidGMS`, the codes satisfying Definition 1.15 with GMS's segment condition), which contains
 the code of every line-connected configuration (`CellConfig.validGMS_code`). -/

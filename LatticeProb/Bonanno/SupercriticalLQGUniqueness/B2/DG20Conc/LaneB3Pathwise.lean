@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Pathwise at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Pathwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Mul
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Sub
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Glue3
@@ -234,9 +234,9 @@ theorem laneB3_upper_pathwise {ξ : ℝ} (hξ : 0 < ξ) :
     rw [← Finset.mul_sum]
     congr 1
     rw [← Finset.sum_subset hSI (fun b _ hb => by
-      rw [if_neg (show b ∉ T20.coarseBlocks k (Q (Jsel ω)) from hb), zero_mul])]
+      rw [ite_eq_right (show b ∉ T20.coarseBlocks k (Q (Jsel ω)) from hb), zero_mul])]
     exact Finset.sum_congr rfl fun b hb => by
-      rw [if_pos (show b ∈ T20.coarseBlocks k (Q (Jsel ω)) from hb)]
+      rw [ite_eq_left (show b ∈ T20.coarseBlocks k (Q (Jsel ω)) from hb)]
   have hO0 : 0 ≤ Obig k Y ω := Obig_nonneg k Y ω
   set O := Obig k Y ω
   refine ⟨?_, ?_⟩

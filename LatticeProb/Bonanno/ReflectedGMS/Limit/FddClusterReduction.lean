@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.FddClusterReduction at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.FddClusterReduction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.TwoClockScalingLimitReduction
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
@@ -87,11 +87,11 @@ theorem exists_seq_tendsto_of_mapClusterPt_rescaled
       (fun ε => diffusivelyRescaledPathLaw μ ε)) :
     ∃ ε : ℕ → ℝ≥0, Tendsto ε atTop (nhdsWithin (0 : ℝ≥0) (Set.Ioi 0)) ∧
       Tendsto (fun n => diffusivelyRescaledPathLaw μ (ε n)) atTop (𝓝 ρ) := by
-  haveI : PseudoMetrizableSpace (BouRabeeGwynne.BrownianPath 2) := inferInstance
-  haveI : SeparableSpace (BouRabeeGwynne.BrownianPath 2) := inferInstance
-  haveI : PseudoMetrizableSpace (ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2)) :=
+  have : PseudoMetrizableSpace (BouRabeeGwynne.BrownianPath 2) := inferInstance
+  have : SeparableSpace (BouRabeeGwynne.BrownianPath 2) := inferInstance
+  have : PseudoMetrizableSpace (ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2)) :=
     inferInstance
-  haveI : FirstCountableTopology (ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2)) :=
+  have : FirstCountableTopology (ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2)) :=
     inferInstance
   obtain ⟨ψ, hψ, hψl⟩ := hρ.exists_seq_tendsto
   exact ⟨ψ, hψl, hψ⟩

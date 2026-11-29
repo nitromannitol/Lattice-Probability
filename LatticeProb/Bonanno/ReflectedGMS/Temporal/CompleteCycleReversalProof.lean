@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CompleteCycleReversalProof at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CompleteCycleReversalProof at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CompleteCycleReversalGrid
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FirstCycleLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaTransitionReversibility
@@ -86,7 +86,7 @@ theorem prod_vblockRev (PF : ProcessFamily V) (m : V → ℝ) (δ : ℝ≥0)
   · refine Finset.prod_congr rfl fun k hk => ?_
     have hk' := Finset.mem_range.1 hk
     simp only [vblockRev]
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   · have hbal := TwoSided.processTransition_grid_path_weight_reverse PF m δ hrev
       (fun j => f (b + j)) m'
     simp only [add_zero] at hbal
@@ -134,7 +134,7 @@ theorem labelGridEvent_eq (PF : ProcessFamily (Vertex r)) (N n : ℕ) (u : ℕ �
       ReflectedGMS.reflectedGridEvent PF (gδ N) n u := by
   ext ω
   simp only [mem_preimage, mem_singleton_iff, ReflectedGMS.reflectedGridEvent, Finset.mem_range,
-    mem_setOf_eq]
+    Set.mem_ofPred_eq]
   constructor
   · intro hω i hi
     have h1 := congrFun hω ⟨i, hi⟩
@@ -151,12 +151,12 @@ theorem measure_labelGridEvent_eq_zero (PF : ProcessFamily (Vertex r)) (z : Vert
     (hdef : ∀ t, ∀ᵐ ω ∂PF.P z, ∃ x, PF.X t ω = some x) (N n : ℕ)
     (w : Fin (n + 1) → Option ℕ) (hw : ¬ ∀ k, ∃ u : Vertex r, w k = some u.val) :
     PF.P z (PF.trajectory ⁻¹' (labelTraj ⁻¹' (gridWord N n ⁻¹' {w}))) = 0 := by
-  push_neg at hw
+  push Not at hw
   obtain ⟨k, hk⟩ := hw
   have hnull := ae_iff.1 (hdef (((k : ℕ) : ℝ≥0) * gδ N))
   refine measure_mono_null ?_ hnull
   intro ω hω
-  simp only [mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rintro ⟨x, hx⟩
   have h1 := congrFun (show gridWord N n (labelTraj (PF.trajectory ω)) = w from hω) k
   have h2 : labelTraj (PF.trajectory ω) (((k : ℕ) : ℝ≥0) * gδ N) = some x.val :=
@@ -189,7 +189,7 @@ theorem label_grid_reversal {G : ConductanceGraph (Vertex r)} {rate : Vertex r �
   · choose uf huf using hall
     let useq : ℕ → Vertex r := fun k => if hk : k < n + 1 then uf ⟨k, hk⟩ else z
     have hw1 : ∀ k : Fin (n + 1), w k = some (useq k).val := fun k => by
-      simp only [useq, dif_pos k.isLt, Fin.eta]
+      simp only [useq, dite_eq_left k.isLt, Fin.eta]
       exact huf k
     have hw2 : ∀ k : Fin (n + 1), wordRev a w k = some (vblockRev a n useq k).val := fun k => by
       simp only [wordRev, vblockRev]
@@ -197,7 +197,7 @@ theorem label_grid_reversal {G : ConductanceGraph (Vertex r)} {rate : Vertex r �
       · exact hw1 _
       · exact hw1 k
     have hval : ∀ k, k ≤ n → wext w k = some (useq k).val := fun k hk => by
-      simp only [wext, dif_pos (Nat.lt_succ_of_le hk)]
+      simp only [wext, dite_eq_left (Nat.lt_succ_of_le hk)]
       exact hw1 ⟨k, Nat.lt_succ_of_le hk⟩
     have hz : ∀ k, k ≤ n → wext w k = some z.val → useq k = z := fun k hk hkz => by
       rw [hval k hk] at hkz
@@ -207,7 +207,7 @@ theorem label_grid_reversal {G : ConductanceGraph (Vertex r)} {rate : Vertex r �
     have h0 : useq 0 = z := hz 0 (by omega) (hw.hold 0 (by omega))
     have h0' : vblockRev a n useq 0 = z := by
       simp only [vblockRev]
-      rw [if_neg (by omega)]
+      rw [ite_eq_right (by omega)]
       exact h0
     have hloop : useq (a - 1) = useq n := by
       rw [hz (a - 1) (by omega) (hw.hold (a - 1) (by omega)), hz n le_rfl hw.ret]
@@ -257,7 +257,7 @@ end Grid
 theorem ae_good_regSlotLaw (G : Set Env) (hwalk : ∀ e ∈ G, EnvironmentAreaClockAdmissible e)
     (n : ℕ) (e : Env) (hlive : e ∈ G ∧ (e.val.1 n).isSome) :
     ∀ᵐ x ∂regSlotLaw G hwalk n e, x.1 0 = some n ∧ fwdReturn x.1 ≠ ⊤ := by
-  haveI := nontrivial_vertex e
+  have := nontrivial_vertex e
   have hadm := hwalk e hlive.1
   have hW := isReflectedWalk_areaFamily e hadm
   let z : Vertex e.val := ⟨n, hlive.2⟩
@@ -291,7 +291,7 @@ theorem completeCycleReversal_firstCycleLaw (G : Set Env)
     (hwalk : ∀ e ∈ G, EnvironmentAreaClockAdmissible e) (n : ℕ) (e : Env) :
     CompleteCycleReversal (firstCycleLaw G hwalk n e) := by
   by_cases hlive : e ∈ G ∧ (e.val.1 n).isSome
-  · haveI := nontrivial_vertex e
+  · have := nontrivial_vertex e
     have hadm := hwalk e hlive.1
     have hW := isReflectedWalk_areaFamily e hadm
     let z : Vertex e.val := ⟨n, hlive.2⟩
@@ -325,7 +325,7 @@ theorem completeCycleReversal_firstCycleLaw (G : Set Env)
       apply Subtype.ext
       show firstCycleRaw n ⟨cem, isRegLL_cem⟩ = (defaultCycle n).1
       unfold firstCycleRaw
-      rw [if_neg (fun hc => by simp [cem] at hc)]
+      rw [ite_eq_right (fun hc => by simp [cem] at hc)]
     rw [firstCycleLaw, hreg, Measure.map_dirac' (measurable_firstCycle n), hfc]
     exact completeCycleReversal_dirac_twoStep (Nat.succ_ne_self n).symm
 

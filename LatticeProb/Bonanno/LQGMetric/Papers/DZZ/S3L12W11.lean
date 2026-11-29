@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12W11 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12W11 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12W10
 
 /-!
@@ -104,7 +104,7 @@ lemma count_dd_le {P : DyBox} :
     rcases dd_cons a (L₁ ++ L₂ ++ L₃) with e | e <;>
       simp only [List.cons_append] at e ⊢ <;> rw [e]
     · exact ih
-    · rw [List.count_cons]; simp only [beq_iff_eq, haP, if_false]; simpa using ih
+    · rw [List.count_cons]; simp only [beq_iff_eq, haP, ite_false]; simpa using ih
   | [], [], L₃, _, h3, _ => by
     simp only [List.nil_append]
     rw [List.count_eq_zero.2 (fun h => h3 ((mem_dd L₃ P).1 h))]; omega
@@ -118,7 +118,7 @@ lemma count_dd_le {P : DyBox} :
     have hc := h2 c (by simp)
     have ih := count_dd_le [] (c :: L₂) L₃ h1 h3 (fun x hx => h2 x (List.mem_cons_of_mem _ hx))
     simp only [List.nil_append, List.cons_append] at ih ⊢
-    simp only [dd, if_pos (hb.trans hc.symm)]
+    simp only [dd, ite_eq_left (hb.trans hc.symm)]
     exact ih
 
 /-- A box inside a cell has that cell as `cellOf` (DEC-93 P-5 `cellOf_eq_of_sub`). -/

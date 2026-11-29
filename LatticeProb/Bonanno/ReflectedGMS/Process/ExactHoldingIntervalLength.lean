@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ExactHoldingIntervalLength at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ExactHoldingIntervalLength at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExactExponentialTimeChange
 import LatticeProb.Bonanno.ReflectedGMS.Process.PathwiseClockClauseLift
 
@@ -68,7 +68,7 @@ theorem chainLaw_ae_forall_ne {S : Type*} [MeasurableSpace S] [Countable S]
     have hrw : {ω : ℕ → S | ω 1 = ω 0}
         = ⋃ x : S, ((fun f : ℕ → S => f 1) ⁻¹' {x} ∩ (fun f : ℕ → S => f 0) ⁻¹' {x}) := by
       ext ω
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq, Set.mem_iUnion,
+      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_ofPred_eq, Set.mem_iUnion,
         Set.mem_inter_iff]
       constructor
       · intro h
@@ -160,7 +160,7 @@ theorem Yxi_succ_ne {Gs : ℕ → Set V} {Y : ℕ → ℕ → V} {w : V → ℝ}
   have key : ∃ m, level η ≤ m ∧ succ Gs Y η = succAt Gs Y m η := by
     refine ⟨Classical.choose hx, (Classical.choose_spec hx).1, ?_⟩
     unfold IndexSet.succ
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
   obtain ⟨m, hlev, hsucc⟩ := key
   have h1 : Yxi Gs Y (succ Gs Y η) = Y m (tm Gs Y m η + 1) := by
     rw [hsucc]
@@ -355,7 +355,7 @@ theorem ae_hhold_of_exact_clock_residual (ν : Measure Env)
   intro n
   filter_upwards [hexactclock] with e hx
   intro hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   exact ae_sub_eq_areaHoldingLength_env e D hG (hx hnt D hG hdat) ⟨n, hn⟩
 
 end Environment

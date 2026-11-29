@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.ApproximantCovarianceFromBlockTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.ApproximantCovarianceFromBlockTransport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SimilarityCentroidCovariance
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.UniformGridDilationInvariance
@@ -147,7 +147,7 @@ def BlockInterpolationSimilarityCovariant : Prop :=
 theorem phi_of_not_exists {V : Type*} (F : IndexedCells V) (D : Grid) (m : ℕ)
     (h : ¬ ∃ f, IsBlockInterpolation F D m f) : phi F D m = cellCentroid F := by
   unfold phi
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- Block interpolations exist for the transformed configuration exactly when they exist for the
 original one. -/

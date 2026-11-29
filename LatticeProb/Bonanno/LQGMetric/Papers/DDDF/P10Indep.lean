@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.P10Indep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.P10Indep at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Order.CompleteLattice.Finset
 
@@ -30,7 +30,7 @@ variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbability
 
 /-- One side: replace a process by a measurable modification. -/
 lemma indepFun_modification_left {T β E : Type*} [mE : MeasurableSpace E] [mβ : MeasurableSpace β]
-    {X X' : T → Ω → E} {G : Ω → β} (hX : ∀ t, Measurable (X t)) (hX' : ∀ t, Measurable (X' t))
+    {X X' : T → Ω → E} {G : Ω → β} (_hX : ∀ t, Measurable (X t)) (hX' : ∀ t, Measurable (X' t))
     (hG : Measurable G) (h : ∀ t, X' t =ᵐ[P] X t)
     (hind : IndepFun (fun ω t => X t ω) G P) : IndepFun (fun ω t => X' t ω) G P := by
   classical

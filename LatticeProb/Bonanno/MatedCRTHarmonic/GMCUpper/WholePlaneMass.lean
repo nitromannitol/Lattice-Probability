@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCUpper.WholePlaneMass at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMCUpper.WholePlaneMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCUpper.MassGrid
 
 /-!
@@ -22,7 +22,7 @@ theorem aemeasurable_wholePlaneArea_ball
     (hY : IsNormalizedWPGFF Y P) {γ : ℝ} (hγ : γ ∈ Ioo (0 : ℝ) 2)
     (z : ℂ) (R : ℝ) :
     AEMeasurable (fun ω => wholePlaneArea γ Y ω (ball z R)) P := by
-  letI : IsProbabilityMeasure P := hY.1.gaussian.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hY.1.gaussian.isProbabilityMeasure
   have hv := MatedCRTHarmonic.LQGCoord.ae_exists_isVagueLimitC_wp
     hY.1 hγ.1 hγ.2
   have he : (fun ω => MatedCRTHarmonic.ConeScaling.areaOpenFun γ (ball z R) (Y ω))
@@ -194,7 +194,7 @@ theorem upperMassBoundWholePlaneModel_holds
       _ ≤ ENNReal.ofReal (C * δ ^ β) :=
         ENNReal.ofReal_le_ofReal
           (mul_le_mul_of_nonneg_right (le_max_left _ _) hpow)
-  · letI : IsProbabilityMeasure P := hY.1.gaussian.isProbabilityMeasure
+  · let : IsProbabilityMeasure P := hY.1.gaussian.isProbabilityMeasure
     have hδ₀δ : δ₀ ≤ δ := le_of_not_ge hsmall
     have hδpow : δ₀ ^ β ≤ δ ^ β :=
       Real.rpow_le_rpow hδ₀.le hδ₀δ hβ.le

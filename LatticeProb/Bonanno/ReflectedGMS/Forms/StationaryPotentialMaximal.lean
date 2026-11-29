@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPotentialMaximal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StationaryPotentialMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridMaximal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridReversal
 import Mathlib.Algebra.BigOperators.Intervals
@@ -235,7 +235,7 @@ theorem gridPathPotential_forward (PF : ProcessFamily V)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
     gridPathPotential G m U (reflectedGridPath PF δ N ω) j =
       stationaryGridPotential PF G m U δ j ω := by
-  rw [gridPathPotential, dif_pos (Nat.lt_succ_of_le hj)]
+  rw [gridPathPotential, dite_eq_left (Nat.lt_succ_of_le hj)]
   rfl
 
 theorem gridPathDrift_forward (PF : ProcessFamily V)
@@ -243,7 +243,7 @@ theorem gridPathDrift_forward (PF : ProcessFamily V)
     (N : ℕ) (ω : PF.Ω) {j : ℕ} (hj : j ≤ N) :
     gridPathDrift G m U δ (reflectedGridPath PF δ N ω) j =
       stationaryGridDrift PF G m U δ j ω := by
-  rw [gridPathDrift, dif_pos (Nat.lt_succ_of_le hj)]
+  rw [gridPathDrift, dite_eq_left (Nat.lt_succ_of_le hj)]
   rfl
 
 theorem gridPathPotential_reverse (PF : ProcessFamily V)
@@ -255,7 +255,7 @@ theorem gridPathPotential_reverse (PF : ProcessFamily V)
   have hrev : ((⟨j, hj'⟩ : Fin (N + 1)).rev : ℕ) = N - j := by
     change N + 1 - (j + 1) = N - j
     omega
-  rw [gridPathPotential, dif_pos hj']
+  rw [gridPathPotential, dite_eq_left hj']
   show (PF.X ((((⟨j, hj'⟩ : Fin (N + 1)).rev : ℕ) : ℝ≥0) * δ) ω).elim 0
       (unweight m (valueInclusion G m U)) = _
   rw [hrev]
@@ -270,7 +270,7 @@ theorem gridPathDrift_reverse (PF : ProcessFamily V)
   have hrev : ((⟨j, hj'⟩ : Fin (N + 1)).rev : ℕ) = N - j := by
     change N + 1 - (j + 1) = N - j
     omega
-  rw [gridPathDrift, dif_pos hj']
+  rw [gridPathDrift, dite_eq_left hj']
   show (PF.X ((((⟨j, hj'⟩ : Fin (N + 1)).rev : ℕ) : ℝ≥0) * δ) ω).elim 0
       (unweight m (gridDriftVector G m U δ)) = _
   rw [hrev]
@@ -583,7 +583,7 @@ theorem integral_driftSqSum_le
       ∂reflectedSpeedLaw PF m) = ‖gridDriftVector G m U δ‖ ^ 2 := fun j =>
     integral_sq_unweight_reflectedSpeedLaw h hG hm hmsum
       (gridDriftVector G m U δ) (stationaryGridTime δ j)
-  rw [integral_finset_sum (Finset.range (N + 1)) (fun j _ =>
+  rw [MeasureTheory.integral_finsetSum (Finset.range (N + 1)) (fun j _ =>
     (memLp_two_stationaryGridDrift h hG hm hmsum U δ j).integrable_sq)]
   calc
     (∑ j ∈ Finset.range (N + 1), ∫ ω,
@@ -618,7 +618,7 @@ theorem stationaryGridPotential_maximal_sq_integral_le
         ∂reflectedSpeedLaw PF m) ≤
       1024 * ((N : ℝ) + 1) * (δ : ℝ) *
         G.Energy (unweight m (valueInclusion G m U)) := by
-  letI := reflectedSpeedLaw_isFinite PF m hmsum
+  let := reflectedSpeedLaw_isFinite PF m hmsum
   have hafwd : Integrable (fun ω => (gridPathMaxCompensated G m U δ
       (reflectedGridPath PF δ N ω)) ^ 2) (reflectedSpeedLaw PF m) :=
     (memLp_two_gridPathMaxCompensated_forward h hG hm hmsum U δ N).integrable_sq
@@ -627,7 +627,7 @@ theorem stationaryGridPotential_maximal_sq_integral_le
     integrable_sq_gridPathMaxCompensated_reverse h hG hm hmsum U δ N
   have hS : Integrable (fun ω => ∑ j ∈ Finset.range (N + 1),
       (stationaryGridDrift PF G m U δ j ω) ^ 2) (reflectedSpeedLaw PF m) :=
-    integrable_finset_sum (Finset.range (N + 1)) fun j _ =>
+    MeasureTheory.integrable_finsetSum (Finset.range (N + 1)) fun j _ =>
       (memLp_two_stationaryGridDrift h hG hm hmsum U δ j).integrable_sq
   have hpoint : ∀ ω,
       ((Finset.range (N + 1)).sup' Finset.nonempty_range_add_one

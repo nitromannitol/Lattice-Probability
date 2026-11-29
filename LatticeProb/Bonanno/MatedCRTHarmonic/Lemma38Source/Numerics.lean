@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.Lemma38Source.Numerics at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.Lemma38Source.Numerics at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.Lemma38Source.Admissible
 
 /-!
@@ -94,7 +94,7 @@ theorem meshPow_le_innerPowTen {ε s r β a : ℝ}
 theorem lemma38K_le_quadratic {ι w A η : ℝ}
     (hι : 0 < ι) (hι1 : ι ≤ 1)
     (hw : 0 ≤ w) (hwι : w ≤ ι ^ 10)
-    (hA : 0 ≤ A) (hη : 0 ≤ η) (hηι : η ≤ ι ^ 10) :
+    (hA : 0 ≤ A) (_hη : 0 ≤ η) (hηι : η ≤ ι ^ 10) :
     GMS3.lemma38K ι w (2 * A) η ≤ 2000 * (A + 1) * ι ^ 2 := by
   have hι0 : 0 ≤ ι := hι.le
   have hι2 : ι ^ 2 ≤ 1 := by nlinarith
@@ -142,9 +142,9 @@ theorem lemma38K_le_quadratic {ι w A η : ℝ}
 /-- Elementary normalized error margins implied by a tenth-power bound. -/
 theorem normalizedMargins {ι δ w η : ℝ}
     (hι : 0 < ι) (hι1 : ι ≤ 1)
-    (hδ : 0 ≤ δ) (hδι : δ ≤ ι ^ 10)
-    (hw : 0 ≤ w) (hwι : w ≤ ι ^ 10)
-    (hη : 0 ≤ η) (hηι : η ≤ ι ^ 10) :
+    (_hδ : 0 ≤ δ) (hδι : δ ≤ ι ^ 10)
+    (_hw : 0 ≤ w) (hwι : w ≤ ι ^ 10)
+    (_hη : 0 ≤ η) (hηι : η ≤ ι ^ 10) :
     δ / ι ^ 3 ≤ 1 ∧ δ / ι ^ 2 ≤ 1 ∧
     w / ι ≤ 1 ∧ w / ι ^ 2 ≤ 1 ∧
     η / ι ^ 2 ≤ 1 ∧ η / ι ≤ 1 := by

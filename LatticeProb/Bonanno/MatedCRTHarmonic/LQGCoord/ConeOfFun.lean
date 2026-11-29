@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.ConeOfFun at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.LQGCoord.ConeOfFun at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPArea
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea3
@@ -157,7 +157,7 @@ theorem tendsto_mollAvgS_ofFunC {g : ℂ → ℝ} (hgl : LocallyIntegrable g vol
 lemma mollAvgS_cone (X : DistC) (g₁ g₂ : ℂ → ℝ) (s : ℝ) (w : ℂ) (ρ : ℝ) :
     mollAvgS (X - ofFunC g₁ + ofFunC g₂) s w ρ =
       mollAvgS X s w ρ - mollAvgS (ofFunC g₁) s w ρ + mollAvgS (ofFunC g₂) s w ρ := by
-  simp only [mollAvgS_eq, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply]
+  simp only [mollAvgS_eq, add_apply, sub_apply]
 
 /-- a continuum limit of the mollified circle averages is the circle average -/
 lemma circleAvg_eq_of_tendsto_mollAvgS {T : DistC} {ρ : ℝ} {w : ℂ} {a : ℝ}

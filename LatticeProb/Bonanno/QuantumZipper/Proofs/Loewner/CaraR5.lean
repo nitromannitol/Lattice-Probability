@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.CaraR5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.CaraR5 at commit fdb5cad; only the module paths of local imports are changed; calls drop the omitted unused hypotheses. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR5Flow
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraRZ
@@ -87,7 +87,7 @@ theorem shift_ext_zero_mem_H (hW : Continuous W) (hW0 : W 0 = 0) {τ T : ℝ} (h
     have := hσm hTτ ⟨hT.le, le_rfl⟩ (by linarith : T - τ < T)
     rwa [hσT] at this
   have hshift : revHull (fun r => W (τ + r) - W τ) (T - τ) = γ '' Ioc 0 (σ (T - τ)) :=
-    (WeldingConsistency.revHull_shift_eq hW hW0 hτT).trans (hσK _ hTτ)
+    (WeldingConsistency.revHull_shift_eq hW hτT).trans (hσK _ hTτ)
   have hW' : Continuous fun r => W (τ + r) - W τ :=
     (hW.comp (continuous_const.add continuous_id)).sub continuous_const
   set C := γ '' Icc (σ (T - τ)) 1 with hCdef
@@ -104,7 +104,7 @@ theorem shift_ext_zero_mem_H (hW : Continuous W) (hW0 : W 0 = 0) {τ T : ℝ} (h
     have hpK : revMap (fun r => W (τ + r) - W τ) (T - τ) w ∈ revHull W T := by
       refine ⟨hp.1, ?_⟩
       rintro ⟨z, hz, hzp⟩
-      rw [WeldingConsistency.revMap_comp hW hW0 hτ.le hτT.le hz] at hzp
+      rw [WeldingConsistency.revMap_comp hW hτ.le hτT.le hz] at hzp
       have hzH := ((bijOn_revMap_revHull hW hτ.le).mapsTo hz).1
       exact hw.2 ⟨z, hz, injOn_revMap _ hW' (by linarith) hzH hwH hzp⟩
     rw [hKγ] at hpK

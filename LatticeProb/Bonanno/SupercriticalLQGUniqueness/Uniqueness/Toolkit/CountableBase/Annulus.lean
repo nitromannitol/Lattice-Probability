@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.Annulus at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.Annulus at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
 
 
@@ -371,7 +371,7 @@ theorem aroundDist_eq_iInf_compactSepInf
 
 theorem aroundBoundedAnnulus_borel (A : EuclideanAnnulus) :
     Measurable (fun D : LSCMetric => aroundDist D A) := by
-  letI : LocallyCompactSpace A.toSet :=
+  let : LocallyCompactSpace A.toSet :=
     (annulus_toSet_open A).locallyCompactSpace
   let H : CompactExhaustion A.toSet := CompactExhaustion.choice A.toSet
   have hm (n : ℕ) :

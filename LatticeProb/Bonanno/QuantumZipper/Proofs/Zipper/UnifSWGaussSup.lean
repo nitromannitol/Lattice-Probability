@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Zipper.UnifSWGaussSup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Zipper.UnifSWGaussSup at commit fdb5cad; only the module paths of local imports are changed,
+   and the title of the cited Sheffield-Wang paper is corrected. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Zipper.FibreGaussMaxMain
 import LatticeProb.Bonanno.LQGDimension.LFPP.ExpectedSupLimit
 
@@ -9,8 +10,8 @@ set_option relaxedAutoImplicit false
 /-!
 # SWS-G (1): exponential moments of a countable Gaussian supremum (Sheffield–Wang Lemma 3.5)
 
-Abstract form of S. Sheffield, M. Wang, *Field-measurability of the conformal welding of
-quantum surfaces*, arXiv:1605.06171, Lemma 3.5 (p. 16, displays (3.20)–(3.22) and the final
+Abstract form of S. Sheffield, M. Wang, *Field-measure correspondence in Liouville quantum gravity almost surely commutes with all
+conformal maps simultaneously*, arXiv:1605.06171, Lemma 3.5 (p. 16, displays (3.20)–(3.22) and the final
 display): for a centred Gaussian process `Z` indexed by a countable set, a reference index `i₀`
 and a subset `A` of indices carrying parameters `p i ∈ ℝ^d` (sup norm, diameter `≤ a`) with the
 Hölder variance modulus `Var(Z i - Z j) ≤ L² ‖p i - p j‖^β` on `A` and `Var(Z i - Z i₀) ≤ σ²`

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationMollify at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationMollify at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationSmooth
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
@@ -49,7 +49,7 @@ lemma integrable_normed_mul (hFc : Continuous F) (hM : ∀ x, |F x| ≤ M) (x : 
   φ.integrable_normed.mul_bdd (hFc.comp (by fun_prop)).aestronglyMeasurable
     (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact hM _)
 
-lemma abs_mollify_le (hFc : Continuous F) (hM : ∀ x, |F x| ≤ M) (x : E) :
+lemma abs_mollify_le (_hFc : Continuous F) (hM : ∀ x, |F x| ≤ M) (x : E) :
     |mollify φ F x| ≤ M := by
   rw [mollify_apply, ← Real.norm_eq_abs]
   calc _ ≤ ∫ t, φ.normed Measure.addHaar t * M ∂Measure.addHaar :=
@@ -103,6 +103,7 @@ def bumpSeq (k : ℕ) : ContDiffBump (0 : E) where
   rIn_pos := by positivity
   rIn_lt_rOut := one_div_lt_one_div_of_lt (by positivity) (by linarith)
 
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 lemma tendsto_bumpSeq_rOut : Tendsto (fun k => (bumpSeq (E := E) k).rOut) atTop (𝓝 0) :=
   tendsto_one_div_add_atTop_nhds_zero_nat
 

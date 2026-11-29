@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Adapt at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DZZ.S5Adapt at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Geom
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Walls1
@@ -163,7 +163,7 @@ theorem dzzL61Whp_of_lower {P : Measure Ω} {μ : Ω → Measure ℂ} {α χ ξ�
   have hA : ∀ᶠ δ in 𝓝[>] (0 : ℝ), A δ = frontier (sqBox u (α / 20)) ∧
       B δ = frontier (sqBox u (1 / 20)) := by
     filter_upwards [hsmall] with δ hδ
-    simp only [A, B, if_pos hδ]; exact ⟨trivial, trivial⟩
+    simp only [A, B, ite_eq_left hδ]; exact ⟨trivial, trivial⟩
   have hlow : ∀ ε : ℝ, 0 < ε → ∀ᶠ δ in 𝓝[>] (0 : ℝ),
       χ - ε < (∫ ω, logMinLGD (μ ω) δ (A δ) (B δ) ∂P) / Real.log δ⁻¹ := fun ε hε => by
     filter_upwards [hL u hu ε hε, hA] with δ h1 h2

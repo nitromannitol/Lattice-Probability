@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FiniteProcessMixture at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.FiniteProcessMixture at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.FiniteMixtureLaw
 import LatticeProb.Bonanno.LQGMetric.Field.WhiteNoiseLaw
 
@@ -40,7 +40,7 @@ theorem map_finiteCircleTiltMixture_eq_covShift
           (fun p ↦ pair0 (h p.1)) =
       (P.prod ν).map (fun p ↦
         pair0 (h p.1) + finiteCircleCovShift γ n ε p.2) := by
-  letI := hh.1.gaussian.isProbabilityMeasure
+  let := hh.1.gaussian.isProbabilityMeasure
   let μ : Measure (Ω × ℂ) :=
     (P.prod ν).withDensity fun p ↦ finiteCircleDensity (h := h) γ n p.2 ε p.1
   let X : TestC0 → Ω × ℂ → ℝ := fun ψ p ↦ pair0 (h p.1) ψ
@@ -70,7 +70,7 @@ theorem map_finiteCircleTiltMixture_eq_covShift
           simpa only [μ, X, X', finiteCircleCovShift, Pi.add_apply] using
             map_finiteCircleTiltMixture_restrict_eq_covShift
               (ν := ν) hh γ n ε (∅ : Finset TestC0)
-  letI : IsFiniteMeasure μ := ⟨by
+  let : IsFiniteMeasure μ := ⟨by
     rw [hμuniv]
     exact measure_lt_top _ _⟩
   refine LQGMetric.WhiteNoise.map_eq_of_forall_finset'

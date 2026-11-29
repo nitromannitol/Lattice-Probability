@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412eConcat at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused instance arguments are omitted from some theorems and unused binder names in proofs are replaced by underscores. -/
+   source module LQGMetric.Papers.GM.S4.P412eConcat at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused instance arguments are omitted from some theorems and unused binder names in proofs are replaced by underscores; unused hypothesis names in theorem statements are marked by an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Metric.Internal
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -136,7 +136,7 @@ theorem p412eCat_contOn_init {γ : ℕ → ℝ → X} {q : X} (hc : ∀ k, Conti
     rw [← Icc_union_Icc_eq_Icc (p412eU_nonneg n) (p412eU_mono (Nat.le_succ n))]
     exact ih.union_of_isClosed (p412eCat_contOn_piece hc hj n) isClosed_Icc isClosed_Icc
 
-theorem p412eCat_len_piece {γ : ℕ → ℝ → X} {q : X} (hc : ∀ k, ContinuousOn (γ k) (Icc 0 1))
+theorem p412eCat_len_piece {γ : ℕ → ℝ → X} {q : X} (_hc : ∀ k, ContinuousOn (γ k) (Icc 0 1))
     (hj : ∀ k, γ k 1 = γ (k + 1) 0) (k : ℕ) :
     curveLength (p412eCat γ q) (p412eU k) (p412eU (k + 1)) = curveLength (γ k) 0 1 := by
   rw [curveLength_congr (p412eCat_eqOn hj k),

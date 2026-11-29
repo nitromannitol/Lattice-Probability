@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_5ProofAgree at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_5ProofAgree at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_10ProofCut
 
 set_option autoImplicit false
@@ -37,13 +37,13 @@ theorem lfppDistE_eq_lfppDOn_of_lt {ξ ε : ℝ} {x : DistC} {K : Set ℂ} (hK :
     lfppDistE ξ ε x u v = lfppDOn ξ (heatMollify ε x) K u v := by
   refine le_antisymm (lfppDistE_le_lfppDOn ξ ε x K u v) ?_
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨Q, hQ⟩ := iInf_lt_iff.1 (lt_min hne hlt)
   obtain ⟨P, hP⟩ := Q
   simp only at hQ
   by_cases hin : ∀ t ∈ Icc (0 : ℝ) 1, P t ∈ K
   · exact absurd ((lfppDOn_le hP hin).trans_lt (hQ.trans_le (min_le_left _ _))) (lt_irrefl _)
-  push_neg at hin
+  push Not at hin
   obtain ⟨t, ht, hPt⟩ := hin
   have hcon : IsPreconnected (P '' Icc 0 t) :=
     isPreconnected_Icc.image P (hP.continuousOn.mono (Icc_subset_Icc le_rfl ht.2))

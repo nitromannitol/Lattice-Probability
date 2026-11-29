@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.GoodSample at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.LQG.GoodSample at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularClosure
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Field.Factorization
@@ -87,7 +87,7 @@ theorem gs_norm_circleMap_le (c : ℂ) (r θ : ℝ) : ‖circleMap c r θ‖ ≤
 theorem gs_continuousOn_integral_fc_fun {φ : ℂ → ℝ} (hφ : ContinuousOn φ Hbar) :
     ContinuousOn (fun q : ℂ × ℝ => ∫ v, φ v ∂foldedCircle q.1 q.2) univ :=
   continuousOn_integral_fc (P := ℂ × ℝ) (S := univ) (H := fun _ v => φ v)
-    (c := fun q => q.1) (r := fun q => q.2) (hφ.comp continuousOn_snd fun q hq => hq.2)
+    (c := fun q => q.1) (r := fun q => q.2) (hφ.comp continuousOn_snd fun _q hq => hq.2)
     continuousOn_fst continuousOn_snd
 
 /-- Vanishing circle smoothing of a function continuous on `Hbar`, locally uniformly. -/
@@ -173,6 +173,7 @@ section Generic
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
   [MeasurableSpace X] [BorelSpace X]
 
+omit [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [BorelSpace X] in
 theorem integral_withDensity_ofReal {μ : Measure X} {d : X → ℝ} (hd : Measurable d)
     (h0 : ∀ t, 0 ≤ d t) (g : X → ℝ) :
     ∫ t, g t ∂μ.withDensity (fun t => ENNReal.ofReal (d t)) = ∫ t, d t * g t ∂μ := by
@@ -181,6 +182,7 @@ theorem integral_withDensity_ofReal {μ : Measure X} {d : X → ℝ} (hd : Measu
   simp only [NNReal.smul_def, Real.coe_toNNReal _ (h0 _), smul_eq_mul] at this
   exact this
 
+omit [LocallyCompactSpace X] in
 theorem withDensity_lt_top {μ : Measure X} {K : Set X} (hK : IsCompact K) (hμK : μ K < ⊤)
     {d : X → ℝ} (hd : ContinuousOn d K) :
     μ.withDensity (fun t => ENNReal.ofReal (d t)) K < ⊤ := by
@@ -192,6 +194,7 @@ theorem withDensity_lt_top {μ : Measure X} {K : Set X} (hK : IsCompact K) (hμK
     _ = ENNReal.ofReal C * μ K := setLIntegral_const _ _
     _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hμK
 
+omit [T2Space X] [LocallyCompactSpace X] in
 theorem integrable_of_tsupport {μ : Measure X} {U : Set X}
     (hfin : ∀ K, IsCompact K → K ⊆ U → μ K < ⊤) {h : X → ℝ} (hh : Continuous h)
     (hhc : HasCompactSupport h) (hhU : tsupport h ⊆ U) : Integrable h μ := by
@@ -201,6 +204,7 @@ theorem integrable_of_tsupport {μ : Measure X} {U : Set X}
       (ae_of_all _ hC)
   exact (integrableOn_iff_integrable_of_support_subset (subset_tsupport h)).1 this
 
+omit [MeasurableSpace X] [BorelSpace X] in
 theorem exists_bump {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ g : X → ℝ, Continuous g ∧ HasCompactSupport g ∧ tsupport g ⊆ U ∧ EqOn g 1 K ∧
       ∀ t, 0 ≤ g t := by

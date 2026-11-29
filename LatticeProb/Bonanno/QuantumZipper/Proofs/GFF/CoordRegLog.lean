@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegLog at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegLog at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.FrostmanReg
 
 /-!
@@ -56,11 +56,11 @@ theorem integrable_log_norm_foldedCircle (c : ℂ) (r : ℝ) :
   have := integrable_log_norm_sub_circleUnif_sc c 0 r
   simp only [sub_zero] at this
   refine this.congr (ae_of_all _ fun v => ?_)
-  simp [Function.comp_def, norm_foldH_sc]
+  simp [norm_foldH_sc]
 
 theorem continuous_log_max_norm {r : ℝ} (hr : 0 < r) :
     Continuous fun c : ℂ => Real.log (max r ‖c‖) :=
-  (continuous_const.max continuous_norm).log fun c =>
+  (continuous_const.max continuous_norm).log fun _c =>
     (lt_of_lt_of_le hr (le_max_left _ _)).ne'
 
 /-- The folded-circle mean of `a · log ‖·‖ + g₁`. -/

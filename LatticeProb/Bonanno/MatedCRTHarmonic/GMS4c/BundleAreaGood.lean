@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.BundleAreaGood at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.BundleAreaGood at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaGood
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.BundleAreaSpatial
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.BundleAreaFinite
@@ -31,7 +31,7 @@ theorem ae_gamma_localDyadicGood
       (restrictTo (thickOpen V δ)
         (coneField (X ω) (coneRadial γ γ
           (fun t => B t ω) (fun t => B' t ω)))) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   filter_upwards [MesoModel.FrozenIdentities.ae_exists_isVagueLimitC_cone D hγ,
     ae_gamma_localCircle_continuous_eventually D hγ V hδ,
     ae_cone_areaApprox_finite_eventually hγ.1 hγ.2
@@ -49,7 +49,7 @@ theorem ae_zero_localDyadicGood
       (restrictTo (thickOpen V δ)
         (coneField (X₀ ω) (coneRadial γ 0
           (fun t => B₀ t ω) (fun t => B₀' t ω)))) := by
-  letI : IsProbabilityMeasure P := D.isProbabilityMeasure
+  let : IsProbabilityMeasure P := D.isProbabilityMeasure
   filter_upwards [MesoModel.FrozenIdentities.ae_exists_isVagueLimitC_cone₀ D hγ,
     ae_zero_localCircle_continuous_eventually D hγ V hδ,
     ae_cone_areaApprox_finite_eventually hγ.1 hγ.2

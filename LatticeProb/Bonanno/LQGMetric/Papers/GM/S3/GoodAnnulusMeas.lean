@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.GoodAnnulusMeas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.GoodAnnulusMeas at commit fdb5cad; only the module paths of local imports are changed, a Mathlib import is replaced or added. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusL38Trans
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalOps
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalLimitC
@@ -100,7 +100,11 @@ import Mathlib.Topology.UnitInterval
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.EReal.Lemmas

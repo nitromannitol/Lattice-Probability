@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P7SupBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P7SupBound at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P7Compare2D
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.FieldMax
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenObs
@@ -29,7 +29,7 @@ lemma cKer_pos : 0 < cKer := by
   unfold cKer; have := cSlice_nonneg; have := Real.pi_pos; positivity
 
  
-lemma tail_of_norm_le (hW : IsWhiteNoise P W) (f : WNSpace) {C : ℝ} (hC : 0 < C)
+lemma tail_of_norm_le (hW : IsWhiteNoise P W) (f : WNSpace) {C : ℝ} (_hC : 0 < C)
     (hf : ‖f‖ ^ 2 ≤ C) {y : ℝ} (hy : 0 < y) :
     P {ω | y ≤ |W f ω|} ≤ ENNReal.ofReal (2 * Real.exp (-y ^ 2 / (2 * C))) := by
   have := hW.isProbabilityMeasure

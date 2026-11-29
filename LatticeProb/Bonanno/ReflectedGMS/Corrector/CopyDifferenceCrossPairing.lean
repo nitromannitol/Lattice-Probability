@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.CopyDifferenceCrossPairing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.CopyDifferenceCrossPairing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridCrossOrthogonalityOwnership
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridCrossOrthogonalityPolarization
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRectangleOrthogonalityProducer
@@ -83,12 +83,12 @@ theorem gatedVariation_of_mem (m : ℕ) {p : CoupledSpace} (hg : p.1 ∈ goodSet
     gatedVariation m p v
       = MarkedStageFieldCovariance.stageField m (p.1, p.2.1) v - cellCentroid (decode p.1) v := by
   unfold gatedVariation
-  rw [if_pos hg]
+  rw [ite_eq_left hg]
 
 theorem gatedVariation_of_notMem (m : ℕ) {p : CoupledSpace} (hg : p.1 ∉ goodSet)
     (v : Vertex p.1.val) : gatedVariation m p v = 0 := by
   unfold gatedVariation
-  rw [if_neg hg]
+  rw [ite_eq_right hg]
 
 /-- On the good set the gated variation is the concrete `φ_m − b`. -/
 theorem gatedVariation_eq_phi_sub (m : ℕ) {p : CoupledSpace} (hg : p.1 ∈ goodSet) :
@@ -156,7 +156,7 @@ theorem gatedVariation_eq_zero_of_mem_skeleton (m : ℕ) (hm : m ≠ 0) (p : Cou
     show phi (decode p.1) p.2.1 m v - cellCentroid (decode p.1) v = 0
     by_cases hex : ∃ f, IsBlockInterpolation (decode p.1) p.2.1 m f
     · have hphi := phi_spec_of_exists (decode p.1) p.2.1 m hex
-      rw [IsBlockInterpolation, if_neg hm] at hphi
+      rw [IsBlockInterpolation, ite_eq_right hm] at hphi
       rw [hphi.1 v hv, sub_self]
     · rw [ApproximantCovarianceFromBlockTransport.phi_of_not_exists (decode p.1) p.2.1 m hex,
         sub_self]
@@ -191,9 +191,9 @@ theorem gatedVariation_eq_label (m : ℕ) (p : CoupledSpace) (v : Vertex p.1.val
     gatedVariation m p v = variationLabel m p v.val := by
   unfold gatedVariation variationLabel
   by_cases hg : p.1 ∈ goodSet
-  · rw [if_pos hg, if_pos hg, BlockInterpolantSelectionGate.slotCentroid_eq_cellCentroid]
+  · rw [ite_eq_left hg, ite_eq_left hg, BlockInterpolantSelectionGate.slotCentroid_eq_cellCentroid]
     rfl
-  · rw [if_neg hg, if_neg hg]
+  · rw [ite_eq_right hg, ite_eq_right hg]
 
 /-- The projection onto the environment and the passive grid. -/
 def passiveMarked (p : CoupledSpace) : Env × Grid := (p.1, p.2.2)

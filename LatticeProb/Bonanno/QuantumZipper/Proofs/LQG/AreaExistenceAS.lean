@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AreaExistenceAS at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.AreaExistenceAS at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistence
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AreaExistenceVague
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.VagueUniqueOn
@@ -51,7 +51,7 @@ theorem ae_tendsto_of_L1_rate {G : ℕ → Ω → ℝ} {k₀ : ℕ} {C q : ℝ} 
     rw [ENNReal.ofReal_tsum_of_nonneg (fun k => ?_) hsum]
     · exact ENNReal.tsum_le_tsum fun k => ENNReal.ofReal_le_ofReal (hFb k)
     · exact (integral_nonneg fun ω => abs_nonneg _).trans (hFb k)
-  have hae := ae_lt_top' (AEMeasurable.ennreal_tsum fun k => (hFi k).aemeasurable.ennreal_ofReal)
+  have hae := ae_lt_top' (AEMeasurable.tsum fun k => (hFi k).aemeasurable.ennreal_ofReal)
     hlin
   filter_upwards [hae] with ω hω
   have hs : Summable fun k => F k ω := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L45Det6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L45Det6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Det5
 
 /-!
@@ -48,7 +48,7 @@ lemma gm_exists_prefix {C : Set ℂ} (hfin : C.Finite) {p : ℂ → ℕ → Prop
   have hsep : ∀ x' ∈ C, x' ≠ x → ∃ n, ¬ (p x' n ↔ p x n) := by
     intro x' hx' hne
     by_contra hall
-    push_neg at hall
+    push Not at hall
     exact hne (hinj hx' hx (funext fun n => propext (hall n)))
   choose! N hN using hsep
   refine ⟨hfin.toFinset.sup (fun x' => N x' + 1), fun x' hx' hpre => ?_⟩
@@ -70,7 +70,7 @@ lemma gm_ereal_iSup_rat (r : ℝ) :
   · refine le_of_forall_lt fun c hc => ?_
     obtain ⟨a, hca, har⟩ := EReal.exists_rat_btwn_of_lt hc
     refine lt_of_lt_of_le hca (le_iSup_of_le a ?_)
-    rw [ite_cond_eq_true _ _ (eq_true (EReal.coe_lt_coe_iff.1 har))]
+    rw [ite_eq_left_of_eq_true _ _ (eq_true (EReal.coe_lt_coe_iff.1 har))]
 
 open Classical in
 /-- the prefix predicate read off a code `Z` -/

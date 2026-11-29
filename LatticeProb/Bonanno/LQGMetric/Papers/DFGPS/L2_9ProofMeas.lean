@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_9ProofMeas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_9ProofMeas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_9ProofTight
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.Topology.UniformSpace.CompactConvergence
@@ -37,7 +37,7 @@ theorem continuous_unionMetricMap {ξ c : ℝ} (hc : 0 ≤ c) (𝒮 : Finset (Se
     Continuous (unionMetricMap ξ c (⋃ S ∈ 𝒮, S)) := by
   set K := ⋃ S ∈ 𝒮, S
   have hKc : IsCompact K := isCompact_biUnion_closedSq 𝒮 h𝒮
-  haveI : CompactSpace K := isCompact_iff_compactSpace.1 hKc
+  have : CompactSpace K := isCompact_iff_compactSpace.1 hKc
   have hval : ∀ (ψ : C(ℂ, ℝ)) (p : K × K),
       unionMetricMap ξ c K ψ p = c * (lfppDOn ξ ψ K p.1 p.2).toReal := fun ψ p =>
     toCMap_apply_of_continuous (continuous_lfppDOn_union_toReal ψ.continuous 𝒮 h𝒮 hK c) p
@@ -107,13 +107,13 @@ theorem aemeasurable_lfppSqC_union {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     if Continuous (heatMollify ε (h ω)) then heatMollify ε (h ω) z else 0
   have hYc : ∀ ω, Continuous fun z => Y z ω := fun ω => by
     by_cases hω : Continuous (heatMollify ε (h ω))
-    · simpa only [Y, if_pos hω] using hω
-    · simp only [Y, if_neg hω]; exact continuous_const
+    · simpa only [Y, ite_eq_left hω] using hω
+    · simp only [Y, ite_eq_right hω]; exact continuous_const
   set G : Ω → C(ℂ, ℝ) := fun ω => ⟨fun z => Y z ω, hYc ω⟩
   have hYm : ∀ z, AEMeasurable (Y z) P := fun z =>
     ((measurable_heatMollify_left ε z).comp hm).aemeasurable.congr (by
       filter_upwards [hc] with ω hω
-      simp only [Function.comp, Y, if_pos hω])
+      simp only [Function.comp, Y, ite_eq_left hω])
   have hG : AEMeasurable G P := by
     have key : @Measurable (NullMeasurableSpace Ω P) C(ℂ, ℝ) _ _ G := by
       refine (ContinuousMap.measurable_iff_eval (Z := NullMeasurableSpace Ω P)).2 fun z => ?_
@@ -125,7 +125,7 @@ theorem aemeasurable_lfppSqC_union {Ω : Type*} [MeasurableSpace Ω] {P : Measur
     (inv_nonneg.2 (aEpsDF_nonneg_sq ξ ε)) 𝒮 h𝒮 hK).measurable
   refine (hΦ.comp_aemeasurable hG).congr ?_
   filter_upwards [hc] with ω hω
-  have e : (⇑(G ω) : ℂ → ℝ) = heatMollify ε (h ω) := funext fun z => if_pos hω
+  have e : (⇑(G ω) : ℂ → ℝ) = heatMollify ε (h ω) := funext fun z => ite_eq_left hω
   show unionMetricMap ξ _ _ (G ω) = lfppSqC ξ ε (h ω) _
   unfold unionMetricMap lfppSqC
   rw [e]

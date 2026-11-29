@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.TraceMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.RS.TraceMain at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TraceInterp
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TraceGrid
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.BMModulus
@@ -46,6 +46,7 @@ theorem rsTheta0_mem {κ : ℝ} (hκ : 0 < κ) (hκ8 : κ < 8) :
   have h2 : 0 < (κ + 8) ^ 2 := by positivity
   refine ⟨div_pos h1 h2, (div_lt_one h2).2 (by nlinarith)⟩
 
+omit [MeasurableSpace Ω] in
 /-- The Hölder bound of `B` transported to the driver `W = √κ B`. -/
 theorem drive_holder_of {κ : ℝ} {ω : Ω} {N : ℕ} {a C : ℝ}
     (h : ∀ t : ℝ≥0, t ≤ (N : ℝ≥0) → ∀ s : ℝ≥0, 0 < s → s ≤ 1 / 2 →

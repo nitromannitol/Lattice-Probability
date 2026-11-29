@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcC at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcB
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317A
 
@@ -71,7 +71,7 @@ theorem conc_of_lip : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpac
     hC P X hX h0 σ hσ hvar Y m hm1 hm2 𝒜 F hYF ε hε ℓ τ hlip η n t hnet hε4 hℓ
   have hmean := abs_integral_sub_median_le hY hV hm1 hm2 hM hτ hdev
   refine (measureReal_mono (fun ω hω => ?_) (measure_ne_top P _)).trans hdev
-  simp only [mem_setOf_eq] at hω ⊢
+  simp only [Set.mem_ofPred_eq] at hω ⊢
   have := abs_sub_le (Y ω) m (∫ ω', Y ω' ∂P)
   rw [abs_sub_comm m] at this
   linarith

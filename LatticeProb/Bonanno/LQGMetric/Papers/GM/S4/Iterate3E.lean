@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate3E at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate3E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3F
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
 import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
@@ -34,7 +34,7 @@ namespace LQGMetric.GM
 theorem gm_fieldSigma_circleAvg_le {Ω : Type} (h : Ω → DistC) {A W : TopologicalSpace.Opens ℂ}
     {ρ : ℝ} {z : ℂ} (hAW : A ≤ W) (hsph : sphere z |ρ| ⊆ W) :
     fieldSigma (fun ω => addConst (h ω) (-circleAvg (h ω) ρ z)) A ≤ fieldSigma h W := by
-  letI : MeasurableSpace Ω := fieldSigma h W
+  let : MeasurableSpace Ω := fieldSigma h W
   obtain ⟨δ, hδ, hδW⟩ := (isCompact_sphere z |ρ|).exists_thickening_subset_open W.isOpen hsph
   have hc : Measurable fun ω => circleAvg (h ω) ρ z :=
     (measurable_circleAvg_fieldSigma h ρ z hδ).mono

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2Connect at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2Connect at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SignKernel
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2EdgeGraph
@@ -45,6 +45,7 @@ def sigHat (σ : W → Bool) : Option W → Bool
 def disBound (u : ℝ) (a : EuclideanSpace ℝ W) (e : E) : ℝ :=
   Real.exp (-2 * Γ.cond e * ahat u a (Γ.tail e) * ahat u a (Γ.head e))
 
+omit [Fintype W] in
 theorem soupVisitCount_ne_zero_iff (s : Soup (Excursion W)) (x : W) :
     soupVisitCount s x ≠ 0 ↔ ∃ i j, (s.2 i).2 j = x := by
   unfold soupVisitCount Excursion.visitCount
@@ -52,6 +53,7 @@ theorem soupVisitCount_ne_zero_iff (s : Soup (Excursion W)) (x : W) :
   simp only [Finset.mem_univ, true_implies, Finset.card_eq_zero, Finset.filter_eq_empty_iff,
     not_forall, not_not]
 
+omit [Fintype W] in
 theorem edgeCond_pos_exists (i j : W) (h : 0 < Γ.edgeCond i j) :
     ∃ e, (Γ.tail e = some i ∧ Γ.head e = some j) ∨ (Γ.tail e = some j ∧ Γ.head e = some i) := by
   by_contra hcon
@@ -74,6 +76,7 @@ theorem edgeCond_pos_exists (i j : W) (h : 0 < Γ.edgeCond i j) :
     rw [hA, hB]; ring
   linarith
 
+omit [Fintype W] in
 theorem bdryCond_pos_exists (i : W) (h : 0 < Γ.bdryCond i) :
     ∃ e, (Γ.tail e = some i ∧ Γ.head e = none) ∨ (Γ.tail e = none ∧ Γ.head e = some i) := by
   by_contra hcon
@@ -188,6 +191,7 @@ def circEvent (Pc : Set (Finset W)) : Set (EuclideanSpace ℝ W) :=
 def SoupCirc (Pc : Set (Finset W)) (s : Soup (Excursion W)) : Prop :=
   ∃ c ∈ Pc, ∀ x ∈ c, soupVisitCount s x ≠ 0
 
+omit [Fintype W] in
 theorem edgeCond_ge_cond {e : E} {p q : W} (ht : Γ.tail e = some p) (hh : Γ.head e = some q) :
     Γ.cond e ≤ Γ.edgeCond p q := by
   unfold edgeCond
@@ -201,6 +205,7 @@ theorem edgeCond_ge_cond {e : E} {p q : W} (ht : Γ.tail e = some p) (hh : Γ.he
   have := mul_nonneg (ind_nonneg (Γ.tail e) q) (ind_nonneg (Γ.head e) p)
   nlinarith [Γ.cond_pos e]
 
+omit [Fintype W] in
 theorem bdryCond_ge_cond_tail {e : E} {p : W} (ht : Γ.tail e = some p) (hh : Γ.head e = none) :
     Γ.cond e ≤ Γ.bdryCond p := by
   unfold bdryCond
@@ -212,6 +217,7 @@ theorem bdryCond_ge_cond_tail {e : E} {p : W} (ht : Γ.tail e = some p) (hh : Γ
   refine le_trans ?_ (Finset.single_le_sum hnn (Finset.mem_univ e))
   simp [ind, ht, hh]
 
+omit [Fintype W] in
 theorem bdryCond_ge_cond_head {e : E} {p : W} (ht : Γ.tail e = none) (hh : Γ.head e = some p) :
     Γ.cond e ≤ Γ.bdryCond p := by
   unfold bdryCond
@@ -223,6 +229,7 @@ theorem bdryCond_ge_cond_head {e : E} {p : W} (ht : Γ.tail e = none) (hh : Γ.h
   refine le_trans ?_ (Finset.single_le_sum hnn (Finset.mem_univ e))
   simp [ind, ht, hh]
 
+omit [Fintype W] [DecidableEq W] [Fintype E] in
 theorem disBound_nonneg (u : ℝ) (a : EuclideanSpace ℝ W) (e : E) : 0 ≤ Γ.disBound u a e :=
   (Real.exp_pos _).le
 

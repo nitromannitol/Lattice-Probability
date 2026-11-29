@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.RealSquareCrossTails at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.RealSquareCrossTails at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianCompare
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6TailsAB5
 
@@ -29,7 +29,7 @@ theorem dg20_real_square_cross_tails_of_perc
         P {ω | lenObs ξ (phiVer W P δ 1) (rectAB 1 1) ω ≤
           Real.exp (-s) * lambdaDelta ξ W P δ} ≤
           ENNReal.ofReal (C * Real.exp (-c * s ^ 2))) := by
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hLambda : ∃ p₀ : ℝ, 0 < p₀ ∧
       ∀ p : ℝ, 0 < p → p ≤ p₀ →
         ∃ B : ℝ, ∀ n,

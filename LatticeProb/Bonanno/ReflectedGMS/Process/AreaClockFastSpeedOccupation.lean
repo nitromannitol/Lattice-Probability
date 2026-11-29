@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockFastSpeedOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClockFastSpeedOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.AreaClockLevelZeroFiniteness
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockLocalFiniteness
 import Mathlib.Data.Finsupp.Encodable
@@ -148,7 +148,7 @@ theorem ae_holdingTimesSummable_of_rateFunction_le (D : G.Exhaustion)
   have hfin : {x : V | w x < D.rateFunction hG x}.Finite := by
     have he : {x : V | w x < D.rateFunction hG x} = (∅ : Set V) := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_lt]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
       exact hdom x
     rw [he]
     exact Set.finite_empty
@@ -189,12 +189,12 @@ theorem window_of_mem (Gs : ℕ → Set V) (Y : ℕ → ℕ → V) (w : V → �
     window Gs Y w Eh η a =
       Set.Ico (tau Gs Y w Eh a).toReal (tau Gs Y w Eh (succ Gs Y a)).toReal := by
   unfold window
-  exact if_pos ha
+  exact ite_eq_left ha
 
 theorem window_of_notMem (Gs : ℕ → Set V) (Y : ℕ → ℕ → V) (w : V → ℝ) (Eh : (ℕ →₀ ℕ) → ℝ)
     {η a : ℕ →₀ ℕ} (ha : a ∉ below Gs Y η) : window Gs Y w Eh η a = ∅ := by
   unfold window
-  exact if_neg ha
+  exact ite_eq_right ha
 
 theorem measurableSet_window (Gs : ℕ → Set V) (Y : ℕ → ℕ → V) (w : V → ℝ)
     (Eh : (ℕ →₀ ℕ) → ℝ) (η a : ℕ →₀ ℕ) : MeasurableSet (window Gs Y w Eh η a) := by
@@ -430,7 +430,7 @@ def EnvironmentAreaClockGeometry (e : Env) : Prop :=
 /-- **The environment-level residual, discharged from the geometric inputs.** -/
 theorem environmentAreaClockAdmissible_of_geometry (e : Env)
     (h : EnvironmentAreaClockGeometry e) : EnvironmentAreaClockAdmissible e := by
-  letI := nontrivial_vertex e
+  let := nontrivial_vertex e
   obtain ⟨zrep, hzrep, hD, hvan⟩ := h
   obtain ⟨D⟩ := Existence.exists_exhaustion (decode_connected e)
   exact ⟨D, areaClockReachesLevelZeroIndices_of_vanishingFarEnergy e D (decode_connected e)

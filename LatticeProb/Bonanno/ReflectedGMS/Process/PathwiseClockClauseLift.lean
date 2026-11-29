@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.PathwiseClockClauseLift at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.PathwiseClockClauseLift at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssemblyNoReturn
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.ExponentialAreaEndLift
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy
@@ -153,7 +153,7 @@ theorem timeChangeHomeo_apply {X Y : ℝ≥0 → Option V}
     X t = Y (timeChangeHomeo X Y t) := by
   have hd : timeChangeHomeo X Y = h.choose := by
     rw [timeChangeHomeo]
-    exact dif_pos h
+    exact dite_eq_left h
   rw [hd]
   exact h.choose_spec.2.2 t
 
@@ -303,7 +303,7 @@ theorem ae_hlift_of_atomic_inputs (ν : Measure Env) [IsProbabilityMeasure ν]
       hMax lexMinField isCellRepresentative_lexMinField n,
     hfast n, hexact n, hhold n, hreg n] with e h135 hf hx hh hr
   intro hn hnt D hG hdat
-  letI := hnt
+  let := hnt
   obtain ⟨Xexp, hXexp⟩ := h135 hn hnt D hG hdat
   obtain ⟨M, hM⟩ := hr hn hnt D hG hdat Xexp hXexp
   exact ⟨Xexp, exactLift (decode e) D Xexp, M,

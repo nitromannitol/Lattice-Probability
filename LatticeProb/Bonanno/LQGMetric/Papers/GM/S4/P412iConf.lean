@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412iConf at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412iConf at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iStopK
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Pos1
 
@@ -46,7 +46,7 @@ theorem p412i_confCount_aeEventIn (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 : γ 
         (tauD (D (h ω)) 𝕫 R * c)).encard} := by
   have hΦ : GMAnalyticOn {p : ContMetric × ℂ | p.1 ∈ lenSet}
       {p : ContMetric × ℂ | (fun (_ : ContMetric) (_ : ℂ) => True) p.1 p.2} :=
-    gmAn_of_measurableSet (by simp only [setOf_true]; exact MeasurableSet.univ)
+    gmAn_of_measurableSet (by simp only [Set.ofPred_true]; exact MeasurableSet.univ)
   have hAn := gmP_leEncardAn (V := fun _ => univ) (Φ := fun _ _ => True) (fun _ => isOpen_univ) hΦ 𝕫 R c₁ c ∅ m
   simp only [p412i_posS_eq] at hAn
   exact gm_aeEventIn_sigA_of_sat h38 hγ hγ2 hD hh 𝕫 hR hc (gm_uMeas_of_an hAn)
@@ -82,8 +82,8 @@ theorem p412i_confGt_aeSigma [P.IsComplete] (h38 : DFGPSLem3_8) (hγ : 0 < γ) (
       {ω | ((L + 1 : ℕ) : ℕ∞) ≤ (confPts (D (h ω)) 𝕫 (tauD (D (h ω)) 𝕫 (ℓ * 𝕣) *
         (1 + k * ε ^ β)) (tauD (D (h ω)) 𝕫 (ℓ * 𝕣) * (1 + k * ε ^ β + ε ^ (2 * β)))).encard} := by
     ext ω
-    simp only [mem_setOf_eq, gm_s4S_eq, gm_s4T_eq, Nat.cast_add, Nat.cast_one]
-    exact (ENat.add_one_le_iff (ENat.coe_ne_top L)).symm
+    simp only [Set.mem_ofPred_eq, gm_s4S_eq, gm_s4T_eq, Nat.cast_add, Nat.cast_one]
+    exact (ENat.add_one_le_iff (ENat.natCast_ne_top L)).symm
   have hsig : gmSigA D h 𝕫 (s4T D h 𝕫 ℓ 𝕣 ε β k) =
       localSigma h (fun ω => filledBall (D (h ω)) 𝕫
         (tauD (D (h ω)) 𝕫 (ℓ * 𝕣) * (1 + k * ε ^ β + ε ^ (2 * β)))) := by

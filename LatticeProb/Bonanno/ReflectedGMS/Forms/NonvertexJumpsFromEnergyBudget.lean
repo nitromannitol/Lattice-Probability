@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.NonvertexJumpsFromEnergyBudget at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.NonvertexJumpsFromEnergyBudget at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCadlag
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionChainJumps
@@ -122,7 +122,7 @@ theorem ae_noJumpsAtNonvertexTimes_of_cutoffs (z Φ : V → Plane)
     obtain ⟨x, hx⟩ := hd r hr
     rw [hvert r x hx, hQvert i r x hx (hbound r hrb.le x hx)]
   -- the left limit, coordinate by coordinate
-  haveI : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, ht⟩
+  have : (𝓝[<] t).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, ht⟩
   have hcoord : ∀ i : Fin 2, Tendsto (fun s => Z s i) (𝓝[<] t) (𝓝 (Z t i)) := by
     intro i
     have hQlim : Tendsto (Q i) (𝓝[<] t) (𝓝 (Q i t)) := by

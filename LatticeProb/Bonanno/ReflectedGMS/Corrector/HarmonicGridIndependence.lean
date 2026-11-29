@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.HarmonicGridIndependence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.HarmonicGridIndependence at commit fdb5cad; only the module paths of local imports are changed, unused hypotheses are renamed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.BracketSpecificEnergy
 
 /-!
@@ -92,11 +92,13 @@ noncomputable def rootedSpecificPairingDensity (F : IndexedCells V) (Φ Ψ : V �
     (z : Plane) : ℝ :=
   (rootAt F z).elim 0 (specificPairingDensity F Φ Ψ)
 
+omit [Countable V] in
 theorem rootedSpecificPairingDensity_of_eq_none (F : IndexedCells V) (Φ Ψ : V → Plane)
     {z : Plane} (h : rootAt F z = none) :
     rootedSpecificPairingDensity F Φ Ψ z = 0 := by
   simp [rootedSpecificPairingDensity, h]
 
+omit [Countable V] in
 theorem rootedSpecificPairingDensity_of_eq_some (F : IndexedCells V) (Φ Ψ : V → Plane)
     {z : Plane} {v : V} (h : rootAt F z = some v) :
     rootedSpecificPairingDensity F Φ Ψ z = specificPairingDensity F Φ Ψ v := by
@@ -121,6 +123,7 @@ theorem summable_pairingTerm (F : IndexedCells V) (hF : Geometry F) (Φ Ψ : V �
 
 /-! ### Bilinearity and symmetry -/
 
+omit [Countable V] in
 theorem pairingSum_comm (F : IndexedCells V) (Φ Ψ : V → Plane) (v : V) :
     pairingSum F Φ Ψ v = pairingSum F Ψ Φ v := by
   simp only [pairingSum]
@@ -201,16 +204,19 @@ theorem rootedSpecificPairingDensity_sub_self (F : IndexedCells V) (hF : Geometr
 
 /-! ### Nonnegativity and the identification with the project's `ρ_Φ` -/
 
+omit [Countable V] in
 theorem pairingSum_self_nonneg (F : IndexedCells V) (Φ : V → Plane) (v : V) :
     0 ≤ pairingSum F Φ Φ v :=
   tsum_nonneg fun w =>
-    Finset.sum_nonneg fun i _ => mul_nonneg (F.graph.c_nonneg v w) (mul_self_nonneg _)
+    Finset.sum_nonneg fun _ _ => mul_nonneg (F.graph.c_nonneg v w) (mul_self_nonneg _)
 
+omit [Countable V] in
 theorem specificPairingDensity_self_nonneg (F : IndexedCells V) (Φ : V → Plane) (v : V) :
     0 ≤ specificPairingDensity F Φ Φ v := by
   have harea : (0 : ℝ) ≤ cellArea F v := ENNReal.toReal_nonneg
   exact div_nonneg (pairingSum_self_nonneg F Φ v) (by linarith)
 
+omit [Countable V] in
 theorem rootedSpecificPairingDensity_self_nonneg (F : IndexedCells V) (Φ : V → Plane)
     (z : Plane) : 0 ≤ rootedSpecificPairingDensity F Φ Φ z := by
   rcases hroot : rootAt F z with _ | v
@@ -305,6 +311,7 @@ theorem eq_of_specificPairingDensity_self_eq_zero (F : IndexedCells V) (hF : Geo
 
 /-! ### Anchoring along the connected graph -/
 
+omit [Countable V] in
 /-- A vertex function that is constant across every edge is constant along every
 walk. -/
 theorem eq_of_walk {α : Type*} {G : SimpleGraph V} {θ : V → α}

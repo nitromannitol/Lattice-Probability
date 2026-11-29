@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SpecificEnergyLocalControl at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.SpecificEnergyLocalControl at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.BracketSpecificEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.LocalPatchLineBounds
@@ -89,6 +89,7 @@ theorem normSq_eq_sum_coord (x : Plane) : ‖x‖ ^ 2 = ∑ i : Fin 2, x i ^ 2 :
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
   exact Finset.sum_congr rfl fun i _ => by rw [Real.norm_eq_abs, sq_abs]
 
+omit [Countable V] in
 /-- The ordered-pair vector energy contribution `c(e)|θ(e)|²` of
 `ActiveBlockEdges.vectorGradSq`, written with the manuscript's squared vector increment
 instead of the two coordinate increments. -/
@@ -258,6 +259,7 @@ theorem vectorEnergy_restrict_le_setLIntegral (F : IndexedCells V) (hF : Geometr
 
 /-! ### Every cell of `ℍ(B̄_R)` lies in `B̄_{R+D_R}` -/
 
+omit [Countable V] in
 /-- **`Every cell in ℍ(B̄_R) is contained in B̄_{R+D_R}`.**  A cell meeting the closed
 disk of radius `R` and of diameter at most `D_R` is contained in the closed disk of radius
 `R + D_R`. -/

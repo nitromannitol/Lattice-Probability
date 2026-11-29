@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdentVer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdentVer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.QuantumZipper.Common.Basic
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CircleContinuity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
@@ -104,7 +105,7 @@ theorem ae_tendsto_of_summable {A : ℕ → Ω → ℝ} {B : Ω → ℝ} (hA : �
     (continuous_abs.measurable.comp_aemeasurable ((hA j).sub hB)).ennreal_ofReal
   have hfin : ∫⁻ ω, ∑' j, ENNReal.ofReal |A j ω - B ω| ∂P ≠ ∞ := by
     rwa [lintegral_tsum hm]
-  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum hm) hfin] with ω hω
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum hm) hfin] with ω hω
   have h0 := ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
   have h1 : Tendsto (fun j => |A j ω - B ω|) atTop (𝓝 0) := by
     have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h0

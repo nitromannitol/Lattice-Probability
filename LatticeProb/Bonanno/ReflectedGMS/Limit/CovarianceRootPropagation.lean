@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CovarianceRootPropagation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.CovarianceRootPropagation at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 
@@ -187,17 +187,17 @@ noncomputable def cellPatchTransport (r : ℝ) (K : CompactCell) (w z : Plane) :
 theorem cellPatchTransport_of_mem (r : ℝ) (K : CompactCell) {w z : Plane}
     (hw : w ∈ scaledCellNeighborhood r K) (hz : z ∈ interior (K : Set Plane)) :
     cellPatchTransport r K w z = (volume (K : Set Plane))⁻¹ := by
-  simp [cellPatchTransport, Set.indicator_apply, hw, hz]
+  simp [cellPatchTransport, hw, hz]
 
 theorem cellPatchTransport_of_notMem_neighborhood (r : ℝ) (K : CompactCell) {w : Plane}
     (z : Plane) (hw : w ∉ scaledCellNeighborhood r K) :
     cellPatchTransport r K w z = 0 := by
-  simp [cellPatchTransport, Set.indicator_apply, hw]
+  simp [cellPatchTransport, hw]
 
 theorem cellPatchTransport_of_notMem_interior (r : ℝ) (K : CompactCell) (w : Plane)
     {z : Plane} (hz : z ∉ interior (K : Set Plane)) :
     cellPatchTransport r K w z = 0 := by
-  simp [cellPatchTransport, Set.indicator_apply, hz]
+  simp [cellPatchTransport, hz]
 
 theorem measurable_cellPatchTransport_target (r : ℝ) (K : CompactCell) (w : Plane) :
     Measurable fun z : Plane => cellPatchTransport r K w z := by
@@ -337,7 +337,7 @@ noncomputable def markedPatchTransport (B : CovariantCellProperty) (r : ℝ)
 
 theorem measurable_markedPatchTransport (B : CovariantCellProperty) (r : ℝ) :
     Measurable (markedPatchTransport B r) := by
-  refine Measurable.ennreal_tsum fun n => ?_
+  refine Measurable.tsum fun n => ?_
   have h1 : Measurable fun p : Env × Plane × Plane => markIndicator B n p.1 :=
     (measurable_markIndicator B n).comp measurable_fst
   have hmap : Measurable fun p : Env × Plane × Plane => (p.1.val.1 n, p.2) :=
@@ -359,7 +359,7 @@ theorem markedPatchTransport_eq_tsum_vertex (B : CovariantCellProperty) (r : ℝ
         refine absurd (show (fun n : ℕ =>
           markIndicator B n e * slotPatchTransport r (e.val.1 n) w z) n = 0 from ?_) hn
         simp [slotPatchTransport, hcase]
-    | some K => simp [mem_ofPred_eq, hcase]
+    | some K => simp [hcase]
   have hterm : ∀ v : Vertex e.val,
       markIndicator B v.val e * slotPatchTransport r (e.val.1 v.val) w z
         = markIndicator B v.val e * cellPatchTransport r ((decode e).cell v) w z := by
@@ -413,7 +413,7 @@ theorem lintegral_cellPatchTransport_target (r : ℝ) (K : CompactCell) (w : Pla
             (volume (K : Set Plane))⁻¹) z := by
     intro z
     by_cases hzI : z ∈ interior (K : Set Plane) <;>
-      simp [cellPatchTransport, Set.indicator_apply, hzI, div_eq_mul_inv]
+      simp [cellPatchTransport, hzI, div_eq_mul_inv]
   simp_rw [hz]
   rw [lintegral_indicator_const hI, div_eq_mul_inv]
   ring
@@ -429,7 +429,7 @@ theorem lintegral_cellPatchTransport_source (r : ℝ) (K : CompactCell) (z : Pla
             (volume (K : Set Plane))⁻¹) w := by
     intro w
     by_cases hwN : w ∈ scaledCellNeighborhood r K <;>
-      simp [cellPatchTransport, Set.indicator_apply, hwN, div_eq_mul_inv]
+      simp [cellPatchTransport, hwN, div_eq_mul_inv]
   simp_rw [hw]
   rw [lintegral_indicator_const hN, div_eq_mul_inv]
   ring
@@ -593,10 +593,10 @@ theorem isSome_of_conductance_pos (e : Env) {n m : ℕ} (h : 0 < e.val.2 n m) :
   constructor
   · cases hn : e.val.1 n with
     | none => exact absurd (habs (Or.inl hn)) h.ne'
-    | some K => simp [hn]
+    | some K => simp
   · cases hm : e.val.1 m with
     | none => exact absurd (habs (Or.inr hm)) h.ne'
-    | some K => simp [hm]
+    | some K => simp
 
 /-- The directional gradient of `Φ` read at code labels.  On active labels this
 is definitionally `DirectionalNondegeneracy.directionalGradient` of `Φ.at e`. -/
@@ -611,7 +611,6 @@ theorem measurable_labelDirectionalGradient (Φ : CellField) (ξ : Fin 2 → ℝ
     refine continuous_finsetSum _ fun i _ => continuous_const.mul ?_
     first
       | exact PiLp.continuous_apply _ _ i
-      | fun_prop
   have h1 : Measurable fun e : Env => dirPairing ξ (Φ.value e m) :=
     hcont.measurable.comp (Φ.measurable_label m)
   have h2 : Measurable fun e : Env => dirPairing ξ (Φ.value e n) :=

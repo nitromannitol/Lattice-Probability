@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5Mono at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L5Mono at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7CountPsi
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L1Geom
 
@@ -54,7 +54,7 @@ lemma cellAnc_spec {b : DyBox} (hb : m b < δ ^ 2) :
     ∃ i, i ≤ b.n ∧ cellAnc m δ b = b.anc i ∧ IsCell m δ (cellAnc m δ b) := by
   have h := exists_isCell_anc (m := m) (δ := δ) hb
   unfold cellAnc
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact ⟨h.choose, h.choose_spec.1, rfl, h.choose_spec.2⟩
 
 lemma mem_anc {b : DyBox} {u : ℂ} (hu : b.Mem u) {i : ℕ} (hi : i ≤ b.n) : (b.anc i).Mem u := by

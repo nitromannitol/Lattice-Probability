@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.LocalAreaGood at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4c.LocalAreaGood at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.LocalAreaSelectionCorrect
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4c.BundleAreaFinite
 
@@ -19,7 +19,7 @@ private theorem integrable_of_measure_tsupport_lt_top
     {μ : Measure ℂ} {f : ℂ → ℝ} (hf : Continuous f)
     (hfc : HasCompactSupport f) (hμ : μ (tsupport f) < ⊤) :
     Integrable f μ := by
-  letI : IsFiniteMeasure (μ.restrict (tsupport f)) := by
+  let : IsFiniteMeasure (μ.restrict (tsupport f)) := by
     rw [isFiniteMeasure_iff]
     simpa using hμ
   have hint : Integrable f (μ.restrict (tsupport f)) :=

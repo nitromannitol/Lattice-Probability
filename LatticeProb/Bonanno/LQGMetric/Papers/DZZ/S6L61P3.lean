@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61P3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S6L61P3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61P2
 
 /-!
@@ -53,13 +53,13 @@ theorem dzzL61PtBdry_dzzMuIn {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW :
     (h54 : DZZLem54Exp P (dzzMuIn γ W) χ) {u : ℂ} (hu : u ∈ dzzVbar) :
     DZZL61PtBdry P (dzzMuIn γ W) α χ u := by
   intro v hv ε hε
-  haveI := hW.isProbabilityMeasure
+  have := hW.isProbabilityMeasure
   by_cases hχ : χ ≤ ε
   · filter_upwards [Ioo_mem_nhdsGT one_pos] with δ hδ
     have hL : 0 < Real.log δ⁻¹ := Real.log_pos ((one_lt_inv₀ hδ.1).mpr hδ.2)
     exact (mul_nonpos_of_nonpos_of_nonneg (by linarith) hL.le).trans
       (integral_nonneg fun ω => logMinLGD_nonneg _ _ _ _)
-  push_neg at hχ
+  push Not at hχ
   have hr : 0 < 1 - α := by linarith
   obtain ⟨C, a₁, b₁, hC, ha₁, hb₁, hkey⟩ := ptBdry_key hW hγ hγ2 hα0 hα1 hu
   set Bm := a₁ + b₁ + 1 with hBm

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrableExit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CoordinateLocallySquareIntegrableExit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.LocalHarmonicClockOrthogonality
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionCadlag
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionChainJumps
@@ -58,7 +58,7 @@ is bounded at `θ`. -/
 theorem norm_le_of_dyadic_right {f : ℝ≥0 → Plane} {θ δ : ℝ≥0} (hδ : 0 < δ)
     (hf : ContinuousWithinAt f (Ioi θ) θ) {K : ℝ}
     (hK : ∀ r ∈ globalDyadicSupport, θ < r → r < θ + δ → ‖f r‖ ≤ K) : ‖f θ‖ ≤ K := by
-  haveI := globalDyadicSupport_nhdsWithin_Ioi_neBot θ
+  have := globalDyadicSupport_nhdsWithin_Ioi_neBot θ
   have hle : 𝓝[globalDyadicSupport ∩ Ioi θ] θ ≤ 𝓝[Ioi θ] θ :=
     nhdsWithin_mono θ inter_subset_right
   have hlim : Tendsto (fun r => ‖f r‖) (𝓝[globalDyadicSupport ∩ Ioi θ] θ) (𝓝 ‖f θ‖) :=
@@ -139,7 +139,7 @@ theorem exists_right_window (θ : ℝ≥0) (hθ : (θ : WithTop ℝ≥0) ≤ σ)
     | none =>
       obtain ⟨δ', hδ', hball⟩ := Metric.continuousAt_iff.1 (hMn θ hXθ) 1 one_pos
       -- a dyadic vertex time just before `θ`
-      haveI := globalDyadicSupport_nhdsWithin_Iio_neBot hθpos
+      have := globalDyadicSupport_nhdsWithin_Iio_neBot hθpos
       have hevb : ∀ᶠ r in 𝓝[globalDyadicSupport ∩ Iio θ] θ, r ∈ Metric.ball θ δ' :=
         mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds θ hδ')
       have hevs : ∀ᶠ r in 𝓝[globalDyadicSupport ∩ Iio θ] θ,

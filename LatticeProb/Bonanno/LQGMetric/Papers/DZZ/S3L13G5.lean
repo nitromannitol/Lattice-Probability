@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L13G5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G4
 
 /-!
@@ -69,7 +69,7 @@ lemma cover_of_seg {C : DyBox} {p x q z : ℂ} {ε w : ℝ} (hε : 0 < ε) (hw :
   rw [abs_lt] at hz1 hz2; rw [abs_le] at r3 i3 hpx1 hpx2
   by_cases hη : ε * C.side / 10 + w < b * C.side / 2
   · left; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
-  · right; push_neg at hη
+  · right; push Not at hη
     constructor <;> rw [abs_lt] <;> constructor <;> linarith
 
 lemma rtg_level {Q : DyBox → Prop} {N : ℕ} {s t : DyBox} (hs : s.n = N)

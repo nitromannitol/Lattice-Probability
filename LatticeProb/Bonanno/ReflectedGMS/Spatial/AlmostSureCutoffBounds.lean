@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.AlmostSureCutoffBounds at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.AlmostSureCutoffBounds at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.LogCutoffSpatialBoundedness
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 
@@ -183,6 +183,7 @@ theorem ofReal_diamSq_mul_pi_le_volume_mul_finiteEnergyDensity
   rw [hpi]
   exact mul_le_mul' le_rfl le_self_add
 
+omit [Countable V] in
 /-- The local mass as an indicator series over the whole vertex type. -/
 theorem localMassENN_eq_tsum_indicator (F : IndexedCells V) (A : Set V) :
     LogCutoff.localMassENN F A
@@ -223,6 +224,7 @@ theorem localMassENN_le_setLIntegral_rootedFiniteEnergyDensity
 
 /-! ### The two random-radius hypotheses -/
 
+omit [Countable V] in
 /-- A cell meeting `B̄_R` whose diameter is at most `DR` is contained in `B̄_{R+DR}`. -/
 theorem cell_subset_closedBall_of_hits_of_diam_le (F : IndexedCells V) {R DR : ℝ} {v : V}
     (hv : Hits F (Metric.closedBall (0 : Plane) R) v)
@@ -274,6 +276,7 @@ theorem localMassENN_hittingBall_le_of_ballBound
     rw [ENNReal.ofReal_toReal hMtop]
   exact le_trans h1 (le_trans h2 h3)
 
+omit [Countable V] in
 /-- **`hD` from the checked large-cell decay.**  The manuscript's local diameter hypothesis
 is the `ε = 1/100` instance of `Spatial.maxDiamHittingBall_sublinear`: the starting radius is
 random and finite, and every radius above it is preserved. -/

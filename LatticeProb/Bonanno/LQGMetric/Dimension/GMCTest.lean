@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCTest at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCTest at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCCircle
 
 /-!
@@ -58,7 +58,7 @@ lemma cut1_mono (t : ℝ) : Monotone fun n : ℕ => cut1 n t := by
     rw [max_eq_left h1, min_eq_right zero_le_one]
     exact le_min zero_le_one (le_max_left _ _)
 
-lemma sqCut_mono (z : ℂ) : Monotone fun n : ℕ => sqCut n z := fun m n hmn =>
+lemma sqCut_mono (z : ℂ) : Monotone fun n : ℕ => sqCut n z := fun _m _n hmn =>
   mul_le_mul (cut1_mono _ hmn) (cut1_mono _ hmn) (cut1_nonneg _ _) (cut1_nonneg _ _)
 
 lemma cut1_pos_imp {n : ℕ} {t : ℝ} (h : cut1 n t ≠ 0) :

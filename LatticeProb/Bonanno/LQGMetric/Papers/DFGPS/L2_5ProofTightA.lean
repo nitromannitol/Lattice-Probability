@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_5ProofTightA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_5ProofTightA at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_5ProofLocTight
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_5
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofF
@@ -95,8 +95,8 @@ theorem lem2_5_tight (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {�
   set s : ℝ := 2 * ((n : ℝ) + 1)
   have hs : 0 < s := by positivity
   set S := closedSq a s
-  haveI : CompactSpace S := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
-  haveI : ConnectedSpace S := isConnected_iff_connectedSpace.1
+  have : CompactSpace S := isCompact_iff_compactSpace.1 (isCompact_closedSq a hs.le)
+  have : ConnectedSpace S := isConnected_iff_connectedSpace.1
     ((convex_closedSq a s).isConnected ⟨a, by simp [closedSq]; exact hs.le⟩)
   obtain ⟨-, hT, -⟩ := h28 γ hγ hγ2 a s hs P h hh
   -- restriction `C(ℂ × ℂ, ℝ) → C(S × S, ℝ)`

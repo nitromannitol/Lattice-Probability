@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.CountableTargetExcursion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.CountableTargetExcursion at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.ExcursionEnergy
 
 /-!
@@ -92,6 +92,7 @@ section Process
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer} {𝓧 : ProcessFamily V}
   [Countable V]
 
+omit [Countable V] in
 /-- **The almost-sure converse for a finite target.**  A visit to the finite set `F` before the
 return to `o` forces the hitting time of `{o} ∪ F` after the departure to be finite, and at a
 regular outcome that hitting time is attained (`mem_of_hittingAfter_eq_of_rightRegular`); the

@@ -388,7 +388,7 @@ theorem measurable_blockIndex_originIndex (k : ℤ) :
           ((4 : ℝ≥0∞) ^ j)⁻¹ * inverseRatio (decode p.1) p.2 (originIndex (k + (j : ℤ))) :=
     funext fun p => blockIndex_originIndex_eq _ _ k
   rw [hEq]
-  exact Measurable.ennreal_tsum fun j =>
+  exact Measurable.tsum fun j =>
     (measurable_inverseRatio_originIndex (k + (j : ℤ))).const_mul _
 
 /-- Every selection event of the origin chain is measurable in the environment

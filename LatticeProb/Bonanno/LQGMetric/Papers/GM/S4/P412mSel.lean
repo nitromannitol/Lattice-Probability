@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412mSel at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412mSel at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412gCentre
 
 /-!
@@ -87,7 +87,7 @@ theorem p412m_select_near {Ω : Type} (K : Ω → Set ℂ) (hKc : ∀ ω, IsClos
       ((p412m_bdd_meas K).compl.inter (MeasurableSet.const _))
   refine ⟨x, hxm.mono hle le_rfl, fun ω hb => ?_⟩
   have := hx ω
-  simp only [hK', if_pos hb] at this
+  simp only [hK', ite_eq_left hb] at this
   exact this
 
 /-- **centres from a random grid set** at the bounded `ω` (D106; the proof of
@@ -121,13 +121,13 @@ theorem p412m_grid_centres {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} (h 
       ext ω
       simp only [mem_preimage, mem_union, mem_iUnion, mem_inter_iff, mem_ofPred_eq]
       by_cases hx : ∃ i, Z ω i = true ∧ cnt ω i = j
-      · simp only [x, dif_pos hx, hx, not_true_eq_false, false_and, or_false]
+      · simp only [x, dite_eq_left hx, hx, not_true_eq_false, false_and, or_false]
         constructor
         · intro hB'
           exact ⟨Nat.find hx, Nat.find_spec hx, hB'⟩
         · rintro ⟨i, hi, hB'⟩
           rwa [p412g_find_eq hi.1 hi.2 hx]
-      · simp only [x, dif_neg hx, hx, not_false_eq_true, true_and]
+      · simp only [x, dite_eq_right hx, hx, not_false_eq_true, true_and]
         constructor
         · exact Or.inr
         · rintro (⟨i, hi, -⟩ | hB')
@@ -162,7 +162,7 @@ theorem p412m_grid_centres {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} (h 
       omega
     · have hx : ∃ i', Z ω i' = true ∧ cnt ω i' = cnt ω i := ⟨i, hZi, rfl⟩
       have : x (cnt ω i) ω = sel i ω := by
-        simp only [x, dif_pos hx, p412g_find_eq hZi rfl hx]
+        simp only [x, dite_eq_left hx, p412g_find_eq hZi rfl hx]
       rw [this]
       exact (hsel i ω hb).2 hmeet
 

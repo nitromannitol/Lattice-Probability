@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.CircleAvgCov at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.CircleAvgCov at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
 
 /-!
@@ -65,7 +65,7 @@ lemma abs_logPot_circDiff_add_le {r' s' : ℝ} (hr' : 0 < r') (hs' : 0 < s') (n 
   constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
 
 /-- **Covariance limit** (DS §3.1). -/
-theorem tendsto_logCov_circDiff {r s r' s' : ℝ} (hr : 0 < r) (hs : 0 < s) (hr' : 0 < r')
+theorem tendsto_logCov_circDiff {r s r' s' : ℝ} (_hr : 0 < r) (_hs : 0 < s) (hr' : 0 < r')
     (hs' : 0 < s') (z w z' w' : ℂ) :
     Tendsto (fun n => logCov (circDiff n z r n w s).1 (circDiff n z' r' n w' s').1) atTop
       (𝓝 (incCov z r w s z' r' w' s')) := by

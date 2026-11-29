@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4Green
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P4CoarseCovariance
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.DGFFBoxDegree
@@ -138,7 +138,7 @@ theorem innerBlock_mul_green (n : ℕ) (S : Finset (DGFFSite n)) :
     by_cases h1 : i.1.1 = c.1.1
     · have h1' : i.1 = c.1 := hiff.mpr h1
       rw [ite_eq_left h1', ite_eq_left h1]
-      split_ifs <;> field_simp <;> ring
+      split_ifs <;> field_simp; ring
     · have h1' : ¬ i.1 = c.1 := fun h => h1 (hiff.mp h)
       rw [ite_eq_right h1', ite_eq_right h1]
       split_ifs <;> field_simp <;> ring
@@ -186,7 +186,7 @@ theorem precision_mul_green (n : ℕ) :
     have hiff : (a = c) ↔ (a.1 = c.1) := Subtype.ext_iff
     by_cases h1 : a.1 = c.1
     · rw [ite_eq_left (hiff.mpr h1), ite_eq_left h1]
-      split_ifs <;> field_simp <;> ring
+      split_ifs <;> field_simp; ring
     · rw [ite_eq_right (fun h => h1 (hiff.mp h)), ite_eq_right h1]
       split_ifs <;> field_simp <;> ring
   simp_rw [hrw]

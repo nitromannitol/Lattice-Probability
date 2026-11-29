@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GridIndependenceDifferenceBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GridIndependenceDifferenceBridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridIndependenceCoupling
 import LatticeProb.Bonanno.ReflectedGMS.HarmonicCoordinateAssembly
 
@@ -177,8 +177,8 @@ theorem ae_disk_eq_zero_of_weakMaximal (μ : Measure CoupledSpace)
     rw [ae_iff]
     refine measure_mono_null ?_ (le_antisymm h0 (by simp))
     intro p hp
-    simp only [Set.mem_setOf_eq] at hp ⊢
-    push_neg at hp
+    simp only [Set.mem_ofPred_eq] at hp ⊢
+    push Not at hp
     exact hp
   filter_upwards [ae_all_iff.2 hn] with p hp r hr
   have htend : Tendsto (fun n : ℕ => ENNReal.ofReal (1 / ((n : ℝ) + 1) * r ^ 2)) atTop (𝓝 0) := by

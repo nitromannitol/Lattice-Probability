@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.Theorem116 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.GMS.Theorem116 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.GeomTopTransfer
 import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkIdentification
 import LatticeProb.Bonanno.ReflectedGMS.GMS.InterpolatedConvergence
@@ -76,7 +76,7 @@ theorem theorem1_16_conclusions_of_processConclusions {H : GMSSpace} (hL : H.1.L
   have hc : ∀ v w, H.1.c (σ v) (σ w) = (decode e).graph.c v w :=
     fun v w => (CellConfig.code_cond H.2 v w).symm
   obtain ⟨hnt, hrest⟩ := hproc
-  haveI := hnt
+  have := hnt
   obtain ⟨D, hG, hmin, hpos, hwalk, -, hfix⟩ := hrest
   refine ⟨?_, WalkIdentification.recurrent_of_fixedStartConclusions σ hgeo hpos hwalk hfix hc,
     WalkIdentification.exists_discreteHarmonic_sublinearToCentroid σ hcell hc hdh hsub⟩

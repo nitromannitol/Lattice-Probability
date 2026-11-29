@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L3_20SqMain at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L3_20SqMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_20Sq
 
@@ -30,7 +30,7 @@ open Blueprint Complex LQGDimension.LFPPRecords
 lemma sqCentred_eq_osq {σ : ℝ} (hσ : 0 < σ) (p : ℂ) :
     sqCentred σ (p + ((σ / 2 : ℝ) : ℂ) * (1 + I)) = osq σ p := by
   ext y
-  simp only [sqCentred, scaleSet, mem_image, osq, mem_setOf_eq]
+  simp only [sqCentred, scaleSet, mem_image, osq, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨x, ⟨h1, h2, h3, h4⟩, rfl⟩
     simp only [add_sub_cancel_right, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im,
@@ -47,7 +47,7 @@ lemma sqCentred_eq_osq {σ : ℝ} (hσ : 0 < σ) (p : ℂ) :
 
 lemma gridSquare_eq_csq (σ : ℝ) (m : ℤ × ℤ) : gridSquare σ m = csq σ (gridPt σ m) := by
   ext x
-  simp only [gridSquare, csq, gridPt, mem_setOf_eq]
+  simp only [gridSquare, csq, gridPt, Set.mem_ofPred_eq]
   constructor <;> rintro ⟨h1, h2, h3, h4⟩ <;> refine ⟨by linarith, by linarith, by linarith,
     by linarith⟩
 

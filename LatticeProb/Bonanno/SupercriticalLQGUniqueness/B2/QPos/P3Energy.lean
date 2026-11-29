@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P3Energy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P3Energy at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P3Hitting
 
  
@@ -153,7 +153,7 @@ theorem energy_lower (n : ℕ) (hn : 17 ≤ n) (v : DGFFSite n → ℝ)
     have : (t : ℤ) ≤ M := by exact_mod_cast ht
     rw [mem_interior_iff, hR]; simp only [pt]; omega
   have hlast : ∀ r, pt r M = (interiorRadius n, r) := by
-    intro r; simp only [pt, hR]; ext <;> simp <;> omega
+    intro r; simp only [pt, hR]; ext <;> simp; omega
   
   have hA : ∑ r ∈ Icc (-ℓ) ℓ, c * extZ v (pt r M) ^ 2 ≤
       ∑ i, (boxConductances n).boundary i * v i ^ 2 := by

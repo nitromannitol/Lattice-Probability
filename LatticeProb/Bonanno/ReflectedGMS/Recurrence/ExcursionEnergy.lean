@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ExcursionEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Recurrence.ExcursionEnergy at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, unused tactics are removed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTargetOrthogonality
 import LatticeProb.Bonanno.ReflectedWalk.HarmonicMeasure
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
@@ -78,7 +78,7 @@ theorem hasFiniteEnergy_unitOffPoint (o : V) : G.HasFiniteEnergy (unitOffPoint o
       rw [unitOffPoint_self]
       simpa using G.c_nonneg y y
     · rw [unitOffPoint_of_ne hy]
-      simpa using G.c_nonneg o y
+      simp
   have hsc : Summable (fun x : V => G.c x o) :=
     (G.summable_c o).congr (fun x => G.c_symm o x)
   refine (summable_prod_of_nonneg (Pi.le_def.mpr fun p => G.gradSq_nonneg _ p)).2 ⟨?_, ?_⟩
@@ -311,7 +311,7 @@ theorem measure_postDepartureHit_eq [Nontrivial V] (h : IsReflectedWalk G w hmin
     rw [Set.univ_inter, ← hval v]
     refine measure_congr (Filter.eventuallyEqSet_iff.2 ?_)
     filter_upwards [hfinτ] with ω hωfin
-    simp only [stopEvent, Set.mem_ofPred_eq, Set.mem_ofPred_eq, hωfin, ne_eq,
+    simp only [stopEvent, Set.mem_ofPred_eq, hωfin, ne_eq,
       not_false_eq_true, true_and]
   have hdec : {ω | postDepartureHitTime 𝓧 o A ω ≠ ⊤ ∧
       stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω = some y} =ᵐ[𝓧.P o]
@@ -329,7 +329,7 @@ theorem measure_postDepartureHit_eq [Nontrivial V] (h : IsReflectedWalk G w hmin
     have hsv : stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω =
         stoppedValue 𝓧.X (hittingAfter 𝓧.X (some '' (A : Set V)) a) ω := by
       simp only [stoppedValue, hpd]
-    simp only [Set.mem_ofPred_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_preimage, Set.mem_univ, true_and, hiff, hpd, hsv]
     constructor
     · rintro ⟨hne', hsvy⟩
@@ -350,7 +350,7 @@ theorem measure_postDepartureHit_eq [Nontrivial V] (h : IsReflectedWalk G w hmin
 
 /-- The per-vertex excursion events are null-measurable. -/
 theorem nullMeasurableSet_postDepartureHit [Nontrivial V] (h : IsReflectedWalk G w hmin 𝓧)
-    (hG : G.toSimpleGraph.Connected) {A : Finset V} (hA : A.Nonempty) (o y : V) :
+    (hG : G.toSimpleGraph.Connected) {A : Finset V} (_hA : A.Nonempty) (o y : V) :
     NullMeasurableSet {ω | postDepartureHitTime 𝓧 o A ω ≠ ⊤ ∧
       stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω = some y} (𝓧.P o) := by
   have hii := (h o).2.2.1
@@ -382,7 +382,7 @@ theorem nullMeasurableSet_postDepartureHit [Nontrivial V] (h : IsReflectedWalk G
     have hsv : stoppedValue 𝓧.X (postDepartureHitTime 𝓧 o A) ω =
         stoppedValue 𝓧.X (hittingAfter 𝓧.X (some '' (A : Set V)) a) ω := by
       simp only [stoppedValue, hpd]
-    simp only [Set.mem_ofPred_eq, Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_inter_iff,
+    simp only [Set.mem_iUnion, Set.mem_inter_iff,
       Set.mem_preimage, Set.mem_univ, true_and, hiff, hpd, hsv]
     constructor
     · rintro ⟨hne', hsvy⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedWalk.CTRW at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedWalk.CTRW at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedWalk.ApproximatingChain
 import LatticeProb.Bonanno.ReflectedWalk.Theorem16Statement
 import Mathlib.Probability.ProductMeasure
@@ -401,11 +401,13 @@ afterwards. -/
 def extendPath (j : ℕ) (h : Finset.Iic j → S) : ℕ → S :=
   fun i => if hi : i ≤ j then h ⟨i, Finset.mem_Iic.mpr hi⟩ else h ⟨j, Finset.mem_Iic.mpr le_rfl⟩
 
+omit [MeasurableSpace S] [MeasurableSingletonClass S] in
 lemma frestrictLe_extendPath (j : ℕ) (h : Finset.Iic j → S) :
     frestrictLe j (extendPath j h) = h := by
   funext ⟨i, hi⟩
   simp [extendPath, frestrictLe_apply, Finset.mem_Iic.mp hi]
 
+omit [MeasurableSingletonClass S] in
 lemma measurable_extendPath (j : ℕ) : Measurable (extendPath (S := S) j) := by
   refine measurable_pi_iff.mpr fun i => ?_
   by_cases hi : i ≤ j
@@ -697,7 +699,7 @@ noncomputable def pastj (t : ℝ≥0) (j : ℕ) (p : (ℕ → V) × (ℕ → ℝ
   fun s => if ((s : ℝ≥0) : ℝ≥0∞) < clock w p.1 p.2 j then ctrw w p.1 p.2 s else some (p.1 j)
 
 /-- On `{S_j ≤ t < S_{j+1}}` the past `{X_s}_{s ≤ t}` is `pastj`. -/
-lemma pastPath_eq_pastj {Y : ℕ → V} {e : ℕ → ℝ} {t : ℝ≥0} {j : ℕ} (hj : clock w Y e j ≤ t)
+lemma pastPath_eq_pastj {Y : ℕ → V} {e : ℕ → ℝ} {t : ℝ≥0} {j : ℕ} (_hj : clock w Y e j ≤ t)
     (hlt : (t : ℝ≥0∞) < clock w Y e (j + 1)) :
     Theorem16.pastPath (fun (t : ℝ≥0) (p : (ℕ → V) × (ℕ → ℝ)) => ctrw w p.1 p.2 t) t (Y, e) =
       pastj w t j (Y, e) := by
@@ -865,12 +867,14 @@ def slice (t : ℝ≥0) (x : V) (j : ℕ) : Set ((ℕ → V) × (ℕ → ℝ)) :
 lemma measurableSet_slice (t : ℝ≥0) (x : V) (j : ℕ) : MeasurableSet (slice w t x j) :=
   (measurableSet_inHold w j t).inter (measurableSet_fst_eq j x)
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 lemma slice_disjoint (t : ℝ≥0) (x : V) :
     Pairwise fun i j => Disjoint (slice w t x i) (slice w t x j) := by
   intro i j hij
   refine Set.disjoint_left.mpr fun p hi hj => hij ?_
   exact inHold_unique w p.1 p.2 hi.1 hj.1
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 /-- `{X_t = x}` is the disjoint union of the slices. -/
 lemma setOf_proc_eq_some (t : ℝ≥0) (x : V) :
     {p | proc w t p = some x} = ⋃ j, slice w t x j := by
@@ -1055,6 +1059,7 @@ noncomputable def pastWeight (t : ℝ≥0) (x : V) (j : ℕ) (A : Set (Set.Iic t
 noncomputable def elapsedAt (t : ℝ≥0) (x : V) (j : ℕ) (p : (ℕ → V) × (ℕ → ℝ)) : ℝ :=
   elapsed w p.1 p.2 t x j
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 lemma pastWeight_ne_zero {t : ℝ≥0} {x : V} {j : ℕ} {A : Set (Set.Iic t → Option V)}
     {p : (ℕ → V) × (ℕ → ℝ)} (h : pastWeight w t x j A p ≠ 0) :
     clock w p.1 p.2 j ≤ t ∧ p.1 j = x ∧ pastj w t j p ∈ A := by
@@ -1065,6 +1070,7 @@ lemma pastWeight_ne_zero {t : ℝ≥0} {x : V} {j : ℕ} {A : Set (Set.Iic t →
   unfold pastWeight
   exact Set.indicator_of_notMem hnot _
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 lemma pastWeight_congr (t : ℝ≥0) (x : V) (j : ℕ) (A : Set (Set.Iic t → Option V))
     {Y Y' : ℕ → V} {e e' : ℕ → ℝ} (hY : ∀ i ≤ j, Y i = Y' i) (he : ∀ i < j, e i = e' i) :
     pastWeight w t x j A (Y, e) = pastWeight w t x j A (Y', e') := by
@@ -1090,6 +1096,7 @@ lemma measurable_pastWeight (t : ℝ≥0) (x : V) (j : ℕ) {A : Set (Set.Iic t 
 lemma measurable_elapsedAt (t : ℝ≥0) (x : V) (j : ℕ) : Measurable (elapsedAt w t x j) :=
   measurable_elapsed w t x j
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 lemma elapsedAt_congr (t : ℝ≥0) (x : V) (j : ℕ) {Y Y' : ℕ → V} {e e' : ℕ → ℝ}
     (hY : ∀ i ≤ j, Y i = Y' i) (he : ∀ i < j, e i = e' i) :
     elapsedAt w t x j (Y, e) = elapsedAt w t x j (Y', e') := by

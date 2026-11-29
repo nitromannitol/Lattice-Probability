@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Trunc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S2L7Trunc at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7Eta
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L5Kernel
 import LatticeProb.Bonanno.LQGMetric.Field.KilledHeatMeas
@@ -144,7 +144,7 @@ theorem variance_wnField_sub_etaField_le (hW : IsWhiteNoise P W) {I : Set ℝ}
   refine integral_mono ((hu.sub he).integrable_sq) (hku.sub hke) fun p => ?_
   have a0 := etaKernel_nonneg I v p
   have a1 := etaKernel_le I v p
-  simp only [Pi.sub_apply]
+  simp only []
   nlinarith
 
 end DZZ

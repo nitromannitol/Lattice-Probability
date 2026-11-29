@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Tails at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Tails at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowAllT
 
  
@@ -56,7 +56,7 @@ theorem laneA2_repaired_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
     by linarith, lt_min hcn hln, by linarith, lt_min hcp hlp,
     hunit, ?_⟩
   intro Ω _ P W hW m B hB hΛ T hT v z
-  haveI : IsProbabilityMeasure P := hW.isProbabilityMeasure
+  have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have hrate : 0 ≤ (Real.log T)^2 / Real.log (Real.log T) := by
     have hl3 : 1 < Real.log 3 := by linarith [Real.log_three_gt_d9]
     exact div_nonneg (sq_nonneg _) (Real.log_pos

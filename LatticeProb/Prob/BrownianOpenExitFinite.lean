@@ -1,12 +1,17 @@
 /-
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
+Later edits: a deprecated Mathlib import is replaced by the imports that its deprecation names.
 -/
 
 import LatticeProb.Prob.BrownianOpenExit
 import LatticeProb.Prob.BrownianExit
 import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Probability.BrownianMotion.Basic
 import Mathlib.Probability.Distributions.Gaussian.Real
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AnnealedTemporalTransport at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.AnnealedTemporalTransport at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BaseSpecificEnergy
 
 /-!
@@ -326,7 +326,7 @@ theorem measurable_annealedSpatialTransport (J : ConditionalPathIntegral) :
       rw [slotPairTimeTransport, cellPairTimeTransport]
     rw [hEq]
     exact ((m1.mul m2).mul m3).mul m4
-  exact Measurable.ennreal_tsum hslot
+  exact Measurable.tsum hslot
 
 theorem annealedSpatialTransport_eq_tsum_vertex (J : ConditionalPathIntegral) (e : Env)
     (w z : Plane) :
@@ -425,7 +425,7 @@ theorem lintegral_annealedSpatialTransport_outgoing (J : ConditionalPathIntegral
     _ = ∑' v : Vertex e.val, ∫⁻ z : Plane, ∑' v' : Vertex e.val,
           cellPairTimeTransport ((decode e).cell v) ((decode e).cell v')
             (J.toFun e v.val v'.val) w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex e.val, ∑' v' : Vertex e.val, ∫⁻ z : Plane,
           cellPairTimeTransport ((decode e).cell v) ((decode e).cell v')
             (J.toFun e v.val v'.val) w z ∂volume :=
@@ -457,7 +457,7 @@ theorem lintegral_annealedSpatialTransport_incoming (J : ConditionalPathIntegral
     _ = ∑' v : Vertex e.val, ∫⁻ w : Plane, ∑' v' : Vertex e.val,
           cellPairTimeTransport ((decode e).cell v) ((decode e).cell v')
             (J.toFun e v.val v'.val) w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex e.val, ∑' v' : Vertex e.val, ∫⁻ w : Plane,
           cellPairTimeTransport ((decode e).cell v) ((decode e).cell v')
             (J.toFun e v.val v'.val) w z ∂volume :=
