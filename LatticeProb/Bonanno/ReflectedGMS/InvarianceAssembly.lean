@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.InvarianceAssembly at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.InvarianceAssembly at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.QuenchedFormulation
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CovarianceRootPropagation
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CoercivitySmallJumps
@@ -183,7 +183,7 @@ theorem symmetricPositiveDefinite_meanCovariance (ν : Measure Env) (hνne : ν 
     (hsub : ∀ᵐ e ∂ν, UniformlySublinearCorrector (decode e) (Φ.at e))
     (hdiam : ∀ᵐ e ∂ν, SubmacroscopicDiameters (decode e)) :
     SymmetricPositiveDefinite (meanCovariance ν Φ) :=
-  ⟨meanCovariance_symm ν Φ, fun ξ hξ =>
+  ⟨meanCovariance_symm ν Φ, fun _ hξ =>
     CovarianceRootPropagation.quadraticForm_meanCovariance_pos ν hνne hmt Φ hcov hint
       hsub hdiam hξ⟩
 
@@ -234,17 +234,17 @@ theorem exists_factor_of_symmetricPositiveDefinite
       simp at h1
     have h := hpos _ hne
     rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two] at h
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h
     nlinarith [h]
   have hdet : 0 < C 0 0 * C 1 1 - C 0 1 ^ 2 := by
     have hne : (![-(C 0 1), C 0 0]) ≠ 0 := by
       intro h
       have h1 : (![-(C 0 1), C 0 0]) 1 = (0 : Fin 2 → ℝ) 1 := by rw [h]
-      simp only [Matrix.cons_val_one, Matrix.head_cons, Pi.zero_apply] at h1
+      simp only [Matrix.cons_val_one, Pi.zero_apply] at h1
       exact (ne_of_gt h00) h1
     have h := hpos _ hne
     rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two] at h
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h
     rw [hs] at h
     nlinarith [h, h00]
   obtain ⟨a, ha0, hasq⟩ : ∃ a : ℝ, 0 < a ∧ a * a = C 0 0 :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureCutoffBounds
 import LatticeProb.Bonanno.ReflectedGMS.Process.LocalAreaSummability
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PatchCentroidTraceFiniteEnergy
@@ -203,6 +203,7 @@ theorem ae_spatialDiameterCellBounds_of_ae_locallyIntegrable (ν : Measure Env)
     with e he hl
   exact spatialDiameterCellBounds_of_locallyIntegrable (decode e) (decode_geometry e) he.1 hl
 
+omit [Countable V] in
 /-- A finite maximal constant for the ball averages gives local integrability at every
 radius: the positive radii are the hypothesis itself, and every nonpositive radius is
 absorbed into radius `1`. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BaseSpecificEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BaseSpecificEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedMassBounds
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalNondegeneracy
 
@@ -468,7 +468,7 @@ theorem measurable_energyTransport : Measurable energyTransport := by
       rw [slotPairEnergyTransport, cellPairEnergyTransport]
     rw [hEq]
     exact ((((m1.mul m2).mul m3).mul m4).mul m5).mul m6
-  exact Measurable.ennreal_tsum hslot
+  exact Measurable.tsum hslot
 
 theorem energyTransport_eq_tsum_vertex (e : Env) (w z : Plane) :
     energyTransport (e, w, z)
@@ -640,7 +640,7 @@ theorem lintegral_energyTransport_outgoing (e : Env) (w : Plane) :
     _ = ∑' v : Vertex e.val, ∫⁻ z : Plane, ∑' v' : Vertex e.val,
           cellPairEnergyTransport ((decode e).cell v) ((decode e).cell v')
             ((decode e).graph.c v v') w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex e.val, ∑' v' : Vertex e.val, ∫⁻ z : Plane,
           cellPairEnergyTransport ((decode e).cell v) ((decode e).cell v')
             ((decode e).graph.c v v') w z ∂volume :=
@@ -675,7 +675,7 @@ theorem lintegral_energyTransport_incoming (e : Env) (z : Plane) :
     _ = ∑' v : Vertex e.val, ∫⁻ w : Plane, ∑' v' : Vertex e.val,
           cellPairEnergyTransport ((decode e).cell v) ((decode e).cell v')
             ((decode e).graph.c v v') w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex e.val, ∑' v' : Vertex e.val, ∫⁻ w : Plane,
           cellPairEnergyTransport ((decode e).cell v) ((decode e).cell v')
             ((decode e).graph.c v v') w z ∂volume :=

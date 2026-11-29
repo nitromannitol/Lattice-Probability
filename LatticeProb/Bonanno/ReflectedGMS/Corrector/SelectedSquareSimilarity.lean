@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SelectedSquareSimilarity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.SelectedSquareSimilarity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.DilatedSelectedBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Geometry.DiameterBlockIndex
 
@@ -189,10 +189,8 @@ theorem lower_bracket_parent (G : Grid) (c : SquareIndex) (i : Fin 2) :
     DiameterBlockIndex.square_lower_apply G c, DiameterBlockIndex.side_parent,
     DiameterBlockIndex.parent_fst, DiameterBlockIndex.parent_snd, hcomp]
   constructor
-  · push_cast at m1 ⊢
-    linarith
-  · push_cast at m2 ⊢
-    linarith
+  · linarith
+  · linarith
 
 /-- At a fixed level, a half-open lower bracket determines the lattice index. -/
 theorem snd_eq_of_lower_bracket (G : Grid) {a b : SquareIndex} (h1 : a.1 = b.1) (i : Fin 2)

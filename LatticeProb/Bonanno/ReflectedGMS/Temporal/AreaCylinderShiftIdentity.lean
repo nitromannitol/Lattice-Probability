@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedStationaryLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -104,12 +104,14 @@ reference to the analytic full-form semigroup and hence no summability. -/
 noncomputable def processTransition (PF : ProcessFamily V) (t : ℝ≥0) (x y : V) : ℝ :=
   (PF.P x {ω | PF.X t ω = some y}).toReal
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem processTransition_eq_measureReal (PF : ProcessFamily V) (t : ℝ≥0) (x y : V) :
     processTransition PF t x y = (PF.P x).real {ω | PF.X t ω = some y} := by
   simp only [processTransition, measureReal_def]
 
 /-! ## The summability-free finite-dimensional producer -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Splitting the last time off a finite grid cylinder.  (The identically
 proved `ReflectedGMS.reflectedGridEvent_succ` is `private` in its producer
 module.) -/
@@ -205,7 +207,7 @@ theorem reflectedGridEvent_start_real_processTransition
                   (fun _ => (1 : ℝ)) ω ∂PF.P (v 0) := by
               apply setIntegral_congr_fun hF
               intro ω hω
-              have hn := hω n (by simp [F, reflectedGridEvent])
+              have hn := hω n (by simp)
               simp only [Nat.cast_add, Nat.cast_one]
               cases hq : PF.X (((n : ℝ≥0) + 1) * δ) ω with
               | none => simp [hn, f, hq]
@@ -221,7 +223,7 @@ theorem reflectedGridEvent_start_real_processTransition
           _ = ∫ _ in F, processTransition PF δ (v n) (v (n + 1)) ∂PF.P (v 0) := by
             apply setIntegral_congr_fun hF
             intro ω hω
-            have hn := hω n (by simp [F, reflectedGridEvent])
+            have hn := hω n (by simp)
             simp [hn]
           _ = _ := by rw [setIntegral_const, smul_eq_mul]
       rw [reflectedGridEvent_succ_inter]
@@ -237,6 +239,7 @@ independent of, the cylinder shift identity it produces below. -/
 def ProcessTransitionReversible (PF : ProcessFamily V) (w : V → ℝ) (t : ℝ≥0) : Prop :=
   ∀ x y : V, w x * processTransition PF t x y = w y * processTransition PF t y x
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Path-weight balance: reversibility turns the weight anchor of a grid path
 from its first to its last vertex.  This is the process-level analogue of
 `ReflectedGMS.FullNetworkForm.semigroup_path_weight_balance`. -/
@@ -256,6 +259,7 @@ theorem processTransition_path_weight_balance (PF : ProcessFamily V) (w : V → 
           rw [hrev (v n) (v (n + 1))]
         _ = _ := by ring
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- The reversed grid path weight, the process-level analogue of
 `ReflectedGMS.FullNetworkForm.semigroup_grid_path_weight_reverse`. -/
 theorem processTransition_grid_path_weight_reverse (PF : ProcessFamily V) (w : V → ℝ)
@@ -277,6 +281,7 @@ theorem processTransition_grid_path_weight_reverse (PF : ProcessFamily V) (w : V
 
 /-! ## The area-speed process and the cell-area weight -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- The cell area is nonnegative — it is the volume of a compact cell — with no
 finiteness of the total area. -/
 theorem cellArea_nonneg (F : IndexedCells V) (x : V) :

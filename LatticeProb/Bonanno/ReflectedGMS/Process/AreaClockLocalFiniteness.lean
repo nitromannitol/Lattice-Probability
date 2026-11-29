@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockLocalFiniteness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.AreaClockLocalFiniteness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.LocalAreaSummability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnClockCompatibility
@@ -101,6 +101,7 @@ noncomputable def dyadicWeightedOccupationClock (PF : ProcessFamily V)
   ∫⁻ r in Icc (0 : ℝ) (t : ℝ),
     (dyadicLimit PF.X (Real.toNNReal r) ω).elim 0 q
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_dyadicWeightedOccupationClock (PF : ProcessFamily V)
     (q : V → ℝ≥0∞) (t : ℝ≥0) :
     Measurable (dyadicWeightedOccupationClock PF q t) := by
@@ -119,6 +120,7 @@ theorem measurable_dyadicWeightedOccupationClock (PF : ProcessFamily V)
     lintegral_indicator measurableSet_Icc] using
       hH.lintegral_prod_right' (ν := (volume : Measure ℝ))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- On the actual right-regular reflected path, the measurable dyadic clock
 and the literal weighted occupation clock agree at every horizon. -/
 theorem ae_dyadicWeightedOccupationClock_eq_weightedOccupationClock
@@ -134,6 +136,7 @@ theorem ae_dyadicWeightedOccupationClock_eq_weightedOccupationClock
   intro r
   rw [hω (Real.toNNReal r)]
 
+omit [Nontrivial V] in
 /-- The local density has exactly the locally summed cell area as its mass
 against the fast speed measure. -/
 theorem lintegral_localAreaClockDensity_vertexSpeedMeasure
@@ -304,6 +307,7 @@ theorem localAreaClock_lt_top_ae
   rw [← heq t]
   exact hfinite
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Increasing the finite horizon can only increase a localized clock. -/
 theorem localAreaClock_mono_time (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (R : ℝ) {s t : ℝ≥0} (hst : s ≤ t) (ω : PF.Ω) :

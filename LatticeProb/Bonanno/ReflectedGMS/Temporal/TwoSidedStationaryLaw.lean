@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.TwoSidedStationaryLaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.TwoSidedStationaryLaw at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridReversal
 import Mathlib.MeasureTheory.Measure.Prod
 
@@ -82,6 +82,7 @@ noncomputable def twoSidedSpeedLaw (PF : ProcessFamily V) (m : V → ℝ) :
     Measure (PF.Ω × PF.Ω) :=
   twoSidedStartKernel PF ∘ₘ vertexSpeedMeasure m
 
+omit [Nontrivial V] in
 /-- The mixture is literally the speed-weighted sum of the fixed-vertex laws. -/
 theorem twoSidedSpeedLaw_apply (PF : ProcessFamily V) (m : V → ℝ)
     {E : Set (PF.Ω × PF.Ω)} (hE : MeasurableSet E) :
@@ -92,6 +93,7 @@ theorem twoSidedSpeedLaw_apply (PF : ProcessFamily V) (m : V → ℝ)
   simp only [vertexSpeedMeasure_singleton, Measure.smul_apply, smul_eq_mul]
   rfl
 
+omit [Nontrivial V] in
 theorem twoSidedSpeedLaw_prod_apply (PF : ProcessFamily V) (m : V → ℝ)
     {A B : Set PF.Ω} (hA : MeasurableSet A) (hB : MeasurableSet B) :
     twoSidedSpeedLaw PF m (A ×ˢ B) =

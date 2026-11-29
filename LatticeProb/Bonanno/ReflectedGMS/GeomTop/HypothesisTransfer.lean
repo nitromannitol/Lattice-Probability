@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GeomTop.HypothesisTransfer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.GMS.HypothesisTransfer
 import Mathlib.Util.AssertNoSorry
@@ -65,6 +65,7 @@ environment space). -/
 noncomputable def geomTruncate (n : ℕ) (x : X × Plane × Plane) : ℝ≥0∞ :=
   min (F x) ((n : ℝ≥0∞) * GMS.invDistSq x.2)
 
+omit [MeasurableSpace X] in
 theorem geomTruncate_ne_top (n : ℕ) (x : X × Plane × Plane) : geomTruncate F n x ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top n) ENNReal.ofReal_ne_top)
     (min_le_right _ _)
@@ -72,10 +73,12 @@ theorem geomTruncate_ne_top (n : ℕ) (x : X × Plane × Plane) : geomTruncate F
 theorem measurable_geomTruncate (hF : Measurable F) (n : ℕ) : Measurable (geomTruncate F n) :=
   hF.min (measurable_const.mul (GMS.measurable_invDistSq.comp measurable_snd))
 
+omit [MeasurableSpace X] in
 theorem geomTruncate_mono (x : X × Plane × Plane) :
     Monotone fun n : ℕ => geomTruncate F n x := fun _ _ hmn =>
   min_le_min le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hmn) zero_le)
 
+omit [MeasurableSpace X] in
 theorem iSup_geomTruncate (x : X × Plane × Plane) (hx : x.2.1 ≠ x.2.2) :
     ⨆ n : ℕ, geomTruncate F n x = F x := by
   have htop : ⨆ n : ℕ, (n : ℝ≥0∞) * GMS.invDistSq x.2 = ∞ := by
@@ -84,6 +87,7 @@ theorem iSup_geomTruncate (x : X × Plane × Plane) (hx : x.2.1 ≠ x.2.2) :
     _ = F x ⊓ ⨆ n : ℕ, (n : ℝ≥0∞) * GMS.invDistSq x.2 := (inf_iSup_eq _ _).symm
     _ = F x := by rw [htop, inf_top_eq]
 
+omit [MeasurableSpace X] in
 theorem geomTruncate_similarity {s : ℝ} (hs : 0 < s) (u : Plane) {H H' : X}
     (hF : ∀ w₀ w₁ : Plane, F (H', positiveSimilarity s u w₀, positiveSimilarity s u w₁) =
       ENNReal.ofReal ((s ^ 2)⁻¹) * F (H, w₀, w₁)) (n : ℕ) (w₀ w₁ : Plane) :
@@ -100,10 +104,12 @@ theorem geomTruncate_similarity {s : ℝ} (hs : 0 < s) (u : Plane) {H H' : X}
 noncomputable def geomTruncateNN (n : ℕ) (x : X × Plane × Plane) : ℝ≥0 :=
   (geomTruncate F n x).toNNReal
 
+omit [MeasurableSpace X] in
 theorem coe_geomTruncateNN (n : ℕ) (x : X × Plane × Plane) :
     (geomTruncateNN F n x : ℝ≥0∞) = geomTruncate F n x :=
   ENNReal.coe_toNNReal (geomTruncate_ne_top F n x)
 
+omit [MeasurableSpace X] in
 theorem geomTruncateNN_similarity {s : ℝ} (hs : 0 < s) (u : Plane) {H H' : X}
     (hF : ∀ w₀ w₁ : Plane, F (H', positiveSimilarity s u w₀, positiveSimilarity s u w₁) =
       ENNReal.ofReal ((s ^ 2)⁻¹) * F (H, w₀, w₁)) (n : ℕ) (w₀ w₁ : Plane) :

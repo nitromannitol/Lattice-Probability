@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClocks at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.AreaClocks at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.StatementIngredients
 import LatticeProb.Bonanno.ReflectedWalk.Existence
 
@@ -51,6 +51,7 @@ def ReturnsToEveryVertex {Ω : Type*} [MeasurableSpace Ω]
 section Measurability
 variable [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
 
+omit [Countable V] [MeasurableSingletonClass V] in
  theorem measurable_exactHoldingSample :
     Measurable (exactHoldingSample (V := V)) :=
   measurable_fst.prodMk measurable_const

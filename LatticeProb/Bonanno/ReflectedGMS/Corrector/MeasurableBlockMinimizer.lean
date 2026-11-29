@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MeasurableBlockMinimizer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.MeasurableBlockMinimizer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MeasurableDirichletConstruction
 
 /-!
@@ -284,10 +284,12 @@ variable {V : Type*} [DecidableEq V] {Ω : Type*} [MeasurableSpace Ω]
 noncomputable def anchorFinset (A : Set V) (s : Finset V) : Finset V :=
   @Finset.filter V (fun x => x ∈ A) (Classical.decPred _) s
 
+omit [DecidableEq V] in
 @[simp] theorem mem_anchorFinset {A : Set V} {s : Finset V} {x : V} :
     x ∈ anchorFinset A s ↔ x ∈ s ∧ x ∈ A := by
   simp only [anchorFinset, Finset.mem_filter]
 
+omit [DecidableEq V] in
 /-- Tracing the anchor set onto the block does not change the induced anchor set. -/
 theorem inducedAnchorSet_anchorFinset (A : Set V) (s : Finset V) :
     AnchoredFiniteExhaustion.inducedAnchorSet

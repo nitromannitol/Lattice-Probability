@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GMS.WalkJumpChainLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GMS.WalkJumpChainLaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.GMS.WalkStepPath
 
 /-!
@@ -60,7 +60,7 @@ theorem ae_jumpChainCyl_eq_embeddedCyl (v₀ : V)
   filter_upwards [hstep] with ω hω
   obtain ⟨J, s, hs⟩ := hω
   rw [mem_embeddedCyl_iff_exitSeq (fun i hi => mem_cylSupport g hi.le) ω]
-  simp only [Set.mem_ofPred_eq, jumpChainOf_of_isStepPath hs, mem_stopEvent_exitSeq_iff hs]
+  simp only [jumpChainOf_of_isStepPath hs, mem_stopEvent_exitSeq_iff hs]
 
 variable [Countable V] {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {𝓧 : ProcessFamily V}

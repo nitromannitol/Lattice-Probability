@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CompensatedCylinderIdentity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.CompensatedCylinderIdentity at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppingCrossMoment
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ThresholdStoppedMartingaleMoments
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -91,6 +91,7 @@ section Exact
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
   {𝔽 : Filtration ℝ≥0 mΩ} {M A : ℝ≥0 → Ω → ℝ}
 
+omit [IsFiniteMeasure P] in
 /-- The compensator of a square-integrable martingale is integrable at every time. -/
 theorem integrable_bracket_of_square_martingale
     (hC : Martingale (fun r ω => M r ω * M r ω - A r ω) 𝔽 P)

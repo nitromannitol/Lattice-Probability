@@ -189,7 +189,7 @@ theorem measurable_blockIndex_index (s : SquareIndex) :
       = fun p : Env × Grid => ∑' j : ℕ,
           ((4 : ℝ≥0∞) ^ j)⁻¹ * inverseRatio (decode p.1) p.2 (ancestor p.2 s j) := rfl
   rw [hEq]
-  exact Measurable.ennreal_tsum fun j =>
+  exact Measurable.tsum fun j =>
     (measurable_inverseRatio_ancestor s j).const_mul _
 
 /-- The block index of the parent, which is the second half of the selection condition. -/
@@ -203,7 +203,7 @@ theorem measurable_blockIndex_parent (s : SquareIndex) :
         inverseRatio (decode p.1) p.2 (ancestor p.2 (parent p.2 s) j) = _
     exact tsum_congr fun j => by rw [← ancestor_succ]
   rw [hEq]
-  exact Measurable.ennreal_tsum fun j =>
+  exact Measurable.tsum fun j =>
     (measurable_inverseRatio_ancestor s (j + 1)).const_mul _
 
 /-! ### The selection event of an arbitrary square -/

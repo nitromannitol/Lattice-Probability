@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.HoldingLengthDecay at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.HoldingLengthDecay at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.LargeCellDiameterDecay
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.RootedFiniteEnergyDensityMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClocks
@@ -155,7 +155,7 @@ noncomputable def resistanceNeighborhoodTransport (k : ℝ) (p : Env × Plane ×
 
 theorem measurable_resistanceNeighborhoodTransport (k : ℝ) :
     Measurable (resistanceNeighborhoodTransport k) :=
-  Measurable.ennreal_tsum fun n => measurable_slotResistanceTerm k n
+  Measurable.tsum fun n => measurable_slotResistanceTerm k n
 
 theorem resistanceNeighborhoodTransport_eq_tsum_vertex (k : ℝ) (e : Env) (w z : Plane) :
     resistanceNeighborhoodTransport k (e, w, z)

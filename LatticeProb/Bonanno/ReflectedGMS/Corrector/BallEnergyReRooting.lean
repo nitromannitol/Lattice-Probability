@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BallEnergyReRooting at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.BallEnergyReRooting at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GraphBallReach
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.BaseSpecificEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedMassTransportProducer
@@ -229,7 +229,7 @@ theorem measurable_ballTransport (k : ℕ) (Q : SlotObservable) :
     measurable_fst.comp measurable_snd
   have hz : Measurable fun x : (Env × Grid) × Plane × Plane => x.2.2 :=
     measurable_snd.comp measurable_snd
-  refine Measurable.ennreal_tsum fun q : ℕ × ℕ => ?_
+  refine Measurable.tsum fun q : ℕ × ℕ => ?_
   have h1 : Measurable fun x : (Env × Grid) × Plane × Plane =>
       ((x.1.1.val.1 q.1).getD referenceCell : CompactCell) :=
     measurable_slotCell.comp ((measurable_pi_apply q.1).comp (measurable_fst.comp hcode))
@@ -376,7 +376,7 @@ theorem lintegral_ballTransport_outgoing (k : ℕ) (Q : SlotObservable) (p : Env
     _ = ∑' v : Vertex p.1.val, ∫⁻ z : Plane, ∑' v' : Vertex p.1.val,
           cellPairBallTransport ((decode p.1).cell v) ((decode p.1).cell v')
             (reach p.1.val.2 k v.val v'.val) (Q.toFun p v'.val) w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex p.1.val, ∑' v' : Vertex p.1.val, ∫⁻ z : Plane,
           cellPairBallTransport ((decode p.1).cell v) ((decode p.1).cell v')
             (reach p.1.val.2 k v.val v'.val) (Q.toFun p v'.val) w z ∂volume :=
@@ -424,7 +424,7 @@ theorem lintegral_ballTransport_incoming (k : ℕ) (Q : SlotObservable) (p : Env
     _ = ∑' v : Vertex p.1.val, ∫⁻ w : Plane, ∑' v' : Vertex p.1.val,
           cellPairBallTransport ((decode p.1).cell v) ((decode p.1).cell v')
             (reach p.1.val.2 k v.val v'.val) (Q.toFun p v'.val) w z ∂volume :=
-        lintegral_tsum fun v => (Measurable.ennreal_tsum fun v' => hmeas v v').aemeasurable
+        lintegral_tsum fun v => (Measurable.tsum fun v' => hmeas v v').aemeasurable
     _ = ∑' v : Vertex p.1.val, ∑' v' : Vertex p.1.val, ∫⁻ w : Plane,
           cellPairBallTransport ((decode p.1).cell v) ((decode p.1).cell v')
             (reach p.1.val.2 k v.val v'.val) (Q.toFun p v'.val) w z ∂volume :=
