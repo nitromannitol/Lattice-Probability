@@ -176,7 +176,7 @@ status:
     forests, and Liouville quantum gravity (the Gaussian free field in the plane,
     Gaussian multiplicative chaos, quantum cones, mated-CRT maps, the LQG metric and
     the quantum zipper).  Nineteen results from the literature are stated
-    as propositions in LatticeProb/External/.  Sixteen are proved with no hypothesis:
+    as propositions in LatticeProb/External/.  Seventeen are proved with no hypothesis:
     the Gaussian logarithmic Sobolev inequality and its Herbst bound
     (LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianHerbstBound_all),
     polygonal unicoherence and Janiszewski's theorem for polygonal sets
@@ -188,11 +188,10 @@ status:
     CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
     Panagiotis, Section 3.1) and BallGreenBounds in LatticeProb/External/*Proved.lean,
     the Rellich-Kondrachov embedding in negative Sobolev order
-    (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and three Gilbarg-Trudinger
-    statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Three Gilbarg-Trudinger
-    propositions (GilbargTrudingerBoundaryRegularity, GilbargTrudingerSchauderEstimate and
-    GilbargTrudingerZeroBoundaryApproximation) are stated, are not proved and are used by no
-    theorem.  No theorem of the library rests on an unproved cited result.  The principal
+    (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and four Gilbarg-Trudinger
+    statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Two Gilbarg-Trudinger
+    propositions (GilbargTrudingerBoundaryRegularity and GilbargTrudingerSchauderEstimate)
+    are stated, are not proved and are used by no theorem.  No theorem of the library rests on an unproved cited result.  The principal
     theorems are named, and their axioms printed, by
     LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by topic.  Five
     of them are additionally restated over a Mathlib-only vocabulary and
@@ -456,6 +455,12 @@ status:
       literature_dependencies: []
     - declaration: "LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds"
       file: "LatticeProb/Analysis/Elliptic/WeakHomogeneousUniquenessProved.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds"
+      file: "LatticeProb/Analysis/Elliptic/ZeroBoundaryApproximationProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -848,8 +853,13 @@ alignment:
       module: "LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved"
       status: "proved"
       note: "Proves LatticeProb.External.GilbargTrudingerWeakHomogeneousUniqueness."
-    - source: "Gilbarg-Trudinger, Theorems 6.19 and 6.6 and Section 7.5: boundary regularity, the Schauder estimate and the zero boundary approximation"
-      lean: "LatticeProb.External.GilbargTrudingerBoundaryRegularity, LatticeProb.External.GilbargTrudingerSchauderEstimate, LatticeProb.External.GilbargTrudingerZeroBoundaryApproximation"
+    - source: "Gilbarg-Trudinger, Section 7.5: functions vanishing continuously on the boundary belong to W^{1,2}_0"
+      lean: "LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds"
+      module: "LatticeProb.Analysis.Elliptic.ZeroBoundaryApproximationProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerZeroBoundaryApproximation."
+    - source: "Gilbarg-Trudinger, Theorems 6.19 and 6.6: boundary regularity and the Schauder estimate"
+      lean: "LatticeProb.External.GilbargTrudingerBoundaryRegularity, LatticeProb.External.GilbargTrudingerSchauderEstimate"
       module: "LatticeProb.External"
       status: "cataloged"
       note: "Stated as propositions, not proved, and used by no theorem; no theorem takes them as a hypothesis."

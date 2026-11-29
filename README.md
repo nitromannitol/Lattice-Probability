@@ -12,8 +12,8 @@ and each formalization imports it.
 
 The library has 9987 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
 Its theorems are standard results, and each principal theorem cites its source in its docstring.
-The library states nineteen results of the literature as propositions. Sixteen of them are proved.
-The other three are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
+The library states nineteen results of the literature as propositions. Seventeen of them are proved.
+The other two are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
 
 ## What the library contains
 
@@ -118,7 +118,7 @@ Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of th
 ## Scope
 
 [`LatticeProb/External/`](LatticeProb/External/) states nineteen results of the literature as
-propositions, so that a formalization that cites one can carry it as a hypothesis. Sixteen are
+propositions, so that a formalization that cites one can carry it as a hypothesis. Seventeen are
 proved in the library with no hypothesis:
 
 | Proposition | Source | Proof |
@@ -139,10 +139,11 @@ proved in the library with no hypothesis:
 | `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
 | `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
+| `GilbargTrudingerZeroBoundaryApproximation` | Gilbarg–Trudinger, Section 7.5 | `LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds` |
 
-Three are stated without proof: `GilbargTrudingerBoundaryRegularity` (Gilbarg–Trudinger,
-Theorem 6.19), `GilbargTrudingerSchauderEstimate` (Theorem 6.6) and
-`GilbargTrudingerZeroBoundaryApproximation` (Section 7.5). No theorem of the library uses them.
+Two are stated without proof: `GilbargTrudingerBoundaryRegularity` (Gilbarg–Trudinger,
+Theorem 6.19) and `GilbargTrudingerSchauderEstimate` (Theorem 6.6). No theorem of the library
+uses them.
 [`critical-long-range-conductance`](https://github.com/nitromannitol/critical-long-range-conductance)
 takes them as hypotheses.
 

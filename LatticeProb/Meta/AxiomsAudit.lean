@@ -146,6 +146,7 @@ import LatticeProb.External.FeyDenBoerRedigCubicalClusterProved
 import LatticeProb.Analysis.Elliptic.SupEstimateProved
 import LatticeProb.Analysis.Elliptic.HolderExtensionProved
 import LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved
+import LatticeProb.Analysis.Elliptic.ZeroBoundaryApproximationProved
 import LatticeProb.Analysis.Sobolev.RellichConvolvedCompact
 
 /-!
@@ -916,4 +917,5 @@ library.
 #print axioms LatticeProb.External.gilbargTrudingerSupEstimate_holds
 #print axioms LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds
 #print axioms LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds
+#print axioms LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds
 #print axioms LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
