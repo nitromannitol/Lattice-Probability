@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteWalk at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteWalk at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBFourWalk
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18S1Geom
 
@@ -37,25 +37,25 @@ theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
   have hBL : ∃ s ∈ Icc (0 : ℝ) 1,
       ∃ t ∈ Icc (0 : ℝ) 1, C.B s = C.L t := by
     obtain ⟨s, hs, t, ht, e⟩ := hv_meet (H := sB z) (V := sL z) rfl rfl
-      (by simp [sL] <;> linarith) (by simp [sB] <;> linarith)
-      (by simp [sB, sL] <;> linarith) (by simp [sB, sL] <;> linarith)
-      (by simp [sB, sL] <;> linarith) (by simp [sB, sL] <;> linarith)
+      (by simp [sL]) (by simp [sB])
+      (by simp [sB, sL]) (by simp [sB, sL]; linarith)
+      (by simp [sB, sL]) (by simp [sB, sL]; linarith)
       C.hB C.hL
     exact ⟨s, hs, t, ht, e⟩
   have hLT : ∃ s ∈ Icc (0 : ℝ) 1,
       ∃ t ∈ Icc (0 : ℝ) 1, C.L s = C.T t := by
     obtain ⟨t, ht, s, hs, e⟩ := hv_meet (H := sT z) (V := sL z) rfl rfl
       (by simp [sL]) (by simp [sT])
-      (by simp [sT, sL] <;> linarith) (by simp [sT, sL] <;> linarith)
-      (by simp [sT, sL] <;> linarith) (by simp [sT, sL] <;> linarith)
+      (by simp [sT, sL]) (by simp [sT, sL]; linarith)
+      (by simp [sT, sL]; linarith) (by simp [sT, sL]; linarith)
       C.hT C.hL
     exact ⟨s, hs, t, ht, e.symm⟩
   have hBR : ∃ s ∈ Icc (0 : ℝ) 1,
       ∃ t ∈ Icc (0 : ℝ) 1, C.B s = C.R t := by
     obtain ⟨s, hs, t, ht, e⟩ := hv_meet (H := sB z) (V := sR z) rfl rfl
-      (by simp [sR] <;> linarith) (by simp [sB] <;> linarith)
-      (by simp [sB, sR] <;> linarith) (by simp [sB, sR] <;> linarith)
-      (by simp [sB, sR] <;> linarith) (by simp [sB, sR] <;> linarith)
+      (by simp [sR]) (by simp [sB])
+      (by simp [sB, sR]; linarith) (by simp [sB, sR]; linarith)
+      (by simp [sB, sR]) (by simp [sB, sR]; linarith)
       C.hB C.hR
     exact ⟨s, hs, t, ht, e⟩
   obtain ⟨W, hpW, hmW, htrace, hcost⟩ :=
@@ -87,6 +87,6 @@ theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
               (3 * lfppLen ξ f C.L + 3 * lfppLen ξ f C.T +
                 3 * lfppLen ξ f C.R) := add_le_add_left hB3 _
           _ = _ := by ac_rfl
-      _ ≤ 3 * c := by gcongr <;> exact C.hc
+      _ ≤ 3 * c := by gcongr; exact C.hc
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

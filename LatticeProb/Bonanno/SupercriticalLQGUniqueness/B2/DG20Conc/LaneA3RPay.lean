@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RPay at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RPay at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDefs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Mass
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Fatou
@@ -294,7 +294,7 @@ theorem laneA3R_eventual_hit_mass {Ω : Type*} [MeasurableSpace Ω] (P : Measure
         atTop (nhds (N : ℝ≥0∞)) := by
       convert ENNReal.Tendsto.mul tendsto_const_nhds
         (Or.inr (by simp : (1 : ℝ≥0∞) ≠ ⊤)) hfac
-        (Or.inl (by simp : (1 : ℝ≥0∞) ≠ 0)) using 1 <;> simp
+        (Or.inl (by simp : (1 : ℝ≥0∞) ≠ 0)) using 1; simp
     exact ENNReal.Tendsto.mul hfirst (Or.inr hLtop) tendsto_const_nhds (Or.inr (by simp))
   apply laneA3_eventual_visit_mass_of_near_cost s (fun j b => ω ∈ laneCHits γ j n K m b) A
     (fun b => ω ∈ laneCEventualHit γ n K m b) (fun b _ h => h) _ _ ?_ hcost

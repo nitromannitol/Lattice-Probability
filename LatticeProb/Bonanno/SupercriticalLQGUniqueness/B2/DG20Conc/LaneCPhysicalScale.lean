@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPhysicalScale at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPhysicalScale at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLargeKScale
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DSigma
@@ -34,11 +34,11 @@ theorem laneC_sigma_le_quarter_source_scale
         Real.rpow_le_rpow (by positivity) hA0 hε0.le
       _ ≤ 2 := by
         convert Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hε1
-          using 1 <;> norm_num
+          using 1; norm_num
   have hB0 : 1 + K * Real.log 4 ≤ 4 * (K : ℝ) := by nlinarith
   have h4 : (4 : ℝ) ^ Q.ε₀ ≤ 4 := by
     convert Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 4) hε1
-      using 1 <;> norm_num
+      using 1; norm_num
   have hKpow : 0 ≤ (K : ℝ) ^ Q.ε₀ := Real.rpow_nonneg (by positivity) _
   have hB : (1 + K * Real.log 4) ^ Q.ε₀ ≤
       4 * (K : ℝ) ^ Q.ε₀ := by

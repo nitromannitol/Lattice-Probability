@@ -44,7 +44,6 @@ theorem laneA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
   obtain ⟨K₂, hK₂⟩ := exists_nat_gt (4 / ζ)
   refine ⟨max 1 (max K₁ K₂), le_max_left _ _, ?_⟩
   intro K hK ζ₁ β α g M
-  intro ζ₁ β α g M
   have hK1 : (1 : ℝ) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
   have hK0 : (0 : ℝ) < K := by linarith
   have hKK₁ : K₁ ≤ K := (le_max_left _ _).trans ((le_max_right _ _).trans hK)

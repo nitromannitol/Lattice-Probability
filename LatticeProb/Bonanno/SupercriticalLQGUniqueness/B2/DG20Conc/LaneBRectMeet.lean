@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBRectMeet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBRectMeet at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterWalk
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Strong.Glue
 import LatticeProb.Bonanno.LQGMetric.Topo.RectMeet
@@ -35,7 +35,6 @@ theorem laneB_rect_crossings_meet {x₀ x₁ y₀ y₁ : ℝ}
   have hrev_mem (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       1 - t ∈ Icc (0 : ℝ) 1 := by constructor <;> linarith [ht.1, ht.2]
   have hrev (F : ℝ → ℂ) (t : ℝ) : Strong.seg F 1 0 t = F (1 - t) := by
-    congr 1
     dsimp [Strong.seg]
     ring
   rcases hP with hP | hP <;> rcases hQ with hQ | hQ

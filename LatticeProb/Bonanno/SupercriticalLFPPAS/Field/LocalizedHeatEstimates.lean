@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed. -/
+   source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedPolarFormula
 import LatticeProb.Bonanno.SupercriticalLFPPAS.Field.LocalizedApproximation
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedTail
@@ -392,7 +392,7 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
             (C * (2 / (2 * δ) * tailK A)) := hTailRaw
       _ = 4 * Real.exp (-L ^ 2 / 8) * (C * (1 / δ * tailK A)) := by
         rw [hTailExp]
-        congr 2 <;> ring
+        congr 2; ring
   have hI : |polarInt (fun _ _ => 1) (fun r z => H r z ω) (δ, z)| ≤
       C * (2 / δ * tailK A) := by
     have hI₀ := abs_polarInt_gauss_le (ε := δ) (A := A) (C := C)
@@ -405,7 +405,7 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
     field_simp [ne_of_gt hδ.1]
   have hZtail : 1 - plZ q δ hδ ≤ 2 * Real.exp (-L ^ 2 / 8) := by
     rw [hradDiv] at hZtail₀
-    convert hZtail₀ using 1 <;> congr 1 <;> ring
+    convert hZtail₀ using 1; congr 1; ring
   have hExpTail : Real.exp (-L ^ 2 / 8) ≤ Real.exp (-8) := by
     apply Real.exp_le_exp.mpr
     have hL16 : 16 ≤ L := hℓ'.trans hL
@@ -476,7 +476,7 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
     calc Z⁻¹ * N - I = Z⁻¹ * (N - Z * I) := by
           rw [mul_sub, ← mul_assoc, hZZ]
           ring
-      _ = Z⁻¹ * (N - I + (1 - Z) * I) := by congr 1 <;> ring
+      _ = Z⁻¹ * (N - I + (1 - Z) * I) := by congr 1; ring
       _ = Z⁻¹ * (-T + (1 - Z) * I) := by rw [hNI]
   have hErrAbs : |uniformLocalizedHeatField δ L hδ (h ω) z -
       LQGMetric.heatMollify δ (h ω) z| ≤

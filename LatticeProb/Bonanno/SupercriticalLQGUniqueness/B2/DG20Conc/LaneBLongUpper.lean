@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLongUpper at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLongUpper at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAroundUpper
 
  
@@ -65,7 +65,7 @@ theorem laneB_long_rectangle_of_large_around {R : ℝ} (hR : 24 ≤ R)
           {z : ℂ | R < dist z 0 ∧ dist z 0 < 2 * R}
           (sphere 0 R) (sphere 0 (2 * R)) ≤
         (M : ℝ≥0∞) * ENNReal.ofReal bnd := by
-    convert hbound using 1 <;> dsimp [M, N, m] <;> push_cast <;> ring
+    convert hbound using 1; dsimp [M, N, m]; push_cast; ring
   have hreal : (M : ℝ) * bnd ≤ (400 * R) * bnd :=
     mul_le_mul_of_nonneg_right hfactor hbnd
   have hcmp : (M : ℝ≥0∞) * ENNReal.ofReal bnd ≤

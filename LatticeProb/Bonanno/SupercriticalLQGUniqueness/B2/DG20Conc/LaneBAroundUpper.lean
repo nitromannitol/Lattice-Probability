@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAroundUpper at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAroundUpper at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterSeparator
 import LatticeProb.Bonanno.LQGMetric.LFPP.ContMetric
 import LatticeProb.Bonanno.LQGMetric.LFPP.Length
@@ -83,6 +83,6 @@ theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
         push_cast
         ring
   have h := laneB_le_mul_of_forall_pos_add (36 * n) (by positivity) hmul
-  convert h using 1 <;> simp only [n] <;> push_cast <;> ring
+  convert h using 1; simp only [n]; push_cast; ring
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

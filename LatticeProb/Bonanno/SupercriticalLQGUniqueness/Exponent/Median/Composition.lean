@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Exponent.Median.Composition at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module SupercriticalLQGUniqueness.Exponent.Median.Composition at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Bridge
 
@@ -294,13 +294,13 @@ theorem log_bound_of_triple_exp_sandwich
     simp only [ENNReal.toReal_mul, ENNReal.toReal_inv,
       ENNReal.toReal_ofReal (Real.exp_pos _).le,
       ENNReal.toReal_ofReal hu.le] at h
-    convert h using 1 <;> simp [Real.exp_add, Real.exp_neg] <;> ring
+    convert h using 1; simp [Real.exp_add, Real.exp_neg]; ring
   have hhir : a.toReal ≤ Real.exp (x + y + z) * v := by
     have h := (ENNReal.toReal_le_toReal hat.ne (by finiteness)).mpr hhi
     simp only [ENNReal.toReal_mul,
       ENNReal.toReal_ofReal (Real.exp_pos _).le,
       ENNReal.toReal_ofReal hv.le] at h
-    convert h using 1 <;> simp [Real.exp_add] <;> ring
+    convert h using 1; simp [Real.exp_add]; ring
   have har : 0 < a.toReal := ENNReal.toReal_pos ha0.ne' hat.ne
   exact ⟨ha0, hat,
     Exponent.HeatVersion.log_median_bound_of_sandwich hu hv hlam har hlor hhir hqu hqv⟩

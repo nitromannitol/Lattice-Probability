@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAllScalesInsideTail at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAllScalesInsideTail at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAllScalesInsideEvent
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistRateCompact
@@ -107,7 +107,7 @@ theorem exists_pt_dist_all_scales_inside_tail_of_inputs
            D' * Real.exp (-g * (Real.log T) ^ 2)) := by
           simpa only [A, B, D', g] using hrate T hlarge (n + 1)
       _ ≤ _ := by
-        convert ENNReal.ofReal_le_ofReal hreal using 1 <;> congr 1 <;> ring
+        convert ENNReal.ofReal_le_ofReal hreal using 1; congr 1; ring
   · have hsmall : T ≤ Real.exp H := le_of_lt (lt_of_not_ge hlarge)
     have hprob : P (ptDistAllScalesGood P W ξ Q ζ C n F V R T
         (fun k => (Real.log T + ζ * (k : ℝ)) / (R * (ξ : ℝ))))ᶜ ≤ 1 :=

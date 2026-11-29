@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
+   source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed; one proof step is completed after the replacement of a deprecated name.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Fin4
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.Glue
@@ -212,5 +212,7 @@ theorem lintegral_hatKill_eq_revKill (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 <
   convert h using 2 with ω ω
   · simp only [hatKill, indicator, Set.mem_ofPred_eq]
   · simp only [revKill, revHit, indicator, Set.mem_ofPred_eq]
+    funext ω
+    split_ifs <;> rfl
 
 end QuantumZipper.Williams

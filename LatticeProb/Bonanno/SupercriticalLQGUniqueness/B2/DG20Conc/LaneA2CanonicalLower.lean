@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CanonicalLower at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CanonicalLower at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CoarseSup
 
  
@@ -68,7 +68,7 @@ theorem laneA2_canonical_lower_of_unit_tail {ξ p Cneg cNeg : ℝ}
         change (1 / 8 : ℝ) *
           lenObs ξ (phiMN W P 0 (m - 3)) (rectAB 1 3) ω <
           (1 / 8) * T⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p) at hω
-        convert hω using 1 <;> ring
+        convert hω using 1; ring
       exact lt_of_mul_lt_mul_left hω' (by norm_num : (0 : ℝ) ≤ 1 / 8)
     exact (measure_mono hsets).trans (htail (Ω := Ω) P W hW (m - 3) T hT)
   exact hsplit.trans (add_le_add hc hfine)
