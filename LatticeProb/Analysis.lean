@@ -7,8 +7,6 @@ import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusHarmonicExtensionTes
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusLogEnergy
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusLogRegularity
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusShortPath
-import LatticeProb.Analysis.ShellsAndThickenings.AnnulusThickeningVolume
-import LatticeProb.Analysis.ShellsAndThickenings.BallFrontierThickening
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleAverageCentreContinuity
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleAverageLog
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.CircleAverageRadialContinuity
@@ -23,7 +21,6 @@ import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridAnnulusCountRpow
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridAnnulusTransfer
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridAnnulusTransferSubset
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridLocalMinLevels
-import LatticeProb.Analysis.PowerAndExponentialBounds.GridPowerDecay
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridValueCollisions
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LocalMinCountable
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogKernel
@@ -94,7 +91,6 @@ import LatticeProb.Analysis.CircularArcsAndWedges.WedgeRadiusPower
 import LatticeProb.Analysis.CircularArcsAndWedges.WedgeSineOrthogonality
 import LatticeProb.Analysis.CircularArcsAndWedges.WedgeSubcriticalPower
 import LatticeProb.Analysis.CircularArcsAndWedges.WedgeSurfaceIntegral
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ClosedBarrierTransfer
 import LatticeProb.Analysis.ClosedDiskExtensionInterpolation
 import LatticeProb.Analysis.ConeRadialIntegrals
 import LatticeProb.Analysis.CorrelatedBMHolder
@@ -102,6 +98,7 @@ import LatticeProb.Analysis.CutoffEnergyScales.AnnealedCutoffEnergy
 import LatticeProb.Analysis.CutoffEnergyScales.CriticalCutoffEnergy
 import LatticeProb.Analysis.CutoffEnergyScales.CriticalHeatScale
 import LatticeProb.Analysis.CutoffEnergyScales.IntegratedCutoffEnergy
+import LatticeProb.Analysis.CutoffEnergyScales.JumpKernelScaleUpper
 import LatticeProb.Analysis.CutoffEnergyScales.QuenchedCutoffEnergy
 import LatticeProb.Analysis.DissipativeSkewOperator
 import LatticeProb.Analysis.DyadicMeshGeometry
@@ -158,6 +155,7 @@ import LatticeProb.Analysis.ExcursionsAndConeVectors.ClockedAdjacentIntervalMini
 import LatticeProb.Analysis.ExcursionsAndConeVectors.ClockedCellIntervalMinima
 import LatticeProb.Analysis.ExcursionsAndConeVectors.ClockedCellIntervalStrict
 import LatticeProb.Analysis.ExcursionsAndConeVectors.ClockedCellWindowStrict
+import LatticeProb.Analysis.ExcursionsAndConeVectors.ClosedBarrierTransfer
 import LatticeProb.Analysis.ExcursionsAndConeVectors.CompactMinimaGridWindow
 import LatticeProb.Analysis.ExcursionsAndConeVectors.CompactSupportMeasure
 import LatticeProb.Analysis.ExcursionsAndConeVectors.ConeExcursionEndpoints
@@ -243,7 +241,6 @@ import LatticeProb.Analysis.HeatEquation.HeatMollify
 import LatticeProb.Analysis.HeatEquation.HeatParking
 import LatticeProb.Analysis.HeatEquation.HeatRepresentation
 import LatticeProb.Analysis.HeatEquation.HeatStrongMinimum
-import LatticeProb.Analysis.CutoffEnergyScales.JumpKernelScaleUpper
 import LatticeProb.Analysis.HessianAndViscosityEstimates.Alexandrov
 import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovLocal
 import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovTaylor
@@ -287,7 +284,6 @@ import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallIntegral
 import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallKernel
 import LatticeProb.Analysis.HessianAndViscosityEstimates.RieszKernelHolder
 import LatticeProb.Analysis.HessianAndViscosityEstimates.SegmentAveragePotential
-import LatticeProb.Analysis.ShellsAndThickenings.SegmentHittingAngle
 import LatticeProb.Analysis.HessianAndViscosityEstimates.SubMeanValueDistribution
 import LatticeProb.Analysis.HessianAndViscosityEstimates.ViscositySubMean
 import LatticeProb.Analysis.HessianAndViscosityEstimates.ViscositySubharmonic
@@ -347,12 +343,12 @@ import LatticeProb.Analysis.KolmogorovChentsov
 import LatticeProb.Analysis.LastLevelSmallScale
 import LatticeProb.Analysis.LipschitzApproximation.LipschitzMollification
 import LatticeProb.Analysis.LipschitzApproximation.LocallyLipschitzCompactSupport
+import LatticeProb.Analysis.LipschitzApproximation.MeasureExtOfSmoothTests
+import LatticeProb.Analysis.LipschitzApproximation.MonotoneGridApprox
 import LatticeProb.Analysis.LipschitzApproximation.SmoothApproxLocallyLipschitz
 import LatticeProb.Analysis.LocalBarrierTransfer
 import LatticeProb.Analysis.MatrixHeat
-import LatticeProb.Analysis.LipschitzApproximation.MeasureExtOfSmoothTests
 import LatticeProb.Analysis.MetricRescaling
-import LatticeProb.Analysis.LipschitzApproximation.MonotoneGridApprox
 import LatticeProb.Analysis.NNRatRightInf
 import LatticeProb.Analysis.NNRatRightInfValues
 import LatticeProb.Analysis.NegSobolev
@@ -372,6 +368,7 @@ import LatticeProb.Analysis.PowerAndExponentialBounds.DyadicInverseSquareSum
 import LatticeProb.Analysis.PowerAndExponentialBounds.ExpWeightedTailSummable
 import LatticeProb.Analysis.PowerAndExponentialBounds.ExponentialInversePower
 import LatticeProb.Analysis.PowerAndExponentialBounds.GeometricShellSums
+import LatticeProb.Analysis.PowerAndExponentialBounds.GridPowerDecay
 import LatticeProb.Analysis.PowerAndExponentialBounds.PowerBoundInterpolation
 import LatticeProb.Analysis.PowerAndExponentialBounds.PowerRatioScaling
 import LatticeProb.Analysis.PowerAndExponentialBounds.RayAsymptoticPower
@@ -439,6 +436,9 @@ import LatticeProb.Analysis.Schauder.SineSum
 import LatticeProb.Analysis.Schauder.Split
 import LatticeProb.Analysis.Schauder.Statement
 import LatticeProb.Analysis.Schauder.UnitCube
+import LatticeProb.Analysis.ShellsAndThickenings.AnnulusThickeningVolume
+import LatticeProb.Analysis.ShellsAndThickenings.BallFrontierThickening
+import LatticeProb.Analysis.ShellsAndThickenings.SegmentHittingAngle
 import LatticeProb.Analysis.ShellsAndThickenings.ShellGeometry
 import LatticeProb.Analysis.ShellsAndThickenings.ShellRadiusMargins
 import LatticeProb.Analysis.ShellsAndThickenings.ThickeningGeometry

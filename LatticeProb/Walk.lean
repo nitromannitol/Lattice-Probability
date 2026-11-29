@@ -58,6 +58,7 @@ import LatticeProb.Walk.CellWalks.CellConfigStoppedExitCollar
 import LatticeProb.Walk.CellWalks.CellConfigStoppedExitComparison
 import LatticeProb.Walk.CellWalks.CellConfigStoppedExitCurve
 import LatticeProb.Walk.CellWalks.CellConfigStoppedRepresentativeDistance
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import LatticeProb.Walk.CellWalks.CellularEmbeddingExteriorFrontier
 import LatticeProb.Walk.CellWalks.CellularEmbeddingFiniteExit
 import LatticeProb.Walk.CellWalks.CellularEmbeddingIsometricExterior
@@ -119,7 +120,6 @@ import LatticeProb.Walk.GraphClocks.AreaCurveBoundaryHit
 import LatticeProb.Walk.GraphClocks.AreaCurveGraphClockConvergence
 import LatticeProb.Walk.GraphClocks.BoundaryExitHitTime
 import LatticeProb.Walk.GraphClocks.BoundaryUnionHit
-import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import LatticeProb.Walk.GraphClocks.CellConfigVisitRange
 import LatticeProb.Walk.GraphClocks.CompactSegmentGraphClocks
 import LatticeProb.Walk.GraphClocks.ConnectedChainInfiniteRange
@@ -200,7 +200,6 @@ import LatticeProb.Walk.LocalLimitTheorem.LatticeKernel
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLTOne
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLTWindow
-import LatticeProb.Walk.RepresentativeStoppedLaws.LocalMeshFirstExitError
 import LatticeProb.Walk.LocalLimitTheorem.PairedFourier
 import LatticeProb.Walk.LocalLimitTheorem.PairedGaussMoments
 import LatticeProb.Walk.LocalLimitTheorem.PairedLocalCLT
@@ -968,6 +967,7 @@ import LatticeProb.Walk.RelabelledSeparation.RelabelledHittingTrace
 import LatticeProb.Walk.RelabelledSeparation.RelabelledSeparationMeasure
 import LatticeProb.Walk.RelabelledSeparation.RelabelledTraceSeparation
 import LatticeProb.Walk.RepresentativeStoppedLaws.CellNetworkLocalPreExitMesh
+import LatticeProb.Walk.RepresentativeStoppedLaws.LocalMeshFirstExitError
 import LatticeProb.Walk.RepresentativeStoppedLaws.ObservablePastedCollar
 import LatticeProb.Walk.RepresentativeStoppedLaws.ObservablePastedDistance
 import LatticeProb.Walk.RepresentativeStoppedLaws.ObservableStoppedCollar
@@ -984,6 +984,7 @@ import LatticeProb.Walk.RepresentativeStoppedLaws.ShiftedBrownianOscillation
 import LatticeProb.Walk.RepresentativeStoppedLaws.ShiftedBrownianOscillationAllIndices
 import LatticeProb.Walk.RepresentativeStoppedLaws.ShiftedIndexedBallContainment
 import LatticeProb.Walk.RepresentativeStoppedLaws.SourceRepresentativeStoppedLaw
+import LatticeProb.Walk.RepresentativeStoppedLaws.StoppedCurveRepresentativeDistance
 import LatticeProb.Walk.RepresentativeStoppedLaws.UniformCellNetworkBrownian
 import LatticeProb.Walk.RepresentativeStoppedLaws.UniformRepresentativeBrownian
 import LatticeProb.Walk.RepresentativeStoppedLaws.UniformRepresentativeBrownianPath
@@ -1096,7 +1097,6 @@ import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveFrontierCutoff
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveMembershipComparison
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveMembershipCutoff
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRelabel
-import LatticeProb.Walk.RepresentativeStoppedLaws.StoppedCurveRepresentativeDistance
 import LatticeProb.Walk.StoppedCurveLaws.StoppedPolygonalPrefix
 import LatticeProb.Walk.StoppedCurveLaws.StoppedSelectorCouplingPath
 import LatticeProb.Walk.StoppedCurveLaws.StoppedSelectorExitIndex
