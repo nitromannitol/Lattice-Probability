@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MoTInput.ConeRealization at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.MeshFamily
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.CellModel
@@ -103,6 +103,7 @@ abbrev BundleGeometry (w : Path2) (k : ℕ) :=
   Σ' h : IsLocallyFinite (CellFamily.mesh k) w,
     CellularEmbedding (MatedCRT.graph (CellFamily.mesh k) w h) 0
 
+omit [MeasurableSpace Ω] D in
 @[simp] theorem BundleGeometry.embedding_cell_cast {w w' : Path2} (k : ℕ) (h : w = w')
     (G : BundleGeometry w k) :
     (h ▸ G).2.cell = G.2.cell := by
@@ -139,7 +140,7 @@ theorem bundleGeometry_cell (ω : Ω) (k : ℕ) :
     have hb := bundleBM_eq_of_mem D ω hω
     rw [bundleGeometry, dite_eq_left hω, bundleCurve, ite_eq_left hω]
     change (hb.symm ▸ G).2.cell = _
-    exact (BundleGeometry.embedding_cell_cast (D := D) k hb.symm G).trans hcell
+    exact (BundleGeometry.embedding_cell_cast k hb.symm G).trans hcell
   · let H := ((meshGoodSetData D).property.2.1 (meshGoodPoint D)
       (meshGoodPoint_mem D)).2 k
     let G : BundleGeometry (bm (meshGoodPoint D)) k :=
@@ -150,7 +151,7 @@ theorem bundleGeometry_cell (ω : Ω) (k : ℕ) :
     have hb := bundleBM_eq_of_not_mem D ω hω
     rw [bundleGeometry, dite_eq_right hω, bundleCurve, ite_eq_right hω]
     change (hb.symm ▸ G).2.cell = _
-    exact (BundleGeometry.embedding_cell_cast (D := D) k hb.symm G).trans hcell
+    exact (BundleGeometry.embedding_cell_cast k hb.symm G).trans hcell
 
 /-- The all-sample dyadic random-cell family on the original bundle space. Its graph edge subtype
 and graph are exactly those of the mated-CRT map at each dyadic mesh. -/

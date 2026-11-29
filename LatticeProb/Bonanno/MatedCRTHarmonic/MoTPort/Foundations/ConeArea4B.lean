@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea4
@@ -79,7 +79,7 @@ lemma compl_U₀_nonempty : U₀ᶜ.Nonempty :=
   ⟨0, fun h => by have := box₀_subset_openSquare (U₀_subset_box₀ h); simp [openSquare] at this⟩
 
 /-- restricting the approximations to the open set does not change vague limits on it -/
-theorem isVagueLimitOn_of_restrict {U : Set ℂ} (hU : IsOpen U) {μs : ℕ → Measure ℂ}
+theorem isVagueLimitOn_of_restrict {U : Set ℂ} (_hU : IsOpen U) {μs : ℕ → Measure ℂ}
     {μ : Measure ℂ} (h : IsVagueLimitOn U (fun k => (μs k).restrict U) μ) :
     IsVagueLimitOn U μs μ := by
   refine ⟨h.1, h.2.1, fun f hf hfc hfU => ?_⟩

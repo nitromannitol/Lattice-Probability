@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.RampTestExhaustion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.ConeLemmaA10.RampTestExhaustion at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.ConeLemmaA10.AreaExactMass
 
 /-!
@@ -121,7 +121,7 @@ theorem integral_openBall_mul_of_test_expectations
         simpa [indicator_of_mem hz] using
           (tendsto_const_nhds.congr' (hev.mono fun n hn => hn.symm))
       · have hzero : ∀ n, f n z = 0 := fun n => QuantumZipper.FinArea.ramp_eq_zero n hz
-        simpa [indicator_of_notMem hz, hzero] using tendsto_const_nhds
+        simp [indicator_of_notMem hz, hzero]
     have hconv := tendsto_integral_of_dominated_convergence
       (fun z => U.indicator (fun _ : ℂ => (1 : ℝ)) z)
       (fun n => (hfnInt n).aestronglyMeasurable) hindInt
@@ -268,7 +268,7 @@ theorem integral_openBall_mul_of_test_expectations
         exact tendsto_const_nhds.congr' (hev.mono fun n hn => hn.symm)
       simpa [indicator_of_mem hz] using hftend.mul_const (G z)
     · have hzero : ∀ n, f n z = 0 := fun n => QuantumZipper.FinArea.ramp_eq_zero n hz
-      simpa [indicator_of_notMem hz, hzero] using tendsto_const_nhds
+      simp [indicator_of_notMem hz, hzero]
   have hright := tendsto_integral_of_dominated_convergence
     (fun z => B * U.indicator (fun _ : ℂ => (1 : ℝ)) z) hfGmeas hvolBound
     hfGbound (ae_of_all _ hGpoint)
@@ -471,7 +471,7 @@ theorem integral_unitDisk_mul_of_test_expectations
     · have hzero : ∀ n, z ∉ ball (0 : ℂ) (R n) := by
         intro n hn
         exact hz (hUnion ▸ mem_iUnion.mpr ⟨n, hn⟩)
-      simpa [indicator_of_notMem hz, hzero] using tendsto_const_nhds
+      simp [indicator_of_notMem hz, hzero]
   have hright := tendsto_integral_of_dominated_convergence
     (fun z => B * ((ball (0 : ℂ) 1).indicator (fun _ : ℂ => (1 : ℝ)) z))
     hGseqmeas hvolBound hGseqbound (ae_of_all _ hGpoint)

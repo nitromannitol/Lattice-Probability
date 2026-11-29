@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRectMotion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRectMotion at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCTwelveNear
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Blocks
 
@@ -39,14 +39,14 @@ private theorem laneC_translate_side₁ (x y a b : ℝ) :
   ext z
   constructor
   · rintro ⟨w, hw, rfl⟩
-    simp [rectAB, MarkedRect.side₁, Complex.add_re, Complex.add_im] at hw ⊢
+    simp [rectAB, MarkedRect.side₁] at hw ⊢
     rcases hw with ⟨h₁, ⟨h₂, h₃⟩⟩
     have hwre : w.re = 0 := h₁
     change w.re + x = x ∧ y ≤ w.im + y ∧ w.im + y ≤ y + b
     exact ⟨by linarith, ⟨by linarith, by linarith⟩⟩
   · intro hz
     refine ⟨z - ⟨x, y⟩, ?_, by ring⟩
-    simp [rectAB, MarkedRect.side₁, Complex.sub_re, Complex.sub_im] at hz ⊢
+    simp [rectAB, MarkedRect.side₁] at hz ⊢
     rcases hz with ⟨h₁, ⟨h₂, h₃⟩⟩
     have hzre : z.re = x := h₁
     change z.re - x = 0 ∧ 0 ≤ z.im - y ∧ z.im - y ≤ b
@@ -58,14 +58,14 @@ private theorem laneC_translate_side₂ (x y a b : ℝ) :
   ext z
   constructor
   · rintro ⟨w, hw, rfl⟩
-    simp [rectAB, MarkedRect.side₂, Complex.add_re, Complex.add_im] at hw ⊢
+    simp [rectAB, MarkedRect.side₂] at hw ⊢
     rcases hw with ⟨h₁, ⟨h₂, h₃⟩⟩
     have hwre : w.re = a := h₁
     change w.re + x = x + a ∧ y ≤ w.im + y ∧ w.im + y ≤ y + b
     exact ⟨by linarith, ⟨by linarith, by linarith⟩⟩
   · intro hz
     refine ⟨z - ⟨x, y⟩, ?_, by ring⟩
-    simp [rectAB, MarkedRect.side₂, Complex.sub_re, Complex.sub_im] at hz ⊢
+    simp [rectAB, MarkedRect.side₂] at hz ⊢
     rcases hz with ⟨h₁, ⟨h₂, h₃⟩⟩
     have hzre : z.re = x + a := h₁
     change z.re - x = a ∧ 0 ≤ z.im - y ∧ z.im - y ≤ b
@@ -78,10 +78,9 @@ private theorem laneC_rotate_set (x y a b : ℝ) :
   rw [mem_image_motion]
   simp only [coe_circI, Complex.inv_I, MarkedRect.toSet, rectAB,
     Complex.mem_reProdIm, mem_Icc, Complex.sub_re, Complex.sub_im,
-    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    Complex.mul_re, Complex.mul_im,
     Complex.I_re, Complex.I_im, Complex.neg_re, Complex.neg_im,
-    Complex.ofReal_re, Complex.ofReal_im, mul_zero, mul_one,
-    zero_mul, zero_add, add_zero, sub_zero, zero_sub, neg_mul,
+    zero_mul, zero_add, zero_sub, neg_mul,
     one_mul, neg_neg]
   constructor <;> intro h <;> rcases h with ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
@@ -94,10 +93,9 @@ private theorem laneC_rotate_side₁ (x y a b : ℝ) :
   simp only [coe_circI, Complex.inv_I, MarkedRect.side₁, rectAB,
     ite_true, Bool.false_eq_true, ite_false, Complex.mem_reProdIm,
     mem_Icc, mem_singleton_iff, Complex.sub_re, Complex.sub_im,
-    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    Complex.mul_re, Complex.mul_im,
     Complex.I_re, Complex.I_im, Complex.neg_re, Complex.neg_im,
-    Complex.ofReal_re, Complex.ofReal_im, mul_zero, mul_one,
-    zero_mul, zero_add, add_zero, sub_zero, zero_sub, neg_mul,
+    zero_mul, zero_add, zero_sub, neg_mul,
     one_mul, neg_neg]
   constructor <;> intro h <;> refine ⟨?_, ?_⟩ <;>
     (try constructor) <;> linarith [h.1, h.2]
@@ -110,10 +108,9 @@ private theorem laneC_rotate_side₂ (x y a b : ℝ) :
   simp only [coe_circI, Complex.inv_I, MarkedRect.side₂, rectAB,
     ite_true, Bool.false_eq_true, ite_false, Complex.mem_reProdIm,
     mem_Icc, mem_singleton_iff, Complex.sub_re, Complex.sub_im,
-    Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+    Complex.mul_re, Complex.mul_im,
     Complex.I_re, Complex.I_im, Complex.neg_re, Complex.neg_im,
-    Complex.ofReal_re, Complex.ofReal_im, mul_zero, mul_one,
-    zero_mul, zero_add, add_zero, sub_zero, zero_sub, neg_mul,
+    zero_mul, zero_add, zero_sub, neg_mul,
     one_mul, neg_neg]
   constructor <;> intro h <;> refine ⟨?_, ?_⟩ <;>
     (try constructor) <;> linarith [h.1, h.2]

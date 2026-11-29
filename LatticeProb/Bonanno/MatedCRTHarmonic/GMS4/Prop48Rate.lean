@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48Rate at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMS4.Prop48Rate at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48SecondMoment
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48NearMeasure
@@ -22,7 +22,7 @@ namespace MatedCRTHarmonic.GMS4
 def prop48RateAlpha (q ζ : ℝ) : ℝ := min (2 * q - 10 * ζ) ζ
 
 theorem prop48RateAlpha_pos {q ζ : ℝ}
-    (hq : 0 < q) (hζ : 0 < ζ) (hζq : ζ < q / 100) :
+    (_hq : 0 < q) (hζ : 0 < ζ) (hζq : ζ < q / 100) :
     0 < prop48RateAlpha q ζ := by
   unfold prop48RateAlpha
   apply lt_min

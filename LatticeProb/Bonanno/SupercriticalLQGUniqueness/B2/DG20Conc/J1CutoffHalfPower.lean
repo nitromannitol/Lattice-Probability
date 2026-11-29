@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffHalfPower at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffHalfPower at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffIndexed
 
  
@@ -22,7 +22,7 @@ theorem j1_half_parameter_from_full (Q : LQGMetric.WhiteNoise.PsiParams)
     (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀))) hT
     (by norm_num : (0 : ℝ) < 1 / 2)
   rw [← Real.rpow_mul (by positivity : (0 : ℝ) ≤ 2)] at h
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 theorem j1_half_cutoff_delta (ξ : ℝ) (hξ : 0 < ξ) :
     0 < (1 / (2 * ξ) : ℝ) ∧

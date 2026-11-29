@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.B4ExponentRelation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.B4ExponentRelation at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J2Defs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Window
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSqrtAbsorb
@@ -59,7 +59,7 @@ theorem b4_arith_mul {ln lm lk c C' A C76 sk gL gU t D : ℝ} (hlm : 0 < lm) (hl
     (hc : 0 < c) (hA : 0 < A) (ht : 0 < t) (hgL : 0 ≤ gL) (hgU : 0 ≤ gU) (hsk : 0 ≤ sk)
     (hL : Real.exp (-(C76 * sk)) * lm * lk ≤ ln) (hU : ln ≤ Real.exp (C76 * sk) * lm * lk)
     (hXL : c * gL ≤ lk) (hXU : lk ≤ C' * gU) (habs : Real.exp (|C76| * sk) ≤ A * t)
-    (hDA : A / c ≤ D) (hDB : A * C' ≤ D) (hD : 0 < D) :
+    (hDA : A / c ≤ D) (hDB : A * C' ≤ D) (_hD : 0 < D) :
     D⁻¹ * (gL * t⁻¹) * lm ≤ ln ∧ ln ≤ D * (gU * t) * lm := by
   have hE : 0 < Real.exp (|C76| * sk) := Real.exp_pos _
   have hAt : 0 < A * t := mul_pos hA ht

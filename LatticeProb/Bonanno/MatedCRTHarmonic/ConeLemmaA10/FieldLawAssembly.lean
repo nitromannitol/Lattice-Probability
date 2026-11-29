@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.ConeLemmaA10.FieldLawAssembly at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.ConeLemmaA10.FieldLawAssembly at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed for Lean v4.35: eLpNorm_one_eq_lintegral_enorm takes the measurability argument; MemLp is now the bound eLpNorm < ∞ and UniformIntegrable no longer contains measurability. -/
@@ -47,7 +47,7 @@ open MatedCRTHarmonic.GMS4.GMSA
 /-- Multiplication by a bounded observable preserves convergence of densities in `L¹`. -/
 theorem tendsto_integral_mul_of_abs_sub
     {X : Type*} [MeasurableSpace X] {μ : Measure X} {G : ℕ → X → ℝ} {g F : X → ℝ}
-    {B : ℝ} (hB : 0 ≤ B)
+    {B : ℝ} (_hB : 0 ≤ B)
     (hG : ∀ n, Integrable (G n) μ) (hg : Integrable g μ)
     (hF : AEStronglyMeasurable F μ)
     (hFbound : ∀ᵐ x ∂μ, ‖F x‖ ≤ B)
@@ -596,7 +596,7 @@ theorem compactTest_rootingPalm_identity
       (𝓝 (∫ p : Ω × ℂ,
         F (I.restrict (LQGMetric.pair0 (h p.1 +
           logRootingShift γ p.2))) ∂(P.prod ν))) := by
-    convert hCylinder.2.comp hradWithin using 1 <;> rfl
+    convert hCylinder.2.comp hradWithin using 1; rfl
   have hDensLogLimit : Tendsto dseq atTop
       (𝓝 (∫ p : Ω × ℂ,
         F (I.restrict (LQGMetric.pair0 (h p.1 +

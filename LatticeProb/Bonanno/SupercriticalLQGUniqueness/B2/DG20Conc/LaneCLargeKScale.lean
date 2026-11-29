@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLargeKScale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLargeKScale at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInputs
 
  
@@ -40,7 +40,7 @@ theorem laneC_source_outer_radius_lt_eighth
   have hmk : m ≤ K := by omega
   have hKreal : (1 : ℝ) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
   have hKe : (K : ℝ) ^ ε ≤ K := by
-    convert Real.rpow_le_rpow_of_exponent_le hKreal hε using 1 <;> norm_num
+    convert Real.rpow_le_rpow_of_exponent_le hKreal hε using 1; norm_num
   have hpowm : (2 : ℝ) ^ m = 2 * (2 : ℝ) ^ ((m : ℝ) - 1) := by
     calc
       (2 : ℝ) ^ m = (2 : ℝ) ^ (((m : ℝ) - 1) + 1) := by

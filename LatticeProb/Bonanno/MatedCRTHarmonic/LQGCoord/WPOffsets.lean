@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.WPOffsets at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.LQGCoord.WPOffsets at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.WPModulus
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ScaleKolm
@@ -443,7 +443,7 @@ theorem ae_tendsto_wMass (hX : IsWholePlaneGFF X P) {γ : ℝ} (hγ : 0 < γ) (h
         ((measurable_wMass hX γ hf δ _).aemeasurable.sub hL.aemeas)).ennreal_ofReal
   have hint : ∫⁻ ω, ∑' k, supG γ X δ f L (k + 2) ω ∂P ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top (lintegral_tsum_supG_le hX hγ hγ2 hW hf hL)
-  have hae := ae_lt_top' (AEMeasurable.ennreal_tsum fun k => hGm (k + 2)) hint
+  have hae := ae_lt_top' (AEMeasurable.tsum fun k => hGm (k + 2)) hint
   filter_upwards [hae, ae_goodCirc hX] with ω hω hg
   have hG0 : Tendsto (fun k => supG γ X δ f L (k + 2) ω) atTop (𝓝 0) :=
     ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne

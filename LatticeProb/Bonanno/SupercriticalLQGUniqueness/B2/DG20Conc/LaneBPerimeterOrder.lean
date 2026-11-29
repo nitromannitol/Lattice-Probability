@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterOrder at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterOrder at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteWalkMeet
 
@@ -32,17 +32,17 @@ theorem laneB_perimeterBlock_mem {m : ℤ} (hm : 0 ≤ m) {k : ℕ}
   rw [laneB_mem_boundaryBlocks_iff]
   unfold laneBPerimeterBlock
   dsimp
-  split_ifs <;> simp only [Prod.fst, Prod.snd, true_or, or_true, and_true] <;> omega
+  split_ifs <;> simp only [true_or, or_true, and_true] <;> omega
 
  
 
-theorem laneB_perimeterBlock_adj {m : ℤ} (hm : 0 ≤ m) {k : ℕ}
+theorem laneB_perimeterBlock_adj {m : ℤ} (_hm : 0 ≤ m) {k : ℕ}
     (hk : (k : ℤ) < 4 * (2 * m + 1)) :
     PercAdj4 (laneBPerimeterBlock m k) (laneBPerimeterBlock m (k + 1)) := by
   unfold PercAdj4 laneBPerimeterBlock
   dsimp
-  split_ifs <;> simp only [Prod.fst, Prod.snd, Nat.cast_add, Nat.cast_one,
-    true_and, and_true] <;> omega
+  split_ifs <;> simp only [
+    true_and] <;> omega
 
  
 
@@ -60,7 +60,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
       simp only [laneBPerimeterBlock, hcast]
       dsimp [q]
-      split_ifs <;> apply Prod.ext <;> simp only [Prod.fst, Prod.snd] <;> omega
+      split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := 3 * (2 * m + 1) + (m - b.2)
     have hq : 0 ≤ q := by dsimp [q]; omega
     refine ⟨q.toNat, ?_, ?_⟩
@@ -70,7 +70,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
       simp only [laneBPerimeterBlock, hcast]
       dsimp [q]
-      split_ifs <;> apply Prod.ext <;> simp only [Prod.fst, Prod.snd] <;> omega
+      split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := 2 * (2 * m + 1) + (m - b.1)
     have hq : 0 ≤ q := by dsimp [q]; omega
     refine ⟨q.toNat, ?_, ?_⟩
@@ -80,7 +80,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
       simp only [laneBPerimeterBlock, hcast]
       dsimp [q]
-      split_ifs <;> apply Prod.ext <;> simp only [Prod.fst, Prod.snd] <;> omega
+      split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := b.1 + m + 1
     have hq : 0 ≤ q := by dsimp [q]; omega
     refine ⟨q.toNat, ?_, ?_⟩
@@ -90,7 +90,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
       simp only [laneBPerimeterBlock, hcast]
       dsimp [q]
-      split_ifs <;> apply Prod.ext <;> simp only [Prod.fst, Prod.snd] <;> omega
+      split_ifs <;> apply Prod.ext <;> simp only <;> omega
 
  
 theorem laneB_perimeter_order_length_le {R : ℝ} (hR : 24 ≤ R) :

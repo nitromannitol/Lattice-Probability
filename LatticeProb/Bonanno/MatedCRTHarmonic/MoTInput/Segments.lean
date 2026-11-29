@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTInput.Segments at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.MoTInput.Segments at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTInput.CellModel
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.SLEInterfaces
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSLemma27.Bookkeeping
@@ -115,7 +115,7 @@ theorem segmentsContainBalls_of_coupling
       ENNReal.toReal_le_of_le_ofReal hCpow hprob'
     have hrpow : ε ^ (N : ℝ) = ε ^ s * ε ^ ((N : ℝ) - s) := by
       calc
-        ε ^ (N : ℝ) = ε ^ (s + ((N : ℝ) - s)) := by congr 1 <;> ring
+        ε ^ (N : ℝ) = ε ^ (s + ((N : ℝ) - s)) := by congr 1; ring
         _ = ε ^ s * ε ^ ((N : ℝ) - s) := Real.rpow_add hεpos _ _
     rw [Real.norm_eq_abs, abs_of_nonneg (ENNReal.toReal_nonneg)]
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg hεpos.le s)]

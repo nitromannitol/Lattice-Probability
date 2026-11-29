@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SmallSourceCutoffRawOfFull at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SmallSourceCutoffRawOfFull at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1SourceSmallCutoffTransfer
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneBXbigRealUniform
@@ -22,14 +22,14 @@ universe u
 theorem j1_small_source_cutoff_raw_tails_of_full
     {ξ p CN cN CP cP : ℝ} (hξ : 0 < ξ)
     (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
-    (C : ℝ) (hC : 0 ≤ C) (Kf : ℕ) (hKf : 64 ≤ Kf)
+    (C : ℝ) (_hC : 0 ≤ C) (Kf : ℕ) (hKf : 64 ≤ Kf)
     (hfull : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n : ℕ) (hK : Kf ≤ K) (hKn : K ≤ n)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n : ℕ) (_hK : Kf ≤ K) (_hKn : K ≤ n)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (i : Bool) (T : ℝ)
-        (hT : (2 : ℝ)^(((1 / 2 : ℝ) * (K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀))) < T),
+        (_hT : (2 : ℝ)^(((1 / 2 : ℝ) * (K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀))) < T),
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         P {ω | ∃ b ∈ I, ω ∈ j1SmallFullLowerEvent ξ W P K n i T L b} ≤
@@ -43,11 +43,11 @@ theorem j1_small_source_cutoff_raw_tails_of_full
     ∃ Cg cg : ℝ, 0 < Cg ∧ 0 < cg ∧
     ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n : ℕ) (hK : Kf ≤ K) (hKn : K ≤ n)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n : ℕ) (_hK : Kf ≤ K) (_hKn : K ≤ n)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (i : Bool) (T : ℝ)
-        (hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
+        (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         let T' := T^(1 / 2 : ℝ)

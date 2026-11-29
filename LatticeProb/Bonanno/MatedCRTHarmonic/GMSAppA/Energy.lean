@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.Energy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.GMSAppA.Energy at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA4
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.IG.GFF.AbsContCM
@@ -115,7 +115,7 @@ lemma sq_setIntegral_abs_le {g : ℂ → ℝ} {r : ℝ} (hr : 0 < r)
   have hJ := hconv.map_set_average_le (continuous_pow 2).continuousOn isClosed_Ici hvol0 hvolt
     (ae_of_all _ fun y => abs_nonneg (g y)) ((hg.abs).integrableOn_compact hKc)
     ((hg.abs.pow 2).integrableOn_compact hKc)
-  simp only [Function.comp_def, sq_abs, setAverage_eq, smul_eq_mul] at hJ
+  simp only [sq_abs, setAverage_eq, smul_eq_mul] at hJ
   have hpos : 0 < (volume.real K)⁻¹ := inv_pos.2 hvolr
   have h2 : ((volume.real K)⁻¹ * ∫ y in K, |g y|) ^ 2 * volume.real K ^ 2 =
       (∫ y in K, |g y|) ^ 2 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundFullRaw at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundFullRaw at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePRoundAll
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundFullUpperRaw
 
@@ -27,13 +27,13 @@ theorem j1_same_p_round_full_raw
       0 < CgN ∧ 0 < σN ∧ 0 < CgP ∧ 0 < σP ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n m : ℕ) (hK : 64 ≤ K) (hKn : K ≤ n)
-        (hmK : m + 1 ≤ K) (hR : R₀ ≤ (2 : ℝ)^m)
-        (hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n m : ℕ) (_hK : 64 ≤ K) (_hKn : K ≤ n)
+        (_hmK : m + 1 ≤ K) (_hR : R₀ ≤ (2 : ℝ)^m)
+        (_hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
-        (T : ℝ) (hT : 0 < T)
-        (hs : 3 < j1CoarseTailParameter ξ ((2 : ℝ)^(m+1)) T),
+        (T : ℝ) (_hT : 0 < T)
+        (_hs : 3 < j1CoarseTailParameter ξ ((2 : ℝ)^(m+1)) T),
         let s := j1CoarseTailParameter ξ ((2 : ℝ)^(m+1)) T
         P {ω | ∃ b ∈ j1NearbyIdx K,
           ENNReal.ofReal

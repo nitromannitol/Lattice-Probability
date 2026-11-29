@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPPhysicalSmall at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPPhysicalSmall at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BlockAroundScale
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPUpperUnion
 
@@ -21,16 +21,16 @@ universe u
 theorem j1_fixed_p_physical_small_high
     {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
-      ∀ (C : ℝ) (hC : 0 ≤ C), ∃ A CN cN CP cP : ℝ,
+      ∀ (C : ℝ) (_hC : 0 ≤ C), ∃ A CN cN CP cP : ℝ,
       0 < A ∧
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n : ℕ) (hK : 64 ≤ K) (hKn : K ≤ n)
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n : ℕ) (_hK : 64 ≤ K) (hKn : K ≤ n)
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (i : Bool) (T : ℝ)
-        (hT : Real.exp ((A + 5) * (C + 1) *
+        (_hT : Real.exp ((A + 5) * (C + 1) *
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)

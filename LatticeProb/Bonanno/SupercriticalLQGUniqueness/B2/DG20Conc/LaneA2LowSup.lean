@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowSup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowSup at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CoarseSup
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P18Zero
 
@@ -19,10 +19,10 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 theorem laneA2_low_sup :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (m : ℕ) (hm0 : 1 ≤ m) (hm2 : m ≤ 2)
-        (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
-        (ha1 : a ≤ 1) (hb1 : b ≤ 1) (M : ℝ) (hM : 0 < M),
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (m : ℕ) (_hm0 : 1 ≤ m) (_hm2 : m ≤ 2)
+        (a b : ℝ) (_ha : 0 ≤ a) (_hb : 0 ≤ b)
+        (_ha1 : a ≤ 1) (_hb1 : b ≤ 1) (M : ℝ) (_hM : 0 < M),
         P {ω | M < ⨆ z : (rectAB a b).toSet, |phiMN W P 0 m z ω|} ≤
           ENNReal.ofReal (C * Real.exp (-(M / A)^2 / Real.log 4)) := by
   obtain ⟨C₀, hC₀, htail⟩ := prop2_tail
@@ -92,10 +92,10 @@ theorem laneA2_low_sup :
 theorem laneA2_low_sup_all :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (m : ℕ) (hm2 : m ≤ 2)
-        (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
-        (ha1 : a ≤ 1) (hb1 : b ≤ 1) (M : ℝ) (hM : 0 < M),
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+        (m : ℕ) (_hm2 : m ≤ 2)
+        (a b : ℝ) (_ha : 0 ≤ a) (_hb : 0 ≤ b)
+        (_ha1 : a ≤ 1) (_hb1 : b ≤ 1) (M : ℝ) (_hM : 0 < M),
         P {ω | M < ⨆ z : (rectAB a b).toSet, |phiMN W P 0 m z ω|} ≤
           ENNReal.ofReal (C * Real.exp (-(M / A)^2 / Real.log 4)) := by
   obtain ⟨C, A, hC, hA, ht⟩ := laneA2_low_sup

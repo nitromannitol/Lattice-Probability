@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSCM.LocalMarkov at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSCM.LocalMarkov at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSCM.DataProcessing
@@ -62,6 +62,7 @@ theorem exists_localMarkov (hh : IsNormalizedWPGFF h P) (V : Opens ℂ)
   · filter_upwards [hharm, hG] with ω ⟨g, hg, hgrep⟩ hω
     exact ⟨g, hg, by rw [← hω]; exact hgrep⟩
 
+omit [MeasurableSpace Ω] in
 /-- The second circle average, hence the normalization difference, is
 measurable from the exterior whenever its circle misses the local disk. -/
 theorem measurable_normalization_increment_outside (V : Opens ℂ) (R : ℝ) (z₀ : ℂ)

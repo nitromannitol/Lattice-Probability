@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatAnnulusFieldLower at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatAnnulusFieldLower at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointOpenSmallLower
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.LenBasic
 
@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
 theorem dg20_annulus_crossing_lower_of_field_bound
     (ξ : ℝ) (φ : ℂ → ℝ) (z : ℂ) (a b R M : ℝ)
-    (hab : a < b)
+    (_hab : a < b)
     (hfield : ∀ x ∈ closedBall z R, |φ x| ≤ M) :
     ENNReal.ofReal (Real.exp (-(|ξ| * M)) * (b - a)) ≤
       crossLenIn ξ φ (closedBall z R) (sphere z a) (sphere z b) := by

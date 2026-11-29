@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RResampling at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RResampling at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RPhysical
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDefs
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSupportAnnulus
@@ -29,7 +29,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 universe u
 
  
-theorem laneC1R_le_of_frequently {X Y Z : ℝ} (hY : 0 ≤ Y)
+theorem laneC1R_le_of_frequently {X Y Z : ℝ} (_hY : 0 ≤ Y)
     (h : ∀ N : ℕ, ∃ j ≥ N, X ≤ (1 + ((j : ℝ) + 1)⁻¹) * Y + Z) : X ≤ Y + Z := by
   apply le_of_forall_pos_lt_add
   intro ε hε

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalRegularity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused binder names are renamed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalCompletion
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48UniformRegularity
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48ConeDisk
@@ -112,8 +112,7 @@ theorem prop48_ae_localEvent_of_versionGood_fixed
   have ha := havg z hz
   change ω ∈ MatedCRTHarmonic.Canon.referenceLocalEvent D hγ ε q ζ z
   simp only [MatedCRTHarmonic.Canon.referenceLocalEvent,
-    GMS4c.lemma49Event, MatedCRTHarmonic.Canon.referenceConditioningInput,
-    MatedCRTHarmonic.Canon.actualIGAverage,
+    GMS4c.lemma49Event,
     GMS4b.l46tZeroConeCellModel] at hg ⊢
   refine ⟨hg.1, hg.2, ?_⟩
   change max |fieldCircleAverage D hγ (ε ^ (q - 4 * ζ)) z ω|
@@ -158,7 +157,7 @@ theorem Prop48PrimedBorelLocalFactorInput.prop45_uniform_on_versions
     {D : IsMatingOfTreesCoupling γ P X X₀ hIG₀ B B' B₀ B₀' U ηL η η₀ bm}
     {hγ : γ ∈ Ioo (0 : ℝ) 2} {q ζ : ℝ}
     {H2 : ThickGMCReaders D}
-    (H3 : Prop48PrimedBorelLocalFactorInput D hγ q ζ H2)
+    (_H3 : Prop48PrimedBorelLocalFactorInput D hγ q ζ H2)
     {H HIG : ℝ → ℂ → Ω → ℝ}
     (hH : GMS4b.CircleAverageSupBound P H)
     (hHIG : GMS4b.CircleAverageSupBound P HIG)

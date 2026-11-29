@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointUniformTight at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointUniformTight at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointTight
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointWNLaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianLaw
@@ -26,7 +26,7 @@ theorem dg20_white_noise_point_tails_uniform_of_inputs
     ∃ M : ℝ, 0 < M ∧
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
         [IsProbabilityMeasure P] (W : WNSpace → Ω → ℝ)
-        (hW : IsWhiteNoise P W) (δ : Ioo (0 : ℝ) 1),
+        (_hW : IsWhiteNoise P W) (δ : Ioo (0 : ℝ) 1),
         let D := fun ω => lfppDOn (ξ : ℝ)
           (fun y => phiVer W P δ 1 y ω) U z w
         P {ω | ENNReal.ofReal M <

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaleArithmetic at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaleArithmetic at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistDyadicLowerTail
 
  
@@ -19,7 +19,7 @@ theorem pt_dist_rescale_cancel (lam : ℝ) (hlam : 0 < lam) (D : ℝ≥0∞) :
   rw [← mul_assoc, hprod, one_mul]
 
 theorem pt_dist_rescale_upper_bound
-    (lam M : ℝ) (hlam : 0 < lam) (hM : 0 ≤ M)
+    (lam M : ℝ) (hlam : 0 < lam) (_hM : 0 ≤ M)
     (D : ℝ≥0∞) (hD : D ≤ ENNReal.ofReal (M * lam)) :
     ENNReal.ofReal lam⁻¹ * D ≤ ENNReal.ofReal M := by
   have h : ENNReal.ofReal lam⁻¹ * D ≤
@@ -32,7 +32,7 @@ theorem pt_dist_rescale_upper_bound
   exact h.trans_eq hprod
 
 theorem pt_dist_rescale_lower_event
-    (lam T : ℝ) (hlam : 0 < lam) (hT : 0 < T)
+    (lam T : ℝ) (hlam : 0 < lam) (_hT : 0 < T)
     (D : ℝ≥0∞)
     (hD : ENNReal.ofReal lam⁻¹ * D < ENNReal.ofReal T⁻¹) :
     D < ENNReal.ofReal (T⁻¹ * lam) := by

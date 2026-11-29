@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CanonicalUpper at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CanonicalUpper at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CanonicalLower
 
  
@@ -22,7 +22,7 @@ universe u
 theorem laneA2_canonical_upper_of_unit_tail {ξ p Cpos cPos : ℝ}
     (hp : 0 < p) (hpHalf : p ≤ 1 / 2)
     (htail : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
-      (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
+      (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
       (m : ℕ) (T : ℝ), 3 < T →
         P {ω | T * LambdaN ξ W P m (ENNReal.ofReal p) *
           ellN ξ W P m (ENNReal.ofReal p) <

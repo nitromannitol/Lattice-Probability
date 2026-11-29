@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeasJoint at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
@@ -68,7 +68,7 @@ theorem continuous_iteratedFDeriv_snd_real {Ψ : ℝ → ℂ → ℝ}
 theorem measurable_apply_family {ψ : ℝ → TestC} (hψ : Continuous ψ) :
     Measurable fun p : ℝ × Field => p.2 (ψ p.1) :=
   measurable_uncurry_of_continuous_of_measurable (u := fun (x : ℝ) (h : Field) => h (ψ x))
-    (fun h => (map_continuous h).comp hψ) (fun x => measurable_distOn_apply _)
+    (fun h => (map_continuous h).comp hψ) (fun _x => measurable_distOn_apply _)
 /-- `(θ, y) ↦ φ(e^{-iθ} y)` is smooth -/
 theorem contDiff_rotPsi (φ : TestC) : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun p : ℝ × ℂ =>
     φ (Complex.exp (Complex.ofRealCLM (-p.1) * Complex.I) * p.2)) := by

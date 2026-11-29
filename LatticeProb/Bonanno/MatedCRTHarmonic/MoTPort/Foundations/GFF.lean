@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MoTPort.Foundations.GFF at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.MoTPort.Foundations.GFF at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
@@ -85,7 +85,11 @@ import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusMeas
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.ThinAnnulus
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Measurability
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.EReal.Lemmas
@@ -337,7 +341,7 @@ import Mathlib.MeasureTheory.Integral.Indicator
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.Nodes
 import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Data.Countable.Basic
+import Mathlib.Basic.Countable.Basic
 import Mathlib.Data.Finset.Basic
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgAffine
 import LatticeProb.Bonanno.LQGMetric.Metric.InternalOps

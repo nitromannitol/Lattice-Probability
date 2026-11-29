@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeMeet at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeMeet at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeJoinClip
 
  
@@ -58,22 +58,22 @@ theorem laneC_prime_next_meets_join (side : Fin 4) (i : Fin 4)
   fin_cases side
   · (apply hv_meet (H := laneCPrimeLongRect 0 i.succ)
         (V := laneCPrimeJoinMidRect 0 i) <;>
-        first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect] <;> (first | positivity | linarith)))
+        first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect]))
   · (apply hv_meet (H := laneCPrimeLongRect 1 i.succ)
         (V := laneCPrimeJoinMidRect 1 i) <;>
-        first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect] <;> (first | positivity | linarith)))
+        first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect]))
   · have h : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         d s = q t := by
       (apply hv_meet (H := laneCPrimeJoinMidRect 2 i)
           (V := laneCPrimeLongRect 2 i.succ) <;>
-          first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect] <;> (first | positivity | linarith)))
+          first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect]))
     obtain ⟨s, hs, t, ht, heq⟩ := h
     exact ⟨t, ht, s, hs, heq.symm⟩
   · have h : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         d s = q t := by
       (apply hv_meet (H := laneCPrimeJoinMidRect 3 i)
           (V := laneCPrimeLongRect 3 i.succ) <;>
-          first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect] <;> (first | positivity | linarith)))
+          first | assumption | (norm_num [laneCPrimeLongRect, laneCPrimeJoinMidRect]))
     obtain ⟨s, hs, t, ht, heq⟩ := h
     exact ⟨t, ht, s, hs, heq.symm⟩
 

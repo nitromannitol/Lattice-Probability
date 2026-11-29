@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaledAnnulusLowerBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaledAnnulusLowerBridge at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistScaledAnnulusCost
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistLowerMulArithmetic
 
@@ -18,7 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 theorem pt_dist_scaled_annulus_cross_le_point
     (ξ : ℝ) (F g : ℂ → ℝ) (z w : ℂ) (hzw : z ≠ w)
     (r C : ℝ) (hr1 : 1 ≤ r) (hr2 : r ≤ 2)
-    (hC : 0 ≤ C)
+    (_hC : 0 ≤ C)
     (hfieldCross :
       crossLenIn ξ (fun x => g ((r : ℂ) * x))
         (closedBall z ((3 * dist z w / 4) / r))

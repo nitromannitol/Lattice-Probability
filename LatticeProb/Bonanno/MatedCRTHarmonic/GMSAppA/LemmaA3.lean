@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.LemmaA3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.LemmaA3 at commit fdb5cad; only the module paths of local imports are changed, the attribute instance_reducible is added to class-valued definitions.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA3FieldMom
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.LemmaA3Main
@@ -178,6 +178,7 @@ theorem lemmaA3_nonneg (hp : 1 ≤ p) (hpp₀ : p < p₀) (hs0 : 0 < s)
   exact hres
 
 /-- the σ-algebra `σ(h_1(0))` -/
+@[instance_reducible]
 def cSigma {Ω : Type} [MeasurableSpace Ω] (h : Ω → DistC) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω => circleAvg (h ω) 1 0) inferInstance
 

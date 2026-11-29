@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffRate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffRate at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundSourceCutoffRaw
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1TwoRateAbsorb
 
@@ -25,7 +25,7 @@ theorem j1_cutoff_rate_pos {ξ c cg : ℝ}
   · positivity
 
 theorem j1_cutoff_half_lower_fine_rate
-    (ξ c cg D T : ℝ) (hξ : 0 < ξ) (hc : 0 < c) (hcg : 0 < cg)
+    (ξ c cg D T : ℝ) (_hξ : 0 < ξ) (_hc : 0 < c) (_hcg : 0 < cg)
     (hD : 0 < D) (hT : 0 < T) :
     Real.exp (-c * (Real.log (T^(1 / 2 : ℝ)))^2 / D) ≤
       Real.exp (-j1CutoffRate ξ c cg * (Real.log T)^2 / D) := by

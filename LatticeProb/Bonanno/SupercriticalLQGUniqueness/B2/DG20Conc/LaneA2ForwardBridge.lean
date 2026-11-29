@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ForwardBridge at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ForwardBridge at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Local698
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2QuantileBridge
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Exponent.Median.Bridge
@@ -21,8 +21,8 @@ theorem laneA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
       ∃ D : ℝ, 1 ≤ D ∧
         ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-          (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-          (B : ℝ) (hB : 1 ≤ B) (j : ℕ),
+          (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+          (B : ℝ) (_hB : 1 ≤ B) (j : ℕ),
           LambdaN ξ W P j (ENNReal.ofReal p) ≤ B →
           lambdaN ξ W P (j + 1) ≤ D * B * lambdaN ξ W P j := by
   obtain ⟨W₀, hW₀⟩ := exists_isWhiteNoise
@@ -60,8 +60,8 @@ theorem laneA2_forward_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
       ∃ D : ℝ, 1 ≤ D ∧
         ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
-          (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-          (B : ℝ) (hB : 1 ≤ B) (m : ℕ) (hm : 3 ≤ m),
+          (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
+          (B : ℝ) (_hB : 1 ≤ B) (m : ℕ) (_hm : 3 ≤ m),
           LambdaN ξ W P m (ENNReal.ofReal p) ≤ B →
           ellN ξ W P m (ENNReal.ofReal p) ≤
             D^3 * B^4 * ellN ξ W P (m - 3) (ENNReal.ofReal p) := by

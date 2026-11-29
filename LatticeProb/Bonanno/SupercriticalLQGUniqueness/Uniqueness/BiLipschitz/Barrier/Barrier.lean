@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.Barrier.Barrier at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.Barrier.Barrier at commit fdb5cad; only the module paths of local imports are changed; the definition Barrier is renamed IsBarrier, so that its name does not repeat its namespace.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.Frozen.WeylScale
 import LatticeProb.Bonanno.LQGMetric.Topo.RectCross
@@ -119,7 +119,7 @@ def dyadicAnnulus (n : ℕ) : EuclideanAnnulus :=
 
  
 
-def Barrier (D : LSCMetric) : Prop :=
+def IsBarrier (D : LSCMetric) : Prop :=
   ∀ n₀ M : ℕ, ∃ n, n₀ ≤ n ∧ (M : ℝ≥0∞) < acrossDist D (dyadicAnnulus n)
 
 

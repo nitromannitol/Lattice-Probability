@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1ShiftRate at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1ShiftRate at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1ThresholdShift
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2ThresholdExp
@@ -26,8 +26,7 @@ theorem j1_induction_parameter_large {A₀ C T : ℝ}
   let y : ℝ := Real.sqrt (K : ℝ)
   have hx : 1 ≤ x := by
     dsimp [x]
-    simpa using Real.sqrt_le_sqrt
-      (show (1 : ℝ) ≤ (K : ℝ) + 1 by positivity)
+    simp
   have hyx : y ≤ x := by
     dsimp [x, y]
     exact Real.sqrt_le_sqrt (by norm_num)

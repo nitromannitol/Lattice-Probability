@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RRate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RRate at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RRegular
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPowerRate
 
@@ -43,8 +43,7 @@ theorem laneA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
     (by norm_num) hζ
   obtain ⟨K₂, hK₂⟩ := exists_nat_gt (4 / ζ)
   refine ⟨max 1 (max K₁ K₂), le_max_left _ _, ?_⟩
-  intro K hK
-  intro ζ₁ β α g M
+  intro K hK ζ₁ β α g M
   have hK1 : (1 : ℝ) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
   have hK0 : (0 : ℝ) < K := by linarith
   have hKK₁ : K₁ ≤ K := (le_max_left _ _).trans ((le_max_right _ _).trans hK)

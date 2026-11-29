@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.TranslatedCostBadEvent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.TranslatedCostBadEvent at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.TranslatedPointCost
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.RealRandomTail
 
@@ -18,7 +18,7 @@ theorem dg20_translated_cost_bad_event
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     (ξ : ℝ) (F G : Ω → C(ℂ, ℝ)) (c : Ω → ℝ)
     (U : Set ℂ) (z w a : ℂ) (b : ℝ≥0∞) (M ζ : ℝ)
-    (hM : 0 ≤ M)
+    (_hM : 0 ≤ M)
     (hFG : ∀ᵐ ω ∂P, ∀ x, G ω x = F ω (x + a) - c ω)
     (hc : P {ω | M < |c ω|} ≤ ENNReal.ofReal ζ) :
     let A : Ω → ℝ≥0∞ := fun ω => b *

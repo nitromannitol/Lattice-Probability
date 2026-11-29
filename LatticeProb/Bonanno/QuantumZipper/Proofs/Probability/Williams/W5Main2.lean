@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Probability.Williams.W5Main2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.Probability.Williams.W5Main2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.W5Main1
 
@@ -117,7 +117,7 @@ theorem lintegral_killed_occ_all (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 < μ)
     rw [← lintegral_iSup hmeas
       (fun K K' h m => indicator_le_indicator (truncK_mono Φ _ h))]
     refine lintegral_congr fun m => ?_
-    simp only [iSup_indicator, indicator_apply, Set.mem_ofPred_eq]
+    simp only [indicator_apply, Set.mem_ofPred_eq]
     split_ifs
     · exact (iSup_truncK Φ _).symm
     · simp

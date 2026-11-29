@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointNormCompare at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointNormCompare at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.PtDistProbTransfer
 
  
@@ -13,7 +13,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
 theorem dg20_point_norm_compare_of_high_band
-    (lam C r : ℝ) (hlam : 0 < lam) (hC : 0 ≤ C)
+    (lam C r : ℝ) (_hlam : 0 < lam) (hC : 0 ≤ C)
     (hr1 : 1 ≤ r) (hr2 : r ≤ 2)
     (F H D : ℝ≥0∞)
     (hFH : F ≤ ENNReal.ofReal C * H)

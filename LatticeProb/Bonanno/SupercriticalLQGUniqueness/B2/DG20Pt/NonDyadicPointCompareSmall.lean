@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareSmall at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareSmall at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointCompareBox
 
  
@@ -19,7 +19,7 @@ theorem dg20_non_dyadic_point_compare_small
     (ε : ℝ) (hε : 0 < ε) :
     ∃ a : ℝ, 0 ≤ a ∧
       ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
-        (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
+        (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (ξ : ℝ) (z w : ℂ) (n : ℕ) (s : ℝ),
         0 < s → s ≤ 1 →
         let r : ℝ := (2 : ℝ) ^ s

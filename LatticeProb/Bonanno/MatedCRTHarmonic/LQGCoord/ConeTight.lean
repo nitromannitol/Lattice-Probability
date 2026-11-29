@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.LQGCoord.ConeTight at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.LQGCoord.ConeTight at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.LQGCoord.ConeArea
 import LatticeProb.Bonanno.MatedCRTHarmonic.MoTPort.Foundations.ConeArea6D
@@ -136,8 +136,8 @@ lemma lintegral_weight_le {lam s : ℝ} (hlam : 0 ≤ lam) (hs : 0 < s) {J : ℕ
     split_ifs
     · exact measurable_const.mul (measurable_one.indicator measurableSet_closedBall)
     · exact measurable_const
-  refine (setLIntegral_mono (Measurable.const_mul (Measurable.ennreal_tsum hm) _) hpt).trans ?_
-  rw [lintegral_const_mul _ (Measurable.ennreal_tsum hm), lintegral_tsum fun n => (hm n).aemeasurable]
+  refine (setLIntegral_mono (Measurable.const_mul (Measurable.tsum hm) _) hpt).trans ?_
+  rw [lintegral_const_mul _ (Measurable.tsum hm), lintegral_tsum fun n => (hm n).aemeasurable]
   refine mul_le_mul' le_rfl (ENNReal.tsum_le_tsum fun n => ?_)
   split_ifs
   · rw [lintegral_const_mul _ (measurable_one.indicator measurableSet_closedBall)]
@@ -244,7 +244,7 @@ theorem lintegral_tight_rpow_le (hX : IsWholePlaneGFF X P) {γ : ℝ} (hγ : 0 <
   set W : Ω → ℝ≥0∞ := wMassSup γ X δ (tF n) L with hW
   have hWm : AEMeasurable W P := by
     refine (continuous_abs.measurable.comp_aemeasurable hL.aemeas).ennreal_ofReal.add ?_
-    refine AEMeasurable.ennreal_tsum fun k => AEMeasurable.iSup fun m => AEMeasurable.iSup
+    refine AEMeasurable.tsum fun k => AEMeasurable.iSup fun m => AEMeasurable.iSup
       fun i => (continuous_abs.measurable.comp_aemeasurable
         ((measurable_wMass hX γ (tWinFun n) δ _).aemeasurable.sub hL.aemeas)).ennreal_ofReal
   have hWint : ∫⁻ ω, W ω ∂P ≤ ENNReal.ofReal (1 * δ ^ (2 + γ ^ 2 / 2) * K) :=
@@ -361,7 +361,7 @@ theorem ae_tight_wp (hX : IsWholePlaneGFF X P) {γ : ℝ} (hγ : 0 < γ) (hγ2 :
     refine (ENNReal.measurable_ofReal.comp ((measurable_cInc hX _ _ _ _).const_mul γ).exp
       ).aemeasurable.mul ?_
     refine (continuous_abs.measurable.comp_aemeasurable (hL n).aemeas).ennreal_ofReal.add ?_
-    refine AEMeasurable.ennreal_tsum fun k => AEMeasurable.iSup fun m => AEMeasurable.iSup
+    refine AEMeasurable.tsum fun k => AEMeasurable.iSup fun m => AEMeasurable.iSup
       fun i => (continuous_abs.measurable.comp_aemeasurable
         ((measurable_wMass hX γ (tWinFun n) _ _).aemeasurable.sub (hL n).aemeas)).ennreal_ofReal
   set T' : ℕ → Ω → ℝ≥0∞ := fun n => (hTm n).mk with hT'

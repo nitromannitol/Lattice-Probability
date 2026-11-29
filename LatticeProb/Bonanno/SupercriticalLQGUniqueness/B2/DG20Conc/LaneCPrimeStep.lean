@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeStep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeStep at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeMeet
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.LaneCBridgeGeneric
 
@@ -25,7 +25,7 @@ private theorem laneC_prime_next_target (side : Fin 4) (i : Fin 4) :
     (laneCPrimeLongRect side i.succ).side₂ =
       (laneCPrimePrefixRect side i.succ).side₂ := by
   fin_cases side <;> simp [laneCPrimeLongRect, laneCPrimePrefixRect,
-    MarkedRect.side₂, Fin.val_succ, laneCPrimeFin4AsFin5] <;> ring
+    MarkedRect.side₂, Fin.val_succ] <;> ring
 
 theorem laneC_prime_step {ξ : ℝ} {f : ℂ → ℝ}
     (side : Fin 4) (i : Fin 4)

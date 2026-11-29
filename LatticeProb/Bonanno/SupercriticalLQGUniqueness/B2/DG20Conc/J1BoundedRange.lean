@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1BoundedRange at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1BoundedRange at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BlockUnion
 
  
@@ -13,7 +13,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 theorem j1_bounded_sqrt_range {A₀ C : ℝ}
     (hA₀ : 0 < A₀) (hC : 0 ≤ C) :
     ∃ c : ℝ, 0 < c ∧
-      ∀ (K : ℕ) (hK : 1 ≤ K) (T : ℝ) (hT : 3 < T),
+      ∀ (K : ℕ) (_hK : 1 ≤ K) (T : ℝ) (_hT : 3 < T),
         T ≤ Real.exp (A₀ * (C + 1) * Real.sqrt ((K : ℝ) + 1)) →
         1 ≤ (5 : ℝ)^K * Real.exp (-c * (Real.log T)^2) := by
   let D : ℝ := A₀ * (C + 1)

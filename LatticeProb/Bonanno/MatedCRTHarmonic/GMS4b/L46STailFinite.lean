@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4b.L46STailFinite at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.GMS4b.L46STailFinite at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46STailAsymptotic
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SLogCompare
 
@@ -100,11 +100,11 @@ theorem l46s_coupling_degree_tail_superpoly
     have hcard := l46s_finite_interval_card_power hε hp
     have htail' : Real.exp (-(MatedCRT.lemma25TailC₁ *
         (⌈(Real.log ε⁻¹) ^ (1 + ζ / 2)⌉₊ : ℕ))) ≤ ε ^ (s + (p + 1)) := by
-      convert htail using 1 <;> ring
+      convert htail using 1
     convert l46s_coupling_degree_tail_power D hε
       (Finset.Icc ⌈-(ε ^ (-p)) / ε⌉ (⌈(ε ^ (-p)) / ε⌉ + 1))
       ⌈(Real.log ε⁻¹) ^ (1 + ζ / 2)⌉₊
-      (K := 6) (b := p + 1) (r := s) (by norm_num) hcard htail' using 1 <;> ring
+      (K := 6) (b := p + 1) (r := s) (by norm_num) hcard htail' using 1
   let : IsProbabilityMeasure P := D.isProbabilityMeasure
   exact exists_bound_of_eventually (fun _ => prob_le_one) hev
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperUnion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperUnion at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperPhysicalPoint
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.DG20Conc.J1BlockCountRadius
 
@@ -26,13 +26,13 @@ theorem j1_source_round_upper_union
       24 ≤ R₀ ∧ 0 < A ∧ 0 < CP ∧ 0 < cP ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
-        (K n m : ℕ) (hK : 64 ≤ K) (hKn : K ≤ n) (hmK : m ≤ K)
-        (hR : R₀ ≤ (2 : ℝ)^m)
-        (hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
-        (hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
+        (K n m : ℕ) (_hK : 64 ≤ K) (hKn : K ≤ n) (_hmK : m ≤ K)
+        (_hR : R₀ ≤ (2 : ℝ)^m)
+        (_hRK : (2 : ℝ)^m ≤ 2 * (K : ℝ))
+        (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
-        (hT : Real.exp (A * Real.sqrt ((K : ℝ) + 1)) ≤ T),
+        (_hT : Real.exp (A * Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <

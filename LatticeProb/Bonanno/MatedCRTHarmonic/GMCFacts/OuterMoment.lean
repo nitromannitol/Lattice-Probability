@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMCFacts.OuterMoment at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMCFacts.OuterMoment at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMCFacts.BallMoment
 
 /-!
@@ -228,6 +228,7 @@ theorem exists_uniform_moment_uM (hH : LQGDimension.IsGFFCircleAverage H P)
   gcongr
   exact hC₀ k j hkj
 
+omit [MeasurableSpace Ω] in
 lemma uM_pos (γ : ℝ) (z₀ : ℂ) (k j : ℕ) (v : ℂ) (ω : Ω) : 0 < uM γ H z₀ k j v ω :=
   Finset.sum_pos (fun _ _ => mul_pos (by positivity) (mul_pos (Real.rpow_pos_of_pos
     (QuantumZipper.radius_pos _) _) (Real.exp_pos _))) (grid_nonempty j)
