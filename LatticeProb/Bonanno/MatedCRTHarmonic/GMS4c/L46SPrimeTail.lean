@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4c.L46SPrimeTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.GMS4c.L46SPrimeTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46SCount
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4b.L46STail
@@ -102,7 +102,7 @@ theorem innerDegreeBoundPolylog_prime_coupled
       have hin := l46s_prime_le_on_good_event (hω hc hw hr) z hz
       have hlog' : ((9 * ((n + 1) ^ (2 * k) : ℕ∞) : ℕ∞) : ℝ≥0∞) ≤
           ENNReal.ofReal (Real.log ε⁻¹ ^ ((2 * k : ℝ) * (1 + ζ) + 1)) := by
-        convert l46s_graphball_ENNReal_le_polylog hlog using 1 <;> simp [n]
+        convert l46s_graphball_ENNReal_le_polylog hlog using 1; simp [n]
       exact (not_lt_of_ge (le_trans (by exact_mod_cast hin) hlog')) hbad
     have hPcover : P Ecover ≤ ENNReal.ofReal (C₁ * ε ^ s) := hcover ε hε
     have hPwindow : P Ewindow ≤ ENNReal.ofReal (C₂ * ε ^ s) := hwindow ε hε
@@ -134,7 +134,7 @@ theorem innerDegreeBoundPolylog_prime_coupled
           congr 1
           dsimp [C]
           ring
-  convert (exists_bound_of_eventually (fun _ => prob_le_one) hev) using 1 <;>
+  convert (exists_bound_of_eventually (fun _ => prob_le_one) hev) using 1;
     simp only [Nat.cast_mul, Nat.cast_ofNat, cellModelOfCoupling]
   funext C
   rfl

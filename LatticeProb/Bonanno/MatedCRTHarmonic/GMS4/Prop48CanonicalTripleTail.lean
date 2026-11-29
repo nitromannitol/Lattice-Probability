@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMS4.Prop48CanonicalTripleTail at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module MatedCRTHarmonic.GMS4.Prop48CanonicalTripleTail at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS4.Prop48CanonicalTripleSpatial
 
 /-!
@@ -58,9 +58,6 @@ theorem prop48_bad_probability_le_of_spatial_variance_triple
   · have hbound : 0 < ε ^ α * N := mul_pos hpow hN
     have hfluc := GMS4.measure_gt_le_of_lintegral_sq_le (P.restrict E)
       (by
-        change AEMeasurable
-          (GMS4O.p48oPrimedFluctuationTriple D hγ ε q ζ domain f)
-          (P.restrict E)
         exact (aemeasurable_primedFluctuationTriple D hγ hε.le q ζ hadm).mono_measure
           Measure.restrict_le_self)
       hbound hvar

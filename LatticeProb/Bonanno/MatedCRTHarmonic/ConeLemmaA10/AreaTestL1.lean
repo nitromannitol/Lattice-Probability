@@ -118,7 +118,7 @@ lemma uniformIntegrable_one_of_uniform_eLpNorm_gt_one
       calc
         eLpNorm (F k) 1 ν ≤
             eLpNorm (F k) q ν * ν Set.univ ^ a := by
-              convert hqcomp using 1 <;> simp [a]
+              convert hqcomp using 1; simp [a]
         _ ≤ C * δ ^ a := by
               exact mul_le_mul
                 ((eLpNorm_mono_measure (F k) hνle).trans (hbound k))
