@@ -10,7 +10,7 @@ Brownian motion, plane topology and Liouville quantum gravity. It is the shared 
 formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here once,
 and each formalization imports it.
 
-The library has 10010 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
+The library has 10007 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
 Its theorems are standard results, and each principal theorem cites its source in its docstring.
 The library states nineteen results of the literature as propositions. Seventeen of them are proved.
 The other two are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
@@ -215,7 +215,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 10010 modules
+LatticeProb/             the library, about 1.6 million lines of Lean in 10007 modules
   External/              the Gilbarg–Trudinger results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
@@ -248,12 +248,16 @@ modules from
 [`subdiffusive-process`](https://github.com/nitromannitol/subdiffusive-process);
 [`NOTICE`](NOTICE) lists the files and the commits.
 
-The directory `LatticeProb/Bonanno/` is copied from Leonardo Bonanno's
+The modules of the folders `LatticeProb/LQG/Metric/`, `LatticeProb/LQG/MatedCRT/`, `LatticeProb/LQG/QuantumZipper/`,
+`LatticeProb/LQG/Dimension/`, `LatticeProb/LQG/HigherDim/`, `LatticeProb/LQG/Supercritical/`,
+`LatticeProb/Walk/ReflectedGMS/`, `LatticeProb/Walk/Reflected/`, `LatticeProb/Prob/BrownianBalls/`,
+`LatticeProb/Network/MeshOnly/` and `LatticeProb/Gauss/GaussianLQG.lean` (until the reorganization recorded in
+[`MIGRATION.md`](MIGRATION.md) they formed `LatticeProb/Bonanno/`) are copied from Leonardo Bonanno's
 [`lean-formalizations`](https://github.com/leobon12/lean-formalizations), at commit `31e7483` and, for
 the modules added later, at commit `fdb5cad` (same Lean sources). This code is copied source, not a
 dependency. Every copied file names its source module and commit in its header and lists any edit
-made for the port. [`NOTICE`](NOTICE) lists the modules of that directory that are original to this
-library, and the modules of `LatticeProb/Bonanno/MatedCRTHarmonic/Planar/Topology/Jordan/`, which are
+made for the port. [`NOTICE`](NOTICE) lists the modules of those folders that are original to this
+library, and the modules of `LatticeProb/LQG/MatedCRT/Planar/Topology/Jordan/`, which are
 that repository's port of R. Kirov's [`jordan_pick`](https://github.com/rkirov/jordan_pick).
 
 The directories `LatticeProb/Percolation/Critical/`, `LatticeProb/Percolation/CriticalZ3/`,
@@ -264,7 +268,7 @@ the Apache License 2.0 (text in [`licenses/OpenAI-math-Apache-2.0.txt`](licenses
 Declaration names, statements and proofs are unchanged. Every copied file names its source file and
 commit in its header, and gives its module path in place of the source module `OAI.<path>`.
 
-113 modules outside that directory, among them those on curve spaces and curve length, optional
+113 modules outside those folders, among them those on curve spaces and curve length, optional
 stopping, finite Dirichlet problems, couplings, Gaussian concentration and comparison, and Brownian
 motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are listed below.
 

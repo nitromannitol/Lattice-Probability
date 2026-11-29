@@ -123,8 +123,8 @@ separate LICENSE; this notice asserts no additional historical license grant.
 The destination library's existing LICENSE is unchanged. No new third-party
 source payload or package dependency is introduced.
 
-LatticeProb/Bonanno/ (branch lean-v4.35): copied from Leonardo Bonanno's lean-formalizations,
-https://github.com/leobon12/lean-formalizations, commit 31e7483e (module paths prefixed by LatticeProb.Bonanno; each copied
+Modules of the folders LatticeProb/LQG/Metric/, LatticeProb/LQG/MatedCRT/, LatticeProb/LQG/QuantumZipper/, LatticeProb/LQG/Dimension/, LatticeProb/LQG/HigherDim/, LatticeProb/LQG/Supercritical/, LatticeProb/Walk/ReflectedGMS/, LatticeProb/Walk/Reflected/, LatticeProb/Prob/BrownianBalls/, LatticeProb/Network/MeshOnly/ and LatticeProb/Gauss/GaussianLQG.lean (branch lean-v4.35; until the reorganization recorded in MIGRATION.md these formed LatticeProb/Bonanno/, and their module paths were prefixed by LatticeProb.Bonanno): copied from Leonardo Bonanno's lean-formalizations,
+https://github.com/leobon12/lean-formalizations, commit 31e7483e (each copied
 file names its source module in its header). The following modules under LatticeProb/LQG/Metric/Field/ are original
 to this library: CircleAvgVersion, CircleBumpRadial, CirclePairing, CircleParameter, LQGMeasureFieldMeasurable,
 LQGMeasureFieldMeasurableAmbient, RadialPointIntegrals, RadialPointRotation, WholePlaneCov, WholePlaneLateral. Apart from
@@ -144,13 +144,13 @@ WindowHitGoodCell. The other modules of that directory (CodeMeasurable, CodeMeas
 GeomTopTransfer, HypothesisTransfer, HypothesisTransferGMS, HypothesisTransferSplit, InterpolatedConvergence,
 LineConnectedMeasurable, LineConnectedPoint, Theorem116, Theorem116Statement, ValidCodeSet, WalkIdentification,
 WalkJumpChainLaw, WalkSRWLaw, WalkStepPath, WeakConvergenceTransfer) are copied from the same repository at commit
-fdb5cad, from its directory Walk/ReflectedGMS/GMS, and name their source module in their header.
-Further modules of LatticeProb/Bonanno/ are copied from the same repository at commit fdb5cad (its Lean sources are those
+fdb5cad, from its directory ReflectedGMS/GMS, and name their source module in their header.
+Further modules of those folders are copied from the same repository at commit fdb5cad (its Lean sources are those
 of 31e7483e), from its directories BouRabeeGwynne, HigherDimLFPP, LQGDimension, LQGMetric, MatedCRTHarmonic, MeshOnly, QuantumZipper and
 SupercriticalLQGUniqueness. Where only some declarations of a source file
 are used, the copied file keeps those in their source order, with statements and proofs unchanged, and its header states
 that the others are omitted; every edit made for Lean v4.35 is listed in the header of the file concerned.
-In MatedCRTHarmonic/GMCUpper/Model.lean, CircleBox.lean and CircleCover.lean, the sample space of the circle-average
+In LatticeProb/LQG/MatedCRT/GMCUpper/Model.lean, CircleBox.lean and CircleCover.lean, the sample space of the circle-average
 declarations used by LatticeProb.LQG may lie in any universe instead of Type; the headers of those files name them.
 LatticeProb/LQG/QuantumZipper/Proofs/GMC/BdryMomentsSup.lean copies the full
 source module at commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82; its header

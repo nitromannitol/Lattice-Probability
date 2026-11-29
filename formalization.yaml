@@ -69,7 +69,7 @@ sources:
     id: "https://github.com/leobon12/lean-formalizations"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/Bonanno/ is copied from it; 113 modules outside that directory are adapted from it (see README.md and NOTICE)"
+    note: "the modules of LatticeProb/LQG/Metric/, LQG/MatedCRT/, LQG/QuantumZipper/, LQG/Dimension/, LQG/HigherDim/, LQG/Supercritical/, Walk/ReflectedGMS/, Walk/Reflected/, Prob/BrownianBalls/, Network/MeshOnly/ and Gauss/GaussianLQG.lean (formerly LatticeProb/Bonanno/) are copied from it; 113 modules outside those folders are adapted from it (see README.md and NOTICE)"
     license: ""
     author_endorsement: "not-contacted"
   - title: "math (the Lean library lean/), openai/math, commit 4eaee875"
@@ -87,7 +87,7 @@ sources:
     id: "https://github.com/rkirov/jordan_pick"
     type: "software"
     relationship: "adapts"
-    note: "the modules of LatticeProb/Bonanno/MatedCRTHarmonic/Planar/Topology/Jordan/ are the port of its Jordan curve files"
+    note: "the modules of LatticeProb/LQG/MatedCRT/Planar/Topology/Jordan/ are the port of its Jordan curve files"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "subdiffusive-process, commit c14a982f"
@@ -153,7 +153,7 @@ status:
   scope: >-
     A Lean 4 / Mathlib library of discrete probability and lattice potential
     theory, built with Lean v4.35.0-rc2 and Mathlib revision
-    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10010 modules under LatticeProb/.  Twenty-six
+    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10007 modules under LatticeProb/.  Twenty-six
     formalization repositories pin it; the public ones are
     Centrally-Excited-Random-Walk, critical-long-range-conductance,
     Divisible-Sandpile-Percolation, Divisible-Sandpile-RWRS, Dynamic-Dimensional-Reduction,
