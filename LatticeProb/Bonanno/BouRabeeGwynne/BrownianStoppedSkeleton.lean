@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppedSkeleton at commit fdb5cad; local import paths and a deprecated lemma name are adapted. -/
+   source module BouRabeeGwynne.BrownianStoppedSkeleton at commit fdb5cad; local import paths and a deprecated lemma name are adapted; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonPrefix
 import LatticeProb.Bonanno.BouRabeeGwynne.UnitCurveExitMonotone
 import LatticeProb.Bonanno.BouRabeeGwynne.PhysicalPrefixExit

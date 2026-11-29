@@ -92,6 +92,7 @@ theorem brownianSkeletonPhysicalKnots_chain_apply (U : J → Set (Euc d))
         (stoppedBrownianNextRepresentative_eq_physicalTimeSegment (U j) z
           (fun η ↦ (brownianSkeletonClock U z j₀ selector k.val η).2) ω hf).symm
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeleton_prefixChain_eq (U : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d)
     (hfinite : (brownianSkeletonClock U z j₀ selector n ω).2 ≠ ∞) :
