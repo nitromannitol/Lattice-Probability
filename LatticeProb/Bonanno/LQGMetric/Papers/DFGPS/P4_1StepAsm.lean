@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P4_1StepAsm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DFGPS.P4_1StepAsm at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1StepAnn
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1Cov
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1Xi
@@ -108,7 +108,7 @@ lemma good_event_bound {ξ : ℝ} {D : ContMetric} {c : ℝ → ℝ} (g : DistC)
   have : 0 ≤ A⁻¹ * c (8 / 3 * ε * 𝕣) * Real.exp (ξ * circleAvg g 𝕣 0) := by positivity
   exact mul_le_mul_of_nonneg_left (hsum m) this
 
-lemma sum_fin_ofReal_const (n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
+lemma sum_fin_ofReal_const (n : ℕ) {x : ℝ} (_hx : 0 ≤ x) :
     ∑ _k : Fin n, ENNReal.ofReal x = ENNReal.ofReal (n * x) := by
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
     ENNReal.ofReal_mul (Nat.cast_nonneg n), ENNReal.ofReal_natCast]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54H1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5L54H1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54G1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54G2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53Side
@@ -67,7 +67,7 @@ theorem prob_mirror_eq {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {γ 
   exact h
 
 lemma mid_u₅₄_v₅₄ : (u₅₄ + v₅₄) / 2 = c₅₄ := by
-  apply Complex.ext <;> simp [u₅₄, v₅₄, c₅₄] <;> norm_num
+  apply Complex.ext <;> simp [u₅₄, v₅₄, c₅₄]; norm_num
 
 lemma norm_v₅₄_sub_u₅₄ : ‖v₅₄ - u₅₄‖ = 1 / 20 := by
   rw [← dist_eq_norm, dist_comm, dist_u₅₄_v₅₄]

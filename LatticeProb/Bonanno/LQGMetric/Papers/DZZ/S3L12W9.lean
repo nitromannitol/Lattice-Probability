@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12W9 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12W9 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12W8
 
 /-!
@@ -133,7 +133,7 @@ lemma leOneParent_rev {C x y : DyBox} {R : List DyBox}
     (h : LeOneParent C (y :: R.reverse ++ [x])) : LeOneParent C (x :: R ++ [y]) := by
   intro c hc c' hc' hs hs'
   refine h c ?_ c' ?_ hs hs' <;> simp only [List.cons_append, List.mem_cons, List.mem_append,
-    List.mem_reverse, List.mem_singleton] at hc hc' ⊢ <;> tauto
+    List.mem_reverse] at hc hc' ⊢ <;> tauto
 
 lemma isChain_rev {x y : DyBox} {R : List DyBox} (h : (x :: R ++ [y]).IsChain Neighbour) :
     (y :: R.reverse ++ [x]).IsChain Neighbour := by

@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53CrudeP at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53CrudeP at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53Crude
 
 /-!
@@ -171,7 +172,7 @@ theorem lintegral_log_tilde_le (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ)
     refine (lintegral_mono hpt).trans ?_
     have hP : IsProbabilityMeasure P := hW.isProbabilityMeasure
     rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one,
-      lintegral_const_mul _ (Measurable.ennreal_tsum fun m =>
+      lintegral_const_mul _ (Measurable.tsum fun m =>
         (measurable_one.indicator (measurableSet_toMeasurable P _))),
       lintegral_tsum fun m => (measurable_one.indicator
         (measurableSet_toMeasurable P _)).aemeasurable]

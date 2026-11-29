@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3T39J6 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L35
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39H5
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.GoodAnnulusMeas4
@@ -229,6 +229,7 @@ theorem t39j6_restrictTo_empty (V : TopologicalSpace.Opens ℂ) (hV : (V : Set �
     · rfl
   rw [hφ, map_zero]
 
+omit [MeasurableSpace Ω] in
 /-- `σ(∅, h|_∅) = ⊥` -/
 theorem t39j6_localSigma_empty (h : Ω → DistC) : localSigma h (fun _ => ∅) = ⊥ := by
   classical

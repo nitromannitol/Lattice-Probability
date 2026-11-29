@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P16D2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DG.S3P16D2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16D1
 
 set_option autoImplicit false
@@ -187,7 +187,7 @@ theorem p16d_lower_path {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 
         rw [hlen]; nlinarith
 
 /-- **DG P3.16, lower bound, deterministic form** (DG:1458–1512, corrected, covering argument) -/
-theorem p16_lower_det {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 0 < ξ) (hη : 0 ≤ η)
+theorem p16_lower_det {δ ξ η : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) (hξ : 0 < ξ) (_hη : 0 ≤ η)
     {φ φh : ℂ → ℝ} (hφ : ContinuousOn φ closedUnitSquare)
     (H : ∀ x ∈ closedUnitSquare, ∀ y ∈ closedUnitSquare, ‖x - y‖ ≤ 6 * δ →
       φh y ≤ φ x + η * Real.log δ⁻¹)

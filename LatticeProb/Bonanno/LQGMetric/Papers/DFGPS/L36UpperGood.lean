@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperGood at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperGood at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperDet
 
@@ -41,7 +41,7 @@ lemma box_scale_le {δ r s t : ℝ} (hδ : 0 < δ) (hr : 0 < r) (hr1 : r ≤ 1) 
 
 /-- **Good-event bound.** -/
 theorem graphLFPP_le_good {δ ξ s ζ₁ : ℝ} (hδ : 0 < δ) (hδ64 : δ ≤ 1/64) (hξ : 0 < ξ)
-    (hs : 0 ≤ s) (hζ₁ : 0 ≤ ζ₁) {Φ : ℂ → ℝ} (hΦ : Continuous Φ) (G : ℝ → ℂ → ℝ) (N : ℕ)
+    (_hs : 0 ≤ s) (hζ₁ : 0 ≤ ζ₁) {Φ : ℂ → ℝ} (hΦ : Continuous Φ) (G : ℝ → ℂ → ℝ) (N : ℕ)
     (hN : 64 * δ ≤ rk (N + 1))
     (hL : ∀ k < N + 1, ∃ q, DG.IsDGPath ((fun x => (rk k : ℂ) * x + 0) ''
       Metric.closedBall aL (3/4)) ((rk k : ℂ) * bL + 0) ((rk k : ℂ) * aL + 0) q ∧

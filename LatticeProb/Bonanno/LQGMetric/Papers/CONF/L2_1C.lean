@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L2_1C at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.L2_1C at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1B
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFResults
 
@@ -44,7 +44,7 @@ theorem confLem2_1_filled_of (h38 : DFGPSLem3_8) {γ : ℝ} (hγ : 0 < γ) (hγ2
     (hpos : ∀ᵐ ω ∂P, 0 < τ ω) :
     IsLocalSetDet P h (fun ω => filledBall (D (h ω)) z₀ (τ ω)) :=
   conf21_isLocalSetDet_gen hD hh (ae_mem_lenSet h38 hγ hγ2 hD P h hh)
-    (fun d s => filledBall d z₀ s) (fun d hd s => gm_filledBall_isBounded_of_lenSet hd z₀ s)
+    (fun d s => filledBall d z₀ s) (fun _d hd s => gm_filledBall_isBounded_of_lenSet hd z₀ s)
     (fun d s => gm_filledBall_isClosed d z₀ s) (fun s V hV => conf21_hit_filled z₀ s V hV)
     (fun d₁ d₂ s U hU h1 h2 he hB => conf21_sat_filled d₁ d₂ z₀ s U hU h1 h2 he hB)
     (fun d _ _ hst => gm_filledBall_mono d z₀ hst)

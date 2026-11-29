@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L13R at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L13R at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L14
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L2
 import Mathlib.Analysis.Complex.ReImTopology
@@ -106,7 +106,7 @@ theorem l313Hyp_of_scaled {μ : Ω → Measure ℂ} {γ d : ℝ} {Q : Set ℂ} (
   push_cast at this
   exact this
 
-lemma l313Str_diam {δ : ℝ} (hδ : 0 ≤ δ) (b : ℂ) {z w : ℂ} (hz : z ∈ l313Str δ b 1)
+lemma l313Str_diam {δ : ℝ} (_hδ : 0 ≤ δ) (b : ℂ) {z w : ℂ} (hz : z ∈ l313Str δ b 1)
     (hw : w ∈ l313Str δ b 1) : ‖z - w‖ ≤ 5 * δ := by
   simp only [l313Str, Nat.cast_one, mul_one, Complex.mem_reProdIm, mem_Icc] at hz hw
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_

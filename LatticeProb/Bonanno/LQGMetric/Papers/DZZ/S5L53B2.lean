@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53B2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53B2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53CrudeP
 
 /-!
@@ -205,7 +206,7 @@ theorem lintegral_sq_log_tilde_le (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < 
       congr 1; funext m
       rw [inter_indicator_one, Pi.mul_apply]
     simp_rw [e]
-    rw [lintegral_tsum fun m' => (Measurable.ennreal_tsum fun m =>
+    rw [lintegral_tsum fun m' => (Measurable.tsum fun m =>
       measurable_one.indicator ((hTm _).inter (hTm _))).aemeasurable]
     calc ∑' m', ∫⁻ ω, ∑' m, (T (j₀ + m) ∩ T (j₀ + m')).indicator 1 ω ∂P
         = ∑' m', ∑' m, P (T (j₀ + m) ∩ T (j₀ + m')) := by

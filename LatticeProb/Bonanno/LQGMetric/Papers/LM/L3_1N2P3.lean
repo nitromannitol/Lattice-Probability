@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1N2P3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.LM.L3_1N2P3 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1N2P2
 
@@ -39,6 +39,7 @@ def n2Ann (s₁ s₂ : ℝ) (r : ℕ → ℝ) (k : ℕ) : TopologicalSpace.Opens
   annulus 0 (s₁ * r k) (s₂ * r k)
 
 /-- the metric data of the annuli `A_0, …, A_{i−1}` -/
+@[instance_reducible]
 def n2Past (ξ : ℝ) (h : Ω → DistC) (D₁ D₂ : Ω → ContMetric) (s₁ s₂ : ℝ) (r : ℕ → ℝ) :
     ℕ → MeasurableSpace Ω
   | 0 => ⊥

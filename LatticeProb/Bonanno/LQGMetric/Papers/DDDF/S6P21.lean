@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P21 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P21 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P21Ratio
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P21Mom
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P21Max
@@ -241,7 +241,7 @@ lemma final_real_p21 {ρ u ξ q a K₁ cO KO AX AL ℓ A0 B1 B2 : ℝ} {K : ℕ}
       Real.log_pow, Real.log_inv, hL4]
     have := Real.log_le_log (by positivity) hℓK
     rw [Real.log_rpow (by norm_num)] at this
-    push_cast; nlinarith
+    nlinarith
   rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
     Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
     Real.log_rpow h4h, Real.log_rpow (by positivity), Real.log_rpow (by positivity),

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L13G3 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G2
 
 /-!
@@ -258,13 +258,13 @@ lemma door_horiz {C C' : DyBox} (hC : IsCell m δ C) (hC' : IsCell m δ C') {k :
     ⟨rfl, boxAt_sub_cell hCp' (by omega), hxs', ⟨?_, Or.inl ⟨⟨?_, ?_⟩, Or.inr ?_⟩⟩, ?_⟩, ?_⟩
   all_goals try simp only [← hεdef]
   · refine ⟨?_, ?_, ?_, ?_⟩
-    · rw [hxr] <;> linarith
-    · rw [hxr] <;> linarith
-    · rw [hxi] <;> linarith
-    · rw [hxi] <;> linarith
-  · rw [hxr] <;> linarith
-  · rw [hxr] <;> linarith
-  · rw [hxi] <;> linarith
+    · rw [hxr]; linarith
+    · rw [hxr]; linarith
+    · rw [hxi]; linarith
+    · rw [hxi]
+  · rw [hxr]; linarith
+  · rw [hxr]; linarith
+  · rw [hxi]; linarith
   · rintro z hz ⟨d1, d2⟩
     rw [hxr, abs_lt] at d1
     rw [hxi, abs_lt] at d2
@@ -274,13 +274,13 @@ lemma door_horiz {C C' : DyBox} (hC : IsCell m δ C) (hC' : IsCell m δ C') {k :
     · rw [cellSide_eq_of_ho hC' hz (by linarith) (by linarith) (by linarith) (by linarith)]
       exact hr1
   · refine ⟨?_, ?_, ?_, ?_⟩
-    · rw [hxr] <;> linarith
-    · rw [hxr] <;> linarith
-    · rw [hxi] <;> linarith
-    · rw [hxi] <;> linarith
-  · rw [hxr] <;> linarith
-  · rw [hxr] <;> linarith
-  · rw [hxi] <;> linarith
+    · rw [hxr]; linarith
+    · rw [hxr]; linarith
+    · rw [hxi]; linarith
+    · rw [hxi]; linarith
+  · rw [hxr]; linarith
+  · rw [hxr]; linarith
+  · rw [hxi]; linarith
   · rintro z hz ⟨d1, d2⟩
     rw [hxr, abs_lt] at d1
     rw [hxi, abs_lt] at d2

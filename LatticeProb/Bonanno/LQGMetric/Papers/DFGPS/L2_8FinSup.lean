@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinSup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinSup at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8GffZBApx
 import LatticeProb.Bonanno.LQGMetric.LFPP.LocalizedCont
 
@@ -114,7 +114,7 @@ lemma exists_lipschitz_bumpBase :
   rw [← Real.dist_eq, ← dist_eq_norm]
   exact hC.dist_le_mul y y'
 
-lemma abs_locBump_sub_le {L₀ : ℝ} (hL₀ : 0 ≤ L₀) (hL : ∀ y y' : ℂ,
+lemma abs_locBump_sub_le {L₀ : ℝ} (_hL₀ : 0 ≤ L₀) (hL : ∀ y y' : ℂ,
       |(ContDiffBumpBase.ofInnerProductSpace ℂ).toFun 2 y -
         (ContDiffBumpBase.ofInnerProductSpace ℂ).toFun 2 y'| ≤ L₀ * ‖y - y'‖)
     {ε : ℝ} (hε : 0 < ε) (a b : ℂ) :

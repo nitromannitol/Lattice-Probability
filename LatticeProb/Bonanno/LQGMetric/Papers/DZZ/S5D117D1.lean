@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5D117D1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5D117D1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3D105Sc1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L10Var
@@ -41,7 +41,7 @@ open WhiteNoise KilledHeat
 def dzzSwap (z : ℂ) : ℂ := ⟨z.im, z.re⟩
 
 lemma dzzRot_eq (z : ℂ) : dzzRot z = dzzRefl (dzzSwap z) := by
-  apply Complex.ext <;> simp [dzzRot, dzzRefl, dzzSwap] <;> ring
+  apply Complex.ext <;> simp [dzzRot, dzzRefl, dzzSwap]; ring
 
 /-- an involutive symmetry of `𝕍` with the properties used for the law transfer -/
 structure IsDihGen (σ : ℂ → ℂ) : Prop where
@@ -114,7 +114,7 @@ lemma bridgeStay_of_lin {σ : ℂ → ℂ} (L : ℂ →ₗ[ℝ] ℂ) (hσ : ∀ 
 /-- the linear part of `dzzRefl`: `x + iy ↦ −x + iy` -/
 def reflLin : ℂ →ₗ[ℝ] ℂ where
   toFun z := ⟨-z.re, z.im⟩
-  map_add' a b := by apply Complex.ext <;> simp <;> ring
+  map_add' a b := by apply Complex.ext <;> simp; ring
   map_smul' r a := by apply Complex.ext <;> simp
 
 /-- `dzzSwap` as a linear map -/
@@ -166,7 +166,7 @@ lemma isDihGen_dzzRefl : IsDihGen dzzRefl where
   invol := dzzRefl_involutive
   norm_sub z w := by
     have : dzzRefl z - dzzRefl w = -(starRingEnd ℂ (z - w)) := by
-      apply Complex.ext <;> simp [dzzRefl] <;> linarith
+      apply Complex.ext <;> simp [dzzRefl]; linarith
     rw [this, norm_neg, Complex.norm_conj]
   sq z hz := (mem_openSquare_dzzRefl z).2 hz
   V z hz := by
@@ -176,7 +176,7 @@ lemma isDihGen_dzzRefl : IsDihGen dzzRefl where
   bridge t ht z w := by
     refine bridgeStay_of_lin reflLin (fun z => ?_) (fun z => ?_) isOpen_openSquare
       mem_openSquare_dzzRefl ht ?_ z w
-    · apply Complex.ext <;> simp [dzzRefl, reflLin] <;> ring
+    · apply Complex.ext <;> simp [dzzRefl, reflLin]; ring
     · apply Complex.ext <;> simp [reflLin]
     · refine isPlanarBridge_signed (isPlanarBridge_stdBridge ht) (π := id) Function.injective_id
         (ε := fun b => if b then 1 else -1) (fun b => by cases b <;> norm_num)
@@ -188,7 +188,7 @@ lemma isDihGen_dzzSwap : IsDihGen dzzSwap where
   invol := dzzSwap_involutive
   norm_sub z w := by
     have : dzzSwap z - dzzSwap w = Complex.I * starRingEnd ℂ (z - w) := by
-      apply Complex.ext <;> simp [dzzSwap] <;> ring
+      apply Complex.ext <;> simp [dzzSwap]; ring
     rw [this, norm_mul, Complex.norm_I, one_mul, Complex.norm_conj]
   sq z hz := (mem_openSquare_dzzSwap z).2 hz
   V z hz := by

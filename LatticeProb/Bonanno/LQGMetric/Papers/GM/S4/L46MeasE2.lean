@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L46MeasE2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L46MeasE2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE1
 import Mathlib.Topology.Instances.AddCircle.Real
 
@@ -118,8 +118,8 @@ lemma gmE_measurable_outF_comp {X : Type} [MeasurableSpace X] {f : X → ContMet
 lemma gmE_measurable_frF_comp {X : Type} [MeasurableSpace X] {f : X → ContMetric} {s : X → ℝ}
     {x : X → ℂ} (hf : Measurable f) (hs : Measurable s) (hx : Measurable x) (𝕫 : ℂ) :
     Measurable fun q => gmFrF (f q) 𝕫 (s q) (x q) :=
-  (gmE_measurable_outF_comp hf hs hx 𝕫).not.and (Measurable.forall fun m => Measurable.exists
-    fun i => (measurableSet_setOfPred.1 (measurableSet_lt (measurable_const.dist hx)
+  (gmE_measurable_outF_comp hf hs hx 𝕫).not.and (Measurable.forall fun _m => Measurable.exists
+    fun _i => (measurableSet_setOfPred.1 (measurableSet_lt (measurable_const.dist hx)
       measurable_const)).and (gmE_measurable_outF_comp hf hs measurable_const 𝕫))
 
 /-- a ball misses `∂𝓑^•_s`, countable form -/
@@ -196,7 +196,7 @@ theorem gmE_ball_inter_frontier_iff {d : ContMetric} (hd : d ∈ lenSet) (𝕫 :
 lemma gmE_measurable_ballOffF_comp {X : Type} [MeasurableSpace X] {f : X → ContMetric}
     {s : X → ℝ} (hf : Measurable f) (hs : Measurable s) (𝕫 c : ℂ) (r : ℝ) :
     Measurable fun q => gmBallOffF (f q) 𝕫 (s q) c r :=
-  (Measurable.forall fun i => measurable_const.imp
+  (Measurable.forall fun _i => measurable_const.imp
       (gmE_measurable_outF_comp hf hs measurable_const 𝕫).not).or
     ((Measurable.forall fun i => measurable_const.imp (measurableSet_setOfPred.1
       (measurableSet_le hs ((measurable_apply (𝕫, qd i)).comp hf)))).and

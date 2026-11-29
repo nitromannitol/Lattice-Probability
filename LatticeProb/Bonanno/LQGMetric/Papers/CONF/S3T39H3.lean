@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39H3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39H3 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39H2
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412gTrace
 
@@ -48,6 +48,7 @@ section NullAug
 variable {Ω : Type} {m0 : MeasurableSpace Ω}
 
 /-- the events a.s. equal to an event of `m` -/
+@[instance_reducible]
 def t39hAESig (P : Measure[m0] Ω) (m : MeasurableSpace Ω) : MeasurableSpace Ω where
   MeasurableSet' A := ∃ B, MeasurableSet[m] B ∧ A =ᵐ[P] B
   measurableSet_empty := ⟨∅, @MeasurableSet.empty Ω m, Filter.EventuallyEq.rfl⟩

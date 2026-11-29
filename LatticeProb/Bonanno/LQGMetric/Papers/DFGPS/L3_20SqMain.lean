@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L3_20SqMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.DFGPS.L3_20SqMain at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_20Sq
 
@@ -61,8 +61,8 @@ lemma gridPt_sub (t 𝕣 : ℝ) (k j : ℕ) (m : ℤ × ℤ) (n1 n2 : ℤ) :
       sub_zero, zero_mul, mul_one, add_zero, pow_add]
     push_cast
     linear_combination (t * 2⁻¹ ^ k * 𝕣) * (m.1 : ℝ) * hp
-  · simp only [gridPt, one_div, add_im, mul_im, mul_re, ofReal_re, ofReal_im, I_re, I_im,
-      mul_zero, sub_zero, zero_mul, mul_one, add_zero, zero_add, pow_add]
+  · simp only [gridPt, one_div, add_im, mul_im, ofReal_re, ofReal_im, I_re, I_im,
+      mul_zero, zero_mul, mul_one, add_zero, zero_add, pow_add]
     push_cast
     linear_combination (t * 2⁻¹ ^ k * 𝕣) * (m.2 : ℝ) * hp
 

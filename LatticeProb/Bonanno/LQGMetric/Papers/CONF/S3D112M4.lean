@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112M4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D112M4 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112L3
 import LatticeProb.Bonanno.LQGMetric.Field.HarmExistB
 import LatticeProb.Bonanno.LQGMetric.Field.CircleAvgRate
@@ -95,6 +95,7 @@ lemma exists_circBump_supp {ρ : ℝ} (hρ : 0 < ρ) (w : ℂ) {K : Set ℂ} (hK
   calc (2 : ℝ)⁻¹ ^ n ≤ (2 : ℝ)⁻¹ ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) hn
     _ < ε := hN
 
+omit [MeasurableSpace Ω] in
 /-- the key step at one thickening -/
 lemma inter_compl_mem_fieldSigma0On {h : Ω → DistC} {ρ : ℝ} (hρ : 0 < ρ) (w : ℂ) {K : Set ℂ}
     (hK : sphere w ρ ⊆ K) {ε : ℝ} (hε : 0 < ε) {S : Set Ω}

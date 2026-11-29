@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom56CBox at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom56CBox at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom56CLay
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.SepMeas56
 
@@ -103,8 +103,8 @@ theorem exists_corridor {s : ℝ} (hs : 0 < s) (u e : ℂ) (he : e = 1 ∨ e = -
       push_cast
       refine ⟨by linarith [hpr.1], by linarith [hpr.2], abs_le.2 ⟨by linarith [hqr.1], by linarith [hqr.2]⟩⟩
   · refine ⟨⟨((p + 49 : ℤ) : ℝ) * s, (q : ℝ) * s⟩, _, (box (p + 49) q 50 2 (by norm_num) (by norm_num)).trans ?_, ?_⟩
-    · ext w; simp only [rectC, mem_ofPred_eq, map_neg, map_one, mul_neg, mul_one, Complex.neg_re,
-        Complex.neg_im, abs_neg, Complex.sub_re, Complex.sub_im, Nat.cast_ofNat, neg_sub, abs_sub_comm]
+    · ext w; simp only [rectC, mem_ofPred_eq, map_neg, map_one, mul_neg, mul_one,
+        Complex.sub_re, Complex.sub_im, Nat.cast_ofNat, neg_sub, abs_sub_comm]
     · simp only [map_neg, map_one, mul_neg, mul_one, Complex.neg_re, Complex.neg_im, abs_neg,
         Complex.sub_re, Complex.sub_im]
       push_cast
@@ -115,11 +115,11 @@ theorem exists_corridor {s : ℝ} (hs : 0 < s) (u e : ℂ) (he : e = 1 ∨ e = -
         Complex.sub_im]
       constructor
       · rintro ⟨h1, h2⟩; constructor
-        · first | simpa using h2 | (rw [abs_sub_comm]; simpa using h2) | simpa [abs_sub_comm] using h2
-        · first | simpa using h1 | (rw [abs_sub_comm]; simpa using h1) | simpa [abs_sub_comm] using h1
+        · simpa using h2
+        · simpa [abs_sub_comm] using h1
       · rintro ⟨h1, h2⟩; constructor
-        · first | simpa using h2 | (rw [abs_sub_comm]; simpa using h2) | simpa [abs_sub_comm] using h2
-        · first | simpa using h1 | (rw [abs_sub_comm]; simpa using h1) | simpa [abs_sub_comm] using h1
+        · rw [abs_sub_comm]; simpa using h2
+        · simpa using h1
     · simp only [Complex.conj_I, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
         Complex.I_re, Complex.I_im, Complex.sub_re, Complex.sub_im]
       push_cast
@@ -130,11 +130,11 @@ theorem exists_corridor {s : ℝ} (hs : 0 < s) (u e : ℂ) (he : e = 1 ∨ e = -
         Complex.mul_im, Complex.I_re, Complex.I_im, Complex.sub_re, Complex.sub_im]
       constructor
       · rintro ⟨h1, h2⟩; constructor
-        · first | simpa using h2 | (rw [abs_sub_comm]; simpa using h2) | simpa [abs_sub_comm] using h2
-        · first | simpa using h1 | (rw [abs_sub_comm]; simpa using h1) | simpa [abs_sub_comm] using h1
+        · rw [abs_sub_comm]; simpa using h2
+        · simpa using h1
       · rintro ⟨h1, h2⟩; constructor
-        · first | simpa using h2 | (rw [abs_sub_comm]; simpa using h2) | simpa [abs_sub_comm] using h2
-        · first | simpa using h1 | (rw [abs_sub_comm]; simpa using h1) | simpa [abs_sub_comm] using h1
+        · simpa using h2
+        · rw [abs_sub_comm]; simpa using h1
     · simp only [map_neg, Complex.conj_I, neg_neg, Complex.mul_re, Complex.mul_im, Complex.I_re,
         Complex.I_im, Complex.sub_re, Complex.sub_im]
       push_cast

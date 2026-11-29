@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412hQk1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412hQk1 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hFill
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iConf
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412fEnd
@@ -148,7 +148,7 @@ theorem p412h_XqAn (𝕫 : ℂ) {R c₁ c ε : ℝ} (hR : 0 < R) (hc : 0 < c) (h
     measurable_id.prodMk (((gm_measurable_tauB 𝕫 R).mul_const c₁).prodMk
       ((gm_measurable_tauB 𝕫 R).mul_const c))
   refine gmAn_congr (gmAn_mono (gmAn_preimage hφ hW) fun d hd => ⟨hd, ?_⟩) fun d hd => ?_
-  · simp only [mem_preimage, mem_ofPred_eq, ← gm_tauD_eq_tauB hd]
+  · simp only [← gm_tauD_eq_tauB hd]
     exact mul_pos (gm_tauD_pos d 𝕫 hR) hc
   have ht : 0 < tauD d 𝕫 R * c := mul_pos (gm_tauD_pos d 𝕫 hR) hc
   have hbd : IsBounded (ballM d 𝕫 (tauD d 𝕫 R * c)) :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5L54B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54A
 
 /-!
@@ -90,19 +90,19 @@ lemma exists_l54Piece_of_mem_frontier (u : ℂ) {n : ℕ} (hn : 1 ≤ n) {z : �
   rcases hz with ((⟨h1, h2⟩ | ⟨h1, h2⟩) | ⟨h1, h2⟩) | ⟨h1, h2⟩
   · obtain ⟨k, hk, hk'⟩ := key h1
     refine ⟨0, by norm_num, k, hk, ?_⟩
-    simp only [l54Piece, Complex.mem_reProdIm, mem_preimage, mem_singleton_iff]
+    simp only [l54Piece, Complex.mem_reProdIm, mem_singleton_iff]
     exact ⟨hk', h2⟩
   · obtain ⟨k, hk, hk'⟩ := key h2
     refine ⟨1, by norm_num, k, hk, ?_⟩
-    simp only [l54Piece, Complex.mem_reProdIm, mem_preimage, mem_singleton_iff]
+    simp only [l54Piece, Complex.mem_reProdIm, mem_singleton_iff]
     exact ⟨h1, hk'⟩
   · obtain ⟨k, hk, hk'⟩ := key h1
     refine ⟨2, by norm_num, k, hk, ?_⟩
-    simp only [l54Piece, Complex.mem_reProdIm, mem_preimage, mem_singleton_iff]
+    simp only [l54Piece, Complex.mem_reProdIm, mem_singleton_iff]
     exact ⟨hk', h2⟩
   · obtain ⟨k, hk, hk'⟩ := key h2
     refine ⟨3, by norm_num, k, hk, ?_⟩
-    simp only [l54Piece, Complex.mem_reProdIm, mem_preimage, mem_singleton_iff]
+    simp only [l54Piece, Complex.mem_reProdIm, mem_singleton_iff]
     exact ⟨h1, hk'⟩
 
 lemma isConnected_l54Piece (u : ℂ) {h : ℝ} (hh : 0 ≤ h) (σ k : ℕ) :

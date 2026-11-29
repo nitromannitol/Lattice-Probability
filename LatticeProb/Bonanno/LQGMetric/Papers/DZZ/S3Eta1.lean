@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3Eta1 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7Indep
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L6Log
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent5Ind
@@ -179,6 +179,7 @@ open Classical in
 def locField (W : WNSpace → Ω → ℝ) (δ : ℝ) (n : ℕ) (ρ : ℝ) (B : Set ℂ) (w : ℂ) (ω : Ω) : ℝ :=
   if w ∈ thickening ρ B then etaField W (etaBand δ n) w ω else 0
 
+omit [MeasurableSpace Ω] in
 lemma measurable_locField {δ R ρ : ℝ} (hR : ∀ u ∈ Ioo 0 (δ ^ 2), etaRad u ≤ R) (n : ℕ)
     (B : Set ℂ) (w : ℂ) :
     Measurable[wnSigma W (etaReg R ρ B)] (locField W δ n ρ B w) := by
@@ -195,6 +196,7 @@ lemma measurable_locField {δ R ρ : ℝ} (hR : ∀ u ∈ Ioo 0 (δ ^ 2), etaRad
     exact ⟨w, hw, hs2⟩
   · simp only [hw, ite_false]; exact measurable_const
 
+omit [MeasurableSpace Ω] in
 lemma etaVer_eq_locVer {ρ : ℝ} (hρ : 0 < ρ) (δ : ℝ) (n : ℕ) {B : Set ℂ} {z : ℂ} (hz : z ∈ B)
     (ω : Ω) : etaVer W δ n z ω = dyVer (locField W δ n ρ B) z ω := by
   unfold etaVer dyVer limUnder

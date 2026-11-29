@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58Sep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom58Sep at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Tubes58Geom
 
 /-!
@@ -115,10 +115,10 @@ lemma connectedComponentIn_subset_of_sep {S P : Set ℂ} {a : ℂ} {d : ℝ} (hd
 `C ∪ X ∪ (Y if b ∈ C)`, `C` the component of `a` in `V ∖ O`, and this piece is `d`-separated
 from the rest of `U ∖ O` -/
 theorem transfer_core {U V O X Y : Set ℂ} {a b x : ℂ} {d : ℝ} (hd : 0 < d)
-    (hVU : V ⊆ U) (hUV : U ⊆ V ∪ X ∪ Y) (ha : a ∈ V \ O) (hb : b ∈ V \ O)
+    (_hVU : V ⊆ U) (hUV : U ⊆ V ∪ X ∪ Y) (ha : a ∈ V \ O) (hb : b ∈ V \ O)
     (hx : x ∈ connectedComponentIn (U \ O) a)
-    (hX : ∀ w ∈ U \ O, w ∈ X → w ∈ connectedComponentIn (U \ O) a)
-    (hY : ∀ w ∈ U \ O, w ∈ Y → w ∈ connectedComponentIn (U \ O) b)
+    (_hX : ∀ w ∈ U \ O, w ∈ X → w ∈ connectedComponentIn (U \ O) a)
+    (_hY : ∀ w ∈ U \ O, w ∈ Y → w ∈ connectedComponentIn (U \ O) b)
     (hXY : ∀ p ∈ X, ∀ q ∈ Y, d ≤ dist p q)
     (hAX : ∀ p ∈ X, ∀ q ∈ V \ O, dist p q < d → CompNear (V \ O) d q a)
     (hAY : ∀ p ∈ Y, ∀ q ∈ V \ O, dist p q < d → CompNear (V \ O) d q b)

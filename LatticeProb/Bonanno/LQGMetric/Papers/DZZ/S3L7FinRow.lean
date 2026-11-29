@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7FinRow at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L7FinRow at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5Mono
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinPath
 
@@ -145,7 +145,7 @@ lemma exists_frontier_row (B : DyBox) (hB : 1 ≤ B.n) {x : ℂ} (hx : x ∈ B.l
     have hw : w ∈ Metric.ball v ε := by
       rw [Metric.mem_ball, Complex.dist_eq]
       have : w - v = ((σ * (ε / 2) : ℝ) : ℂ) := by
-        apply Complex.ext <;> simp [w, v] <;> ring
+        apply Complex.ext <;> simp [w, v]; ring
       rw [this, Complex.norm_real, Real.norm_eq_abs, abs_mul, hσ, one_mul,
         abs_of_pos (by positivity)]
       linarith

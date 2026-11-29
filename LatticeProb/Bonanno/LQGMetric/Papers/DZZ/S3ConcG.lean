@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcG at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcG at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcF
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32G6
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P317B
@@ -76,6 +76,7 @@ def coarseKernel (κ δ : ℝ) : CoarseIdx κ δ → WNSpace
   | Sum.inl b => etaKernelL2 (Ioi (b.1.side ^ 2)) b.1.center
   | Sum.inr q => wndKernelL2 openSquare (Ioi (q.1.2 ^ 2)) q.1.1
 
+omit [MeasurableSpace Ω] in
 lemma coarseField_eq_sqrtPi (W : WNSpace → Ω → ℝ) (κ δ : ℝ) :
     coarseField W κ δ = fun t ω => Real.sqrt Real.pi * W (coarseKernel κ δ t) ω := by
   funext t ω

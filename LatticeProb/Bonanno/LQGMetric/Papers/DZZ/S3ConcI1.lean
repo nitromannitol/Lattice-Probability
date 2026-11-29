@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcI1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcI1 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcG
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.P10Space
 
@@ -100,6 +100,7 @@ lemma ae_wn_zero (hW : IsWhiteNoise P W) : ∀ᵐ ω ∂P, W 0 ω = 0 := by
   filter_upwards [hW.smul_ae 0 0] with ω hω
   simpa using hω
 
+omit [MeasurableSpace Ω] in
 /-- For `g` supported in the coarse times, `W̃ g (ω₁, ω₂) = W g ω₁` once `W 0 ω₂ = 0`. -/
 lemma wnMix_eq_fst_of {κ δ : ℝ} {g : WNSpace} (hg : SupportedIn (coarseTime κ δ) g)
     {ω₂ : Ω} (h0 : W 0 ω₂ = 0) (ω₁ : Ω) : wnMix W κ δ g (ω₁, ω₂) = W g ω₁ := by
@@ -189,6 +190,7 @@ theorem cutL2_wndKernelL2_coarse {κ δ : ℝ} (hδ : 0 < δ) {ε : ℝ} (hε : 
     rw [indicator_of_notMem]
     exact fun h => absurd (hp1.trans_le (hsq hd (le_max_right _ _))) (not_lt.2 (le_of_lt h))
 
+omit [MeasurableSpace Ω] in
 /-- **The `h̃`-difference of two mixed samples with a common fine part** is the difference of the
 coarse `h̃`-fields at the scale `max(ε, δ^κ)` (D124-1; exact, for every sample). -/
 theorem tildeHInf_wnMix_sub (W : WNSpace → Ω → ℝ) {κ δ : ℝ} (hδ : 0 < δ) {ε : ℝ}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L5XCount at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L5XCount at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L5XConn
 
 /-!
@@ -236,7 +236,7 @@ theorem card_toFinset_boxColl_le {C : DyBox} {k : ℕ} {l : List DyBox}
     have h4 : (2 : ℤ) ^ (k + 2) = 4 * 2 ^ k := by rw [pow_add]; norm_num; ring
     simp only [Finset.mem_product, Finset.mem_range, φ]
     constructor <;> zify [show C.j * 2 ^ k ≤ B.j + 2 ^ k by zify; omega,
-      show C.k * 2 ^ k ≤ B.k + 2 ^ k by zify; omega] <;> push_cast <;> omega
+      show C.k * 2 ^ k ≤ B.k + 2 ^ k by zify; omega] <;> omega
   have hinj : Set.InjOn φ l.toFinset := by
     intro B hB B' hB' h
     have n1 := (hl B (List.mem_toFinset.1 hB)).1

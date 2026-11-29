@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L4_Trans at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L4_Trans at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T1_5Centre
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.DeterministicScale
@@ -160,7 +160,7 @@ def transMetric (ξ : ℝ) (h : Ω → DistC) (z : ℂ) (D : Ω → ContMetric) 
 omit mΩ in
 lemma transField_eq (h : Ω → DistC) (z : ℂ) :
     transField h z = fun ω => affineComp 1 z (addConst (h ω) (-circleAvg (h ω) 1 z)) :=
-  funext fun ω => (GM.affineComp_addConst one_pos z _ _).symm
+  funext fun _ω => (GM.affineComp_addConst one_pos z _ _).symm
 
 omit mΩ in
 lemma internal_transMetric (ξ : ℝ) (h : Ω → DistC) (z : ℂ) (D : Ω → ContMetric) (ω : Ω)

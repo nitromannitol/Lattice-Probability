@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12X8 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X7
 
 /-!
@@ -76,7 +76,7 @@ theorem spur_walk {α : Type*} {r : α → α → Prop} (hs : ∀ x y, r x y →
     · intro hx
       simp only [List.mem_append, List.mem_reverse] at hx
       rcases hx with (hx | hx) | hx
-      · rw [e₁]; simp only [List.mem_append, List.mem_singleton] at hx
+      · rw [e₁]; simp only [List.mem_singleton] at hx
         rcases hx with hx | hx <;> simp [hx]
       · exact hx
       · rw [e₂]; exact List.mem_append_right _ hx

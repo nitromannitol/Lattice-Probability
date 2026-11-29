@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P18R3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P18R3 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P18R2
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P18E
 
@@ -99,7 +99,7 @@ lemma r18_p18Half_compact : IsCompact p18Half :=
 
 lemma r18_sqOne_bdd : Bornology.IsBounded (Blueprint.sqOne : Set ℂ) :=
   (Metric.isBounded_Icc (-1 : ℝ) 2).reProdIm (Metric.isBounded_Icc (-1 : ℝ) 2) |>.subset
-    fun x hx => ⟨⟨hx.1.1.le, hx.1.2.le⟩, hx.2.1.le, hx.2.2.le⟩
+    fun _x hx => ⟨⟨hx.1.1.le, hx.1.2.le⟩, hx.2.1.le, hx.2.2.le⟩
 
 /-- **P3.22 in `𝕊(1)` coordinates for a zero-boundary GFF on `(−1,2)²`** whose circle averages
 have a continuous version on `p18Half` (the output of `dg_prop322_sqOne_muHat` on the reference

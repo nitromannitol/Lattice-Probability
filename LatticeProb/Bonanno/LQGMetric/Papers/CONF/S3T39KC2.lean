@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39KC2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39KC2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5j
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K7b
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K8L3
@@ -172,7 +172,7 @@ theorem confThm3_9RestAll_of_ctrGood (h38 : DFGPSLem3_8)
         JordanMap.IsJordanCurve (frontier K) → J ⊆ frontier K →
         (t39jGoodAct K J q R ↔ (K, J) ∈ A q)) :
     CONFW.CONFThm3_9RestAll :=
-  confThm3_9RestAll_of_K7 h38 fun γ hγ hγ2 D c hD _p hp _ H35 =>
+  confThm3_9RestAll_of_K7 h38 fun _γ hγ hγ2 _D _c hD _p hp _ H35 =>
     t39kc2_fieldsJ3_of h38 hγ hγ2 hD H35 hp.2.2.2.2.2 hCtr hGood
 
 /-- **the CONF Theorem 3.9 leaf `CONFW.CONFThm3_9RestAll`** from DFGPS Lemma 3.8 alone:

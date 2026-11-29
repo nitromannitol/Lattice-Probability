@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCMomentPos2Fin at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCMomentPos2Fin at commit 31e7483; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMomentPos2Cell
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMass
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqExist
@@ -35,7 +35,7 @@ lemma volume_cell0 : volume cell0 = 1 := by
   have h := Complex.volume_preserving_equiv_real_prod
   have e : cell0 = Complex.measurableEquivRealProd ⁻¹' (Ico (0 : ℝ) 1 ×ˢ Ico (0 : ℝ) 1) := by
     ext z
-    simp [cell0, Complex.measurableEquivRealProd, Complex.equivRealProd, and_assoc]
+    simp [cell0, Complex.measurableEquivRealProd, and_assoc]
   rw [e, h.measure_preimage (measurableSet_Ico.prod measurableSet_Ico).nullMeasurableSet,
     Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Ico]
   simp

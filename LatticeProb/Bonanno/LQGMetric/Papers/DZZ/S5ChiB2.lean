@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5ChiB2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5ChiB2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5ChiA1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54J1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61P2
@@ -163,7 +163,7 @@ at `μIn` and the walled P3.17 at `dgWalls`. -/
 theorem hasRate_dzzMuIn_lower_box (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
     {χ : ℝ} (hL : DZZLem53Exp P (dzzMuIn γ W) χ)
     (hwalls : ∃ ξ₂ : ℝ, 0 < ξ₂ ∧ ∀ ξ, 0 < ξ → ξ < ξ₂ → DZZProp317Walls P (dzzMuIn γ W) ξ dgWalls)
-    {u : ℂ} (hu : u ∈ openSquare) {lam : ℝ} (hlam : 0 < lam) (hlam1 : lam ≤ 1 / 20)
+    {u : ℂ} (_hu : u ∈ openSquare) {lam : ℝ} (hlam : 0 < lam) (hlam1 : lam ≤ 1 / 20)
     (hbox : sqBox u (2 * lam) ⊆ openSquare) {ι : ℝ} (hι : 0 < ι) :
     HasRate P (fun δ => {ω | ENNReal.ofReal (δ ^ (-(χ - ι))) ≤
       ((lgdMinSet (dzzWall (sqBox u (2 * lam)) (dzzMuIn γ W ω)) δ {u}

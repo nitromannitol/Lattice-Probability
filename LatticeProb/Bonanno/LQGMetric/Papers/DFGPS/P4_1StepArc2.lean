@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.P4_1StepArc2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.P4_1StepArc2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1StepArc
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.P4_1StepSeg2
 
@@ -51,7 +51,7 @@ lemma circle_chord_ge {z : ℂ} {ρ ε α δ : ℝ} (hρ : 0 < ρ) (hδ : δ = 1
     nlinarith
   exact h2.trans (mul_le_mul_of_nonneg_left h1 hρ.le)
 
-lemma grid_exists {lam t : ℝ} (hl : 0 < lam) (hl1 : lam ≤ 1) (ht : -5 ≤ t) (ht' : t ≤ 4) :
+lemma grid_exists {lam t : ℝ} (hl : 0 < lam) (_hl1 : lam ≤ 1) (ht : -5 ≤ t) (ht' : t ≤ 4) :
     ∃ j : ℕ, j < ⌈80 / lam⌉₊ + 2 ∧ t ≤ -5 + j * lam / 8 ∧ -5 + j * lam / 8 < t + lam / 8 := by
   set J : ℤ := ⌈8 * (t + 5) / lam⌉ with hJ
   have hJ1 : 8 * (t + 5) / lam ≤ J := Int.le_ceil _

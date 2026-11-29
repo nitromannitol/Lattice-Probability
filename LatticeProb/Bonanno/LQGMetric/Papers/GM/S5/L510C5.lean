@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.L510C5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.L510C5 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.L510C4
 
 /-!
@@ -70,7 +70,7 @@ lemma l510_strip_subset {ε₀ R r δ : ℝ} (hr : 0 < r) (hR : 0 < R) (l : Bool
       rw [← e]; exact h
     · rw [dist_eq_norm]
       have e : z - ((r : ℂ) * ⟨z.re / r, k * ε₀⟩ + 0) = ((z.im - k * (ε₀ * r) : ℝ) : ℂ) * Complex.I := by
-        apply Complex.ext <;> simp <;> field_simp <;> ring
+        apply Complex.ext <;> simp <;> field_simp; ring
       rw [e, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
       exact hz'
   · -- vertical line
@@ -88,7 +88,7 @@ lemma l510_strip_subset {ε₀ R r δ : ℝ} (hr : 0 < r) (hR : 0 < R) (l : Bool
       rw [← e]; exact h
     · rw [dist_eq_norm]
       have e : z - ((r : ℂ) * ⟨k * ε₀, z.im / r⟩ + 0) = ((z.re - k * (ε₀ * r) : ℝ) : ℂ) := by
-        apply Complex.ext <;> simp <;> field_simp <;> ring
+        apply Complex.ext <;> simp <;> field_simp; ring
       rw [e, Complex.norm_real, Real.norm_eq_abs]
       exact hz'
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L47kC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L47kC at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47k
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47Fix
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Meas
@@ -38,7 +38,7 @@ theorem gm_h47_k_core [P.IsComplete] (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4)
     (h𝕫𝕨 : 𝕫 ≠ 𝕨) (sel : ℂ → ℂ → DistC → C(unitInterval, ℂ))
     (hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
     {𝕣 ε β : ℝ} (k : ℕ) (hℓ𝕣 : 0 < R.ℓ * 𝕣) (hε : 0 < ε) (h𝕣 : 0 < 𝕣)
-    (hlam3 : 1 < R.lam 3) (hlam1 : 0 ≤ R.lam 1) (hlam11 : R.lam 1 ≤ 1) (hlam2 : 0 ≤ R.lam 2)
+    (hlam3 : 1 < R.lam 3) (_hlam1 : 0 ≤ R.lam 1) (hlam11 : R.lam 1 ≤ 1) (_hlam2 : 0 ≤ R.lam 2)
     (hlam21 : R.lam 2 ≤ 1)
     (hRads : ∀ r ∈ p4Rads R 𝕣 ε, 0 < r ∧ r ≤ ε * 𝕣) (Ef : ℝ → ℂ → ℂ → ℂ → Set DistC)
     {Λ : ℝ} (hΛ : 0 < Λ) {ψ₀ : TestC} (hψ₀ : ∫ x, ψ₀ x = 1) (h0 : ∀ ω, h ω ψ₀ = 0)

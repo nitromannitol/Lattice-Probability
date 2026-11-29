@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3T39K3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K0
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1A
@@ -44,6 +44,7 @@ namespace LQGMetric.CONF
 variable {Ω : Type}
 
 /-- the mod-constant filled-ball filtration `𝓕⁰_t = ⨆_{u ≤ t} σ(𝓑^•_u, h|_{𝓑^•_u} mod const)` -/
+@[instance_reducible]
 def t39kF0 (D : DistC → ContMetric) (h : Ω → DistC) (z₀ : ℂ) (t : ℝ) : MeasurableSpace Ω :=
   ⨆ (u : ℝ) (_ : u ≤ t), localSigma0 h (fun ω => filledBall (D (h ω)) z₀ u)
 

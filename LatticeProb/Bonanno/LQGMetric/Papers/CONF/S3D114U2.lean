@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114U2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D114U2 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114T3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
 
@@ -56,6 +56,7 @@ variable {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ} {p : CONFParams
   [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {h : Ω → DistC}
   {Bf B' : Ω → Set ℂ} {e : Ω → ℝ} {zf : Ω → ℂ}
 
+omit [IsProbabilityMeasure P] in
 theorem conf36_aeSig_of_local {Y : Set Ω} (hY : MeasurableSet[localSigma0 h B'] Y) :
     MeasurableSet[t39hAESig P (localSigma0 h B')] Y := ⟨Y, hY, EventuallyEq.rfl⟩
 
@@ -110,6 +111,7 @@ theorem conf36_FatJ_Hb (hδ : 0 < p.δ) (hδ8 : p.δ < 1 / 8) (hD : IsWeakLQGMet
       (A := ⟨ball 𝔷 (5 * ((2 : ℝ) ^ j * 𝔢)), isOpen_ball⟩) le_rfl (conf36_sphere_sub_ball hr')
       (conf36_fatG_ball hD hh p hδ hδ8 c hr' 𝔷 T')))
 
+omit mΩ in
 theorem conf36_Hb_anti {𝔢 : ℝ} (h𝔢0 : 0 < 𝔢) {𝔷 : ℂ} {j k : ℤ} (hjk : j ≤ k) :
     {ω | ball 𝔷 (5 * ((2 : ℝ) ^ k * 𝔢)) ⊆ B' ω} ⊆ {ω | ball 𝔷 (5 * ((2 : ℝ) ^ j * 𝔢)) ⊆ B' ω} :=
   fun ω hω => (ball_subset_ball (by

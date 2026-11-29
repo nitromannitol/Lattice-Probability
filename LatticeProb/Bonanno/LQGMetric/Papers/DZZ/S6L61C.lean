@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61C at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S6L61C at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61B
 
 /-!
@@ -85,7 +85,7 @@ lemma dzzWall_univ (μ : Measure ℂ) : dzzWall univ μ = μ := by
 
 /-- **First exit from `𝕍_{v,κ}`**: for `v ∈ ∂𝕍̄_{u,α}` and `κ = (1−α)/20`,
 `min_{y ∈ ∂𝕍_{v,κ}} D_δ(v,y) ≤ min_{y ∈ ∂𝕍̄_u} D_δ(v,y)`. -/
-theorem lgdMinSet_box_le_of_exit (μ : Measure ℂ) (δ : ℝ) {u v : ℂ} {α : ℝ} (hα0 : 0 < α)
+theorem lgdMinSet_box_le_of_exit (μ : Measure ℂ) (δ : ℝ) {u v : ℂ} {α : ℝ} (_hα0 : 0 < α)
     (hα1 : α < 1) (hv : v ∈ sqBox u (α / 20)) :
     lgdMinSet μ δ {v} (frontier (sqBox v ((1 - α) / 20))) ≤
       lgdMinSet μ δ {v} (frontier (sqBox u (1 / 20))) := by

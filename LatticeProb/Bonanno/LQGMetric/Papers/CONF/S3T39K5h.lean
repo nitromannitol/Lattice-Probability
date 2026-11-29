@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K5h at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K5h at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39KBb
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5c
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5e
@@ -44,7 +44,7 @@ theorem t39k5_ae_smul {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ} (h
     (hh : IsWholePlaneGFF h P) {r : ℝ} (hr : 0 < r) (z : ℂ) :
     ∀ᵐ ω ∂P, D (addConst (h ω) (-circleAvg (h ω) r z)) =
       (D (h ω)).smul (Real.exp (-(xiGamma γ * circleAvg (h ω) r z))) (Real.exp_pos _) := by
-  filter_upwards [ae_dist_norm hD P h hh hr z] with ω hω
+  filter_upwards [ae_dist_norm hD P h hh z] with ω hω
   refine Subtype.ext (ContinuousMap.ext fun p => ?_)
   show (D (addConst (h ω) (-circleAvg (h ω) r z))).1 p =
     Real.exp (-(xiGamma γ * circleAvg (h ω) r z)) * (D (h ω)).1 p

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3EtaB1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3EtaB1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta9D
 
 /-!
@@ -69,6 +69,7 @@ lemma nbhdSq_antitone (F : Set ℂ) : Antitone (nbhdSq F) := by
   refine inter_subset_inter_left _ (thickening_mono ?_ F)
   exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right h 1)
 
+omit [MeasurableSpace Ω] in
 lemma etaChaos_mono (γ δ : ℝ) {A B : Set ℂ} (h : A ⊆ B) (ω : Ω) :
     etaChaos W γ δ A ω ≤ etaChaos W γ δ B ω :=
   liminf_le_liminf (Eventually.of_forall fun _ => lintegral_mono_set h)
@@ -80,15 +81,15 @@ lemma ae_tendsto_etaChaos_nbhdSq_diff (hW : IsWhiteNoise P W) (γ δ : ℝ) {F :
   set D : ℕ → Set ℂ := fun m => nbhdSq F m \ F with hD
   have hDm : ∀ m, MeasurableSet (D m) := fun m =>
     (isOpen_nbhdSq F m).measurableSet.diff hF.measurableSet
-  have hDa : Antitone D := fun m m' h => diff_subset_diff_left (nbhdSq_antitone F h)
+  have hDa : Antitone D := fun m m' h => Set.sdiff_subset_sdiff_left (nbhdSq_antitone F h)
   have hfin : ∀ m, volume (D m) ≠ ⊤ := fun m =>
-    (volume_lt_top_of_subset_dzzV ((diff_subset.trans inter_subset_right).trans
+    (volume_lt_top_of_subset_dzzV ((Set.sdiff_subset.trans inter_subset_right).trans
       openSquare_subset_dzzV)).ne
   have hDvol : ⨅ m, volume (D m) = 0 := by
     rw [← hDa.measure_iInter (fun m => (hDm m).nullMeasurableSet) ⟨0, hfin 0⟩]
     have : (⋂ m, D m) = ∅ := by
       refine eq_empty_of_forall_notMem fun z hz => ?_
-      simp only [mem_iInter, hD, nbhdSq, mem_diff, mem_inter_iff] at hz
+      simp only [mem_iInter, hD, nbhdSq, Set.mem_sdiff, mem_inter_iff] at hz
       refine (hz 0).2 ?_
       rw [← hF.closure_eq, Metric.mem_closure_iff]
       intro ε hε
@@ -125,7 +126,7 @@ theorem ae_wickQArea_le_of_closed (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < 
   have hT1 : ∀ᵐ ω ∂P, ∀ m, Tendsto (fun n => etaApprox W γ δ n (nbhdSq F m \ F) ω) atTop
       (𝓝 (etaChaos W γ δ (nbhdSq F m \ F) ω)) := ae_all_iff.2 fun m =>
     ae_tendsto_etaApprox hW γ δ ((isOpen_nbhdSq F m).measurableSet.diff hF.measurableSet)
-      (hfin (diff_subset.trans (hUV m)))
+      (hfin (Set.sdiff_subset.trans (hUV m)))
   have hT2 : ∀ᵐ ω ∂P, ∀ m, Tendsto (fun n => etaApprox W γ δ n (nbhdSq F m ∩ F) ω) atTop
       (𝓝 (etaChaos W γ δ (nbhdSq F m ∩ F) ω)) := ae_all_iff.2 fun m =>
     ae_tendsto_etaApprox hW γ δ ((isOpen_nbhdSq F m).measurableSet.inter hF.measurableSet)
@@ -142,7 +143,7 @@ theorem ae_wickQArea_le_of_closed (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < 
       have e' : (fun n => etaApprox W γ δ n (nbhdSq F m) ω) = fun n =>
           etaApprox W γ δ n (nbhdSq F m ∩ F) ω + etaApprox W γ δ n (nbhdSq F m \ F) ω := by
         funext n
-        exact (lintegral_inter_add_diff _ _ hF.measurableSet).symm
+        exact (lintegral_inter_add_sdiff _ _ hF.measurableSet).symm
       rw [e']
       exact (hT2 m).add (hT1 m)
     rw [e]

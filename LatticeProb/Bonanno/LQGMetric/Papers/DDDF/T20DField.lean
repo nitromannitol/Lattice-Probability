@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20DField at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.T20DField at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20DGeom
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20CGather
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.PsiProp5
@@ -102,7 +102,7 @@ lemma abs_sub_le_Xbig (Q : PsiParams) {ω : Ω}
   simp only [e]
 
 /-- `\hat P ⊆ [-2, 3]²` and the centre of `P` is in `[-2,3]²`, for `b ∈ blkIdx K`, `K ≥ 2` -/
-lemma center_near {K : ℕ} (hK : 2 ≤ K) {b : ℤ × ℤ} (hb : b ∈ T20.blkIdx K) :
+lemma center_near {K : ℕ} (_hK : 2 ≤ K) {b : ℤ × ℤ} (hb : b ∈ T20.blkIdx K) :
     -1 / 2 * (2 : ℝ)⁻¹ ^ K ≤ (T20.dyCenter K b).re ∧ (T20.dyCenter K b).re ≤ 1 + 1 / 2 * (2 : ℝ)⁻¹ ^ K ∧
     -1 / 2 * (2 : ℝ)⁻¹ ^ K ≤ (T20.dyCenter K b).im ∧ (T20.dyCenter K b).im ≤ 1 + 1 / 2 * (2 : ℝ)⁻¹ ^ K := by
   have hp := h_pos K
@@ -120,6 +120,7 @@ lemma h_le_quarter {K : ℕ} (hK : 2 ≤ K) : (2 : ℝ)⁻¹ ^ K ≤ 1 / 4 := by
   have : (2 : ℝ)⁻¹ ^ K ≤ (2 : ℝ)⁻¹ ^ 2 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hK
   norm_num at this ⊢; linarith
 
+omit [MeasurableSpace Ω] in
 /-- the oscillation bound: `‖∇Y‖ ≤ 2^K O` on `[-2,3]²` -/
 lemma norm_fderiv_le_Obig (K : ℕ) {Y : ℂ → Ω → ℝ} {ω : Ω} (hY : ContDiff ℝ 1 fun x => Y x ω)
     {z : ℂ} (hz : z ∈ bigBox) :

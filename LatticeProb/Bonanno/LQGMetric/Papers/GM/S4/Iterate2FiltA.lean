@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate2FiltA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate2FiltA at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2Filt
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Det3
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE9
@@ -38,6 +38,7 @@ section Abs
 variable {Ω : Type} [MeasurableSpace Ω]
 
 /-- events which on `{B^{(n)} = S}` a.s. agree with a `σ(h|_{int S})`-event -/
+@[instance_reducible]
 def gmPieceSig (h : Ω → DistC) (B : Ω → Set ℂ) (n : ℕ) (S : Set ℂ) (P : Measure Ω) :
     MeasurableSpace Ω where
   MeasurableSet' E := ∃ F, MeasurableSet[fieldSigma h (toOpens (interior S) isOpen_interior)] F ∧

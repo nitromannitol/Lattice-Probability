@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Wire at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Wire at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Sub
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P26Mul
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Wire
@@ -67,7 +67,7 @@ theorem dddfEq6_99_of_glue (hG : ∀ γ : ℝ, 0 < γ → γ < 2 → S6Step1Glue
     (hT : ∀ γ : ℝ, 0 < γ → γ < 2 → ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
       (W : WNSpace → Ω → ℝ), IsWhiteNoise P W → S6T20Inputs (xiGamma γ) W P) :
     Blueprint.DDDFEq6_99 :=
-  dddfEq6_99_of_circ fun γ hγ hγ2 Ω _ P W hW =>
+  dddfEq6_99_of_circ fun γ hγ hγ2 _Ω _ P W hW =>
     ⟨s6Step1Circ_of_glue hW (xiGamma_pos' hγ) (hG γ hγ hγ2), hT γ hγ hγ2 P W hW⟩
 
 /-- **DDDF (1.3)** = `Blueprint.DDDFEq1_3` from the deterministic gluing of Step 1, the inputs of

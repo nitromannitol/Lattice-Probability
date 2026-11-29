@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.C1_8Lim at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.C1_8Lim at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.C1_8Bdd
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocNest
 import Mathlib.Probability.Martingale.Convergence
@@ -218,7 +218,7 @@ end Exhaust
 /-- **LM Lemma 1.4** (`lem-jointly-local`, l. 253–274), `n = 2`, `U = ℂ`: proved (bounded open
 sets by `c18_jointlyLocalAt_bdd` with `GermSplit.locGermSplitBdd`, all open sets by
 `c18_jl_of_bdd`) -/
-theorem lmLem1_4 : LMLem1_4 := fun P _ h _ _ hh hl₁ hl₂ hci =>
+theorem lmLem1_4 : LMLem1_4 := fun _P _ _h _ _ hh hl₁ hl₂ hci =>
   ⟨hl₁.1, hl₂.1, hl₁.2.1.and hl₂.2.1, c18_jl_of_bdd hh.measurable hl₁.1 hl₂.1 hl₁.2.1 hl₂.2.1
     fun V hVb => c18_jointlyLocalAt_bdd GermSplit.locGermSplitBdd hh hl₁ hl₂ hci V hVb⟩
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5WallSim4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5WallSim4 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5WallSim3
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Walls2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53B11
@@ -42,9 +42,9 @@ lemma wsimB₀_closedBox : wsimB₀.closedBox = sqBox ⟨3 / 8, 3 / 8⟩ (1 / 4)
 lemma wsimB₀_eq_tildeBox :
     wsimB₀.closedBox = tildeBox ⟨5 / 16, 3 / 8⟩ ⟨7 / 16, 3 / 8⟩ := by
   have hd : (⟨7 / 16, 3 / 8⟩ - ⟨5 / 16, 3 / 8⟩ : ℂ) = ((1 / 8 : ℝ) : ℂ) := by
-    apply Complex.ext <;> simp <;> norm_num
+    apply Complex.ext <;> simp; norm_num
   have hm : ((⟨5 / 16, 3 / 8⟩ + ⟨7 / 16, 3 / 8⟩ : ℂ) / 2) = ⟨3 / 8, 3 / 8⟩ := by
-    apply Complex.ext <;> simp <;> norm_num
+    apply Complex.ext <;> simp; norm_num
   rw [wsimB₀_closedBox]
   ext z
   simp only [tildeBox, sqBox, mem_ofPred_eq, hd, hm, Complex.conj_ofReal, Complex.norm_real,

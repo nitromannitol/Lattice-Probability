@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperStep at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperStep at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperAux
 
@@ -116,7 +116,7 @@ lemma moment_real_le {δ ζ₁ θ a m E u : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1
 /-- the real bound of the walk term -/
 lemma walk_real_le {δ s ζ₁ θ ξ a m u E ρ W : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (ha : 2 * a = θ * ζ₁) (hudef : u = θ * s - (θ * ξ) ^ 2 / 2) (hu : 0 < u) (hma : m ≤ a)
-    (ha0 : 0 < a) (hE : 0 ≤ E) (hρ : ρ < 2 * δ ^ (1 - a)) (hW0 : 0 ≤ W) (hW : W ≤ ρ / δ + 4) :
+    (ha0 : 0 < a) (hE : 0 ≤ E) (hρ : ρ < 2 * δ ^ (1 - a)) (_hW0 : 0 ≤ W) (hW : W ≤ ρ / δ + 4) :
     (δ ^ (-s - ζ₁)) ^ (-θ) * W * (δ ^ (-((θ * ξ) ^ 2 / 2)) * E) ≤ 6 * E * δ ^ m := by
   have hρδ : ρ / δ ≤ 2 * δ ^ (-a) := by
     rw [div_le_iff₀ hδ]

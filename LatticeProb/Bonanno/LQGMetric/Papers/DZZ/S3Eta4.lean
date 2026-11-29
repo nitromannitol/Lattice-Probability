@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3Eta4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta3
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent6Mom
 
@@ -41,6 +41,7 @@ variable (W) in
 def etaDensR (γ δ : ℝ) (n : ℕ) (z : ℂ) (ω : Ω) : ℝ :=
   Real.exp (γ * etaVer W δ n z ω - γ ^ 2 / 2 * etaBVar δ n z)
 
+omit [MeasurableSpace Ω] in
 lemma etaDens_eq_ofReal (γ δ : ℝ) (n : ℕ) (z : ℂ) (ω : Ω) :
     etaDens W γ δ n z ω = ENNReal.ofReal (etaDensR W γ δ n z ω) := rfl
 

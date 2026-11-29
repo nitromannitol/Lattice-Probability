@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperDet at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperDet at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperGlue
 
@@ -63,7 +63,7 @@ lemma bR_step (k : ℕ) : (rk k : ℂ) * bR + 1 = xR (k + 1) := by
   apply Complex.ext <;> simp [xR, aR, bR, rk_succ] <;> ring
 
 lemma xL_zero_eq : xL 0 = xR 0 := by
-  apply Complex.ext <;> simp [xL, xR, aL, aR, rk] <;> norm_num
+  apply Complex.ext <;> simp [xL, xR, aL, aR, rk]; norm_num
 
 lemma re_im_of_mem_box {r : ℝ} (hr : 0 < r) {c a y : ℂ}
     (hy : y ∈ (fun x => (r : ℂ) * x + c) '' Metric.closedBall a (3/4)) :
@@ -81,7 +81,7 @@ lemma re_im_of_mem_box {r : ℝ} (hr : 0 < r) {c a y : ℂ}
     rw [this, abs_mul, abs_of_pos hr]; nlinarith
 
 /-- the `8δ`-neighbourhood of a box lies in `𝕊` -/
-lemma box_nbhd_sub {δ r : ℝ} (hr : 32 * δ < r) (hr2 : r ≤ 1/2) (hδ : δ ≤ 1/64) {c a y y' : ℂ}
+lemma box_nbhd_sub {δ r : ℝ} (hr : 32 * δ < r) (hr2 : r ≤ 1/2) (_hδ : δ ≤ 1/64) {c a y y' : ℂ}
     (hc : (c = 0 ∧ a = aL) ∨ (c = 1 ∧ a = aR))
     (hy : y ∈ (fun x => (r : ℂ) * x + c) '' Metric.closedBall a (3/4)) (hy' : ‖y' - y‖ ≤ 8 * δ) :
     y' ∈ rS 1 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L21R at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L21R at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L21
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L13R
 import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -108,7 +108,7 @@ theorem l321Hyp_of_scaled {μ : Ω → Measure ℂ} {γ d β : ℝ} {Q : Set ℂ
   have := hh (l321M β ε + k) (2 ^ k) (l313Corner c (l321M β ε) x) hQ ε hε
   rw [hIn, hOut] at this
   push_cast at this
-  convert this using 4 <;> simp only [l321Thr, l321X] <;> ring_nf
+  convert this using 4; simp only [l321Thr, l321X]; ring_nf
 
 lemma l321Out_diam {δ : ℝ} (b : ℂ) {z w : ℂ} (hz : z ∈ l321Out δ b 1)
     (hw : w ∈ l321Out δ b 1) : ‖z - w‖ ≤ 6 * δ := by

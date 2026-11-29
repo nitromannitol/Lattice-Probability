@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3EMeas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3EMeas at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412jEDet
 import LatticeProb.Bonanno.LQGMetric.Metric.WeylLQG
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L34
@@ -53,6 +53,7 @@ variable {Ω : Type} [MeasurableSpace Ω] {γ : ℝ} {D : DistC → ContMetric} 
   (hh : IsWholePlaneGFF h P) (cc : ℝ → ℝ) {r : ℝ} (hr : 0 < r) (z : ℂ)
 include hD hh hr
 
+omit hr in
 /-- `D_h = e^{ξ h_r(z)} D_{h − h_r(z)}` a.s. -/
 theorem ae_dist_norm :
     ∀ᵐ ω ∂P, ∀ u v : ℂ, (D (h ω)).1 (u, v) = Real.exp (xiGamma γ * circleAvg (h ω) r z) *
@@ -97,7 +98,7 @@ theorem cond1_norm (c : ℝ) :
   have hSm : MeasurableSet S :=
     measurableSet_le measurable_const (Measurable.iInf fun q => measurable_pi_apply q)
   refine ⟨V ⁻¹' S, hV hSm, ?_⟩
-  filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh hr z] with ω h1 hl hsc
+  filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh z] with ω h1 hl hsc
   have he := Real.exp_pos (xiGamma γ * circleAvg (h ω) r z)
   have e : setDist (D (h ω)) (sphere z (2 * r)) (sphere z (3 * r)) =
       ENNReal.ofReal (Real.exp (xiGamma γ * circleAvg (h ω) r z)) *
@@ -141,7 +142,7 @@ theorem cond2_sq_norm (c δ : ℝ) (k : ℤ × ℤ) :
     have hSm : MeasurableSet S :=
       measurableSet_le (Measurable.iSup fun q => measurable_pi_apply q) measurable_const
     refine ⟨V ⁻¹' S, hV hSm, ?_⟩
-    filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh hr z] with ω h1 hl hsc
+    filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh z] with ω h1 hl hsc
     have he := Real.exp_pos (xiGamma γ * circleAvg (h ω) r z)
     have e : internalDiam (D (h ω)) Q A =
         ENNReal.ofReal (Real.exp (xiGamma γ * circleAvg (h ω) r z)) *
@@ -193,7 +194,7 @@ theorem cond3_norm (hHL : CONFHarmLocN) {Ω : Type} [MeasurableSpace Ω] (P : Me
         {_ω | True} := by
       ext ω
       simp only [not_nonempty_iff_eq_empty.1 hne, mem_empty_iff_false, IsEmpty.forall_iff,
-        forall_const, mem_ofPred_eq, implies_true]
+        forall_const, mem_ofPred_eq]
     rw [e]; exact p412j_aeEventIn_const True
   obtain ⟨q, hqS, hqD⟩ := DFGPS.L32M.exists_denseSeq hne
   have hq : ∀ n, q n ∈ U := fun n => (hqS n).1

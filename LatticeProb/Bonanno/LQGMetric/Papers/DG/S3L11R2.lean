@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L11R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DG.S3L11R2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11R1
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11Sc
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L12
@@ -112,7 +112,7 @@ lemma l311_affine_K0 {n : ℕ} {x : ℤ × ℤ} (hx : l311Grid n x) {s : ℝ} (h
   unfold l311K0 ferniqueBox
   rw [Complex.interior_reProdIm]; simp only [interior_Icc]
   rintro _ ⟨w, hw, rfl⟩
-  simp only [ferniqueBox, Complex.mem_reProdIm, mem_Icc] at hw
+  simp only [Complex.mem_reProdIm, mem_Icc] at hw
   norm_num at hw
   obtain ⟨⟨w1, w2⟩, w3, w4⟩ := hw
   have e1 := mul_le_mul_of_nonneg_left w1 hs.le

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P18D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P18D at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P18C
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3D105B
 
@@ -73,6 +73,7 @@ lemma p18_sq_sub_box : p39Sq p18c0 (1 / 3) ⊆ p39Box p18c0 (1 / 3) (1 / 6) := b
   simp only [p39Sq, p39Box, Complex.mem_reProdIm, mem_Icc] at hx ⊢
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith [hx.1.1, hx.1.2, hx.2.1, hx.2.2]
 
+omit [MeasurableSpace Ω] in
 lemma p18_dgLFPP_scale (ξ : ℝ) (hc : ℝ → ℂ → Ω → ℝ) (δ : ℝ) (ω : Ω) {z w : ℂ}
     (hz : z ∈ Blueprint.closedUnitSquare) (hw : w ∈ Blueprint.closedUnitSquare) :
     dgLFPP ξ (fun x => hc δ x ω) p18Half z w ≤

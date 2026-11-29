@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53YC1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53YC1 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53G6
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53H4
 
@@ -147,7 +147,7 @@ theorem l53yc_mean_core {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsPr
   linarith
 
 /-- `L^a ≤ L^b / D` eventually, for `a < b`, `D > 0` -/
-lemma l53yc_rpow_ev {a b D : ℝ} (hab : a < b) (hD : 0 < D) :
+lemma l53yc_rpow_ev {a b D : ℝ} (hab : a < b) (_hD : 0 < D) :
     ∀ᶠ L : ℝ in atTop, D * L ^ a ≤ L ^ b := by
   have h := (tendsto_rpow_atTop (by linarith : (0 : ℝ) < b - a)).eventually (eventually_ge_atTop D)
   filter_upwards [h, eventually_gt_atTop 0] with L hL hL0
@@ -279,7 +279,7 @@ theorem l53yc_mean {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpa
     intro R
     have s := (ht lam hlam0 _ l53h_p₁_mem _ l53h_p₂_mem δ₂ hδ₂0 R).1
     have e : α * δ₂ * Real.exp lam = δ' := by
-      rw [hδ₂]; field_simp; first | (rw [← Real.exp_add]; simp) | (rw [mul_assoc, ← Real.exp_add]; simp)
+      rw [hδ₂]; field_simp; rw [← Real.exp_add]; simp
     rw [e, l53h_sim_image huv, l53h_sim_p₁, l53h_sim_p₂] at s
     exact s
   have ht2 : ∀ R : ℝ≥0∞,
@@ -290,7 +290,7 @@ theorem l53yc_mean {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpa
     intro R
     have s := (ht lam hlam0 _ l53h_p₁_mem _ l53h_p₂_mem δ₁ hδ₁0 R).2
     have e : α * δ₁ * Real.exp (-lam) = δt := by
-      rw [hδ₁]; field_simp; first | (rw [← Real.exp_add]; simp) | (rw [mul_assoc, ← Real.exp_add]; simp)
+      rw [hδ₁]; field_simp; rw [← Real.exp_add]; simp
     rw [e, l53h_sim_image huv, l53h_sim_p₁, l53h_sim_p₂] at s
     exact s
   -- the probabilities

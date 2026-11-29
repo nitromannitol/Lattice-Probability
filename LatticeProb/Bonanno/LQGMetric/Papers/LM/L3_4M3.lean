@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_4M3 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.LM.L3_4M3 at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M1
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M2
 
@@ -36,6 +36,7 @@ open Blueprint QuantumZipper QuantumZipper.K3 MarkovZB MarkovExt MarkovGauss Mar
 variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {h : Ω → DistC}
 
+omit mΩ in
 /-- `⟨lmScaled h (r c), φ⟩ = c⁻² ⟨lmScaled h r, φ(·/c)⟩ − (h_{rc}(0) − h_r(0)) ∫ φ` -/
 lemma lmScaled_mul_apply (h : Ω → DistC) {r c : ℝ} (hr : 0 < r) (hc : 0 < c) (φ : TestC)
     (ω : Ω) :
@@ -49,6 +50,7 @@ lemma lmScaled_mul_apply (h : Ω → DistC) {r c : ℝ} (hr : 0 < r) (hc : 0 < c
   field_simp
   ring
 
+omit mΩ in
 lemma lmScaled_apply_of_mean_zero (h : Ω → DistC) {r : ℝ} (hr : 0 < r) (ψ : TestC0) (ω : Ω) :
     lmScaled h r ω ψ.1 = (r ^ 2)⁻¹ * h ω (GFFInv.pull0 r 0 hr ψ).1 := by
   simp only [lmScaled, recentre]
@@ -80,6 +82,7 @@ lemma ratio_pos {r : ℕ → ℝ} (hr : ∀ k, 0 < r k) (j : ℕ) : 0 < r (j + 1
 variable (hh : IsNormalizedWPGFF h P) {r : ℕ → ℝ} (hr : ∀ k, 0 < r k)
 include hh hr
 
+omit [IsProbabilityMeasure P] in
 /-- `Y_k = lmScaled h (r_k)` is a normalized whole-plane GFF -/
 lemma nY (k : ℕ) : IsNormalizedWPGFF (lmScaled h (r k)) P :=
   isNormalizedWPGFF_lmScaled hh.1 (hr k)

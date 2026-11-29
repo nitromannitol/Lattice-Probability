@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6Rate at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6Rate at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate5Rate
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47kG
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.IterateUnion
@@ -91,7 +91,7 @@ theorem gm_g_le {B l0 l3 ν μ M₈ C₈ p 𝕣 ε δ : ℝ} {𝕫 : ℂ} (hl0 :
     (hν : 0 ≤ ν) (hμ : 0 ≤ μ) (hM₈ : 0 < M₈) (hC : 0 ≤ C₈) (hp : 4 * M₈ + 4 * ν + 8 ≤ p)
     (h𝕣 : 0 < 𝕣) (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hε3 : 4 * l3 * ε ≤ 1) (h𝕫 : ‖𝕫‖ ≤ B * 𝕣)
     (R : RegPar) (hR0 : R.lam 0 = l0) (hR3 : R.lam 3 = l3) (hRν : R.ν = ν) (hRμ : R.μ = μ)
-    {Rads : Finset ℝ} (hRads : (Rads : Set ℝ) = p4Rads R 𝕣 ε) (hδ0 : 0 ≤ δ)
+    {Rads : Finset ℝ} (hRads : (Rads : Set ℝ) = p4Rads R 𝕣 ε) (_hδ0 : 0 ≤ δ)
     (hδ : δ ≤ C₈ * ε ^ p) :
     ((gmCandSet R 𝕣 ε (‖𝕫‖ + (4 * R.lam 3 * ε) ^ (-M₈) * 𝕣 + 2 * R.lam 3 * ε * 𝕣 + 𝕣)).ncard
         : ℝ) * Real.sqrt δ ≤

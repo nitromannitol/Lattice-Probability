@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7FinAsym at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L7FinAsym at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinCore
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
@@ -92,6 +92,7 @@ lemma exp_sq_eq (y : ℝ) : Real.exp y ^ 2 = Real.exp (2 * y) := by
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 
+omit [MeasurableSpace Ω] in
 lemma encEventPsi_mono {γ δ' : ℝ} {b : DyBox} {k : ℕ} {l₁ l₂ : ℝ} (h : l₁ ≤ l₂) :
     encEventPsi γ W δ' b k l₁ ⊆ encEventPsi γ W δ' b k l₂ := by
   intro ω hω

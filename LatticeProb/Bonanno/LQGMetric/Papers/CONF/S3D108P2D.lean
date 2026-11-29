@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108P2D at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D108P2D at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108P2C
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.T1_7L1
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightBlueprint
@@ -49,7 +49,7 @@ theorem zb_312_of {γ : ℝ} (hγ : 0 < γ) {D : DistC → ContMetric} {c : ℝ 
         restrictTo (toOpens U hU) (recField h ρ w ω - X ω) φ = ∫ x, 𝔥 x * φ x) →
       EqOn ⇑(fn ω) 𝔥 V)
     {W : Set ℂ} (hWo : IsOpen W) (hWV : W ⊆ V) (K : Set ℂ) {r : ℝ} (hr : 0 < r) (z : ℂ)
-    {S A' : ℝ} (hS : 0 ≤ S) {β₁ β₂ : ℝ≥0∞}
+    {S A' : ℝ} (_hS : 0 ≤ S) {β₁ β₂ : ℝ≥0∞}
     (h1 : P {ω | internalDiam (D (h ω)) K W ≤
       ENNReal.ofReal (S * scaleFac (xiGamma γ) c (h ω) r z)}ᶜ ≤ β₁)
     (h2 : P {ω | ∃ 𝔥 : ℂ → ℝ, InnerProductSpace.HarmonicOnNhd 𝔥 U ∧

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3Eta6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3Eta6 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3Eta5
 
 /-!
@@ -40,7 +40,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω 
 
 /-- **binomial lower tail for independent nonnegative variables** -/
 theorem measure_sum_le_of_iIndepFun [IsProbabilityMeasure P] {ι : Type} [Fintype ι]
-    [DecidableEq ι] {Y : ι → Ω → ℝ≥0∞} (hY : iIndepFun Y P) (hYm : ∀ i, Measurable (Y i))
+    [DecidableEq ι] {Y : ι → Ω → ℝ≥0∞} (hY : iIndepFun Y P) (_hYm : ∀ i, Measurable (Y i))
     {β : ℝ≥0∞} (hβ0 : β ≠ 0) (hβ : β ≤ 2⁻¹) {q : ℝ≥0∞} (hq1 : q ≤ 1)
     (hq : ∀ i, P {ω | Y i ω ≤ β} ≤ q) :
     P {ω | ∑ i, Y i ω ≤ β ^ 2 * Fintype.card ι} ≤

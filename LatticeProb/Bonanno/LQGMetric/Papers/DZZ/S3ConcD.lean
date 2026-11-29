@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcD at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcD at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcC
 
 /-!
@@ -80,7 +80,7 @@ lemma prob_compl_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsFinite
   (measure_mono h).trans (by rw [← ofReal_measureReal]; exact ENNReal.ofReal_le_ofReal h')
 
 /-- `√(K L) = √K L^{1/2}` -/
-lemma sqrt_mul_eq_rpow {K L : ℝ} (hK : 0 ≤ K) (hL : 0 ≤ L) :
+lemma sqrt_mul_eq_rpow {K L : ℝ} (hK : 0 ≤ K) (_hL : 0 ≤ L) :
     √(K * L) = √K * L ^ (1 / 2 : ℝ) := by
   rw [Real.sqrt_mul hK, Real.sqrt_eq_rpow L]
 
