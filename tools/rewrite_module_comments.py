@@ -6,6 +6,11 @@ replaced by the new one. A module name that is also the name of a declaration or
 because such a mention stays true after the move. Code (outside comments) is never touched. Names wrapped over a
 line break and mentions of a moved folder are reported and left for a hand edit.
 
+The comparator challenges that tools/check_axioms.py pins by sha256 (LatticeProbAudit/<Pair>/Challenge.lean for every
+pair in its CHALLENGE_SHA256) are never edited: the names and paths that `plan` and `apply` would have replaced in them
+are counted and listed as "frozen". The list is read from tools/check_axioms.py; if that file cannot be imported, every
+LatticeProbAudit/*/Challenge.lean is treated as frozen.
+
 Run from the repository root, before or after `tools/move_modules.py apply` (the rewrite depends on file contents only).
 
   rewrite_module_comments.py plan MOVES.tsv [OUT.tsv]   list what would change (and what is left for a hand edit);
@@ -21,6 +26,29 @@ import sys
 from collections import Counter
 
 LIB = "LatticeProb"
+
+
+def frozen_files():
+    """Files whose content is pinned by sha256 in tools/check_axioms.py (never edited here)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        sys.path.insert(0, here)
+        from check_axioms import CHALLENGE_SHA256
+        return {f"LatticeProbAudit/{pair}/Challenge.lean" for pair in CHALLENGE_SHA256}
+    except Exception:
+        return None
+    finally:
+        if sys.path and sys.path[0] == here:
+            sys.path.pop(0)
+
+
+FROZEN = frozen_files()
+
+
+def is_frozen(f):
+    if FROZEN is not None:
+        return f in FROZEN
+    return re.fullmatch(r"LatticeProbAudit/[^/]+/Challenge\.lean", f) is not None
 IDENT = r"[A-Za-z_][A-Za-z0-9_']*"
 DOTTED = re.compile(r"(?<![A-Za-z0-9_.'])(" + IDENT + r"(?:\." + IDENT + r")+)")
 PATH = re.compile(r"(?<![A-Za-z0-9_./-])((?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_-]+\.lean)(?![A-Za-z0-9_])")
@@ -260,6 +288,9 @@ def main(argv):
             continue
         new, ev = scan(f, text, modmap, pathmap, gone_mods, names)
         ev += folder_mentions(f, text, gone, pathmap)
+        if is_frozen(f):
+            ev = [("frozen", ln, o, n) if k in ("module", "path", "folder") else (k, ln, o, n) for k, ln, o, n in ev]
+            new = text
         for k, ln, o, n in ev:
             kinds[k] += 1
             rows.append((f, ln, k, o, n))
@@ -278,6 +309,8 @@ def main(argv):
           f"{kinds['path']} file paths in {changed} files")
     print(f"left (hand edit or true): skip-name {kinds['skip-name']}, wrapped {kinds['wrapped']}, "
           f"folder {kinds['folder']}, old-prefix (not a moved module) {kinds['old-prefix']}")
+    if kinds["frozen"]:
+        print(f"frozen (pinned comparator files, not edited): {kinds['frozen']}")
 
 
 if __name__ == "__main__":
