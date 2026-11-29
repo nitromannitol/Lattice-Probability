@@ -1,4 +1,4 @@
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure
+import LatticeProb.LQG.MeasureConstruction.LQGMeasure
 import LatticeProb.Gauss.CircleAverageApprox
 import LatticeProb.LQG.CircleAverageApproximants.AnnularBallPowerInterpolation
 

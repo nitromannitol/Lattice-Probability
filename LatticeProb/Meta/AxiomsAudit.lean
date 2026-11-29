@@ -7,12 +7,12 @@ import LatticeProb.Meta.PairingMinorAxioms
 import LatticeProb.Meta.WilsonGenericAxioms
 import LatticeProb.Meta.PlaneIncidenceAxioms
 import LatticeProb.Walk.GreenAndPotential.KilledGreenPlanarLower
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 import LatticeProb.Prob.BrownianExcursions.BoundedStopping
 import LatticeProb.Network.Dirichlet
 import LatticeProb.Network.FiniteCalculus
 import LatticeProb.Prob.SupportedLaw
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
 import LatticeProb.Prob.WalkBrownianCoupling.DependentKernelMap
 import LatticeProb.Prob.TotalVariationAndPhaseConvergence.SubcouplingCompletion
 import LatticeProb.Prob.TotalVariationAndPhaseConvergence.MatchedCellCoupling
@@ -31,7 +31,7 @@ import LatticeProb.Prob.McLeish.MartingaleCLT
 import LatticeProb.Prob.McLeish.Example
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussProductRotation
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussSteinIBP
-import LatticeProb.Prob.MomentInequalities.GaussEuclideanPushforward
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussEuclideanPushforward
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothBdd
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothMGF
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussMollify
@@ -53,7 +53,7 @@ import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedLimit
 import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
 import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenHarmonicExit
 import LatticeProb.Prob.QuantilesAndStieltjesMeasures.Quantile
-import LatticeProb.Prob.MarkovAndConditionalLaws.BinomialTail
+import LatticeProb.Prob.BernsteinMomentBounds.BinomialTail
 import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodPartition
 import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodMix
 import LatticeProb.Prob.HittingAndExitTimes.TrivialSigma

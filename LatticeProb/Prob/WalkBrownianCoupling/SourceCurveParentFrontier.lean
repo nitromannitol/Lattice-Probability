@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WalkBrownianCoupling.PathClockParentFrontier
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovIsometricEmbedding
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovIsometricEmbedding
 import LatticeProb.Topology.ComponentVisitCodes.CurveSpaceComparison
 import LatticeProb.Prob.BrownianBalls.LevyProkhorovMaps
 

@@ -1,4 +1,4 @@
-import LatticeProb.Topology.FirstExitTraces.MeasurableCurveComponentSecondCountable
+import LatticeProb.Topology.ComponentsOfCompactSets.MeasurableCurveComponentSecondCountable
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 /-! # Measurability of closures of random curve components -/

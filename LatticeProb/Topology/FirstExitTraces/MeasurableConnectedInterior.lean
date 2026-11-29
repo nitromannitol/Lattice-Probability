@@ -1,4 +1,4 @@
-import LatticeProb.Topology.FirstExitTraces.MeasurableCurveComponentSecondCountable
+import LatticeProb.Topology.ComponentsOfCompactSets.MeasurableCurveComponentSecondCountable
 
 /-! # Measurability of connected interiors of curve images -/
 

@@ -19,9 +19,9 @@ exponential-tilt inequality `LatticeProb.GaussLSI.integral_exp_mul_le_of_lipschi
 -/
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolev
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevLipschitz
-import LatticeProb.Prob.MomentInequalities.HerbstFromLSI
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.HerbstFromLSI
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevMollify
-import LatticeProb.Prob.MomentInequalities.GaussEuclideanPushforward
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussEuclideanPushforward
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevTensor
 
 noncomputable section

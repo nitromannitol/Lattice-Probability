@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.LocalBarrierTransfer
-import LatticeProb.Analysis.ClosedBarrierTransfer
+import LatticeProb.Analysis.ExcursionsAndConeVectors.ClosedBarrierTransfer
 
 /-!
 # Approximate barriers near two path anchors

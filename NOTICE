@@ -252,39 +252,39 @@ https://github.com/nitromannitol/Harmonic-Balls-LQG, under the Apache License, V
   LatticeProb/Gauss/CircleAverageApprox2.lean
   LatticeProb/Gauss/GFF.lean
   LatticeProb/Gauss/GFFAffineInvariance.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureDerived.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport2.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport3.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureInputs.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureLocality.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureLocality2.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomic.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicAll.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassAffine.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassLocality.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassMixture.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassPoly.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassRescaled.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassScaled.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassTail.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassWeight.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassWholePlane.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicOrigin.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureSquare.lean
-  LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetric.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasure.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureDerived.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport2.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureFullSupport3.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureInputs.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureLocality.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureLocality2.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomic.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicAll.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassAffine.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassLocality.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassMixture.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassPoly.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassRescaled.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassScaled.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassTail.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassWeight.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicMassWholePlane.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureNonatomicOrigin.lean
+  LatticeProb/LQG/MeasureConstruction/LQGMeasureSquare.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LQGMetric.lean
   LatticeProb/LQG/InternalMetric/LQGMetricMeasurable.lean
-  LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetricUniv.lean
-  LatticeProb/LQG/LQGMeasureConstruction/LQGWeylScaling.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LQGMetricUniv.lean
+  LatticeProb/LQG/MeasureConstruction/LQGWeylScaling.lean
   LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean
   LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetricDerived.lean
-  LatticeProb/LQG/LQGMetricAndGraphDistance/LiouvilleGraph.lean
-  LatticeProb/LQG/LQGMeasureConstruction/MassFunctional.lean
+  LatticeProb/LQG/MetricAndGraphDistance/LiouvilleGraph.lean
+  LatticeProb/LQG/MeasureConstruction/MassFunctional.lean
   LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter.lean
   LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter2.lean
   LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylInternalClosed.lean
-  LatticeProb/LQG/RadialSplicesAndMarkedRooting/WeylOffOrigin.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylOffOrigin.lean
   LatticeProb/Prob/WeylMassMeasurable.lean
   LatticeProb/Prob/WeylSupMeasurable.lean
 

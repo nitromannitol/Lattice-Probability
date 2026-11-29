@@ -2,7 +2,7 @@ import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutArc
 import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSides
 import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutLoop
 import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutContinuum
-import LatticeProb.Topology.CrosscutsAndCutPoints.PolygonalCrossingData
+import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalCrossingData
 import LatticeProb.Topology.CrosscutsAndCutPoints.TorhorstAssembly
 
 /-!

@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.LQG.LQGMeasureConstruction.DyadicDilationMeasure
+import LatticeProb.LQG.MeasureConstruction.DyadicDilationMeasure
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
 import LatticeProb.Gauss.GFFAffineInvariance
 

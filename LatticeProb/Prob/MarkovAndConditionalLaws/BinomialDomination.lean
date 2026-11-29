@@ -3,7 +3,7 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/BinomialDomination.lean.
 -/
-import LatticeProb.Prob.MarkovAndConditionalLaws.BinomialTail
+import LatticeProb.Prob.BernsteinMomentBounds.BinomialTail
 import Mathlib.Probability.Process.Filtration
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 

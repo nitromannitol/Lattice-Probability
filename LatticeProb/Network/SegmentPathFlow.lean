@@ -1,5 +1,5 @@
 import LatticeProb.Network.RandomPathFlow
-import LatticeProb.Analysis.HessianAndViscosityEstimates.SegmentHittingAngle
+import LatticeProb.Analysis.ShellsAndThickenings.SegmentHittingAngle
 import LatticeProb.Analysis.RayHittingAngle
 
 /-!

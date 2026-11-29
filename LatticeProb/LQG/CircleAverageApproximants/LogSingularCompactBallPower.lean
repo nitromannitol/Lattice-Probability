@@ -1,6 +1,6 @@
 import LatticeProb.LQG.CircleAverageApproximants.CompactBallUniformLimitPower
 import LatticeProb.LQG.CircleAverageApproximants.LogSingularArea
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WeylOffOrigin
+import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
 
 /-! # Compact-center ball bounds for logarithmic weights -/
 

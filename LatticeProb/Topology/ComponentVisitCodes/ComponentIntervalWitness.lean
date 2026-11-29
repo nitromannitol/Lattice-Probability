@@ -1,6 +1,6 @@
 import LatticeProb.Topology.ComponentVisitCodes.MeasurableCurveComponentInterval
 import LatticeProb.Prob.MeasurableSelection.AnalyticUniversalMeasurable
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingLaw
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingLaw
 
 /-! # Interval witnesses for curve components -/
 

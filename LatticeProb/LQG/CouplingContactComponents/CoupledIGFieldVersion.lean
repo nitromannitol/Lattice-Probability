@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CouplingContactComponents.CoupledMeasurableHistory
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingBoundaryLength
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingBoundaryLength
 import LatticeProb.LQG.MatedCRT.BundleSec4.L46TInputs
 import LatticeProb.LQG.Metric.Field.CircleAvgRate
 

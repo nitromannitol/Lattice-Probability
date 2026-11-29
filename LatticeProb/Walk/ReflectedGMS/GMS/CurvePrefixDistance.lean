@@ -1,5 +1,5 @@
 import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamScale
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayCurveSpace
 import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
 import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit

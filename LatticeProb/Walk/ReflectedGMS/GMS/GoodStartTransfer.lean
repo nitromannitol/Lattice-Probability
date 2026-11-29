@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartEvent
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkExitLawSeparation
 import LatticeProb.Walk.ReflectedGMS.GMS.HarmonicMeasureContinuity
-import LatticeProb.Prob.StoppedPathExitTrials.AETotalVariationImage
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.AETotalVariationImage
 import Mathlib.Tactic.Module
 
 /-!

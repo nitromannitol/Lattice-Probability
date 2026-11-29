@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 
 /-! # Lipschitz maps on finite curves -/
 

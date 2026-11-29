@@ -1,6 +1,6 @@
 import LatticeProb.Prob.HittingAndExitTimes.OpenEntryClockEndpoints
 import LatticeProb.Prob.HittingAndExitTimes.AlternatingClockEndpoints
-import LatticeProb.Topology.ArcsInPathImages.ExtendedAlternatingTermination
+import LatticeProb.Topology.FirstExitTraces.ExtendedAlternatingTermination
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-! # Alternating entry and exit clocks of transient paths -/

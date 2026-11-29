@@ -2,8 +2,8 @@ import LatticeProb.Topology.ComponentVisitCodes.LipschitzCurveMap
 import LatticeProb.Topology.ComponentVisitCodes.CurveSpaceComparison
 import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovLipschitz
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovIsometricEmbedding
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovIsometricEmbedding
 
 /-! # Spatial transformations of finite-prefix curve laws -/
 

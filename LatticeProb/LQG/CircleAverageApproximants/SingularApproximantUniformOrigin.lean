@@ -1,6 +1,6 @@
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureOriginBound
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureExistenceSingular
-import LatticeProb.LQG.LQGMassMoments.LQGMassFatou
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureOriginBound
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceSingular
+import LatticeProb.LQG.MassMoments.LQGMassFatou
 import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit
 
 /-! # Uniform origin tightness of logarithmically singular approximations -/

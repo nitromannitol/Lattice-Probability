@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingSegments
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingSegments
 
 /-! # Measurability of balls contained in variable curve segments -/
 

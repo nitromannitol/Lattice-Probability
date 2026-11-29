@@ -3,7 +3,7 @@ import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
 import LatticeProb.Prob.BrownianPathLaws.BrownianMax
 import LatticeProb.Gauss.UncorrelatedIndependence
-import LatticeProb.Prob.CorrelatedBrownianBarriers.BrownianSurvivalUpper
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianSurvivalUpper
 import LatticeProb.Prob.MeasurableSelection.BoxCountingFinite
 
 /-!

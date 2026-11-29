@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.ParentFrontierProkhorov
+import LatticeProb.Prob.LevyProkhorovDistance.ParentFrontierProkhorov
 import LatticeProb.Prob.CellConfigurations.DyadicCellConfig
 
 /-! # Frontier distances and normalized curve laws -/

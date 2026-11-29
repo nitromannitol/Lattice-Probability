@@ -1,4 +1,4 @@
-import LatticeProb.LQG.LQGMetricAndGraphDistance.LQGMetricUniv
+import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
 import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
 import LatticeProb.Gauss.PairingSigmaAlgebraShift
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMRationalDescent
-import LatticeProb.Prob.CorrelatedBrownianBarriers.BrownianSurvivalUpper
+import LatticeProb.Prob.BrownianMotionWithDrift.BrownianSurvivalUpper
 import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeTimes
 
 /-! # Single-coordinate survival on Brownian windows

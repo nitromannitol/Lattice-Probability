@@ -1,5 +1,5 @@
 import LatticeProb.LQG.QuantumCones.ConeCouplingExitSelection
-import LatticeProb.LQG.MatingOfTreesCouplings.AreaTimePlanarExitTail
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaTimePlanarExitTail
 
 /-! # Joint exit failures at cone-dependent scales -/
 

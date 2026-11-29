@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CellConfigurations.CellConfigKernelAverage
-import LatticeProb.Prob.CellConfigurations.ReverseMartingaleTrivialTail
+import LatticeProb.Prob.MarkovAndConditionalLaws.ReverseMartingaleTrivialTail
 
 /-!
 # Ergodic averages over the capped squares: the conditional form of the ergodic lemma

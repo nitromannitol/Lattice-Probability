@@ -1,4 +1,4 @@
-import LatticeProb.LQG.CouplingContactComponents.StoppedPrefixFieldGerm
+import LatticeProb.LQG.CollarHullFieldObservations.StoppedPrefixFieldGerm
 import LatticeProb.LQG.CouplingContactComponents.CoupledExitTraceAmbient
 
 /-! # Field observations on a coupled exit prefix -/

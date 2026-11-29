@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovSampleTransfer
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovSampleTransfer
 import LatticeProb.Topology.StoppedKnotsAndSegments.ReparamDistanceIsometry
 
 /-! # Outer-measure bounds for finite stopped curves -/

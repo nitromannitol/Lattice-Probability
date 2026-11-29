@@ -1,5 +1,5 @@
 import LatticeProb.LQG.QuantumCones.ConeActualJointScaling
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingDegrees
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingDegrees
 
 /-! # Scaling of compact-window escape probabilities -/
 

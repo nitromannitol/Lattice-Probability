@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 /-! # Laws of nearby random variables

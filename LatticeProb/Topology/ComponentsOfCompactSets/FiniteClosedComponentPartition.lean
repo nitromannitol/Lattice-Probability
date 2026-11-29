@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ArcsInPathImages.ConnectedWitnessComponentCount
+import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedWitnessComponentCount
 import Mathlib.Topology.Connected.Clopen
 
 /-! # Components of finite closed partitions -/

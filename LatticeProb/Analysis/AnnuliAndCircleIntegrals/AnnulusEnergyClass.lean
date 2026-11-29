@@ -1,7 +1,7 @@
 import LatticeProb.LQG.MatedCRT.Frozen.HasBoundedConvexity
 import LatticeProb.LQG.MatedCRT.Frozen.DirichletEnergy
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusShortPath
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusThickeningVolume
+import LatticeProb.Analysis.ShellsAndThickenings.AnnulusThickeningVolume
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusLogRegularity
 import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusLogEnergy
 

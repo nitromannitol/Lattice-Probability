@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CouplingContactComponents.CouplingRationalDiskSegments
-import LatticeProb.Topology.DiskSegmentEvent
+import LatticeProb.Topology.EmbeddedDisks.DiskSegmentEvent
 
 /-! # Disk-shaped segments under equality of curve laws -/
 

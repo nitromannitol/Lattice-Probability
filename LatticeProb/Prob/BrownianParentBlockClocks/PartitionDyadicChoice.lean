@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianBalls.FiniteCellSelector
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicFiniteSelector
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicFiniteSelector
 
 /-! # Dyadic parent-block choices for small partition cells -/
 

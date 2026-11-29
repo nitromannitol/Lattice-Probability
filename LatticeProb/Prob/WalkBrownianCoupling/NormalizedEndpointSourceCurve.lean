@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WalkBrownianCoupling.SourceCurveParentFrontier
-import LatticeProb.Prob.WalkBrownianCoupling.ParentFrontierProkhorov
+import LatticeProb.Prob.LevyProkhorovDistance.ParentFrontierProkhorov
 
 /-! # Normalized endpoint and finite-curve distances -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalConeObservations
-import LatticeProb.LQG.QuantumCones.NormalizedSpliceAreaIndependence
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceAreaIndependence
 
 /-! # Joint observations of a splice and a local cone -/
 

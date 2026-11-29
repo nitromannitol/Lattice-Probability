@@ -1,7 +1,7 @@
 import Mathlib
 import LatticeProb.Prob.InducedMap
 import LatticeProb.Prob.Kac
-import LatticeProb.Prob.Invariance
+import LatticeProb.Prob.ErgodicTheorems.Invariance
 
 /-!
 # Restated from `induced-map`, `kac` and `invariance`

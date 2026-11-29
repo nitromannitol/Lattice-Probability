@@ -2,7 +2,7 @@
 Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovLipschitz
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
 
 /-!
 # Integrals of bounded functions against two close probability measures

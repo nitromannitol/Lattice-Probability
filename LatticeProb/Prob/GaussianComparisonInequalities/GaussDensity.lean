@@ -8,7 +8,7 @@ the one-dimensional densities, because the pushforward is along a volume
 preserving map.
 -/
 import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.PiDensity
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.PiDensity
 
 noncomputable section
 

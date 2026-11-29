@@ -1,6 +1,6 @@
 import LatticeProb.Prob.BrownianBalls.FiniteStoppedCurveComparison
 import LatticeProb.Prob.BrownianBalls.PolygonalVertexExitGeometry
-import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRepresentativeDistance
+import LatticeProb.Walk.RepresentativeStoppedLaws.StoppedCurveRepresentativeDistance
 
 /-! # Exit comparison for nearby polygonal representatives -/
 

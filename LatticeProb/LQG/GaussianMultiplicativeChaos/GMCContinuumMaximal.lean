@@ -3,7 +3,7 @@ import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginContinuum
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
-import LatticeProb.LQG.LQGMassMoments.LQGBallMassGrid2
+import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCMaximalMoment
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
 import LatticeProb.Gauss.CircleAverageModulusUniform

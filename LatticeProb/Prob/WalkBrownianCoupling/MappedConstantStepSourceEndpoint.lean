@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WalkBrownianCoupling.ConstantStepSourceEndpoint
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovLipschitz
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
 
 /-! # Spatial images of constant-step exit endpoints -/
 

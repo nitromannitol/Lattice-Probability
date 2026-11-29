@@ -1,5 +1,5 @@
 import LatticeProb.Topology.CrosscutsAndCutPoints.PlanarFilledHull
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingPathwise
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingPathwise
 import LatticeProb.LQG.Metric.Papers.GM.S4.P412hBor2
 
 /-! # Measurability of filled hulls of compact curve images -/

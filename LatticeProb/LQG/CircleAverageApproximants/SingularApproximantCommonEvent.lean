@@ -1,5 +1,5 @@
 import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantUniformDyadic
-import LatticeProb.LQG.QuantumCones.NormalizedCircleAllScales
+import LatticeProb.LQG.CircleAverageApproximants.NormalizedCircleAllScales
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
 
 /-! # Almost-sure dyadic bounds for singular approximants -/

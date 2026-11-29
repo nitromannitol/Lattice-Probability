@@ -1,8 +1,8 @@
 import Mathlib
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingApprox
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCov
-import LatticeProb.LQG.LQGMeasureConstruction.MassFunctional
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WeylOffOrigin
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
+import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
 
 /-!
 # The approximate Palm identity for products of a test function and a cylinder functional

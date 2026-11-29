@@ -119,7 +119,7 @@ import LatticeProb.Walk.GraphClocks.AreaCurveBoundaryHit
 import LatticeProb.Walk.GraphClocks.AreaCurveGraphClockConvergence
 import LatticeProb.Walk.GraphClocks.BoundaryExitHitTime
 import LatticeProb.Walk.GraphClocks.BoundaryUnionHit
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import LatticeProb.Walk.GraphClocks.CellConfigVisitRange
 import LatticeProb.Walk.GraphClocks.CompactSegmentGraphClocks
 import LatticeProb.Walk.GraphClocks.ConnectedChainInfiniteRange
@@ -200,7 +200,7 @@ import LatticeProb.Walk.LocalLimitTheorem.LatticeKernel
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLTOne
 import LatticeProb.Walk.LocalLimitTheorem.LocalCLTWindow
-import LatticeProb.Walk.LocalLimitTheorem.LocalMeshFirstExitError
+import LatticeProb.Walk.RepresentativeStoppedLaws.LocalMeshFirstExitError
 import LatticeProb.Walk.LocalLimitTheorem.PairedFourier
 import LatticeProb.Walk.LocalLimitTheorem.PairedGaussMoments
 import LatticeProb.Walk.LocalLimitTheorem.PairedLocalCLT
@@ -1096,7 +1096,7 @@ import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveFrontierCutoff
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveMembershipComparison
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveMembershipCutoff
 import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRelabel
-import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRepresentativeDistance
+import LatticeProb.Walk.RepresentativeStoppedLaws.StoppedCurveRepresentativeDistance
 import LatticeProb.Walk.StoppedCurveLaws.StoppedPolygonalPrefix
 import LatticeProb.Walk.StoppedCurveLaws.StoppedSelectorCouplingPath
 import LatticeProb.Walk.StoppedCurveLaws.StoppedSelectorExitIndex

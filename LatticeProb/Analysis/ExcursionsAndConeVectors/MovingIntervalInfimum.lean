@@ -1,4 +1,4 @@
-import LatticeProb.Topology.MovingIntervalCurve
+import LatticeProb.Topology.AreaParametrizedCurves.MovingIntervalCurve
 import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
 import Mathlib.Topology.Order.Compact
 

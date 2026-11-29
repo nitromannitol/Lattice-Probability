@@ -1,6 +1,6 @@
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WeylOffOrigin
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomicOrigin
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureExistenceProved
+import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicOrigin
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceProved
 
 /-! # Local domination for a logarithmic insertion -/
 

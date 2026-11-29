@@ -2,7 +2,7 @@ import LatticeProb.Walk.ReflectedGMS.GMS.ParentBlockSmallCells
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartTransfer
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartDensity
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314Statement
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovIsometricEmbedding
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovIsometricEmbedding
 import LatticeProb.Walk.CellWalks.CellConfigSRWChain
 import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 

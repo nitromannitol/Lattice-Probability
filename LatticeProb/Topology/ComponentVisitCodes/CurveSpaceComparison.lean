@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 import LatticeProb.Prob.BrownianBalls.CurveSpace
 
 /-! # Comparison of Fréchet curve spaces -/

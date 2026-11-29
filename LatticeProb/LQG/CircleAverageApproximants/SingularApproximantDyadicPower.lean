@@ -1,4 +1,4 @@
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureOriginBound
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureOriginBound
 
 /-! # Dyadic mass bound near a logarithmic singularity -/
 

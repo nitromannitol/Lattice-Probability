@@ -1,5 +1,5 @@
 import LatticeProb.Prob.ConeVectorDimensions.CorrelatedBMConeGridCost
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.GridPowerDecay
+import LatticeProb.Analysis.PowerAndExponentialBounds.GridPowerDecay
 
 /-!
 # Power bounds for separated grid costs

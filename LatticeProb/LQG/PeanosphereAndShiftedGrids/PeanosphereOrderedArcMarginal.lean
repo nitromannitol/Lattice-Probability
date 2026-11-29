@@ -1,5 +1,5 @@
 import LatticeProb.LQG.PeanosphereAndShiftedGrids.PeanosphereGridArcMarginal
-import LatticeProb.Topology.GridFrontierArcWindows
+import LatticeProb.Topology.ArcsInPathImages.GridFrontierArcWindows
 
 /-! # Ordered frontier arcs through the contour marginal -/
 

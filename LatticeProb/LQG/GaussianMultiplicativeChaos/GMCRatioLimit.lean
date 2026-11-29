@@ -1,7 +1,7 @@
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleGrid
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WeylOffOrigin
+import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
 import LatticeProb.Gauss.CircleAverageModulusUniform
 
 /-!

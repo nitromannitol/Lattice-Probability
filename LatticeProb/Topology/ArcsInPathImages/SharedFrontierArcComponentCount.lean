@@ -1,6 +1,6 @@
 import LatticeProb.Topology.ComponentsOfCompactSets.FrontierArcComponent
 import LatticeProb.Topology.ComponentsOfCompactSets.FiniteComponentCardinality
-import LatticeProb.Topology.ArcsInPathImages.ConnectedWitnessComponentCount
+import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedWitnessComponentCount
 
 /-! # Counting components containing shared frontier arcs -/
 

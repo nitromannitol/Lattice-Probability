@@ -1,6 +1,6 @@
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel
 import LatticeProb.Gauss.CircleAverageApprox2
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureDerived
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
 import LatticeProb.Gauss.GFF
 import LatticeProb.Gauss.GFFAffineInvariance
 

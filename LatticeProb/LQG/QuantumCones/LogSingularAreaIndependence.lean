@@ -1,4 +1,4 @@
-import LatticeProb.LQG.QuantumCones.NormalizedSpliceAreaMeasurable
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceAreaMeasurable
 
 /-! # Independence of a logarithmically singular field and its area -/
 

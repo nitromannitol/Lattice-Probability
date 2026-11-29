@@ -1,5 +1,5 @@
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel3
-import LatticeProb.LQG.LQGMeasureConstruction.MassFunctional
+import LatticeProb.LQG.MeasureConstruction.MassFunctional
 
 /-!
 # Local decoder: rooted clauses

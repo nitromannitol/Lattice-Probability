@@ -3,7 +3,7 @@ import LatticeProb.Walk.ReflectedGMS.GMS.PathCurveLevyProkhorov
 import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayProjection
 import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayCurveLaw
 import LatticeProb.Topology.PolishContinuousMap
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovIsometricEmbedding
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovIsometricEmbedding
 import LatticeProb.Prob.HittingAndExitTimes.ContinuousMapUnboundedRange
 
 /-!

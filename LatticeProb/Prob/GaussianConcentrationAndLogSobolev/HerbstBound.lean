@@ -18,7 +18,7 @@ inequality.
 The argument is the classical one of Herbst (1975), as presented in Ledoux,
 *The Concentration of Measure Phenomenon*, Section 5.1.
 -/
-import LatticeProb.Prob.MomentInequalities.HerbstFromLSI
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.HerbstFromLSI
 import LatticeProb.Prob.MomentInequalities.ConvexOrder
 
 noncomputable section

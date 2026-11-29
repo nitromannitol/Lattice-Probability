@@ -1,4 +1,4 @@
-import LatticeProb.Topology.OpenAEIntervalVisits
+import LatticeProb.Topology.ArcsInPathImages.OpenAEIntervalVisits
 import LatticeProb.Topology.ComponentVisitCodes.MeasurableVisitEndpoints
 import Mathlib.Topology.Perfect
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

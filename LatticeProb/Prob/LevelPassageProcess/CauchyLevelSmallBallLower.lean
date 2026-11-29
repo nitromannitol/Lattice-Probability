@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.Prob.LevelPassageProcess.CauchyLevelSmallBall
-import LatticeProb.Prob.GaussianSmallBall
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianSmallBall
 
 /-!
 # Lower small-ball bound for the level-passage process at a fixed level

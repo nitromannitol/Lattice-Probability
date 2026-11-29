@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 
 /-! # The initial point of a curve class
 

@@ -1,4 +1,4 @@
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 /-! # Spatially scaled cell walks -/

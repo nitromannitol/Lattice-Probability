@@ -40,7 +40,7 @@ gradient-form Gaussian log-Sobolev inequality (Gross/Bakry–Émery), from which
 `GaussianLogSobolevOne` follows by `|∇ log h| ≤ C`.
 -/
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolev
-import LatticeProb.Prob.MomentInequalities.HerbstFromLSI
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.HerbstFromLSI
 
 noncomputable section
 

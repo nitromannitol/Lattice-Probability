@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.StoppedKnotsAndSegments.CurveSpace
 
 /-! # Distance from a constant curve -/
 

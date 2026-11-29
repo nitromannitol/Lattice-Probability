@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusThickeningVolume
+import LatticeProb.Analysis.ShellsAndThickenings.AnnulusThickeningVolume
 import LatticeProb.LQG.MatedCRT.Frozen.IsHarmonicExtension
 
 /-!

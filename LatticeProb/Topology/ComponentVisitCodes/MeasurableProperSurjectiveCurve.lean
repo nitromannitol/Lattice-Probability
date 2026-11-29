@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingPathwise
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingPathwise
 
 /-! # Measurability of proper and surjective curves -/
 

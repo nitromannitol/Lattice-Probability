@@ -1,4 +1,4 @@
-import LatticeProb.LQG.CircleAverageApproximants.InsertedAreaCurveNull
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.InsertedAreaCurveNull
 import LatticeProb.LQG.QuantumCones.ConeAreaRandomMeasure
 import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
 import LatticeProb.LQG.MatedCRT.LQGCoord.WPArea

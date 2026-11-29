@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingBall
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WeylOffOrigin
+import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
 
 /-!

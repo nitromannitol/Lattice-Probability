@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.OriginParentBlock
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
 import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 
 /-!

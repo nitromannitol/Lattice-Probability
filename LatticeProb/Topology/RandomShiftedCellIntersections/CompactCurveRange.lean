@@ -1,4 +1,4 @@
-import LatticeProb.Topology.MovingIntervalCurve
+import LatticeProb.Topology.AreaParametrizedCurves.MovingIntervalCurve
 import Mathlib.Topology.Sets.VietorisTopology
 
 /-! # Compact ranges of continuous curves -/

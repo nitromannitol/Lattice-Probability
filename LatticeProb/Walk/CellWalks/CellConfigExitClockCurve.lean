@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellWalks.CellConfigStoppedExitCurve
 import LatticeProb.Walk.CellWalks.CellConfigConstantStepComparison
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 
 /-! # Finite exit curves under changes of walk clock -/
 

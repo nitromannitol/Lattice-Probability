@@ -1,5 +1,5 @@
 import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.LQG.LQGMetricAndGraphDistance.LQGMetricMeasurable2
+import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricMeasurable2
 import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
 
 /-!

@@ -1,4 +1,4 @@
-import LatticeProb.LQG.QuantumCones.NormalizedSpliceAreaIndependence
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceAreaIndependence
 
 /-! # Independence of local cone area -/
 

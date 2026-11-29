@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplings.AreaReparamMeasurable
+import LatticeProb.LQG.MatingOfTrees.Couplings.AreaReparamMeasurable
 import LatticeProb.LQG.MatedCRT.GMSCM.ConeLocal
 import LatticeProb.LQG.MatedCRT.ConeScaling.RadialPath
 

@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneIndependentNull
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingPathwise
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingPathwise
 
 /-! # Independent curve traces and whole-plane quantum area -/
 

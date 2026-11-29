@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicFiniteSelector
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicFiniteSelector
 import LatticeProb.Prob.BrownianParentBlockClocks.BrownianOuterExitStoppedKnots
 
 /-!

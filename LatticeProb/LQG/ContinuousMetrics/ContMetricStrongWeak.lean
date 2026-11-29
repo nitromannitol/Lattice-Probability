@@ -5,7 +5,7 @@ import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCMeasurable
 import LatticeProb.LQG.Metric.Papers.DG.XiQBound
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.WeakOfStrong
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
-import LatticeProb.LQG.ContinuousMetrics.DistExpXiGamma
+import LatticeProb.LQG.MetricAndGraphDistance.DistExpXiGamma
 
 /-!
 # A γ-LQG metric as a strong and weak LQG metric with lower semicontinuous values

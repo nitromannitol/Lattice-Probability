@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingPathwise
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingPathwise
 import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic

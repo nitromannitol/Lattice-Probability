@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StayWeakLimit
+import LatticeProb.Prob.BrownianMotionWithDrift.StayWeakLimit
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StopHitAeContinuous
 
 /-!

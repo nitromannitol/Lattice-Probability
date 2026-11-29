@@ -1,6 +1,6 @@
 import LatticeProb.Percolation.FormalMath.Literature.PlanarDuality
 import LatticeProb.Percolation.FormalMath.Literature.FiniteEnergy
-import LatticeProb.Prob.BK
+import LatticeProb.Prob.HarrisInequality.BK
 import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
 
 /-!

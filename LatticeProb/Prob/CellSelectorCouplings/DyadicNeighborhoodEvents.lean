@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicFiniteSelector
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicFiniteSelector
 import LatticeProb.Prob.CellSelectorCouplings.SelectedNeighborhoodMeasurable
 
 /-! # Measurable events for selected dyadic neighborhoods -/

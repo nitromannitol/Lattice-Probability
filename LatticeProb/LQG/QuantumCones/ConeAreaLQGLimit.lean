@@ -1,4 +1,4 @@
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure
+import LatticeProb.LQG.MeasureConstruction.LQGMeasure
 import LatticeProb.LQG.MatedCRT.LQGCoord.Transform
 
 /-! # Identification of dyadic LQG area measures -/

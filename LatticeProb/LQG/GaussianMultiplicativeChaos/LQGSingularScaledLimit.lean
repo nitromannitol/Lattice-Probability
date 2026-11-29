@@ -1,7 +1,7 @@
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
-import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureExistenceProved
+import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceProved
 
 /-!
 # The LQG measure with a logarithmic singularity along the scales `c 2^{-k}`, and its affine coordinate change

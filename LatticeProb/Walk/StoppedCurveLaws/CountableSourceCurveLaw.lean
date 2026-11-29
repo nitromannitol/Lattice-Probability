@@ -1,6 +1,6 @@
 import LatticeProb.Walk.StoppedCurveLaws.SourceStoppedCurveLawComparison
 import LatticeProb.Walk.StoppedCurveLaws.CountableStoppedCurveMeasurable
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
 
 /-! # Measurable stopped curves on countable cell sets -/

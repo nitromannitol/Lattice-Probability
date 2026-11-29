@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ArcsInPathImages.ConnectedWitnessComponentCount
+import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedWitnessComponentCount
 import Mathlib.Topology.Connected.TotallyDisconnected
 
 /-! # Components of closed pieces and a totally disconnected remainder -/

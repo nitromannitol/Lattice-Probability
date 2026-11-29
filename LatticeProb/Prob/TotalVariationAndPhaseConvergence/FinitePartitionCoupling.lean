@@ -5,7 +5,7 @@ Source: BouRabeeGwynne/FinitePartitionCoupling.lean and
 BouRabeeGwynne/PartitionCouplingDistance.lean.
 -/
 import LatticeProb.Prob.TotalVariationAndPhaseConvergence.MatchedCellCoupling
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
 
 /-!
 # Explicit finite partition coupling

@@ -1,11 +1,11 @@
 import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMaximalMoment
 import LatticeProb.LQG.CircleAverageApproximants.CircleIncrementTripleIndependence
-import LatticeProb.LQG.LQGMassMoments.LQGOnePieceScaling
-import LatticeProb.LQG.LQGMassMoments.LQGMassMoment
+import LatticeProb.LQG.MassMoments.LQGOnePieceScaling
+import LatticeProb.LQG.MassMoments.LQGMassMoment
 import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareGeometry
 import LatticeProb.LQG.MatedCRT.GMCFacts.OuterMoment
 import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareCountableSupFiniteness
-import LatticeProb.LQG.LQGMassMoments.LQGBallMassRatioUniform
+import LatticeProb.LQG.MassMoments.LQGBallMassRatioUniform
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
 /-! # Spatial dependence of recentred square approximations -/

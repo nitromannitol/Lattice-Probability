@@ -1,5 +1,5 @@
-import LatticeProb.Topology.FirstExitTraces.MeasurableConnectedComponent
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingPathwise
+import LatticeProb.Topology.ComponentsOfCompactSets.MeasurableConnectedComponent
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingPathwise
 
 /-! # Components of the interior of a compact curve image -/
 

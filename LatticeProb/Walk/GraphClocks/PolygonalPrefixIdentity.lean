@@ -1,4 +1,4 @@
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
 import LatticeProb.Prob.BrownianBalls.StoppedCurveProperties
 

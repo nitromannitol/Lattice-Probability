@@ -1,5 +1,5 @@
 import LatticeProb.Walk.CellWalks.CellConfigRestartObservable
-import LatticeProb.Prob.StoppedPathExitTrials.AETotalVariationImage
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.AETotalVariationImage
 
 /-!
 # Almost-everywhere measurable observables of restarted cell walks

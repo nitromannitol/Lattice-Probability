@@ -1,5 +1,5 @@
 import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPathPrefix
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
 
 /-! # Finite curves represented by normalized path prefixes -/
 

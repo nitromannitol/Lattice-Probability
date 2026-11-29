@@ -1,5 +1,5 @@
 import LatticeProb.Topology.PolygonalChainsAndDisks.DiskMobiusBijection
-import LatticeProb.Prob.StoppedPathExitTrials.NestedSubspaceProkhorov
+import LatticeProb.Prob.LevyProkhorovDistance.NestedSubspaceProkhorov
 
 /-! # Open and closed disk measure comparisons -/
 

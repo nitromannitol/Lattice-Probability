@@ -1,4 +1,4 @@
-import LatticeProb.Walk.StoppedCurveLaws.StoppedCurveRepresentativeDistance
+import LatticeProb.Walk.RepresentativeStoppedLaws.StoppedCurveRepresentativeDistance
 import LatticeProb.Prob.CellSelectorCouplings.SelectorFrontierCoupling
 import LatticeProb.Prob.BrownianBalls.ReconstructedLawComparison
 import LatticeProb.Prob.BrownianBalls.StoppedCurveMeasurable

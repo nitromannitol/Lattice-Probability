@@ -1,5 +1,5 @@
 import LatticeProb.Walk.StoppedCurveLaws.AmbientRestrictedPrefixCurveLaw
-import LatticeProb.Walk.LocalLimitTheorem.LocalMeshFirstExitError
+import LatticeProb.Walk.RepresentativeStoppedLaws.LocalMeshFirstExitError
 
 /-! # Restricted exit-curve comparison under a local mesh bound -/
 

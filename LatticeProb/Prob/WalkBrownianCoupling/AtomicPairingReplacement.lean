@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovLipschitz
+import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovLipschitz
 
 /-!
 # Replacing the walk laws by the law field in an atomic pairing

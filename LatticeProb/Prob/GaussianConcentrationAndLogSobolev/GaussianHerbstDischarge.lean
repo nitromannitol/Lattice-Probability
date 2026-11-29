@@ -1,5 +1,5 @@
 import LatticeProb.Prob.GaussianComparisonInequalities.GaussLipConcentration
-import LatticeProb.Prob.MomentInequalities.GaussEuclideanPushforward
+import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussEuclideanPushforward
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianHerbst
 import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolev
 import Mathlib.Analysis.Normed.Lp.PiLp

@@ -1,4 +1,4 @@
-import LatticeProb.Prob.CellConfigurations.CellConfigConductanceGapMeasurable
+import LatticeProb.Prob.FiniteConductanceRegions.CellConfigConductanceGapMeasurable
 import LatticeProb.Prob.CellConfigurations.CellConfigRootedSlotMoment
 
 /-! # Rooted finite expectation for pushforward laws -/

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianParentBlockClocks.BrownianParentBlockActiveClockBound
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicFiniteSelector
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicFiniteSelector
 
 /-!
 # Dyadic parent-block clock estimates

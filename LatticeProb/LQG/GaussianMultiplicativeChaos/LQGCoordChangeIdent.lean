@@ -1,5 +1,5 @@
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
-import LatticeProb.LQG.LQGMeasureConstruction.LQGCoordChangeFixed
+import LatticeProb.LQG.MeasureConstruction.LQGCoordChangeFixed
 
 /-!
 # The LQG limit along the scales `r 2^{-k}`

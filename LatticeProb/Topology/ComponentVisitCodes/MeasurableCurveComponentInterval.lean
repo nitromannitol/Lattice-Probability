@@ -1,5 +1,5 @@
 import LatticeProb.Topology.ComponentVisitCodes.MeasurableCurveComponentClosure
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingSegments
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingSegments
 
 /-! # Measurable equality of a component closure and a curve segment -/
 

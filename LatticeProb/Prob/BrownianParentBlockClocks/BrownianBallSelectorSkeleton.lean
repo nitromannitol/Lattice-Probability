@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianExitEstimates.BrownianBallSelectorNeighborhood
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicSelectorTail
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicSelectorTail
 
 /-! # Brownian ball selector couplings -/
 

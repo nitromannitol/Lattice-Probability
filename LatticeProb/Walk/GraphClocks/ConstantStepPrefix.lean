@@ -1,6 +1,6 @@
 import LatticeProb.Walk.StoppedCurveLaws.ContinuousExitPrefix
 import LatticeProb.Walk.GraphClocks.ConstantStepInterpolation
-import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
+import LatticeProb.Walk.CellWalks.CellConfigVisitPathLaw
 
 /-! # Finite prefixes of constant-step interpolations -/
 

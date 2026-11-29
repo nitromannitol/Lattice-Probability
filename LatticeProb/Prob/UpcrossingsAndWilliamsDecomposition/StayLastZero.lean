@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossStay
-import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.DriftLawStaySmall
+import LatticeProb.Prob.BrownianMotionWithDrift.DriftLawStaySmall
 
 /-!
 # A late zero before the end of a successful attempt

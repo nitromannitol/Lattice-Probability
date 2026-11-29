@@ -1,6 +1,6 @@
 import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellSummable
 import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
-import LatticeProb.LQG.LQGMetricAndGraphDistance.LQGMetricXiPos
+import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricXiPos
 import LatticeProb.Gauss.CircleAverageGeometricShellSum
 
 /-!

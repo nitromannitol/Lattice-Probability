@@ -1,5 +1,5 @@
 import LatticeProb.Topology.ComponentsOfCompactSets.CompactImageFrontierArc
-import LatticeProb.Topology.MovingIntervalCurve
+import LatticeProb.Topology.AreaParametrizedCurves.MovingIntervalCurve
 
 /-! # Common frontier arcs of curve segments -/
 

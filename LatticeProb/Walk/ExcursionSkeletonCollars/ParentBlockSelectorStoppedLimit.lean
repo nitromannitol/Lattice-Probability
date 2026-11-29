@@ -1,4 +1,4 @@
-import LatticeProb.Prob.WalkBrownianCoupling.ParentBlockDyadicFiniteSelector
+import LatticeProb.Prob.BrownianParentBlockClocks.ParentBlockDyadicFiniteSelector
 import LatticeProb.Walk.ExcursionSkeletonCollars.FixedBufferStoppedBallLimit
 
 /-! # Stopped path limits with parent-block selectors -/

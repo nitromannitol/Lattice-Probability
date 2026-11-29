@@ -1,4 +1,4 @@
-import LatticeProb.LQG.QuantumCones.NormalizedSpliceArea
+import LatticeProb.LQG.RadialSplicesAndMarkedRooting.NormalizedSpliceArea
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalAreaFullTrace
 
 /-! # Independent traces for cone area via a radial splice -/

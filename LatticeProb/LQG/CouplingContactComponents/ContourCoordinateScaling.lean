@@ -1,4 +1,4 @@
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingMergeScaling
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingMergeScaling
 
 /-! # Positive scaling of contour coordinates -/
 

@@ -1,6 +1,6 @@
 import LatticeProb.Prob.WalkBrownianCoupling.ScaledStartExitFrontier
-import LatticeProb.Prob.BrownianPathLaws.BrownianParentFrontierLaw
-import LatticeProb.Prob.WalkBrownianCoupling.ParentFrontierProkhorov
+import LatticeProb.Prob.BrownianParentBlockClocks.BrownianParentFrontierLaw
+import LatticeProb.Prob.LevyProkhorovDistance.ParentFrontierProkhorov
 
 /-! # Normalized distance between parent-block exit laws -/
 

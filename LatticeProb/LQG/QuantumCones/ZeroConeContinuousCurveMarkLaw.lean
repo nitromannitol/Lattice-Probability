@@ -1,5 +1,5 @@
 import LatticeProb.LQG.QuantumCones.ZeroConeContinuousCurveLaw
-import LatticeProb.LQG.MatingOfTreesCouplings.MatingOfTreesCouplingBoundaryLength
+import LatticeProb.LQG.MatingOfTrees.Couplings.MatingOfTreesCouplingBoundaryLength
 
 /-! # Zero-cone field and continuous curve with an independent mark -/
 
