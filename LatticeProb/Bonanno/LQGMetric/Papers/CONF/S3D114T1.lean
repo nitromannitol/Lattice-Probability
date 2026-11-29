@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
+   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
@@ -187,7 +187,7 @@ theorem conf36_confEU_ball (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlaneGFF h
 /-- the internal-diameter event of a set `Q` in an open set `A ≤ W` is a.s. an event of
 `σ((h − h_r(z))|_W)` (as `cond2_sq_norm`, S3EMeas, for a general `Q` and `A`) -/
 theorem conf36_internalDiam_aeEventIn (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlaneGFF h P)
-    (cc : ℝ → ℝ) {r : ℝ} (hr : 0 < r) (z : ℂ) (c' : ℝ) (Q : Set ℂ) (A W : Opens ℂ)
+    (cc : ℝ → ℝ) {r : ℝ} (_hr : 0 < r) (z : ℂ) (c' : ℝ) (Q : Set ℂ) (A W : Opens ℂ)
     (hAW : Q.Nonempty → Q ⊆ (A : Set ℂ) → A ≤ W) :
     AEEventIn P (fieldSigma (fun ω => addConst (h ω) (-circleAvg (h ω) r z)) W) {ω |
       internalDiam (D (h ω)) Q A ≤ ENNReal.ofReal (c' * scaleFac (xiGamma γ) cc (h ω) r z)} := by

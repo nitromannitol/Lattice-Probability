@@ -133,7 +133,7 @@ theorem p412j_cond1 (c : ℝ) :
   set W : Ω → (ℕ × ℕ → ℝ≥0∞) × ℝ := fun ω =>
     (fun q => Φ (restrictTo (toOpens V hV) (h ω)) (a q.1) (b q.2), circleAvg (h ω) r z)
   have hW : Measurable[fieldSigma h (toOpens V hV)] W := by
-    refine Measurable.prodMk ?_ (p412j_meas_circleAvg P h hr z V hV hBV)
+    refine Measurable.prodMk ?_ (p412j_meas_circleAvg h hr z V hV hBV)
     have hG : Measurable fun x : DistOn (toOpens V hV) => fun q : ℕ × ℕ => Φ x (a q.1) (b q.2) :=
       measurable_pi_iff.2 fun q => (measurable_pi_apply _).comp ((measurable_pi_apply _).comp hΦ)
     exact hG.comp (Measurable.of_comap_le le_rfl)
@@ -173,7 +173,7 @@ theorem p412j_cond2_sq (c δ : ℝ) (k : ℤ × ℤ) :
     set W : Ω → (ℕ × ℕ → ℝ≥0∞) × ℝ := fun ω =>
       (fun q => Φ (restrictTo A (h ω)) (a q.1) (a q.2), circleAvg (h ω) r z)
     have hW : Measurable[fieldSigma h (toOpens V hV)] W := by
-      refine Measurable.prodMk ?_ (p412j_meas_circleAvg P h hr z V hV hBV)
+      refine Measurable.prodMk ?_ (p412j_meas_circleAvg h hr z V hV hBV)
       have hG : Measurable fun x : DistOn A => fun q : ℕ × ℕ => Φ x (a q.1) (a q.2) :=
         measurable_pi_iff.2 fun q =>
           (measurable_pi_apply _).comp ((measurable_pi_apply _).comp hΦ)

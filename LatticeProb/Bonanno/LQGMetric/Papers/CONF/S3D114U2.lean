@@ -60,6 +60,7 @@ omit [IsProbabilityMeasure P] in
 theorem conf36_aeSig_of_local {Y : Set Ω} (hY : MeasurableSet[localSigma0 h B'] Y) :
     MeasurableSet[t39hAESig P (localSigma0 h B')] Y := ⟨Y, hY, EventuallyEq.rfl⟩
 
+omit [IsProbabilityMeasure P] in
 theorem conf36_Hb_meas (hB'c : ∀ ω, IsClosed (B' ω)) (𝔷 : ℂ) (ρ : ℝ) :
     MeasurableSet[t39hAESig P (localSigma0 h B')] {ω | ball 𝔷 ρ ⊆ B' ω} :=
   conf36_aeSig_of_local (confD110_setSigma_le_localSigma0 h B' _
@@ -199,6 +200,7 @@ theorem conf36_GRhs_meas (hδ : 0 < p.δ) (hδ8 : p.δ < 1 / 8) (hD : IsWeakLQGM
   exact htop.union (MeasurableSet.iUnion hk)
 
 set_option maxHeartbeats 1000000 in
+omit [IsProbabilityMeasure P] in
 /-- `conf36GRhs ⊆ {ε𝕣 = 𝔢, z = 𝔷} ∩ G̃ⁿ` -/
 theorem conf36_GRhs_sub {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) :
     conf36GRhs (xiGamma γ) c D P h p e zf Bf B' 𝔢 𝔷 n ⊆
@@ -210,6 +212,7 @@ theorem conf36_GRhs_sub {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) :
     exact Or.inr (mem_iUnion.2 ⟨k, ⟨⟨⟨h0, h2⟩, h3⟩, h4⟩, h5⟩)
 
 set_option maxHeartbeats 1000000 in
+omit [IsProbabilityMeasure P] in
 /-- on the event of the geometric input, `{ε𝕣 = 𝔢, z = 𝔷} ∩ G̃ⁿ ⊆ conf36GRhs` -/
 theorem conf36_sub_GRhs {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) {ω : Ω}
     (hω : ω ∈ {ω | e ω = 𝔢 ∧ zf ω = 𝔷} ∩ conf36Gt (fatG p) (xiGamma γ) c D P h p e zf Bf n)

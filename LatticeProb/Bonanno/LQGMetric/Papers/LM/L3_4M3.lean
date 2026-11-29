@@ -58,6 +58,7 @@ lemma lmScaled_apply_of_mean_zero (h : Ω → DistC) {r : ℝ} (hr : 0 < r) (ψ 
     ψ.2, mul_zero, zero_mul, add_zero]
   rfl
 
+omit [IsProbabilityMeasure P] in
 /-- the Gaussian space of `lmScaled h r` lies in that of `h` -/
 lemma gaussSpace_lmScaled_le (hh : IsWholePlaneGFF h P) {r : ℝ} (hr : 0 < r) :
     gaussSpace (pairProc (lmScaled h r)) (memLp_pair (isWholePlaneGFF_lmScaled hh hr)) ≤

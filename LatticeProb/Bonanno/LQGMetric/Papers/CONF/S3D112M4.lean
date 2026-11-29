@@ -176,6 +176,7 @@ lemma inter_compl_mem_fieldSigma0On {h : Ω → DistC} {ρ : ℝ} (hρ : 0 < ρ)
   rw [e]
   exact (hΦ' hB).inter hNCm.compl
 
+omit [MeasurableSpace Ω] in
 /-- **`σ((h − h_ρ(w))|_K) ⊆ σ(h|_K mod constants)` off the null set `circNC`** -/
 theorem inter_compl_mem_fieldSigmaClosed0 {h : Ω → DistC} {ρ : ℝ} (hρ : 0 < ρ) (w : ℂ)
     {K : Set ℂ} (hK : sphere w ρ ⊆ K) {S : Set Ω}

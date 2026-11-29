@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K5h at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
+   source module LQGMetric.Papers.CONF.S3T39K5h at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39KBb
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5c
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5e
@@ -41,7 +41,7 @@ open Blueprint LocalEvent GM
 /-- `D_{h − h_r(z)} = e^{−ξ h_r(z)} D_h` a.s., as continuous metrics -/
 theorem t39k5_ae_smul {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ} (hD : IsWeakLQGMetric γ D c)
     {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {h : Ω → DistC}
-    (hh : IsWholePlaneGFF h P) {r : ℝ} (hr : 0 < r) (z : ℂ) :
+    (hh : IsWholePlaneGFF h P) {r : ℝ} (_hr : 0 < r) (z : ℂ) :
     ∀ᵐ ω ∂P, D (addConst (h ω) (-circleAvg (h ω) r z)) =
       (D (h ω)).smul (Real.exp (-(xiGamma γ * circleAvg (h ω) r z))) (Real.exp_pos _) := by
   filter_upwards [ae_dist_norm hD P h hh z] with ω hω

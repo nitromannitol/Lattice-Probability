@@ -62,6 +62,7 @@ theorem fieldSigma0On_addConst (h : Ω → DistC) (c : Ω → ℝ) (V : Set ℂ)
   funext ω ψ
   rw [GFFInv.addConst_apply, ψ.1.2, zero_mul, add_zero]
 
+omit [MeasurableSpace Ω] in
 theorem fieldSigmaClosed0_addConst (h : Ω → DistC) (c : Ω → ℝ) (K : Set ℂ) :
     fieldSigmaClosed0 (fun ω => addConst (h ω) (c ω)) K = fieldSigmaClosed0 h K := by
   unfold fieldSigmaClosed0
@@ -89,10 +90,12 @@ theorem hullSigma0_le_hullSigma (h : Ω → DistC) (A : Ω → Set ℂ) (n : ℕ
   rintro E ⟨S, F, hF, rfl⟩
   exact ⟨S, F, fieldSigma0On_le_fieldSigma h isOpen_interior F hF, rfl⟩
 
+omit [MeasurableSpace Ω] in
 theorem localSigma0_le_localSigma (h : Ω → DistC) (A : Ω → Set ℂ) :
     localSigma0 h A ≤ localSigma h A :=
   iInf_mono fun n => hullSigma0_le_hullSigma h A n
 
+omit [MeasurableSpace Ω] in
 theorem filledBallSigmaAt0_le (D : DistC → ContMetric) (h : Ω → DistC) (z₀ : ℂ) (T : Ω → ℝ≥0∞) :
     filledBallSigmaAt0 D h z₀ T ≤ filledBallSigmaAt D h z₀ T :=
   localSigma0_le_localSigma h _
@@ -111,6 +114,7 @@ theorem isWholePlaneGFF_normIn {P : Measure Ω} {h : Ω → DistC} (hh : IsWhole
     (ψ₀ : TestC) : IsWholePlaneGFF (normIn h ψ₀) P :=
   hh.addConst ((measurable_evalDist ψ₀).comp hh.measurable).neg
 
+omit [MeasurableSpace Ω] in
 theorem fieldSigma0On_normIn (h : Ω → DistC) (ψ₀ : TestC) (V : Set ℂ) :
     fieldSigma0On (normIn h ψ₀) V = fieldSigma0On h V :=
   fieldSigma0On_addConst h _ V

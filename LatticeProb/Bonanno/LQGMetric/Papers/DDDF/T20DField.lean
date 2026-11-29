@@ -170,6 +170,7 @@ lemma norm_fderiv_le_Obig (K : ℕ) {Y : ℂ → Ω → ℝ} {ω : Ω} (hY : Con
         field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left h2 hp.le
 
+omit [MeasurableSpace Ω] in
 /-- **Oscillation on `\hat P`** (DDDF l. 1136): `|φ_{0,K}(x) − φ_{0,K}(c_P)| ≤ 3 O` -/
 lemma osc_hatBox_le {K : ℕ} (hK : 2 ≤ K) {Y : ℂ → Ω → ℝ} {ω : Ω}
     (hY : ContDiff ℝ 1 fun x => Y x ω) {b : ℤ × ℤ} (hb : b ∈ T20.blkIdx K) {x : ℂ}
@@ -216,6 +217,7 @@ lemma osc_hatBox_le {K : ℕ} (hK : 2 ≤ K) {Y : ℂ → Ω → ℝ} {ω : Ω}
     _ = 3 * T20C.Obig K Y ω * ((2 : ℝ) ^ K * (2 : ℝ)⁻¹ ^ K) := by ring
     _ = _ := by rw [e, mul_one]
 
+omit [MeasurableSpace Ω] in
 /-- the oscillation over a convex piece of `[-2,3]²`: `|Y x − Y y| ≤ 2^K O ‖x − y‖` -/
 lemma osc_bigBox_le (K : ℕ) {Y : ℂ → Ω → ℝ} {ω : Ω} (hY : ContDiff ℝ 1 fun x => Y x ω)
     {x y : ℂ} (hx : x ∈ bigBox) (hy : y ∈ bigBox) :

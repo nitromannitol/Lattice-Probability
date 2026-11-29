@@ -256,6 +256,7 @@ theorem t39j6_localSigma_empty (h : Ω → DistC) : localSigma h (fun _ => ∅) 
         exact fun h' => hS h'.1
       rw [this]; exact @MeasurableSet.empty Ω ⊥
 
+omit [MeasurableSpace Ω] in
 /-- **`𝓕_t` is trivial for `t ≤ 0`** -/
 theorem t39j6_filledBallSigma_nonpos (D : DistC → ContMetric) (h : Ω → DistC) (z₀ : ℂ) {t : ℝ}
     (ht : t ≤ 0) : filledBallSigma D h z₀ t = ⊥ := by
