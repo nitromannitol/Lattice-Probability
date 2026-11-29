@@ -11,8 +11,8 @@ namespace ReflectedGMS.GMS.ValidCodeSet
 
 open Code
 
-noncomputable local instance : MeasurableSpace Cell := borel _
-local instance : BorelSpace Cell := ⟨rfl⟩
+noncomputable local instance instMeasurableSpaceCellVariableRadiusSlotNear : MeasurableSpace Cell := borel _
+local instance instBorelSpaceCellVariableRadiusSlotNear : BorelSpace Cell := ⟨rfl⟩
 
 /-- Slot nearness is measurable jointly in a raw code and a real radius. -/
 theorem measurableSet_slotNear_variable_radius

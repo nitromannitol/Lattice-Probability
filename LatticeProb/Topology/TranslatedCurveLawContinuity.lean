@@ -13,8 +13,8 @@ namespace LatticeProb.UnboundedRayCurveSpace
 
 noncomputable section
 
-local instance {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
-local instance {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceTranslatedCurveLawContinuity {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceTranslatedCurveLawContinuity {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
 attribute [local instance] dUnifMetricSpace
 
 /-- Translation of an unbounded continuous path remains unbounded. -/

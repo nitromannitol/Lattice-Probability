@@ -29,7 +29,7 @@ theorem measurable_jointShiftedMeshParameter : Measurable jointShiftedMeshParame
 def jointShiftedVertexWalkKernel : Kernel JointShiftedWalkWitness (ℕ → ℤ) :=
   shiftedMeshVertexWalkKernel.comap jointShiftedMeshParameter measurable_jointShiftedMeshParameter
 
-instance : IsFiniteKernel jointShiftedVertexWalkKernel := by
+instance instIsFiniteKernelJointShiftedWalkWitness : IsFiniteKernel jointShiftedVertexWalkKernel := by
   unfold jointShiftedVertexWalkKernel
   infer_instance
 

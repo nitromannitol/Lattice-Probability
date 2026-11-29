@@ -13,8 +13,8 @@ namespace LatticeProb.UnboundedRayCurveSpace
 
 noncomputable section
 
-local instance {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
-local instance {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceTranslatedCurveLawUniformContinuity {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceTranslatedCurveLawUniformContinuity {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
 attribute [local instance] dUnifMetricSpace
 
 /-- The translated curve-law map is uniformly continuous on compact sets in the

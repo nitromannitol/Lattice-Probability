@@ -11,7 +11,7 @@ open scoped ENNReal NNReal Topology
 
 namespace LatticeProb
 
-local instance (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
+local instance instMeasurableSpaceOptionCollarReferenceBallSelectors (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
 
 /-- On a fixed network sequence, collar reference estimates provide selectors
 and initial and successive endpoint-cell errors on a common eventual tail. -/

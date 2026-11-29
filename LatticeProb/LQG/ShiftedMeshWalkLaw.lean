@@ -139,7 +139,7 @@ theorem measurable_shiftedMeshCodedWalkLaw : Measurable shiftedMeshCodedWalkLaw 
 def shiftedMeshCodedWalkKernel : Kernel ShiftedMeshParameter (ℕ → MeshGridStateCode) :=
   ⟨shiftedMeshCodedWalkLaw, measurable_shiftedMeshCodedWalkLaw⟩
 
-instance : IsFiniteKernel shiftedMeshCodedWalkKernel := by
+instance instIsFiniteKernelShiftedMeshWalkLaw : IsFiniteKernel shiftedMeshCodedWalkKernel := by
   refine ⟨⟨1, by simp, ?_⟩⟩
   intro p
   change shiftedMeshCodedWalkLaw p univ ≤ 1

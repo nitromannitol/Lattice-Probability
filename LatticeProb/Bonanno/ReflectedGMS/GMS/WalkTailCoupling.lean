@@ -41,8 +41,8 @@ open MatedCRTHarmonic.Markov
 
 noncomputable section
 
-local instance : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
-local instance : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceWalkTailCoupling : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceWalkTailCoupling : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
 
 /-! ### Mixtures -/
 

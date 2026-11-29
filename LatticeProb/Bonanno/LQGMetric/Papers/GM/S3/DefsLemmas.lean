@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.DefsLemmas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S3.DefsLemmas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; anonymous instances are named, so that the modules can be imported together. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightA
 
@@ -44,7 +44,7 @@ lemma ratio_mem_of_bilip {D D' : ContMetric} {C : ℝ}
   have hp := dist_pos_of_ne D p.2
   exact ⟨(le_div_iff₀ hp).2 (h p.1.1 p.1.2).1, (div_le_iff₀ hp).2 (h p.1.1 p.1.2).2⟩
 
-instance : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
+instance instNonemptyDefsLemmas : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
 
 /-- deterministic part of GM.S1.23 -/
 theorem ratio_bounds_of_bilip {D D' : DistC → ContMetric} {g : DistC} {C : ℝ}

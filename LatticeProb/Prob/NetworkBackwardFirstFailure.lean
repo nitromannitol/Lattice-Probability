@@ -10,7 +10,7 @@ open scoped Topology ENNReal
 
 namespace LatticeProb
 
-local instance (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
+local instance instMeasurableSpaceOptionNetworkBackwardFirstFailure (n : ℕ) : MeasurableSpace (Option (Fin n)) := ⊤
 
 /-- Backward endpoint cells chosen independently of the network scale and the
 selectors yield an actual walk–Brownian first-failure bound. -/

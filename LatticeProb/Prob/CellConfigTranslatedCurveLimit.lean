@@ -14,8 +14,8 @@ open LatticeProb.UnboundedRayCurveSpace
 
 namespace LatticeProb.CellConfigContainingCell
 
-local instance : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
-local instance : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceCellConfigTranslatedCurveLimit : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceCellConfigTranslatedCurveLimit : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
 attribute [local instance] dUnifMetricSpace
 
 /-- Uniform convergence for selected cells extends to all containing cells

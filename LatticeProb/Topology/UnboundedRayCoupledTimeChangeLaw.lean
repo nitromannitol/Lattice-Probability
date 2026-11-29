@@ -13,8 +13,8 @@ open UnboundedRayIntervalIntegrand
 
 noncomputable section
 
-local instance {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
-local instance {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayCoupledTimeChangeLaw {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceUnboundedRayCoupledTimeChangeLaw {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
 
 /-- Coupled measurable rays related almost surely by an increasing bijective clock
 have the same law on local curve classes. The clock need not be measurable. -/

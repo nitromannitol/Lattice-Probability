@@ -10,7 +10,7 @@ open scoped unitInterval ENNReal
 
 namespace LatticeProb
 
-local instance {X : Type*} : MeasurableSpace (Option X) := ⊤
+local instance instMeasurableSpaceOptionActualSelectorBrownianSetup {X : Type*} : MeasurableSpace (Option X) := ⊤
 
 /-- The fixed Brownian setup also controls the shifted selectors used by the
 walk coupling, with the oscillation bound expressed on Brownian paths. -/

@@ -13,8 +13,8 @@ open LatticeProb.UnboundedRayCurveSpace
 
 namespace LatticeProb.CellConfigContainingCell
 
-local instance : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
-local instance : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceGMSContainingCellCurveLimit : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceGMSContainingCellCurveLimit : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
 attribute [local instance] dUnifMetricSpace
 
 /-- On a common full-measure set of configurations, a uniform selected-cell

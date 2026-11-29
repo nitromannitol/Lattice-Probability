@@ -11,7 +11,7 @@ open scoped Topology unitInterval ENNReal
 
 namespace LatticeProb
 
-local instance {X : Type*} : MeasurableSpace (Option X) := ⊤
+local instance instMeasurableSpaceOptionSelectorBrownianJointSetup {X : Type*} : MeasurableSpace (Option X) := ⊤
 
 /-- A single family of selectors satisfies the finite-network first-failure
 estimate and the Brownian clock and oscillation estimates. The endpoint-law

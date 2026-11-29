@@ -15,8 +15,8 @@ open UnboundedRayIntervalIntegrand
 
 noncomputable section
 
-local instance {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
-local instance {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayTimeChangeLaw {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceUnboundedRayTimeChangeLaw {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
 
 /-- An increasing time change is measurable on unbounded rays. -/
 theorem measurable_timeChange {d : ℕ} (φ : ℝ≥0 ≃o ℝ≥0) :

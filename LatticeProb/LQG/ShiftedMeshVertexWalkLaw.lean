@@ -26,7 +26,7 @@ theorem measurable_meshGridVertexPath : Measurable meshGridVertexPath := by
 def shiftedMeshVertexWalkKernel : Kernel ShiftedMeshParameter (ℕ → ℤ) :=
   shiftedMeshCodedWalkKernel.map meshGridVertexPath
 
-instance : IsFiniteKernel shiftedMeshVertexWalkKernel := by
+instance instIsFiniteKernelShiftedMeshVertexWalkLaw : IsFiniteKernel shiftedMeshVertexWalkKernel := by
   unfold shiftedMeshVertexWalkKernel
   infer_instance
 

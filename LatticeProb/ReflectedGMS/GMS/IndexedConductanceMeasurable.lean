@@ -11,8 +11,8 @@ namespace ReflectedGMS.GMS.ValidCodeSet
 
 open Code
 
-noncomputable local instance : MeasurableSpace Cell := borel _
-local instance : BorelSpace Cell := ⟨rfl⟩
+noncomputable local instance instMeasurableSpaceCellIndexedConductanceMeasurable : MeasurableSpace Cell := borel _
+local instance instBorelSpaceCellIndexedConductanceMeasurable : BorelSpace Cell := ⟨rfl⟩
 
 /-- The indexed conductance discrepancy with active slots and exact image matches. -/
 noncomputable def indexedConductanceDiscrepancy

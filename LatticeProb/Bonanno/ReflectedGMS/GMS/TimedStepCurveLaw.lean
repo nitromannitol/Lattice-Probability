@@ -37,8 +37,8 @@ open LatticeProb LatticeProb.UnboundedRayIntervalIntegrand LatticeProb.Unbounded
 
 noncomputable section
 
-local instance : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
-local instance : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceTimedStepCurveLaw : MeasurableSpace (UnboundedRayCurveSpace 2) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceTimedStepCurveLaw : BorelSpace (UnboundedRayCurveSpace 2) := ⟨rfl⟩
 
 /-- The law modulo time parametrization of an almost everywhere measurable random path whose range
 is unbounded almost surely is the law of its curve class. -/

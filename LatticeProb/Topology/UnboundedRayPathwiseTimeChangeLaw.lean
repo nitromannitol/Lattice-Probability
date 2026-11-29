@@ -13,8 +13,8 @@ open UnboundedRayIntervalIntegrand
 
 noncomputable section
 
-local instance {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
-local instance {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
+local instance instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayPathwiseTimeChangeLaw {d : ℕ} : MeasurableSpace (UnboundedRayCurveSpace d) := borel _
+local instance instBorelSpaceUnboundedRayCurveSpaceUnboundedRayPathwiseTimeChangeLaw {d : ℕ} : BorelSpace (UnboundedRayCurveSpace d) := ⟨rfl⟩
 
 /-- A measurable path transformation preserves the local curve law when each
 path is transformed by an increasing bijective change of clock. The clock may

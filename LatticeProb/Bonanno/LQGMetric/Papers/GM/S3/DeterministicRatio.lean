@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S3.DeterministicRatio at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S3.DeterministicRatio at commit fdb5cad; only the module paths of local imports are changed; anonymous instances are named, so that the modules can be imported together. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.DeterministicTrans
 import Mathlib.Topology.Algebra.Order.Archimedean
 
@@ -117,7 +117,7 @@ lemma bddBelow_ratio {D D' : ContMetric} {K : ℝ} (hb : BiLip D D' K) :
   rintro _ ⟨p, rfl⟩
   exact (le_div_iff₀ (pos_of_ne D p.2)).2 (hb _ _).1
 
-instance : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
+instance instNonemptyDeterministicRatio : Nonempty {p : ℂ × ℂ // p.1 ≠ p.2} := ⟨⟨(0, 1), zero_ne_one⟩⟩
 
 /-- **GM (1.21)**: `C < C_*(g)` iff `C D_g(u,v) < D̃_g(u,v)` for some rational `u, v` -/
 theorem lt_upperRatio_iff {D D' : DistC → ContMetric} {g : DistC} {K C : ℝ}
