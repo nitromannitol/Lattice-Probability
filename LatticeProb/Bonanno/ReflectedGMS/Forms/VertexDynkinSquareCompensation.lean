@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexDynkinSquareCompensation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexDynkinSquareCompensation at commit fdb5cad; the module paths of local imports are changed, unused hypothesis names are prefixed with an underscore, and unused instance arguments are omitted from some theorems. -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1TrajectoryOccupation
@@ -81,6 +81,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem boundedStateOccupationVersion_sub_ae
     {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
     {PF : ProcessFamily V} (h : IsReflectedWalk G w hmin PF)
@@ -124,6 +125,7 @@ private theorem boundedStateOccupationVersion_sub_ae
     (hHint 0 (s : ℝ)) (hHint (s : ℝ) (t : ℝ))
   linarith
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem boundedStateOccupationVersion_sq_sub_sq_ae
     {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
     {PF : ProcessFamily V} (h : IsReflectedWalk G w hmin PF)
@@ -177,23 +179,24 @@ theorem boundedStateOccupationVersion_sq_sub_sq_ae
   rw [Real.coe_toNNReal r hr0, integral_Icc_eq_integral_Ioc,
     ← intervalIntegral.integral_of_le hr0]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Generic final assembly for a square-compensation argument.  If `N` has
 increments equal to those of a martingale `Q`, up to the mixed
 martingale--occupation cancellation supplied by `K` and `J`, then `N` is a
 martingale. -/
 theorem martingale_of_squareCompensation_increment
     {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
-    {PF : ProcessFamily V} (h : IsReflectedWalk G w hmin PF) (z : V)
+    {PF : ProcessFamily V} (_h : IsReflectedWalk G w hmin PF) (z : V)
     (N Q K : ℝ≥0 → PF.Ω → ℝ) (J : ℝ≥0 → ℝ≥0 → PF.Ω → ℝ)
     (hNa : StronglyAdapted PF.naturalFiltration N)
     (hNi : ∀ t, Integrable (N t) (PF.P z))
     (hQ : Martingale Q PF.naturalFiltration (PF.P z))
     (hKi : ∀ t, Integrable (K t) (PF.P z))
-    (hinc : ∀ {s t : ℝ≥0} (hst : s ≤ t),
+    (hinc : ∀ {s t : ℝ≥0} (_hst : s ≤ t),
       (fun ω ↦ N t ω - N s ω) =ᵐ[PF.P z]
         fun ω ↦ (Q t ω - Q s ω) -
           2 * ((K t ω - K s ω) - J s t ω))
-    (hmixed : ∀ {s t : ℝ≥0} (hst : s ≤ t) {E : Set PF.Ω},
+    (hmixed : ∀ {s t : ℝ≥0} (_hst : s ≤ t) {E : Set PF.Ω},
       MeasurableSet[PF.naturalFiltration s] E →
       (∫ ω in E, K t ω - K s ω ∂PF.P z) =
         ∫ ω in E, J s t ω ∂PF.P z) :

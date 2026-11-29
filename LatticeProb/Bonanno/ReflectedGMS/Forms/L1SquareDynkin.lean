@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.L1SquareDynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.L1SquareDynkin at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1ResolventSeparation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1SemigroupTimeIntegral
 
@@ -23,6 +23,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [DecidableEq V] [Nontrivial V]
 
+omit [DecidableEq V] [Nontrivial V] in
 theorem integrable_vertexSpeedMeasure_of_summable_speed_mul
     (m : V → ℝ) (hm : ∀ x, 0 < m x) (f : V → ℝ)
     (hf : Summable (fun x ↦ m x * f x)) :
@@ -33,6 +34,7 @@ theorem integrable_vertexSpeedMeasure_of_summable_speed_mul
   simpa only [ENNReal.toReal_ofReal (hm _).le, norm_mul,
     Real.norm_of_nonneg (hm _).le] using hf.norm
 
+omit [Nontrivial V] in
 private theorem integral_vertexSpeedMeasure_eq_tsum
     (m : V → ℝ) (hm : ∀ x, 0 < m x) (f : V → ℝ)
     (hf : Integrable f (vertexSpeedMeasure m)) :
@@ -43,6 +45,7 @@ private theorem integral_vertexSpeedMeasure_eq_tsum
   simp only [measureReal_def, vertexSpeedMeasure_singleton,
     ENNReal.toReal_ofReal (hm x).le, smul_eq_mul]
 
+omit [DecidableEq V] [Nontrivial V] in
 private theorem integrable_mul_of_bounded_left
     (m : V → ℝ) (v f : V → ℝ) (hf : Integrable f (vertexSpeedMeasure m))
     (C : ℝ) (hC : 0 ≤ C) (hv : ∀ x, ‖v x‖ ≤ C) :

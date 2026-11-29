@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteDirichletMinimizers at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.FiniteDirichletMinimizers at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VectorTraceMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.AnchoredEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Graph.Restriction
@@ -175,7 +175,8 @@ theorem dirichletForm_vertexIndicator [Finite V] (f : V → ℝ) (x : V) :
         (if p.1 = x then G.c p.1 p.2 * (f p.2 - f p.1) else 0) := by
     intro p
     simp only [ReflectedWalk.ConductanceGraph.gradProd, hind]
-    by_cases h1 : p.1 = x <;> by_cases h2 : p.2 = x <;> simp [h1, h2] <;> ring
+    by_cases h1 : p.1 = x <;> by_cases h2 : p.2 = x <;> simp [h1, h2]
+    ring
   have hsplit : (∑ p : V × V, G.gradProd f (vertexIndicator x) p) =
       (∑ p : V × V, if p.2 = x then G.c p.1 p.2 * (f p.2 - f p.1) else 0) -
         ∑ p : V × V, if p.1 = x then G.c p.1 p.2 * (f p.2 - f p.1) else 0 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TraceOccupationRenewal at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TraceOccupationRenewal at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ChainHoldingShift
 
 /-!
@@ -58,14 +58,16 @@ theorem measurable_finiteTraceOccupationTerm (alpha : ℝ) (F : S → ℝ) (n : 
 theorem measurable_finiteTraceOccupationSeries (alpha : ℝ) (F : S → ℝ) :
     Measurable fun p : (ℕ → S) × (ℕ → ℝ) =>
       finiteTraceOccupationSeries alpha F p := by
-  exact Measurable.ennreal_tsum fun n => measurable_finiteTraceOccupationTerm alpha F n
+  exact Measurable.tsum fun n => measurable_finiteTraceOccupationTerm alpha F n
 
+omit [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S] in
 theorem finiteTraceOccupationTerm_zero
     (alpha : ℝ) (F : S → ℝ) (p : (ℕ → S) × (ℕ → ℝ)) :
     finiteTraceOccupationTerm alpha F p 0 =
       ENNReal.ofReal (F (p.1 0)) * finiteTraceHoldingReward alpha (p.2 0) := by
   simp [finiteTraceOccupationTerm, finiteTraceDiscountPrefix]
 
+omit [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S] in
 theorem finiteTraceOccupationTerm_succ
     (alpha : ℝ) (F : S → ℝ) (p : (ℕ → S) × (ℕ → ℝ)) (n : ℕ) :
     finiteTraceOccupationTerm alpha F p (n + 1) =
@@ -83,6 +85,7 @@ theorem finiteTraceOccupationTerm_succ
   simp only [MarkovChain.walkShift]
   ac_rfl
 
+omit [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S] in
 theorem finiteTraceOccupationSeries_shift
     (alpha : ℝ) (F : S → ℝ) (p : (ℕ → S) × (ℕ → ℝ)) :
     finiteTraceOccupationSeries alpha F p =

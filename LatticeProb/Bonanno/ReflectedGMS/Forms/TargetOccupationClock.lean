@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetOccupationClock at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetOccupationClock at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessLimit
 import LatticeProb.Bonanno.ReflectedWalk.FiniteApproximation
 
@@ -29,11 +29,13 @@ noncomputable def occupationClock (A : Set V) (X : ℝ≥0 → Ω → Option V)
     (t : ℝ≥0) (ω : Ω) : ℝ≥0∞ :=
   volume {s : ℝ | s ∈ Icc (0 : ℝ) (t : ℝ) ∧ X (Real.toNNReal s) ω ∈ some '' A}
 
+omit [MeasurableSpace Ω] in
 theorem occupationClock_le (A : Set V) (X : ℝ≥0 → Ω → Option V)
     (t : ℝ≥0) (ω : Ω) : occupationClock A X t ω ≤ (t : ℝ≥0∞) := by
   refine (measure_mono fun s hs => hs.1).trans_eq ?_
   simp [Real.volume_Icc]
 
+omit [MeasurableSpace Ω] in
 /-- If the path stays at a target vertex throughout the next interval, its
 occupation clock increases there with unit slope. -/
 theorem occupationClock_add_of_stays_in_target (A : Set V)
@@ -76,6 +78,7 @@ theorem occupationClock_add_of_stays_in_target (A : Set V)
   rw [Real.volume_Ioc]
   simp
 
+omit [MeasurableSpace Ω] in
 /-- For a measurable path section, target time and time outside the target
 partition `[0,t]`. -/
 theorem occupationClock_add_sojourn [Countable V] (A : ℕ → Set V) (n : ℕ)
@@ -102,6 +105,7 @@ theorem occupationClock_add_sojourn [Countable V] (A : ℕ → Set V) (n : ℕ)
   rw [← measure_union hdisj hTm, hunion, Real.volume_Icc]
   simp
 
+omit [MeasurableSpace Ω] in
 /-- The target clock is the finite total interval length minus the complementary
 sojourn. -/
 theorem occupationClock_eq_sub_sojourn [Countable V] (A : ℕ → Set V) (n : ℕ)
@@ -119,6 +123,7 @@ theorem occupationClock_eq_sub_sojourn [Countable V] (A : ℕ → Set V) (n : �
     exact measure_mono fun s hs => hs.1
   · exact occupationClock_add_sojourn A n X t ω hX
 
+omit [MeasurableSpace Ω] in
 /-- Enlarging the time horizon can only increase the complementary sojourn. -/
 theorem sojourn_mono_time (A : ℕ → Set V) (X : ℝ≥0 → Ω → Option V)
     (n : ℕ) {s t : ℝ≥0} (hst : s ≤ t) (ω : Ω) :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournSquaredJumpIdentity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.SojournSquaredJumpIdentity at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournExitLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ExponentialTruncatedMean
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexCarreDuChamp
@@ -45,6 +45,7 @@ noncomputable def stateJumpSq (u : V → ℝ) (x : V) : Option V → ℝ≥0∞
   | some v => ENNReal.ofReal ((u v - u x) ^ 2)
   | none => 0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem measurable_stateJumpSq (u : V → ℝ) (x : V) : Measurable (stateJumpSq u x) :=
   measurable_of_countable _
 
@@ -52,6 +53,7 @@ theorem measurable_stateJumpSq (u : V → ℝ) (x : V) : Measurable (stateJumpSq
 noncomputable def exitJumpSq (G : ConductanceGraph V) (u : V → ℝ) (x : V) : ℝ≥0∞ :=
   ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) * ENNReal.ofReal ((u v - u x) ^ 2)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 /-- `∑_v (c(x,v)/π(x)) (u v − u x)² = Γ(u)(x) · (m x / π x)`. -/
 theorem exitJumpSq_eq (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) {u : V → ℝ} (hu : G.HasFiniteEnergy u) (x : V) :
@@ -71,6 +73,7 @@ theorem exitJumpSq_eq (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected) 
     exact mul_nonneg (mul_nonneg (div_nonneg (G.c_nonneg x v) (hm x).le) (sq_nonneg _))
       (div_nonneg zero_le_one (div_nonneg hπ.le (hm x).le))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 theorem exitJumpSq_ne_top (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) {u : V → ℝ} (hu : G.HasFiniteEnergy u) (x : V) :
     exitJumpSq G u x ≠ ∞ := by
@@ -87,6 +90,7 @@ triple. -/
 noncomputable def lengthFunctional (T : ℝ≥0) : ℝ≥0∞ × (ℝ≥0∞ × Option V) → ℝ≥0∞ :=
   fun p => min (p.1 + p.2.1) (T : ℝ≥0∞) - min p.1 (T : ℝ≥0∞)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem measurable_jumpFunctional (u : V → ℝ) (x : V) (T : ℝ≥0) :
     Measurable (jumpFunctional u x T) := by
   have hadd : Measurable (fun p : ℝ≥0∞ × (ℝ≥0∞ × Option V) => p.1 + p.2.1) :=
@@ -94,6 +98,7 @@ theorem measurable_jumpFunctional (u : V → ℝ) (x : V) (T : ℝ≥0) :
   exact ((measurable_stateJumpSq u x).comp (measurable_snd.comp measurable_snd)).mul
     ((measurable_one.indicator measurableSet_Iic).comp hadd)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem measurable_lengthFunctional (T : ℝ≥0) :
     Measurable (lengthFunctional (V := V) T) := by
   have hadd : Measurable (fun p : ℝ≥0∞ × (ℝ≥0∞ × Option V) => p.1 + p.2.1) :=
@@ -130,6 +135,7 @@ theorem lintegral_min_holdingLaw {r : ℝ} (hr : 0 < r) (c : ℝ≥0) :
       ENNReal.ofReal (1 / r) * holdingLaw r (Iic (c : ℝ≥0∞)) :=
   lintegral_min_map_toWithTop_expMeasure hr c
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 /-- The inner identity, with the start time frozen at `a`. -/
 theorem lintegral_inner_eq (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected)
     (m : V → ℝ) (hm : ∀ v, 0 < m v) {u : V → ℝ} (hu : G.HasFiniteEnergy u) (x : V) (T : ℝ≥0)
@@ -218,6 +224,7 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hG hm hτm hτ hu
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The expected squared edge jump of a sojourn ending before the horizon equals the carré du
 champ times the expected length of the sojourn inside the horizon.** -/
 theorem lintegral_sojourn_jumpSq_eq :

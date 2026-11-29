@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.L1TrajectoryOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.L1TrajectoryOccupation at commit fdb5cad; the module paths of local imports are changed, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1StateTimeIntegrability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinMartingale
 
@@ -79,7 +79,7 @@ theorem trajectoryStateIntegral_shifted_ae_eq_sub_of_L1
       rw [dyadicLimit_eq_of_rightRegular hreg, htime]
     _ = ∫ r : ℝ in (s : ℝ)..((s + t : ℝ≥0) : ℝ), g r := by
       rw [intervalIntegral.integral_comp_add_right]
-      simp only [zero_add, add_zero, NNReal.coe_add, add_comm]
+      simp only [add_zero, NNReal.coe_add, add_comm]
     _ = (∫ r : ℝ in Icc 0 ((s + t : ℝ≥0) : ℝ), g r) -
         ∫ r : ℝ in Icc 0 (s : ℝ), g r := by
       rw [integral_Icc_eq_integral_Ioc, integral_Icc_eq_integral_Ioc,

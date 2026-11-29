@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteTraceOccupationPotential at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.FiniteTraceOccupationPotential at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused hypothesis names are prefixed with an underscore, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TraceOccupationRenewal
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceRenewal
 
@@ -39,8 +39,8 @@ theorem finiteTraceDiscountPrefix_le_one {alpha : ℝ} {t : ℕ → ℝ}
   | zero => simp [finiteTraceDiscountPrefix]
   | succ N ih =>
       rw [finiteTraceDiscountPrefix, Finset.prod_range_succ]
-      exact mul_le_one₀ ih bot_le
-        (finiteTraceHoldingDiscount_le_one halpha (ht N))
+      exact (mul_le_mul_of_nonneg_right ih bot_le).trans
+        ((one_mul _).trans_le (finiteTraceHoldingDiscount_le_one halpha (ht N)))
 
 private theorem finiteTrace_discount_telescope {alpha : ℝ} {t : ℕ → ℝ}
     (halpha : 0 < alpha) (ht : ∀ n, 0 ≤ t n) (N : ℕ) :
@@ -64,7 +64,7 @@ private theorem finiteTrace_discount_telescope {alpha : ℝ} {t : ℕ → ℝ}
       have hprefix : finiteTraceDiscountPrefix alpha t (N + 1) = D * d := by
         simp [finiteTraceDiscountPrefix, D, d, Finset.prod_range_succ]
       rw [hprefix]
-      have hDd : D * d ≤ 1 := mul_le_one₀ hD bot_le hd
+      have hDd : D * d ≤ 1 := (mul_le_mul_of_nonneg_right hD bot_le).trans ((one_mul _).trans_le hd)
       have hDtop : D ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top hD
       have hdtop : d ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top hd
       have hsubD : 1 - D ≠ ∞ := ENNReal.sub_ne_top ENNReal.one_ne_top
@@ -84,10 +84,11 @@ private theorem finiteTrace_discount_telescope {alpha : ℝ} {t : ℕ → ℝ}
         ENNReal.toReal_sub_of_le hDd ENNReal.one_ne_top, ENNReal.toReal_one]
       ring
 
+omit [MeasurableSpace S] [Countable S] [MeasurableSingletonClass S] in
 /-- The occupation series is bounded deterministically whenever the holding
 times are nonnegative and the forcing lies in `[0,1]`. -/
 theorem finiteTraceOccupationSeries_le {alpha : ℝ} (halpha : 0 < alpha)
-    (F : S → ℝ) (hF0 : ∀ x, 0 ≤ F x) (hF1 : ∀ x, F x ≤ 1)
+    (F : S → ℝ) (_hF0 : ∀ x, 0 ≤ F x) (hF1 : ∀ x, F x ≤ 1)
     (p : (ℕ → S) × (ℕ → ℝ)) (ht : ∀ n, 0 ≤ p.2 n) :
     finiteTraceOccupationSeries alpha F p ≤ ENNReal.ofReal (1 / alpha) := by
   apply ENNReal.tsum_le_of_sum_range_le

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnRecursion at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetReturnRecursion at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnKernelLaw
 
 /-!
@@ -53,6 +53,7 @@ lemma mem_targetReturnDefined_iff {Ω : Type u} {X : ℝ≥0 → Ω → Option V
   · rintro ⟨hfin, x, hx, hval⟩
     exact ⟨⟨x, Finset.mem_coe.1 hx⟩, hfin, hval.symm⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 private lemma sum_ofReal_inducedTransProb (hG : G.toSimpleGraph.Connected)
     {A : Finset V} (hA : A.Nonempty) (x : V) :
     ∑' y : {y // y ∈ A}, ENNReal.ofReal (G.inducedTransProb hG A x y.1) = 1 := by
@@ -82,6 +83,7 @@ private lemma ae_mem_of_measure_eq_one {Ω : Type u} [MeasurableSpace Ω]
   rw [hsum] at hlt
   exact (lt_irrefl 1 hlt)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- Measurability, completed-stopping-time status, and almost-sure target
 attainment are propagated together. -/
 theorem targetReturnTime_core (h : IsReflectedWalk G w hmin PF)
@@ -183,18 +185,21 @@ theorem targetReturnTime_core (h : IsReflectedWalk G w hmin PF)
         (fun v => nullMeasurableSet_stopEvent' PF.measurable_X hii hR hτm v.1)]
       exact hdefined
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem aemeasurable_targetReturnTime (h : IsReflectedWalk G w hmin PF)
     (hG : G.toSimpleGraph.Connected) {A : Finset V} (hA : A.Nonempty)
     {x : V} (hx : x ∈ A) (n : ℕ) :
     AEMeasurable (targetReturnTime PF.X A n) (PF.P x) :=
   (targetReturnTime_core h hG hA hx n).1
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem isAEStoppingTime_targetReturnTime (h : IsReflectedWalk G w hmin PF)
     (hG : G.toSimpleGraph.Connected) {A : Finset V} (hA : A.Nonempty)
     {x : V} (hx : x ∈ A) (n : ℕ) :
     IsAEStoppingTime PF.naturalFiltration (PF.P x) (targetReturnTime PF.X A n) :=
   (targetReturnTime_core h hG hA hx n).2.1
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- Simultaneously, every recursive return time is finite and is attained in `A`. -/
 theorem ae_forall_targetReturnTime_finite_mem (h : IsReflectedWalk G w hmin PF)
     (hG : G.toSimpleGraph.Connected) {A : Finset V} (hA : A.Nonempty)
@@ -212,6 +217,7 @@ theorem ae_forall_targetReturnTime_finite_mem (h : IsReflectedWalk G w hmin PF)
   filter_upwards [hae] with ω hω
   exact mem_targetReturnDefined_iff.1 hω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- With positive rates, every retained holding duration is strictly positive,
 simultaneously for all returns. -/
 theorem ae_forall_targetHolding_pos (h : IsReflectedWalk G w hmin PF)

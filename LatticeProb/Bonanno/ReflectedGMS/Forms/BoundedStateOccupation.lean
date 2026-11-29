@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.BoundedStateOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.BoundedStateOccupation at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
 import Mathlib.Probability.Martingale.Basic
@@ -34,6 +34,7 @@ private def boundedOccupationCappedProcess (PF : ProcessFamily V) (t : ℝ≥0) 
     ℝ≥0 → PF.Ω → Option V :=
   fun s ω ↦ PF.X (min s t) ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem measurable_boundedOccupationCappedProcess
     (PF : ProcessFamily V) (t s : ℝ≥0) :
     Measurable[PF.naturalFiltration t] (boundedOccupationCappedProcess PF t s) := by
@@ -50,6 +51,7 @@ noncomputable def boundedStateOccupationVersion
   ∫ r : ℝ in Icc 0 (t : ℝ),
     f (dyadicLimit (boundedOccupationCappedProcess PF t) (Real.toNNReal r) ω)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- At each horizon, canonical bounded-state occupation is strongly measurable
 in the actual, uncompleted natural filtration. -/
 theorem stronglyMeasurable_boundedStateOccupationVersion
@@ -83,6 +85,7 @@ theorem stronglyMeasurable_boundedStateOccupationVersion
   simpa only [F, integral_indicator measurableSet_Icc] using
     hjoint'.stronglyMeasurable.integral_prod_right
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Canonical bounded-state occupation is strongly adapted to the actual
 natural filtration. -/
 theorem stronglyAdapted_boundedStateOccupationVersion
@@ -92,6 +95,7 @@ theorem stronglyAdapted_boundedStateOccupationVersion
   intro t
   exact stronglyMeasurable_boundedStateOccupationVersion PF f t
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem dyadicLimit_boundedOccupationCappedProcess_eq_dyadic_of_lt
     (PF : ProcessFamily V) (t s : ℝ≥0) (ω : PF.Ω)
     (hst : s < t) :
@@ -113,6 +117,7 @@ private theorem dyadicLimit_boundedOccupationCappedProcess_eq_dyadic_of_lt
       simpa [boundedOccupationCappedProcess, min_eq_left hkt.le] using hk
   exact hversion
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Capping at the horizon changes no dyadic occupation value below it.
 The endpoint is negligible for Lebesgue integration. -/
 theorem boundedStateOccupationVersion_eq_dyadicIntegral
@@ -132,6 +137,7 @@ theorem boundedStateOccupationVersion_eq_dyadicIntegral
   rw [dyadicLimit_boundedOccupationCappedProcess_eq_dyadic_of_lt
     PF t (Real.toNNReal r) ω hrt]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem boundedStateOccupationVersion_eq_of_rightRegular
     (PF : ProcessFamily V) (f : Option V → ℝ) (t : ℝ≥0) (ω : PF.Ω)
     (hω : RightRegularAt PF.X ω) :
@@ -143,6 +149,7 @@ private theorem boundedStateOccupationVersion_eq_of_rightRegular
   change f (dyadicLimit PF.X (Real.toNNReal r) ω) = f (PF.X (Real.toNNReal r) ω)
   rw [dyadicLimit_eq_of_rightRegular hω]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The canonical occupation of a bounded state observable has continuous
 paths for every sample, before choosing any starting law. -/
 theorem continuous_boundedStateOccupationVersion
@@ -180,6 +187,7 @@ theorem continuous_boundedStateOccupationVersion
   rw [heq]
   exact hprimitive.comp continuous_subtype_val
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Joint time/sample measurability of canonical bounded occupation. -/
 theorem measurable_uncurry_boundedStateOccupationVersion
     (PF : ProcessFamily V) (f : Option V → ℝ) {C : ℝ}
@@ -190,6 +198,7 @@ theorem measurable_uncurry_boundedStateOccupationVersion
     (fun t ↦ ((stronglyMeasurable_boundedStateOccupationVersion PF f t).mono
       (PF.naturalFiltration.le t)).measurable)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Under an actual reflected law, one full-probability event simultaneously
 identifies every canonical occupation value with the literal raw-path integral
 and gives a continuous occupation path. -/

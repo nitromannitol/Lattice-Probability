@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicGridLawUniqueness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.DyadicGridLawUniqueness at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -96,7 +96,6 @@ theorem relOrigin_add_nat (D : Grid) (k : ℤ) (m : ℕ) (i : Fin 2) :
     Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2)]
   first
     | (field_simp; ring)
-    | field_simp
 
 /-! ### The reindexing map between cylinder spaces -/
 
@@ -199,7 +198,6 @@ theorem generateFrom_gridCylinderSets :
         funext D
         first
           | simp [gridCylinder]
-          | (show D.digit k i = D.digit (k + ((0 : ℕ) : ℤ)) i; norm_num)
       rw [hfun]
       exact (measurable_pi_apply i).comp
         ((measurable_pi_apply (⟨0, Nat.zero_lt_one⟩ : Fin 1)).comp

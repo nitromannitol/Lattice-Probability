@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicLeftLimits at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.DyadicLeftLimits at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicRightLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.OneSidedAlternation
 
@@ -115,7 +115,7 @@ theorem exists_dyadic_left_limit_of_finite_upcrossings
     have : m = 0 := Nat.eq_zero_of_not_pos hm
     subst m
     have hbad := (show (0 : ℝ≥0∞) ≤ L from bot_le).trans_lt hLm
-    simpa using hbad
+    simp at hbad
   have hlowNear : ∀ r, r < t →
       ∃ x ∈ dyadicSupport T, r < x ∧ x < t ∧ f x < (a : ℝ) := by
     intro r hrt

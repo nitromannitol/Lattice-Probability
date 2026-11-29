@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournOccupationLowerBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.SojournOccupationLowerBound at commit fdb5cad; the module paths of local imports are changed, unused instance arguments are omitted from some theorems, and unused section hypotheses are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournSquaredJumpIdentity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnClockCompatibility
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
@@ -45,11 +45,14 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 /-- The finite target `{x, z}` used to enumerate the sojourns at `x` from the start `z`. -/
 def sojournTarget (z x : V) : Finset V := insert x {z}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem mem_sojournTarget_left (z x : V) : x ∈ sojournTarget z x := Finset.mem_insert_self x {z}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem mem_sojournTarget_right (z x : V) : z ∈ sojournTarget z x :=
   Finset.mem_insert_of_mem (Finset.mem_singleton_self z)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem sojournTarget_nonempty (z x : V) : (sojournTarget z x).Nonempty :=
   ⟨x, mem_sojournTarget_left z x⟩
 
@@ -115,34 +118,41 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hG
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem aemeasurable_sojournStart (x : V) (n : ℕ) :
     AEMeasurable (sojournStart PF z x n) (PF.P z) :=
   aemeasurable_targetReturnTime h hG (sojournTarget_nonempty z x) (mem_sojournTarget_right z x) n
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem isAEStoppingTime_sojournStart (x : V) (n : ℕ) :
     IsAEStoppingTime PF.naturalFiltration (PF.P z) (sojournStart PF z x n) :=
   isAEStoppingTime_targetReturnTime h hG (sojournTarget_nonempty z x)
     (mem_sojournTarget_right z x) n
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem aemeasurable_sojournEnd (x : V) (n : ℕ) :
     AEMeasurable (sojournEnd PF z x n) (PF.P z) :=
   aemeasurable_exitTime h z x (aemeasurable_sojournStart h hG z x n)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem nullMeasurableSet_sojournStop (x : V) (n : ℕ) :
     NullMeasurableSet (stopEvent PF.X (sojournStart PF z x n) x) (PF.P z) :=
   nullMeasurableSet_stopEvent' PF.measurable_X (h z).2.2.1 (h z).2.2.2.1
     (aemeasurable_sojournStart h hG z x n) x
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- The sojourn end, measurable as an `ℝ≥0∞`-valued function (see `toENN`). -/
 theorem aemeasurable_sojournEndE (x : V) (n : ℕ) :
     AEMeasurable (fun ω => toENN (sojournEnd PF z x n ω)) (PF.P z) :=
   measurable_toENN.comp_aemeasurable (aemeasurable_sojournEnd h hG z x n)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- The sojourn start, measurable as an `ℝ≥0∞`-valued function (see `toENN`). -/
 theorem aemeasurable_sojournStartE (x : V) (n : ℕ) :
     AEMeasurable (fun ω => toENN (sojournStart PF z x n ω)) (PF.P z) :=
   measurable_toENN.comp_aemeasurable (aemeasurable_sojournStart h hG z x n)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem aemeasurable_sojournJumpTerm (u : V → ℝ) (T : ℝ≥0) (x : V) (n : ℕ) :
     AEMeasurable (sojournJumpTerm PF z x u T n) (PF.P z) := by
   refine aemeasurable_indicator_of_nullMeasurableSet (nullMeasurableSet_sojournStop h hG z x n) ?_
@@ -157,6 +167,7 @@ theorem aemeasurable_sojournJumpTerm (u : V → ℝ) (T : ℝ≥0) (x : V) (n : 
     hI.comp_aemeasurable (aemeasurable_sojournEndE h hG z x n)
   exact ((measurable_stateJumpSq u x).comp_aemeasurable hX).mul hind
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 theorem aemeasurable_sojournLengthTerm (T : ℝ≥0) (x : V) (n : ℕ) :
     AEMeasurable (sojournLengthTerm PF z x T n) (PF.P z) := by
   refine aemeasurable_indicator_of_nullMeasurableSet (nullMeasurableSet_sojournStop h hG z x n) ?_
@@ -167,6 +178,7 @@ theorem aemeasurable_sojournLengthTerm (T : ℝ≥0) (x : V) (n : ℕ) :
 
 include hm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Sojourn by sojourn:** the expected total squared edge jump is the carré-du-champ-weighted
 expected occupation of the horizon by the sojourns. -/
 theorem lintegral_edgeJumpSum_eq {u : V → ℝ} (hu : G.HasFiniteEnergy u) (T : ℝ≥0) :
@@ -388,6 +400,7 @@ end Process
 
 /-! ## The stationary value -/
 
+omit [Nontrivial V] in
 /-- The speed mixture as a weighted sum of the starting laws. -/
 theorem reflectedSpeedLaw_eq_sum (PF : ProcessFamily V) (m : V → ℝ) :
     reflectedSpeedLaw PF m = Measure.sum (fun z ↦ ENNReal.ofReal (m z) • PF.P z) := by
@@ -398,6 +411,7 @@ theorem reflectedSpeedLaw_eq_sum (PF : ProcessFamily V) (m : V → ℝ) :
   rw [vertexSpeedMeasure_singleton]
   rfl
 
+omit [Nontrivial V] in
 theorem lintegral_reflectedSpeedLaw_eq_tsum (PF : ProcessFamily V) (m : V → ℝ)
     (f : PF.Ω → ℝ≥0∞) :
     (∫⁻ ω, f ω ∂reflectedSpeedLaw PF m) = ∑' z, ENNReal.ofReal (m z) * ∫⁻ ω, f ω ∂PF.P z := by
@@ -413,6 +427,7 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hG hm hmsum
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] hG hm hmsum in
 /-- Under each starting law the raw occupation coincides with the dyadic occupation. -/
 theorem lintegral_rawOccupation_eq_stationary (u : V → ℝ) (T : ℝ≥0) (z : V) :
     (∫⁻ ω, rawOccupation PF G m u T ω ∂PF.P z) =
@@ -432,7 +447,7 @@ theorem ofReal_energy_le_tsum_lintegral_edgeJumpSum {u : V → ℝ} (hu : G.HasF
   rw [← lintegral_stationaryJumpOccupation_reflectedSpeedLaw h hG hm hmsum hu T,
     lintegral_reflectedSpeedLaw_eq_tsum]
   refine ENNReal.tsum_le_tsum fun z => mul_le_mul' le_rfl ?_
-  rw [← lintegral_rawOccupation_eq_stationary h hG hm hmsum u T z]
+  rw [← lintegral_rawOccupation_eq_stationary h u T z]
   exact lintegral_rawOccupation_le_edgeJumpSum h hG hm z hu T
 
 end Stationary

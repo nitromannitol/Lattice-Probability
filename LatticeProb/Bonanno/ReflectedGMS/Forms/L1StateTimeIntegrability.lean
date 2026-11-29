@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.L1StateTimeIntegrability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.L1StateTimeIntegrability at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpOccupationIntegrability
 import Mathlib.MeasureTheory.Integral.Prod
 
@@ -26,6 +26,7 @@ noncomputable def dyadicStateObservable (PF : ProcessFamily V) (f : V → ℝ)
     (ω : PF.Ω) (r : ℝ) : ℝ :=
   (dyadicLimit PF.X (Real.toNNReal r) ω).elim 0 f
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_uncurry_dyadicStateObservable
     (PF : ProcessFamily V) (f : V → ℝ) :
     Measurable (Function.uncurry (dyadicStateObservable PF f)) :=

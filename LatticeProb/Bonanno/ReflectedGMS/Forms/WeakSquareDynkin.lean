@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.WeakSquareDynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.WeakSquareDynkin at commit fdb5cad; the module paths of local imports are changed, and unused hypothesis names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventSquareGenerator
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialDynkin
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ParameterizedResolventMarkov
@@ -52,7 +52,7 @@ only appears through speed-weighted scalar pairings, so no speed-`L²`
 hypothesis on it is needed. -/
 theorem fullEnergyFunction_weak_dynkin
     (G : ReflectedWalk.ConductanceGraph V) (m : V → ℝ)
-    (hm : ∀ z, 0 < m z) (hmsum : Summable m)
+    (hm : ∀ z, 0 < m z) (_hmsum : Summable m)
     (wFun g : V → ℝ) (hwL2 : HasSpeedL2 m wFun)
     (hwE : G.HasFiniteEnergy wFun)
     (hweak : ∀ (v : V → ℝ) {B : ℝ}, (∀ z, |v z| ≤ B) →

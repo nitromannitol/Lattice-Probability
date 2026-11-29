@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexDynkinOccupationPairing at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexDynkinOccupationPairing at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleOccupationPairing
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinMartingale
 
@@ -25,6 +25,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Uniform finite-horizon bound for the ordinary vertex Dynkin martingale. -/
 theorem norm_vertexDynkinMartingale_le [DecidableEq V]
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
@@ -52,6 +53,7 @@ theorem norm_vertexDynkinMartingale_le [DecidableEq V]
     _ ≤ 1 / alpha + (t : ℝ) * 2 := by
       gcongr
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem measurable_uncurry_real_dyadicLimit (PF : ProcessFamily V) :
     Measurable (fun p : ℝ × PF.Ω ↦
       dyadicLimit PF.X p.1.toNNReal p.2) := by
@@ -64,6 +66,7 @@ theorem measurable_uncurry_real_dyadicLimit (PF : ProcessFamily V) :
     dyadicLimit PF.X p.2.toNNReal p.1) ∘ (fun p : ℝ × PF.Ω ↦ (p.2, p.1)))
   exact h.comp hs
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem boundedStateOccupationVersion_sub_eq_dyadicIntegral
     (PF : ProcessFamily V) (f : Option V → ℝ) {C : ℝ}
     (hf : ∀ q, |f q| ≤ C) {s t : ℝ≥0} (hst : s ≤ t) (ω : PF.Ω) :
@@ -103,6 +106,7 @@ private theorem boundedStateOccupationVersion_sub_eq_dyadicIntegral
   linarith [intervalIntegral.integral_add_adjacent_intervals
     (hgi 0 (s : ℝ)) (hgi (s : ℝ) (t : ℝ))]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- On every starting law, increments of the canonical occupation equal the
 raw-path occupation over the corresponding time interval. -/
 theorem boundedStateOccupationVersion_sub_ae_eq_raw_integral

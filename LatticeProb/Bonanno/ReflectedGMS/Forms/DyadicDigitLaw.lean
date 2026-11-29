@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicDigitLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.DyadicDigitLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.MeasureTheory.Measure.WithDensity
@@ -46,7 +46,7 @@ theorem toMeasure_uniformOfFintype_finTwo :
   refine Measure.ext_of_singleton fun b => ?_
   rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton b),
     PMF.uniformOfFintype_apply]
-  fin_cases b <;> simp [Measure.dirac_apply]
+  fin_cases b <;> simp
 
 /-! ### The one step binary expansion map -/
 

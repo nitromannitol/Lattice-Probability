@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridReversal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryGridReversal at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryFiniteGridLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationarySpeedMeasure
 import Mathlib.Probability.Kernel.Invariance
@@ -78,12 +78,14 @@ def reflectedReverseGridPath (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ) (ω
     Fin (n + 1) → Option V :=
   fun i => PF.X ((i.rev.1 : ℝ≥0) * δ) ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 lemma measurable_reflectedGridPath (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ) :
     Measurable (reflectedGridPath PF δ n) := by
   apply measurable_pi_iff.mpr
   intro i
   exact PF.measurable_X ((i.1 : ℝ≥0) * δ)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 lemma measurable_reflectedReverseGridPath (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ) :
     Measurable (reflectedReverseGridPath PF δ n) := by
   apply measurable_pi_iff.mpr
@@ -169,7 +171,7 @@ theorem reflectedSpeedLaw_map_reflectedGridPath_reverse
       simp only [v, i.2, dite_true]
       cases hqi : q i with
       | none => exact (hnone i hqi).elim
-      | some x => simp [hqi]
+      | some x => simp
     have hpre_forward :
         reflectedGridPath PF δ n ⁻¹' {q} = reflectedGridEvent PF δ n v := by
       ext ω
