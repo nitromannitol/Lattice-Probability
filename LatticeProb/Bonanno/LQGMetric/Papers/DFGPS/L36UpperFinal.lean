@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperFinal at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperFinal at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperOne
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Main
@@ -38,7 +38,7 @@ open LQGDimension.Blueprint.Draft (osc)
 
 /-- **The per-`δ` bound**: `P[failure] ≤ P[osc failure] + K δ^m`. -/
 theorem prob_bad_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-    {h : Ω → DistC} (hh : IsNormalizedWPGFF h P) {H : ℝ → ℂ → Ω → ℝ}
+    {h : Ω → DistC} (_hh : IsNormalizedWPGFF h P) {H : ℝ → ℂ → Ω → ℝ}
     (hH : IsGFFCircleAverage H P)
     {ξ s ζ₁ θ a u m lam pL CL ρL pR CR ρR δ : ℝ} (hξ : 0 < ξ) (hs : 0 ≤ s) (hζ₁ : 0 < ζ₁)
     (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) (ha : 2 * a = θ * ζ₁) (ha0 : 0 < a)

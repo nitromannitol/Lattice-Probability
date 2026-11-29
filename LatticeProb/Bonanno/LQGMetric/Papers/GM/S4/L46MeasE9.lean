@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L46MeasE9 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L46MeasE9 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE7
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasD5
 import LatticeProb.Bonanno.LQGMetric.Meas.LocalEventRandom
@@ -98,7 +98,7 @@ theorem gmE_meets_iff (d : ContMetric) (𝕫 : ℂ) (s : ℝ) (n : ℕ) (k : ℤ
 lemma gmE_measurable_meetsF {X : Type} [MeasurableSpace X] {f : X → ContMetric} {s : X → ℝ}
     (hf : Measurable f) (hs : Measurable s) (𝕫 : ℂ) (n : ℕ) (k : ℤ × ℤ) :
     Measurable fun q => gmMeetsF (f q) 𝕫 (s q) n k :=
-  ((Measurable.exists fun m => Measurable.forall fun i => measurable_const.imp
+  ((Measurable.exists fun _m => Measurable.forall fun i => measurable_const.imp
     (measurableSet_setOfPred.1 (measurableSet_le hs ((measurable_apply (𝕫, qd i)).comp hf)))).and
     (gmE_measurable_outF_comp hf hs measurable_const 𝕫)).not
 

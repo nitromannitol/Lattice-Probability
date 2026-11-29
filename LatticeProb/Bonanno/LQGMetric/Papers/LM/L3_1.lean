@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1 at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1 at commit 31e7483; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1Core
 
 /-!
@@ -42,10 +42,12 @@ def recentre {Ω : Type} (h : Ω → DistC) (r : ℝ) : Ω → DistC :=
   fun ω => addConst (h ω) (-circleAvg (h ω) r 0)
 
 /-- `𝓕_r = σ((h − h_r(0))|_{ℂ∖B_r(0)})` (LM eq. (3.4), `N = 0`). -/
+@[instance_reducible]
 def lmF {Ω : Type} (h : Ω → DistC) (r : ℝ) : MeasurableSpace Ω :=
   fieldSigmaClosed (recentre h r) (Metric.ball (0 : ℂ) r)ᶜ
 
 /-- `σ((h − h_r(0))|_{A_{s₁r, s₂r}(0)})` (LM eq. (3.1), `N = 0`). -/
+@[instance_reducible]
 def annSigma {Ω : Type} (h : Ω → DistC) (s₁ s₂ r : ℝ) : MeasurableSpace Ω :=
   fieldSigma (recentre h r) (annulus 0 (s₁ * r) (s₂ * r))
 

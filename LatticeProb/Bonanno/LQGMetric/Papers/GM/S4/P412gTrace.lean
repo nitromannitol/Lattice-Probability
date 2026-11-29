@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412gTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412gTrace at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2FiltA
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFDefs
 
@@ -36,6 +36,7 @@ namespace LQGMetric.GM
 variable {Ω : Type}
 
 /-- the trace σ-algebra `{E | E ∩ C ∈ m}` of `m` on an event `C ∈ m` -/
+@[instance_reducible]
 def p412gTraceSig (m : MeasurableSpace Ω) (C : Set Ω) (hC : MeasurableSet[m] C) :
     MeasurableSpace Ω where
   MeasurableSet' s := MeasurableSet[m] (s ∩ C)

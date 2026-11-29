@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5WallSim5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5WallSim5 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5WallSim4
 
 /-!
@@ -129,8 +129,8 @@ lemma wsimPull_isXiAdmissible {a b : ℂ} (ha : a ≠ 0) (ha1 : ‖a‖ ≤ 1) {
     IsXiAdmissible ξ (wsimPull ‖a‖ a b A wsimP₁) (wsimPull ‖a‖ a b B wsimP₂) ∧
       ∀ r ∈ Ioo (0 : ℝ) 1, wsimPull ‖a‖ a b A wsimP₁ r ⊆ kXi wsimB₀.closedBox ξ ∧
         wsimPull ‖a‖ a b B wsimP₂ r ⊆ kXi wsimB₀.closedBox ξ :=
-  ⟨isXiAdmissible_iff.2 fun r hr => (wsimPull_admAtIn ha ha1 hξ hξ1 hAB hKin hr).1,
-    fun r hr => (wsimPull_admAtIn ha ha1 hξ hξ1 hAB hKin hr).2⟩
+  ⟨isXiAdmissible_iff.2 fun _r hr => (wsimPull_admAtIn ha ha1 hξ hξ1 hAB hKin hr).1,
+    fun _r hr => (wsimPull_admAtIn ha ha1 hξ hξ1 hAB hKin hr).2⟩
 
 /-! ### Logarithms of the scales -/
 

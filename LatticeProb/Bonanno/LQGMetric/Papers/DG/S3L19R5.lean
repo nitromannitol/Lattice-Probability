@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19R5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3L19R5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19R4
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19Sc
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11R2
@@ -137,7 +137,7 @@ lemma l319_TD {n : ℕ} {z : ℤ × ℤ} (hz : l319Site n z) {s : ℝ} (hs : 0 <
   rw [mem_closedBall, dist_eq_norm] at hw
   have hr := abs_le.1 (abs_re_sub_le.trans hw)
   have hi := abs_le.1 (abs_im_sub_le.trans hw)
-  simp only [l319U, l319r] at hr hi
+  simp only [l319r] at hr hi
   have e1 := mul_le_mul_of_nonneg_left hr.1 hs.le
   have e2 := mul_le_mul_of_nonneg_left hr.2 hs.le
   have e3 := mul_le_mul_of_nonneg_left hi.1 hs.le
@@ -265,7 +265,7 @@ lemma l319_hDK : closedBall l319U l319r ⊆ interior l311K0 := by
   rw [mem_closedBall, dist_eq_norm] at hw
   have hr := abs_le.1 (abs_re_sub_le.trans hw)
   have hi := abs_le.1 (abs_im_sub_le.trans hw)
-  simp only [l319U, l319r] at hr hi
+  simp only [l319r] at hr hi
   simp only [Complex.mem_reProdIm, mem_Ioo]
   norm_num
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
@@ -276,7 +276,7 @@ lemma l319_hR : closedBall l319U (1 / 10) ⊆ l311K0 := by
   rw [mem_closedBall, dist_eq_norm] at hw
   have hr := abs_le.1 (abs_re_sub_le.trans hw)
   have hi := abs_le.1 (abs_im_sub_le.trans hw)
-  simp only [l319U] at hr hi
+  simp only [] at hr hi
   simp only [Complex.mem_reProdIm, mem_Icc]
   norm_num
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith

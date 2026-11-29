@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6Reg at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6Reg at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate6FkU
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate6L47S
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4RegWG
@@ -44,15 +44,15 @@ theorem gm_T42_reg {a β θ ν ζ χ χ' ℓ ξ : ℝ} {lam : Fin 5 → ℝ} (ha
     (hlam5 : 0 ≤ lam 4) (hξ : 0 ≤ ξ) (hθ : 0 < θ) (hθβ : θ < β) (hζ : 0 < ζ)
     (hβν : 4 * ν + ζ < β) (M : ℝ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Ioo (0 : ℝ) ε₀,
-    ∀ (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2_7) (hC14 : CONFThm1_4)
-      {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
-      (hD : IsWeakLQGMetric γ D c') {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+    ∀ (_h38 : DFGPSLem3_8) (_hC24 : CONFLem2_4) (_hC27 : CONFLem2_7) (_hC14 : CONFThm1_4)
+      {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} (_hγ : 0 < γ) (_hγ2 : γ < 2)
+      (_hD : IsWeakLQGMetric γ D c') {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       [IsProbabilityMeasure P] [P.IsComplete] {h : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
-      (hh : IsWholePlaneGFF h P)
+      (_hh : IsWholePlaneGFF h P)
       (R : RegPar), R.ν = ν → R.χ = χ → R.χ' = χ' → R.lam = lam → R.ℓ = ℓ →
-      R.ξ = ξ → R.U ⊆ R.V → ∀ {𝕫 𝕨 : ℂ} (h𝕫𝕨 : 𝕫 ≠ 𝕨)
+      R.ξ = ξ → R.U ⊆ R.V → ∀ {𝕫 𝕨 : ℂ} (_h𝕫𝕨 : 𝕫 ≠ 𝕨)
       (sel : ℂ → ℂ → DistC → C(unitInterval, ℂ))
-      (hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
+      (_hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
       {𝕣 M₈ δ δ₁ : ℝ}, 0 < 𝕣 → 0 < R.c 𝕣 → 𝕫 ∈ rScale 𝕣 R.U →
       4 * (R.ℓ * 𝕣) ≤ ‖𝕫 - 𝕨‖ → 3 * R.ℓ ≤ (4 * R.lam 3 * ε) ^ (-M₈) → 0 < δ →
       0 < R.lam 0 → R.lam 0 ≤ 2 → 1 < R.lam 3 → 0 ≤ R.lam 1 → R.lam 1 ≤ 1 → 0 ≤ R.lam 2 →

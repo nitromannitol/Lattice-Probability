@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54I4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5L54I4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54I3
 
 /-!
@@ -284,7 +284,7 @@ theorem dzzLem54SegQ_of_cfg {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     rw [h, measure_univ] at this
     exact lt_irrefl _ this
   obtain ⟨ω, hω⟩ := (ne_univ_iff_exists_notMem _).1 hne
-  simp only [mem_union, not_or, Set.mem_ofPred_eq, not_lt, not_not] at hω
+  simp only [mem_union, not_or, Set.mem_ofPred_eq, not_lt] at hω
   obtain ⟨hω1, hω2⟩ := hω
   rw [mem_compl_iff, not_not] at hω2
   simp only [legConc, conc1Event, Set.mem_ofPred_eq] at hω2

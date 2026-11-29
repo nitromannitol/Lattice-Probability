@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412jEDet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412jEDet at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iCond
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L3_2Meas
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3GeoA
@@ -90,7 +90,7 @@ theorem p412j_isClosed_confSq (ε : ℝ) (z : ℂ) (k : ℤ × ℤ) : IsClosed (
 
 theorem p412j_isOpen_confU (r δ : ℝ) (z : ℂ) (T : Finset (ℤ × ℤ)) : IsOpen (confU r δ z T) :=
   (annulus z (3 * r) (4 * r)).isOpen.sdiff
-    (T.finite_toSet.isClosed_biUnion fun k _ => p412j_isClosed_confSq _ _ _)
+    (T.finite_toSet.isClosed_biUnion fun _k _ => p412j_isClosed_confSq _ _ _)
 
 theorem p412j_confU_subset (r δ : ℝ) (z : ℂ) (T : Finset (ℤ × ℤ)) :
     confU r δ z T ⊆ closedBall z (4 * r) := fun w hw => by
@@ -104,6 +104,7 @@ variable {γ : ℝ} {D : DistC → ContMetric} {c₀ : ℝ → ℝ} (hD : IsWeak
   (hBV : closedBall z (5 * r) ⊆ V)
 include hD hh hr hBV
 
+omit [MeasurableSpace Ω] hD [IsProbabilityMeasure P] hh in
 /-- `h_r(z)` is `σ(h|_V)`-measurable -/
 theorem p412j_meas_circleAvg :
     Measurable[fieldSigma h (toOpens V hV)] fun ω => circleAvg (h ω) r z := by
@@ -132,7 +133,7 @@ theorem p412j_cond1 (c : ℝ) :
   set W : Ω → (ℕ × ℕ → ℝ≥0∞) × ℝ := fun ω =>
     (fun q => Φ (restrictTo (toOpens V hV) (h ω)) (a q.1) (b q.2), circleAvg (h ω) r z)
   have hW : Measurable[fieldSigma h (toOpens V hV)] W := by
-    refine Measurable.prodMk ?_ (p412j_meas_circleAvg hD P h hh hr z V hV hBV)
+    refine Measurable.prodMk ?_ (p412j_meas_circleAvg h hr z V hV hBV)
     have hG : Measurable fun x : DistOn (toOpens V hV) => fun q : ℕ × ℕ => Φ x (a q.1) (b q.2) :=
       measurable_pi_iff.2 fun q => (measurable_pi_apply _).comp ((measurable_pi_apply _).comp hΦ)
     exact hG.comp (Measurable.of_comap_le le_rfl)
@@ -172,7 +173,7 @@ theorem p412j_cond2_sq (c δ : ℝ) (k : ℤ × ℤ) :
     set W : Ω → (ℕ × ℕ → ℝ≥0∞) × ℝ := fun ω =>
       (fun q => Φ (restrictTo A (h ω)) (a q.1) (a q.2), circleAvg (h ω) r z)
     have hW : Measurable[fieldSigma h (toOpens V hV)] W := by
-      refine Measurable.prodMk ?_ (p412j_meas_circleAvg hD P h hh hr z V hV hBV)
+      refine Measurable.prodMk ?_ (p412j_meas_circleAvg h hr z V hV hBV)
       have hG : Measurable fun x : DistOn A => fun q : ℕ × ℕ => Φ x (a q.1) (a q.2) :=
         measurable_pi_iff.2 fun q =>
           (measurable_pi_apply _).comp ((measurable_pi_apply _).comp hΦ)
@@ -230,7 +231,7 @@ theorem p412j_cond3 (hHL : P412jHarmLoc) (P : Measure Ω) [IsProbabilityMeasure 
         {_ω | True} := by
       ext ω
       simp only [not_nonempty_iff_eq_empty.1 hne, mem_empty_iff_false, IsEmpty.forall_iff,
-        forall_const, Set.mem_ofPred_eq, implies_true]
+        forall_const, Set.mem_ofPred_eq]
     rw [e]; exact p412j_aeEventIn_const True
   obtain ⟨q, hqS, hqD⟩ := DFGPS.L32M.exists_denseSeq hne
   have hq : ∀ n, q n ∈ U := fun n => (hqS n).1

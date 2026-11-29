@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4Meas at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4Meas at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Pair
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L420F
 import LatticeProb.Bonanno.LQGMetric.Field.GFFInvariance
@@ -64,6 +64,7 @@ end Gen
 variable {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} {Ω : Type} [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P] {h : Ω → DistC}
 
+omit [IsProbabilityMeasure P] in
 /-- the event `E_r(z)` of Thm 4.2 (2) is measurable on a complete space -/
 theorem gm_measurableSet_E_of_cond2 [P.IsComplete] (hh : IsWholePlaneGFF h P) {Es : Set DistC}
     {z : ℂ} {ρ a b : ℝ}

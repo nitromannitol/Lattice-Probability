@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P28U1Link at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.S6P28U1Link at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P28Up2
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DiamMean
 
@@ -32,7 +32,7 @@ variable {Ω : Type} [MeasurableSpace Ω]
 /-- **the finest link** (DDDF l. 1416, 1440–1446): with probability `≥ 1 − ε`,
 `sup_{[0,1]²} |φ_δ| ≤ M` with `e^{ξM} ≤ C_L λ_δ δ^{β−1}`, uniformly in `δ = 2^{-(N+r)}`. -/
 theorem link_small {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {ξ q : ℝ}
-    (hξ : 0 < ξ) (h554 : S6Eq5_54 ξ q W P) (h698 : S6Eq6_98 ξ W P) {β : ℝ} (hβ0 : 0 < β)
+    (_hξ : 0 < ξ) (h554 : S6Eq5_54 ξ q W P) (h698 : S6Eq6_98 ξ W P) {β : ℝ} (_hβ0 : 0 < β)
     (hβ : β < ξ * (q - 2)) :
     ∀ ε : ℝ, 0 < ε → ∃ CL : ℝ, 0 ≤ CL ∧ ∀ (N : ℕ) (r : ℝ), 0 ≤ r → r ≤ 1 →
       (2 : ℝ) ^ (-((N : ℝ) + r)) < 1 → ∃ M : ℝ,

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_17Core2E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DFGPS.L2_17Core2E at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_17Core2D
 import LatticeProb.Bonanno.LQGMetric.Meas.Internal
 import LatticeProb.Bonanno.LQGMetric.Field.StandardBorelMetric
@@ -59,7 +59,6 @@ theorem comap_le_aeClosure_of_fiber {X Y β : Type*} [MeasurableSpace X] [Standa
   refine ⟨R ⁻¹' u, ⟨u, hu, rfl⟩, ?_⟩
   have hLae : ∀ᵐ x ∂μ, x ∈ L := ae_iff.2 (by simpa [compl_def] using hμL)
   filter_upwards [hLae] with x hxL
-  change (x ∈ F ⁻¹' s) = (x ∈ R ⁻¹' u)
   refine propext ⟨fun h => hAu ⟨x, ⟨h, hxL⟩, rfl⟩, fun h => ?_⟩
   by_contra hn
   exact Set.disjoint_left.1 hdu ⟨x, ⟨hn, hxL⟩, rfl⟩ h

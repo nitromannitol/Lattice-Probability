@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.T12P2F at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DFGPS.T12P2F at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P2E
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 
@@ -110,7 +110,7 @@ theorem continuous_extQ {u : ℕ → ℝ} (hu : IsLUCQ u) : Continuous (extQ u) 
     rw [e] at h1 h2
     linarith
   have hu' := hj a b (hR a hap) (hR b hbp) hab
-  simp only [mem_ball, Real.dist_eq] at ha1 hb1 ⊢
+  simp only [Real.dist_eq] at ha1 hb1 ⊢
   rw [abs_lt] at ha1 hb1 ⊢
   rw [abs_le] at hu'
   constructor <;> linarith

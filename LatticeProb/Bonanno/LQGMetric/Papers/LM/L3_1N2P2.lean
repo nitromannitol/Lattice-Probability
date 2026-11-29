@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1N2P2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1N2P2 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1N2P1
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocNest
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1InScale
@@ -50,6 +50,7 @@ def n2Chain (ξ : ℝ) (h : Ω → DistC) (D : Ω → ContMetric) (r : ℝ) (W :
   fun ω u v => n2Fac ξ h r ω * (D ω).chainInf W u v
 
 /-- `σ(e^{−ξh_r(0)} D₁(·,·;W), e^{−ξh_r(0)} D₂(·,·;W))`, Borel version -/
+@[instance_reducible]
 def n2Sig (ξ : ℝ) (h : Ω → DistC) (D₁ D₂ : Ω → ContMetric) (r : ℝ) (W : Set ℂ) :
     MeasurableSpace Ω :=
   MeasurableSpace.comap (n2Chain ξ h D₁ r W) inferInstance ⊔

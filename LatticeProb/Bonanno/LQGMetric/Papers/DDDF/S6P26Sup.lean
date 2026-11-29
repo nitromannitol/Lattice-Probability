@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P26Sup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P26Sup at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Eq698Main
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Obig
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Mul
@@ -197,7 +197,7 @@ theorem s6_eq5_76_low_large (hW : IsWhiteNoise P W) (hξ : 0 < ξ)
       by_contra hn
       simp only [mem_union, not_or] at hn
       obtain ⟨⟨⟨h0, h1⟩, h2⟩, h3⟩ := hn
-      simp only [B0, B1, B2, B3, mem_ofPred_eq, not_not, not_lt, not_le] at h0 h1 h2 h3
+      simp only [B0, B1, B2, B3, mem_ofPred_eq, not_lt, not_le] at h0 h1 h2 h3
       have hω' : lenN ξ W P 1 1 (n + k) ω < m := hω
       have hexp : Real.exp (-(C₁ * (M * √(k : ℝ)))) ≤ Real.exp (-(C₁ * Obig k Y ω)) :=
         Real.exp_le_exp.2 (by nlinarith)

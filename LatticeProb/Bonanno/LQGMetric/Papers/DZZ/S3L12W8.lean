@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12W8 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12W8 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12W7
 
 /-!
@@ -54,7 +54,7 @@ lemma succ_small {N : ℕ} (hN : ∀ b, IsCell m δ b → b.n ≤ N) {C : DyBox}
   have hLlast : L.getLast hLne = w := by simp [L]
   have hsubL : ∀ c ∈ L, c ∈ w :: M₁' ++ C :: M₂ := by
     intro c hc; simp only [L, List.mem_reverse] at hc; simp only [List.mem_append,
-      List.mem_cons, List.mem_singleton] at hc ⊢; tauto
+      List.mem_cons] at hc ⊢; tauto
   have hcellsL : ∀ c ∈ L, IsCell m δ c := fun c hc => hcells c (hinf.subset (by
     simp only [L, List.mem_reverse] at hc; exact hc))
   have hav : ∀ c ∈ L, c ∉ E := fun c hc => hM c (hsubL c hc)
@@ -83,7 +83,7 @@ lemma pred_small {N : ℕ} (hN : ∀ b, IsCell m δ b → b.n ≤ N) {C : DyBox}
   have hLlast : L.getLast hLne = w := by simp [L]
   have hcellsL : ∀ c ∈ L, IsCell m δ c := fun c hc => hcells c (hinf.subset hc)
   have hav : ∀ c ∈ L, c ∉ E := fun c hc => hM c (by
-    simp only [L, List.mem_append, List.mem_cons, List.mem_singleton] at hc ⊢
+    simp only [L, List.mem_append, List.mem_cons] at hc ⊢
     simp only [List.concat_eq_append, List.mem_append, List.mem_singleton]; tauto)
   obtain ⟨h1, h2⟩ := chain_end_small hN hC hCN hE henc hLne hLch hcellsL hLhead hav
   rw [hLlast] at h1 h2

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.LocCI at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
+   source module LQGMetric.Papers.LM.LocCI at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, unused binder names are prefixed with an underscore, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_19CI
 import LatticeProb.Bonanno.LQGMetric.Meas.Internal
 
@@ -84,6 +84,7 @@ section Chain
 variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
 
 /-- the Borel version `σ(chainInf D W)` of `σ(D(·,·;W))` -/
+@[instance_reducible]
 def chainSigma (D : Ω → ContMetric) (W : Set ℂ) : MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω (u v : ℂ) => (D ω).chainInf W u v) inferInstance
 

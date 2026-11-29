@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S6L61D at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61C
 
 /-!
@@ -207,7 +207,6 @@ theorem dzzL61SegBound_of_glue {P : Measure Ω} [IsProbabilityMeasure P] {μ : �
   have hδ0 : 0 < δ := hδ1.1
   have hLp := hLlog δ hδ1
   push Not at hbad
-  beta_reduce at h1 h2 h3 hbad
   have h4' := ae_iff.mp h4
   set E1 := (conc1Event μ P δ ι'' (L δ) G)ᶜ
   set E2 := (conc1Event μ P δ ι'' {v δ} (frontier (sqBox (v δ) κb)))ᶜ

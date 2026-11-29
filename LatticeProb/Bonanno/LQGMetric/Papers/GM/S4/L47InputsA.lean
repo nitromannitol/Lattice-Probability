@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.L47InputsA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.L47InputsA at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasD6
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L45Det3
@@ -50,7 +50,7 @@ end Generic
 /-- `σ(h|_U) ≤ σ(h|_C)` for `U ⊆ C`, `U` open -/
 theorem gm_fieldSigma_le_fieldSigmaClosed {Ω : Type} [MeasurableSpace Ω] (h : Ω → DistC)
     {U : Opens ℂ} {C : Set ℂ} (hUC : (U : Set ℂ) ⊆ C) : fieldSigma h U ≤ fieldSigmaClosed h C :=
-  le_iInf₂ fun δ hδ => fieldSigma_mono h (fun x hx => self_subset_thickening hδ C (hUC hx))
+  le_iInf₂ fun _δ hδ => fieldSigma_mono h (fun _x hx => self_subset_thickening hδ C (hUC hx))
 
 /-- a point of a level-`n` dyadic square is within `2 · 2^{-n}` of every other point of it -/
 theorem gm_dist_le_of_mem_dyadicSq {n : ℕ} {k : ℤ × ℤ} {x y : ℂ} (hx : x ∈ dyadicSq n k)

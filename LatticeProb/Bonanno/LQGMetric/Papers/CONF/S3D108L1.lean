@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D108L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.CONF.S3D108L1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108K5
 import LatticeProb.Bonanno.LQGMetric.Field.CameronMartin
@@ -130,6 +130,7 @@ lemma measure_distC_ext {μ ν : Measure DistC}
   obtain ⟨B, hB, rfl⟩ := hA
   rw [← Measure.map_apply hev hB, ← Measure.map_apply hev hB, h]
 
+omit [IsProbabilityMeasure P] in
 /-- **Cameron–Martin, law form**: the law of `X + tF` is the law of `X` under the tilt
 `exp(Xσ − K(σ,σ)/2) · P`, `σ = t δ_{ρ_F}` -/
 theorem map_shift_eq_map_tilt (hU : Bornology.IsBounded (U : Set ℂ)) (hne : (U : Set ℂ).Nonempty)

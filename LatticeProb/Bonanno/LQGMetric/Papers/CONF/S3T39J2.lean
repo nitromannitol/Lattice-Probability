@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3T39J2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412fSel
 import Mathlib.Data.Rat.Denumerable
 
@@ -32,6 +32,7 @@ open MeasureTheory Set Metric Filter Topology
 namespace LQGMetric.CONF
 
 /-- the hit (Effros) σ-algebra on `Set ℂ` -/
+@[instance_reducible]
 def effrosSigma : MeasurableSpace (Set ℂ) :=
   MeasurableSpace.generateFrom {E | ∃ U : Set ℂ, IsOpen U ∧ E = {Γ | (Γ ∩ U).Nonempty}}
 

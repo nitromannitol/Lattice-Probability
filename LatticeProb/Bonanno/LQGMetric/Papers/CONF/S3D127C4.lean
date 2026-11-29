@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127C4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D127C4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127C3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3L33M
 
@@ -39,7 +39,7 @@ lemma norm_radial_confU (z p : ℂ) (l : ℝ) :
       norm_mul, Complex.norm_real, Real.norm_eq_abs]
 
 /-- **The exterior corkscrew condition for `confU`.** -/
-theorem extCorkscrew_confU {r δ : ℝ} (hr : 0 < r) (hδ : 0 < δ) (z : ℂ) (T : Finset (ℤ × ℤ)) :
+theorem extCorkscrew_confU {r δ : ℝ} (hr : 0 < r) (_hδ : 0 < δ) (z : ℂ) (T : Finset (ℤ × ℤ)) :
     ExtCorkscrew (confU r δ z T) (min (δ * r) r) := by
   intro p hp ρ hρ hρL
   have hρδ : ρ ≤ δ * r := hρL.trans (min_le_left _ _)

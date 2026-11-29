@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8ProofF at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DFGPS.L2_8ProofF at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofMeas
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofTight
 import LatticeProb.Bonanno.LQGMetric.LFPP.WeylBounds
@@ -60,7 +60,7 @@ def supAbs (f : C(ℂ, ℝ)) : ℝ :=
 
 theorem measurable_supAbs {Ω : Type*} [MeasurableSpace Ω] {f : Ω → C(ℂ, ℝ)} (hf : Measurable f) :
     Measurable fun ω => supAbs (f ω) :=
-  ENNReal.measurable_toReal.comp (Measurable.iSup fun n =>
+  ENNReal.measurable_toReal.comp (Measurable.iSup fun _n =>
     (continuous_abs.measurable.comp ((continuous_eval_const _).measurable.comp hf)).ennreal_ofReal)
 
 theorem abs_le_supAbs {f : C(ℂ, ℝ)} {M : ℝ} (hM : ∀ z, |f z| ≤ M) (z : ℂ) :

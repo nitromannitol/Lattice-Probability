@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8GffFar at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8GffFar at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8ProofTight
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8Lim
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarJoint
@@ -60,7 +60,7 @@ lemma denseRange_farSeq {ε₁ R : ℝ} (h : (farSet ε₁ R).Nonempty) :
 def farSup (ε₁ R : ℝ) (g : DistC) : ℝ := ⨆ n : ℕ, |heatMollify (farSeq ε₁ R n).1 g (farSeq ε₁ R n).2|
 
 lemma measurable_farSup (ε₁ R : ℝ) : Measurable (farSup ε₁ R) :=
-  Measurable.iSup fun n => continuous_abs.measurable.comp (measurable_heatMollify_left _ _)
+  Measurable.iSup fun _n => continuous_abs.measurable.comp (measurable_heatMollify_left _ _)
 
 lemma isCompact_farSet (ε₁ R : ℝ) : IsCompact (farSet ε₁ R) :=
   isCompact_Icc.prod (isCompact_closedBall _ _)

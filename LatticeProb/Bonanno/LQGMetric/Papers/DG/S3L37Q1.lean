@@ -1,6 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L37Q1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DG.S3L37Q1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aemeasurable). -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.ZBCirc2
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L37P1
 
@@ -56,7 +57,7 @@ lemma ae_tendsto_zero_of_sq_le {Z : ℕ → Ω → ℝ} (hZ : ∀ n, MemLp (Z n)
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by positivity)
       ((summable_geometric_of_lt_one hq0 hq1).mul_left C)]
     exact ENNReal.ofReal_ne_top
-  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum hm) hsum] with ω hω
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum hm) hsum] with ω hω
   have h1 := ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
   have h2 : Tendsto (fun n => Z n ω ^ 2) atTop (𝓝 0) := by
     have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h1

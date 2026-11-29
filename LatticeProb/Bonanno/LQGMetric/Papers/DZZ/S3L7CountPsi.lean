@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7CountPsi at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L7CountPsi at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7Count
 
 /-!
@@ -161,7 +161,7 @@ theorem psiLe_of_bdry (B' : DyBox) (k' : ℕ) (h : ∀ bt ∈ boxCollBdry B' k',
   set f : DyBox → DyBox := fun c => if hc : c ∈ S then (hex c hc).choose else c
   have hf : ∀ c ∈ S, f c ∈ boxCollBdry B' k' ∧ (f c).anc c.n = c := by
     intro c hc
-    simp only [f, dite_eq_left_iff, hc, not_true_eq_false, IsEmpty.forall_iff, dite_eq_left hc]
+    simp only [f, dite_eq_left hc]
     obtain ⟨h1, h2, h3⟩ := (hex c hc).choose_spec
     exact ⟨⟨h1, h3⟩, h2⟩
   have hmaps : MapsTo f S (boxCollBdry B' k') := fun c hc => (hf c hc).1

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X13 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12X13 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X12
 
 /-!
@@ -55,7 +55,7 @@ lemma home_not_parent {C : DyBox} {k h : ℕ} (hC : IsCell m δ C) (hC1 : 1 ≤ 
   exact not_isCell_of_sub hC hlt ((closedBox_sub_anc C (C.n - 1)).trans hs) hP.1
 
 /-- A side list is a long-way crossing of its sites. -/
-lemma cross_of_list {n N : ℤ} (hn : 0 ≤ n) {e : PercDir} {X : List (ℤ × ℤ)} {S : Set (ℤ × ℤ)}
+lemma cross_of_list {n N : ℤ} (_hn : 0 ≤ n) {e : PercDir} {X : List (ℤ × ℤ)} {S : Set (ℤ × ℤ)}
     (hX0 : X ≠ []) (hX : X.IsChain PercAdj4) (hXR : ∀ z ∈ X, z ∈ annRect n N e)
     (hXS : ∀ z ∈ X, z ∈ S)
     (hXh : ∀ a ∈ X.head?, annLong e a = -N) (hXl : ∀ b ∈ X.getLast?, annLong e b = N) :

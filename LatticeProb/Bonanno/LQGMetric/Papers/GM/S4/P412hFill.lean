@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412hFill at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412hFill at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hBor3
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hL414
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L46MeasE2
@@ -82,9 +82,9 @@ theorem p412h_filledBall_reg (d : ContMetric) (𝕫 : ℂ) (s : ℝ) :
 
 /-- filled balls form a regular random closed set over `(d, s, x)` -/
 theorem p412h_rc_filled (𝕫 : ℂ) : P412hRC (fun p : ContMetric × ℝ × ℂ => filledBall p.1 𝕫 p.2.1) :=
-  ⟨fun w => (gmE_measurableSet_filledBall 𝕫).preimage
+  ⟨fun _w => (gmE_measurableSet_filledBall 𝕫).preimage
       (measurable_fst.prodMk ((measurable_fst.comp measurable_snd).prodMk measurable_const)),
-    fun p => gm_filledBall_isClosed _ _ _, fun p => p412h_filledBall_reg _ _ _⟩
+    fun _p => gm_filledBall_isClosed _ _ _, fun _p => p412h_filledBall_reg _ _ _⟩
 
 /-- countable intersections of analytic sets -/
 theorem gmAn_iInter {α : Type} [MeasurableSpace α] {L : Set α} {A : ℕ → Set α}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Event2Fin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Event2Fin at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.SepMeas56
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.ShortcutDist
 
@@ -43,7 +43,7 @@ lemma sqTubes_finite_m2m2 (s : ℝ) {A : Set (ℤ × ℤ)} (hA : A.Finite) : (sq
   hA.powerset.image _
 
 /-- two points of one grid square of side `s` are at distance at most `√2 s` -/
-lemma norm_sub_le_of_gridSquare_m2m2 {s : ℝ} (hs : 0 ≤ s) {m : ℤ × ℤ} {v x : ℂ}
+lemma norm_sub_le_of_gridSquare_m2m2 {s : ℝ} (_hs : 0 ≤ s) {m : ℤ × ℤ} {v x : ℂ}
     (hv : v ∈ gridSquare s m) (hx : x ∈ gridSquare s m) : ‖v - x‖ ≤ √2 * s := by
   obtain ⟨a1, a2, a3, a4⟩ := hv
   obtain ⟨b1, b2, b3, b4⟩ := hx

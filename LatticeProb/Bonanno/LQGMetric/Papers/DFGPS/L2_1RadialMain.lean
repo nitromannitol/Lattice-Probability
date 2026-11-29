@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1RadialMain at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1RadialMain at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1RadialMeas
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarPt
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarJoint
@@ -71,7 +71,7 @@ import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsets
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.FractionalMoments
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
@@ -420,7 +420,7 @@ theorem lem2_1RadialPairing.{u} : Lem2_1RadialPairing.{u} := by
     refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hEΔ)
     rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_right, ENNReal.tsum_geometric]
     exact ENNReal.mul_ne_top hK (ENNReal.mul_ne_top hinv hinv)
-  filter_upwards [ae_lt_top' (AEMeasurable.ennreal_tsum hΔm) hsum] with ω hω
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum hΔm) hsum] with ω hω
   have hΔ0 : Tendsto (fun n => Δ n ω) atTop (𝓝 0) :=
     ENNReal.tendsto_atTop_zero_of_tsum_ne_top hω.ne
   have hΔf : ∀ n, Δ n ω < ⊤ := fun n => (ENNReal.le_tsum n).trans_lt hω

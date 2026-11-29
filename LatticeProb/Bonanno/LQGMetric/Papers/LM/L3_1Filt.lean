@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1Filt at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.LM.L3_1Filt at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepShift
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -36,6 +36,7 @@ open Blueprint
 variable {Ω : Type} {m0 : MeasurableSpace Ω}
 
 /-- The `P`-augmentation of `m` inside `m0`: `m0`-measurable sets a.e. equal to an `m`-set. -/
+@[instance_reducible]
 def augSigma (P : @Measure Ω m0) (m : MeasurableSpace Ω) : MeasurableSpace Ω where
   MeasurableSet' s := MeasurableSet[m0] s ∧ ∃ t, MeasurableSet[m] t ∧ s =ᵐ[P] t
   measurableSet_empty := ⟨@MeasurableSet.empty _ m0, ∅, @MeasurableSet.empty _ m, EventuallyEq.rfl⟩

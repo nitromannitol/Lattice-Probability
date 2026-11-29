@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinCross at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinCross at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8FinQ
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8GffSq
 import LatticeProb.Bonanno.LQGMetric.LFPP.Measurable
@@ -39,13 +39,13 @@ lemma isCompact_lrPairs : IsCompact lrPairs := by
   refine IsClosed.isCompact ?_
   have h1 : IsClosed leftSide := by
     have e : leftSide = (Complex.re ⁻¹' {0}) ∩ (Complex.im ⁻¹' Icc 0 1) := by
-      ext z; simp [leftSide, and_assoc]
+      ext z; simp [leftSide]
     rw [e]
     exact (isClosed_singleton.preimage Complex.continuous_re).inter
       (isClosed_Icc.preimage Complex.continuous_im)
   have h2 : IsClosed rightSide := by
     have e : rightSide = (Complex.re ⁻¹' {1}) ∩ (Complex.im ⁻¹' Icc 0 1) := by
-      ext z; simp [rightSide, and_assoc]
+      ext z; simp [rightSide]
     rw [e]
     exact (isClosed_singleton.preimage Complex.continuous_re).inter
       (isClosed_Icc.preimage Complex.continuous_im)

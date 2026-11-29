@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D127E2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D127E2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D127E1
 
 /-!
@@ -140,7 +140,7 @@ theorem tendsto_killedGreenForm_zero (hU : IsOpen U) (hR : 0 ≤ R) (hUR : U ⊆
         exact mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg (by
           by_cases h : q.1 ∈ U <;> simp [hind, h]) (by simp [hind, h2])) hG)
     · rw [hdU n _ h1]
-      simp only [abs_zero, mul_zero, zero_mul]
+      simp only [abs_zero, zero_mul]
       exact mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg (by simp [hind, h1]) (by
           by_cases h : q.2 ∈ U <;> simp [hind, h])) hG)
   · rw [Measure.volume_eq_prod]

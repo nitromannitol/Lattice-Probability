@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D112L1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112A
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryAffine
 
@@ -177,7 +177,7 @@ theorem closure_innerPart_subset {U : Set ℂ} (hU : IsOpen U) {ε : ℝ} (hε :
 /-! ## `W_C ⊆ U_{δr/4}` -/
 
 /-- a point within `ε` of the centre of a full square lies in `𝔸_{3r,4r}(z)` -/
-lemma mem_annulus_of_near_full {ε r : ℝ} (hε : 0 < ε) {z : ℂ} {j : ℤ × ℤ}
+lemma mem_annulus_of_near_full {ε r : ℝ} (_hε : 0 < ε) {z : ℂ} {j : ℤ × ℤ}
     (hj : j ∈ confFull ε z r) {p : ℂ} (hp : dist p (confCtr ε z j) < ε) :
     p ∈ (annulus z (3 * r) (4 * r) : Set ℂ) := by
   obtain ⟨u, ⟨q1, q2, q3, q4⟩, hu⟩ := hj

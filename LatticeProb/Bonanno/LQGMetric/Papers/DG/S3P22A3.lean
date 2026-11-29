@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P22A3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P22A3 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P22A2
 
 /-!
@@ -24,7 +24,7 @@ namespace DG
 
 /-- **the exponent bookkeeping of DG:1768–1770** -/
 lemma p322a_exp {ε β γ d ζ ζ₁ ζ₃ δ Mx : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hβ : 0 < β)
-    (hγ : 0 < γ) (hd : 0 < d) (hdz : 0 < d - ζ₁) (hζ : 0 < ζ) (hδ0 : 0 ≤ δ) (hδ : δ ≤ ε ^ β)
+    (hγ : 0 < γ) (hd : 0 < d) (_hdz : 0 < d - ζ₁) (_hζ : 0 < ζ) (_hδ0 : 0 ≤ δ) (hδ : δ ≤ ε ^ β)
     (hMx : Mx ≤ (2 + ζ₃) * β * Real.log ε⁻¹) (h1 : 1 / (d - ζ₁) - 1 / d ≤ ζ / 4)
     (h3 : γ * ζ₃ * β / d ≤ ζ / 2) (h14 : 14 * ε ^ (ζ / 2) ≤ 1) :
     3 * Real.sqrt 2 * δ * (2 * ε ^ (-(1 / (d - ζ₁))) /

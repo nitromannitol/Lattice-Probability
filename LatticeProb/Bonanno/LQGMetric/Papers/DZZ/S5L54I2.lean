@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54I2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L54I2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L54I1
 
 /-!
@@ -114,7 +114,7 @@ theorem seg_side {u : ℂ} {ℓ : ℝ} (hℓ : 0 < ℓ) {L : Set ℂ} (h : IsBdr
         have hside : {y} ×ℂ Icc s t ⊆ sqSide u (1 / 20) 1 := by
           intro z hz
           obtain ⟨hz3, ⟨hz1, hz2⟩⟩ := Complex.mem_reProdIm.1 hz
-          simp only [sqSide, Matrix.cons_val_one, Matrix.head_cons]
+          simp only [sqSide, Matrix.cons_val_one]
           refine Complex.mem_reProdIm.2 ⟨?_, ⟨by linarith, by linarith⟩⟩
           rw [mem_singleton_iff] at hz3 ⊢; linarith
         refine ⟨1, legWall_eq_legSq (by norm_num) hside ps pt hne, hside, 1 / 2 + u.im - t,

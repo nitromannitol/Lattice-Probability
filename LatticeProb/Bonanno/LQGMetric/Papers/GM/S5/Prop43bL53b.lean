@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Prop43bL53b at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Prop43bL53b at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Prop43bL53
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Tubes57Meas
 
@@ -114,9 +114,9 @@ lemma frkDistIn_stop_iff (d d' : ContMetric) {cs Cs c₂ b₀ r : ℝ} (hr : 0 <
     have h0' : (0 : ℝ) < s := by simpa using Subtype.coe_lt_coe.2 h0
     have hst' : (s : ℝ) < t := Subtype.coe_lt_coe.2 hst
     have hsv : ((Set.projIcc 0 1 zero_le_one ((s : ℝ) * T) : unitInterval) : ℝ) = s * T := by
-      rw [Set.projIcc_of_mem _ ⟨mul_nonneg s.2.1 hT0, mul_le_one₀ s.2.2 hT0 hTlt.le⟩]
+      rw [Set.projIcc_of_mem _ ⟨mul_nonneg s.2.1 hT0, (mul_le_of_le_one_left hT0 s.2.2).trans hTlt.le⟩]
     have htv : ((Set.projIcc 0 1 zero_le_one ((t : ℝ) * T) : unitInterval) : ℝ) = t * T := by
-      rw [Set.projIcc_of_mem _ ⟨mul_nonneg t.2.1 hT0, mul_le_one₀ t.2.2 hT0 hTlt.le⟩]
+      rw [Set.projIcc_of_mem _ ⟨mul_nonneg t.2.1 hT0, (mul_le_of_le_one_left hT0 t.2.2).trans hTlt.le⟩]
     refine ⟨Set.projIcc 0 1 zero_le_one ((s : ℝ) * T), Set.projIcc 0 1 zero_le_one ((t : ℝ) * T),
       ?_, ?_, ?_, hs', ht', rest⟩
     · refine Subtype.coe_lt_coe.1 ?_

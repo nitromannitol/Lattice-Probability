@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P9An at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DG.S3P9An at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P9Ev
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Base
@@ -102,9 +102,9 @@ lemma p39_logb_le {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
 
 /-- the final arithmetic (DG (eqn-dist-to-X)–(eqn-dyadic-diam)) -/
 lemma p39_alg {K J k2 B E u v A : ℝ} (hJ : J ≤ K) (hJ0 : 0 ≤ J) (hK0 : 0 ≤ K)
-    (hk2 : k2 ≤ 2 * u) (hk20 : 0 ≤ k2) (hu : 1 ≤ u) (hE : 1 ≤ E) (hB : B = (K + 2) ^ 3 + E)
-    (hKv : K + 2 ≤ A * v) (hA : 120 * A ^ 4 ≤ v ^ 4) (hv : v ^ 8 = u) (hv0 : 0 ≤ v)
-    (hA0 : 0 ≤ A) :
+    (hk2 : k2 ≤ 2 * u) (_hk20 : 0 ≤ k2) (hu : 1 ≤ u) (hE : 1 ≤ E) (hB : B = (K + 2) ^ 3 + E)
+    (hKv : K + 2 ≤ A * v) (hA : 120 * A ^ 4 ≤ v ^ 4) (hv : v ^ 8 = u) (_hv0 : 0 ≤ v)
+    (_hA0 : 0 ≤ A) :
     2 + 2 * (B + J * (3 * B)) + (4 * k2 + 4) * (4 * B) ≤ u ^ 2 * E := by
   have hB1 : 1 ≤ B := by rw [hB]; nlinarith [pow_nonneg (by linarith : (0 : ℝ) ≤ K + 2) 3]
   have a1 : J * (3 * B) ≤ K * (3 * B) := mul_le_mul_of_nonneg_right hJ (by linarith)

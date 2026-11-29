@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6P29WN3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6P29WN3 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6P29WN2
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare2
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryExt
@@ -53,8 +53,7 @@ theorem inner_zbKerL2 (hL : 0 < L) (ρ σ : BddOn (sqOpen a L)) :
       ∫ q, zbKerFun a L ρ.1 q * zbKerFun a L σ.1 q := by
     refine integral_congr_ae ?_
     filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with q h1 h2
-    simp only [zbKerL2, h1, h2, real_inner_eq_re_inner, RCLike.inner_apply, conj_trivial,
-      RCLike.re_to_real]
+    simp only [zbKerL2, h1, h2, RCLike.inner_apply, conj_trivial]
     ring
   rw [h1, Measure.volume_eq_prod, integral_prod _ (by
     rw [← Measure.volume_eq_prod]; exact hf.integrable_mul hg)]

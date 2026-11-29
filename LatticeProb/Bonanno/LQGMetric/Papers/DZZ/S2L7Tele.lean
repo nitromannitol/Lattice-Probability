@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L7Tele at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S2L7Tele at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L7
 
 /-!
@@ -30,9 +30,9 @@ lemma indicator_Ioi_split {a' a s : ℝ} (h : a' ≤ a) (hs : s ≠ a) (f : ℝ 
     (Ioi a').indicator f s = (Ioi a).indicator f s + (Ioo a' a).indicator f s := by
   rcases lt_or_gt_of_ne hs with h2 | h2
   · by_cases h3 : a' < s
-    · simp [indicator_apply, h3, h2, not_lt.2 h2.le]
-    · simp [indicator_apply, h3, not_lt.2 h2.le]
-  · simp [indicator_apply, h2, h.trans_lt h2, not_lt.2 h2.le]
+    · simp [h3, h2, not_lt.2 h2.le]
+    · simp [h3, not_lt.2 h2.le]
+  · simp [h2, h.trans_lt h2, not_lt.2 h2.le]
 
 /-- `{p | p.1 = b²}` is null (as `WhiteNoise.PsiParams.ae_ne_sq`). -/
 lemma ae_fst_ne_sq (b : ℝ) : ∀ᵐ p : ℝ × ℂ ∂volume, p.1 ≠ b ^ 2 := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperAux at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperAux at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperGood
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperProb
@@ -47,7 +47,7 @@ lemma wlen_le {k k' : ℤ × ℤ} {D : ℝ} (h1 : |((k'.1 - k.1 : ℤ) : ℝ)| �
   · rw [Nat.cast_natAbs, Int.cast_abs]; exact h1
   · rw [Nat.cast_natAbs, Int.cast_abs]; exact h2
 
-lemma abs_round_sub_le {δ x : ℝ} (hδ : 0 < δ) (k : ℤ) :
+lemma abs_round_sub_le {δ x : ℝ} (_hδ : 0 < δ) (k : ℤ) :
     |((round (x / δ) - k : ℤ) : ℝ)| ≤ |x / δ - k| + 1/2 := by
   have := abs_sub_round (x / δ)
   push_cast

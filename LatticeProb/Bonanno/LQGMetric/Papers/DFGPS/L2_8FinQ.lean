@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_8FinQ at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DFGPS.L2_8FinQ at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_8LimPos
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
@@ -34,6 +34,7 @@ namespace LQGMetric.DFGPS
 variable {X : Type*} [MetricSpace X] [CompactSpace X]
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
+omit [CompactSpace X] [IsProbabilityMeasure P] in
 /-- **Upper quantile from tightness.** -/
 theorem upper_quantile_of_tight (A : ℝ → Ω → C(X × X, ℝ))
     (hAm : ∀ δ ∈ Ioo (0 : ℝ) 1, AEMeasurable (A δ) P)

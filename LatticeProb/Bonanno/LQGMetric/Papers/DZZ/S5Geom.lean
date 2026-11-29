@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5Geom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5Geom at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, and `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Exp
 
 /-!
@@ -76,7 +76,7 @@ lemma isConnected_frontier_sqBox (c : ℂ) {l : ℝ} (hl : 0 < l) :
       simp only [Complex.mem_reProdIm, (corner _ _).1, (corner _ _).2, mem_Icc,
         mem_singleton_iff] <;> constructor <;> (try constructor) <;> linarith
 
-lemma sqBox_subset_closedBall (c : ℂ) {l : ℝ} (hl : 0 ≤ l) : sqBox c l ⊆ Metric.closedBall c l := by
+lemma sqBox_subset_closedBall (c : ℂ) {l : ℝ} (_hl : 0 ≤ l) : sqBox c l ⊆ Metric.closedBall c l := by
   intro z ⟨h1, h2⟩
   rw [Metric.mem_closedBall, dist_eq_norm]
   refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
@@ -107,7 +107,7 @@ lemma side_le_diam_frontier_sqBox (c : ℂ) {l : ℝ} (hl : 0 < l) :
   have hd : dist a b = l := by
     rw [dist_eq_norm]
     have : a - b = ((-l : ℝ) : ℂ) := by
-      apply Complex.ext <;> simp [a, b] <;> ring
+      apply Complex.ext <;> simp [a, b]; ring
     rw [this, Complex.norm_real, Real.norm_eq_abs, abs_neg, abs_of_pos hl]
   calc l = dist a b := hd.symm
     _ ≤ _ := Metric.dist_le_diam_of_mem hb ha hb'

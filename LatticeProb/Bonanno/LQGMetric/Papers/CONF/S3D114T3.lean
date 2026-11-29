@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D114T3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114T2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114W
 
@@ -41,6 +41,7 @@ section Null
 variable {Ω : Type} [mΩ : MeasurableSpace Ω]
 
 /-- the σ-algebra of `P`-null-measurable sets -/
+@[instance_reducible]
 def conf36NullMS (P : Measure Ω) : MeasurableSpace Ω where
   MeasurableSet' s := NullMeasurableSet s P
   measurableSet_empty := nullMeasurableSet_empty
@@ -100,6 +101,7 @@ theorem conf36_FatJ_null (hδ : 0 < p.δ) (hδ8 : p.δ < 1 / 8) (hD : IsWeakLQGM
     (conf36_null_of_aeEventIn hfs (conf36_fatG_ball hD hh p hδ hδ8 c hr' 𝔷 T'))
 
 set_option maxHeartbeats 1000000 in
+omit [IsProbabilityMeasure P] in
 /-- `G̃ⁿ` on a piece `{e = 𝔢, zf = 𝔷}` through the events at the radii `2^k𝔢` -/
 theorem conf36_Gt_piece_eq {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) :
     {ω | e ω = 𝔢 ∧ zf ω = 𝔷} ∩ conf36Gt (fatG p) (xiGamma γ) c D P h p e zf Bf n =

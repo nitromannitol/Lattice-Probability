@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent5Mom at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent5Mom at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent5Ind
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCMass
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.FiniteArea
@@ -81,7 +81,7 @@ lemma cutRamp_nonneg (U : Set ℂ) (n : ℕ) (z : ℂ) : 0 ≤ cutRamp U n z :=
   mul_nonneg (FinArea.ramp_nonneg U n z) (sqCut_nonneg n z)
 
 lemma cutRamp_le_one (U : Set ℂ) (n : ℕ) (z : ℂ) : cutRamp U n z ≤ 1 :=
-  mul_le_one₀ (FinArea.ramp_le_one U n z) (sqCut_nonneg n z) (sqCut_le_one n z)
+  (mul_le_of_le_one_left (sqCut_nonneg n z) (FinArea.ramp_le_one U n z)).trans (sqCut_le_one n z)
 
 lemma cutRamp_mono (U : Set ℂ) (z : ℂ) : Monotone fun n => cutRamp U n z := fun _ _ h =>
   mul_le_mul (FinArea.ramp_mono U z h) (sqCut_mono z h) (sqCut_nonneg _ z)

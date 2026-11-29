@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S2
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
@@ -105,6 +105,7 @@ section Loc
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {h : Ω → DistC}
 
+omit [IsProbabilityMeasure P] in
 /-- **change of normalization**: an a.s. event of `σ((h − h_{r'}(𝔷))|_{B_{5r'}(𝔷)})` is an a.s.
 event of `σ((h − h_𝔯(𝔷))|_{ℂ∖𝔘})`, `𝔘 = confU 𝔯 δ 𝔷 𝔗`, when `5r' ≤ 3𝔯` -/
 theorem conf36_aeEventIn_recSigma (hh : IsWholePlaneGFF h P) {𝔯 δ r' : ℝ} {𝔷 : ℂ}
@@ -186,7 +187,7 @@ theorem conf36_confEU_ball (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlaneGFF h
 /-- the internal-diameter event of a set `Q` in an open set `A ≤ W` is a.s. an event of
 `σ((h − h_r(z))|_W)` (as `cond2_sq_norm`, S3EMeas, for a general `Q` and `A`) -/
 theorem conf36_internalDiam_aeEventIn (hD : IsWeakLQGMetric γ D c) (hh : IsWholePlaneGFF h P)
-    (cc : ℝ → ℝ) {r : ℝ} (hr : 0 < r) (z : ℂ) (c' : ℝ) (Q : Set ℂ) (A W : Opens ℂ)
+    (cc : ℝ → ℝ) {r : ℝ} (_hr : 0 < r) (z : ℂ) (c' : ℝ) (Q : Set ℂ) (A W : Opens ℂ)
     (hAW : Q.Nonempty → Q ⊆ (A : Set ℂ) → A ≤ W) :
     AEEventIn P (fieldSigma (fun ω => addConst (h ω) (-circleAvg (h ω) r z)) W) {ω |
       internalDiam (D (h ω)) Q A ≤ ENNReal.ofReal (c' * scaleFac (xiGamma γ) cc (h ω) r z)} := by
@@ -208,7 +209,7 @@ theorem conf36_internalDiam_aeEventIn (hD : IsWeakLQGMetric γ D c) (hh : IsWhol
     have hSm : MeasurableSet S :=
       measurableSet_le (Measurable.iSup fun q => measurable_pi_apply q) measurable_const
     refine ⟨V ⁻¹' S, hV hSm, ?_⟩
-    filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh hr z] with ω h1 hl hsc
+    filter_upwards [hΦae, hD.length P g hgp, ae_dist_norm hD P h hh z] with ω h1 hl hsc
     have he := Real.exp_pos (xiGamma γ * circleAvg (h ω) r z)
     have e : internalDiam (D (h ω)) Q A =
         ENNReal.ofReal (Real.exp (xiGamma γ * circleAvg (h ω) r z)) *

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36UpperProb at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Papers.DFGPS.L36UpperProb at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperMoment
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36UpperDet
@@ -83,7 +83,7 @@ theorem prob_walk_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {H : ℝ 
 
 /-- scale-sum tail bound: `Σ_{k<n} r_k^{s} e^{ξ h_{r_k}(c)}`, `r_k = 2^{−k−1}` -/
 theorem prob_scale_sum_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {H : ℝ → ℂ → Ω → ℝ}
-    (hH : IsGFFCircleAverage H P) (n : ℕ) {c : ℂ} (hc : ‖c‖ ≤ 3) {ξ s : ℝ} (hs : 0 ≤ s)
+    (hH : IsGFFCircleAverage H P) (n : ℕ) {c : ℂ} (hc : ‖c‖ ≤ 3) {ξ s : ℝ} (_hs : 0 ≤ s)
     {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) (hu : 0 < θ * s - (θ * ξ) ^ 2 / 2) {T : ℝ} (hT : 0 < T) :
     P {ω | T < ∑ k ∈ Finset.range n, rk k ^ s * Real.exp (ξ * H (rk k) c ω)} ≤
       ENNReal.ofReal (T ^ (-θ) * Real.exp (Real.log 4 * (θ * ξ) ^ 2) /

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom56CGlob at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom56CGlob at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom56CSide
 
 /-!
@@ -52,7 +52,7 @@ lemma corridor_union_isPreconnected {s r : ℝ} (hs : 0 < s) (hr : 0 < r) {z c :
   (inter_convex_isPreconnected hR hne hRV).union' ⟨c, ⟨hPV hcP, hcR⟩, hPV hcP,
     subset_iUnion_sqF hs hr hPB hcP⟩
     (inter_squares_isPreconnected hs hP hPV (subset_iUnion_sqF hs hr hPB)
-      (fun m hm => (mem_sqF hs hr hPB).1 hm) hQV)
+      (fun _m hm => (mem_sqF hs hr hPB).1 hm) hQV)
 
 /-- **the corridor tube is preconnected** (GM l. 2976–2977); see the module docstring -/
 theorem tube_isPreconnected {s r : ℝ} (hs : 0 < s) (hr : 0 < r) {z cu cv u v : ℂ}

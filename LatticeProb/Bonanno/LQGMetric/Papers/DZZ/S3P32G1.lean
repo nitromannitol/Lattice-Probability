@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32G1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3P32G1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32F5
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7FinRow
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X2
@@ -189,7 +189,7 @@ lemma mem_frontier_largeBox_re (C : DyBox) {σ y : ℝ} (hσ : |σ| = 1)
   have hw : w ∈ Metric.ball v ε := by
     rw [Metric.mem_ball, Complex.dist_eq]
     have : w - v = ((σ * (ε / 2) : ℝ) : ℂ) := by
-      apply Complex.ext <;> simp [w, v] <;> ring
+      apply Complex.ext <;> simp [w, v]; ring
     rw [this, Complex.norm_real, Real.norm_eq_abs, abs_mul, hσ, one_mul,
       abs_of_pos (by positivity)]
     linarith

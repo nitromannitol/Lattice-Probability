@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5ChiA2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5ChiA2 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5ChiA1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53B11A
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61G1
@@ -62,7 +62,7 @@ lemma chiRefV_mem : chiRefV ∈ dzzVbar := by
   simp only [dzzVbar, sqBox, mem_ofPred_eq, chiRefV]; norm_num
 
 lemma chiRef_sub : chiRefV - chiRefU = ((1 / 20 : ℝ) : ℂ) := by
-  apply Complex.ext <;> simp [chiRefU, chiRefV] <;> norm_num
+  apply Complex.ext <;> simp [chiRefU, chiRefV]; norm_num
 
 lemma chiRef_norm : ‖chiRefV - chiRefU‖ = 1 / 20 := by
   rw [chiRef_sub, Complex.norm_real, Real.norm_eq_abs]; norm_num

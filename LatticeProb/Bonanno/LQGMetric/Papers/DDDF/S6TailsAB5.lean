@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6TailsAB5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6TailsAB5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6TailsAB4
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6Mul
 
@@ -74,7 +74,6 @@ theorem s6_eq6_102_AB (hW : IsWhiteNoise P W) (hξ : 0 < ξ)
     lt_max_of_lt_left (by linarith), fun s hs δ hδ0 hδ1 => absorb_log (P := P)
     (E := fun s => {ω | Real.exp s * lambdaDelta ξ W P δ ≤
       lenObs ξ (phiVer W P δ 1) (rectAB a b) ω}) hc (fun s hsS => ?_) s hs⟩
-  beta_reduce
   have hs4 : 4 < s := lt_of_le_of_lt (le_max_left _ _) hsS
   have hsD : 4 * D < s := lt_of_le_of_lt (le_max_right _ _) hsS
   have hls : 0 < Real.log s := Real.log_pos (by linarith)
@@ -177,7 +176,6 @@ theorem s6_eq6_103_AB (hW : IsWhiteNoise P W) (hξ : 0 < ξ)
     lt_max_of_lt_left (by linarith), fun s hs δ hδ0 hδ1 => absorb_sq (P := P)
     (E := fun s => {ω | lenObs ξ (phiVer W P δ 1) (rectAB a b) ω ≤
       Real.exp (-s) * lambdaDelta ξ W P δ}) hc (fun s hsS => ?_) s hs⟩
-  beta_reduce
   have hs4 : 4 < s := lt_of_le_of_lt (le_max_left _ _) hsS
   have hsD : 4 * D < s := lt_of_le_of_lt (le_max_right _ _) hsS
   obtain ⟨n, r, hr0, hr1, rfl⟩ := exists_split hδ0 hδ1

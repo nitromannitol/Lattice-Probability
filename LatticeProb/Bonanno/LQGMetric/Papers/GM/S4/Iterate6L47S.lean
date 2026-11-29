@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6L47S at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6L47S at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate5Core
 
 /-!
@@ -171,13 +171,13 @@ the candidate radius replaced by any `sl > 0` -/
 theorem gm_T42_fixedS {b β θ ν ζ : ℝ} (hb : 0 < b) (hθ : 0 < θ) (hθβ : θ < β)
     (hζ : 0 < ζ) (hβν : 4 * ν + ζ < β) (M : ℝ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Ioo (0 : ℝ) ε₀,
-    ∀ (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2_7) (hC14 : CONFThm1_4)
-      {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
-      (hD : IsWeakLQGMetric γ D c') {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
-      [IsProbabilityMeasure P] [P.IsComplete] {h : Ω → DistC} (hh : IsWholePlaneGFF h P)
-      (R : RegPar), R.ν = ν → ∀ {𝕫 𝕨 : ℂ} (h𝕫𝕨 : 𝕫 ≠ 𝕨)
+    ∀ (_h38 : DFGPSLem3_8) (_hC24 : CONFLem2_4) (_hC27 : CONFLem2_7) (_hC14 : CONFThm1_4)
+      {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} (_hγ : 0 < γ) (_hγ2 : γ < 2)
+      (_hD : IsWeakLQGMetric γ D c') {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
+      [IsProbabilityMeasure P] [P.IsComplete] {h : Ω → DistC} (_hh : IsWholePlaneGFF h P)
+      (R : RegPar), R.ν = ν → ∀ {𝕫 𝕨 : ℂ} (_h𝕫𝕨 : 𝕫 ≠ 𝕨)
       (sel : ℂ → ℂ → DistC → C(unitInterval, ℂ))
-      (hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
+      (_hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
       {𝕣 M₈ δ δ₁ L sl : ℝ} {K : ℕ}, 0 < sl → 0 < R.ℓ * 𝕣 → 0 < 𝕣 → 0 < δ →
       0 < R.lam 0 → R.lam 0 ≤ 2 → 1 < R.lam 3 → 0 ≤ R.lam 1 → R.lam 1 ≤ 1 → 0 ≤ R.lam 2 →
       R.lam 2 ≤ 1 → 0 ≤ R.lam 4 →

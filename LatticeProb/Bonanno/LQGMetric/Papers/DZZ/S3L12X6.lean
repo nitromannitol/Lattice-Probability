@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L12X6 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X5
 
 /-!
@@ -59,7 +59,7 @@ lemma q1d {j h : ℕ} {x : ℤ} (hh : 1 ≤ h) (hx1 : -(2 * (h : ℤ) - 2) ≤ x
       simp only [hf, decide_true, ite_true, show ¬ (0 = 1) from by omega, ite_false]
       rw [Nat.cast_sub ha]; push_cast
       constructor <;> nlinarith
-    · simp only [hf, decide_false, Bool.false_eq_true, ite_false]
+    · simp only [hf, decide_false]
       push_cast
       constructor <;> nlinarith
   · simp only [farB, qIdx, e1, e2, ite_true]

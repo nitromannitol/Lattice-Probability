@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.L2_1B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.L2_1B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused tactics and simp arguments are removed, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1A
 
 /-!
@@ -57,6 +57,7 @@ lemma conf21_ae_inter {m : MeasurableSpace Ω} {E₁ E₂ : Set Ω} (h₁ : @AEE
   exact ⟨F₁ ∩ F₂, MeasurableSet.inter (m := m) hF₁ hF₂, he₁.inter he₂⟩
 
 /-- the events `G` with `E ∩ G` a.s. in `m` (for `E` a.s. in `m`) form a σ-algebra -/
+@[instance_reducible]
 def conf21Tr (P : Measure[m0] Ω) (m : MeasurableSpace Ω) (E : Set Ω) (hE : @AEEventIn Ω m0 P m E) :
     MeasurableSpace Ω where
   MeasurableSet' G := @AEEventIn Ω m0 P m (E ∩ G)
@@ -247,7 +248,7 @@ theorem conf21_isLocalSetDet_gen {γ : ℝ} {D : DistC → ContMetric} {c : ℝ 
     ext ω
     have hp : (0 : ℝ) < 2 ^ n := by positivity
     simp only [mem_ofPred_eq, mem_inter_iff, mem_compl_iff, not_lt, Int.floor_eq_iff,
-      lt_div_iff₀ hp, div_le_iff₀ hp]
+      lt_div_iff₀ hp]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
   set τn : ℕ → Ω → ℝ := fun n ω => ((⌊(2 : ℝ) ^ n * τ ω⌋ : ℝ) + 1) / 2 ^ n with hτn
   have hEn : ∀ n : ℕ, AEEventIn P (fieldSigma h (toOpens U hU))

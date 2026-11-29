@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D114U2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3D114U2 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114T3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U1
 
@@ -56,9 +56,11 @@ variable {γ : ℝ} {D : DistC → ContMetric} {c : ℝ → ℝ} {p : CONFParams
   [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {h : Ω → DistC}
   {Bf B' : Ω → Set ℂ} {e : Ω → ℝ} {zf : Ω → ℂ}
 
+omit [IsProbabilityMeasure P] in
 theorem conf36_aeSig_of_local {Y : Set Ω} (hY : MeasurableSet[localSigma0 h B'] Y) :
     MeasurableSet[t39hAESig P (localSigma0 h B')] Y := ⟨Y, hY, EventuallyEq.rfl⟩
 
+omit [IsProbabilityMeasure P] in
 theorem conf36_Hb_meas (hB'c : ∀ ω, IsClosed (B' ω)) (𝔷 : ℂ) (ρ : ℝ) :
     MeasurableSet[t39hAESig P (localSigma0 h B')] {ω | ball 𝔷 ρ ⊆ B' ω} :=
   conf36_aeSig_of_local (confD110_setSigma_le_localSigma0 h B' _
@@ -110,6 +112,7 @@ theorem conf36_FatJ_Hb (hδ : 0 < p.δ) (hδ8 : p.δ < 1 / 8) (hD : IsWeakLQGMet
       (A := ⟨ball 𝔷 (5 * ((2 : ℝ) ^ j * 𝔢)), isOpen_ball⟩) le_rfl (conf36_sphere_sub_ball hr')
       (conf36_fatG_ball hD hh p hδ hδ8 c hr' 𝔷 T')))
 
+omit mΩ in
 theorem conf36_Hb_anti {𝔢 : ℝ} (h𝔢0 : 0 < 𝔢) {𝔷 : ℂ} {j k : ℤ} (hjk : j ≤ k) :
     {ω | ball 𝔷 (5 * ((2 : ℝ) ^ k * 𝔢)) ⊆ B' ω} ⊆ {ω | ball 𝔷 (5 * ((2 : ℝ) ^ j * 𝔢)) ⊆ B' ω} :=
   fun ω hω => (ball_subset_ball (by
@@ -197,6 +200,7 @@ theorem conf36_GRhs_meas (hδ : 0 < p.δ) (hδ8 : p.δ < 1 / 8) (hD : IsWeakLQGM
   exact htop.union (MeasurableSet.iUnion hk)
 
 set_option maxHeartbeats 1000000 in
+omit [IsProbabilityMeasure P] in
 /-- `conf36GRhs ⊆ {ε𝕣 = 𝔢, z = 𝔷} ∩ G̃ⁿ` -/
 theorem conf36_GRhs_sub {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) :
     conf36GRhs (xiGamma γ) c D P h p e zf Bf B' 𝔢 𝔷 n ⊆
@@ -208,6 +212,7 @@ theorem conf36_GRhs_sub {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) :
     exact Or.inr (mem_iUnion.2 ⟨k, ⟨⟨⟨h0, h2⟩, h3⟩, h4⟩, h5⟩)
 
 set_option maxHeartbeats 1000000 in
+omit [IsProbabilityMeasure P] in
 /-- on the event of the geometric input, `{ε𝕣 = 𝔢, z = 𝔷} ∩ G̃ⁿ ⊆ conf36GRhs` -/
 theorem conf36_sub_GRhs {𝔢 : ℝ} {𝔷 : ℂ} (n : ℕ) {ω : Ω}
     (hω : ω ∈ {ω | e ω = 𝔢 ∧ zf ω = 𝔷} ∩ conf36Gt (fatG p) (xiGamma γ) c D P h p e zf Bf n)
