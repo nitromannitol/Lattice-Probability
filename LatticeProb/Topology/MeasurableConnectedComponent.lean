@@ -1,5 +1,5 @@
 import LatticeProb.Topology.ConnectedBasisChain
-import LatticeProb.OpenAI.Probability.CriticalZ3.Basic
+import LatticeProb.Percolation.CriticalZ3.Basic
 
 /-! # Measurable membership in random open components -/
 

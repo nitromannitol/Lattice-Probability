@@ -24,7 +24,7 @@ a continuum test function.
 
 Moved from Parking-Sharpness (`Parking/Support/RiemannLattice.lean`).
 -/
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 import Mathlib
 
 open MeasureTheory Filter Topology

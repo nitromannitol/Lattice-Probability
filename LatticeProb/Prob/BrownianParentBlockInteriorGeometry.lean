@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianParentBlockInitialGeometry
-import LatticeProb.Euclidean.ParentBlockDiameter
+import LatticeProb.Lattice.Euclidean.ParentBlockDiameter
 
 /-! # Parent-block excursion geometry from an interior point -/
 

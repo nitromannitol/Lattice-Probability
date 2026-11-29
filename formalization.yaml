@@ -248,13 +248,13 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.potentialKernelAsymptotics_holds"
-      file: "LatticeProb/External/PotentialKernelAsymptoticsProved.lean"
+      file: "LatticeProb/Walk/PotentialKernelAsymptoticsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyMeesterRedigLeastAction_holds"
-      file: "LatticeProb/External/FeyMeesterRedigLeastActionProved.lean"
+      file: "LatticeProb/Sandpile/FeyMeesterRedigLeastActionProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -266,7 +266,7 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.carneVaropoulos_holds"
-      file: "LatticeProb/External/CarneVaropoulosProved.lean"
+      file: "LatticeProb/Graph/CarneVaropoulosProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -278,13 +278,13 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.greenNorms_holds"
-      file: "LatticeProb/External/GreenNormsProved.lean"
+      file: "LatticeProb/Walk/GreenNormsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.ballGreenBounds_holds"
-      file: "LatticeProb/External/BallGreenBoundsProved.lean"
+      file: "LatticeProb/Walk/BallGreenBoundsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -400,7 +400,7 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Tsirelson-Ibragimov-Sudakov tail bound in the l2-Lipschitz form follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussianLogSobolev_holds"
-      file: "LatticeProb/External/GaussianLogSobolevProved.lean"
+      file: "LatticeProb/Prob/GaussianLogSobolevProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -424,19 +424,19 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
-      file: "LatticeProb/External/FeyDenBoerRedigCubicalClusterProved.lean"
+      file: "LatticeProb/Sandpile/FeyDenBoerRedigCubicalClusterProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.feyLevinePeresRadius_holds"
-      file: "LatticeProb/External/FeyLevinePeresRadiusProved.lean"
+      file: "LatticeProb/Sandpile/FeyLevinePeresRadiusProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.levinePeresShellBound_holds"
-      file: "LatticeProb/External/LevinePeresShellProved.lean"
+      file: "LatticeProb/Sandpile/LevinePeresShellProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -765,7 +765,7 @@ alignment:
       note: "Comparator challenge LatticeProbAudit/BinomialLocalCLT/."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorems 4.3.1 (d >= 3) and 4.4.4 (d = 2): the Green function and potential kernel asymptotics"
       lean: "LatticeProb.External.potentialKernelAsymptotics_holds"
-      module: "LatticeProb.External.PotentialKernelAsymptoticsProved"
+      module: "LatticeProb.Walk.PotentialKernelAsymptoticsProved"
       status: "proved"
       note: "From LatticeProb.exists_abs_srwGreenInf_sub_le, LatticeProb.tendsto_potentialKernel and LatticeProb.exists_abs_potentialKernel_sub_log_le."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorem 2.1.3, Eq. (2.8): the local central limit theorem on Z^d with error n^(-(d+2)/2)"
@@ -780,7 +780,7 @@ alignment:
       note: "E_x E_y I(X, Y)^2 <= C (1 + |x - y|)^(4 - d), through the local times and the Green function convolution bounds of LatticeProb.Walk.GreenPointwise."
     - source: "Fey, Meester and Redig, Stabilizability and percolation in the infinite volume sandpile model, Ann. Probab. 37 (2009), Theorem 2.8: the least action principle for legal topplings"
       lean: "LatticeProb.External.feyMeesterRedigLeastAction_holds"
-      module: "LatticeProb.External.FeyMeesterRedigLeastActionProved"
+      module: "LatticeProb.Sandpile.FeyMeesterRedigLeastActionProved"
       status: "proved"
       note: "From LatticeProb.Sandpile.le_of_isLegalToppling_of_eventually_eq, for legal toppling procedures in discrete time."
     - source: "Carne (1985), Varopoulos (1985); Lyons-Peres, Probability on Trees and Networks, Theorem 13.4: the Carne-Varopoulos bound"
@@ -810,7 +810,7 @@ alignment:
       note: "Proves LatticeProb.GaussianHerbstBound n for every n; the Gaussian concentration inequality LatticeProb.gaussian_lipschitz_concentration_unconditional uses no cited input."
     - source: "The Gaussian logarithmic Sobolev inequality (Gross 1975; Bakry-Emery 1985)"
       lean: "LatticeProb.gaussianLogSobolev_holds"
-      module: "LatticeProb.External.GaussianLogSobolevProved"
+      module: "LatticeProb.Prob.GaussianLogSobolevProved"
       status: "proved"
       note: "Proves LatticeProb.GaussianLogSobolev n for every n."
     - source: "Unicoherence for polygonal sets (Newman, Elements of the Topology of Plane Sets of Points, Chapter VI)"
@@ -825,17 +825,17 @@ alignment:
       note: "Proves LatticeProb.PolygonalJaniszewski."
     - source: "Fey and den Boer and Redig, Theorem 4.1, lower-radius part (arXiv:math/0702450v2): the cubical toppling cluster"
       lean: "LatticeProb.External.feyDenBoerRedigCubicalCluster_holds"
-      module: "LatticeProb.External.FeyDenBoerRedigCubicalClusterProved"
+      module: "LatticeProb.Sandpile.FeyDenBoerRedigCubicalClusterProved"
       status: "proved"
       note: "Proves LatticeProb.External.FeyDenBoerRedigCubicalCluster."
     - source: "Fey, Levine and Peres, Theorem 1.1 (arXiv:0901.3805v2): the radius bound"
       lean: "LatticeProb.External.feyLevinePeresRadius_holds"
-      module: "LatticeProb.External.FeyLevinePeresRadiusProved"
+      module: "LatticeProb.Sandpile.FeyLevinePeresRadiusProved"
       status: "proved"
       note: "Proves LatticeProb.External.FeyLevinePeresRadius."
     - source: "Levine and Peres, Theorem 4.1 (arXiv:0704.0688): the shell bound for background height d - 1"
       lean: "LatticeProb.External.levinePeresShellBound_holds"
-      module: "LatticeProb.External.LevinePeresShellProved"
+      module: "LatticeProb.Sandpile.LevinePeresShellProved"
       status: "proved"
       note: "Proves LatticeProb.External.LevinePeresShellBound."
     - source: "Gilbarg-Trudinger, Theorem 3.7: the supremum estimate for the constant coefficient Dirichlet problem"

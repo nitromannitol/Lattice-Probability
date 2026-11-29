@@ -19,7 +19,7 @@ vanishes elsewhere changes neither side and is bounded.
 import LatticeProb.Graph.Zd
 import LatticeProb.Graph.WalkLemmas
 import LatticeProb.Walk.Markov
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 
 open MeasureTheory
 

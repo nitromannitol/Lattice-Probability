@@ -1,5 +1,5 @@
 import LatticeProb.Analysis.Sobolev.DualNet
-import LatticeProb.External.RellichKondrachovNegSobolev
+import LatticeProb.Analysis.Sobolev.RellichKondrachovNegSobolev
 
 open MeasureTheory
 open scoped ENNReal FourierTransform

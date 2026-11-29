@@ -7,7 +7,7 @@ split at that site.  This file records the identity in the shape the sandpile
 formalization consumes.
 -/
 import LatticeProb.Prob.UpdateSite
-import LatticeProb.IID
+import LatticeProb.Prob.IID
 
 noncomputable section
 

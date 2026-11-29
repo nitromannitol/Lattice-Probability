@@ -8,7 +8,7 @@ range of that coordinate along the walk has coordinate-sum distance at most `d (
 from `z 0`.  The statements use plain sums of absolute coordinate differences.
 -/
 import Mathlib
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb
 

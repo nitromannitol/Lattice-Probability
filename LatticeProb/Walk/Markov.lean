@@ -25,7 +25,7 @@ values, and on the event that it takes the value `k` the shift is the shift by
 `k` and the conditioning data is settled by the first `k` positions, so summing
 the fixed-time statement over `k` gives the strong Markov property.
 -/
-import LatticeProb.IID
+import LatticeProb.Prob.IID
 import LatticeProb.Walk.Infinite
 import LatticeProb.Prob.ZeroOne
 

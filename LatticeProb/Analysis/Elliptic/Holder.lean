@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.Lattice
+import LatticeProb.Lattice.Euclidean.Lattice
 
 /-!
 # Euclidean Hölder norms

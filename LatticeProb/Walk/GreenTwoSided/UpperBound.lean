@@ -1,4 +1,4 @@
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 import LatticeProb.Graph.Zd
 import LatticeProb.Graph.ExitDecomp
 import LatticeProb.Network.Killed

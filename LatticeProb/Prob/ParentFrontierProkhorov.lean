@@ -1,6 +1,6 @@
 import LatticeProb.Prob.LevyProkhorovIsometricEmbedding
 import LatticeProb.Prob.ScaledProkhorovNormalization
-import LatticeProb.Euclidean.ParentBlock
+import LatticeProb.Lattice.Euclidean.ParentBlock
 
 /-!
 # Prokhorov distance on a parent-square frontier

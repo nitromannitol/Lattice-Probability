@@ -5,7 +5,7 @@ fixed site to both endpoints of a pair of sites preserves adjacency in
 definition of `LatticeProb.lattice` and `LatticeProb.unit` in `LatticeProb.Site`.
 -/
 import Mathlib
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb
 

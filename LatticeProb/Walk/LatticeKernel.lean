@@ -16,7 +16,7 @@ Moved from Parking-Sharpness (`Parking.IsLatticeKernel` and its companions of
 `Parking/Support/Kernel.lean`; `Parking.greenMax`, tied to the specific simple-random-walk
 Green function, is not moved).
 -/
-import LatticeProb.ParticleHole
+import LatticeProb.Parking.ParticleHole
 import LatticeProb.Walk.Shells
 
 noncomputable section

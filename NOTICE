@@ -39,22 +39,22 @@ https://github.com/nitromannitol/Parking-Sharpness,
 Copyright 2026 Ahmed Bou-Rabee, under the Apache License, Version 2.0
 (see LICENSE):
 
-  LatticeProb/WhiteNoise.lean
-  LatticeProb/ContinuumHeatKernel.lean
-  LatticeProb/ContinuumNoiseField.lean
-  LatticeProb/ContinuumStoppingBounds.lean
-  LatticeProb/ContinuumStoppingValue.lean
-  LatticeProb/ContinuumQuarterBrownian.lean
-  LatticeProb/DoobMaximal.lean
-  LatticeProb/KolmogorovChentsov.lean
-  LatticeProb/WeightedJensen.lean
-  LatticeProb/Lyapunov.lean
-  LatticeProb/MomentNorm.lean
-  LatticeProb/WeakLimit.lean
-  LatticeProb/ExtendedMapping.lean
-  LatticeProb/BoxClamp.lean
-  LatticeProb/HeatKernelHolder.lean
-  LatticeProb/ZHolder.lean
+  LatticeProb/Prob/WhiteNoise.lean
+  LatticeProb/Prob/ContinuumHeatKernel.lean
+  LatticeProb/Prob/ContinuumNoiseField.lean
+  LatticeProb/Prob/ContinuumStoppingBounds.lean
+  LatticeProb/Prob/ContinuumStoppingValue.lean
+  LatticeProb/Prob/ContinuumQuarterBrownian.lean
+  LatticeProb/Prob/DoobMaximal.lean
+  LatticeProb/Analysis/KolmogorovChentsov.lean
+  LatticeProb/Analysis/WeightedJensen.lean
+  LatticeProb/Prob/Lyapunov.lean
+  LatticeProb/Prob/MomentNorm.lean
+  LatticeProb/Prob/WeakLimit.lean
+  LatticeProb/Prob/ExtendedMapping.lean
+  LatticeProb/Analysis/BoxClamp.lean
+  LatticeProb/Analysis/HeatKernelHolder.lean
+  LatticeProb/Prob/ZHolder.lean
 
 The first fourteen files come from commit
 c368b8884476f5588b64e6be14c80be25327b6ac; HeatKernelHolder and ZHolder come
@@ -174,12 +174,12 @@ License, Version 2.0. The license is retained in licenses/OpenAI-math-Apache-2.0
 module OAI.<path> is copied as LatticeProb.OpenAI.<path>; declaration names are unchanged. Each
 copied file names its source file and the commit in its header and lists its changes.
 
-LatticeProb/Vendor/FormalMathPercolation.lean and the files under
-LatticeProb/Vendor/FormalMathPercolation/ are copied from
+LatticeProb/Percolation/FormalMath.lean and the files under
+LatticeProb/Percolation/FormalMath/ are copied from
 https://github.com/anthropics/formal-math, percolation subdirectory, commit 795efb86,
 Copyright 2026 Anthropic, PBC, under the Apache License, Version 2.0. That folder retains
 the source's LICENSE and NOTICE, and each file names its source file in its header.
-LatticeProb/Prob/Percolation/BondPercolation.lean is also adapted in part from that source.
+LatticeProb/Percolation/BondPercolation.lean is also adapted in part from that source.
 
 The following files outside LatticeProb/Lattice/Planar/ are also adapted from
 https://github.com/nitromannitol/rotor-23,
@@ -189,11 +189,11 @@ repository:
   LatticeProb/Graph/CyclicRank.lean
   LatticeProb/Graph/EulerianPath.lean
   LatticeProb/Graph/Konig.lean
-  LatticeProb/Prob/Percolation/BondPercolation.lean
-  LatticeProb/Prob/Percolation/FiniteProductPivotal.lean
+  LatticeProb/Percolation/BondPercolation.lean
+  LatticeProb/Percolation/FiniteProductPivotal.lean
   LatticeProb/Prob/TotalVariation.lean
 
-The files under LatticeProb/Prob/Scaling/ and LatticeProb/ParticleDrivenAgree/ (the latter from
+The files under LatticeProb/Prob/Scaling/ and LatticeProb/Parking/ParticleDrivenAgree/ (the latter from
 commit 66d817d), and the following files, are also adapted from
 https://github.com/nitromannitol/Parking-Sharpness,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
@@ -217,23 +217,23 @@ repository:
 
   LatticeProb/Graph/Boundary.lean
   LatticeProb/Lattice/NearestPoint.lean
-  LatticeProb/Order/ENatArrival.lean
-  LatticeProb/Prob/Percolation/LSS.lean
-  LatticeProb/Prob/Percolation/LSS/Countable.lean
-  LatticeProb/Prob/Percolation/LSS/Cylinder.lean
-  LatticeProb/Prob/Percolation/LSS/Domination.lean
-  LatticeProb/Prob/Percolation/LSS/DominationCouple.lean
-  LatticeProb/Prob/Percolation/LSS/DominationFinite.lean
-  LatticeProb/Prob/Percolation/LSS/General.lean
-  LatticeProb/Prob/Percolation/LSS/UpHull.lean
-  LatticeProb/Prob/Percolation/Peierls/Animals.lean
-  LatticeProb/Prob/Percolation/Peierls/Basic.lean
-  LatticeProb/Prob/Percolation/Peierls/Bound.lean
-  LatticeProb/Prob/Percolation/Peierls/Boundary.lean
-  LatticeProb/Prob/Percolation/Peierls/CenterBox.lean
-  LatticeProb/Prob/Percolation/Peierls/ClosedAnimals.lean
-  LatticeProb/Prob/Percolation/Peierls/KingWalk.lean
-  LatticeProb/Prob/Percolation/Peierls/StarCount.lean
+  LatticeProb/Combinatorics/Order/ENatArrival.lean
+  LatticeProb/Percolation/ProductDomination.lean
+  LatticeProb/Percolation/ProductDomination/Countable.lean
+  LatticeProb/Percolation/ProductDomination/Cylinder.lean
+  LatticeProb/Percolation/ProductDomination/Domination.lean
+  LatticeProb/Percolation/ProductDomination/DominationCouple.lean
+  LatticeProb/Percolation/ProductDomination/DominationFinite.lean
+  LatticeProb/Percolation/ProductDomination/General.lean
+  LatticeProb/Percolation/ProductDomination/UpHull.lean
+  LatticeProb/Percolation/Peierls/Animals.lean
+  LatticeProb/Percolation/Peierls/Basic.lean
+  LatticeProb/Percolation/Peierls/Bound.lean
+  LatticeProb/Percolation/Peierls/Boundary.lean
+  LatticeProb/Percolation/Peierls/CenterBox.lean
+  LatticeProb/Percolation/Peierls/ClosedAnimals.lean
+  LatticeProb/Percolation/Peierls/KingWalk.lean
+  LatticeProb/Percolation/Peierls/StarCount.lean
   LatticeProb/Sandpile/Recurrence.lean
   LatticeProb/Sandpile/Toppling.lean
   LatticeProb/Sandpile/Waves.lean
@@ -298,8 +298,8 @@ repository:
   LatticeProb/Prob/LaplaceTransform.lean
   LatticeProb/Prob/MultivariateBerryEsseen.lean
   LatticeProb/Prob/MultivariateBerryEsseenTarget.lean
-  LatticeProb/Prob/Percolation/Crossing.lean
-  LatticeProb/Prob/Percolation/RSW.lean
+  LatticeProb/Percolation/Crossing.lean
+  LatticeProb/Percolation/RSW.lean
   LatticeProb/Prob/TaylorComparison.lean
   LatticeProb/Prob/WeightedCLT.lean
 
@@ -321,7 +321,7 @@ The following files are adapted from https://github.com/nitromannitol/Dynamic-Di
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
 repository:
 
-  LatticeProb/Order/EventuallyConstant.lean
+  LatticeProb/Combinatorics/Order/EventuallyConstant.lean
   LatticeProb/Sandpile/Toppling.lean
 
 The following files are adapted from https://github.com/nitromannitol/Unique-Continuation-Planar,

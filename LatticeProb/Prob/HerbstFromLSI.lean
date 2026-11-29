@@ -19,7 +19,7 @@ the moment generating function `M`.  The integration of that inequality from
 The argument is the classical one of Herbst (1975), as presented in Ledoux,
 *The Concentration of Measure Phenomenon*, Section 5.1.
 -/
-import LatticeProb.External.GaussianLogSobolev
+import LatticeProb.Prob.GaussianLogSobolev
 import LatticeProb.Prob.GaussianConcentration
 import LatticeProb.Prob.ConvexProduct
 import LatticeProb.Prob.ExponentialMoments

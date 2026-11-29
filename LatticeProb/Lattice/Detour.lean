@@ -13,7 +13,7 @@ The detour is total in its index: the formula is given for every natural index, 
 first `2 R + 2` points are used by the statement.
 -/
 import Mathlib
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb
 

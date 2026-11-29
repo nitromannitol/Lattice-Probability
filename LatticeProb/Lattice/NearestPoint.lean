@@ -10,7 +10,7 @@ under a different name, as `LatticeProb.box d n`; this file uses the shared
 name).
 Later edits: deprecated lemma names are replaced.
 -/
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb
 

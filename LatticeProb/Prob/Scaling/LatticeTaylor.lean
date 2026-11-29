@@ -2,7 +2,7 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 open LatticeProb
 noncomputable section

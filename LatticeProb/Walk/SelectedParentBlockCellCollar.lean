@@ -1,6 +1,6 @@
 import LatticeProb.Walk.SelectedCellLocalBuffer
-import LatticeProb.Euclidean.SelectedParentBlockBuffer
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.SelectedParentBlockBuffer
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Cell-walk collars for selected parent blocks -/
 

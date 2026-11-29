@@ -12,7 +12,7 @@ turns the pointwise bound `Γ_m(y) ≤ C(1+|y|)^{2-2d}` into a constant when
 -/
 import Mathlib
 import LatticeProb.Walk.SRW
-import LatticeProb.ParticleHoleLemmas
+import LatticeProb.Parking.ParticleHoleLemmas
 
 noncomputable section
 

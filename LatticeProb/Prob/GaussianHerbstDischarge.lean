@@ -1,7 +1,7 @@
 import LatticeProb.Prob.GaussLipConcentration
 import LatticeProb.Prob.GaussEuclideanPushforward
 import LatticeProb.Prob.GaussianHerbst
-import LatticeProb.External.GaussianLogSobolev
+import LatticeProb.Prob.GaussianLogSobolev
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.Distributions.Gaussian.Multivariate

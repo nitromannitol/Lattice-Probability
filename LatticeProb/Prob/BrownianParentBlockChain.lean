@@ -1,4 +1,4 @@
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 import LatticeProb.Prob.BrownianChainInBall
 
 /-!

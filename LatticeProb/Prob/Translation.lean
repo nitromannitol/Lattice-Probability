@@ -9,7 +9,7 @@ does all three: it is injective, the one-site law does not depend on the site,
 and a finite set is contained in a box, which `n` translations leave once `n`
 exceeds twice the radius of the box.
 -/
-import LatticeProb.IID
+import LatticeProb.Prob.IID
 import LatticeProb.Prob.ZeroOne
 
 noncomputable section

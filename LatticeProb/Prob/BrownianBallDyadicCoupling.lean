@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianDyadicCellCoupling
-import LatticeProb.Euclidean.ParentBlockExitGeometry
+import LatticeProb.Lattice.Euclidean.ParentBlockExitGeometry
 
 /-! # Dyadic coupling for Brownian exits from balls -/
 

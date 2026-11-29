@@ -11,7 +11,7 @@ proof is `Measure.eq_infinitePi` against cylinders: the preimage of the cylinder
 `{η | ∀ i ∈ s, η i ∈ f ⁻¹' t i}`.
 -/
 import Mathlib
-import LatticeProb.IID
+import LatticeProb.Prob.IID
 
 noncomputable section
 

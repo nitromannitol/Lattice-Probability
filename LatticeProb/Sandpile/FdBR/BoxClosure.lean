@@ -1,4 +1,4 @@
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 /-!
 # Two-neighbour closed connected sets are boxes

@@ -1,6 +1,6 @@
 import LatticeProb.Walk.PhysicalAbsorbedParentCollars
 import LatticeProb.Prob.BrownianAbsorbedCollars
-import LatticeProb.Euclidean.ParentBlockAbsorbedComparison
+import LatticeProb.Lattice.Euclidean.ParentBlockAbsorbedComparison
 
 /-! # Comparison of absorbed physical walk and Brownian skeletons -/
 

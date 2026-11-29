@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ActualSkeletonAbsorption
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Endpoints of discrete parent-block excursions -/
 

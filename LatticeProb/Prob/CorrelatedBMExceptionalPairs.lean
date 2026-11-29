@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBMConeTimes
-import LatticeProb.Order.CountableExceptionalPairs
+import LatticeProb.Combinatorics.Order.CountableExceptionalPairs
 import LatticeProb.Prob.CorrelatedBMLocalMinCountable
 
 /-!

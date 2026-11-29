@@ -2,7 +2,7 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Algebra.BigOperators.Intervals
 

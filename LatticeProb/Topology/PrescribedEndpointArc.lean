@@ -1,5 +1,5 @@
 import LatticeProb.Topology.MinimalLocallyConnectedArc
-import LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Consecutive
+import LatticeProb.Topology.Cannon.PlaneTopology.Consecutive
 
 /-! # Subarcs with prescribed endpoints -/
 

@@ -16,7 +16,7 @@ import LatticeProb.Walk.Character
 import LatticeProb.Walk.Basic
 import LatticeProb.Walk.SRW
 import LatticeProb.Walk.Fourier
-import LatticeProb.Site
+import LatticeProb.Lattice.Site
 
 namespace LatticeProb.LocalCLT
 

@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CellWalkExitFrontier
 import LatticeProb.Walk.CellConfigFiniteExit
-import LatticeProb.Euclidean.ParentBlockSeparation
+import LatticeProb.Lattice.Euclidean.ParentBlockSeparation
 
 /-! # Exit laws from a scaled initial cell representative -/
 

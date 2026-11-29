@@ -1,5 +1,5 @@
 import LatticeProb.Prob.DyadicSystemInvariance
-import LatticeProb.Euclidean.ParentBlock
+import LatticeProb.Lattice.Euclidean.ParentBlock
 
 /-!
 # The squares of a uniform dyadic system in scale and offset coordinates

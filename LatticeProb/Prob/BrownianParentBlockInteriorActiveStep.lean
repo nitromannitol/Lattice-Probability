@@ -1,6 +1,6 @@
 import LatticeProb.Prob.BrownianActiveClockExit
 import LatticeProb.Prob.BrownianActiveClockInterval
-import LatticeProb.Euclidean.ParentBlockDiameter
+import LatticeProb.Lattice.Euclidean.ParentBlockDiameter
 
 /-! # Parent-block geometry for active steps from interior points -/
 
