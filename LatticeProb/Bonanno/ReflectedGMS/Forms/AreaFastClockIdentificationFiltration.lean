@@ -308,6 +308,7 @@ theorem monotone_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessF
   · rw [fastClockNN_of_not_good hω, fastClockNN_of_not_good hω]
     exact hst
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **The patched clock is continuous in time for every sample.** -/
 theorem continuous_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) : Continuous (fun t => fastClockNN F m PF t ω) := by

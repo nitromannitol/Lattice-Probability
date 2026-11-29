@@ -77,16 +77,19 @@ theorem goodOrderIso_apply (hω : ClockGood F m PF ω) (t : ℝ≥0) :
   rw [hcoe]
   exact hω.choose_spec.2.2 t
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem inverseAreaClock_eq_symm_of_good (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     inverseAreaClock F m PF ω t = (goodOrderIso hω).symm t :=
   inverseAreaClock_eq_symm F m PF ω (goodOrderIso hω) (goodOrderIso_apply hω) t
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem monotone_inverseAreaClock_of_good (hω : ClockGood F m PF ω) :
     Monotone (inverseAreaClock F m PF ω) := by
   intro s t hst
   rw [inverseAreaClock_eq_symm_of_good hω, inverseAreaClock_eq_symm_of_good hω]
   exact (goodOrderIso hω).symm.monotone hst
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **The level sets of the inverse clock are the level sets of the clock.**  This is the
 identity that turns `h t` into a stopping time. -/
 theorem inverseAreaClock_le_iff_of_good (hω : ClockGood F m PF ω) (t v : ℝ≥0) :

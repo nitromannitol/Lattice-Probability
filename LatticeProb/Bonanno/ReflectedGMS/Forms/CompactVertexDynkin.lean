@@ -39,6 +39,7 @@ noncomputable def compactVertexDynkinMartingale (G : ConductanceGraph V)
       (reflectedCompactProcess G m hm PF default t ω) -
     boundedStateOccupationVersion PF (vertexDynkinIntegrand G m 1 y) t ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem stronglyAdapted_compactVertexDynkinMartingale
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default y : V) :
@@ -50,6 +51,7 @@ theorem stronglyAdapted_compactVertexDynkinMartingale
       ((stronglyMeasurable_boundedStateOccupationVersion PF
         (vertexDynkinIntegrand G m 1 y) t).mono (PF.naturalFiltration.le_rightCont t))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem norm_compactVertexDynkinMartingale_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default y : V) (t : ℝ≥0) (ω : PF.Ω) :

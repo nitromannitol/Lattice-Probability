@@ -130,6 +130,7 @@ theorem reflectedGridEvent_succ_inter (PF : ProcessFamily V) (δ : ℝ≥0) (n :
     · simpa [hin] using hlast
     · exact hgrid i (by omega)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The finite-dimensional distributions of the actual reflected process are a
 product of its own one-step transition probabilities.**  No summability, no
 connectedness and no positivity of the speed: the only inputs are the starting

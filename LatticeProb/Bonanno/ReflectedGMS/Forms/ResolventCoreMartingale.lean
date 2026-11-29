@@ -81,6 +81,7 @@ theorem integrable_dyadic_state_on_Icc
   filter_upwards [] with r
   exact hf _
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem boundedStateOccupationVersion_resolventCoreDrift
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (q : CountableResolventCoreIndex V)
@@ -126,6 +127,7 @@ theorem rawResolventCoreMartingale_isMartingale
       exact ((vertexDynkinMartingale_isMartingale h hG hm hmsum
         (by norm_num : (0 : ℝ) < 1) y z).smul (q y : ℝ)).add ih
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Exact all-sample, all-time representation of the finite core combination
 by its raw potential and the canonical occupation of its drift. -/
 theorem rawResolventCoreMartingale_eq_potential_sub_occupation

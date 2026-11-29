@@ -168,7 +168,7 @@ def codedCyl (PF : ProcessFamily V) (code : Option V → S) (J : Finset ℚ) (τ
     (s : ℚ → S) : Set (PF.Ω × PF.Ω) :=
   {ω | ∀ q ∈ J, code (twoSidedReal PF ω (τ q)) = s q}
 
-omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 theorem measurableSet_codedCyl (PF : ProcessFamily V) (code : Option V → S) (J : Finset ℚ)
     (τ : ℚ → ℝ) (s : ℚ → S) : MeasurableSet (codedCyl PF code J τ s) := by
   have hset : codedCyl PF code J τ s = ⋂ q ∈ (J : Set ℚ),
@@ -184,6 +184,7 @@ section Process
 variable {G : ConductanceGraph V} {rate : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [Nontrivial V] in
 /-- The two-sided path is a.s. at a vertex at every fixed real time, also for the σ-finite
 weighted mixture. -/
 theorem twoSidedSpeedLaw_twoSidedReal_none (h : IsReflectedWalk G rate hmin PF) (w : V → ℝ)
@@ -254,7 +255,7 @@ theorem twoSidedSpeedLaw_codedCyl_shift (h : IsReflectedWalk G rate hmin PF) (w 
       measure_mono_null h0 (twoSidedSpeedLaw_twoSidedReal_none h w _)
     rw [e1, e2]
 
-omit [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
+omit [Nontrivial V] [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] [MeasurableSingletonClass S] in
 /-- A one-time coded cylinder has finite weighted mass (at most one weight). -/
 theorem twoSidedSpeedLaw_codedCyl_singleton_ne_top (h : IsReflectedWalk G rate hmin PF)
     (w : V → ℝ)
@@ -308,6 +309,7 @@ theorem measurableSet_pathCyl (J : Finset ℚ) (τ : ℚ → ℝ) (s : ℚ → S
   exact MeasurableSet.biInter J.countable_toSet fun q _ =>
     measurable_eval (τ q) (measurableSet_singleton _)
 
+omit [Nontrivial V] in
 /-- The weighted coded mixture of a cylinder is the weighted two-sided law of the coded
 cylinder. -/
 theorem weightedPathMixture_pathCyl (PF : ProcessFamily V) (code : Option V → S)

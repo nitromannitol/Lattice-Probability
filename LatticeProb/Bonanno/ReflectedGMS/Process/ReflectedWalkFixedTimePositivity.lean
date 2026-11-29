@@ -49,6 +49,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
   {G : ConductanceGraph V} {rate : V → ℝ} {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Chapman–Kolmogorov lower bound** (property (iv)): `p_s(x,y) p_r(y,z) ≤ p_{r+s}(x,z)`. -/
 theorem transition_mul_le (h : IsReflectedWalk G rate hmin PF) (x y z : V) (s r : ℝ≥0) :
     PF.transition x s y * PF.transition y r z ≤ PF.transition x (r + s) z := by
@@ -93,6 +94,7 @@ theorem transition_self_ne_zero (h : IsReflectedWalk G rate hmin PF) (hw : ∀ x
     exact (lt_of_lt_of_le h2 h1).ne'
   exact fun h0 => hpos (measure_mono_null hsub h0)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **One step** (properties (ii), (iii), (iv)): for a neighbour `y` of `x`, the walk from `x`
 is at `y` at every positive time with positive probability. -/
 theorem transition_ne_zero_of_adj (h : IsReflectedWalk G rate hmin PF) (hw : ∀ x, 0 < rate x)

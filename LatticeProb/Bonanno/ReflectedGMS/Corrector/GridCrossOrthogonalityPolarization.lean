@@ -58,6 +58,7 @@ theorem inner_eq_sum_coord (x y : Plane) :
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
+omit [Countable V] in
 /-- **The coordinatewise signed density is the inner-product signed density.** -/
 theorem rootedSpecificPairingDensity_eq_rootedPairingDensity (F : IndexedCells V)
     (Φ Ψ : V → Plane) (z : Plane) :

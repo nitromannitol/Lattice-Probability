@@ -227,6 +227,7 @@ noncomputable def firstReturnTime {Ω : Type u} (X : ℝ≥0 → Ω → Option V
     Ω → WithTop ℝ≥0 :=
   targetReturnTime X ({v} : Finset V) 1
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The cycle is completed almost surely.**  Under the actual fixed-start law
 `PF.P v` the first complete return to `v` happens at a finite time and the path
 is at `v` then.  This is the reflected walk's own recurrence statement,
@@ -243,6 +244,7 @@ theorem ae_mem_stopEvent_firstReturnTime (h : IsReflectedWalk G w hmin PF)
   rw [hx] at hxv
   exact hxv.symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Whole-cycle regeneration, set form.**  Under the actual fixed-start law
 `PF.P v`, the complete return cycle at `v` — the path killed at the first return
 to `v`, i.e. the initial holding at `v` together with the whole excursion back to
@@ -288,6 +290,7 @@ theorem measure_killedPathAt_inter_futureAt (h : IsReflectedWalk G w hmin PF)
   rw [e1, e2] at hSM
   exact hSM
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The process restarts at the end of a complete cycle.**  The trajectory
 after the first complete return to `v` has again the law `PF.law v` of the
 reflected walk started at `v`. -/
@@ -310,6 +313,7 @@ theorem map_futureAt_firstReturnTime (h : IsReflectedWalk G w hmin PF)
   rw [huniv, Set.univ_inter, measure_univ, one_mul] at hkey
   exact hkey
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Whole-cycle regeneration, joint-law form.**  Under `PF.P v` the pair
 (complete return cycle at `v`, trajectory after the return) has the product law
 `(cycle law) ⊗ (PF.law v)`.  This is the exact input needed to make the

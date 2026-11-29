@@ -122,6 +122,7 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hG hm hmsum
 
+omit [DecidableEq V] in
 /-- **The expected stopped occupation before the dyadic exit is supported in `A`.**  The
 dyadic exit coincides almost surely with the actual exit time, before which every vertex
 visited lies in `A`. -/

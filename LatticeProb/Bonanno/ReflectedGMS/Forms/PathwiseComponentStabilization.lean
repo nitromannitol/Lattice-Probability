@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PathwiseComponentStabilization at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.PathwiseComponentStabilization at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CutFreeComponentStabilization
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteCutPathEndExtension
 
@@ -22,6 +22,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- Every successive retained return respects each component outside a cut
 retained in the target. This is a consequence of the actual process law. -/
 theorem ae_targetReturn_no_component_switch
@@ -77,6 +78,7 @@ theorem ae_targetReturn_no_component_switch
   exact hpair n C x y hxA hyA hxC hyK hyC ⟨⟨(hret n).1, hx⟩, ⟨(hret (n + 1)).1, hy⟩⟩
 
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- On a cut-free interval, finite induction over retained return indices
 transports component membership between its vertex-valued endpoints. -/
 theorem component_of_cut_free_interval_of_targetReturns

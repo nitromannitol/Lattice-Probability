@@ -42,6 +42,7 @@ noncomputable def resolventCoreSquareAuxiliary
       boundedStateOccupationVersion PF (resolventCoreSquareDrift G m q) t ω -
       adaptedJumpOccupation PF G m (countableResolventCoreFeature G m q) t ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem norm_resolventCoreDrift_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (q : CountableResolventCoreIndex V) (p : Option V) :
@@ -105,6 +106,7 @@ theorem norm_rawResolventCoreMartingale_le
       simpa only [add_comm] using
         add_le_add_left hmul (countableResolventCoreBound q)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem norm_resolventCoreSquareDrift_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (q : CountableResolventCoreIndex V) (p : Option V) :
@@ -119,6 +121,7 @@ theorem norm_resolventCoreSquareDrift_le
     norm_resolventCoreDrift_le G m hm q p, norm_nonneg (resolventCoreDrift G m q p),
     norm_nonneg (rawResolventCorePotential G m q p)]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem aestronglyMeasurable_uncurry_rawResolventCoreDrift
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (q : CountableResolventCoreIndex V) {μ : Measure ℝ} {ν : Measure PF.Ω}

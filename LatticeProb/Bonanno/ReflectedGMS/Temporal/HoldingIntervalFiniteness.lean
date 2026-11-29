@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.HoldingIntervalFiniteness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.HoldingIntervalFiniteness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CadlagRegenerationActual
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTemporalTransport
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.LabelHoldingIntervals
@@ -88,6 +88,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V]
 variable {Gr : ConductanceGraph V} {w : V → ℝ} {hmin : Gr.EnergyMinimizer} {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **Started anywhere, the walk is off every vertex at arbitrarily large times.**  At the starting
 vertex this is `CadlagRegeneration.ae_leaves`; at any other vertex it is property (v), recurrence at
 the start, which already forces the walk away from `v` at arbitrarily large times. -/

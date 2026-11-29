@@ -433,6 +433,7 @@ theorem law_badExcursionTraj_eq_zero (h : IsReflectedWalk G w hmin PF)
       ≤ PF.P o (excursionRangeUnbounded PF o rho) := measure_mono_ae hsub
     _ = 0 := measure_excursionRangeUnbounded_eq_zero h hG hvan
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The strong Markov transport.**  At the `n`-th return the walk is at `o`, so Lemma 3.10
 gives the shifted trajectory the law started at `o`, under which the unbounded-excursion event
 is null. -/
@@ -465,6 +466,7 @@ theorem measure_futureAt_badExcursionTraj_eq_zero (h : IsReflectedWalk G w hmin 
   rw [measure_congr hcongr]
   exact hSM
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Every excursion has bounded spatial range.**  Simultaneously for all `n`, the radius is
 bounded along the `n`-th excursion away from the root. -/
 theorem ae_forall_exists_bound_rho_on_excursion (h : IsReflectedWalk G w hmin PF)

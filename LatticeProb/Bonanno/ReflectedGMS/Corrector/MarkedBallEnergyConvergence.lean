@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.MarkedBallEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.MarkedBallEnergyConvergence at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a definition whose name
+   repeated its namespace is renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedBallEnergyGeometry
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.ActualSpatialDensityBridge
@@ -14,7 +15,7 @@ specific-energy density `ρ_m` of the gradient error `φ_m − Φ` **at the root
 `MarkedNeighborhoodConvergence` needs smallness of `ρ_m` **throughout the graph ball**
 `B(H_0, radius+1)`.  This module proves that upgrade,
 
-`MarkedBallEnergyConvergence ν ms`: for every radius, `sup_{v ∈ B(H_0,radius+1)} ρ_m(v) → 0`
+`IsMarkedBallEnergyConvergence ν ms`: for every radius, `sup_{v ∈ B(H_0,radius+1)} ρ_m(v) → 0`
 in probability along the full sequence,
 
 by the manuscript's re-rooting device `BallEnergyReRooting.lintegral_rootedBallSum_eq`.
@@ -446,7 +447,7 @@ noncomputable def markedBallEnergyError (ms : ℕ → ℕ) (radius m : ℕ) (ω 
 zero in probability, for every radius.  (This is convergence in measure of a nonnegative
 extended-real error to `0`, written out: `edist a 0 = a` on `ℝ≥0∞`, but the `EDist ℝ≥0∞`
 instance lives in a mathlib module the project does not import.) -/
-def MarkedBallEnergyConvergence (ν : Measure Env) (ms : ℕ → ℕ) : Prop :=
+def IsMarkedBallEnergyConvergence (ν : Measure Env) (ms : ℕ → ℕ) : Prop :=
   ∀ (radius : ℕ) (ε : ℝ≥0∞), 0 < ε →
     Tendsto (fun m => (ν.prod gridLaw)
       {ω : MarkedEnvironment | ε ≤ markedBallEnergyError ms radius m ω}) atTop (𝓝 0)
@@ -486,7 +487,7 @@ theorem le_rootedBallSum_of_lt_markedBallEnergyError (ms : ℕ → ℕ)
 
 /-! ### The theorem -/
 
-/-- **`MarkedBallEnergyConvergence` from `MarkedSpecificEnergyConvergence`.**
+/-- **`IsMarkedBallEnergyConvergence` from `MarkedSpecificEnergyConvergence`.**
 
 For `ε > 0` and `η > 0`: choose `M` with `P(rootedGeom > M) ≤ η/2`; then, by the pathwise
 comparison, Markov's inequality, re-rooting and the gate,
@@ -502,7 +503,7 @@ theorem markedBallEnergyConvergence_of_specificEnergyConvergence (ν : Measure E
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n)
     (hcov : ApproximantGradientCovariantAtEveryStage)
     (hspec : MarkedSpecificEnergyConvergence ν ms) :
-    MarkedBallEnergyConvergence ν ms := by
+    IsMarkedBallEnergyConvergence ν ms := by
   intro R
   suffices key : ∀ ε : ℝ≥0∞, 0 < ε → ε ≠ ∞ →
       Tendsto (fun m => (ν.prod gridLaw)

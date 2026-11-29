@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleHoldingIndependence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Temporal.CycleHoldingIndependence at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CycleHoldingStraddle
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournExitLaw
 
@@ -59,6 +59,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Joint law of the exit time and the post-exit path.** -/
 theorem measure_exit_future (h : IsReflectedWalk G w hmin PF) (hG : G.toSimpleGraph.Connected)
     (z : V) {B : Set (WithTop ℝ≥0)} (hB : MeasurableSet B) {D : Set (Trajectory V)}
@@ -150,6 +151,7 @@ theorem measure_exit_future (h : IsReflectedWalk G w hmin PF) (hG : G.toSimpleGr
   simp_rw [hEv]
   rw [ENNReal.tsum_mul_left]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The exit time is independent of the whole post-exit path** (property (iii) + the completed
 strong Markov property at the exit time). -/
 theorem indepFun_exitTime_futureAt (h : IsReflectedWalk G w hmin PF)

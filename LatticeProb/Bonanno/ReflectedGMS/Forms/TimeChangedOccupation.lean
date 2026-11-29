@@ -123,6 +123,7 @@ section Representation
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The canonical occupation is the raw path integral**, almost surely at every time, along an
 arbitrary reflected walk and for an arbitrary speed `m` and function `u` — no summability, no
 finite energy.  The same event makes the time-indexed path measurable. -/

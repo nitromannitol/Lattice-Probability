@@ -97,7 +97,7 @@ theorem actualStoppedVertexOccupation_tsum_eq_integral
   simp only [and_assoc]
   split_ifs <;> simp
 
-omit [DecidableEq V] in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Canonical bounded-state occupation stopped at `tau` is the literal dyadic
 time integral strictly before `tau`; a single endpoint has zero time measure. -/
 theorem stopped_boundedStateOccupationVersion_eq_integral
@@ -148,7 +148,7 @@ theorem stopped_boundedStateOccupationVersion_eq_integral
           rw [NNReal.coe_min]
           exact integral_Icc_eq_integral_Ico.symm
 
-omit [DecidableEq V] in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- Increments of actual stopped occupation integrate exactly over the
 deterministic interval, with the strict pre-stopping indicator. -/
 theorem stopped_boundedStateOccupationVersion_sub_eq_integral

@@ -70,6 +70,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
   [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Detailed balance reverses the loop block of a grid path.**  If the vertex before the
 block and the vertex after it coincide, the path weight is unchanged by reversing the block. -/
 theorem prod_vblockRev (PF : ProcessFamily V) (m : V → ℝ) (δ : ℝ≥0)

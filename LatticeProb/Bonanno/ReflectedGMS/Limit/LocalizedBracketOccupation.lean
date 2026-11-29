@@ -187,6 +187,7 @@ theorem polarizedStateVertexCarreDuChamp_eq_stateBracketDensity_of_finite_neighb
 
 /-! ## Part 2: the occupation-density identity from pathwise finiteness -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The adapted occupation is the time integral of the rate, from pathwise
 finiteness of the occupation alone.**
 
@@ -257,6 +258,7 @@ theorem adaptedJumpOccupation_ae_integrableOn_and_eq_integral_of_ae_lt_top
       (fun n ↦ hver n t)]
     exact stationaryJumpOccupation_toReal_eq_rawIntegral PF G m u t ω hreg
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The occupation identification of `p:eq:fastPhibracket`, with no global
 summability and no finite-energy hypothesis.**
 

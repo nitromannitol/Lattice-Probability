@@ -276,6 +276,7 @@ theorem stronglyAdapted_compactResolventCorePotential_rightCont
   exact ((ResolventCompactSpace.potentialCoordinate G m hm y).continuous.comp_stronglyMeasurable
     hX).const_smul _
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Each centered approximant of the path limit is strongly adapted to the
 right-continuous natural filtration (the time-zero centering is `rightCont 0`-measurable). -/
 theorem stronglyAdapted_fullEnergyPotentialApprox_rightCont
@@ -293,6 +294,7 @@ theorem stronglyAdapted_fullEnergyPotentialApprox_rightCont
     (fullEnergyCoreIndex G m hm U (2 * n)) t
   exact ht.sub h0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **Adaptedness of the full-energy potential path limit.** The locally uniform
 limit `fullEnergyPotentialPathLimit` is strongly adapted to the right continuation of
 the raw natural filtration of the reflected walk: each approximant is, and

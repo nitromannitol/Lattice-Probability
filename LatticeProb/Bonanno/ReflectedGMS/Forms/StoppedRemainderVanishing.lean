@@ -211,7 +211,7 @@ theorem tsum_speed_mul_ofReal_integral_sq_martingaleLimit_ne_top (t : ℝ≥0) :
     (Eventually.of_forall fun ω ↦ sq_nonneg _)]
   exact ENNReal.ofReal_ne_top
 
-omit h hG hm in
+omit [Nontrivial V] h hG hm in
 include PF in
 theorem tsum_speed_ne_top : ∑' z, ENNReal.ofReal (m z) ≠ ⊤ := by
   let := reflectedSpeedLaw_isFinite PF m hmsum

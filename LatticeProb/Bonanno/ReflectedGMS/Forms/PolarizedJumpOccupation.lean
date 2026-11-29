@@ -47,6 +47,7 @@ noncomputable def polarizedJumpOccupation
     (adaptedJumpOccupation PF G m v)
     (adaptedJumpOccupation PF G m (u + v))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The canonical mixed occupation remains predictable in the right-continuous
 natural filtration. -/
 theorem stronglyPredictable_rightCont_polarizedJumpOccupation
@@ -63,6 +64,7 @@ theorem stronglyPredictable_rightCont_polarizedJumpOccupation
     simp only [Function.uncurry_apply_pair, Pi.smul_apply, Pi.sub_apply,
       smul_eq_mul, polarizedJumpOccupation, polarizedCompensator]; ring
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 @[simp] theorem polarizedJumpOccupation_zero
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u v : V → ℝ) (ω : PF.Ω) :

@@ -50,6 +50,7 @@ noncomputable def compactResolventCorePotential
     ResolventCompactSpace.potentialCoordinate G m hm y
       (reflectedCompactProcess G m hm PF default t omega)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Exact compact Dynkin representation for a finite resolvent-core
 combination. -/
 theorem compactResolventCoreMartingale_eq_potential_sub_occupation

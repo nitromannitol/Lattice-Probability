@@ -87,6 +87,7 @@ theorem rawResolventCoreMartingale_memLp_two
       exact ((vertexDynkinMartingale_memLp_two h hG hm hmsum
         (by norm_num : (0 : ℝ) < 1) y nu t).const_smul (q y : ℝ)).add ih
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem norm_compactResolventCoreMartingale_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (q : CountableResolventCoreIndex V)
@@ -112,6 +113,7 @@ theorem norm_compactResolventCoreMartingale_le
     _ = (∑ y ∈ q.support, |(q y : ℝ)|) * (1 + 2 * (t : ℝ)) := by
       rw [Finset.sum_mul]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem compactResolventCoreMartingale_memLp_two
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (q : CountableResolventCoreIndex V)

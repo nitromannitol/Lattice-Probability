@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FiniteCutPathEndExtension at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.FiniteCutPathEndExtension at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexIndicatorLeftLimits
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexIndicatorRightContinuity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.EndLabelConstruction
@@ -29,6 +29,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- The ordinary exit following a finite stopped vertex is again a vertex. -/
 theorem ae_exitAfter_defined_on_stopEvent
     (h : IsReflectedWalk G w hmin PF) (hG : G.toSimpleGraph.Connected) (z x : V)
@@ -81,6 +82,7 @@ theorem ae_exitAfter_defined_on_stopEvent
   have he : exitAfter PF.X τ ω = ρ ω := by rw [exitAfter, hx.2]
   simpa only [stoppedValue, he] using hv.2.2
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- All exits of the finite-target return decomposition are vertex-valued. -/
 theorem ae_targetExitAt_defined
     (h : IsReflectedWalk G w hmin PF) (hG : G.toSimpleGraph.Connected)
@@ -99,6 +101,7 @@ theorem ae_targetExitAt_defined
   obtain ⟨v, hv⟩ := hex n x ⟨(hret n).1, hx.symm⟩
   exact ⟨v, hv⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A nonvertex time lies strictly inside a target-free excursion. -/
 theorem eventually_notMem_finiteCut_of_targetReturns
     {Ω : Type u} [MeasurableSpace Ω] {X : ℝ≥0 → Ω → Option V}

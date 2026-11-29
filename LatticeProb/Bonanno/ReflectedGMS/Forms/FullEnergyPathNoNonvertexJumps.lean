@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyPotentialPathLimit
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPairIncrement
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournOccupationLowerBound
@@ -67,6 +67,7 @@ theorem tsum_eq_of_le_of_tsum_le {ι : Type*} (a b : ι → ℝ≥0∞) (hab : �
 noncomputable def rawLiminf (PF : ProcessFamily V) (u : V → ℝ) (T : ℝ≥0) (ω : PF.Ω) : ℝ≥0∞ :=
   liminf (fun n => ENNReal.ofReal (partitionSquareSum (rawPath PF u ω) T n)) atTop
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_rawLiminf (PF : ProcessFamily V) (u : V → ℝ) (T : ℝ≥0) :
     Measurable (rawLiminf PF u T) :=
   Measurable.liminf fun n =>

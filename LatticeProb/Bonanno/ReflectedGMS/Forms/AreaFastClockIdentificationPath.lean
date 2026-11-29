@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationPath at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationPath at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationStopping
 import LatticeProb.Bonanno.ReflectedGMS.Process.SpatialExtensionEnvironment
@@ -129,6 +129,7 @@ section Sample
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
   [Nontrivial V] [DecidableEq V]
 
+omit [DecidableEq V] in
 /-- **The chain-time identity for the actual process.**  On a consistent sample started at `z`,
 the area clock of the fast walk, read at the finite fast chain time `τ^w_η`, is the area chain
 time `τ^{area}_η`. -/
@@ -151,6 +152,7 @@ theorem areaClock_toNNReal_tau_eq (F : IndexedCells V) (hF : Geometry F)
   refine lintegral_congr fun s => ?_
   rw [Existence.process_eq D w h0 hc]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- A finite, strictly increasing, divergent area clock is a good clock. -/
 theorem clockGood_of_clock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) (hfin : ∀ T : ℝ≥0, areaClock F m PF T ω < ∞)
@@ -167,6 +169,7 @@ theorem clockGood_of_clock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFam
   · simp only [OrderIso.coe_toHomeomorph, StrictMono.coe_orderIsoOfSurjective]
     exact coe_areaClockNN F m PF ω (hfin t).ne
 
+omit [DecidableEq V] in
 /-- **Good clock and path identity on one sample.**  On a consistent sample started at `z` on
 which (3.16) holds for both the fast rate `w` and the area rate, and on which the fast path is
 measurable in time with null `∞`-sojourn, the area clock of the fast walk is a good clock and

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalizedBracketRegularity at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
+   source module ReflectedGMS.Limit.LocalizedBracketRegularity at commit fdb5cad; only the module paths of local imports are changed, redundant `<;>` combinators are replaced by `;`, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketOccupation
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssembly
 
@@ -159,6 +159,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The diagonal occupation starts at zero, is continuous, and has bounded
 variation on every finite horizon — from pathwise finiteness alone.**
 
@@ -217,6 +218,7 @@ theorem adaptedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top
     have hloc := hmono.monotoneOn (univ : Set ℝ≥0) |>.locallyBoundedVariationOn
     simpa using hloc (a := (0 : ℝ≥0)) (b := T) (mem_univ _) (mem_univ _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The polarized occupation starts at zero, is continuous, and has bounded
 variation on every finite horizon — from pathwise finiteness alone.**
 
@@ -263,6 +265,7 @@ theorem polarizedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top
 
 /-! ## Part 2: interval integrability of the bracket density -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Interval integrability of the manuscript's bracket density along the path,
 from pathwise finiteness of the occupation alone.**
 

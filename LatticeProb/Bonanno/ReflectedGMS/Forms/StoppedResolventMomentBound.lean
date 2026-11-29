@@ -25,7 +25,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
-omit [DecidableEq V] in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- A bounded state compensator remains integrable at an arbitrary stopping
 time because the actual stopped value at deterministic time `t` is bounded. -/
 theorem integrable_stopped_boundedStateOccupationVersion
