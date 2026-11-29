@@ -93,6 +93,6 @@ them.
   (usually a wrong lemma orientation or a `set`-bound term), not a budget
   problem.
 - Keep new Lean files under 1500 lines.  Two older modules,
-  `LatticeProb/Walk/LocalCLT.lean` and `LatticeProb/Walk/BinomialLocalCLT.lean`,
+  `LatticeProb/Walk/LocalLimitTheorem/LocalCLT.lean` and `LatticeProb/Walk/LocalLimitTheorem/BinomialLocalCLT.lean`,
   are longer.
 - Never run `lake clean`.
