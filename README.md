@@ -108,8 +108,8 @@ require «lattice-probability» from git
 
 Import the modules you need; each can be imported alone. Each top folder has an umbrella module
 that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`. The root module
-`LatticeProb` imports every umbrella except `LatticeProb.Meta`. The comparator modules of `LatticeProbAudit/` are not a default target, so a
-dependent repository does not build them.
+`LatticeProb` imports every umbrella except `LatticeProb.Meta`. The comparator modules of
+`LatticeProbAudit/` are not a default target, so a dependent repository does not build them.
 
 The library is built with Lean `v4.35.0-rc2`. The commits that the formalizations pin, on the earlier
 Lean `v4.32.0` line or on the branch `idla/phase2`, are ancestors of `main`, with one exception.
@@ -219,7 +219,8 @@ LatticeProb/             the library, about 1.6 million lines of Lean in 10007 m
   External/              the Gilbarg–Trudinger results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
-tools/                   the checkers described under Checking the proofs and Building
+tools/                   the checkers described under Checking the proofs and Building, and the
+                         scripts that move modules (see MIGRATION.md)
 .github/workflows/       the two manual workflows
 NOTICE, licenses/        the third-party notices and retained licenses
 ```
