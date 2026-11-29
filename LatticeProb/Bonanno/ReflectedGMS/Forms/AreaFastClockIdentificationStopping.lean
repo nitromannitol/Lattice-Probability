@@ -126,6 +126,7 @@ theorem fastClock_ne_top (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamil
   unfold fastClock
   split_ifs <;> exact WithTop.coe_ne_top
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **`hmono`**: the clock is monotone at every sample. -/
 theorem monotone_fastClock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) : Monotone (fun t => fastClock F m PF t ω) := by
@@ -155,6 +156,7 @@ section Stopping
 
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **`hh`: each `h t` is an exact stopping time of the completed natural filtration of the
 fast path.**  Only the almost-sure good event and the horizonwise measurable version of the
 area clock are used. -/

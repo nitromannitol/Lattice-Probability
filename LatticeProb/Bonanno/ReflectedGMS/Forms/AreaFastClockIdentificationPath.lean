@@ -245,6 +245,7 @@ theorem clockGood_and_path_eq_of_sample (F : IndexedCells V) (hF : Geometry F)
   rw [Existence.process_eq D w h0 hc]
   exact X_eq_X_symm_of_orderIso hc hGm hcov (goodOrderIso hgood) hfinw hτ' t
 
+omit [DecidableEq V] in
 /-- **Good clock and path identity, almost surely**, for any fast rate `w` dominating the
 Lemma 3.5 rate function, given (3.16) for the area rate. -/
 theorem ae_clockGood_and_path_eq (F : IndexedCells V) (hF : Geometry F)

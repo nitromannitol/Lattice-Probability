@@ -74,7 +74,7 @@ theorem stronglyAdapted_fullEnergyMartingaleLimit :
   stronglyAdapted_limUnder_atTop (fun n ↦
     (fullEnergyMartingaleApprox_isMartingale h hG hm hmsum default U default n).stronglyAdapted)
 
-omit h hG hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] h hG hmsum in
 theorem fullEnergyMartingaleApprox_memLp_two
     (ν : Measure PF.Ω) [IsFiniteMeasure ν] (n : ℕ) (t : ℝ≥0) :
     MemLp (fullEnergyMartingaleApprox G m hm PF default U n t) 2 ν :=

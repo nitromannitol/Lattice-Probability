@@ -200,7 +200,7 @@ theorem remainderIncrement_core_ae_eq (q : CountableResolventCoreIndex V) (z : V
   simp only [rawResolventCorePotential] at ht' hs'
   linarith
 
-omit h hG hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] h hG hmsum in
 /-- The drift occupation increment over `[s, t]` is bounded by `(t − s) · 2K`. -/
 theorem abs_boundedStateOccupationVersion_sub_le (q : CountableResolventCoreIndex V)
     {s t : ℝ≥0} (hst : s ≤ t) (ω : PF.Ω) :

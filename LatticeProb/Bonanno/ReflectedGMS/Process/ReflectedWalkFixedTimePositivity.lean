@@ -170,6 +170,7 @@ theorem transition_ne_zero_of_adj (h : IsReflectedWalk G rate hmin PF) (hw : ∀
   rw [hind.measure_inter_preimage_eq_mul _ _ measurableSet_Iic (measurableSet_singleton _)] at hE0
   exact mul_ne_zero hApos hBpos hE0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **Along a graph walk**: from `a`, the walk is at `b` at every positive time with positive
 probability, whenever `b` is reachable from `a` by a walk of `G`. -/
 theorem transition_ne_zero_of_walk (h : IsReflectedWalk G rate hmin PF) (hw : ∀ x, 0 < rate x)
@@ -186,6 +187,7 @@ theorem transition_ne_zero_of_walk (h : IsReflectedWalk G rate hmin PF) (hw : �
     rw [h0, nonpos_iff_eq_zero] at hle
     exact mul_ne_zero (transition_ne_zero_of_adj h hw hac ht2) (ih ht2) hle
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **Fixed-time positivity of a reflected walk on a connected graph with positive rates**:
 from every vertex, every vertex is occupied at every positive time with positive probability.
 Uses only `IsReflectedWalk` (properties (ii), (iii), (iv)). -/

@@ -338,6 +338,7 @@ theorem map_killedPathAt_prod_futureAt (h : IsReflectedWalk G w hmin PF)
     Measure.map_apply_of_aemeasurable hkm hs]
   exact measure_killedPathAt_inter_futureAt h hG v hs ht
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Whole-cycle regeneration, independence form.**  The complete return cycle
 at `v` and the post-cycle trajectory are independent under `PF.P v`. -/
 theorem indepFun_killedPathAt_futureAt (h : IsReflectedWalk G w hmin PF)

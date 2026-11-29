@@ -78,6 +78,7 @@ theorem norm_rawResolventCorePotential_le
       simpa only [rawResolventCorePotential, Option.elim_some, Real.norm_eq_abs] using
         countableResolventCoreFeature_abs_le G m hm q x
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem norm_rawResolventCoreMartingale_le
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (q : CountableResolventCoreIndex V)
@@ -140,6 +141,7 @@ theorem aestronglyMeasurable_uncurry_rawResolventCoreDrift
   filter_upwards [hverProd] with p hp
   rw [hp]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem aestronglyMeasurable_uncurry_rawResolventCoreMartingale
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (q : CountableResolventCoreIndex V)
@@ -392,6 +394,7 @@ theorem rawResolventCoreMartingale_occupation_product_increment
       integral_add hfirstInt.integrableOn hsecondInt.integrableOn
     _ = _ := by rw [hcross, hsecond, add_zero]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Pathwise square cancellation on the resolvent core.  The identity uses
 only the raw martingale representation, occupation calculus, and algebra; it
 does not assume that `resolventCoreSquareAuxiliary` is a martingale. -/

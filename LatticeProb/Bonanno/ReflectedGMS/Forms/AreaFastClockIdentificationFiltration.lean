@@ -298,6 +298,7 @@ theorem fastClock_eq_coe_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : 
   · rw [fastClock_of_good hω, fastClockNN_of_good hω]
   · rw [fastClock_of_not_good hω, fastClockNN_of_not_good hω]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem monotone_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (ω : PF.Ω) : Monotone (fun t => fastClockNN F m PF t ω) := by
   intro s t hst
@@ -339,6 +340,7 @@ noncomputable def encReal {Ω : Type*} (enc : Option V → ℕ) (X : ℝ≥0 →
     (t : ℝ≥0) (ω : Ω) : ℝ :=
   ((enc (X t ω) : ℕ) : ℝ)
 
+omit [DecidableEq V] in
 /-- **Step (c), generic form.**  For the constructed family, a fast rate `w` dominating the
 Lemma 3.5 rate function, and any stopping-time certificate `hh` for the patched inverse area
 clock in the completed fast filtration, the completed natural filtration of the area path at
