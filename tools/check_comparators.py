@@ -15,7 +15,7 @@ from assurance_diagnostics import ANSI, GateError, Result, require_clean, run, s
 ROOT = Path(__file__).resolve().parent.parent
 PAIRS = COMPARATOR_PAIRS
 REVISIONS = {"comparator":"575674928e239f5bc452aab72d1dd7b0f1326494",
-             "lean4export":"4e7915201d3f9f04470d9eae002fa695f7cdc589",
+             "lean4export":"6cea97789dc088ea47fcea15692db85685aedac5",
              "nanoda_lib":"6ae1f0cd962f081f6c423454c5da729d841236a7",
              "landrun-src":"811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"}
 BINARIES={"comparator":"comparator/.lake/build/bin/comparator",
