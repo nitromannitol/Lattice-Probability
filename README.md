@@ -11,7 +11,8 @@ need is proved here once, and each formalization imports it.
 
 The library has 10007 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
 Two results of the literature are stated without proof, in [`LatticeProb/External/`](LatticeProb/External/):
-Theorems 6.6 and 6.19 of Gilbarg and Trudinger on the Schauder estimate. No theorem of the library uses them
+the Schauder estimate (Gilbarg–Trudinger, Theorem 6.6, `GilbargTrudingerSchauderEstimate`) and boundary regularity
+(Theorem 6.19, `GilbargTrudingerBoundaryRegularity`). No theorem of the library uses them
 (see [What is assumed](#what-is-assumed)).
 
 ## What the library contains
@@ -20,21 +21,21 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 
 | Folder | What it holds | Modules |
 | --- | --- | ---: |
-| `Prob` | Brownian motion, couplings, Skorokhod representation, concentration inequalities, ergodic theorems, zero-one laws, limit theorems, determinantal processes | 1767 |
-| `LQG` | Liouville quantum gravity: the Gaussian free field in the plane, multiplicative chaos, quantum cones, mated-CRT maps and harmonic balls, the Liouville metric, the quantum zipper | 5377 |
-| `Walk` | simple random walk on `ℤᵈ` and on graphs: heat kernel bounds, Green functions, the potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
-| `Topology` | plane topology: Jordan and Schoenflies results, polygonal sets, unicoherence and Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
-| `Analysis` | real analysis and partial differential equations: elliptic estimates, Schauder theory, Sobolev spaces, polynomials | 530 |
-| `Percolation` | Bernoulli and critical percolation: the Harris, FKG and van den Berg–Kesten inequalities, Russo's formula, sharpness of the phase transition | 190 |
-| `Graph` | graphs and graph operators, the Nash inequality and the Carne–Varopoulos bound, spanning forests, loop erasure and cycle popping | 99 |
-| `Lattice` | the geometry of `ℤᵈ`: Euclidean estimates and planar lattice curves | 75 |
-| `MeasureTheory` | measurability and almost-everywhere lemmas | 73 |
-| `Gauss` | Gaussian fields: the discrete Gaussian free field, circle averages, the Cameron–Martin theorem | 64 |
-| `Network` | electrical networks: energy, the Dirichlet and Thomson principles, Nash-Williams, the killed Green function, killed heat kernels | 60 |
-| `Sandpile` | the integer and divisible sandpiles, the least action principle, toppling waves | 28 |
+| `Prob` | Brownian paths and exit times, couplings, the Skorokhod construction, the Bernstein, Freedman and Efron–Stein inequalities, the Kingman and Birkhoff-type ergodic theorems, the Hewitt–Savage zero-one law, the Berry–Esseen theorem, determinantal processes | 1767 |
+| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5377 |
+| `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
+| `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
+| `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 530 |
+| `Percolation` | Bernoulli and critical percolation: the Harris–FKG and BK inequalities, Russo's formula, Kesten's theorem, sharpness of the phase transition | 190 |
+| `Graph` | graphs and the one-step average of the walk on them, the Nash inequality, the Carne–Varopoulos bound, spanning trees and the all-minors matrix-tree theorem, cycle popping, loop erasure | 99 |
+| `Lattice` | the geometry of `ℤᵈ`: Euclidean radius and sums over lattice points, and the separation lemma for simple closed curves in `ℤ²` | 75 |
+| `MeasureTheory` | measurable representatives and almost-everywhere lemmas | 73 |
+| `Gauss` | the whole-plane Gaussian free field, circle averages, Cameron–Martin shifts | 64 |
+| `Network` | electrical networks: energy, the Dirichlet principle, Rayleigh monotonicity, Thomson's bound, the Nash-Williams bound, the killed Green function, killed heat kernels, the discrete Gaussian free field | 60 |
+| `Sandpile` | the classical integer sandpile under parallel toppling, the least action principle, wave decompositions, radius bounds | 28 |
 | `LinearAlgebra` | determinants and minors | 26 |
-| `Parking` | parking and particle-hole processes | 22 |
-| `Combinatorics` | finite combinatorics, loop erasure, order lemmas | 10 |
+| `Parking` | the particle-hole and particle-driven processes (parking) | 22 |
+| `Combinatorics` | finite sets, orders and equivalence relations, and loop erasure | 10 |
 | `Meta` | the axiom reports | 8 |
 | `External` | the six Gilbarg–Trudinger statements; two are stated without proof | 2 |
 
