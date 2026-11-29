@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused hypotheses are renamed, and unused section instances are omitted from some lemmas. -/
+   source module ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused hypotheses are renamed, and unused section instances are omitted from some lemmas, unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.ExcursionBoundedRange
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 

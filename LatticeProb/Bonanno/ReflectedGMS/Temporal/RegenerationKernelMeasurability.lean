@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RegenerationKernelMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.RegenerationKernelMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced, deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RegenerationLabelExhaustion
 import LatticeProb.Bonanno.ReflectedWalk.Step1
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused section instances are omitted from some lemmas. -/
+   source module ReflectedGMS.Temporal.AreaCylinderShiftIdentity at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused section instances are omitted from some lemmas, unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.TwoSidedStationaryLaw
 import Mathlib.MeasureTheory.PiSystem
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
