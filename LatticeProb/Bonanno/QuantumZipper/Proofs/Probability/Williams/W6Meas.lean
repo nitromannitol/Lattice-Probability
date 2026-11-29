@@ -213,6 +213,6 @@ theorem lintegral_hatKill_eq_revKill (hb : GoodBM b P) (hσ : 0 < σ) (hμ : 0 <
   · simp only [hatKill, indicator, Set.mem_ofPred_eq]
   · simp only [revKill, revHit, indicator, Set.mem_ofPred_eq]
     funext ω
-    split_ifs <;> rfl
+    split_ifs with h <;> simp [h]
 
 end QuantumZipper.Williams
