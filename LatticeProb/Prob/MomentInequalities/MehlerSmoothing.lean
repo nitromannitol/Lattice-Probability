@@ -16,7 +16,7 @@ For `γ = gaussianReal 0 1` and `a : ℝ`,
 * Phase B (`mehlerSmooth_hasDerivAt_angle`): for `f ∈ C²_b` and `0 < a < π/2`,
   `∂_a U_a f(w) = tan a ((U_a f)''(w) - w (U_a f)'(w))`.
 * Phase C (`ouHeatEquation_holds`): the named open input `OUHeatEquation` of
-  `GaussianLogSobolevOU.lean`, via `cos a = e^{-t}`.
+  `LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevOU`, via `cos a = e^{-t}`.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology
@@ -626,7 +626,7 @@ theorem mehler_hasDerivAt_arccos_exp_neg (t : ℝ) (ht : 0 < t) :
   have hs : 0 < Real.sqrt (1 - Real.exp (-t) ^ 2) := Real.sqrt_pos.2 (by nlinarith)
   field_simp
 
-/-- **Phase C.**  The named open input `OUHeatEquation` of `GaussianLogSobolevOU.lean` holds. -/
+/-- **Phase C.**  The named open input `OUHeatEquation` of `LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevOU` holds. -/
 theorem ouHeatEquation_holds : OUHeatEquation := by
   intro f hf hcs t ht x
   have hf1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)

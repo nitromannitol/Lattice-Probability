@@ -16,7 +16,7 @@ than `ε`, completed before the first passage time `τ_b` of `B` below `B 0 - b`
 
 so that, by Brownian scaling (`lintegral_pathExcursionCount_eq_div_sqrt`), `E J_ε(b) = (b / √ε) √(2/π)`.
 
-The proof compares the expectations of the deterministic Laplace-functional bounds of `Analysis.ExcursionCountLaplace`,
+The proof compares the expectations of the deterministic Laplace-functional bounds of `LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountLaplace`,
 with `H_b = ∫_{x>0} e^{-x} J_x(b) dx` and `κ = E J_1(1)`:
 * `1 - e^{-τ_b} ≤ H_b` almost surely (the forward ladder set is closed and Lebesgue-null), and
   `E[1 - e^{-τ_b}] = 1 - e^{-√2 b}` (Laplace transform of the first passage time);

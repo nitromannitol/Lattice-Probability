@@ -42,7 +42,7 @@ sources:
     id: "https://github.com/anthropics/formal-math"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/Prob/HarrisInequality/Harris.lean, ZeroOne.lean and HarrisVariants.lean are adapted from it"
+    note: "LatticeProb/Prob/HarrisInequality/Harris.lean, LatticeProb/Prob/ErgodicTheorems/ZeroOne.lean and LatticeProb/Prob/HarrisInequality/HarrisVariants.lean are adapted from it"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "rotor-23, commit 703754d6"

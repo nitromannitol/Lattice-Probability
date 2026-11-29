@@ -24,7 +24,7 @@ MaximalInequalityDyadic,MaximalInequalityPartition,UpperBound}.lean`.
   `cubeRatio f n ≤ gridAvg (τ (m • ·)) (cubeRatio f m) (n/m) + C (1 - (n/m*m)^d/n^d)`.  With
   `ae_limsup_cubeRatio_le` (`:171`) and `exists_ae_tendsto_gridAvg_smul_cubeRatio` (`:231`) it gives
   the a.e. theorem for **cubes**.
-* `LatticeProb.akcoglu_krengel_mean` (`AkcogluKrengel.lean:730`) is the mean (`L¹`) multiparameter
+* `LatticeProb.akcoglu_krengel_mean` (`LatticeProb/Prob/ErgodicTheorems/AkcogluKrengel.lean:730`) is the mean (`L¹`) multiparameter
   ergodic theorem along cubes; `LatticeProb.akcoglu_krengel` (`Assembly.lean:375`) is its a.e.
   subadditive form.
 
