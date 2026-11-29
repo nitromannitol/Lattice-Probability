@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.LocEquiv at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
+   source module LQGMetric.Papers.LM.LocEquiv at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and `@[instance_reducible]` is added to the definitions of measurable-space instances.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.LocCI
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
@@ -192,6 +192,7 @@ theorem famSigma_le_iSup_exhaust (D : Ω → ContMetric) {V : Set ℂ} (hV : IsO
     (fun ω u v => internal_eq_iInf_exhaust (D ω) hV hne u v))
 
 /-- `⋁_{k ≤ n} σ(D(·,·;W_k))` (Borel versions) -/
+@[instance_reducible]
 def exhaustSigma (D : Ω → ContMetric) (V : Set ℂ) (n : ℕ) : MeasurableSpace Ω :=
   ⨆ (k : ℕ) (_ : k ≤ n), chainSigma D (exhaustO V k)
 

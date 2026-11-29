@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S2.BilipLocal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S2.BilipLocal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S3.Defs
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.TightLaw
 import LatticeProb.Bonanno.LQGMetric.Prob.CondIndepDetermined
@@ -47,6 +47,7 @@ section AEClosure
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
 
 /-- the σ-algebra of the sets that are a.s. equal to a set of `G` -/
+@[instance_reducible]
 def aeClosure (μ : Measure[mΩ] Ω) (G : MeasurableSpace Ω) : MeasurableSpace Ω where
   MeasurableSet' s := ∃ t, MeasurableSet[G] t ∧ s =ᵐ[μ] t
   measurableSet_empty := ⟨∅, @MeasurableSet.empty _ G, EventuallyEq.rfl⟩
