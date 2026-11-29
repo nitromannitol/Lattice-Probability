@@ -14,6 +14,7 @@ namespace BouRabeeGwynne
 variable {d : ℕ} {J : Type*} [Countable J]
   [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)]
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeletonClock_exit_le_of_stopped (W : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J)
     {U : Set (Euc d)} (hnone : ∀ n x, selector n x = none → x ∉ U)

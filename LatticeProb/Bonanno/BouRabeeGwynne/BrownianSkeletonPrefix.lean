@@ -42,12 +42,14 @@ noncomputable def brownianSkeletonPhysicalKnots (U : J → Set (Euc d)) (z : Euc
         (brownianSkeletonClock_time_le_succ U z j₀ selector k.val ω)
   first := rfl
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 @[simp] lemma brownianSkeletonPhysicalKnots_duration (U : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d)
     (hfinite : (brownianSkeletonClock U z j₀ selector n ω).2 ≠ ∞) :
     (brownianSkeletonPhysicalKnots U z j₀ selector n ω hfinite).duration =
       (brownianSkeletonClock U z j₀ selector n ω).2.toNNReal := rfl
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeletonPhysicalKnots_chain_apply (U : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d)
     (hfinite : (brownianSkeletonClock U z j₀ selector n ω).2 ≠ ∞) (i : Fin (n + 1)) :
