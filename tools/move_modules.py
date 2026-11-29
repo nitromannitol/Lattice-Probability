@@ -134,36 +134,37 @@ IMPORT_RE = re.compile(r"^(\s*(?:(?:public|private|meta)\s+)*import\s+)([^\s]+)(
 
 
 def rewrite_header_imports(text, modmap):
-    """Rewrite import lines of the header only (before the first command), skipping comments."""
+    """Rewrite import lines of the header only (before the first command), skipping comments.
+
+    A line may close a block comment and continue with code (`-/import Mathlib`): the code that follows the comment
+    is read like a line of its own, and the rest of the line is kept byte-identical."""
     out, changed, depth, in_header = [], 0, 0, True
     for line in text.split("\n"):
         if in_header:
-            stripped = line
-            # track block comments /- ... -/ (nestable) on this line
-            scan, i, code = stripped, 0, []
-            while i < len(scan):
-                if depth == 0 and scan.startswith("--", i):
+            i, start = 0, None  # start: index of the first code character outside comments
+            while i < len(line):
+                if depth == 0 and line.startswith("--", i):
                     break
-                if scan.startswith("/-", i):
+                if line.startswith("/-", i):
                     depth += 1
                     i += 2
                     continue
-                if depth > 0 and scan.startswith("-/", i):
+                if depth > 0 and line.startswith("-/", i):
                     depth -= 1
                     i += 2
                     continue
-                if depth == 0:
-                    code.append(scan[i])
+                if depth == 0 and start is None and not line[i].isspace():
+                    start = i
                 i += 1
-            code_s = "".join(code).strip()
-            if code_s:
-                m = IMPORT_RE.match(line) if not line.lstrip().startswith(("/-", "--")) else None
+            if start is not None:
+                code = line[start:]
+                m = IMPORT_RE.match(code)
                 if m:
                     mod = m.group(2)
                     if mod in modmap:
-                        line = m.group(1) + modmap[mod] + m.group(3)
+                        line = line[:start] + m.group(1).lstrip() + modmap[mod] + m.group(3)
                         changed += 1
-                elif not HEADER_KW.match(code_s):
+                elif not HEADER_KW.match(code):
                     in_header = False
         out.append(line)
     return "\n".join(out), changed
