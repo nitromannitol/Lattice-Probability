@@ -1,7 +1,7 @@
 /-
 # Event-side transport of the thin-form complement bridge on the planar carrier
 
-The complement bridge of `LatticeProb.Prob.Percolation.LSSThinInstantiation` turns dense
+The complement bridge of `LatticeProb.Percolation.LSSThinInstantiation` turns dense
 domination on increasing events into thin domination.  This module records that transport at the
 level of events on the concrete planar carrier `ℤ × ℤ`: the membership relation for the complement
 image, the order reversal of the bit complement, the equivalence between an increasing event and

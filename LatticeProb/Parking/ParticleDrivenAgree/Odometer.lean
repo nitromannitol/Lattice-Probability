@@ -9,7 +9,7 @@ import LatticeProb.Parking.ParticleDrivenAgree.Particle
 
 The two conservation facts of one round that `lem:parallel` rests on, and the
 bridge from the neighbour hypothesis of that lemma to the step bound of
-`LatticeProb.ParticleHoleLemmas`.
+`LatticeProb.Parking.ParticleHoleLemmas`.
 
 - `activeCount_zero`: at time zero the active particles at `x` are exactly the
   `η(x)⁺` particles that start there.
@@ -21,7 +21,7 @@ bridge from the neighbour hypothesis of that lemma to the step bound of
 
 The third ingredient of `lem:parallel`, that the instruction indices read at a
 site in one round are exactly `[U_t(y), U_{t+1}(y))`, is
-`LatticeProb.ParticleDrivenAgree.card_filter_nextPos` in `LatticeProb/ParticleDrivenAgree/Parallel.lean`.
+`LatticeProb.ParticleDrivenAgree.card_filter_nextPos` in `LatticeProb/Parking/ParticleDrivenAgree/Parallel.lean`.
 -/
 
 noncomputable section

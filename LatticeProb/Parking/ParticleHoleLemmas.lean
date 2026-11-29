@@ -1,5 +1,5 @@
 /-
-The leaf facts about the particle–hole process of `LatticeProb.ParticleHole`.
+The leaf facts about the particle–hole process of `LatticeProb.Parking.ParticleHole`.
 
 Every count in that file ranges over the finite set `candidates`, so the first
 question about any of them is whether the restriction to that set loses
@@ -113,7 +113,7 @@ theorem lt_toNat_of_active {D : Driver d} {t : ℕ} {p : Label d}
 /-! ### Displacement -/
 
 /-- The instruction stacks move a particle by at most one in each coordinate.
-Both the symmetric and the oriented stack laws of `LatticeProb.ParticleHole`
+Both the symmetric and the oriented stack laws of `LatticeProb.Parking.ParticleHole`
 are supported on such stacks. -/
 def StepsToNeighbour (D : Driver d) : Prop :=
   ∀ (q : Site d × ℕ) (i : Fin d), |D.stack q i - q.1 i| ≤ 1

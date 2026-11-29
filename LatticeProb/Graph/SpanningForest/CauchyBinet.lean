@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/CauchyBinet.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.CauchyBinet in place of OAI.Probability.SpanningForest.CauchyBinet; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.CauchyBinet in place of OAI.Probability.SpanningForest.CauchyBinet; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

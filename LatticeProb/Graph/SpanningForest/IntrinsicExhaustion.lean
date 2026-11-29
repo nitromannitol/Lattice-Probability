@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/IntrinsicExhaustion.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.IntrinsicExhaustion in place of OAI.Probability.SpanningForest.IntrinsicExhaustion, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.IntrinsicExhaustion in place of OAI.Probability.SpanningForest.IntrinsicExhaustion, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import LatticeProb.Graph.SpanningForest.Definitions
 
 namespace OAI

@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/GraphGeometry/FiniteAdjacent.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.GraphGeometry.FiniteAdjacent in place of OAI.Probability.CriticalPercolation.GraphGeometry.FiniteAdjacent, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Percolation.Critical.GraphGeometry.FiniteAdjacent in place of OAI.Probability.CriticalPercolation.GraphGeometry.FiniteAdjacent, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.Exploration.IncidenceDegree
 import LatticeProb.Percolation.Critical.Exploration.IncidenceIdentity

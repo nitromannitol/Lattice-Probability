@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/TransferProjection.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.TransferProjection in place of OAI.Probability.SpanningForest.TransferProjection; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.TransferProjection in place of OAI.Probability.SpanningForest.TransferProjection; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

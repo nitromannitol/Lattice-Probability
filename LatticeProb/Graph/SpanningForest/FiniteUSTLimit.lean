@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/FiniteUSTLimit.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.FiniteUSTLimit in place of OAI.Probability.SpanningForest.FiniteUSTLimit, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.FUSFLawUnique (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.SpanningForest.CylinderLimitMeasure, LatticeProb.OpenAI.Probability.SpanningForest.BinaryWeakConvergence, LatticeProb.OpenAI.Probability.SpanningForest.FiniteUSTMeasure, LatticeProb.OpenAI.Probability.SpanningForest.Definitions, LatticeProb.OpenAI.Probability.SpanningForest.BinaryLawUnique;
+   changes: the module path is LatticeProb.Graph.SpanningForest.FiniteUSTLimit in place of OAI.Probability.SpanningForest.FiniteUSTLimit, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.FUSFLawUnique (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Graph.SpanningForest.CylinderLimitMeasure, LatticeProb.Graph.SpanningForest.BinaryWeakConvergence, LatticeProb.Graph.SpanningForest.FiniteUSTMeasure, LatticeProb.Graph.SpanningForest.Definitions, LatticeProb.Graph.SpanningForest.BinaryLawUnique;
    the unused declarations `exists_finiteUST_limit`, `exists_hasFUSFLaw_of_common_cylinder_limits` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import LatticeProb.Graph.SpanningForest.CylinderLimitMeasure
 import LatticeProb.Graph.SpanningForest.BinaryWeakConvergence

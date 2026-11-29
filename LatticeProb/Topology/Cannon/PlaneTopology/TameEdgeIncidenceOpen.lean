@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlaneTopology/TameEdgeIncidenceOpen.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.TameEdgeIncidenceOpen in place of OAI.Geometry.Cannon.PlaneTopology.TameEdgeIncidenceOpen, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.Energy.OpenPreconnectedRemovePoint (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.ComponentRegion, LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.RadialStable, LatticeProb.OpenAI.Geometry.Cannon.Energy.PuncturedBallConnected, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.RegionBoundaryHitsOpen, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.Region; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.PlaneTopology.TameEdgeIncidenceOpen in place of OAI.Geometry.Cannon.PlaneTopology.TameEdgeIncidenceOpen, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.Energy.OpenPreconnectedRemovePoint (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Topology.Cannon.PlanarGraphs.ComponentRegion, LatticeProb.Topology.Cannon.PlaneTopology.RadialStable, LatticeProb.Topology.Cannon.Energy.PuncturedBallConnected, LatticeProb.Topology.Cannon.PlanarGraphs.RegionBoundaryHitsOpen, LatticeProb.Topology.Cannon.PlanarGraphs.Region; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlanarGraphs.ComponentRegion
 import LatticeProb.Topology.Cannon.PlaneTopology.RadialStable

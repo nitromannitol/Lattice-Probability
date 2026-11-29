@@ -335,15 +335,15 @@ theorem measurable_survivorsFrom (t : ℕ) (y : Site d) :
   refine Finset.measurable_sum _ fun i _ => ?_
   exact (measurable_from_countable' fun b : Bool => if b = true then 1 else 0).comp (hact (y, i))
 
-/-- The `U`, `A` and `H` of `LatticeProb.ParticleDrivenAgree.Basic` are measurable. -/
+/-- The `U`, `A` and `H` of `LatticeProb.Parking.ParticleDrivenAgree.Basic` are measurable. -/
 theorem measurable_U (t : ℕ) (x : Site d) : Measurable fun ω : Data d => U ω t x :=
   measurable_particleOdometer t x
 
-/-- `LatticeProb.ParticleDrivenAgree.Basic`'s `A` (the active count) is measurable, by `measurable_activeCount`. -/
+/-- `LatticeProb.Parking.ParticleDrivenAgree.Basic`'s `A` (the active count) is measurable, by `measurable_activeCount`. -/
 theorem measurable_A (t : ℕ) (x : Site d) : Measurable fun ω : Data d => A ω t x :=
   measurable_activeCount t x
 
-/-- `LatticeProb.ParticleDrivenAgree.Basic`'s `H` (the hole count) is measurable, by `measurable_holeCount`. -/
+/-- `LatticeProb.Parking.ParticleDrivenAgree.Basic`'s `H` (the hole count) is measurable, by `measurable_holeCount`. -/
 theorem measurable_H (t : ℕ) (x : Site d) : Measurable fun ω : Data d => H ω t x :=
   measurable_holeCount t x
 

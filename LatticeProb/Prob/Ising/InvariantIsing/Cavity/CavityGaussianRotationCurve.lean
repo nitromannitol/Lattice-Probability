@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/InvariantIsing/Cavity/CavityGaussianRotationCurve.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.InvariantIsing.Cavity.CavityGaussianRotationCurve in place of OAI.Probability.InvariantIsing.Cavity.CavityGaussianRotationCurve, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.InvariantIsing.Cavity.CavityGaussianPenalty (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.IsingPerceptron.GaussianIntegration; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Prob.Ising.InvariantIsing.Cavity.CavityGaussianRotationCurve in place of OAI.Probability.InvariantIsing.Cavity.CavityGaussianRotationCurve, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.InvariantIsing.Cavity.CavityGaussianPenalty (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Prob.Ising.IsingPerceptron.GaussianIntegration; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Prob.Ising.IsingPerceptron.GaussianIntegration
 

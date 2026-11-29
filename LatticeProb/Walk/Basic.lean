@@ -7,7 +7,7 @@ with a sign, rather than by the `2d` sites `± e_i`, so that summing over the
 neighbours of a site is a sum over a fixed type and `d = 0` needs no special
 case.  `dirVec` sends a direction to the unit vector it names, and
 `dirVec_eq_unit` identifies those vectors with the `unit i` of
-`LatticeProb.Site`.
+`LatticeProb.Lattice.Site`.
 
 A path of length `n` is a word `w : Fin n → Dir d`, read as a walk started at
 the origin.  `pos w k` is its position after `k` steps, constant once `k`

@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/Energy/PuncturedBallConnected.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.Energy.PuncturedBallConnected in place of OAI.Geometry.Cannon.Energy.PuncturedBallConnected; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.Energy.PuncturedBallConnected in place of OAI.Geometry.Cannon.Energy.PuncturedBallConnected; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

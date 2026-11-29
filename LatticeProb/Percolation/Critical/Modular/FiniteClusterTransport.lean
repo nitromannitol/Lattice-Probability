@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/Modular/FiniteClusterTransport.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.Modular.FiniteClusterTransport in place of OAI.Probability.CriticalPercolation.Modular.FiniteClusterTransport, and the module paths of local imports are changed in the same way;
+   changes: the module path is LatticeProb.Percolation.Critical.Modular.FiniteClusterTransport in place of OAI.Probability.CriticalPercolation.Modular.FiniteClusterTransport, and the module paths of local imports are changed in the same way;
    the unused declarations `restrictVertices_cluster_image`, `restrictVertices_clusterTail`, `restrictVertices_twoClusterEvent` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.Clusters.ClusterTail

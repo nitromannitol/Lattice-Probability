@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/Clusters/InfiniteUniqueness.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.Clusters.InfiniteUniqueness in place of OAI.Probability.CriticalPercolation.Clusters.InfiniteUniqueness, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Percolation.Critical.Clusters.InfiniteUniqueness in place of OAI.Probability.CriticalPercolation.Clusters.InfiniteUniqueness, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.Criticality.FiniteEnergy
 import LatticeProb.Percolation.Critical.Clusters.InfiniteUniquenessGeometry

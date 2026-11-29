@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlanarGraphs/ClosureRegionInside.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.ClosureRegionInside in place of OAI.Geometry.Cannon.PlanarGraphs.ClosureRegionInside, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.PlanarGraphs.ClosureRegionInside in place of OAI.Geometry.Cannon.PlanarGraphs.ClosureRegionInside, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlanarGraphs.Region
 

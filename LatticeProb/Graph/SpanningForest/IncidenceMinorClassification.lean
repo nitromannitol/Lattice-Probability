@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/IncidenceMinorClassification.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.IncidenceMinorClassification in place of OAI.Probability.SpanningForest.IncidenceMinorClassification, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.WeightedCauchyBinet (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.SpanningForest.ReducedLaplacian, LatticeProb.OpenAI.Probability.SpanningForest.IncidenceUnimodular, LatticeProb.OpenAI.Probability.SpanningForest.DisconnectedIncidence;
+   changes: the module path is LatticeProb.Graph.SpanningForest.IncidenceMinorClassification in place of OAI.Probability.SpanningForest.IncidenceMinorClassification, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.WeightedCauchyBinet (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Graph.SpanningForest.ReducedLaplacian, LatticeProb.Graph.SpanningForest.IncidenceUnimodular, LatticeProb.Graph.SpanningForest.DisconnectedIncidence;
    the unused declarations `weightedLaplacian_connected_list_partition` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Graph.SpanningForest.ReducedLaplacian

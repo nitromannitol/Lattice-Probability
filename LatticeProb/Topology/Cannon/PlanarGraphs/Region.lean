@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlanarGraphs/Region.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.Region in place of OAI.Geometry.Cannon.PlanarGraphs.Region; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.PlanarGraphs.Region in place of OAI.Geometry.Cannon.PlanarGraphs.Region; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

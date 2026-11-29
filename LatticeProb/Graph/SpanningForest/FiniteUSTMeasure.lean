@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/FiniteUSTMeasure.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.FiniteUSTMeasure in place of OAI.Probability.SpanningForest.FiniteUSTMeasure, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.FiniteUSTMeasure in place of OAI.Probability.SpanningForest.FiniteUSTMeasure, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import LatticeProb.Graph.SpanningForest.Definitions
 
 namespace OAI

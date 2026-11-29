@@ -2,7 +2,7 @@
 The particle-driven construction of the particle-hole process, and the
 statement that it has the same law as the stack construction.
 
-In `LatticeProb.ParticleHole` the randomness sits at the SITES: the `j`-th
+In `LatticeProb.Parking.ParticleHole` the randomness sits at the SITES: the `j`-th
 departure from `y` follows `stack (y, j)`, so adding a particle at a site
 shifts which instruction every later departure from that site reads and no
 pathwise coupling in the configuration survives.  The construction here puts

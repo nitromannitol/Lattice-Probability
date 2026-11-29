@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/Clusters/ClusterTail.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.Clusters.ClusterTail in place of OAI.Probability.CriticalPercolation.Clusters.ClusterTail, and the module paths of local imports are changed in the same way;
+   changes: the module path is LatticeProb.Percolation.Critical.Clusters.ClusterTail in place of OAI.Probability.CriticalPercolation.Clusters.ClusterTail, and the module paths of local imports are changed in the same way;
    the unused declarations `lowerSemicontinuous_real_clusterTail`, `subcritical_uniform_clusterTail` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.GraphGeometry.OpenGraphIso

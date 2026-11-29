@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlaneTopology/FiniteSupport.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.FiniteSupport in place of OAI.Geometry.Cannon.PlaneTopology.FiniteSupport, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Plane, LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.HomeoPlane (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Arc;
+   changes: the module path is LatticeProb.Topology.Cannon.PlaneTopology.FiniteSupport in place of OAI.Geometry.Cannon.PlaneTopology.FiniteSupport, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Plane, LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.HomeoPlane (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Topology.Cannon.PlaneTopology.Arc;
    the unused declarations `IsRegularDisk.isPathConnected`, `IsRegularDisk.punctured_pathConnected`, `regular_disk_chart_arc` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlaneTopology.Arc

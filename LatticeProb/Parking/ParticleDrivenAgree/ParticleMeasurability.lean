@@ -10,7 +10,7 @@ import LatticeProb.Parking.ParticleDrivenAgree.Reads
 
 Every field of the particle-driven state is a measurable function of its data.
 
-`LatticeProb.ParticleDrivenAgree.Measurability` proves this for the stack construction.  The
+`LatticeProb.Parking.ParticleDrivenAgree.Measurability` proves this for the stack construction.  The
 passage between the two constructions is an equality of pushforward measures,
 and a pushforward along a map that is not measurable is zero, so the same has
 to be known of the particle-driven construction before the equality can even be

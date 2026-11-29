@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalZ3/Conditioning.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalZ3.Conditioning in place of OAI.Probability.CriticalZ3.Conditioning, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalZ3.SeedTrials (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.CriticalZ3.ProductCylinder; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Percolation.CriticalZ3.Conditioning in place of OAI.Probability.CriticalZ3.Conditioning, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalZ3.SeedTrials (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Percolation.CriticalZ3.ProductCylinder; statements and proofs are unchanged. -/
 import LatticeProb.Percolation.CriticalZ3.ProductCylinder
 
 namespace OAI

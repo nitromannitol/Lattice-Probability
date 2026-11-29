@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/ProductMeasure/FiniteOpenWitness.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.FiniteOpenWitness in place of OAI.Probability.CriticalPercolation.ProductMeasure.FiniteOpenWitness, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.ContinuousExpectWeights (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.CriticalPercolation.GraphGeometry.HitEvent, LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.Density;
+   changes: the module path is LatticeProb.Percolation.Critical.ProductMeasure.FiniteOpenWitness in place of OAI.Probability.CriticalPercolation.ProductMeasure.FiniteOpenWitness, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.ContinuousExpectWeights (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Percolation.Critical.GraphGeometry.HitEvent, LatticeProb.Percolation.Critical.ProductMeasure.Density;
    the unused declarations `continuous_real_law_finite`, `continuous_real_law_restrict`, `lowerSemicontinuous_real_finiteWitness`, `exists_lower_parameter` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.GraphGeometry.HitEvent

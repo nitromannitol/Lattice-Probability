@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/ProductMeasure/MonotoneIndicatorUpper.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.MonotoneIndicatorUpper in place of OAI.Probability.CriticalPercolation.ProductMeasure.MonotoneIndicatorUpper, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.Modular.DensityModular (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.FiniteOpenWitness, LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.Density;
+   changes: the module path is LatticeProb.Percolation.Critical.ProductMeasure.MonotoneIndicatorUpper in place of OAI.Probability.CriticalPercolation.ProductMeasure.MonotoneIndicatorUpper, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.Modular.DensityModular (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Percolation.Critical.ProductMeasure.FiniteOpenWitness, LatticeProb.Percolation.Critical.ProductMeasure.Density;
    the unused declarations `finite_harris`, `finite_restriction_harris`, `harris_finiteWitness` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.ProductMeasure.FiniteOpenWitness

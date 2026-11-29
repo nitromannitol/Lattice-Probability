@@ -12,7 +12,7 @@ then every legal `u` satisfies `u k ≤ w` at every step `k`.
 
 The statement is recorded here as a proposition so that a formalization citing the principle
 can carry it as an explicit hypothesis; it is proved in
-`LatticeProb.External.FeyMeesterRedigLeastActionProved`.
+`LatticeProb.Sandpile.FeyMeesterRedigLeastActionProved`.
 -/
 
 namespace LatticeProb.External

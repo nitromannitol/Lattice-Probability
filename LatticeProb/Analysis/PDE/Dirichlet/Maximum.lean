@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Analysis/PDE/Dirichlet/Maximum.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Analysis.PDE.Dirichlet.Maximum in place of OAI.Analysis.PDE.Dirichlet.Maximum; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Analysis.PDE.Dirichlet.Maximum in place of OAI.Analysis.PDE.Dirichlet.Maximum; statements and proofs are unchanged. -/
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus

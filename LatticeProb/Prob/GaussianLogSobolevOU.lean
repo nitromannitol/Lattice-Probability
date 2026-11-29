@@ -1,7 +1,7 @@
 /-
 # The Ornstein–Uhlenbeck (Mehler) semigroup for the Gaussian log-Sobolev route
 
-`LatticeProb.GaussianLogSobolev n` (`LatticeProb/External/GaussianLogSobolev.lean`) is the cited
+`LatticeProb.GaussianLogSobolev n` (`LatticeProb/Prob/GaussianLogSobolev.lean`) is the cited
 Gaussian log-Sobolev inequality.  This module builds the Ornstein–Uhlenbeck layer that the
 entropy-dissipation proof of the `n = 1` instance runs on:
 

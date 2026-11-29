@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlaneTopology/RadialStable.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.RadialStable in place of OAI.Geometry.Cannon.PlaneTopology.RadialStable, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.CrosscutIncidenceLocal, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.IncidentSubsetPatch (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.TameInitialInterval, LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Portion, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.RegionBoundaryHitsOpen, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.Region;
+   changes: the module path is LatticeProb.Topology.Cannon.PlaneTopology.RadialStable in place of OAI.Geometry.Cannon.PlaneTopology.RadialStable, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.CrosscutIncidenceLocal, LatticeProb.OpenAI.Geometry.Cannon.PlanarGraphs.IncidentSubsetPatch (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Topology.Cannon.PlaneTopology.TameInitialInterval, LatticeProb.Topology.Cannon.PlaneTopology.Portion, LatticeProb.Topology.Cannon.PlanarGraphs.RegionBoundaryHitsOpen, LatticeProb.Topology.Cannon.PlanarGraphs.Region;
    the unused declarations `slit_discrete_labels_constant`, `tame_slit_connected`, `connected_graph_crosscut` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlaneTopology.TameInitialInterval

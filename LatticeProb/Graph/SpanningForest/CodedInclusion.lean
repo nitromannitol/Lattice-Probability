@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/CodedInclusion.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.CodedInclusion in place of OAI.Probability.SpanningForest.CodedInclusion, and the module paths of local imports are changed in the same way;
+   changes: the module path is LatticeProb.Graph.SpanningForest.CodedInclusion in place of OAI.Probability.SpanningForest.CodedInclusion, and the module paths of local imports are changed in the same way;
    the unused declarations `codeTransferCurrent_one`, `code_uniform_tree_inclusion_ratio` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import LatticeProb.Graph.SpanningForest.CodedMatrixTree
 import LatticeProb.Graph.SpanningForest.MarkedGram

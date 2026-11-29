@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/GraphGeometry/Link.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.GraphGeometry.Link in place of OAI.Probability.CriticalPercolation.GraphGeometry.Link; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Percolation.Critical.GraphGeometry.Link in place of OAI.Probability.CriticalPercolation.GraphGeometry.Link; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

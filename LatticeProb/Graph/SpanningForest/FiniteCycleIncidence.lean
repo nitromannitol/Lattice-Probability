@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/FiniteCycleIncidence.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.FiniteCycleIncidence in place of OAI.Probability.SpanningForest.FiniteCycleIncidence, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.FiniteCycleIncidence in place of OAI.Probability.SpanningForest.FiniteCycleIncidence, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import LatticeProb.Graph.SpanningForest.AlgebraicCycleSpace
 
 namespace OAI

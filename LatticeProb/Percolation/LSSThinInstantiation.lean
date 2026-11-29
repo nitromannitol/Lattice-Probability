@@ -1,7 +1,7 @@
 /-
 # Instantiation of the thin-form complement bridge on the planar carrier
 
-The deterministic complement bridge of `LatticeProb.Prob.Percolation.LSSThinComplement` is
+The deterministic complement bridge of `LatticeProb.Percolation.LSSThinComplement` is
 stated for a general carrier `S → Bool`.  This module instantiates it on the concrete planar
 carrier `ℤ × ℤ`, with finite-range parameter `k = 2`, which is the carrier and range of the
 thin-form domination input.  It proves the carrier-specific transport lemmas — the finite-range

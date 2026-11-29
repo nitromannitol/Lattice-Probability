@@ -2,7 +2,7 @@
 Ported from the Exploding-Sandpiles repository (Apache-2.0): `Exploding/Support/ExtMHBase.lean`
 and the king-graph section of `Exploding/Support/ExtMHCount.lean`. Names and statements are
 kept; the namespace is `LatticeProb.Percolation.Peierls`, and the site, lattice and component
-notions are those of `LatticeProb/Site.lean`.
+notions are those of `LatticeProb/Lattice/Site.lean`.
 -/
 import LatticeProb.Percolation.ProductDomination.Basic
 

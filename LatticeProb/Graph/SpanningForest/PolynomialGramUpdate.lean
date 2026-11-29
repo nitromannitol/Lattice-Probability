@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/PolynomialGramUpdate.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.PolynomialGramUpdate in place of OAI.Probability.SpanningForest.PolynomialGramUpdate, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.GramDeterminantUpdate (not copied here) is replaced by the imports of the copied modules it reaches,
+   changes: the module path is LatticeProb.Graph.SpanningForest.PolynomialGramUpdate in place of OAI.Probability.SpanningForest.PolynomialGramUpdate, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.SpanningForest.GramDeterminantUpdate (not copied here) is replaced by the imports of the copied modules it reaches,
    namely ;
    the unused declarations `det_polynomial_gram_update` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib

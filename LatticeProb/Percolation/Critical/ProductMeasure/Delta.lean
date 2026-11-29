@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalPercolation/ProductMeasure/Delta.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.Delta in place of OAI.Probability.CriticalPercolation.ProductMeasure.Delta, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.ProbOr (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.Potential, LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.Prob;
+   changes: the module path is LatticeProb.Percolation.Critical.ProductMeasure.Delta in place of OAI.Probability.CriticalPercolation.ProductMeasure.Delta, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalPercolation.ProductMeasure.ProbOr (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Percolation.Critical.ProductMeasure.Potential, LatticeProb.Percolation.Critical.ProductMeasure.Prob;
    the unused declarations `delta_eq_pivotal` (they need modules not copied here) are omitted; statements and proofs of the declarations kept are unchanged. -/
 import Mathlib
 import LatticeProb.Percolation.Critical.ProductMeasure.Potential

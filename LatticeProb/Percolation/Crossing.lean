@@ -23,7 +23,7 @@ Moved from nitromannitol/Divisible-Sandpile-Percolation, Apache-2.0; copyright
 `Site 2` here is `LatticeProb.Site 2` (`Fin 2 → ℤ`), the library's general
 `d`-dimensional lattice site at `d = 2`; this is a different type from
 `LatticeProb.Lattice.Planar.Site := ℤ × ℤ` (the rotor-formalization plane),
-even though both model the same lattice `ℤ²`.  `LatticeProb.Prob.Percolation.
+even though both model the same lattice `ℤ²`.  `LatticeProb.Percolation.
 BondPercolation` uses the latter; nothing here is unified with it, since the
 two types are not definitionally equal.
 -/

@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/SpanningForest/SubtypeSubsetSums.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.SpanningForest.SubtypeSubsetSums in place of OAI.Probability.SpanningForest.SubtypeSubsetSums; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Graph.SpanningForest.SubtypeSubsetSums in place of OAI.Probability.SpanningForest.SubtypeSubsetSums; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

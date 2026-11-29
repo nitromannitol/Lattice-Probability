@@ -1,7 +1,7 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalZ3/Scales.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalZ3.Scales in place of OAI.Probability.CriticalZ3.Scales, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalZ3.Extension (not copied here) is replaced by the imports of the copied modules it reaches,
-   namely LatticeProb.OpenAI.Probability.CriticalZ3.Conditioning;
+   changes: the module path is LatticeProb.Percolation.CriticalZ3.Scales in place of OAI.Probability.CriticalZ3.Scales, and the module paths of local imports are changed in the same way; the import of LatticeProb.OpenAI.Probability.CriticalZ3.Extension (not copied here) is replaced by the imports of the copied modules it reaches,
+   namely LatticeProb.Percolation.CriticalZ3.Conditioning;
    the declarations of the namespace OAI.CriticalZ3 of this file (the law and scale data of a percolation model,
    which need modules not copied here) are omitted, and `_root_.OAI.MeasureTheory`, a namespace of those modules,
    is removed from an `open` command; statements and proofs of the declarations kept are unchanged. -/

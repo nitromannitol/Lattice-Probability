@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlaneTopology/TameGraphFlatChart.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.TameGraphFlatChart in place of OAI.Geometry.Cannon.PlaneTopology.TameGraphFlatChart, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.PlaneTopology.TameGraphFlatChart in place of OAI.Geometry.Cannon.PlaneTopology.TameGraphFlatChart, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlaneTopology.Straight
 import LatticeProb.Topology.Cannon.PlanarGraphs.GraphShear

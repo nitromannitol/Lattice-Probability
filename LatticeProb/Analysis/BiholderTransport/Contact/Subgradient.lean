@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Analysis/BiholderTransport/Contact/Subgradient.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Analysis.BiholderTransport.Contact.Subgradient in place of OAI.Analysis.BiholderTransport.Contact.Subgradient; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Analysis.BiholderTransport.Contact.Subgradient in place of OAI.Analysis.BiholderTransport.Contact.Subgradient; statements and proofs are unchanged. -/
 import Mathlib
 
 namespace OAI

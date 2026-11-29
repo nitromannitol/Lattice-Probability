@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Analysis/BiholderTransport/Volume/Measurable.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Analysis.BiholderTransport.Volume.Measurable in place of OAI.Analysis.BiholderTransport.Volume.Measurable, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Analysis.BiholderTransport.Volume.Measurable in place of OAI.Analysis.BiholderTransport.Volume.Measurable, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Analysis.BiholderTransport.Contact.Subgradient
 

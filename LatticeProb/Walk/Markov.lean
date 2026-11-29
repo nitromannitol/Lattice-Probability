@@ -41,7 +41,7 @@ variable {d : ℕ}
 
 /-- The law of one increment of simple random walk: uniform on the `2d` unit
 vectors.  This is `LatticeProb.instructionLaw` at the origin, the measure the
-instruction stacks of `LatticeProb.IID` are built from. -/
+instruction stacks of `LatticeProb.Prob.IID` are built from. -/
 noncomputable def incLaw (d : ℕ) : Measure (Site d) := instructionLaw (0 : Site d)
 
 theorem incLaw_univ (hd : 0 < d) : incLaw d Set.univ = 1 := by

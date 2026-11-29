@@ -25,7 +25,7 @@ concentration inequality for Lipschitz functions, so
 `LatticeProb.gaussian_lipschitz_concentration_unconditional` uses no cited input.
 
 `GaussianLogSobolev` holds for every `n`: it is proved in
-`LatticeProb.External.GaussianLogSobolevProved` (`LatticeProb.gaussianLogSobolev_holds`).
+`LatticeProb.Prob.GaussianLogSobolevProved` (`LatticeProb.gaussianLogSobolev_holds`).
 -/
 
 noncomputable section

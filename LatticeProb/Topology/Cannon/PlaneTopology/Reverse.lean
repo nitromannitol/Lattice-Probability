@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Geometry/Cannon/PlaneTopology/Reverse.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Geometry.Cannon.PlaneTopology.Reverse in place of OAI.Geometry.Cannon.PlaneTopology.Reverse, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Topology.Cannon.PlaneTopology.Reverse in place of OAI.Geometry.Cannon.PlaneTopology.Reverse, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import Mathlib
 import LatticeProb.Topology.Cannon.PlaneTopology.Lift
 import LatticeProb.Topology.Cannon.PlaneTopology.FiniteSupport

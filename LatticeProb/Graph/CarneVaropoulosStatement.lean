@@ -9,7 +9,7 @@ and Networks*, Theorem 13.4): `P_x(X_n = y) ≤ 2 √(deg y / deg x) e^{-dist(x,
 `n ≥ 1`.
 
 The statement is recorded here as a proposition so that a formalization citing the bound can
-carry it as an explicit hypothesis; it is proved in `LatticeProb.External.CarneVaropoulosProved`.
+carry it as an explicit hypothesis; it is proved in `LatticeProb.Graph.CarneVaropoulosProved`.
 -/
 
 namespace LatticeProb.External

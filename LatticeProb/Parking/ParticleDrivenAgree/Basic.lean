@@ -16,7 +16,7 @@ The parking model of `parking.tex` and its divisible-sandpile analogue, modelled
 follows (`parking.tex`, Sections 1 and 3).
 
 - The particle-hole process, its labelled particles, the instruction stacks and the uniform
-  variables are `LatticeProb.ParticleHole`. A realization is driven by the triple
+  variables are `LatticeProb.Parking.ParticleHole`. A realization is driven by the triple
   `(η, stack, rank)`; the law of the triple is the product of the i.i.d. law of `η`, the stack
   law of the walk, and independent uniforms.
 - `U_n(x)` is the number of departures from `x` in the first `n` rounds, `A_t(x)` the active

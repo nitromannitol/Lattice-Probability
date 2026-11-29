@@ -39,7 +39,7 @@ paper's own direction-sum form rather than through `neighborFinset`, since
 that is the form the toppling recursion is proved in.
 
 The name `LatticeProb.nbrSum` is already taken (the library's existing
-real-valued neighbour sum, `LatticeProb/Site.lean`); the integer-valued sum
+real-valued neighbour sum, `LatticeProb/Lattice/Site.lean`); the integer-valued sum
 here is `nbrSumZ`, matching the source repo's own choice of name for exactly
 this reason.
 -/

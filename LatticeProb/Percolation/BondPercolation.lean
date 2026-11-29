@@ -14,7 +14,7 @@ Yuval Peres.  Sources:
 * the closing "Bernoulli(p) on finitely many bonds" section of
   `Rotor/Support/FiniteProduct.lean` (`bondLaw_cyl`, `bondLaw_eq_sum`,
   `bondLaw_toReal_eq_fpr`), which connects the finite-parameter Russo/pivotal
-  calculus of `LatticeProb.Prob.Percolation.FiniteProductPivotal` to `bondLaw`.
+  calculus of `LatticeProb.Percolation.FiniteProductPivotal` to `bondLaw`.
 
 `Rotor/Percolation.lean` also imports `Rotor.External.LSS`, whose remaining
 content (`bernoulliField`, `IsIncreasing`, `KDependent`, `LSS`) is not needed
@@ -45,7 +45,7 @@ product of independent Bernoulli(`p`) coordinates.  `IsOpenPath` and
 an open path to the `ℓ^∞`-sphere of radius `r` about it.
 
 The rest of the file develops the finite-dimensional structure of `bondLaw`
-needed to apply Russo's formula (`LatticeProb.Prob.Percolation.
+needed to apply Russo's formula (`LatticeProb.Percolation.
 FiniteProductPivotal`) to it: an event determined by finitely many bonds
 (`BondDetermined`) has a probability that is a finite sum over the
 configurations of those bonds (`bondLaw_half_eq_sum`, `bondLaw_eq_sum`), which
@@ -286,7 +286,7 @@ theorem bondLaw_eq_sum (p : NNReal) (hp : p ≤ 1) (F : Finset (Sym2 Site)) {E :
   · exact MeasureTheory.measure_empty
 
 /-- The finite model of `bondLaw p` on the bonds `F` is the finite-parameter
-probability `fpr` of `LatticeProb.Prob.Percolation.FiniteProductPivotal`, on
+probability `fpr` of `LatticeProb.Percolation.FiniteProductPivotal`, on
 the parameters `par b = p` for every bond `b ∈ F`, restricted to the event
 `{ξ | extF F ξ ∈ E}`. -/
 theorem bondLaw_toReal_eq_fpr (p : NNReal) (hp : p ≤ 1) (F : Finset (Sym2 Site)) {E : Set BondConfig}

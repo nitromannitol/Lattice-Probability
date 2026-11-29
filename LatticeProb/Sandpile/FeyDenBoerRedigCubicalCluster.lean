@@ -15,7 +15,7 @@ starting at zero and increasing by zero or one. A legal procedure starts with ze
 odometer, stabilizes in finite time and has stable terminal configuration. Its terminal
 positive-odometer support is the integer cube. The upper-radius and particle-cluster
 conclusions are omitted. It is proved in
-`LatticeProb.External.FeyDenBoerRedigCubicalClusterProved` (`feyDenBoerRedigCubicalCluster_holds`).
+`LatticeProb.Sandpile.FeyDenBoerRedigCubicalClusterProved` (`feyDenBoerRedigCubicalCluster_holds`).
 -/
 
 namespace LatticeProb.External

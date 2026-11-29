@@ -4,7 +4,7 @@ Rounding a point of `ℝ^d` to the nearest site of `ℤ^d`, moved from
 `Exploding/Support/Gen.lean`.  There the rounding assembles the continuum
 scaling-limit statements of `exploding.tex` (Theorem 5.2, Theorem 1.3); the
 facts here are paper-independent: they only compare `nearestSite y` with `y`
-and with `LatticeProb.box`, the sup-norm box already in `LatticeProb.Site`
+and with `LatticeProb.box`, the sup-norm box already in `LatticeProb.Lattice.Site`
 (the source repo's own `cent d n = {x | ∀ i, |x i| ≤ n}` is the same set,
 under a different name, as `LatticeProb.box d n`; this file uses the shared
 name).

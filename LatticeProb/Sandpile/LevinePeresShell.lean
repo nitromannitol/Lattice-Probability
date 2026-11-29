@@ -18,7 +18,7 @@ ball. Levine and Peres count the chips emitted at a site, `2d` per toppling, so 
 
 The printed claim bounds the abelian odometer. The parallel odometer `podo t` stays below it at
 every time `t` by the least action principle, so the statement below, phrased with `podo`,
-follows from the printed one. It is proved in `LatticeProb.External.LevinePeresShellProved`
+follows from the printed one. It is proved in `LatticeProb.Sandpile.LevinePeresShellProved`
 (`levinePeresShellBound_holds`).
 -/
 

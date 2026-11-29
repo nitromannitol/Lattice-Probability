@@ -29,7 +29,7 @@ Results.
 
 The arguments are those given for `ℤ^3` in OpenAI's math repository
 (https://github.com/openai/math, commit 4eaee875, file lean/OAI/Probability/CriticalZ3/Basic.lean,
-Apache License 2.0; copied in `LatticeProb.OpenAI.Probability.CriticalZ3.Basic`), written here
+Apache License 2.0; copied in `LatticeProb.Percolation.CriticalZ3.Basic`), written here
 for a general graph and a general law with independent coordinates.
 -/
 import Mathlib

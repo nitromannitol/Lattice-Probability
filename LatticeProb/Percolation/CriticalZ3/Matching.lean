@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalZ3/Matching.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.CriticalZ3.Matching in place of OAI.Probability.CriticalZ3.Matching, and the module paths of local imports are changed in the same way;
+   changes: the module path is LatticeProb.Percolation.CriticalZ3.Matching in place of OAI.Probability.CriticalZ3.Matching, and the module paths of local imports are changed in the same way;
    `_root_.OAI.MeasureTheory`, a namespace of modules not copied here, is removed from the `open` commands;
    statements and proofs are unchanged. -/
 import LatticeProb.Percolation.CriticalZ3.PlanarBoundary

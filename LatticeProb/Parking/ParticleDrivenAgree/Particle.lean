@@ -10,7 +10,7 @@ The particle-driven construction of the process, in which every particle
 carries its own walk and its own uniform variables.  This is the construction
 `parking.tex` couples in `lem:one-particle` and `lem:tagged-monotonicity`,
 where "every particle they share" gets "the same walk and the same uniform
-variables"; the stack construction of `LatticeProb.ParticleHole` cannot express
+variables"; the stack construction of `LatticeProb.Parking.ParticleHole` cannot express
 that coupling, because adding a particle at a site changes which instruction
 each later departure from that site reads.
 

@@ -1,6 +1,6 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/InvariantIsing/Gaussian/GaussianMaximumComparison.lean, Apache License 2.0;
-   changes: the module path is LatticeProb.OpenAI.Probability.InvariantIsing.Gaussian.GaussianMaximumComparison in place of OAI.Probability.InvariantIsing.Gaussian.GaussianMaximumComparison, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
+   changes: the module path is LatticeProb.Prob.Ising.InvariantIsing.Gaussian.GaussianMaximumComparison in place of OAI.Probability.InvariantIsing.Gaussian.GaussianMaximumComparison, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
 import LatticeProb.Prob.Ising.InvariantIsing.Core.FiniteGaussianMaximum
 
 namespace OAI

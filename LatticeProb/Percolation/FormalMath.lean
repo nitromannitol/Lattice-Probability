@@ -16,6 +16,6 @@ that is needed for
 * `Percolation.Literature.setBernoulli_map_relabel`: invariance of the law of Bernoulli bond
   percolation under relabelling the pairs of vertices along an equivalence.
 
-The files below `Vendor/FormalMathPercolation/` are the original sources with the module paths of
+The files below `Percolation/FormalMath/` are the original sources with the module paths of
 their `import` lines rewritten; `LICENSE` and `NOTICE` of the original are kept in that directory.
 -/
