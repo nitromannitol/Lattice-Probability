@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournOccupationLowerBound at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
+   source module ReflectedGMS.Forms.SojournOccupationLowerBound at commit fdb5cad; the module paths of local imports are changed, unused instance arguments are omitted from some theorems, and unused section hypotheses are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SojournSquaredJumpIdentity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnClockCompatibility
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
@@ -427,7 +427,7 @@ variable {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hG hm hmsum
 
-omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] hG hm hmsum in
 /-- Under each starting law the raw occupation coincides with the dyadic occupation. -/
 theorem lintegral_rawOccupation_eq_stationary (u : V → ℝ) (T : ℝ≥0) (z : V) :
     (∫⁻ ω, rawOccupation PF G m u T ω ∂PF.P z) =
@@ -447,7 +447,7 @@ theorem ofReal_energy_le_tsum_lintegral_edgeJumpSum {u : V → ℝ} (hu : G.HasF
   rw [← lintegral_stationaryJumpOccupation_reflectedSpeedLaw h hG hm hmsum hu T,
     lintegral_reflectedSpeedLaw_eq_tsum]
   refine ENNReal.tsum_le_tsum fun z => mul_le_mul' le_rfl ?_
-  rw [← lintegral_rawOccupation_eq_stationary h hG hm hmsum u T z]
+  rw [← lintegral_rawOccupation_eq_stationary h u T z]
   exact lintegral_rawOccupation_le_edgeJumpSum h hG hm z hu T
 
 end Stationary

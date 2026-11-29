@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PredictableJumpOccupation at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
+   source module ReflectedGMS.Forms.PredictableJumpOccupation at commit fdb5cad; the module paths of local imports are changed, unused instance arguments are omitted from some theorems, and an unused binder name is prefixed with an underscore. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Process.MartingaleIngredients
 import Mathlib.MeasureTheory.Function.Piecewise
@@ -101,7 +101,7 @@ private noncomputable def predictableGridTime (n : ℕ) : ℕ → ℝ≥0
   | k + 1 => k * predictableGridWidth n
 
 private noncomputable def predictableStep
-    {Ω : Type*} [MeasurableSpace Ω] (F : Filtration ℝ≥0 ‹MeasurableSpace Ω›)
+    {Ω : Type*} [MeasurableSpace Ω] (_F : Filtration ℝ≥0 ‹MeasurableSpace Ω›)
     (a : ℝ≥0 → Ω → ℝ) (n : ℕ) (t : ℝ≥0) (ω : Ω) : ℝ :=
   a (predictableGridTime n ((predictableGridPartition n).index t)) ω
 

@@ -39,8 +39,8 @@ theorem finiteTraceDiscountPrefix_le_one {alpha : ℝ} {t : ℕ → ℝ}
   | zero => simp [finiteTraceDiscountPrefix]
   | succ N ih =>
       rw [finiteTraceDiscountPrefix, Finset.prod_range_succ]
-      exact mul_le_one₀ ih bot_le
-        (finiteTraceHoldingDiscount_le_one halpha (ht N))
+      exact (mul_le_mul_of_nonneg_right ih bot_le).trans
+        ((one_mul _).trans_le (finiteTraceHoldingDiscount_le_one halpha (ht N)))
 
 private theorem finiteTrace_discount_telescope {alpha : ℝ} {t : ℕ → ℝ}
     (halpha : 0 < alpha) (ht : ∀ n, 0 ≤ t n) (N : ℕ) :
@@ -64,7 +64,7 @@ private theorem finiteTrace_discount_telescope {alpha : ℝ} {t : ℕ → ℝ}
       have hprefix : finiteTraceDiscountPrefix alpha t (N + 1) = D * d := by
         simp [finiteTraceDiscountPrefix, D, d, Finset.prod_range_succ]
       rw [hprefix]
-      have hDd : D * d ≤ 1 := mul_le_one₀ hD bot_le hd
+      have hDd : D * d ≤ 1 := (mul_le_mul_of_nonneg_right hD bot_le).trans ((one_mul _).trans_le hd)
       have hDtop : D ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top hD
       have hdtop : d ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top hd
       have hsubD : 1 - D ≠ ∞ := ENNReal.sub_ne_top ENNReal.one_ne_top

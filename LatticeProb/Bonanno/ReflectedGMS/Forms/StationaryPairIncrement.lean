@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused or redundant tactics are removed, and unused instance arguments are omitted from some theorems. -/
+   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused or redundant tactics are removed, unused instance arguments are omitted from some theorems, and unused section hypotheses are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupEnergyBound
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CadlagJumpPartitionFatou
@@ -146,7 +146,7 @@ theorem reflectedSpeedLaw_pair_eq (t s : ℝ≥0) (x : V) (b : Option V) :
   rw [ENNReal.tsum_mul_right, ← reflectedSpeedLaw_apply_eq_tsum PF m hm1,
     reflectedSpeedLaw_vertex_eq h hG hm hmsum]
 
-omit [Nontrivial V] in
+omit [Nontrivial V] hG hm hmsum in
 /-- The `none` fibre is null under the speed mixture as well. -/
 theorem reflectedSpeedLaw_none_eq_zero (t : ℝ≥0) :
     reflectedSpeedLaw PF m {ω | PF.X t ω = none} = 0 := by
@@ -182,9 +182,9 @@ theorem map_pair_reflectedSpeedLaw_eq (t s : ℝ≥0) :
   cases a with
   | none =>
       have hz : reflectedSpeedLaw PF m {ω | PF.X t ω = none ∧ PF.X (t + s) ω = b} = 0 :=
-        measure_mono_null (fun ω hω => hω.1) (reflectedSpeedLaw_none_eq_zero h hG hm hmsum t)
+        measure_mono_null (fun ω hω => hω.1) (reflectedSpeedLaw_none_eq_zero h t)
       have hz0 : reflectedSpeedLaw PF m {ω | PF.X 0 ω = none ∧ PF.X s ω = b} = 0 :=
-        measure_mono_null (fun ω hω => hω.1) (reflectedSpeedLaw_none_eq_zero h hG hm hmsum 0)
+        measure_mono_null (fun ω hω => hω.1) (reflectedSpeedLaw_none_eq_zero h 0)
       rw [hz, hz0]
   | some x =>
       have h0 := reflectedSpeedLaw_pair_eq h hG hm hmsum 0 s x b

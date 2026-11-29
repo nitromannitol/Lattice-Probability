@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaTransitionReversibility at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
+   source module ReflectedGMS.Forms.AreaTransitionReversibility at commit fdb5cad; the module paths of local imports are changed, unused instance arguments are omitted from some theorems, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AreaCylinderShiftIdentity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
@@ -300,11 +300,11 @@ theorem reflected_transition_detailedBalance_of_positive_speed
       ((measurable_reflected_vertexProbability h x y).const_mul _)
       ((measurable_reflected_vertexProbability h y x).const_mul _)
       (fun s _ => ⟨mul_nonneg hcx0 (reflected_vertexProbability_mem_Icc PF x y s).1,
-        mul_le_one₀ hcx1 (reflected_vertexProbability_mem_Icc PF x y s).1
-          (reflected_vertexProbability_mem_Icc PF x y s).2⟩)
+        (mul_le_mul_of_nonneg_right hcx1 (reflected_vertexProbability_mem_Icc PF x y s).1).trans
+          ((one_mul _).trans_le (reflected_vertexProbability_mem_Icc PF x y s).2)⟩)
       (fun s _ => ⟨mul_nonneg hcy0 (reflected_vertexProbability_mem_Icc PF y x s).1,
-        mul_le_one₀ hcy1 (reflected_vertexProbability_mem_Icc PF y x s).1
-          (reflected_vertexProbability_mem_Icc PF y x s).2⟩)
+        (mul_le_mul_of_nonneg_right hcy1 (reflected_vertexProbability_mem_Icc PF y x s).1).trans
+          ((one_mul _).trans_le (reflected_vertexProbability_mem_Icc PF y x s).2)⟩)
       (fun s _ => continuousWithinAt_const.mul
         (reflected_vertexProbability_rightContinuous h x y s))
       (fun s _ => continuousWithinAt_const.mul
