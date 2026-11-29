@@ -78,7 +78,7 @@ theorem revExt_zero_eq_tip (hR3 : ExtExists) {W : ℝ → ℝ} (hW : Continuous 
     · rw [hr_def, ← h, hτ0]
     · exact (hτ0 ▸ hτm h0I hTs h).le
   have hhull : revHull W' (T - s) = γ '' Ioc 0 r := by
-    rw [hW'_def, WeldingConsistency.revHull_shift_eq hW hW0 hsT, hτK _ hTs]
+    rw [hW'_def, WeldingConsistency.revHull_shift_eq hW hsT, hτK _ hTs]
   -- the closure of the shifted hull misses the tip
   have hcl : closure (revHull W' (T - s)) ⊆ γ '' Icc 0 r := by
     rw [hhull]

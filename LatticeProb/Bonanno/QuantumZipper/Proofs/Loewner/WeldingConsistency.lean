@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.WeldingConsistency at commit fdb5cad; only the module paths of local imports are changed; unused section hypotheses are omitted. -/
+   source module QuantumZipper.Proofs.Loewner.WeldingConsistency at commit fdb5cad; only the module paths of local imports are changed; unused section hypotheses are omitted and an unused binder is renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CoreArc1
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm14.WeldingData
 import LatticeProb.Bonanno.QuantumZipper.Zipper.Welding
@@ -205,6 +205,7 @@ theorem revHull_eq_fwdHull_trev {t : ℝ} (ht : 0 < t) :
     revHull W t = fwdHull (ArcDriver.trev W t) t :=
   LoewnerAlgebra.revHull_eq_fwdHull_timeRev W hW hW0 ht
 
+omit hW0 in
 theorem revHull_shift_eq {s t : ℝ} (hst : s < t) :
     revHull (fun r => W (s + r) - W s) (t - s) = fwdHull (ArcDriver.trev W t) (t - s) := by
   rw [← trev_trev_eq (W := W)]
@@ -216,6 +217,7 @@ theorem revMap_comp {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) {z : ℂ} (hz : z
   have := ReverseFlow.revMap_add W hW z hz hs (sub_nonneg.2 hst)
   rwa [show s + (t - s) = t by ring] at this
 
+omit hW0 in
 theorem shift_spec {s t : ℝ} (hst : s < t) {z : ℂ} (hz : z ∈ H) :
     revMap (fun r => W (s + r) - W s) (t - s) z ∈ H \ fwdHull (ArcDriver.trev W t) (t - s) ∧
       fwdMap (ArcDriver.trev W t) (t - s) (revMap (fun r => W (s + r) - W s) (t - s) z) = z := by
@@ -223,6 +225,7 @@ theorem shift_spec {s t : ℝ} (hst : s < t) {z : ℂ} (hz : z ∈ H) :
   exact ArcDriver.revMap_trev_spec (continuous_trev' hW) (trev_zero' (W := W))
     (by linarith) hz
 
+omit hW0 in
 theorem shift_inv_spec {s t : ℝ} (hst : s < t) {p : ℂ}
     (hp : p ∈ H \ fwdHull (ArcDriver.trev W t) (t - s)) :
     fwdMap (ArcDriver.trev W t) (t - s) p ∈ H ∧
@@ -356,7 +359,7 @@ theorem isSimpleCurveHull_revHull_of_le (hArc : LoewnerSubhullsOfArc) {W : ℝ �
     ext w
     constructor
     · rintro ⟨hwH, hwn⟩
-      obtain ⟨hpB, hpinv⟩ := shift_spec hW hW0 hst hwH
+      obtain ⟨hpB, hpinv⟩ := shift_spec hW hst hwH
       set p := revMap (fun r => W (s + r) - W s) (t - s) w with hp
       have hpK : p ∈ revHull W t := by
         refine ⟨hpB.1, ?_⟩
@@ -383,7 +386,7 @@ theorem isSimpleCurveHull_revHull_of_le (hArc : LoewnerSubhullsOfArc) {W : ℝ �
       have hv := hmem u hu
       set v := ρ + u * (1 - ρ)
       have hpB := hnotB v hv
-      obtain ⟨hzH, hzp⟩ := shift_inv_spec hW hW0 hst hpB
+      obtain ⟨hzH, hzp⟩ := shift_inv_spec hW hst hpB
       simp only [hδ, hu.1.ne', ↓reduceIte, hE]
       refine ⟨hzH, ?_⟩
       rintro ⟨y, hy, hyz⟩
@@ -408,11 +411,11 @@ theorem base_simple (hArc : LoewnerSubhullsOfArc) {W : ℝ → ℝ} (hW : Contin
   have hhI : t - s ∈ Icc (0 : ℝ) t := ⟨by linarith, by linarith⟩
   have hτpos : 0 < τ (t - s) := hτ0 ▸ hτm ⟨le_rfl, ht.le⟩ hhI (by linarith)
   have hτ1 : τ (t - s) ≤ 1 := hτt ▸ hτm.monotoneOn hhI ⟨ht.le, le_rfl⟩ (by linarith)
-  rw [revHull_shift_eq hW hW0 hst, hτK _ hhI]
+  rw [revHull_shift_eq hW hst, hτK _ hhI]
   exact ⟨isSimpleCurveHull_initial hγc hγi hγ0 hγH hτpos hτ1,
     ⟨γ (τ (t - s)), τ (t - s), ⟨hτpos, le_rfl⟩, rfl⟩⟩
 
-theorem car_comp {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0) {s t : ℝ} (hs : 0 < s)
+theorem car_comp {W : ℝ → ℝ} (hW : Continuous W) (_hW0 : W 0 = 0) {s t : ℝ} (hs : 0 < s)
     (hst : s < t) {Ft Fs FG : ℂ → ℂ} (hFt : Blueprint.IsCaratheodoryRevExt W t Ft)
     (hFs : Blueprint.IsCaratheodoryRevExt W s Fs)
     (hFG : Blueprint.IsCaratheodoryRevExt (fun r => W (s + r) - W s) (t - s) FG) :
@@ -589,7 +592,7 @@ theorem tendsto_zeroMinus_left (hCar : Blueprint.RevMapCaratheodory)
     have hc := car_comp hW hW0 hs'0 hs's hFs hFs' hFG (zeroMinus W s')
     rw [hFs'.2.2.2.1] at hc
     have hmem := car_zero_mem_revHull hWs (by linarith) hFG hBne
-    rw [revHull_shift_eq hW hW0 hs's] at hmem
+    rw [revHull_shift_eq hW hs's] at hmem
     have hM : ∀ r ∈ Icc (0 : ℝ) (s - s'), |ArcDriver.trev W s r| ≤ ε / 16 := by
       intro r hr
       have := hosc (-r) ⟨by linarith [hr.2], by linarith [hr.1]⟩

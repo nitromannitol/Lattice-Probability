@@ -1107,6 +1107,7 @@ theorem continuous_harmH (hX : IsFreeGFFModConstH X P) {t r r' : ℝ} (hr : 0 < 
   ((kolY_harmIncr_spec (P := P) hX hr hr' hr'r).1 ω).comp_continuous
     CircleFubini.continuous_foldH' CircleFubini.foldH_mem_Hbar'
 
+omit [MeasurableSpace Ω] in
 theorem measurable_harmH_outside {t r r' : ℝ} (hr : 0 < r) (hr' : 0 < r') (hr'r : r' < r)
     (z : ℂ) : Measurable[outsideSigma X t r] fun ω => harmH X t r r' ω z :=
   @measurable_kolY Ω (outsideSigma X t r) (harmIncr X t r r')

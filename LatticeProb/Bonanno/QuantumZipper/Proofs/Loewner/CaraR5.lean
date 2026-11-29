@@ -87,7 +87,7 @@ theorem shift_ext_zero_mem_H (hW : Continuous W) (hW0 : W 0 = 0) {τ T : ℝ} (h
     have := hσm hTτ ⟨hT.le, le_rfl⟩ (by linarith : T - τ < T)
     rwa [hσT] at this
   have hshift : revHull (fun r => W (τ + r) - W τ) (T - τ) = γ '' Ioc 0 (σ (T - τ)) :=
-    (WeldingConsistency.revHull_shift_eq hW hW0 hτT).trans (hσK _ hTτ)
+    (WeldingConsistency.revHull_shift_eq hW hτT).trans (hσK _ hTτ)
   have hW' : Continuous fun r => W (τ + r) - W τ :=
     (hW.comp (continuous_const.add continuous_id)).sub continuous_const
   set C := γ '' Icc (σ (T - τ)) 1 with hCdef

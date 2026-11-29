@@ -133,6 +133,7 @@ def excursionWeight (γ : Excursion V) : ℝ :=
   G.boundary (γ.2 0) * (∏ j : Fin γ.1, G.killedTransition (γ.2 j.castSucc) (γ.2 j.succ)) *
     (G.boundary (γ.2 (Fin.last γ.1)) / G.totalRate (γ.2 (Fin.last γ.1)))
 
+omit [DecidableEq V] in
 theorem excursionWeight_nonneg (γ : Excursion V) : 0 ≤ G.excursionWeight γ := by
   unfold excursionWeight
   refine mul_nonneg (mul_nonneg (G.boundary_nonneg _) ?_)
