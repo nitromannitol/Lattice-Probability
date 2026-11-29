@@ -6049,3 +6049,1626 @@ Stage note: stage B: the modules copied from Leonardo Bonanno's lean-formalizati
 - `LatticeProb.WeightedJensen` -> `LatticeProb.Analysis.WeightedJensen`
 - `LatticeProb.WhiteNoise` -> `LatticeProb.Prob.WhiteNoise`
 - `LatticeProb.ZHolder` -> `LatticeProb.Prob.ZHolder`
+
+## Declaration changes
+
+Only the declarations listed here changed their names, arguments or statements; the names and statements of all other declarations are as before. Modules are given by their new names, as in the list of module moves above.
+
+### Renamed declarations
+
+Five declarations have new names. Replace every use of the old name.
+
+- `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.Barrier.Barrier` is now `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.Barrier.IsBarrier` in module `LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier`.
+- `LatticeProb.measurable_stopPath` is now `LatticeProb.measurable_stopPathProcess` (its measurability; `LatticeProb.measurable_stopPath` of `LatticeProb.Prob.StopPathMeasurable` is unchanged) in module `LatticeProb.Prob.BrownianPathPaste`.
+- `LatticeProb.stopPath` is now `LatticeProb.stopPathProcess` (the process stopped at a random time; `LatticeProb.stopPath` of `LatticeProb.Prob.StoppedPathCoupling` is unchanged) in module `LatticeProb.Prob.BrownianPathPaste`.
+- `LatticeProb.lintegral_exp_neg_le` is now `LatticeProb.lintegral_exp_neg_le_tsum_Iic` (the bound by the half-line masses; `LatticeProb.lintegral_exp_neg_le` of `LatticeProb.Prob.LaplaceNegMoment` is unchanged) in module `LatticeProb.Prob.LaplaceTransform`.
+- `ReflectedGMS.MarkedBallEnergyConvergence.MarkedBallEnergyConvergence` is now `ReflectedGMS.MarkedBallEnergyConvergence.IsMarkedBallEnergyConvergence` in module `LatticeProb.Walk.ReflectedGMS.Corrector.MarkedBallEnergyConvergence`.
+
+### Named instances
+
+These 55 instances had no name in the source, so Lean generated one from their type; they now have the explicit names below, and the generated names no longer exist. 50 of them are local instances, visible only inside their module. Instances are listed by module.
+
+- `LatticeProb.LQG.JointShiftedWalkWitness`: `LatticeProb.instIsFiniteKernelJointShiftedWalkWitness`
+- `LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas`: `LQGMetric.GM.instNonemptyDefsLemmas`
+- `LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicRatio`: `LQGMetric.GM.instNonemptyDeterministicRatio`
+- `LatticeProb.LQG.ShiftedMeshVertexWalkLaw`: `LatticeProb.instIsFiniteKernelShiftedMeshVertexWalkLaw`
+- `LatticeProb.LQG.ShiftedMeshWalkLaw`: `LatticeProb.instIsFiniteKernelShiftedMeshWalkLaw`
+- `LatticeProb.Prob.ActualSelectorBrownianSetup`: `LatticeProb.instMeasurableSpaceOptionActualSelectorBrownianSetup`
+- `LatticeProb.Prob.CellConfigTranslatedCurveLimit`: `LatticeProb.CellConfigContainingCell.instMeasurableSpaceUnboundedRayCurveSpaceCellConfigTranslatedCurveLimit`, `LatticeProb.CellConfigContainingCell.instBorelSpaceUnboundedRayCurveSpaceCellConfigTranslatedCurveLimit`
+- `LatticeProb.Prob.GMSContainingCellCurveLimit`: `LatticeProb.CellConfigContainingCell.instMeasurableSpaceUnboundedRayCurveSpaceGMSContainingCellCurveLimit`, `LatticeProb.CellConfigContainingCell.instBorelSpaceUnboundedRayCurveSpaceGMSContainingCellCurveLimit`
+- `LatticeProb.Prob.NetworkBackwardFirstFailure`: `LatticeProb.instMeasurableSpaceOptionNetworkBackwardFirstFailure`
+- `LatticeProb.Prob.NetworkBallSelectorDiameter`: `LatticeProb.instMeasurableSpaceOptionFinNetworkBallSelectorDiameter`
+- `LatticeProb.Prob.NetworkBallSelectorFailure`: `LatticeProb.instMeasurableSpaceOptionFinNetworkBallSelectorFailure`
+- `LatticeProb.Prob.SelectorBrownianJointSetup`: `LatticeProb.instMeasurableSpaceOptionSelectorBrownianJointSetup`
+- `LatticeProb.Topology.ComplexCompactComponentCount`: `LatticeProb.instBorelNonemptyCompactsComplexCompactComponentCount`, `LatticeProb.instBorelSpaceNonemptyCompactsComplexCompactComponentCount`
+- `LatticeProb.Topology.ComplexCompactComponentEvent`: `LatticeProb.instBorelNonemptyCompactsComplexCompactComponentEvent`, `LatticeProb.instBorelSpaceNonemptyCompactsComplexCompactComponentEvent`
+- `LatticeProb.Topology.ComplexTwoCompactComponentsEvent`: `LatticeProb.instBorelNonemptyCompactsComplexTwoCompactComponentsEvent`, `LatticeProb.instBorelSpaceNonemptyCompactsComplexTwoCompactComponentsEvent`
+- `LatticeProb.Topology.CountableCompactImageAdjacency`: `LatticeProb.instBorelNonemptyCompactsCountableCompactImageAdjacency`, `LatticeProb.instBorelSpaceNonemptyCompactsCountableCompactImageAdjacency`
+- `LatticeProb.Topology.CountableCompactImageMatching`: `LatticeProb.instBorelNonemptyCompactsCountableCompactImageMatching`, `LatticeProb.instBorelSpaceNonemptyCompactsCountableCompactImageMatching`
+- `LatticeProb.Topology.RandomAreaCurvePhaseAvoidance`: `LatticeProb.instBorelNonemptyCompactsRandomAreaCurvePhaseAvoidance`, `LatticeProb.instBorelSpaceNonemptyCompactsRandomAreaCurvePhaseAvoidance`
+- `LatticeProb.Topology.RandomShiftedCellExtendedComponentCount`: `LatticeProb.instBorelNonemptyCompactsRandomShiftedCellExtendedComponentCount`, `LatticeProb.instBorelSpaceNonemptyCompactsRandomShiftedCellExtendedComponentCount`
+- `LatticeProb.Topology.RandomShiftedCellTwoComponentsEvent`: `LatticeProb.instBorelNonemptyCompactsRandomShiftedCellTwoComponentsEvent`, `LatticeProb.instBorelSpaceNonemptyCompactsRandomShiftedCellTwoComponentsEvent`
+- `LatticeProb.Topology.TranslatedCurveLawContinuity`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceTranslatedCurveLawContinuity`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceTranslatedCurveLawContinuity`
+- `LatticeProb.Topology.TranslatedCurveLawUniformContinuity`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceTranslatedCurveLawUniformContinuity`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceTranslatedCurveLawUniformContinuity`
+- `LatticeProb.Topology.UnboundedRayAECoupledTimeChangeLaw`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayAECoupledTimeChangeLaw`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceUnboundedRayAECoupledTimeChangeLaw`
+- `LatticeProb.Topology.UnboundedRayCoupledTimeChangeLaw`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayCoupledTimeChangeLaw`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceUnboundedRayCoupledTimeChangeLaw`
+- `LatticeProb.Topology.UnboundedRayPathwiseTimeChangeLaw`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayPathwiseTimeChangeLaw`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceUnboundedRayPathwiseTimeChangeLaw`
+- `LatticeProb.Topology.UnboundedRayTimeChangeLaw`: `LatticeProb.UnboundedRayCurveSpace.instMeasurableSpaceUnboundedRayCurveSpaceUnboundedRayTimeChangeLaw`, `LatticeProb.UnboundedRayCurveSpace.instBorelSpaceUnboundedRayCurveSpaceUnboundedRayTimeChangeLaw`
+- `LatticeProb.Walk.CollarReferenceBallSelectors`: `LatticeProb.instMeasurableSpaceOptionCollarReferenceBallSelectors`
+- `LatticeProb.Walk.ReflectedGMS.GMS.CodedAdmissibleMeasurable`: `ReflectedGMS.GMS.instBorelCellCodedAdmissibleMeasurable`, `ReflectedGMS.GMS.instBorelSpaceCellCodedAdmissibleMeasurable`
+- `LatticeProb.Walk.ReflectedGMS.GMS.IndexedConductanceMeasurable`: `ReflectedGMS.GMS.ValidCodeSet.instMeasurableSpaceCellIndexedConductanceMeasurable`, `ReflectedGMS.GMS.ValidCodeSet.instBorelSpaceCellIndexedConductanceMeasurable`
+- `LatticeProb.Walk.ReflectedGMS.GMS.TimedStepCurveLaw`: `ReflectedGMS.GMS.instMeasurableSpaceUnboundedRayCurveSpaceTimedStepCurveLaw`, `ReflectedGMS.GMS.instBorelSpaceUnboundedRayCurveSpaceTimedStepCurveLaw`
+- `LatticeProb.Walk.ReflectedGMS.GMS.VariableRadiusCodedAdmissible`: `ReflectedGMS.GMS.instBorelCellVariableRadiusCodedAdmissible`, `ReflectedGMS.GMS.instBorelSpaceCellVariableRadiusCodedAdmissible`
+- `LatticeProb.Walk.ReflectedGMS.GMS.VariableRadiusSlotNear`: `ReflectedGMS.GMS.ValidCodeSet.instMeasurableSpaceCellVariableRadiusSlotNear`, `ReflectedGMS.GMS.ValidCodeSet.instBorelSpaceCellVariableRadiusSlotNear`
+- `LatticeProb.Walk.ReflectedGMS.GMS.WalkTailCoupling`: `ReflectedGMS.GMS.instMeasurableSpaceUnboundedRayCurveSpaceWalkTailCoupling`, `ReflectedGMS.GMS.instBorelSpaceUnboundedRayCurveSpaceWalkTailCoupling`
+
+### Omitted arguments
+
+These declarations no longer take arguments that their statements did not use. A call that passes an omitted argument by name `(x := ...)`, or that writes the declaration with `@`, must drop it. A call that supplies explicit arguments in order must drop an omitted explicit argument. Calls that leave instance arguments to be found by unification are unaffected.
+
+- `LatticeProb.Graph.PathSpace`
+  - `LatticeProb.Graph.norm_pathExp_le`: `[MeasurableSingletonClass V]`, `[Countable V]`
+- `LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux6`
+  - `LQGDimension.BlockCons.BParams.Good.field_rel`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGDimension.BlockCons.BParams.Good.gram_rel`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGDimension.BlockCons.BParams.Good.gram_tau`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGDimension.BlockCons.BParams.Good.orth_BC`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGDimension.BlockCons.BParams.Good.orth_X`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+- `LatticeProb.LQG.MatedCRT.GMCFacts.OuterMoment`
+  - `MatedCRTHarmonic.GMCFacts.uM_pos`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.GMS4.Prop48PrimedIntegral`
+  - `MatedCRTHarmonic.GMS4.Canonical.uStarPrime_eq_uStar_of_not_multi`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.GMS4FO.BridgeMain`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.image_comp_Icc`: explicit argument `H`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.locCurve_image_of_local`: explicit arguments `hε`, `hglob`, `hball`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.sweep_add_of_global`: explicit arguments `hz`, `hglob`, `hball`
+- `LatticeProb.LQG.MatedCRT.GMS4FO.BridgeOut`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.image_Icc_subset_ball_of_out`: explicit arguments `H`, `hz`, `hε`, `hglob`, `hball`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.window_subset_ball`: explicit arguments `hz`, `hglob`, `hball`
+- `LatticeProb.LQG.MatedCRT.GMS4FO.BridgeWindow`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.relTime_of_top_le`: explicit argument `H`
+- `LatticeProb.LQG.MatedCRT.GMS4cO.SurrogateMatching`
+  - `MatedCRTHarmonic.L43O.GoodStore.cumT_odd`: explicit argument `hG`
+  - `MatedCRTHarmonic.L43O.GoodStore.inU_mem`: explicit argument `hG`
+  - `MatedCRTHarmonic.L43O.GoodStore.piece_dead_apply`: explicit argument `hG`
+  - `MatedCRTHarmonic.L43O.GoodStore.surrogate_on_piece`: explicit argument `hG`
+- `LatticeProb.LQG.MatedCRT.GMSAppA.DiskMarkov`
+  - `MatedCRTHarmonic.GMSAppA.DiskMarkov.measurable_circleAvg_one`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.GMSAppA.FieldData`
+  - `MatedCRTHarmonic.GMSAppA.DiskMarkov.measurable_cAvg_ext`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.GMSAppA.TupleIndep`
+  - `MatedCRTHarmonic.GMSAppA.DiskMarkov.measurable_cAvg_comap`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.GMSAppA.ZBCMLaw`
+  - `MatedCRTHarmonic.GMSAppA.tiltDensity_cmSigma`: `[IsProbabilityMeasure P]`
+  - `MatedCRTHarmonic.GMSAppA.zbcm_lintegral`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.MatedCRT.GMSCM.LocalMarkov`
+  - `MatedCRTHarmonic.GMSCM.measurable_normalization_increment_outside`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.MatedCRT.MoTInput.ConeRealization`
+  - `MatedCRTHarmonic.MoTInput.BundleGeometry.embedding_cell_cast`: `[MeasurableSpace Ω]`; explicit argument `D`
+- `LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6`
+  - `MatedCRTHarmonic.MoTPort.ConeArea6.integrableOn_wDensU_of_lt_top`: `[MeasurableSpace Ω]`
+  - `MatedCRTHarmonic.MoTPort.ConeArea6.integral_wDensU_le`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn`
+  - `LQGMetric.GMCIdent3.wnField_circle`: `[MeasurableSpace Ω']`
+- `LatticeProb.LQG.Metric.Dimension.GMCIdentAbs`
+  - `LQGMetric.GMCIdent.ae_eq_condExp_of_tendsto_L1`: `[IsFiniteMeasure μ]`
+- `LatticeProb.LQG.Metric.Dimension.GMCSqRate`
+  - `LQGMetric.integral_areaApprox_sq`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Field.GermSplitA`
+  - `LQGMetric.GermSplit.gaussSpace_gsRec`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.GermSplit.germSpan_gsRec`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.GermSplit.toLp_gsRec`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.HarmLocB`
+  - `LQGMetric.HarmLoc.germSpan_recF`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.HeatMollifyKolm`
+  - `LQGMetric.continuous_gaussDiffProc`: `[MeasurableSpace Ω]`
+  - `LQGMetric.gaussDiffProc_sub`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Field.MarkovAsmB`
+  - `LQGMetric.MarkovAsm.ae_pairJ_eq`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovAsm.comap_distC_eq`: implicit argument `mΩ`
+  - `LQGMetric.MarkovAsm.indep_comap_congr`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovAsm.isZBGFFProcess_congr`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.MarkovGerm`
+  - `LQGMetric.MarkovGerm.ae_tendsto_meanZeroApprox`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGerm.comap_eval_le`: `[MeasurableSpace Ω]`
+  - `LQGMetric.MarkovGerm.comap_vecJ_mono`: `[MeasurableSpace Ω]`
+  - `LQGMetric.MarkovGerm.fieldSigma_eq_iSup`: `[MeasurableSpace Ω]`
+  - `LQGMetric.MarkovGerm.measurable_eval`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGerm.measurable_vecJ`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGerm.measurable_vecJ_fieldSigma`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Field.MarkovGermVer`
+  - `LQGMetric.MarkovGermVer.exists_germ_version_of_mem`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGermVer.exists_version_of_mem_germSpan`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGermVer.germSpan_le_gaussSpace`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGermVer.germSpan_le_lpMeas`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGermVer.germSpan_mono`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.MarkovGermVer.toLp_mem_germSpan`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.MarkovIndep`
+  - `LQGMetric.MarkovIndep.indep_of_map_restrict_eq`: `[IsProbabilityMeasure P]`, `[NormedAddCommGroup E]`, `[NormedSpace ℝ E]`, `[BorelSpace E]`, `[SecondCountableTopology E]`, `[CompleteSpace E]`
+  - `LQGMetric.MarkovIndep.map_restrict_eq_of_indep`: `[IsProbabilityMeasure P]`, `[NormedAddCommGroup E]`, `[NormedSpace ℝ E]`, `[BorelSpace E]`, `[SecondCountableTopology E]`, `[CompleteSpace E]`
+  - `LQGMetric.MarkovIndep.tendsto_setIntegral_char`: `[SecondCountableTopology E]`, `[CompleteSpace E]`
+- `LatticeProb.LQG.Metric.Field.MarkovVer2Fub`
+  - `LQGMetric.MarkovVer2.integral_mul_eq_inner`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.MarkovWeyl2Fam`
+  - `LQGMetric.MarkovWeyl2.support_trans_subset`: `[PseudoMetricSpace X]`
+  - `LQGMetric.MarkovWeyl2.transFam_apply`: `[PseudoMetricSpace X]`
+- `LatticeProb.LQG.Metric.Field.MarkovWeylInt`
+  - `LQGMetric.MarkovWeyl.continuous_iteratedFDeriv_fam`: `[MeasurableSpace X]`, `[OpensMeasurableSpace X]`, `[PseudoMetrizableSpace X]`, `[SecondCountableTopology X]`
+  - `LQGMetric.MarkovWeyl.exists_testIntegral_measure`: `[PseudoMetrizableSpace X]`
+  - `LQGMetric.MarkovWeyl.hasFDerivAt_mDeriv`: `[PseudoMetrizableSpace X]`
+  - `LQGMetric.MarkovWeyl.integrable_iteratedFDeriv_fam`: `[PseudoMetrizableSpace X]`
+  - `LQGMetric.MarkovWeyl.integral_comp_lie_m`: `[TopologicalSpace X]`
+  - `LQGMetric.MarkovWeyl.iteratedFDeriv_mFun`: `[PseudoMetrizableSpace X]`
+  - `LQGMetric.MarkovWeyl.norm_iteratedFDeriv_fam_le`: `[TopologicalSpace X]`, `[MeasurableSpace X]`, `[OpensMeasurableSpace X]`, `[PseudoMetrizableSpace X]`, `[SecondCountableTopology X]`
+- `LatticeProb.LQG.Metric.Field.MarkovZB`
+  - `LQGMetric.MarkovZB.memLp_pair`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Field.MarkovZBIndep`
+  - `LQGMetric.MarkovZBIndep.comap_finset_mono`: `[MeasurableSpace Ω]`
+  - `LQGMetric.MarkovZBIndep.comap_pi_eq_iSup`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Gaussian.ConcentrationCov`
+  - `LQGMetric.GaussConc.SmoothBdd.C'_nonneg`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.SmoothBdd.C_nonneg`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.SmoothBdd.continuous`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.SmoothBdd.hasDerivAt_comp`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.SmoothBdd.hasFDerivAt`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.hasDerivAt_rotCurve`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.integral_prod_fst_stdGaussian`: `[BorelSpace E]`
+  - `LQGMetric.GaussConc.sub_eq_integral_rot`: `[MeasurableSpace E]`, `[BorelSpace E]`
+- `LatticeProb.LQG.Metric.Gaussian.ConcentrationLip`
+  - `LQGMetric.GaussConc.abs_truncFun_le`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`, `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.abs_truncFun_le_nat`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`, `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.lipschitzWith_truncFun`: `[InnerProductSpace ℝ E]`, `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.tendsto_truncFun`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`, `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+- `LatticeProb.LQG.Metric.Gaussian.ConcentrationMollify`
+  - `LQGMetric.GaussConc.tendsto_bumpSeq_rOut`: `[InnerProductSpace ℝ E]`, `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`
+- `LatticeProb.LQG.Metric.Gaussian.ConcentrationSmooth`
+  - `LQGMetric.GaussConc.SmoothBdd.exp_mul`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `LQGMetric.GaussConc.SmoothBdd.neg`: `[MeasurableSpace E]`, `[BorelSpace E]`
+- `LatticeProb.LQG.Metric.Meas.CR`
+  - `LQGMetric.biInf_eq_of_dense`: `[SecondCountableTopology X]`, `[SecondCountableTopology β]`, `[MeasurableSpace β]`, `[BorelSpace β]`
+  - `LQGMetric.biSup_eq_of_dense`: `[SecondCountableTopology X]`, `[SecondCountableTopology β]`, `[MeasurableSpace β]`, `[BorelSpace β]`
+  - `LQGMetric.exists_le_iff_biInf_le`: `[SecondCountableTopology X]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D108L1`
+  - `LQGMetric.CONF.map_shift_eq_map_tilt`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D110A`
+  - `LQGMetric.CONF.fieldSigma0On_addConst`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.fieldSigma0On_normIn`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.fieldSigmaClosed0_addConst`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.fieldSigmaClosed0_le_fieldSigmaClosed`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.filledBallSigmaAt0_le`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.hullSigma0_le_hullSigma`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.localSigma0_le_localSigma`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.normIn_apply_psi`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D112M4`
+  - `LQGMetric.CONF.inter_compl_mem_fieldSigma0On`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.inter_compl_mem_fieldSigmaClosed0`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D114T1`
+  - `LQGMetric.CONF.conf36_aeEventIn_recSigma`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D114T3`
+  - `LQGMetric.CONF.conf36_Gt_piece_eq`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D114U2`
+  - `LQGMetric.CONF.conf36_GRhs_sub`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.CONF.conf36_Hb_anti`: implicit argument `mΩ`
+  - `LQGMetric.CONF.conf36_Hb_meas`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.CONF.conf36_aeSig_of_local`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.CONF.conf36_sub_GRhs`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D127I1`
+  - `LQGMetric.CONF.ZBM.integral_YgT_mul`: explicit argument `hW`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3EMeas`
+  - `LQGMetric.CONF.ae_dist_norm`: explicit argument `hr`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3T39J6`
+  - `LQGMetric.CONF.t39j6_filledBallSigma_nonpos`: `[MeasurableSpace Ω]`
+  - `LQGMetric.CONF.t39j6_localSigma_empty`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3T39K6`
+  - `LQGMetric.CONF.t39k6_localSigma0_normIn`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DDDF.L6VarL`
+  - `LQGMetric.DDDF.phiL_eq`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DDDF.P18S2Indep`
+  - `LQGMetric.DDDF.exists_set_gt_lenObs`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DDDF.siteBad_eq_preimage`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DDDF.T20DField`
+  - `LQGMetric.DDDF.T20D.norm_fderiv_le_Obig`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DDDF.T20D.osc_bigBox_le`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DDDF.T20D.osc_hatBox_le`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJointKolm`
+  - `LQGMetric.DFGPS.continuous_gaussDiff3`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DFGPS.gaussDiff3_sub`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinQ`
+  - `LQGMetric.DFGPS.upper_quantile_of_tight`: `[CompactSpace X]`, `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36Scale`
+  - `LQGMetric.DFGPS.L36.im_inv_mul`: explicit argument `h𝕣`
+  - `LQGMetric.DFGPS.L36.re_inv_mul`: explicit argument `h𝕣`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L3_19ProofMom`
+  - `LQGMetric.DFGPS.L319.isNormalized_transField`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.ZBBridge`
+  - `LQGMetric.DFGPS.centered_zbPair`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.DFGPS.memLp_zbPair`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.DG.AppA3SFub`
+  - `LQGMetric.DG.sfub_integrable_slice`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DG.S3P18D`
+  - `LQGMetric.DG.p18_dgLFPP_scale`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DGo.ZBSFubG`
+  - `LQGMetric.DGo.ZB.integral_Yg_mul`: explicit argument `hW`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S2L5Bridge`
+  - `LQGMetric.DZZ.coordProc_neg`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S2L7`
+  - `LQGMetric.DZZ.dzzDelta_eq`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3ConcF`
+  - `LQGMetric.DZZ.coarseGood_of_cellSizeEvent`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DZZ.logApproxLGD_eq_coarseLogD`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3ConcG`
+  - `LQGMetric.DZZ.coarseField_eq_sqrtPi`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI1`
+  - `LQGMetric.DZZ.tildeHInf_wnMix_sub`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DZZ.wnMix_eq_fst_of`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3Eta1`
+  - `LQGMetric.DZZ.etaVer_eq_locVer`: `[MeasurableSpace Ω]`
+  - `LQGMetric.DZZ.measurable_locField`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3Eta4`
+  - `LQGMetric.DZZ.etaDens_eq_ofReal`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB1`
+  - `LQGMetric.DZZ.etaChaos_mono`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym`
+  - `LQGMetric.DZZ.encEventPsi_mono`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3L7PercIndep`
+  - `LQGMetric.DZZ.boxOpen_compl_eq`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF3`
+  - `LQGMetric.DZZ.l53FarQ_of_le_T`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2Filt`
+  - `LQGMetric.GM.gm_comap_pathK_mono`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419F`
+  - `LQGMetric.GM.gm_gmF0_ball`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kN`
+  - `LQGMetric.GM.gm_h47_count`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Meas`
+  - `LQGMetric.GM.gm_measurableSet_E_of_cond2`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat`
+  - `LQGMetric.GM.p412eCat_eqOn`: `[MetricSpace X]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412hBor3`
+  - `LQGMetric.GM.p412h_Mxr_iff`: `[MeasurableSpace X]`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412jEDet`
+  - `LQGMetric.GM.p412j_meas_circleAvg`: `[MeasurableSpace Ω]`, `[IsProbabilityMeasure P]`; explicit arguments `hD`, `hh`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Prop43CM`
+  - `LQGMetric.GM.measure_inter_le_cm`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.GM.measure_subTest_le_cm`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Prop43Out`
+  - `LQGMetric.GM.fieldSigma0On_le`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.GM.fieldSigmaClosed0_le`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.GM.shiftInv_fieldSigmaClosed0`: implicit argument `mΩ`
+- `LatticeProb.LQG.Metric.Papers.LM.L3_1InRep`
+  - `LQGMetric.LM.lmGood_mono`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Metric.Papers.LM.L3_4M3`
+  - `LQGMetric.LM.gaussSpace_lmScaled_le`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.LM.lmScaled_apply_of_mean_zero`: implicit argument `mΩ`
+  - `LQGMetric.LM.lmScaled_mul_apply`: implicit argument `mΩ`
+  - `LQGMetric.LM.nY`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Metric.Papers.LM.L3_4M5`
+  - `LQGMetric.LM.measurable_G`: `[IsProbabilityMeasure P]`
+  - `LQGMetric.LM.measurable_nestF`: implicit argument `mΩ`
+  - `LQGMetric.LM.nestF_mono`: implicit argument `mΩ`
+- `LatticeProb.LQG.Metric.Papers.LM.LocCI`
+  - `LQGMetric.LM.chainSigma_le_comap`: implicit argument `mΩ`
+  - `LQGMetric.LM.measurable_chainFn`: implicit argument `mΩ`
+- `LatticeProb.LQG.Metric.Papers.LM.LocEquiv`
+  - `LQGMetric.LM.famSigma_le_iSup_exhaust`: implicit argument `mΩ`
+- `LatticeProb.LQG.Metric.Papers.LM.T1_7V2`
+  - `LQGMetric.LM.t17v_measurable_update`: `[Fintype ι]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegFubini`
+  - `QuantumZipper.CoordReg.bind_kernel_apply`: `[IsFiniteMeasure ν]`, `[IsMarkovKernel Φ]`
+  - `QuantumZipper.CoordReg.bind_kernel_pot`: `[IsFiniteMeasure ν]`, `[IsMarkovKernel Φ]`
+  - `QuantumZipper.CoordReg.bind_kernel_support`: `[IsFiniteMeasure ν]`, `[IsMarkovKernel Φ]`
+  - `QuantumZipper.CoordReg.bind_kernel_univ`: `[IsFiniteMeasure ν]`
+  - `QuantumZipper.CoordReg.integral_bind_kernel`: `[IsFiniteMeasure ν]`, `[IsMarkovKernel Φ]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm`
+  - `QuantumZipper.CoordReg.hK_symm`: explicit arguments `hW`, `hT`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov`
+  - `QuantumZipper.K3.measurable_harmH_outside`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.K3.measurable_harmIncr_outside`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.K3.measurable_outsideSigma`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HarmonicPart`
+  - `QuantumZipper.K3.harmH_conj`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin`
+  - `QuantumZipper.Dynkin.continuous_of_integralEq`: `[FiniteDimensional ℝ E]`, `[MeasurableSpace E]`, `[BorelSpace E]`; implicit argument `mΩ`
+  - `QuantumZipper.Dynkin.measurable_integral_adapted`: `[NormedSpace ℝ E]`, `[FiniteDimensional ℝ E]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Increments`
+  - `QuantumZipper.bmFiltration_le_comap_restrict`: implicit argument `mΩ`
+  - `QuantumZipper.bmOsc_eq_iSup_dense`: implicit argument `mΩ`
+  - `QuantumZipper.bmOsc_eq_iSup_subtype`: implicit argument `mΩ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsets`
+  - `QuantumZipper.AllOffsets.level_mono`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsBasic`
+  - `QuantumZipper.AllOffsets.bdryDens_zField`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.AllOffsets.regular_zField`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.AllOffsets.zV_eq_of_regular`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsModulus`
+  - `QuantumZipper.AllOffsets.bdryDens_eq_mul_Ht`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence`
+  - `QuantumZipper.AreaExist.integral_areaApprox_aZ`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.AreaExist.integral_exp_aU`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceTRL`
+  - `QuantumZipper.TwoRadiusC.integrable_bC`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadiusC.integral_abs_bC_le`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadiusC.integral_gC_sq_le`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadiusC.memLp_gC`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit`
+  - `QuantumZipper.GaussTK.addConst_fc_eq_fcPairVal`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample`
+  - `QuantumZipper.GoodSample.exists_bump`: `[MeasurableSpace X]`, `[BorelSpace X]`
+  - `QuantumZipper.GoodSample.integrable_of_tsupport`: `[T2Space X]`, `[LocallyCompactSpace X]`
+  - `QuantumZipper.GoodSample.integral_withDensity_ofReal`: `[TopologicalSpace X]`, `[T2Space X]`, `[LocallyCompactSpace X]`, `[BorelSpace X]`
+  - `QuantumZipper.GoodSample.withDensity_lt_top`: `[LocallyCompactSpace X]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius`
+  - `QuantumZipper.TwoRadius.integrable_trlB`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadius.integral_abs_trlB_le`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadius.integral_trlG_mul_eq_zero`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadius.integral_trlG_sq_le`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadius.memLp_trlG`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.TwoRadius.trlD_eq`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction`
+  - `QuantumZipper.WedgeRes.map_path_eq`: `[IsProbabilityMeasure P]`, `[IsProbabilityMeasure P']`
+  - `QuantumZipper.WedgeRes.memLp_preBrownian`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeToolkit`
+  - `QuantumZipper.WedgeTK.IsRegVersion.continuousOn_slice`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.ae_add_X`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.ae_evalReg_fc`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.ae_evalReg_reflect_fc`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.ae_evalReg_rescale_fc`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.ae_tendsto_smooth_c`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.cov_gaussFam`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.hY_X`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.hY_reflect`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.hY_rescale`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.integrable_sq_prod'`: `[IsFiniteMeasure ν]`
+  - `QuantumZipper.WedgeTK.integral_gaussFam`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.isGaussianProcess_gaussFam`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.latCoords_ae_eq`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.measurable_X_pi`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.measurable_gaussFam`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.measurable_gaussFam_pi`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.WedgeTK.memLp_gaussFam`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.ZoomRadialFinal`
+  - `QuantumZipper.ZoomRadial.aemeasurable_wedgePath`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Loewner.WeldingConsistency`
+  - `QuantumZipper.WeldingConsistency.continuous_trev'`: explicit argument `hW0`
+  - `QuantumZipper.WeldingConsistency.revHull_shift_eq`: explicit argument `hW0`
+  - `QuantumZipper.WeldingConsistency.revMap_comp`: explicit argument `hW0`
+  - `QuantumZipper.WeldingConsistency.shift_inv_spec`: explicit argument `hW0`
+  - `QuantumZipper.WeldingConsistency.shift_spec`: explicit argument `hW0`
+  - `QuantumZipper.WeldingConsistency.trev_trev_eq`: explicit arguments `hW`, `hW0`
+  - `QuantumZipper.WeldingConsistency.trev_zero'`: explicit arguments `hW`, `hW0`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne`
+  - `QuantumZipper.GermZeroOne.abs_indicator_one_le`: implicit argument `mΩ`
+  - `QuantumZipper.GermZeroOne.bmPast_mono`: implicit argument `mΩ`
+  - `QuantumZipper.GermZeroOne.exists_iInf_version`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.GermZeroOne.integral_mul_of_indep`: `[IsProbabilityMeasure P]`
+  - `QuantumZipper.GermZeroOne.isPiSystem_rectSets`: implicit argument `mΩ`
+  - `QuantumZipper.GermZeroOne.measurable_bmFuture`: implicit argument `mΩ`
+  - `QuantumZipper.GermZeroOne.measurable_bmPast_coord`: implicit argument `mΩ`
+  - `QuantumZipper.GermZeroOne.sup_eq_generateFrom_rectSets`: implicit argument `mΩ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.MarkovHit`
+  - `QuantumZipper.Williams.mem_hittingBtwn_of_isClosed`: implicit argument `mΩ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.RS.BMModulus`
+  - `QuantumZipper.RS.abs_sub_le_bmOsc`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.RS.MartingaleBound`
+  - `QuantumZipper.RS.rsProc_integralEq`: implicit argument `mΩ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceGrid`
+  - `QuantumZipper.RS.deriv_fwdMapInv_eq_deriv_revMap_revBM`: `[MeasurableSpace Ω]`
+  - `QuantumZipper.RS.gridVal_nonneg`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceMain`
+  - `QuantumZipper.RS.drive_holder_of`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm11.NonSwallowing`
+  - `QuantumZipper.NonSwallow.continuous_drive_ns`: implicit argument `mΩ`
+  - `QuantumZipper.NonSwallow.hittingBtwn_mem_of_isClosed`: implicit argument `mΩ`
+  - `QuantumZipper.NonSwallow.mem_of_le_of_forall_lt`: implicit argument `mΩ`
+  - `QuantumZipper.NonSwallow.tamedZ_integralEq`: implicit argument `mΩ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Zipper.F2WedgeCoupleFree`
+  - `QuantumZipper.F2.cov_comp_fst`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Zipper.SWCoreN2Main`
+  - `QuantumZipper.SWCore.swcn2_var_neg_sub`: `[IsProbabilityMeasure P]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Avoid`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.avoidMult_norm_le`: `[Fintype V]`, `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.soupVisitCount_eq_zero_iff`: `[Fintype V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.visitProduct_avoidMult`: `[Fintype V]`, `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2BoxGreen`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.interpInd_inr`: `[Fintype V]`, `[Fintype E]`, `[DecidableEq E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Connect`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.bdryCond_ge_cond_head`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.bdryCond_ge_cond_tail`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.bdryCond_pos_exists`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.disBound_nonneg`: `[Fintype W]`, `[DecidableEq W]`, `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.edgeCond_ge_cond`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.edgeCond_pos_exists`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.soupVisitCount_ne_zero_iff`: `[Fintype W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Coupling`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.continuous_disSum`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.disSum_le_card`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.disSum_nonneg`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.measurableSet_circEvent`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.measurable_toLp_prod`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.aMap_nonneg`: `[Fintype W]`, `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.aMap_sq_ge`: `[Fintype W]`, `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.continuous_aMap`: `[Fintype W]`, `[DecidableEq W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2EdgeGraph`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.edgeCond_self`: `[Fintype V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_none`: `[Fintype V]`, `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_some`: `[Fintype V]`, `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ind_nonneg`: `[Fintype V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipSum`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.disSum_le_vertexTerms`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.vertexTerm_le_one`: `[Fintype W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.vertexTerm_nonneg`: `[Fintype W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GaussDensity`
+  - `SupercriticalLQGUniqueness.B2.QPos.pi_gaussianReal_eq_withDensity`: `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.prod_gaussianPDFReal`: `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.stdGaussian_eq_withDensity`: `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GaussLinAlg`
+  - `SupercriticalLQGUniqueness.B2.QPos.dotProduct_mulVec_symm`: `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Griffiths`
+  - `SupercriticalLQGUniqueness.B2.QPos.isingWeight_pos`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.spinMono_mul`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.spinMono_mul_prod`: `[DecidableEq W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2LocalTime`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.soupMassAt_nonneg`: `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.excursionWeight_nonneg`: `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.killedTransition_nonneg`: `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.killedTransition_row_le`: `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.totalRate_nonneg`: `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2RayKnight`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.continuous_shiftSqHalf`: `[Fintype V]`, `[DecidableEq V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.continuous_sqrtTwice`: `[Fintype V]`, `[DecidableEq V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SignDecomp`
+  - `SupercriticalLQGUniqueness.B2.QPos.absE_signApply`: `[Fintype W]`, `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.continuous_absE`: `[Fintype W]`, `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.continuous_signApply`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.integrable_comp_signApply`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.reflE_apply`: `[DecidableEq W]`
+  - `SupercriticalLQGUniqueness.B2.QPos.signApply_relSign`: `[Fintype W]`, `[DecidableEq W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SignKernel`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.signApply_ofLp`: `[Fintype W]`, `[DecidableEq W]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Subdiv`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ind_subPos_inl`: `[Fintype V]`, `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ind_subPos_inr`: `[Fintype V]`, `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.interp_map_inl`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.interp_subPos`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.lap_subdiv_interp_inl`: `[Fintype V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.lap_subdiv_interp_inr`: `[Fintype V]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_M`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_eq_inl_iff`: `[Fintype V]`, `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_eq_inr_iff`: `[Fintype V]`, `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_eq_none_iff`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_of_lt`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.subPos_zero`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SubdivGreen`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_interpVec`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_subPos_M`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_subPos_zero`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SubdivLaw`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.restrictInl_apply`: `[DecidableEq V]`, `[DecidableEq E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SubdivTrace`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.ext_interpAvoid`: `[Fintype V]`, `[DecidableEq V]`, `[Fintype E]`, `[DecidableEq E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.sum_bdryCond_mul`: `[DecidableEq E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2TraceLaw`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.mem_traceSet`: `[Fintype E]`
+  - `SupercriticalLQGUniqueness.B2.QPos.EdgeGraph.traceSet_subset_iff`: `[Fintype E]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2VisitGen`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.oneVertexMult_norm_le`: `[Fintype V]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3SmallN`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_end`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_shell`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_side1`: explicit arguments `hr`, `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_side2`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_side3`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_side4`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_side5`: explicit argument `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_start`: explicit arguments `hr`, `hrR`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_zero`: explicit argument `hr`
+- `LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian`
+  - `SupercriticalLQGUniqueness.Exponent.Inputs.Gaussian.real_sup_event_subset`: `[MeasurableSpace Ω]`
+- `LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.WhiteNoise`
+  - `SupercriticalLQGUniqueness.Exponent.Inputs.WhiteNoise.square_crossing_pos_finite`: `[MeasurableSpace Ω]`
+- `LatticeProb.Network.MeshOnly.MeshOnlyHeatMatrixBounds`
+  - `BouRabeeGwynne.MeshOnlyHeat.IsMassReversible.smul`: `[Fintype V]`, `[DecidableEq V]`
+  - `BouRabeeGwynne.MeshOnlyHeat.IsSubstochastic.mul`: `[DecidableEq V]`
+  - `BouRabeeGwynne.MeshOnlyHeat.weighted_sum_sq_le`: `[DecidableEq V]`
+- `LatticeProb.Prob.BrownianBalls.BrownianSelectedExit`
+  - `BouRabeeGwynne.brownianSelectedNextExitTime_frozen`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.le_brownianSelectedNextExitTime`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.standardBrownianLaw_ae_finiteSelectedNextExit`: `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.BrownianSkeletonClock`
+  - `BouRabeeGwynne.brownianSkeletonClock_frozen`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeletonClock_frozen_of_le`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeletonClock_time_le_succ`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.BrownianSkeletonOscillation`
+  - `BouRabeeGwynne.brownianSkeleton_not_unitCurveExitOscillationBad`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.BrownianSkeletonPrefix`
+  - `BouRabeeGwynne.brownianSkeletonClock_finite_of_le`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeletonClock_time_monotone`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeletonPhysicalKnots_chain_apply`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeletonPhysicalKnots_duration`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeleton_concatenate_eq_comp`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeleton_concatenatedCurve_eq_prefix`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeleton_prefixChain_eq`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.BrownianStoppedEndpoint`
+  - `BouRabeeGwynne.brownianSkeleton_concatenate_endPoint`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.BrownianStoppedSkeleton`
+  - `BouRabeeGwynne.brownianSkeletonClock_exit_le_of_stopped`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+  - `BouRabeeGwynne.brownianSkeleton_stopped_concatenate`: `[Countable J]`, `[MeasurableSpace (Option J)]`, `[MeasurableSingletonClass (Option J)]`
+- `LatticeProb.Prob.BrownianBalls.HessianTaylorRemainder`
+  - `BouRabeeGwynne.quadratic_remainder_le_quadratic_add_quartic`: `[NormedSpace ℝ E]`
+- `LatticeProb.Prob.GaussSmoothBdd`
+  - `LatticeProb.GaussConc.integral_prod_fst_stdGaussian`: `[BorelSpace E]`
+- `LatticeProb.Walk.Reflected.CTRW`
+  - `ReflectedWalk.CTRW.elapsedAt_congr`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedWalk.CTRW.frestrictLe_extendPath`: `[MeasurableSpace S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedWalk.CTRW.measurable_extendPath`: `[MeasurableSingletonClass S]`
+  - `ReflectedWalk.CTRW.pastWeight_congr`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedWalk.CTRW.pastWeight_ne_zero`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedWalk.CTRW.setOf_proc_eq_some`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedWalk.CTRW.slice_disjoint`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.Reflected.UniquenessGeneralSide`
+  - `ReflectedWalk.Theorem16.map_toWithTop_expMeasure_univ`: `[Countable V]`
+  - `ReflectedWalk.Theorem16.measure_stepTime_one_of_mem`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.CopyDifferenceCrossPairing`
+  - `ReflectedGMS.CopyDifferenceCrossPairing.ae_coupled_of_ae_env`: `[SFinite ν]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.CopyDifferenceOrthogonalityLimit`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.ae_pairing_decomposition`: `[IsProbabilityMeasure ν]`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.aemeasurable_rootedSpecificEnergyDensity_blockError`: `[IsProbabilityMeasure ν]`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.aemeasurable_rootedSpecificEnergyDensity_passiveError`: `[IsProbabilityMeasure ν]`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.aestronglyMeasurable_pairing_blockError`: `[IsProbabilityMeasure ν]`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.aestronglyMeasurable_pairing_copyDifference`: `[IsProbabilityMeasure ν]`
+  - `ReflectedGMS.CopyDifferenceOrthogonalityLimit.aestronglyMeasurable_pairing_passiveError`: `[IsProbabilityMeasure ν]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.EventuallySelectedEngulfing`
+  - `ReflectedGMS.EventuallySelectedEngulfing.lt_side_of_selected_of_zero_mem`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.GeometricMassQuadraticProducer`
+  - `ReflectedGMS.GeometricMassQuadraticProducer.cellDiameter_eq_ofReal`: `[Countable V]`
+  - `ReflectedGMS.GeometricMassQuadraticProducer.reciprocalConductance_eq_ofReal`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.GridCrossOrthogonalityPolarization`
+  - `ReflectedGMS.GridCrossOrthogonalityPolarization.pairingDensity_smul_left`: `[Countable V]`
+  - `ReflectedGMS.GridCrossOrthogonalityPolarization.quadDensity_smul`: `[Countable V]`
+  - `ReflectedGMS.GridCrossOrthogonalityPolarization.rootedPairingDensity_smul_left`: `[Countable V]`
+  - `ReflectedGMS.GridCrossOrthogonalityPolarization.rootedQuadDensity_smul`: `[Countable V]`
+  - `ReflectedGMS.GridCrossOrthogonalityPolarization.rootedSpecificPairingDensity_eq_rootedPairingDensity`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.HarmonicGridIndependence`
+  - `ReflectedGMS.HarmonicGridIndependence.eq_of_walk`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.pairingSum_comm`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.pairingSum_self_nonneg`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.rootedSpecificPairingDensity_of_eq_none`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.rootedSpecificPairingDensity_of_eq_some`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.rootedSpecificPairingDensity_self_nonneg`: `[Countable V]`
+  - `ReflectedGMS.HarmonicGridIndependence.specificPairingDensity_self_nonneg`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.MarkedDensityMeasurabilityProducer`
+  - `ReflectedGMS.MarkedDensityMeasurabilityProducer.bddAbove_labelBallTerm`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedDensityMeasurabilityProducer.labelBallTerm_le_one`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedDensityMeasurabilityProducer.labelNeighborhoodError_eq`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedDensityMeasurabilityProducer.labelNeighborhoodError_of_absent`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedDensityMeasurabilityProducer.rootedNeighborhoodRepr_eq`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability`
+  - `ReflectedGMS.MarkedRootedSpecificEnergyMeasurability.rootedSpecificEnergyDensity_eq_indicator`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedRootedSpecificEnergyMeasurability.slotSpecificEnergyDensity_eq`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedRootedSpecificEnergyMeasurability.slotSpecificEnergyDensity_of_absent`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedRootedSpecificEnergyMeasurability.slotSpecificSum_eq_of_notMem_boundaryMask`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.MarkedRootedSpecificEnergyMeasurability.support_slotSpecificSummand`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.MeasurableBlockMinimizer`
+  - `ReflectedGMS.MeasurableBlockMinimizer.inducedAnchorSet_anchorFinset`: `[DecidableEq V]`
+  - `ReflectedGMS.MeasurableBlockMinimizer.mem_anchorFinset`: `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer`
+  - `ReflectedGMS.MeasurableInfinitePatchMinimizer.mem_seedFinset_self`: `[DecidableEq V]`
+  - `ReflectedGMS.MeasurableInfinitePatchMinimizer.vertexIndex_injective`: `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.ResidualEnergyLineVariation`
+  - `ReflectedGMS.ResidualEnergyLineVariation.diam_le_of_maxDiamHittingBall_le`: `[Countable V]`
+  - `ReflectedGMS.ResidualEnergyLineVariation.patchEnergyENN_coord_le_vectorEnergy`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability`
+  - `ReflectedGMS.RootedSpecificEnergySpaceMeasurability.rootedSpecificEnergyDensity_at_eq_indicator`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.RootedSpecificEnergySpaceMeasurability.slotSpecificSumAt_eq_of_notMem_boundaryMask`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.SpecificEnergyLocalControl`
+  - `ReflectedGMS.SpecificEnergyLocalControl.cell_subset_closedBall_of_hits`: `[Countable V]`
+  - `ReflectedGMS.SpecificEnergyLocalControl.vectorGradSq_eq_ofReal_mul`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.SpecificEnergyWeakMaximal`
+  - `ReflectedGMS.SpecificEnergyWeakMaximal.densityBallAverage_le_densityMaximal`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SpecificEnergyWeakMaximal.densityMaximal_mono`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SpecificEnergyWeakMaximal.lt_densityMaximal_iff`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Environment.UncoveredFacts`
+  - `ReflectedGMS.exists_cell_of_coordProj_notMem`: `[Countable V]`
+  - `ReflectedGMS.exists_mem_cell_of_notMem_uncoveredSet`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ActualStoppedOccupationDensity`
+  - `ReflectedGMS.actualStoppedOccupationDensity_memℓp`: `[DecidableEq V]`
+  - `ReflectedGMS.actualStoppedOccupationMass_eq_expected_occupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.actualStoppedOccupationMass_le`: `[DecidableEq V]`
+  - `ReflectedGMS.actualStoppedOccupationMass_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.actualStoppedOccupation_probability_le`: `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AdaptedJumpOccupation`
+  - `ReflectedGMS.adaptedJumpOccupation_eq_stationary_of_rightRegular`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.continuous_stationaryJumpOccupation_toReal`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.norm_truncatedStateVertexCarreDuChamp_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stationaryJumpOccupation_mono`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stationaryJumpOccupation_toReal_eq_rawIntegral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stronglyAdapted_adaptedJumpOccupation`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.truncatedStateVertexCarreDuChamp_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationAdapted`
+  - `ReflectedGMS.AreaFastClockAdapted.areaClockVersion_ae_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaFastClockAdapted.dyadicLimit_cappedProcess_eq_of_lt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaFastClockAdapted.measurable_areaClockVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaFastClockAdapted.measurable_cappedProcess_naturalFiltration`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaFastClockAdapted.measurable_occupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaFastClockAdapted.occupationVersion_ae_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationFiltration`
+  - `ReflectedGMS.AreaFastClockFiltration.completedArea_le_measurableSpace_fastClock`: `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockFiltration.continuous_fastClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockFiltration.fastClockNN_of_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockFiltration.fastClockNN_of_not_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockFiltration.fastClock_eq_coe_fastClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockFiltration.monotone_fastClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationOccupation`
+  - `ReflectedGMS.AreaFastClockIdentification.setLIntegral_areaClockDensity_tau_eq_tau_areaRate`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationPath`
+  - `ReflectedGMS.AreaFastClockPath.ae_clockGood_and_path_eq`: `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockPath.areaClock_toNNReal_tau_eq`: `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockPath.clockGood_and_path_eq_of_sample`: `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockPath.clockGood_of_clock`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationStopping`
+  - `ReflectedGMS.AreaFastClockStopping.fastClock_ne_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.fastClock_of_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.fastClock_of_not_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.goodOrderIso_apply`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.inverseAreaClock_eq_symm_of_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.inverseAreaClock_le_iff_of_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.isStoppingTime_fastClock`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.monotone_fastClock`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaFastClockStopping.monotone_inverseAreaClock_of_good`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaTransitionReversibility`
+  - `ReflectedGMS.AreaReversibility.finiteTraceOccupationResolvent_indic_detailedBalance`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.AreaReversibility.tendsto_finiteTraceOccupationResolvent_reflected`: `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.BoundedResolventSquareMartingale`
+  - `ReflectedGMS.boundedResolventSquareDrift_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.BoundedStateOccupation`
+  - `ReflectedGMS.boundedStateOccupationVersion_ae_eq_all_and_continuous`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.boundedStateOccupationVersion_eq_dyadicIntegral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.continuous_boundedStateOccupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.measurable_uncurry_boundedStateOccupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyAdapted_boundedStateOccupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyMeasurable_boundedStateOccupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ClockTraceApproximation`
+  - `ReflectedGMS.ClockTraceApproximation.eventually_eq_of_clockCompatible`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.CompactProcessFiltration`
+  - `ReflectedGMS.stronglyAdapted_reflectedCompactProcess_rightCont`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.CompactVertexDynkin`
+  - `ReflectedGMS.ResolventCompactSpace.potentialCoordinate_norm_le_one`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_compactVertexDynkinMartingale_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyAdapted_compactVertexDynkinMartingale`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.CorePotentialUniformBound`
+  - `ReflectedGMS.compactResolventCoreMartingale_eq_potential_sub_occupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_compactResolventCorePotential_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyMeasurable_compactResolventCorePotential`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ExponentialTruncatedMean`
+  - `ReflectedGMS.ExponentialTruncatedMean.expMeasure_singleton`: explicit argument `hr`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FiniteCutPathEndExtension`
+  - `ReflectedGMS.FiniteCutPathEndExtension.ae_exitAfter_defined_on_stopEvent`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.FiniteCutPathEndExtension.ae_targetExitAt_defined`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.FiniteCutPathEndExtension.eventually_notMem_finiteCut_of_targetReturns`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FiniteTraceOccupationPotential`
+  - `ReflectedGMS.FullNetworkForm.finiteTraceOccupationSeries_le`: `[MeasurableSpace S]`, `[Countable S]`, `[MeasurableSingletonClass S]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FullEnergyMartingaleLimit`
+  - `ReflectedGMS.fullEnergyCoreIndex_bound`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.fullEnergyMartingaleApprox_memLp_two`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`; explicit arguments `h`, `hG`, `hmsum`
+  - `ReflectedGMS.fullEnergyMartingaleLimit_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FullEnergyPathNoNonvertexJumps`
+  - `ReflectedGMS.FullEnergyPathNoNonvertexJumps.measurable_rawLiminf`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FullEnergyPotentialPathLimit`
+  - `ReflectedGMS.compactResolventCorePotential_sub`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.JumpOccupationIntegrability`
+  - `ReflectedGMS.smul_start_le_reflectedSpeedLaw`: `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.JumpRateEnergyContinuity`
+  - `ReflectedGMS.integrable_stateVertexCarreDuChamp_toReal_sub`: `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.L1SquareDynkin`
+  - `ReflectedGMS.integrable_vertexSpeedMeasure_of_summable_speed_mul`: `[DecidableEq V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.L1StateTimeIntegrability`
+  - `ReflectedGMS.measurable_uncurry_dyadicStateObservable`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.MeasurableDirichletConstruction`
+  - `ReflectedGMS.MeasurableDirichletConstruction.boundaryLoad_apply`: `[Fintype V]`, `[DecidableEq V]`
+  - `ReflectedGMS.MeasurableDirichletConstruction.energy_eq_sum_mul_lap`: `[DecidableEq V]`
+  - `ReflectedGMS.MeasurableDirichletConstruction.freeExtend_apply_anchor`: `[Fintype V]`
+  - `ReflectedGMS.MeasurableDirichletConstruction.freeExtend_apply_free`: `[Fintype V]`
+  - `ReflectedGMS.MeasurableDirichletConstruction.measurable_boundaryLoad`: `[Fintype V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.PathwiseComponentStabilization`
+  - `ReflectedGMS.PathwiseComponentStabilization.ae_targetReturn_no_component_switch`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.PathwiseComponentStabilization.component_of_cut_free_interval_of_targetReturns`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.PolarizedJumpOccupation`
+  - `ReflectedGMS.polarizedJumpOccupation_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stationaryJumpOccupation_lt_top_all_of_nat`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stronglyPredictable_rightCont_polarizedJumpOccupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.PredictableJumpOccupation`
+  - `ReflectedGMS.adaptedJumpOccupation_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.adaptedJumpOccupation_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stronglyPredictable_adaptedJumpOccupation`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyPredictable_boundedTruncatedJumpOccupation`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyPredictable_rightCont_adaptedJumpOccupation`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ReflectedCompactProcess`
+  - `ReflectedGMS.ResolventCompactSpace.toOption_eq_some_iff`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyMeasurable_reflectedCompactProcess`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyMeasurable_reflectedCompactSample`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyMeasurable_supportedRightExtension`: `[T3Space E]`
+  - `ReflectedGMS.tendsto_supportedRightExtension`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ReflectedIntegrableTrajectoryConditional`
+  - `ReflectedGMS.ReflectedMarkovConditional.condExp_trajectoryFiber_integrable`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.condExp_trajectory_test_integrable`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.setIntegral_trajectoryFiber_integrable`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ReflectedMarkovConditional`
+  - `ReflectedGMS.ReflectedMarkovConditional.condExp_vertex_test`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.setIntegral_vertexFiber`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ReflectedSemigroupAction`
+  - `ReflectedGMS.FullNetworkForm.integrable_unweight_semigroupProbabilityKernel`: `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.integral_unweight_semigroupProbabilityKernel`: `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.summable_semigroupKernel_mul_unweight`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.tsum_semigroupKernel_mul_unweight_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ReflectedTrajectoryConditional`
+  - `ReflectedGMS.ReflectedMarkovConditional.condExp_trajectoryFiber`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.condExp_trajectory_test`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.measurableSet_vertexFiber_naturalFiltration`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedMarkovConditional.setIntegral_trajectoryFiber`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ResolventCoreInput`
+  - `ReflectedGMS.boundedResolventSquareDrift_eq_countableResolventCore`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreFeature_eq_oneResolventFunction`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreIndex_abs_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreIndex_hasSpeedL2`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreInput_eq_weightedValue`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ResolventCoreLinearity`
+  - `ReflectedGMS.compactResolventCoreMartingale_add`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.compactResolventCoreMartingale_memLp_two`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.compactResolventCoreMartingale_sub`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreFeature_sub`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_compactResolventCoreMartingale_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ResolventCoreMartingale`
+  - `ReflectedGMS.boundedStateOccupationVersion_resolventCoreDrift`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.integrable_dyadic_state_on_Icc`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.rawResolventCoreMartingale_eq_potential_sub_occupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.resolventCoreDrift_eq_sum`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ResolventCoreSquareAlgebra`
+  - `ReflectedGMS.aestronglyMeasurable_uncurry_rawResolventCoreDrift`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.aestronglyMeasurable_uncurry_rawResolventCoreMartingale`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_rawResolventCoreMartingale_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_rawResolventCorePotential_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_resolventCoreDrift_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_resolventCoreSquareDrift_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.resolventCore_square_cancellation_ae`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ResolventCoreSquareCompensation`
+  - `ReflectedGMS.resolventCoreSquareAuxiliary_eq_boundedResolventSquareMartingale`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.SojournExitLaw`
+  - `ReflectedGMS.SojournExitLaw.ae_exit_vertex_of_stopEvent`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournExitLaw.aemeasurable_exitTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.aemeasurable_exitTriple`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.aemeasurable_holding`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.exitKernel_apply`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.exitKernel_univ`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+  - `ReflectedGMS.SojournExitLaw.isFiniteMeasure_exitKernel`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+  - `ReflectedGMS.SojournExitLaw.lintegral_exitKernel`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.lintegral_exitTriple`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournExitLaw.map_exitTriple_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournExitLaw.measurableSet_option'`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournExitLaw.measure_exit_rect`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournExitLaw.tsum_ofReal_exit_eq_one`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.SojournOccupationLowerBound`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournEnd`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournEndE`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournJumpTerm`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournLengthTerm`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournStart`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.aemeasurable_sojournStartE`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.isAEStoppingTime_sojournStart`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.lintegral_edgeJumpSum_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.lintegral_rawOccupation_eq_stationary`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`; explicit arguments `hG`, `hm`, `hmsum`
+  - `ReflectedGMS.SojournOccupationLowerBound.lintegral_reflectedSpeedLaw_eq_tsum`: `[Nontrivial V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.mem_sojournTarget_left`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.mem_sojournTarget_right`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.nullMeasurableSet_sojournStop`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.reflectedSpeedLaw_eq_sum`: `[Nontrivial V]`
+  - `ReflectedGMS.SojournOccupationLowerBound.sojournTarget_nonempty`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.SojournSquaredJumpIdentity`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.exitJumpSq_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.exitJumpSq_ne_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.lintegral_inner_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.lintegral_sojourn_jumpSq_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.measurable_jumpFunctional`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.measurable_lengthFunctional`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.SojournSquaredJumpIdentity.measurable_stateJumpSq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryFiniteGridLaw`
+  - `ReflectedGMS.measurableSet_reflectedGridEvent`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.measurableSet_reflectedGridEvent_naturalFiltration`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryGridMartingale`
+  - `ReflectedGMS.stronglyAdapted_stationaryGridPotential`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryGridReversal`
+  - `ReflectedGMS.measurable_reflectedGridPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.measurable_reflectedReverseGridPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryJumpOccupation`
+  - `ReflectedGMS.ae_reflectedSpeedLaw_iff`: `[Nontrivial V]`
+  - `ReflectedGMS.measurable_stationaryJumpOccupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.measurable_uncurry_dyadicVertexCarreDuChamp`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryPairIncrement`
+  - `ReflectedGMS.StationaryPairIncrement.measurable_partitionSquareSum_rawPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StationaryPairIncrement.measurable_rawPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StationaryPairIncrement.measure_none_eq_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StationaryPairIncrement.measure_pair_eq_mul`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StationaryPairIncrement.reflectedSpeedLaw_apply_eq_tsum`: `[Nontrivial V]`
+  - `ReflectedGMS.StationaryPairIncrement.reflectedSpeedLaw_none_eq_zero`: `[Nontrivial V]`; explicit arguments `hG`, `hm`, `hmsum`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryPotentialMaximal`
+  - `ReflectedGMS.abs_gridPathCompensated_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.abs_gridPathDrift_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathCompensated_forward`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathCompensated_reverse`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathDrift_forward`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathDrift_reverse`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathMaxCompensated_le_sum`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathMaxCompensated_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathMaxDrift_sq_le_sum`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathPotential_forward`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.gridPathPotential_reverse`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.norm_gridDriftVector_sq_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stationaryGridPotential_max_abs_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationaryReflectedLaw`
+  - `ReflectedGMS.reflectedSpeedLaw_isFinite`: `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StationarySpeedMeasure`
+  - `ReflectedGMS.vertexSpeedMeasure_isFinite`: `[MeasurableSingletonClass V]`, `[Countable V]`, `[DecidableEq V]`
+  - `ReflectedGMS.vertexSpeedMeasure_singleton`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedDynkinFullDomain`
+  - `ReflectedGMS.actualStoppedVertexOccupation_tsum_eq_integral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stopped_boundedStateOccupationVersion_eq_integral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.stopped_boundedStateOccupationVersion_sub_eq_integral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedFormAssociationExitTime`
+  - `ReflectedGMS.StoppedFormAssociation.dyadicHitting_eq_hittingAfter`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.StoppedFormAssociation.dyadicHitting_le_of_mem`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.StoppedFormAssociation.hittingAfter_le_dyadicHitting`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.StoppedFormAssociation.measurableSet_dyadicHitting_lt`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.StoppedFormAssociation.mem_of_lt_exitHitting`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedFormAssociationFastStopped`
+  - `ReflectedGMS.StoppedFormAssociation.actualStoppedOccupationDensity_dyadicExit_eq_zero_off`: `[DecidableEq V]`
+  - `ReflectedGMS.StoppedFormAssociation.ae_dyadicExit_eq_exitHitting`: `[DecidableEq V]`
+  - `ReflectedGMS.StoppedFormAssociation.isStoppingTime_completed_dyadicExit`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StoppedFormAssociation.isStoppingTime_completed_exitHitting`: `[DecidableEq V]`
+  - `ReflectedGMS.StoppedFormAssociation.isStoppingTime_rightCont_dyadicExit`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StoppedFormAssociation.rightCont_natural_enc_eq_naturalFiltration_rightCont`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedHarmonicAdaptedness`
+  - `ReflectedGMS.stronglyAdapted_compactResolventCorePotential_rightCont`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyAdapted_fullEnergyPotentialApprox_rightCont`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.stronglyAdapted_fullEnergyPotentialPathLimit_rightCont`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedOccupationCorePairing`
+  - `ReflectedGMS.actualStoppedVertexOccupation_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.integrable_actualStoppedVertexOccupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.resolventCore_generator_unweight_eq_drift`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedRemainderIncrementEnergy`
+  - `ReflectedGMS.abs_boundedStateOccupationVersion_sub_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.countableResolventCoreFeature_eq_unweight_valueInclusion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.energy_sub_core_tendsto_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.rawPathIncrement_sub`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedRemainderMartingale`
+  - `ReflectedGMS.StoppedFormAssociation.ae_dyadic_vertex_times`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`; explicit arguments `hG`, `hm`, `hmsum`
+  - `ReflectedGMS.StoppedRemainder.measurable_dyadicExit`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.StoppedRemainder.remainderPath_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.StoppedRemainder.stoppedRemainder_apply`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.StoppedRemainder.stoppedRemainder_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedRemainderVanishing`
+  - `ReflectedGMS.StoppedRemainder.tsum_speed_ne_top`: `[Nontrivial V]`; explicit arguments `h`, `hG`, `hm`; the process family `PF` is now an included variable, so write `tsum_speed_ne_top (PF := PF) hmsum`
+- `LatticeProb.Walk.ReflectedGMS.Forms.StoppedResolventMomentBound`
+  - `ReflectedGMS.integrable_stopped_boundedStateOccupationVersion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetOccupationClock`
+  - `ReflectedGMS.TargetOccupationClock.occupationClock_add_of_stays_in_target`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.TargetOccupationClock.occupationClock_add_sojourn`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.TargetOccupationClock.occupationClock_eq_sub_sojourn`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.TargetOccupationClock.occupationClock_le`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.TargetOccupationClock.sojourn_mono_time`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetReturnClockCompatibility`
+  - `ReflectedGMS.TargetReturnClockCompatibility.coe_targetExitAt`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.coe_targetReturnAt`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.eq_stoppedValue_of_mem_target_hold`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.exists_targetReturn_interval`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.jumpClock_targetReturnPair_succ`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.notMem_target_of_between_exit_return`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.occupationClock_targetReturnAt`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.ofReal_targetHoldingSeq_eq_coe`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetExitAt_le_succ`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetExit_ne_top`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetHolding_eq_coe`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetReturnAt_le_exitAt`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetReturnAt_le_succ`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetReturnAt_mono`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetReturnAt_zero`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnClockCompatibility.targetTrace_at_occupationClock`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetReturnConditional`
+  - `ReflectedGMS.TargetReturnConditional.aemeasurableSetStopped_exitPair_history`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.TargetReturnConditional.measure_exitPair_completed`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TargetReturnConditional.measure_exitPair_then_hit_completed`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetReturnKernelLaw`
+  - `ReflectedGMS.TargetReturnKernelLaw.measure_targetReturn_completed`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetReturnPairProcessLaw`
+  - `ReflectedGMS.TargetReturnPairProcessLaw.aemeasurable_targetReturnPair`: `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TargetReturnRecursion`
+  - `ReflectedGMS.TargetReturnRecursion.ae_forall_targetHolding_pos`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TargetReturnRecursion.ae_forall_targetReturnTime_finite_mem`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TargetReturnRecursion.aemeasurable_targetReturnTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TargetReturnRecursion.isAEStoppingTime_targetReturnTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TargetReturnRecursion.targetReturnTime_core`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TimeChangedOccupation`
+  - `ReflectedGMS.TimeChangedOccupation.adaptedJumpOccupation_symm_eq_of_rep`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TimeChangedOccupation.ae_measurable_path_and_adaptedJumpOccupation_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TimeChangedOccupation.lintegral_stateVertexCarreDuChamp_congr_of_le_exit`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TimeChangedOccupation.stateVertexCarreDuChamp_eq_areaClockDensity_mul`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TimeChangedOccupation.stateVertexCarreDuChamp_some_congr`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.TraceOccupationRenewal`
+  - `ReflectedGMS.FullNetworkForm.finiteTraceOccupationSeries_shift`: `[MeasurableSpace S]`, `[Countable S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.FullNetworkForm.finiteTraceOccupationTerm_succ`: `[MeasurableSpace S]`, `[Countable S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.FullNetworkForm.finiteTraceOccupationTerm_zero`: `[MeasurableSpace S]`, `[Countable S]`, `[MeasurableSingletonClass S]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinEnergy`
+  - `ReflectedGMS.integral_reflectedSpeedLaw`: `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinMartingale`
+  - `ReflectedGMS.measurable_trajectoryStateIntegral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_boundedStateOccupationVersion_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.trajectoryStateIntegral_shiftedPath_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.vertexDynkinIntegrand_bound`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinOccupationPairing`
+  - `ReflectedGMS.boundedStateOccupationVersion_sub_ae_eq_raw_integral`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.measurable_uncurry_real_dyadicLimit`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.norm_vertexDynkinMartingale_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinSquareCompensation`
+  - `ReflectedGMS.boundedStateOccupationVersion_sq_sub_sq_ae`: `[DecidableEq V]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.martingale_of_squareCompensation_increment`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexIndicatorLeftLimits`
+  - `ReflectedGMS.exists_vertexIndicator_leftLimit_of_targetReturns`: `[MeasurableSpace Ω]`, `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexIndicatorRightContinuity`
+  - `ReflectedGMS.reflected_vertexIndicators_ae_isRightContinuous`: `[MeasurableSpace V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexPotentialSupermartingale`
+  - `ReflectedGMS.stronglyAdapted_discountedVertexOccupationPotential`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Forms.WeightedL1Semigroup`
+  - `ReflectedGMS.FullNetworkForm.integrable_weightedL1SemigroupAction`: `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.integral_mul_weightedL1SemigroupAction_comm`: `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.integral_norm_weightedL1SemigroupAction_le`: `[Nontrivial V]`
+  - `ReflectedGMS.FullNetworkForm.map_swap_vertexSpeedMeasure_compProd_semigroupProbabilityKernel`: `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.GMS.HypothesisTransferGMS`
+  - `ReflectedGMS.GMS.supportedOnValidGeneral_map_gms`: `[IsProbabilityMeasure μ]`
+  - `ReflectedGMS.GMS.supportedOnValidGeneral_map_of_measurableSet_validGMS`: `[IsProbabilityMeasure μ]`
+- `LatticeProb.Walk.ReflectedGMS.GeomTop.HypothesisTransfer`
+  - `ReflectedGMS.GeomTop.coe_geomTruncateNN`: `[MeasurableSpace X]`
+  - `ReflectedGMS.GeomTop.geomTruncateNN_similarity`: `[MeasurableSpace X]`
+  - `ReflectedGMS.GeomTop.geomTruncate_mono`: `[MeasurableSpace X]`
+  - `ReflectedGMS.GeomTop.geomTruncate_ne_top`: `[MeasurableSpace X]`
+  - `ReflectedGMS.GeomTop.geomTruncate_similarity`: `[MeasurableSpace X]`
+  - `ReflectedGMS.GeomTop.iSup_geomTruncate`: `[MeasurableSpace X]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.BracketClausesScalarReduction`
+  - `ReflectedGMS.BracketClausesScalarReduction.ae_isRightContinuous_compensatedSquare`: `[Nontrivial (Vertex e.val)]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.CanonicalOccupationDischarge`
+  - `ReflectedGMS.CanonicalOccupationDischarge.localizedStateRate_none`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.localizedStateRate_some_of_mem`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.localizedStateRate_some_of_notMem`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.measurable_localizedJumpOccupation`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.measurable_uncurry_localizedDyadicRate`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.mem_patchVertices_squareRect_of_adj`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.mem_patchVertices_squareRect_of_hits`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.ofReal_speed_mul_vertexCarreDuChamp_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.summable_gradSq_row_of_finite_neighborSet`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.tsum_indicator_row_le_tsum_patch`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.CanonicalOccupationDischarge.tsum_ofReal_gradSq_patch_ne_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.CompensatedCylinderIdentity`
+  - `ReflectedGMS.MartingaleLimit.integrable_bracket_of_square_martingale`: `[IsFiniteMeasure P]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.DiffusiveModulusTranslation`
+  - `ReflectedGMS.DiffusiveModulusTranslation.isOpen_halfLineModulusFailure`: `[ProperSpace E]`
+  - `ReflectedGMS.DiffusiveModulusTranslation.measurableSet_halfLineModulusFailure`: `[ProperSpace E]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.DirectionalBracketLLNGates`
+  - `ReflectedGMS.DirectionalBracketLLNGates.isReflectedWalk_congr_energyMinimizer`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.ExactHoldingMeshProducer`
+  - `ReflectedGMS.ExactHoldingMeshProducer.measurable_clock_sample`: `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.GaussianWeakLimitClosure`
+  - `ReflectedGMS.GaussianWeakLimit.tendsto_fddCharFun_of_forall_fin`: `[F.NeBot]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.HalfLinePathTightness`
+  - `ReflectedGMS.MartingaleLimit.continuous_of_mem_halfLineGoodProduct`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.equicontinuous_halfLineGood`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.halfLineGoodProduct_modulus`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.halfLineGoodProduct_size`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.halfLineGoodProduct_subset_pi`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.image_toFun_halfLineGood`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.isClosed_halfLineGoodProduct`: `[ProperSpace E]`
+  - `ReflectedGMS.MartingaleLimit.isTightMeasureSet_halfLine_of_size_and_modulus`: `[MeasurableSpace E]`, `[BorelSpace E]`
+  - `ReflectedGMS.MartingaleLimit.mem_halfLineGoodProduct`: `[ProperSpace E]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.InteriorRepresentative`
+  - `ReflectedGMS.InteriorRepresentative.clear_of_dist_lt`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.LocalizedBracketOccupation`
+  - `ReflectedGMS.LocalizedBracketOccupation.adaptedJumpOccupation_ae_integrableOn_and_eq_integral_of_ae_lt_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketOccupation.polarizedJumpOccupation_ae_eq_ordinaryEdgeBracket_of_ae_occupation_lt_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketOccupation.polarizedStateVertexCarreDuChamp_eq_stateBracketDensity_of_finite_neighborSet`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketOccupation.polarized_vertexCarreDuChamp_eq_tsum_of_finite_neighborSet`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketOccupation.summable_vertexCarreDuChamp_row_of_finite_neighborSet`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.LocalizedBracketRegularity`
+  - `ReflectedGMS.LocalizedBracketRegularity.adaptedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketRegularity.ae_intervalIntegrable_stateBracketDensity_of_ae_occupation_lt_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.LocalizedBracketRegularity.polarizedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.MultiTimeCharFunFromIncrements`
+  - `ReflectedGMS.MultiTimeCharFun.gridQuad_succ`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`
+  - `ReflectedGMS.MultiTimeCharFun.gridQuad_succ_succ`: `[InnerProductSpace ℝ E]`
+  - `ReflectedGMS.MultiTimeCharFun.gridQuad_update_of_le`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`
+  - `ReflectedGMS.MultiTimeCharFun.norm_gaussFactor_le_one`: `[NormedAddCommGroup E]`, `[InnerProductSpace ℝ E]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.TwoClockScalingLimitReduction`
+  - `ReflectedGMS.TwoClockScalingLimitReduction.dist_apply_le_of_notMem_halfLineModulusFailure`: `[ProperSpace E]`
+  - `ReflectedGMS.TwoClockScalingLimitReduction.dist_le_of_chain`: `[ProperSpace E]`
+  - `ReflectedGMS.TwoClockScalingLimitReduction.halfLineSizeFailure_subset_of_modulus`: `[ProperSpace E]`
+  - `ReflectedGMS.TwoClockScalingLimitReduction.halfLineSize_tail_of_modulus_tail_of_start_tail`: `[ProperSpace E]`
+- `LatticeProb.Walk.ReflectedGMS.Limit.WindowModulusUniformScales`
+  - `ReflectedGMS.WindowModulusUniformScales.diffusive_windowModulusFailure_subset_of_le_scale`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.diffusive_window_tail_uniform_of_sequential`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.finite_measure_windowModulusFailure_tail`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.iInter_windowModulusFailure_eq_empty`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.isOpen_windowModulusFailure`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.measurableSet_windowModulusFailure`: `[ProperSpace E]`
+  - `ReflectedGMS.WindowModulusUniformScales.windowModulusFailure_mono`: `[ProperSpace E]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaClockContinuity`
+  - `ReflectedGMS.AreaClockContinuity.ae_areaClockPathDensity_ne_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.ae_dyadicLimit_eq_and_sojournNone_eq_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.areaClockDensity_pos`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.areaClockNN_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.areaClock_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.coe_areaClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.continuous_areaClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.continuous_areaClock_of_finite`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.measurable_areaClockPathDensity`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.strictMono_areaClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.strictMono_areaClock_of_path`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockContinuity.surjective_areaClockNN`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaClockFastSpeedOccupation`
+  - `ReflectedGMS.AreaClockFastSpeedOccupation.ae_tau_areaRate_le_areaClock`: `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockFastSpeedOccupation.holding_areaRate_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockFastSpeedOccupation.pi_div_pi_div_eq`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.AreaClockFastSpeedOccupation.pi_div_pos`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaClockLocalFiniteness`
+  - `ReflectedGMS.AreaClockLocalFiniteness.ae_dyadicWeightedOccupationClock_eq_weightedOccupationClock`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockLocalFiniteness.lintegral_localAreaClockDensity_vertexSpeedMeasure`: `[Nontrivial V]`
+  - `ReflectedGMS.AreaClockLocalFiniteness.localAreaClock_mono_time`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockLocalFiniteness.measurable_dyadicWeightedOccupationClock`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaClockRealTimeShift`
+  - `ReflectedGMS.AreaClockRealTimeShift.law_trajCyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.law_univ`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measurableSet_bwdCyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measurableSet_cyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measurableSet_fwdCyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measurableSet_trajCyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measurable_twoSidedReal`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measure_bwdCyl_split`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measure_cyl_inter_shiftedPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measure_cyl_split_min`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measure_fwdCyl_split`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.measure_shiftedPath_preimage`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.ofReal_mul_bwdCyl_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.ofReal_mul_transition_comm`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.realCyl_eq_prod`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.tsum_transition_eq_one`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.twoSidedSpeedLaw_realCyl`: `[Nontrivial V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.twoSidedSpeedLaw_realCyl_shift`: `[Nontrivial V]`
+  - `ReflectedGMS.AreaClockRealTimeShift.twoSidedSpeedLaw_realCyl_singleton`: `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaClocks`
+  - `ReflectedGMS.AreaClocks.areaSampleLaw`: `[Countable V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.AreaTimeChangeJumpLaw`
+  - `ReflectedGMS.AreaTimeChangeJumpLaw.inverseAreaClock_eq_symm`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.ExactHoldingIntervalLength`
+  - `ReflectedGMS.ExactHoldingIntervalLength.transProb_self_eq_zero`: `[MeasurableSpace V]`, `[Countable V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.LocalAreaSummability`
+  - `ReflectedGMS.cell_subset_closedBall_add_maxDiamHittingBall_toReal`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Process.ReflectedWalkFixedTimePositivity`
+  - `ReflectedGMS.ReflectedWalkFixedTimePositivity.transition_mul_le`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.ReflectedWalkFixedTimePositivity.transition_ne_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedWalkFixedTimePositivity.transition_ne_zero_of_adj`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedWalkFixedTimePositivity.transition_ne_zero_of_walk`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReflectedWalkFixedTimePositivity.transition_self_ne_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Recurrence.CountableTargetExcursion`
+  - `ReflectedGMS.CountableTargetExcursion.visitsTargetBeforeReturn_ae_le_departureHitsTarget`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Recurrence.ReturnCycleSpatialBoundedness`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.ae_forall_exists_bound_rho_on_excursion`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.eq_root_of_lt_exitAfter`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.exists_cycle_index`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.exists_dhit_shiftedPath_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.exitAfter_eq_hittingAfter_of_eq`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.law_badExcursionTraj_eq_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.measurableSet_badExcursionTraj`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.measurableSet_farExcursionTraj`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.measure_futureAt_badExcursionTraj_eq_zero`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.mem_farExcursionTraj_futureAt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.mem_visitsTargetBeforeReturn_of_mem_farExcursionTraj`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.ne_root_of_lt_targetReturnTime_succ`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.ReturnCycleSpatialBoundedness.sum_targetReturnHolding_le_targetReturnTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Spatial.AlmostSureCutoffBounds`
+  - `ReflectedGMS.AlmostSureCutoffBounds.cell_subset_closedBall_of_hits_of_diam_le`: `[Countable V]`
+  - `ReflectedGMS.AlmostSureCutoffBounds.exists_diameter_bound_of_maxDiamHittingBall_sublinear`: `[Countable V]`
+  - `ReflectedGMS.AlmostSureCutoffBounds.localMassENN_eq_tsum_indicator`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds`
+  - `ReflectedGMS.AlmostSureSpatialDiameterBounds.locallyIntegrable_of_ballBound`: `[Countable V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.ActualExcursionErgodicIdentification`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.ae_mem_stopEvent_firstReturnTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.aemeasurableSetStopped_killedPathAt`: `[Countable V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.aemeasurable_killedPathAt`: `[Countable V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.indepFun_killedPathAt_futureAt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.map_futureAt_firstReturnTime`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.map_killedPathAt_prod_futureAt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.Temporal.ActualExcursionErgodicIdentification.measure_killedPathAt_inter_futureAt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.AreaClockCodingShift`
+  - `ReflectedGMS.AreaClockCodingShift.generateFrom_ptCyls`: `[TopologicalSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`
+  - `ReflectedGMS.AreaClockCodingShift.isPiSystem_ptCyls`: `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.AreaClockCodingShift.measurableSet_codedCyl`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`, `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.AreaClockCodingShift.measurableSet_ptCyl`: `[TopologicalSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`
+  - `ReflectedGMS.AreaClockCodingShift.twoSidedSpeedLaw_codedCyl_shift`: `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.AreaClockCodingShift.twoSidedSpeedLaw_codedCyl_singleton_ne_top`: `[Nontrivial V]`, `[TopologicalSpace S]`, `[MeasurableSpace S]`, `[BorelSpace S]`, `[TopologicalSpace.PseudoMetrizableSpace S]`, `[MeasurableSingletonClass S]`
+  - `ReflectedGMS.AreaClockCodingShift.twoSidedSpeedLaw_twoSidedReal_none`: `[Nontrivial V]`
+  - `ReflectedGMS.AreaClockCodingShift.weightedPathMixture_pathCyl`: `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.AreaCylinderShiftIdentity`
+  - `ReflectedGMS.TwoSided.cellArea_nonneg`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TwoSided.processTransition_eq_measureReal`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TwoSided.processTransition_grid_path_weight_reverse`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TwoSided.processTransition_path_weight_balance`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+  - `ReflectedGMS.TwoSided.reflectedGridEvent_start_real_processTransition`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.TwoSided.reflectedGridEvent_succ_inter`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.BernoulliCycleInvariant`
+  - `ReflectedGMS.Temporal.cycleShift_iterate`: implicit argument `mCyc`
+  - `ReflectedGMS.Temporal.preimage_cycleShift_iterate_of_invariant`: implicit argument `mCyc`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CadlagRegenerationAbstract`
+  - `ReflectedGMS.CadlagRegeneration.mem_longRun_of_frequently`: implicit argument `mC`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CadlagRegenerationActual`
+  - `ReflectedGMS.CadlagRegeneration.ae_isRegenPath`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.CadlagRegeneration.ae_leaves`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+  - `ReflectedGMS.CadlagRegeneration.measurable_trajectory`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CompleteCycleReversalProof`
+  - `ReflectedGMS.CycleReversalProof.labelGridEvent_eq`: `[Nontrivial (Vertex r)]`
+  - `ReflectedGMS.CycleReversalProof.measure_labelGridEvent_eq_zero`: `[Nontrivial (Vertex r)]`
+  - `ReflectedGMS.CycleReversalProof.prod_vblockRev`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`, `[DecidableEq V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CycleHoldingIndependence`
+  - `ReflectedGMS.CycleHolding.indepFun_exitTime_futureAt`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+  - `ReflectedGMS.CycleHolding.measure_exit_future`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.HoldingIntervalFiniteness`
+  - `ReflectedGMS.HoldingIntervalFiniteness.ae_forall_leaves`: `[MeasurableSpace V]`, `[MeasurableSingletonClass V]`, `[Countable V]`, `[Nontrivial V]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.RegenerativeInvarianceFiberwise`
+  - `ReflectedGMS.RegenerativeInvarianceFiberwise.cycleSigma_succ`: implicit argument `mX`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.SupTypeTimeBlocks`
+  - `ReflectedGMS.SupTypeTimeBlocks.self_mem_supBlock`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SupTypeTimeBlocks.supBlock_of_bad`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SupTypeTimeBlocks.supBlock_of_good`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SupTypeTimeBlocks.supBlock_of_not_mem`: `[MeasurableSpace Ω]`
+  - `ReflectedGMS.SupTypeTimeBlocks.volume_supBlock_lt_top`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.SupTypeTimeIndex`
+  - `ReflectedGMS.SupTypeTimeIndex.alpha_le_pow_mul`: `[MeasurableSpace Ω]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.TemporalMassTransport`
+  - `ReflectedGMS.TemporalMassTransport.timeShiftCovariant_swap`: `[MeasurableSpace Ω]`, `[MeasurableSpace T]`, `[MeasurableSpace α]`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.TwoSidedStationaryLaw`
+  - `ReflectedGMS.TwoSided.twoSidedSpeedLaw_apply`: `[Nontrivial V]`
+  - `ReflectedGMS.TwoSided.twoSidedSpeedLaw_prod_apply`: `[Nontrivial V]`
+
+### Renamed binders
+
+The names of these hypotheses were unused and now start with an underscore. A call that passes the argument by name must use the new name; calls that pass it by position are unaffected.
+
+- `LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux6`
+  - `LQGDimension.BlockCons.BParams.Good.integrable_Aφ`: `hP` -> `_hP`
+- `LatticeProb.LQG.Dimension.LFPP.ConstrainedCovPoly`
+  - `LQGDimension.ConstrCov.abs_uW_sub_le`: `hf1` -> `_hf1`
+- `LatticeProb.LQG.Dimension.LFPP.RecordMeanCrudeAux3`
+  - `LQGDimension.RMCrude.cfgComb_large`: `hxy'` -> `_hxy'`
+- `LatticeProb.LQG.MatedCRT.Canon.Data`
+  - `MatedCRTHarmonic.Canon.referenceSample`: `D` -> `_D`, `hγ` -> `_hγ`
+- `LatticeProb.LQG.MatedCRT.CellFamily.WaypointGeometry`
+  - `MatedCRTHarmonic.CellFamily.waypoint_isTemplateWalk_of_stage_confinement`: `hr₀` -> `_hr₀`
+- `LatticeProb.LQG.MatedCRT.ConeLemmaA10.AreaTestL1`
+  - `MatedCRTHarmonic.ConeLemmaA10.approxTestIntegral_abs_le_diskMass`: `hB0` -> `_hB0`
+  - `MatedCRTHarmonic.ConeLemmaA10.eventually_fit_of_tsupport_subset_unitDisk`: `hf` -> `_hf`
+- `LatticeProb.LQG.MatedCRT.ConeLemmaA10.FieldLawAssembly`
+  - `MatedCRTHarmonic.ConeLemmaA10.tendsto_integral_mul_of_abs_sub`: `hB` -> `_hB`
+- `LatticeProb.LQG.MatedCRT.ConeLemmaA10.LimitPassage`
+  - `MatedCRTHarmonic.ConeLemmaA10.tendsto_finiteCircle_covShift`: `hε` -> `_hε`
+- `LatticeProb.LQG.MatedCRT.GMCUpper.TranslatedMoment`
+  - `MatedCRTHarmonic.GMCUpper.lintegral_recentered_ball_eq_origin`: `hρ` -> `_hρ`
+- `LatticeProb.LQG.MatedCRT.GMS4.Prop48CanonicalCompletion`
+  - `MatedCRTHarmonic.GMS4.Canonical.ThickGMCReaders`: `D` -> `_D`
+- `LatticeProb.LQG.MatedCRT.GMS4.Prop48CanonicalRegularity`
+  - `MatedCRTHarmonic.GMS4.Canonical.Prop48PrimedBorelLocalFactorInput.prop45_uniform_on_versions`: `H3` -> `_H3`
+- `LatticeProb.LQG.MatedCRT.GMS4.Prop48Rate`
+  - `MatedCRTHarmonic.GMS4.prop48RateAlpha_pos`: `hq` -> `_hq`
+- `LatticeProb.LQG.MatedCRT.GMS4FO.BridgeOut`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.image_Icc_subset_ball_of_out`: `hab` -> `_hab`
+- `LatticeProb.LQG.MatedCRT.GMS4FO.BridgeWindow`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.relTime_of_le_bot`: `hσ` -> `_hσ`
+  - `MatedCRTHarmonic.GMS4FO.BridgeHyp.relTime_top_spec`: `hσ` -> `_hσ`
+- `LatticeProb.LQG.MatedCRT.GMS4O.Prop48OCanonicalFar`
+  - `MatedCRTHarmonic.GMS4O.p48o_far_rate_arith`: `hpp₀` -> `_hpp₀`
+- `LatticeProb.LQG.MatedCRT.GMS4O.Prop48OSecondMomentTriple`
+  - `MatedCRTHarmonic.GMS4O.p48o_lintegral_condMeanTriple_mul_le`: `hε` -> `_hε`
+- `LatticeProb.LQG.MatedCRT.GMS4cO.Concat`
+  - `MatedCRTHarmonic.L43O.clampT_of_nonpos`: `hℓ` -> `_hℓ`
+- `LatticeProb.LQG.MatedCRT.GMSAppA.TiltSandwich`
+  - `MatedCRTHarmonic.GMSAppA.lintegral_le_tilt`: `ht` -> `_ht`
+  - `MatedCRTHarmonic.GMSAppA.lintegral_mul_ofReal_le_tilt`: `ht` -> `_ht`
+- `LatticeProb.LQG.MatedCRT.Lemma38Source.Numerics`
+  - `MatedCRTHarmonic.Lemma38Source.lemma38K_le_quadratic`: `hη` -> `_hη`
+  - `MatedCRTHarmonic.Lemma38Source.normalizedMargins`: `hδ` -> `_hδ`, `hw` -> `_hw`, `hη` -> `_hη`
+- `LatticeProb.LQG.MatedCRT.Lemma38Source.OneScale`
+  - `MatedCRTHarmonic.Lemma38Source.fiveInputGood_subset_annulus38Good`: `hβ'` -> `_hβ'`
+  - `MatedCRTHarmonic.Lemma38Source.oneScaleBad_le_of_inputs`: `hrρ` -> `_hrρ`
+- `LatticeProb.LQG.MatedCRT.MoTInput.CurveGeometry`
+  - `MatedCRTHarmonic.MoTInput.cellularEmbeddingOfCurve`: `hη` -> `_hη`, `hvol` -> `_hvol`
+- `LatticeProb.LQG.MatedCRT.MoTInput.MeshFamily`
+  - `MatedCRTHarmonic.MoTInput.MeshEmbeddingGood`: `D` -> `_D`
+- `LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4B`
+  - `MatedCRTHarmonic.MoTPort.ConeArea4.isVagueLimitOn_of_restrict`: `hU` -> `_hU`
+- `LatticeProb.LQG.Metric.Dimension.GMCIdentAbs`
+  - `LQGMetric.GMCIdent.ae_eq_condExp_of_tendsto_L1`: `hZm` -> `_hZm`
+- `LatticeProb.LQG.Metric.Dimension.GMCIdentL1`
+  - `LQGMetric.GMCIdent.integrable_of_tendsto_eLpNorm`: `hGl` -> `_hGl`
+- `LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Exp`
+  - `LQGMetric.DGMC.LogCorr.integral_gM_grid_rpow_le_apriori`: `hβ` -> `_hβ`
+- `LatticeProb.LQG.Metric.Dimension.GMCSqMap`
+  - `LQGMetric.continuousOn_sqQuot`: `hKk` -> `_hKk`
+  - `LQGMetric.sqQuot_self`: `hx` -> `_hx`
+- `LatticeProb.LQG.Metric.Field.CircleAvgBridge`
+  - `LQGMetric.CircleAvg.gffCircleCov_eq_incCov`: `hε` -> `_hε`
+- `LatticeProb.LQG.Metric.Field.CircleAvgCov`
+  - `LQGMetric.CircleAvg.tendsto_logCov_circDiff`: `hr` -> `_hr`, `hs` -> `_hs`
+- `LatticeProb.LQG.Metric.Field.HeatMollifyCont`
+  - `LQGMetric.tendsto_ofCont_heatTrunc`: `hs` -> `_hs`
+- `LatticeProb.LQG.Metric.Field.MarkovAsmB`
+  - `LQGMetric.MarkovAsm.indep_comap_congr`: `hm` -> `_hm`
+- `LatticeProb.LQG.Metric.Field.MarkovGermVer2S`
+  - `LQGMetric.MarkovGermVer.abs_log_le_schurKer`: `hR` -> `_hR`
+- `LatticeProb.LQG.Metric.Field.MarkovGermVer3F`
+  - `LQGMetric.MarkovGermVer.exists_ring_bump`: `hδ4` -> `_hδ4`
+- `LatticeProb.LQG.Metric.Field.MarkovIndep`
+  - `LQGMetric.MarkovIndep.indep_comap_of_tendsto_ae`: `hm` -> `_hm`
+  - `LQGMetric.MarkovIndep.tendsto_setIntegral_char`: `hZ` -> `_hZ`
+- `LatticeProb.LQG.Metric.Field.WhiteNoiseC1Kernel`
+  - `LQGMetric.WhiteNoise.mul_exp_neg_div_le`: `hX` -> `_hX`
+- `LatticeProb.LQG.Metric.Gaussian.ConcentrationMollify`
+  - `LQGMetric.GaussConc.abs_mollify_le`: `hFc` -> `_hFc`
+- `LatticeProb.LQG.Metric.Papers.CONF.L214Count`
+  - `LQGMetric.CONF.ball_arcPt_subset`: `hℓ` -> `_hℓ`
+- `LatticeProb.LQG.Metric.Papers.CONF.L214SepMob`
+  - `LQGMetric.CONF.l214Mob_re_of_ne`: `hζ` -> `_hζ`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D108P2D`
+  - `LQGMetric.CONF.zb_312_of`: `hS` -> `_hS`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D112L1`
+  - `LQGMetric.CONF.mem_annulus_of_near_full`: `hε` -> `_hε`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D112L1b`
+  - `LQGMetric.CONF.isPreconnected_confSpine`: `hk₀` -> `_hk₀`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D114T1`
+  - `LQGMetric.CONF.conf36_internalDiam_aeEventIn`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D127C4`
+  - `LQGMetric.CONF.ZBM.extCorkscrew_confU`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3D127G5`
+  - `LQGMetric.CONF.ZBM.heat_far_le`: `hβ` -> `_hβ`
+- `LatticeProb.LQG.Metric.Papers.CONF.S3T39K5h`
+  - `LQGMetric.CONF.t39k5_ae_smul`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Papers.DDDF.P10Indep`
+  - `LQGMetric.DDDF.indepFun_modification_left`: `hX` -> `_hX`
+- `LatticeProb.LQG.Metric.Papers.DDDF.PsiSupTail`
+  - `LQGMetric.SupTail.iSup_mul_left`: `hf` -> `_hf`
+- `LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean`
+  - `LQGMetric.DDDF.S6D.term_bound`: `hNK0` -> `_hNK0`
+- `LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue`
+  - `LQGMetric.DDDF.clampZ_of_le`: `h` -> `_h`
+- `LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Link`
+  - `LQGMetric.DDDF.S6P28U.link_small`: `hξ` -> `_hξ`, `hβ0` -> `_hβ0`
+- `LatticeProb.LQG.Metric.Papers.DDDF.T20DField`
+  - `LQGMetric.DDDF.T20D.center_near`: `hK` -> `_hK`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.DFLem71Sym`
+  - `LQGMetric.DFGPS.dfl71_sym`: `hω` -> `_hω`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJointLip`
+  - `LQGMetric.DFGPS.abs_heatKernel_sub_s_le`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinSup`
+  - `LQGMetric.DFGPS.abs_locBump_sub_le`: `hL₀` -> `_hL₀`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperAux`
+  - `LQGMetric.DFGPS.L36.abs_round_sub_le`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperDet`
+  - `LQGMetric.DFGPS.L36.box_nbhd_sub`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperFinal`
+  - `LQGMetric.DFGPS.L36.prob_bad_le`: `hh` -> `_hh`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperGood`
+  - `LQGMetric.DFGPS.L36.graphLFPP_le_good`: `hs` -> `_hs`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperProb`
+  - `LQGMetric.DFGPS.L36.prob_scale_sum_le`: `hs` -> `_hs`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperStep`
+  - `LQGMetric.DFGPS.L36.walk_real_le`: `hW0` -> `_hW0`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.P3_10TailGeom`
+  - `LQGMetric.DFGPS.meet_child`: `hβ0` -> `_hβ0`, `hβ1` -> `_hβ1`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepArc2`
+  - `LQGMetric.DFGPS.P41.grid_exists`: `hl1` -> `_hl1`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepAsm`
+  - `LQGMetric.DFGPS.P41.sum_fin_ofReal_const`: `hx` -> `_hx`
+- `LatticeProb.LQG.Metric.Papers.DFGPS.T12P6C`
+  - `LQGMetric.DFGPS.T12.tendstoInProbLU_of_ae`: `hY` -> `_hY`
+- `LatticeProb.LQG.Metric.Papers.DG.AppA1SP`
+  - `LQGMetric.DG.compK2_split`: `hDU` -> `_hDU`
+- `LatticeProb.LQG.Metric.Papers.DG.S3L13R`
+  - `LQGMetric.DG.l313Str_diam`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Metric.Papers.DG.S3L13V`
+  - `LQGMetric.DG.l313StrV_diam`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Metric.Papers.DG.S3L21A`
+  - `LQGMetric.DG.l321_tgt_le_thr`: `hβξ` -> `_hβξ`
+  - `LQGMetric.DG.l321_x_le`: `hβ` -> `_hβ`
+- `LatticeProb.LQG.Metric.Papers.DG.S3P16D2`
+  - `LQGMetric.DG.p16_lower_det`: `hη` -> `_hη`
+- `LatticeProb.LQG.Metric.Papers.DG.S3P22A3`
+  - `LQGMetric.DG.p322a_exp`: `hdz` -> `_hdz`, `hζ` -> `_hζ`, `hδ0` -> `_hδ0`
+- `LatticeProb.LQG.Metric.Papers.DG.S3P9An`
+  - `LQGMetric.DG.p39_alg`: `hk20` -> `_hk20`, `hv0` -> `_hv0`, `hA0` -> `_hA0`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S2L8Sum`
+  - `LQGMetric.DZZ.ball_subset_openSquare_of_mem`: `hξ` -> `_hξ`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3ConcD`
+  - `LQGMetric.DZZ.sqrt_mul_eq_rpow`: `hL` -> `_hL`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3Eta6`
+  - `LQGMetric.DZZ.measure_sum_le_of_iIndepFun`: `hYm` -> `_hYm`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3L12X13`
+  - `LQGMetric.DZZ.cross_of_list`: `hn` -> `_hn`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3L13G5`
+  - `LQGMetric.DZZ.cover_of_seg`: `hε` -> `_hε`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3L4Fine`
+  - `LQGMetric.DZZ.nbrFineGen_compl_le`: `hT` -> `_hT`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S3P32K3`
+  - `LQGMetric.DZZ.dzz_prop32_lowerOn`: `hW` -> `_hW`, `hγ` -> `_hγ`, `hγ2` -> `_hγ2`, `hξ` -> `_hξ`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB2`
+  - `LQGMetric.DZZ.hasRate_dzzMuIn_lower_box`: `hu` -> `_hu`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5Geom`
+  - `LQGMetric.DZZ.sqBox_subset_closedBall`: `hl` -> `_hl`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC1`
+  - `LQGMetric.DZZ.l53yc_rpow_ev`: `hD` -> `_hD`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5Sub`
+  - `LQGMetric.DZZ.doubling_bound`: `hC` -> `_hC`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6A`
+  - `LQGMetric.DZZ.wsim_scale`: `hD` -> `_hD`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S6L61B`
+  - `LQGMetric.DZZ.integral_ge_of_good`: `hK` -> `_hK`
+- `LatticeProb.LQG.Metric.Papers.DZZ.S6L61C`
+  - `LQGMetric.DZZ.lgdMinSet_box_le_of_exit`: `hα0` -> `_hα0`
+- `LatticeProb.LQG.Metric.Papers.GM.S3.AttainedShortcut`
+  - `LQGMetric.GM.gm_S3_8`: `hα` -> `_hα`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F`
+  - `LQGMetric.GM.gm_Ef_piece_Fk`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kC`
+  - `LQGMetric.GM.gm_h47_k_core`: `hlam1` -> `_hlam1`, `hlam2` -> `_hlam2`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L411`
+  - `LQGMetric.GM.gm_L4_11_of_condsA`: `ha₂` -> `_ha₂`, `ha₃` -> `_ha₃`, `ha₄` -> `_ha₄`, `ha₅` -> `_ha₅`, `ha₆` -> `_ha₆`, `ha₇` -> `_ha₇`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L422U`
+  - `LQGMetric.GM.gm_L4_22P`: `hχ'` -> `_hχ'`, `hβχ` -> `_hβχ`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Rate`
+  - `LQGMetric.GM.gm_g_le`: `hδ0` -> `_hδ0`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.Jordan`
+  - `LQGMetric.GM.jo_compl_omega`: `hs` -> `_hs`
+  - `LQGMetric.GM.jo_inv_left`: `hx` -> `_hx`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic`
+  - `LQGMetric.GM.jb_cc_subset`: `hx` -> `_hx`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b`
+  - `LQGMetric.GM.gm_L4_16_of_439`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412dDag`
+  - `LQGMetric.GM.p412d_dagger`: `hXK` -> `_hXK`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat`
+  - `LQGMetric.GM.p412eCat_len_piece`: `hc` -> `_hc`
+- `LatticeProb.LQG.Metric.Papers.GM.S4.P412mQk`
+  - `LQGMetric.GM.p412m_centres`: `hβ` -> `_hβ`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Event2Fin`
+  - `LQGMetric.GM.norm_sub_le_of_gridSquare_m2m2`: `hs` -> `_hs`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Event3Sat2`
+  - `LQGMetric.GM.norm_of_mem_lineTube`: `hθ0` -> `_hθ0`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Geom56CIneq`
+  - `LQGMetric.GM.depth_real`: `hk` -> `_hk`, `hkR` -> `_hkR`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Geom58P4`
+  - `LQGMetric.GM.pathFam_cases`: `hn` -> `_hn`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Sep`
+  - `LQGMetric.GM.transfer_core`: `hVU` -> `_hVU`, `hX` -> `_hX`, `hY` -> `_hY`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Win`
+  - `LQGMetric.GM.right_mem_stair`: `hR` -> `_hR`
+- `LatticeProb.LQG.Metric.Papers.GM.S5.ShortcutHit`
+  - `LQGMetric.GM.exists_norm_eq_m2m`: `ha` -> `_ha`, `hb` -> `_hb`
+- `LatticeProb.LQG.Metric.Papers.LM.T1_6Final`
+  - `LQGMetric.LM.lmN2ScaleInput_of_germ_bdd`: `hs₁` -> `_hs₁`
+- `LatticeProb.LQG.Metric.Papers.LM.T1_6Main`
+  - `LQGMetric.LM.lmGoodE_bound`: `hr` -> `_hr`
+- `LatticeProb.LQG.Metric.Topo.SectorOrder`
+  - `LQGMetric.Sector.cc_subset_cc_of_side`: `haL'` -> `_haL'`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward`
+  - `QuantumZipper.bounded_density`: `hρs` -> `_hρs`
+  - `QuantumZipper.lintegral_comp_holo`: `hderiv` -> `_hderiv`
+  - `QuantumZipper.map_withDensity_eq`: `hρ` -> `_hρ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonReduce`
+  - `QuantumZipper.CA.Homology.walkIntegral_eq_zero_of_cauchyKernel`: `hU` -> `_hU`, `hw` -> `_hw`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity`
+  - `QuantumZipper.exists_continuous_circleAvg`: `hz₀` -> `_hz₀`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm`
+  - `QuantumZipper.KolmG.pow_ratio_G`: `ha` -> `_ha`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries`
+  - `QuantumZipper.GFFExist.gs_diff_var_le`: `hnm` -> `_hnm`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleCutoff`
+  - `QuantumZipper.K3.bubbleCutoff_abs_deriv_smoothTransition_eq`: `hx0` -> `_hx0`, `hx1` -> `_hx1`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleHardy`
+  - `QuantumZipper.K3.annulus_polar_integral`: `hC` -> `_hC`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleTransfer`
+  - `QuantumZipper.K3.exists_zeroSpace_transfer`: `hΩD` -> `_hΩD`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower2`
+  - `QuantumZipper.K3.Kσ_subset`: `hε` -> `_hε`
+- `LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov`
+  - `QuantumZipper.K3.local_data`: `hr` -> `_hr`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence`
+  - `QuantumZipper.AreaExist.indepFun_incr_bullet1_int`: `hu` -> `_hu`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit`
+  - `QuantumZipper.GaussTK.fcPairCov_incr_Zfar`: `hu` -> `_hu`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.LogSingularity`
+  - `QuantumZipper.LogSing.summable_annuli`: `hp` -> `_hp`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample`
+  - `QuantumZipper.RegSample.integral_fcAvg_ae_eq_bind_real`: `hz₀` -> `_hz₀`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius`
+  - `QuantumZipper.TwoRadius.integrable_trlB`: `hf` -> `_hf`
+  - `QuantumZipper.TwoRadius.integral_trlG_mul_eq_zero`: `hf` -> `_hf`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist`
+  - `QuantumZipper.VagueOpen.tendsto_of_approx`: `hK` -> `_hK`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeToolkit`
+  - `QuantumZipper.WedgeTK.latPair`: `hTU` -> `_hTU`
+- `LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation`
+  - `QuantumZipper.WedgeTrans.ae_exists_below`: `hWm` -> `_hWm`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Loewner.CaraR4`
+  - `QuantumZipper.CaraR.eq_comp_of_extension`: `hW0` -> `_hW0`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Loewner.CaraR8a`
+  - `QuantumZipper.CaraR.isCaratheodoryRevExt_of_structure`: `hγc` -> `_hγc`, `hγi` -> `_hγi`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint`
+  - `QuantumZipper.TwoPoint.exists_tail_small`: `hK` -> `_hK`
+  - `QuantumZipper.TwoPoint.integral_abs_sub_clamp_le`: `hGm` -> `_hGm`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Loewner.WeldingConsistency`
+  - `QuantumZipper.WeldingConsistency.car_comp`: `hW0` -> `_hW0`
+- `LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceGrid`
+  - `QuantumZipper.RS.ae_grid_bound_le_eight`: `hθ` -> `_hθ`
+  - `QuantumZipper.RS.gridBadRev`: `N` -> `_N`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardClock`
+  - `QuantumZipper.FwdClock.sol_im_eq_clock`: `hW` -> `_hW`, `hz` -> `_hz`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardTamed`
+  - `QuantumZipper.im_isForwardSol_real`: `hW` -> `_hW`
+  - `QuantumZipper.tamedUnc_eq_of_sol`: `hT` -> `_hT`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm12.TwoPointExpansion`
+  - `QuantumZipper.TwoPointExp.norm_le_gronwall_two_sided`: `hK` -> `_hK`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWExc2Poisson`
+  - `QuantumZipper.Thm18Asm.LWFar.lwExc2_pk_avg`: `hρ` -> `_hρ`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Thm18.RTHmpBC`
+  - `QuantumZipper.R18.RTHmp.hmp_box_bound`: `hr1` -> `_hr1`
+- `LatticeProb.LQG.QuantumZipper.Proofs.Zipper.SWCoreN2Main`
+  - `QuantumZipper.SWCore.swcn2_round_mem`: `hR` -> `_hR`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.B4ExponentRelation`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.b4_arith_mul`: `hD` -> `_hD`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoarseScaledThreshold`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_coarse_scaled_upper_threshold`: `hr` -> `_hr`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CutoffIndexed`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_cutoff_indexed_transfer`: `hδ` -> `_hδ`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CutoffRate`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_cutoff_half_lower_fine_rate`: `hξ` -> `_hξ`, `hc` -> `_hc`, `hcg` -> `_hcg`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SmallSourceCutoffRawOfFull`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_small_source_cutoff_raw_tails_of_full`: `hC` -> `_hC`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceFineSameP`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_source_fine_four_tails_of_same_p`: `hξ` -> `_hξ`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterOrder`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneB_perimeterBlock_adj`: `hm` -> `_hm`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RAllArc`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDetourHyp`: `D` -> `_D`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RExt`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_rim_good`: `hs1` -> `_hs1`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_spoke_good`: `hs1` -> `_hs1`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RResampling`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_le_of_frequently`: `hY` -> `_hY`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatAnnulusFieldLower`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_annulus_crossing_lower_of_field_bound`: `hab` -> `_hab`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatDyadicPairGeometry`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_dyadic_pair_geometry`: `hs₁` -> `_hs₁`, `hs₂'` -> `_hs₂'`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiAnnulusTailLaw`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_phi_annulus_normalized_lower_tail_law`: `hd` -> `_hd`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaleRatioAlgebra`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_scale_ratio_coarse_first`: `hα` -> `_hα`, `hβ` -> `_hβ`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaledAnnulusCost`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_scaled_annulus_cross_compare`: `hC` -> `_hC`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointNormCompare`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_point_norm_compare_of_high_band`: `hlam` -> `_hlam`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaleArithmetic`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.pt_dist_rescale_lower_event`: `hT` -> `_hT`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.pt_dist_rescale_upper_bound`: `hM` -> `_hM`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaledAnnulusLowerBridge`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.pt_dist_scaled_annulus_cross_le_point`: `hC` -> `_hC`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.SquareCrossQuantileWindow`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.square_cross_quantile_window_of_tails`: `hT` -> `_hT`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TranslatedCostBadEvent`
+  - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_translated_cost_bad_event`: `hM` -> `_hM`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipLimit`
+  - `SupercriticalLQGUniqueness.B2.QPos.sqrt_pow_twenty_div_four`: `hN` -> `_hN`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2LocalTime`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.integral_localTimeLaw`: `hK` -> `_hK`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2SignKernel`
+  - `SupercriticalLQGUniqueness.B2.QPos.WiredConductances.isProbabilityMeasure_shiftLaw`: `hK` -> `_hK`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3SmallN`
+  - `SupercriticalLQGUniqueness.B2.QPos.P3.sqWalk_adj`: `hrR` -> `_hrR`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4ScaleVariance`
+  - `SupercriticalLQGUniqueness.B2.QPos.P4.mem_scaleSites_of_inReg`: `hk` -> `_hk`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5BadScales`
+  - `SupercriticalLQGUniqueness.B2.QPos.P5.bad_scales_prob`: `hA` -> `_hA`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Final`
+  - `SupercriticalLQGUniqueness.B2.QPos.P5.budget`: `hc` -> `_hc`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7SupBound`
+  - `SupercriticalLQGUniqueness.B2.QPos.P7.tail_of_norm_le`: `hC` -> `_hC`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P8Chord`
+  - `SupercriticalLQGUniqueness.B2.QPos.P8.exit_interval`: `hr` -> `_hr`
+- `LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain`
+  - `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.mem_paid_interval_of_mem_prefix`: `hS` -> `_hS`
+- `LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion`
+  - `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.component_pair_close`: `hr` -> `_hr`
+  - `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.first_hit_stays_component`: `hsT` -> `_hsT`
+  - `SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.no_infinite_paid_steps`: `hT` -> `_hT`
+- `LatticeProb.Prob.BrownianBalls.BrownianPredictableTaylor`
+  - `BouRabeeGwynne.standardBrownianLaw_predictable_taylor_bound`: `hε` -> `_hε`
+- `LatticeProb.Prob.BrownianBalls.BrownianTaylorBound`
+  - `BouRabeeGwynne.standardBrownianLaw_taylor_expectation_bound`: `hε` -> `_hε`
+- `LatticeProb.Walk.Reflected.CTRW`
+  - `ReflectedWalk.CTRW.pastPath_eq_pastj`: `hj` -> `_hj`
+- `LatticeProb.Walk.ReflectedGMS.Corrector.StagePairingVanishing`
+  - `ReflectedGMS.StagePairingVanishing.stageDifferenceField_eq_zero_on_skeleton'`: `hn` -> `_hn`
+- `LatticeProb.Walk.ReflectedGMS.Forms.AreaFastClockIdentificationStopping`
+  - `ReflectedGMS.AreaFastClockStopping.measurableSet_of_null_diff`: `m'` -> `_m'`
+- `LatticeProb.Walk.ReflectedGMS.Forms.ExponentialTruncatedMean`
+  - `ReflectedGMS.ExponentialTruncatedMean.expMeasure_Ioo_eq_Iic`: `hc` -> `_hc`
+- `LatticeProb.Walk.ReflectedGMS.Forms.FiniteTraceOccupationPotential`
+  - `ReflectedGMS.FullNetworkForm.finiteTraceOccupationSeries_le`: `hF0` -> `_hF0`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinEnergy`
+  - `ReflectedGMS.integral_reflectedSpeedLaw`: `hmsum` -> `_hmsum`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexDynkinSquareCompensation`
+  - `ReflectedGMS.martingale_of_squareCompensation_increment`: `h` -> `_h`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexPotentialDynkin`
+  - `ReflectedGMS.FullNetworkForm.cfc_occupationResolventMultiplier`: `hR` -> `_hR`
+- `LatticeProb.Walk.ReflectedGMS.Forms.VertexPotentialSupermartingale`
+  - `ReflectedGMS.FullNetworkForm.vertexOccupationPotential_nonneg`: `ha` -> `_ha`
+  - `ReflectedGMS.integral_reflected_vertexOccupationPotential_at_time`: `ha` -> `_ha`
+- `LatticeProb.Walk.ReflectedGMS.Forms.WeakSquareDynkin`
+  - `ReflectedGMS.fullEnergyFunction_weak_dynkin`: `hmsum` -> `_hmsum`
+- `LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable`
+  - `ReflectedGMS.GMS.CellConfig.exists_coe_eq_labelsAt_of_pointSetOccurs`: `hH` -> `_hH`
+- `LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw`
+  - `ReflectedGMS.GMS.CellConfig.exists_mem_Ico`: `hpos` -> `_hpos`
+- `LatticeProb.Walk.ReflectedGMS.GeomTop.CoordsMeasurable`
+  - `ReflectedGMS.GeomTop.CoordsMeasurable.exists_mem_Icc_integrand_lt`: `hab` -> `_hab`
+- `LatticeProb.Walk.ReflectedGMS.Limit.CoercivitySmallJumps`
+  - `ReflectedGMS.CoercivitySmallJumps.exists_pos_forall_neighbor_smallJump`: `hR` -> `_hR`
+  - `ReflectedGMS.CoercivitySmallJumps.norm_gradient_le_of_norm_representative_le`: `hη` -> `_hη`
+- `LatticeProb.Walk.ReflectedGMS.Limit.GreedyOscillationStops`
+  - `ReflectedGMS.MartingaleLimit.abs_sub_lt_of_between_greedyOscillationStops`: `hε` -> `_hε`
+- `LatticeProb.Walk.ReflectedGMS.Limit.RandomBracketLindeberg`
+  - `ReflectedGMS.MartingaleLimit.lindebergSum_le_integral_max_add`: `hlam` -> `_hlam`
+- `LatticeProb.Walk.ReflectedGMS.Limit.ThresholdStoppedMartingaleMoments`
+  - `ReflectedGMS.MartingaleLimit.indicator_stoppedProcess_memLp_two_and_second_moment_le`: `hK` -> `_hK`
+- `LatticeProb.Walk.ReflectedGMS.Process.HoldingTimeChange`
+  - `ReflectedGMS.HoldingTimeChange.clock_notMem`: `ht` -> `_ht`
+- `LatticeProb.Walk.ReflectedGMS.Process.LocalAreaSummability`
+  - `ReflectedGMS.cell_subset_closedBall_add_maxDiamHittingBall_toReal`: `hR` -> `_hR`
+- `LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit`
+  - `ReflectedGMS.StatementIngredients.scaledBrownianPath_inv_apply`: `hε` -> `_hε`
+- `LatticeProb.Walk.ReflectedGMS.Process.ReflectedWalkDilation`
+  - `ReflectedGMS.ReflectedWalkDilation.markovProperty_dilate`: `ha` -> `_ha`
+- `LatticeProb.Walk.ReflectedGMS.Recurrence.ExcursionEnergy`
+  - `ReflectedGMS.ExcursionEnergy.nullMeasurableSet_postDepartureHit`: `hA` -> `_hA`
+- `LatticeProb.Walk.ReflectedGMS.Recurrence.LogCutoffTotalEnergy`
+  - `ReflectedGMS.LogCutoff.dyadicShell_energy_le`: `hC` -> `_hC`
+  - `ReflectedGMS.LogCutoff.exists_dyadicShell`: `hr₀` -> `_hr₀`
+- `LatticeProb.Walk.ReflectedGMS.Spatial.LargeCellDiameterDecay`
+  - `ReflectedGMS.Spatial.cellScaledNeighborhood_subset_closedBall`: `hk` -> `_hk`
+- `LatticeProb.Walk.ReflectedGMS.Spatial.SpatialMaximalInequality`
+  - `ReflectedGMS.SpatialMaximalInequality.measure_exists_originAverage_gt_le_of_chain`: `hFint` -> `_hFint`
+  - `ReflectedGMS.SpatialMaximalInequality.volume_phase_window_lower`: `hd1` -> `_hd1`
+  - `ReflectedGMS.SpatialMaximalInequality.volume_phase_window_upper`: `hd0` -> `_hd0`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CompleteCycleReversalGrid`
+  - `ReflectedGMS.CycleReversalGrid.GoodCyc.cycRevPath_of_mid`: `hx` -> `_hx`
+  - `ReflectedGMS.CycleReversalGrid.GoodCyc.eventually_len`: `hx` -> `_hx`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.CycleDecompositionRegeneration`
+  - `ReflectedGMS.CycleDecomposition.iSup_denseSeq_lt`: `hr` -> `_hr`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.RatShiftBridgePathwise`
+  - `ReflectedGMS.RatShiftBridgePathwise.pos_eq_of_right_const`: `hx1` -> `_hx1`
+- `LatticeProb.Walk.ReflectedGMS.Temporal.SupTypeTimeIndex`
+  - `ReflectedGMS.SupTypeTimeIndex.ratio_le_of_window`: `hd` -> `_hd`, `hω` -> `_hω`
+
+### Other statement changes
+
+The statements below were rewritten without a change of meaning.
+
+- `LatticeProb.Prob.Blocks`
+  - `LatticeProb.iIndepFun_restrict_of_pairwise_disjoint`: `(A i).restrict` becomes `(A i).domRestrict` in the conclusion (the deprecated name is replaced)
+  - `LatticeProb.iIndepSet_of_pairwise_disjoint`: `(A i).restrict` becomes `(A i).domRestrict` in the type of the hypothesis `hE`
+  - `LatticeProb.iIndep_comap_of_pairwise_disjoint`: `(A i).restrict` becomes `(A i).domRestrict` in the conclusion
+  - `LatticeProb.map_blocks`: `(A i).restrict` becomes `(A i).domRestrict` in the conclusion
+- `LatticeProb.Prob.BrownianPathPaste`
+  - `LatticeProb.pathMap_eq_pastePath`: `stopPath` becomes `stopPathProcess` (the rename above)
+- `LatticeProb.Walk.ReflectedGMS.Corrector.MarkedBallEnergyConvergence`
+  - `ReflectedGMS.MarkedBallEnergyConvergence.markedBallEnergyConvergence_of_specificEnergyConvergence`: the conclusion is stated with `IsMarkedBallEnergyConvergence` (the rename above)
