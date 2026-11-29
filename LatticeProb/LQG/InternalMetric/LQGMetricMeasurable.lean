@@ -6,7 +6,7 @@ import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
 
 Deterministic half of the measurability argument for the inner LQG metric. It ports into `LatticeProb.LQG` the
 metric-geometry lemmas used in the proof of the measurability of the inner internal diameter
-(`LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetricMeasurable2.lean`):
+(`LatticeProb/LQG/MetricAndGraphDistance/LQGMetricMeasurable2.lean`):
 
 * `IsEuclideanLengthMetric.continuous_left`;
 * `IsEuclideanLengthMetric.exists_pathLength_lt`, `ofReal_two_segment_le_pathLength`;

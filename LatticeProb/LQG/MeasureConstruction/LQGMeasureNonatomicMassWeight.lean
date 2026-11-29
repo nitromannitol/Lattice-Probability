@@ -8,7 +8,7 @@ import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Lemma 2.4. The singular weight step of Lemma 2.4 is stated as the definition `SingularWeightStepLP` and PROVED here
 (`singularWeightStep_lp`). The Weyl scaling of the LQG measure of `h^ℂ` (Fact 2.1 III, Duplantier-Sheffield 2011 and
-Berestycki-Powell) is the proved result `lqgMeasureWeylScaling_lp` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGWeylScaling`), used with no
+Berestycki-Powell) is the proved result `lqgMeasureWeylScaling_lp` (module `LatticeProb.LQG.MeasureConstruction.LQGWeylScaling`), used with no
 hypothesis.
 
 Argument: for `η > 0`, `f_η = -α₀ log max(|·|, η)` is continuous and equals `-α₀ log |·|` on

@@ -10,7 +10,7 @@ import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Fact 2.1 I: the two statements of the chain, `ae_wholePlane_nonatomic_of_scaledBallMass` and
 `ae_singular_nonatomic_off_origin_of_scaledBallMass`. The upper multiscale
-ball-mass bound `WholePlaneScaledBallMassStepLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomicMassScaled`) implies that the LQG measure of the
+ball-mass bound `WholePlaneScaledBallMassStepLP` (module `LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled`) implies that the LQG measure of the
 whole-plane GFF has no atoms (Berestycki-Powell, *Gaussian free field, Liouville quantum gravity and Gaussian multiplicative
 chaos*); the singular LQG measure `μ_h` of `h = h^ℂ - α₀ log|·|` has no atom away from `0` by the Weyl relation
 `μ_h = |x|^{-γα₀} μ₀` on `ℂ \ {0}` (`singularWeightStep_lp`). The existence input is `LQGMeasureExistenceLP` at `α₀ = 0`

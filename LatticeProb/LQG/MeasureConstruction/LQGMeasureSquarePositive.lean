@@ -12,8 +12,8 @@ import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport3
 # Square positivity of the LQG measure
 
 The statement of square positivity is defined here, and its proof from the three input binders (`hDG`, `hCC`, `hE`, the
-literature inputs of module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`) is `lqgMeasureSquarePositiveLP_of_inputs`, through the
-full-support statement `LQGMeasureFullSupportStmtLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureFullSupport3`).
+literature inputs of module `LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs`) is `lqgMeasureSquarePositiveLP_of_inputs`, through the
+full-support statement `LQGMeasureFullSupportStmtLP` (module `LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport3`).
 
 * `LatticeProb.Topology.exists_isOpen_nonempty_subset_closedDyadicSquare`: every closed dyadic square contains a
   nonempty open set.

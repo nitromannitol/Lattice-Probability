@@ -3,7 +3,7 @@
 
 `Prob/GaussianConcentrationAndLogSobolev/GaussianLogSobolevOU.lean` defines the `n = 1` Ornstein–Uhlenbeck (Mehler) semigroup
 `ouSemigroup`, its generator `ouGenerator`, and the heat equation `OUHeatEquation`
-(`∂_t P_t f = L P_t f` on `ℝ`, proved as `ouHeatEquation_holds` in `Prob/MomentInequalities/MehlerSmoothing.lean`).
+(`∂_t P_t f = L P_t f` on `ℝ`, proved as `ouHeatEquation_holds` in `Prob/GaussianConcentrationAndLogSobolev/MehlerSmoothing.lean`).
 
 This file defines the `n`-dimensional Mehler semigroup and generator and proves the
 **tensorisation of the generator identity**: on functions of a single coordinate the

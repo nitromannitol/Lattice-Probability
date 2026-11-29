@@ -50,7 +50,7 @@ Coquet-Toldo, and this file deliberately stops there.
   `X_k ↦ X_k / R`, killed on the box, to `IsBrownianSpace` on `EuclideanSpace ℝ (Fin d)` killed on
   the cube.  The library has the walk side (`Graph/ZdKilled.lean`, `Graph/Killed.lean`), the
   Brownian side (`Prob/BrownianExitEstimates/BrownianExit.lean`, `Prob/KolmogorovChentsovContinuity/BrownianContAll.lean`), and the finite-dimensional
-  invariance principle (`Prob/Scaling/`, `Prob/Invariance.lean`), but not the killed-process
+  invariance principle (`Prob/Scaling/`, `Prob/ErgodicTheorems/Invariance.lean`), but not the killed-process
   invariance principle.
 - **Matching the two killed rule families.**  Even with both invariance principles, the
   comparison of the two suprema needs the *same* stopping rule realized on both sides, i.e. the

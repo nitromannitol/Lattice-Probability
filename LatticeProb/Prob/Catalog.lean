@@ -11,7 +11,7 @@ What Mathlib does not have, and this library therefore proves itself, is
 elsewhere: the Harris inequality for product measures is in
 `LatticeProb.Prob.HarrisInequality.Harris`, the ergodic zero-one law for coordinate shifts in
 `LatticeProb.Prob.ErgodicTheorems.ZeroOne`, its lattice form in `LatticeProb.Prob.ProductMeasuresAndResampling.Translation`,
-and the Hewitt-Savage zero-one law in `LatticeProb.Prob.ProductMeasuresAndResampling.HewittSavage`.  The
+and the Hewitt-Savage zero-one law in `LatticeProb.Prob.ErgodicTheorems.HewittSavage`.  The
 statements this library takes from the literature without proof are in
 `LatticeProb.External`.
 -/

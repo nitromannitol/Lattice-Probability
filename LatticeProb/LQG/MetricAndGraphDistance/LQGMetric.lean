@@ -7,7 +7,7 @@ import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
 
 General copies of the random-field definitions of the γ-LQG metric, at the generality of their source, stated over
 the whole-plane field layer (`LatticeProb/Gauss/GFF.lean`, namespace `LatticeProb.Gauss`), the γ-LQG constant
-`lqgQ` (`LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean`) and the deterministic length-metric layer
+`lqgQ` (`LatticeProb/LQG/MeasureConstruction/LQGMeasure.lean`) and the deterministic length-metric layer
 (`LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean`, namespace `LatticeProb.LQG`).
 
 * `LatticeProb.LQG.SatisfiesLQGMetricAxioms P γ ξ 𝔇 h`: axioms I-IV of the γ-LQG metric, for the metric

@@ -7,7 +7,7 @@ import LatticeProb.Gauss.GFF
 
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity,
 arXiv:2208.11795], Fact 2.1. The argument uses only the definitions of `LatticeProb.Gauss.GFF`
-and `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure`. The statement `LQGMeasureOfProfileMeasurableLP` has the same
+and `LatticeProb.LQG.MeasureConstruction.LQGMeasure`. The statement `LQGMeasureOfProfileMeasurableLP` has the same
 binders, quantifiers and conclusion as the profile-decoder measurability statement of the source.
 -/
 

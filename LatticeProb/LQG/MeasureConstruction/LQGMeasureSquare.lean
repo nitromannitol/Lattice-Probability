@@ -22,7 +22,7 @@ Route (the argument of the source, restated in this library's terms):
    open sets along a π-system, and monotone limits along balls `B(0, n)`).
 4. A closed dyadic square is closed, hence Borel (`isClosed_of_isClosedDyadicSquare`).
 
-The γ-LQG definitions are those of module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure` (`LatticeProb.LQG.IsLQGMeasureOfField`),
+The γ-LQG definitions are those of module `LatticeProb.LQG.MeasureConstruction.LQGMeasure` (`LatticeProb.LQG.IsLQGMeasureOfField`),
 and the whole-plane field layer is that of module `LatticeProb.Gauss.GFF` (`LatticeProb.Gauss.IsWholePlaneGFF`,
 `fieldSigmaAlgebra`).
 -/
@@ -149,8 +149,8 @@ theorem aemeasurable_lqgMeasure_closedDyadicSquare {Ω : Type*} [MeasurableSpace
 /-- **Square measurability without the locality hypothesis (circle-average link form).** The locality hypothesis of
 `aemeasurable_lqgMeasure_closedDyadicSquare` is replaced by the GFF-relativised circle-average link `hlink`
 (`LQGCircleAverageLink`), from which locality follows by `lqgLocality_of_circleLink` (module
-`LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureLocality`). The unconditional link is NOT proved here; under the whole-plane GFF premise it is
-proved in the module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureLocality2`. -/
+`LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality`). The unconditional link is NOT proved here; under the whole-plane GFF premise it is
+proved in the module `LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2`. -/
 theorem aemeasurable_lqgMeasure_closedDyadicSquare_of_circleLink {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {γ α₀ : ℝ} {hC : Ω → (ℂ → ℝ) → ℝ} {hcirc : Ω → ℝ → ℂ → ℝ} {μ : Ω → Measure ℂ}
     (hγ : 0 < γ) (hγ2 : γ < 2) (hα : α₀ < lqgQ γ)
