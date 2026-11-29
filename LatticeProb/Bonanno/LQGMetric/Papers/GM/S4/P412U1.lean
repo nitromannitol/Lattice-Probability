@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412U1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412U1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL416b
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL422F
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodS46
@@ -285,7 +285,7 @@ theorem gm_L4_16U
   intro R hRN Ω _ D P h H 𝕣 h𝕣 hc
   obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ := hRN
   replace H22 := H22 R (regNum_self R) (D := D) (P := P) (h := h) (H := H) h𝕣 hc
-  try simp only [regC2N_eq] at *
+  try simp only [] at *
   try rw [← hNdef]
   intro ε hε ω hω 𝕫 h𝕫 hH0 hH𝕫 hL hbd hgeod k hk z r Rads hzr hr x Q T hQ hfin
   obtain ⟨hsmallε, hεε₁⟩ := hε₂' hε

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3P16B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DG.S3P16B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P16A
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P22Det
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3P17S3
@@ -57,7 +57,7 @@ lemma p16Clamp_mem (x : ℂ) : p16Clamp x ∈ closedUnitSquare := by
 
 lemma p16Clamp_eq {x : ℂ} (hx : x ∈ closedUnitSquare) : p16Clamp x = x := by
   obtain ⟨h1, h2, h3, h4⟩ := hx
-  apply Complex.ext <;> simp [p16Clamp, min_eq_right, max_eq_right, *]
+  apply Complex.ext <;> simp [p16Clamp, *]
 
 /-- the midpoint of the common side of two squares (DG's `z_j ∈ S_j ∩ S_{j-1}`) -/
 def p16Mid (m : ℕ) (k k' : ℤ × ℤ) : ℂ :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3ConcF at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3ConcF at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3ConcE
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3D124
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L1
@@ -99,6 +99,7 @@ lemma isCell_iff_of_agree {m m' : DyBox → ℝ} {δ s₀ : ℝ} (hδ : δ ≠ 0
   · intro hc
     exact transfer m' m (fun c hc' => (hag c hc').symm) (hbig b hc) hc
 
+omit [MeasurableSpace Ω] in
 /-- **`D'_{γ,δ} = D'_{γ,δ,𝒳_δ}` on `𝒜_δ`** (DZZ l. 1567–1569). -/
 theorem logApproxLGD_eq_coarseLogD {γ κ δ : ℝ} (hδ : δ ≠ 0) (W : WNSpace → Ω → ℝ)
     (A B : Set ℂ) (ω : Ω) (hω : (fun s => coarseField W κ δ s ω) ∈ CoarseGood γ κ δ) :
@@ -117,6 +118,7 @@ theorem logApproxLGD_eq_coarseLogD {γ κ δ : ℝ} (hδ : δ ≠ 0) (W : WNSpac
   rw [hg]
   simp only [hiff]
 
+omit [MeasurableSpace Ω] in
 /-- On the event of DZZ Lemma 3.1 the coarse field lies in `𝒜_δ` (DZZ l. 1567–1569: on
 `𝒜_δ`, `D'` is read off `𝒳_δ`; Lemma 3.1 gives `P(𝒜_δ) ≥ 1 − δ^c`). -/
 theorem coarseGood_of_cellSizeEvent {γ δ : ℝ} (hδ : δ ≠ 0) (W : WNSpace → Ω → ℝ) {ω : Ω}

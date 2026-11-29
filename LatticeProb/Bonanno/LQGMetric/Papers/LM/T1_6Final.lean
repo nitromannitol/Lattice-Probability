@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.T1_6Final at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.T1_6Final at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1N2P5
 import LatticeProb.Bonanno.LQGMetric.Field.GermSplitA
 
@@ -164,7 +164,7 @@ theorem n2_condExp_event_bdd (hgerm : GermSplit.LocGermSplitBdd) (hh : IsNormali
 
 /-- The locality input of LM Lemma 3.1 (`N = 2`) from `LocGermSplitBdd` (LM l. 534, bounded `V`) and joint
 locality (LM l. 631–637). -/
-theorem lmN2ScaleInput_of_germ_bdd (hgerm : GermSplit.LocGermSplitBdd) {s₁ s₂ : ℝ} (hs₁ : 0 < s₁)
+theorem lmN2ScaleInput_of_germ_bdd (hgerm : GermSplit.LocGermSplitBdd) {s₁ s₂ : ℝ} (_hs₁ : 0 < s₁)
     (hs₁₂ : s₁ < s₂) (hs₂ : s₂ < 1) : LMN2ScaleInput s₁ s₂ := by
   intro ξ Ω _ P _ h D₁ D₂ hh hX r E hr0 hrA hE
   obtain ⟨-, -, hrs, hEm⟩ := hE

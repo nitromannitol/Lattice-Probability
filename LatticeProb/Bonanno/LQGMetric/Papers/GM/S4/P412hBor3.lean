@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412hBor3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412hBor3 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hBor2
 
 /-!
@@ -175,6 +175,7 @@ theorem p412h_meas_Mset (hK : P412hRC K) {y : X → ℂ} (hy : Measurable y) (ε
     ((p412h_meas_OKr hK hy ε hr j).compl.union (p412h_meas_Er hK ε hr i j).compl).union
       (p412h_meas_Er hK ε hr j i))
 
+omit [MeasurableSpace X] in
 theorem p412h_Mxr_iff {y : X → ℂ} {ε r : ℝ} (hr : 0 < r) {x : X} (hx : p412hGeo (K x)) (i : ℕ) :
     p412hMxr (K x) (y x) ε r i ↔ x ∈ p412hMset K y ε r i := by
   simp only [p412hMxr, p412hMset, mem_inter_iff, mem_ofPred_eq, mem_iInter, mem_union,

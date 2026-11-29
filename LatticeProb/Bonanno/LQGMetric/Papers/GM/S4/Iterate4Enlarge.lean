@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4Enlarge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.GM.S4.Iterate4Enlarge at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Changed: docstring wording of the module. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Pair
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L420F
@@ -73,7 +73,7 @@ theorem gm_stopLastExit_stop (η : C(unitInterval, ℂ)) {K K' : Set ℂ} (hKK' 
         ext; simp only; rw [div_mul_cancel₀ _ hpos.ne']
       · rintro ⟨_, ⟨v, rfl, hv⟩, rfl⟩
         have hm : (v : ℝ) * T' ∈ Icc (0 : ℝ) 1 :=
-          ⟨mul_nonneg v.2.1 hT'0, mul_le_one₀ v.2.2 hT'0 hT'1⟩
+          ⟨mul_nonneg v.2.1 hT'0, (mul_le_of_le_one_left hT'0 v.2.2).trans hT'1⟩
         refine ⟨⟨_, hm⟩, by simp only; ring, ?_⟩
         rw [hξv, projIcc_of_mem _ hm] at hv
         exact hv
@@ -82,7 +82,7 @@ theorem gm_stopLastExit_stop (η : C(unitInterval, ℂ)) {K K' : Set ℂ} (hKK' 
       rw [hset, Real.sSup_smul_of_nonneg hT'0, smul_eq_mul]
     have hm : (u : ℝ) * lastExitTime ξ K ∈ Icc (0 : ℝ) 1 :=
       ⟨mul_nonneg u.2.1 (gm_lastExitTime_nonneg ξ K),
-        mul_le_one₀ u.2.2 (gm_lastExitTime_nonneg ξ K) (gm_lastExitTime_le_one ξ K)⟩
+        (mul_le_of_le_one_left (gm_lastExitTime_nonneg ξ K) u.2.2).trans (gm_lastExitTime_le_one ξ K)⟩
     rw [projIcc_of_mem _ hm, hT]
     congr 2
     simp only

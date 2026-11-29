@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L4Fine at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L4Fine at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L4
 
 /-!
@@ -105,7 +105,7 @@ def nbrFineGen (W : WNSpace → Ω → ℝ) (X Y T : ℝ) : Set Ω :=
 threshold `2T/3`) plus the oscillation of `η_{2^{-n}}` inside the level-`n` boxes (DZZ Lemma 2.6),
 `a = T/(3 log 2)`. -/
 theorem nbrFineGen_compl_le (hW : IsWhiteNoise P W) {X Y T : ℝ} (hX : 1 ≤ X) (hY : 1 ≤ Y)
-    (hT : 0 ≤ T) (Ys : ℕ → ℂ → Ω → ℝ)
+    (_hT : 0 ≤ T) (Ys : ℕ → ℂ → Ω → ℝ)
     (hYae : ∀ n x, Ys n x =ᵐ[P] etaInf W ((2 : ℝ)⁻¹ ^ n) x) {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ n : ℕ, ∀ u ∈ ferniqueBox 0 1,
       P.real {ω | ∃ v ∈ ferniqueBox 0 1, ‖v - u‖ ≤ ((1 : ℕ) : ℝ) * (2 : ℝ)⁻¹ ^ n ∧

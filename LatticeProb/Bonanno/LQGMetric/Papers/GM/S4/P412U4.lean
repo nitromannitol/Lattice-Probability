@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412U4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.P412U4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412U3
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412jAsm
 
@@ -74,7 +74,7 @@ theorem p412f_propAU
   obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ := hRN
   replace H439 := H439 R (regNum_self R) (D := D) (P := P) (h := h) (H := H) h𝕣 hc
   replace HT := HT R (regNum_self R) (D := D) (P := P) (h := h) (H := H) h𝕣 hc
-  try simp only [regC2N_eq] at *
+  try simp only [] at *
   intro ε hε A m hm17 hm34 ω hω 𝕫 h𝕫 𝕨 h𝕫𝕨 hH0 hH𝕫 hL hbd hsel k hk x hA
   have hε0 : 0 < ε := hε.1
   obtain ⟨h34, h7⟩ := HS ⟨hε0, hε.2.trans_le ((min_le_right _ _).trans (min_le_right _ _))⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.T20EConn at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DDDF.T20EConn at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.T20EBox
 
 /-!
@@ -126,7 +126,7 @@ theorem circR_conn {i₁ i₂ j₁ j₂ : ℤ} (hx : BoxOK K i₁ i₂) (hy : Bo
   have cTL : ∀ (c : ¬ (2 : ℤ) ^ K < j₂ + 3) (c' : ¬ i₁ < 3), G.Reachable fT fL := fun c c' => by
     refine (adj_reach (mT c 0 (Nat.zero_le _)) (mL c' _ le_rfl) ?_).trans (rL c' _ le_rfl).symm
     have a1 := hpc _ (mT c 0 (Nat.zero_le _)); have a2 := hpc _ (mL c' _ le_rfl)
-    simp only [fT, h0, vChain_last, lyN] at a1 a2 ⊢
+    simp only [h0, vChain_last, lyN] at a1 a2 ⊢
     simp only [hij c, loi c'] at a1 a2 ⊢
     exact meet_HV (by omega) (by omega) (by omega) (by omega) a1 a2
   have cTR : ∀ (c : ¬ (2 : ℤ) ^ K < j₂ + 3) (c' : ¬ (2 : ℤ) ^ K < i₂ + 3), G.Reachable fT fR :=

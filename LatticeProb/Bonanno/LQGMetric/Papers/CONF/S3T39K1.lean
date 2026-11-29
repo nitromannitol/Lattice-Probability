@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K1 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K0
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J5a
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1B
@@ -233,6 +233,7 @@ variable {Ω : Type} [MeasurableSpace Ω]
 
 /-- events which on `{B^{(n)} = S}` a.s. agree with a `σ(h|_{int S} mod const)`-event (copy of
 `GM.gmPieceSig` with `fieldSigma0On`) -/
+@[instance_reducible]
 def t39kPieceSig0 (h : Ω → DistC) (B : Ω → Set ℂ) (n : ℕ) (S : Set ℂ) (P : Measure Ω) :
     MeasurableSpace Ω where
   MeasurableSet' E := ∃ F, MeasurableSet[fieldSigma0On h (interior S)] F ∧

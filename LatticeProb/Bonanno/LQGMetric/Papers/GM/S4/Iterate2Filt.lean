@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate2Filt at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate2Filt at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.L47MeasFinal
 
 /-!
@@ -104,6 +104,7 @@ theorem gm_pathK_eq_reparam (D : DistC → ContMetric) (h : Ω → DistC) (𝕫 
   have hk : (1 + (k : ℝ) * ε ^ β) ≠ 0 := by positivity
   field_simp
 
+omit [MeasurableSpace Ω] in
 /-- **`P|_{[0,s_k]}` is increasing in `k`** (surely) -/
 theorem gm_comap_pathK_mono (D : DistC → ContMetric) (h : Ω → DistC) (𝕫 𝕨 : ℂ)
     (η : Ω → C(unitInterval, ℂ)) (ℓ 𝕣 ε β : ℝ) (hε : 0 ≤ ε ^ β) {j k : ℕ} (hjk : j ≤ k) :

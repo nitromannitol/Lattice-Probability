@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DDDF.S6DiamMean at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DDDF.S6DiamMean at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6DiamSum
 import LatticeProb.Bonanno.LQGMetric.Papers.DDDF.S6T20Done
 
@@ -94,7 +94,7 @@ theorem lambdaN_lower_of_554 (hW : IsWhiteNoise P W) {q : ℝ} (h554 : S6Eq5_54 
 lemma term_bound {ξ K₂ C : ℝ} {q : ℕ} (hC0 : 0 ≤ C) {lam lamK lamNK c M₀ C₇ a : ℝ} (K : ℕ)
     (hc : 0 < c) (hlamK : c * Real.exp (-(Real.log 2) * a * K) ≤ lamK)
     (hNK : lamNK ≤ M₀ * Real.exp (|C₇| * √(K : ℝ)) * lam / lamK) (hM₀ : 0 ≤ M₀)
-    (hlam : 0 ≤ lam) (hNK0 : 0 ≤ lamNK) :
+    (hlam : 0 ≤ lam) (_hNK0 : 0 ≤ lamNK) :
     (4 : ℝ) ^ (ξ * (K : ℝ) + K₂ * √(K : ℝ)) *
         ((4 ^ K * C) ^ ((q : ℝ)⁻¹) * ((2 : ℝ)⁻¹ ^ K * lamNK)) ≤
       C ^ ((q : ℝ)⁻¹) * M₀ / c * lam * Real.exp (Real.log 2 * (2 * ξ + 2 / q - 1 + a) * K +

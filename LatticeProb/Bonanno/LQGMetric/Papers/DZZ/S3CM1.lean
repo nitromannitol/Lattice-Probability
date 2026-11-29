@@ -1,5 +1,6 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3CM1 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3CM1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53B2
 
 /-!
@@ -100,7 +101,7 @@ theorem lintegral_sq_le_of_geom {P : Measure Ω} [IsProbabilityMeasure P] (f : �
       congr 1; funext m
       rw [inter_indicator_one, Pi.mul_apply]
     simp_rw [e]
-    rw [lintegral_tsum fun m' => (Measurable.ennreal_tsum fun m =>
+    rw [lintegral_tsum fun m' => (Measurable.tsum fun m =>
       measurable_one.indicator ((hTm _).inter (hTm _))).aemeasurable]
     calc ∑' m', ∫⁻ ω, ∑' m, (T m ∩ T m').indicator 1 ω ∂P
         = ∑' m', ∑' m, P (T m ∩ T m') := by

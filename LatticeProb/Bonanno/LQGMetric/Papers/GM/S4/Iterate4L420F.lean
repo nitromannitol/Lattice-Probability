@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L420F at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L420F at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3L420
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4Stop
 
@@ -73,7 +73,7 @@ theorem gm_stopLastExit_eq_of_pathK {d : ContMetric} {𝕫 𝕨 : ℂ} {η : C(u
     · rintro ⟨_, ⟨v, rfl, hv⟩, rfl⟩
       have h01 : s / L * v ∈ Icc (0 : ℝ) 1 :=
         ⟨mul_nonneg (div_nonneg hs.le hL.le) v.2.1,
-          mul_le_one₀ ((div_le_one hL).2 hsL.le) v.2.1 v.2.2⟩
+          (mul_le_of_le_one_left v.2.1 ((div_le_one hL).2 hsL.le)).trans v.2.2⟩
       refine ⟨⟨_, h01⟩, rfl, ?_⟩
       rw [hQ'] at hv
       convert hv using 2
@@ -86,7 +86,7 @@ theorem gm_stopLastExit_eq_of_pathK {d : ContMetric} {𝕫 𝕨 : ℂ} {η : C(u
   have hT0 : 0 ≤ lastExitTime Q K := gm_lastExitTime_nonneg Q K
   have hT1 : lastExitTime Q K ≤ 1 := gm_lastExitTime_le_one Q K
   have hm : (u : ℝ) * lastExitTime Q K ∈ Icc (0 : ℝ) 1 :=
-    ⟨mul_nonneg u.2.1 hT0, mul_le_one₀ u.2.2 hT0 hT1⟩
+    ⟨mul_nonneg u.2.1 hT0, (mul_le_of_le_one_left hT0 u.2.2).trans hT1⟩
   rw [gm_stopLastExit_apply, gm_stopLastExit_apply, hQ', projIcc_of_mem _ hm, hT]
   congr 2
   simp only
@@ -151,7 +151,7 @@ theorem gm_Ef_piece_Fk [P.IsComplete] (h38 : DFGPSLem3_8) (hγ : 0 < γ) (hγ2 :
     (h𝕫𝕨 : 𝕫 ≠ 𝕨) (sel : ℂ → ℂ → DistC → C(unitInterval, ℂ))
     (hη : ∀ᵐ ω ∂P, IsGeod01 (D (h ω)) 𝕫 𝕨 (sel 𝕫 𝕨 (h ω)) ∧ UniqueGeod (D (h ω)) 𝕫 𝕨)
     {𝕣 ε β : ℝ} {k : ℕ} (hℓ𝕣 : 0 < R.ℓ * 𝕣) (hε : 0 < ε) (h𝕣 : 0 < 𝕣)
-    (ha : 0 < R.lam 3 * ε * 𝕣) (hlam5 : 0 ≤ R.lam 4) (z : ℂ) {r : ℝ} (hr : 0 < r)
+    (ha : 0 < R.lam 3 * ε * 𝕣) (hlam5 : 0 ≤ R.lam 4) (z : ℂ) {r : ℝ} (_hr : 0 < r)
     (hre : r ≤ ε * 𝕣) (hlr : R.lam 1 * r ≤ 2 * R.lam 3 * (ε * 𝕣)) {Es : Set DistC}
     (hEf : AEEventIn P (fieldSigma h (ballO z (R.lam 3 * r)) ⊔ MeasurableSpace.comap
       (fun ω => stopLastExit (sel 𝕫 𝕨 (h ω)) (Metric.ball z (R.lam 3 * r))) inferInstance)

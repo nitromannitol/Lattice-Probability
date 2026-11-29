@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate2L419F at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.Iterate2L419F at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2FiltA
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate2L419
 
@@ -48,6 +48,7 @@ def gmF0 (D : DistC → ContMetric) (h : Ω → DistC) (R : RegPar) (𝕫 : ℂ)
       {ω | ball (gmGridPt (R.lam 0 * ε ^ (1 + R.ν) * 𝕣 / 4) ab) (2 * R.lam 3 * (ε * 𝕣)) ⊆
         filledBall (D (h ω)) 𝕫 (s4S D h 𝕫 R.ℓ 𝕣 ε β (k + 1) ω)})
 
+omit [MeasurableSpace Ω] in
 /-- on `gmF0 k`, `B_{2λ₄ε𝕣}(z) ⊂ 𝓑^•_{s_{k+1}}` for every `(z,r) ∈ 𝒵_k` -/
 theorem gm_gmF0_ball {D : DistC → ContMetric} {h : Ω → DistC} {R : RegPar} {𝕫 : ℂ}
     {𝕣 ε β : ℝ} {k : ℕ} {ω : Ω} (hω : ω ∈ gmF0 D h R 𝕫 𝕣 ε β k) {z : ℂ} {r : ℝ}

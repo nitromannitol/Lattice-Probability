@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdent3Wn at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Dimension.GMCIdent3Wn at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdent3Vague
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCIdentL1
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqExist
@@ -46,6 +46,7 @@ lemma circleUnif_eq_of_foldedCircle_eq {i j : CircIdx}
   rw [← foldedCircle_eq_of_inSq (inSq_of_closedBall i.2.1 i.2.2) i.2.1, h,
     foldedCircle_eq_of_inSq (inSq_of_closedBall j.2.1 j.2.2) j.2.1]
 
+omit [MeasurableSpace Ω'] in
 lemma wnField_circle (ω : Ω') (j : CircIdx) :
     wnField W ω (foldedCircle j.1.1 j.1.2) = wnCircVec W ω j := by
   unfold wnField

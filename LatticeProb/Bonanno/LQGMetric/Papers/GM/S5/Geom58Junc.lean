@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Geom58Junc at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Geom58Junc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom58Sep
 
 /-!
@@ -105,7 +105,7 @@ lemma mem_of_mem_interior_squares {F : Finset (ℤ × ℤ)} {s : ℝ} (hs : 0 < 
 
 lemma openSq_subset_interior {F : Finset (ℤ × ℤ)} {s : ℝ} {m : ℤ × ℤ} (hm : m ∈ F) :
     openSq s m ⊆ interior (⋃ m ∈ F, gridSquare s m) :=
-  interior_maximal (fun v hv => mem_iUnion₂.2 ⟨m, hm, openSq_subset s m hv⟩) (isOpen_openSq s m)
+  interior_maximal (fun _v hv => mem_iUnion₂.2 ⟨m, hm, openSq_subset s m hv⟩) (isOpen_openSq s m)
 
 /-- a point `w` of the closed square `S_m ⊆ cl W` lies in the component of `W ∖ B` of the open
 square, if `B` is far from `w` -/
@@ -219,7 +219,7 @@ theorem junction_left {F : Finset (ℤ × ℤ)} {s R : ℝ} {z : ℂ} (hs : 0 < 
     omega
   -- the square of `a`
   have haS : z - 2 * (R : ℂ) ∈ gridSquare s (c0, j.2) := by
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [hare, haim] <;> push_cast <;> linarith
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [hare, haim] <;> linarith
   have hm0F : (c0, j.2) ∈ F := mem_of_mem_interior_squares hs ha haS
   -- distances to `z`
   have r1 : (m'.1 : ℝ) ≤ c0 + 1 := by exact_mod_cast i1'
@@ -313,7 +313,7 @@ theorem junction_right {F : Finset (ℤ × ℤ)} {s R : ℝ} {z : ℂ} (hs : 0 <
     omega
   -- the square of `a`
   have haS : z + 2 * (R : ℂ) ∈ gridSquare s (c0, j.2) := by
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [hare, haim] <;> push_cast <;> linarith
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [hare, haim] <;> linarith
   have hm0F : (c0, j.2) ∈ F := mem_of_mem_interior_squares hs ha haS
   -- distances to `z`
   have r1 : (m'.1 : ℝ) ≤ c0 + 1 := by exact_mod_cast i1'

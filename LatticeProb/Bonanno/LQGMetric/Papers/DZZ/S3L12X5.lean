@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L12X5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X4
 
 /-!
@@ -94,7 +94,7 @@ lemma annLong_clipFromStd (n lo : ℤ) (d : PercDir) (w : ℤ × ℤ) :
 
 lemma annDir_clipFromStd (n lo : ℤ) (d : PercDir) (w : ℤ × ℤ) :
     annDir d (clipFromStd n lo d w) = w.2 + n := by
-  cases d <;> simp [clipFromStd, annDir] <;> ring
+  cases d <;> simp [clipFromStd, annDir]
 
 lemma clipFromStd_clipStd (n lo : ℤ) (d : PercDir) (z : ℤ × ℤ) :
     clipFromStd n lo d (clipStd n lo d z) = z := by

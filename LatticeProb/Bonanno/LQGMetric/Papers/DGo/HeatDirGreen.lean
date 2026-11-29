@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DGo.HeatDirGreen at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DGo.HeatDirGreen at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DGo.HeatDirCK
 import LatticeProb.Bonanno.LQGMetric.Field.GreenSquare2
 import LatticeProb.Bonanno.LQGMetric.Field.ZeroBoundaryExt
@@ -96,8 +96,7 @@ theorem inner_dirCircKernel (hL : 0 < L) (hδ : 0 < δ) (hB : closedBall v δ �
       ∫ q, dirCircFun a L δ v q * dirCircFun a L δ v' q := by
     refine integral_congr_ae ?_
     filter_upwards [coeFn_dirCircKernel hL hδ hB, coeFn_dirCircKernel hL hδ hB'] with q h1 h2
-    simp only [h1, h2, RCLike.inner_apply, conj_trivial,
-      RCLike.re_to_real]
+    simp only [h1, h2, RCLike.inner_apply, conj_trivial]
     ring
   rw [h1, Measure.volume_eq_prod, integral_prod (fun q => dirCircFun a L δ v q *
     dirCircFun a L δ v' q) hint]

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L7PercIndep at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3L7PercIndep at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L7Perc
 
 /-!
@@ -35,6 +35,7 @@ def bandGood (γ : ℝ) (s e a : ℝ) (w : ℂ) : Set ℝ :=
 lemma measurableSet_bandGood (γ s e a : ℝ) (w : ℂ) : MeasurableSet (bandGood γ s e a w) :=
   measurableSet_lt (by fun_prop) measurable_const
 
+omit [MeasurableSpace Ω] in
 lemma boxOpen_compl_eq (γ : ℝ) (W : WNSpace → Ω → ℝ) (B : DyBox) (k'' N : ℕ) (a : ℝ) :
     (boxOpen γ W B k'' N a)ᶜ = {ω | ∃ w ∈ bdryCenters B k'',
       etaField W (Ioo (((2 : ℝ)⁻¹ ^ (B.n + k'')) ^ 2) (((2 : ℝ)⁻¹ ^ N) ^ 2)) w ω ∉

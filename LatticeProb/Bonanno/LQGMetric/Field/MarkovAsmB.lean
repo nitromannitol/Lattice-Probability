@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovAsmB at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovAsmB at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovAsmA
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovAdmCov
 import LatticeProb.Bonanno.LQGMetric.Field.RandomDistVersion
@@ -41,8 +41,9 @@ variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityM
 def coordR (x : TestC → ℝ) : CoordJ → ℝ := fun c => x (comb ⊤ c)
 
 lemma measurable_coordR : Measurable coordR :=
-  measurable_pi_iff.2 fun c => measurable_pi_apply _
+  measurable_pi_iff.2 fun _c => measurable_pi_apply _
 
+omit mΩ in
 lemma comap_distC_eq (X : Ω → DistC) :
     MeasurableSpace.comap X inferInstance =
       MeasurableSpace.comap (fun ω => pairJ ⊤ (X ω)) MeasurableSpace.pi := by
@@ -50,15 +51,17 @@ lemma comap_distC_eq (X : Ω → DistC) :
     distOn_measurableSpace_eq_comap_pairJ, MeasurableSpace.comap_comp]
   rfl
 
+omit [IsProbabilityMeasure P] in
 lemma ae_pairJ_eq {X : Ω → DistC} {Y : TestC → Ω → ℝ} (he : ∀ φ, (fun ω => X ω φ) =ᵐ[P] Y φ) :
     (fun ω => pairJ ⊤ (X ω)) =ᵐ[P] fun ω => coordR (fun φ => Y φ ω) := by
   filter_upwards [ae_all_iff.2 fun c : CoordJ => he (comb ⊤ c)] with ω hω
   funext c
   exact hω c
 
+omit [IsProbabilityMeasure P] in
 /-- a.s. modification preserves independence from a fixed σ-algebra -/
 lemma indep_comap_congr {β : Type} [MeasurableSpace β] {f g : Ω → β} {m : MeasurableSpace Ω}
-    (hm : m ≤ mΩ)
+    (_hm : m ≤ mΩ)
     (hf : Indep (MeasurableSpace.comap f inferInstance) m P) (hfg : f =ᵐ[P] g) :
     Indep (MeasurableSpace.comap g inferInstance) m P := by
   have h1 : @IndepFun Ω β Ω _ _ m f id P := by
@@ -105,6 +108,7 @@ theorem indep_dist_fieldSigmaClosed :
   exact h1
 
 omit hh hzae in
+omit [IsProbabilityMeasure P] in
 /-- a.s. modification of a zero-boundary GFF process -/
 lemma isZBGFFProcess_congr {U : Opens ℂ} {X Y : TestOn U → Ω → ℝ} (hX : IsZBGFFProcess U X P)
     (hY : ∀ φ, Measurable (Y φ)) (he : ∀ φ, X φ =ᵐ[P] Y φ) : IsZBGFFProcess U Y P := by

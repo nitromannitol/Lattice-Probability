@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5WallSim6A at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5WallSim6A at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5WallSim5
 
 /-!
@@ -110,7 +110,7 @@ theorem wsim_step {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
 
 /-- **The deterministic scale facts** for `L = log δ⁻¹` in the range of `wsim_ev_basic`. -/
 lemma wsim_scale {α ξ δ D : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) (hξ : 0 < ξ) (hξ1 : ξ ≤ 1 / 4)
-    (hD : 0 ≤ D) (hδ : δ ∈ Ioo (0 : ℝ) 1)
+    (_hD : 0 ≤ D) (hδ : δ ∈ Ioo (0 : ℝ) 1)
     (hL : 1 ≤ Real.log δ⁻¹ ∧ D ≤ Real.log δ⁻¹ / 2 ∧ 0 < Real.log δ⁻¹ ^ (0.6 : ℝ) ∧
       Real.log δ⁻¹ ^ (0.6 : ℝ) ≤ Real.log δ⁻¹ / 4 ∧
       Real.log δ⁻¹ / 2 ≤ Real.log δ⁻¹ - Real.log δ⁻¹ ^ (0.6 : ℝ) + Real.log α ∧

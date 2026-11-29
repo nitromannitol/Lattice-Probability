@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L13G5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L13G5 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L13G4
 
 /-!
@@ -53,7 +53,7 @@ lemma seg_coords {p c q : ℂ} (hq : q ∈ segment ℝ p c) : ∃ a b : ℝ, 0 �
   exact ⟨a, b, ha, hb, hab, by simp, by simp⟩
 
 /-- Points near a box meeting the segment from a door box to the centre of the cell. -/
-lemma cover_of_seg {C : DyBox} {p x q z : ℂ} {ε w : ℝ} (hε : 0 < ε) (hw : 0 < w)
+lemma cover_of_seg {C : DyBox} {p x q z : ℂ} {ε w : ℝ} (_hε : 0 < ε) (hw : 0 < w)
     (hwε : w ≤ ε * C.side / 16) (hp : p ∈ C.closedBox) (hpx1 : |x.re - p.re| ≤ w / 2)
     (hpx2 : |x.im - p.im| ≤ w / 2) (hq : q ∈ segment ℝ p C.center)
     (hz1 : |z.re - q.re| < ε * C.side / 10 + w) (hz2 : |z.im - q.im| < ε * C.side / 10 + w) :

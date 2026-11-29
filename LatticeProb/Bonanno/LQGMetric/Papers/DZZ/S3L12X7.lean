@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3L12X7 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S3L12X7 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3L12X6
 
 /-!
@@ -89,7 +89,7 @@ lemma noGap_of_block {α : Type*} {Q : α → Prop} {L₁ L₂ L₃ : List α}
       have hy : y = c := by
         have := congrArg List.getLast? e'
         simp only [List.getLast?_cons_cons, List.getLast?_singleton,
-          ← List.append_assoc, List.getLast?_append, List.getLast?_singleton] at this
+          List.getLast?_append, List.getLast?_singleton] at this
         simpa using this.symm
       subst hy
       exact h13 y (List.mem_append_right _ (hs₂.subset (by simp))) hc

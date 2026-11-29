@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate4L47kN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Iterate4L47kN at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate4L47kC
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ConditionalL48
 
@@ -29,6 +29,7 @@ namespace LQGMetric.GM
 variable {γ : ℝ} {D : DistC → ContMetric} {c' : ℝ → ℝ} {Ω : Type} [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P] {h : Ω → DistC}
 
+omit [IsProbabilityMeasure P] in
 /-- **the count bound (4.19) for `𝒵^𝔈_k` on `G`** (GM l. 1925–1936, from Lemma 4.8) -/
 theorem gm_h47_count (R : RegPar) {𝕫 𝕨 : ℂ} (h𝕫𝕨 : 𝕫 ≠ 𝕨)
     (sel : ℂ → ℂ → DistC → C(unitInterval, ℂ))

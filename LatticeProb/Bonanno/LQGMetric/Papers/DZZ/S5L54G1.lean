@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L54G1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S5L54G1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, `<;>` becomes `;` where one goal remains, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D117
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61F1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5D123
@@ -96,7 +96,7 @@ lemma dzzRefl_invol₅₄ (z : ℂ) : dzzRefl (dzzRefl z) = z := by
 
 lemma dzzRefl_dist (z w : ℂ) : dist (dzzRefl z) (dzzRefl w) = dist z w := by
   have : dzzRefl z - dzzRefl w = -(starRingEnd ℂ (z - w)) := by
-    apply Complex.ext <;> simp [dzzRefl] <;> linarith
+    apply Complex.ext <;> simp [dzzRefl]; linarith
   rw [dist_eq_norm, dist_eq_norm, this, norm_neg, Complex.norm_conj]
 
 lemma continuous_dzzRefl : Continuous dzzRefl := by
@@ -185,14 +185,14 @@ lemma u₅₄_ne_v₅₄ : u₅₄ ≠ v₅₄ := by
 
 lemma dist_u₅₄_v₅₄ : dist u₅₄ v₅₄ = 1 / 20 := by
   rw [dist_comm, dist_eq_norm]
-  have : v₅₄ - u₅₄ = ((1 / 20 : ℝ) : ℂ) := by apply Complex.ext <;> simp [u₅₄, v₅₄] <;> norm_num
+  have : v₅₄ - u₅₄ = ((1 / 20 : ℝ) : ℂ) := by apply Complex.ext <;> simp [u₅₄, v₅₄]; norm_num
   rw [this, Complex.norm_real, Real.norm_of_nonneg (by norm_num)]
 
 lemma dzzRefl_u₅₄ : dzzRefl u₅₄ = v₅₄ := by
-  apply Complex.ext <;> simp [dzzRefl, u₅₄, v₅₄] <;> norm_num
+  apply Complex.ext <;> simp [dzzRefl, u₅₄, v₅₄]; norm_num
 
 lemma dzzRefl_of_re {z : ℂ} (hz : z.re = 1 / 2) : dzzRefl z = z := by
-  apply Complex.ext <;> simp [dzzRefl, hz] <;> norm_num
+  apply Complex.ext <;> simp [dzzRefl, hz]; norm_num
 
 lemma dzzRefl_preimage_K₅₄ : dzzRefl ⁻¹' K₅₄ = K₅₄ := by
   ext z
@@ -205,12 +205,12 @@ lemma isClosed_K₅₄ : IsClosed K₅₄ := isClosed_sqBox _ _
 
 lemma tildeBox_u₅₄_v₅₄ : tildeBox u₅₄ v₅₄ = K₅₄ := by
   have e1 : v₅₄ - u₅₄ = ((1 / 20 : ℝ) : ℂ) := by
-    apply Complex.ext <;> simp [u₅₄, v₅₄] <;> norm_num
-  have e2 : (u₅₄ + v₅₄) / 2 = c₅₄ := by apply Complex.ext <;> simp [u₅₄, v₅₄, c₅₄] <;> norm_num
+    apply Complex.ext <;> simp [u₅₄, v₅₄]; norm_num
+  have e2 : (u₅₄ + v₅₄) / 2 = c₅₄ := by apply Complex.ext <;> simp [u₅₄, v₅₄, c₅₄]; norm_num
   ext z
   simp only [tildeBox, mem_ofPred_eq, e1, e2, Complex.norm_real, Complex.conj_ofReal,
     K₅₄, sqBox, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.sub_re, Complex.sub_im, mul_zero, sub_zero, add_zero]
+    Complex.sub_re, Complex.sub_im, mul_zero, sub_zero]
   simp only [zero_add, abs_mul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 20)]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> nlinarith [abs_nonneg (z.re - c₅₄.re),
     abs_nonneg (z.im - c₅₄.im)]
@@ -228,10 +228,9 @@ lemma sqSide_unique {u : ℂ} {l : ℝ} (hl : 0 < l) {j j' : Fin 4} {L : Set ℂ
   fin_cases j <;> fin_cases j' <;> simp only [sqSide, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
     Matrix.head_cons, Matrix.tail_cons, Complex.mem_reProdIm, mem_Icc, mem_singleton_iff]
-    at a1 a2 b1 b2 hjj <;> (try exact absurd trivial hjj) <;> (try exact absurd rfl hjj) <;>
+    at a1 a2 b1 b2 hjj <;> (try exact absurd trivial hjj) <;>
     first
     | exact Complex.ext (by linarith) (by linarith)
-    | exact absurd (by linarith : l = 0) hl.ne'
 
 /-- the leg wall of a set with two points on side `j` is `legSq u l j` -/
 lemma legWall_eq_legSq {u : ℂ} {l : ℝ} (hl : 0 < l) {j : Fin 4} {L : Set ℂ}

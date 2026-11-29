@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S5.Event3Sat2 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S5.Event3Sat2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Event3Sat1
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S5.Geom58Data
 
@@ -53,7 +53,7 @@ lemma norm_of_mem_closure_squareTube {V : Set ℂ} {s a b : ℝ} {X : Set ℂ}
   constructor <;> linarith
 
 /-- points of `W_r^x(θ)` (`|x| = 2r`) have modulus in `[2r − 2θr, 3r]` -/
-lemma norm_of_mem_lineTube {θ r : ℝ} (hr : 0 < r) (hθ0 : 0 ≤ θ) (hθ : θ ≤ 1 / 2) {x : ℂ}
+lemma norm_of_mem_lineTube {θ r : ℝ} (hr : 0 < r) (_hθ0 : 0 ≤ θ) (hθ : θ ≤ 1 / 2) {x : ℂ}
     (hx : ‖x‖ = 2 * r) {p : ℂ} (hp : p ∈ lineTube θ r x) :
     2 * r - 2 * (θ * r) ≤ ‖p‖ ∧ ‖p‖ ≤ 3 * r := by
   obtain ⟨m, hm, hpm⟩ := mem_iUnion₂.1 (interior_subset hp)
@@ -149,19 +149,19 @@ theorem eventE_saturated {D D' : DistC → ContMetric} {S : EData} {U : ℂ → 
   refine ⟨fun x hx y hy hxy => ?_, fun x hx y hy hxy => ?_,
     fun x hx y hy hxy P s t hst hP hPth hdiam => ?_, fun z₁ hz₁ z₂ hz₂ hz => ?_,
     fun x hx => ?_, fun x hx => ?_, fun φ hφ => ?_⟩
-  · simp only [sf, hsf]; rw [eI _ h14A, hsd]; exact h4 x hx y hy hxy
+  · simp only [hsf]; rw [eI _ h14A, hsd]; exact h4 x hx y hy hxy
   · have := h5 x hx y hy hxy
-    simp only [sf, hsf]
+    simp only [hsf]
     rw [internalDiam] at this ⊢
     rw [eI _ (hUA x hx y hy hxy)]; exact this
   · have hmaps : MapsTo P (Icc s t) A := fun τ hτ => hthA x hx y hy hxy (hPth ⟨τ, hτ, rfl⟩)
-    simp only [sf, hsf]
+    simp only [hsf]
     rw [← lenFun_internal (D g₂) hP hmaps, ← e, lenFun_internal (D g₁) hP hmaps]
     exact h6 x hx y hy hxy P s t hst hP hPth hdiam
-  · simp only [sf, hsf]; rw [← e]; exact h7 z₁ hz₁ z₂ hz₂ hz
-  · simp only [sf, hsf]; rw [eI _ h14A]; exact h8 x hx
+  · simp only [hsf]; rw [← e]; exact h7 z₁ hz₁ z₂ hz₂ hz
+  · simp only [hsf]; rw [eI _ h14A]; exact h8 x hx
   · have := h9 x hx
-    simp only [sf, hsf]
+    simp only [hsf]
     rw [internalDiam] at this ⊢
     rw [eI _ (hLA x hx)]; exact this
   · rw [hdir φ hφ]; exact h10 φ hφ

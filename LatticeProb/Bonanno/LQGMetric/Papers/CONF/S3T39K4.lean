@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K4 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J8
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114U2
@@ -314,7 +314,7 @@ theorem t39k_confSigma_ae0 (h38 : DFGPSLem3_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 :
       ({ω | s ω < ((q : ℚ) : ℝ)} ∩ ({ω | ε ω = (2 : ℝ)⁻¹ ^ j} ∩ {ω | enbhd (confRK (xiGamma γ) c D P h p R
         ((2 : ℝ)⁻¹ ^ j) (K ω) ω) (K ω) ⊆ filledBall (D (h ω)) z₀ ((q : ℚ) : ℝ)})))
   apply propext
-  simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff, exists_prop]
+  simp only [mem_ofPred_eq, mem_iUnion, mem_inter_iff]
   rw [← ENNReal.lt_ofReal_iff_toReal_lt hne]
   constructor
   · intro hlt

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DG.S3L19R3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DG.S3L19R3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L19R2
 import LatticeProb.Bonanno.LQGMetric.Papers.DG.S3L11Loc5
 
@@ -119,7 +119,7 @@ theorem l319Ev_muTr_loc (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 
   refine ⟨m' ⁻¹' l319EvRat t M, hm' (measurableSet_l319EvRat t M), ?_⟩
   refine eventuallyEqSet_iff.2 ?_
   filter_upwards [hvag] with ω hω
-  simp only [mem_ofPred_eq, mem_preimage, l319Ev_iff]
+  simp only [mem_preimage, l319Ev_iff]
   have hc : ∀ (c : ℚ × ℚ) (q : ℚ), 0 < q → ball (ratPt c) q ⊆ closure Q →
       ballMassQ (muTr hW γ hb hK ω) c q = m' ω c q := by
     intro c q hq hBQ

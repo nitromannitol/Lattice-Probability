@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32K3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3P32K3 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32K2
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32Up
 
@@ -126,10 +126,10 @@ lemma approxLGDSetOn_le_four_mul {S : Set DyBox} {γ : ℝ} {W : WNSpace → Ω 
 set_option maxHeartbeats 1000000 in
 /-- **Lower bound of DZZ Proposition 3.2** (l. 1159–1169), uniformly over pairs admissible at
 `δ`, from (eq-Euclidean-Ball-covering) in the form `L32BallCover` and Lemma 3.5. -/
-theorem dzz_prop32_lowerOn {P : Measure Ω} {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
-    {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {K : Set ℂ} {S : Set DyBox} {μ : Ω → Measure ℂ}
+theorem dzz_prop32_lowerOn {P : Measure Ω} {W : WNSpace → Ω → ℝ} (_hW : IsWhiteNoise P W)
+    {γ : ℝ} (_hγ : 0 < γ) (_hγ2 : γ < 2) {K : Set ℂ} {S : Set DyBox} {μ : Ω → Measure ℂ}
     (hcov : L32BallCoverOn P γ W S μ)
-    {ξ ξd : ℝ} (hξ : 0 < ξ) (hξd : ξd < dzzCMc γ)
+    {ξ ξd : ℝ} (_hξ : 0 < ξ) (hξd : ξd < dzzCMc γ)
     (h35U : ∀ ξd' : ℝ, ξd' < dzzCMc γ → DZZLemma35UOn P γ W K S ξ ξd') :
     ∃ c : ℝ, 0 < c ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ ∈ Ioo (0 : ℝ) δ₀, ∀ A B : Set ℂ,
       IsXiAdmissibleAtIn K ξ ξd δ A B →

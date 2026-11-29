@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S2L8Sum at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S2L8Sum at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S2L8
 
 /-!
@@ -25,7 +25,7 @@ namespace DZZ
 
 open KilledHeat WhiteNoise SupTail
 
-lemma ball_subset_openSquare_of_mem {ξ : ℝ} (hξ : 0 < ξ) {v : ℂ}
+lemma ball_subset_openSquare_of_mem {ξ : ℝ} (_hξ : 0 < ξ) {v : ℂ}
     (hv : v ∈ ferniqueBox ⟨ξ, ξ⟩ (1 - 2 * ξ)) : Metric.ball v ξ ⊆ openSquare := by
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hv
   simp only at h1 h2 h3 h4

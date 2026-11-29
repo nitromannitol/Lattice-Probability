@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1N2P4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1N2P4 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1N2P3
 
 /-!
@@ -38,8 +38,8 @@ def n2Filt (P : Measure Ω) (ξ : ℝ) {h : Ω → DistC} (D₁ D₂ : Ω → Co
     (hh : IsWholePlaneGFF h P) {r : ℕ → ℝ} (hr0 : ∀ k, 0 < r k) (hrA : Antitone r) :
     Filtration ℕ mΩ where
   seq k := augSigma P (lmF h (r k) ⊔ n2Past ξ h D₁ D₂ s₁ s₂ r k)
-  mono' k l hkl := augSigma_mono_of P fun s hs =>
-    sup_le_aeClosure (fun t ht => lmF_ae_sub hh (hr0 l) (hrA hkl) ht)
+  mono' _k l hkl := augSigma_mono_of P fun s hs =>
+    sup_le_aeClosure (fun _t ht => lmF_ae_sub hh (hr0 l) (hrA hkl) ht)
       ((n2Past_mono ξ h D₁ D₂ s₁ s₂ r hkl).trans (le_aeClosure _)) s hs
   le' _ := augSigma_le P _
 

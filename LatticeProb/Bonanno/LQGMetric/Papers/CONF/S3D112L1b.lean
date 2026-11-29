@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D112L1b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3D112L1b at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D112L1
 
 /-!
@@ -27,7 +27,7 @@ open Blueprint
 /-! ## Connectedness, boundedness, finiteness -/
 
 theorem isPreconnected_confSpine (ε : ℝ) (z : ℂ) (F : Set (ℤ × ℤ)) {k₀ : ℤ × ℤ}
-    (hk₀ : k₀ ∈ F) : IsPreconnected (confSpine ε z (confComp F k₀)) := by
+    (_hk₀ : k₀ ∈ F) : IsPreconnected (confSpine ε z (confComp F k₀)) := by
   set C := confComp F k₀
   set t : Set ((ℤ × ℤ) × (ℤ × ℤ)) := {e | e.1 ∈ C ∧ e.2 ∈ C ∧ (e.1 = e.2 ∨ SqAdj e.1 e.2)}
   set s : (ℤ × ℤ) × (ℤ × ℤ) → Set ℂ := fun e => segment ℝ (confCtr ε z e.1) (confCtr ε z e.2)

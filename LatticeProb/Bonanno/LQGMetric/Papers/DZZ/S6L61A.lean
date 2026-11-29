@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S6L61A at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5Adapt
 
 /-!
@@ -108,8 +108,7 @@ lemma isBdrySeg_bdrySeg (c : ℂ) {a ℓ : ℝ} (ha : 0 < a) {n : ℕ} (hn : 0 <
   unfold IsBdrySeg
   rw [frontier_sqBox ha]
   fin_cases j <;> simp only [bdrySeg, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-    Matrix.head_cons]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three]
   · refine ⟨fun z hz => Or.inl (Or.inl (Or.inl ?_)), _, _, _, Or.inl rfl, by rw [hlen]; exact hℓ1,
       by rw [hlen]; exact hℓ2⟩
     replace hz := Complex.mem_reProdIm.mp hz; rw [Complex.mem_reProdIm]

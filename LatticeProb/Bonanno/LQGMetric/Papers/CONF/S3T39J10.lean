@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J10 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3T39J10 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.L2_1C
 import LatticeProb.Bonanno.LQGMetric.Blueprint.StoppingAE
 
@@ -64,7 +64,7 @@ theorem t39j10_isLocalSetDet_genAE {γ : ℝ} {D : DistC → ContMetric} {c : �
     ext ω
     have hp : (0 : ℝ) < 2 ^ n := by positivity
     simp only [mem_ofPred_eq, mem_inter_iff, mem_compl_iff, not_lt, Int.floor_eq_iff,
-      lt_div_iff₀ hp, div_le_iff₀ hp]
+      lt_div_iff₀ hp]
     constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
   set τn : ℕ → Ω → ℝ := fun n ω => ((⌊(2 : ℝ) ^ n * τ ω⌋ : ℝ) + 1) / 2 ^ n with hτn
   have hEn : ∀ n : ℕ, AEEventIn P (fieldSigma h (toOpens U hU))
@@ -122,7 +122,7 @@ theorem confLem2_1_filled_ofAE (h38 : DFGPSLem3_8) {γ : ℝ} (hγ : 0 < γ) (h�
     (hpos : ∀ᵐ ω ∂P, 0 < τ ω) :
     IsLocalSetDet P h (fun ω => filledBall (D (h ω)) z₀ (τ ω)) :=
   t39j10_isLocalSetDet_genAE hD hh (ae_mem_lenSet h38 hγ hγ2 hD P h hh)
-    (fun d s => filledBall d z₀ s) (fun d hd s => gm_filledBall_isBounded_of_lenSet hd z₀ s)
+    (fun d s => filledBall d z₀ s) (fun _d hd s => gm_filledBall_isBounded_of_lenSet hd z₀ s)
     (fun d s => gm_filledBall_isClosed d z₀ s) (fun s V hV => conf21_hit_filled z₀ s V hV)
     (fun d₁ d₂ s U hU h1 h2 he hB => conf21_sat_filled d₁ d₂ z₀ s U hU h1 h2 he hB)
     (fun d _ _ hst => gm_filledBall_mono d z₀ hst)

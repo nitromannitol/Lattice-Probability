@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3L33 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.CONF.S3L33 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Blueprint.CONFResults
 import Mathlib.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Measure.Prod
@@ -38,6 +38,7 @@ namespace LQGMetric.CONF
 open Blueprint
 
 /-- `σ((h − h_ρ(w))|_K)`: the field on `K` normalized at the circle `∂B_ρ(w)` -/
+@[instance_reducible]
 def recSigma {Ω : Type} (h : Ω → DistC) (ρ : ℝ) (w : ℂ) (K : Set ℂ) : MeasurableSpace Ω :=
   fieldSigmaClosed (fun ω => addConst (h ω) (-circleAvg (h ω) ρ w)) K
 

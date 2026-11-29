@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L2_1PolarPt at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.L2_1PolarPt at commit fdb5cad; only the module paths of local imports are changed, a Mathlib import is replaced or added. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_1PolarSwap
 import LatticeProb.Bonanno.LQGMetric.LFPP.DistOn
 import LatticeProb.Bonanno.LQGMetric.Field.MeasurableAvg
@@ -68,7 +68,7 @@ import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.AllOffsets
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.FractionalMoments
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving

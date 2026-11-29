@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S6L61B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.DZZ.S6L61B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S6L61A
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.LGDMeas
 
@@ -71,7 +71,7 @@ lemma exists_logMinLGD_eq_of_cover {I : Type*} [Finite I] [Nonempty I] (μ : Mea
 /-- Expectation lower bound from a good event: if `Y` is pointwise one of the `X i ≥ 0`
 (integrable), and all `X i ≥ K` off `bad`, then `E Y ≥ K (1 − P(bad))`. -/
 lemma integral_ge_of_good {P : Measure Ω} [IsProbabilityMeasure P] {I : Type*} [Fintype I]
-    {Y : Ω → ℝ} {X : I → Ω → ℝ} {K : ℝ} (hK : 0 ≤ K) (hYX : ∀ ω, ∃ j, Y ω = X j ω)
+    {Y : Ω → ℝ} {X : I → Ω → ℝ} {K : ℝ} (_hK : 0 ≤ K) (hYX : ∀ ω, ∃ j, Y ω = X j ω)
     (hX0 : ∀ i ω, 0 ≤ X i ω) (hXi : ∀ i, Integrable (X i) P) (hYm : AEStronglyMeasurable Y P)
     {bad : Set Ω} (hgood : ∀ ω ∉ bad, ∀ i, K ≤ X i ω) :
     K * (1 - P.real bad) ≤ ∫ ω, Y ω ∂P := by

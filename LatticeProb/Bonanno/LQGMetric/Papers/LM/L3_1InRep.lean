@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1InRep at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1InRep at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1InFrz
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.MarkovNorm
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndep
@@ -115,9 +115,10 @@ lemma annSigma_le_lmScaled (h : Ω → DistC) {r s₁ s₂ : ℝ} (hr : 0 < r) :
 def lmGood (δ : ℝ) (hδ : 0 ≤ δ) (Sd : Set ℂ) (ρ₂ M : ℝ) (h G : Ω → DistC) (r : ℝ) : Set Ω :=
   {ω | GM.goodD δ hδ Sd 0 (ρ₂ * 1) M (addConst (G ω) (-circleAvg (lmScaled h r ω) 1 0))}
 
+omit [MeasurableSpace Ω] in
 lemma lmGood_mono {δ : ℝ} (hδ : 0 < δ) {Sd : Set ℂ} {ρ₂ M M' : ℝ} (hMM : M ≤ M')
     (h G : Ω → DistC) (r : ℝ) : lmGood δ hδ.le Sd ρ₂ M h G r ⊆ lmGood δ hδ.le Sd ρ₂ M' h G r :=
-  fun ω hω u hu hub => (hω u hu hub).trans
+  fun _ω hω u hu hub => (hω u hu hub).trans
     (mul_le_mul_of_nonneg_right hMM (GM.integral_radProf_pos hδ).le)
 
 lemma measurableSet_lmGood {δ : ℝ} (hδ : 0 ≤ δ) {Sd : Set ℂ} (hSd : Sd.Countable) (ρ₂ M : ℝ)

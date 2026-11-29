@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3D110A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module LQGMetric.Papers.CONF.S3D110A at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems.
    Changed: docstring wording of the module and isHarmPart0_addConst_iff. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D108A
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.Iterate3Norm
@@ -53,6 +53,7 @@ open Blueprint GM
 section Sigma0Adapters
 variable {Ω : Type} [MeasurableSpace Ω]
 
+omit [MeasurableSpace Ω] in
 /-- mean-zero pairings are unchanged by a random additive constant -/
 theorem fieldSigma0On_addConst (h : Ω → DistC) (c : Ω → ℝ) (V : Set ℂ) :
     fieldSigma0On (fun ω => addConst (h ω) (c ω)) V = fieldSigma0On h V := by
@@ -61,6 +62,7 @@ theorem fieldSigma0On_addConst (h : Ω → DistC) (c : Ω → ℝ) (V : Set ℂ)
   funext ω ψ
   rw [GFFInv.addConst_apply, ψ.1.2, zero_mul, add_zero]
 
+omit [MeasurableSpace Ω] in
 theorem fieldSigmaClosed0_addConst (h : Ω → DistC) (c : Ω → ℝ) (K : Set ℂ) :
     fieldSigmaClosed0 (fun ω => addConst (h ω) (c ω)) K = fieldSigmaClosed0 h K := by
   unfold fieldSigmaClosed0
@@ -75,10 +77,12 @@ theorem fieldSigma0On_le_fieldSigma (h : Ω → DistC) {V : Set ℂ} (hV : IsOpe
   exact iSup_le fun ψ => MeasurableSpace.comap_comp.le.trans
     (measurable_iff_comap_le.1 (measurable_pair_fieldSigma h ψ.1.1 ψ.2))
 
+omit [MeasurableSpace Ω] in
 theorem fieldSigmaClosed0_le_fieldSigmaClosed (h : Ω → DistC) (K : Set ℂ) :
     fieldSigmaClosed0 h K ≤ fieldSigmaClosed h K :=
   iInf_mono fun _ε => iInf_mono fun _ => fieldSigma0On_le_fieldSigma h isOpen_thickening
 
+omit [MeasurableSpace Ω] in
 theorem hullSigma0_le_hullSigma (h : Ω → DistC) (A : Ω → Set ℂ) (n : ℕ) :
     hullSigma0 h A n ≤ hullSigma h A n := by
   unfold hullSigma0 hullSigma
@@ -86,10 +90,12 @@ theorem hullSigma0_le_hullSigma (h : Ω → DistC) (A : Ω → Set ℂ) (n : ℕ
   rintro E ⟨S, F, hF, rfl⟩
   exact ⟨S, F, fieldSigma0On_le_fieldSigma h isOpen_interior F hF, rfl⟩
 
+omit [MeasurableSpace Ω] in
 theorem localSigma0_le_localSigma (h : Ω → DistC) (A : Ω → Set ℂ) :
     localSigma0 h A ≤ localSigma h A :=
   iInf_mono fun n => hullSigma0_le_hullSigma h A n
 
+omit [MeasurableSpace Ω] in
 theorem filledBallSigmaAt0_le (D : DistC → ContMetric) (h : Ω → DistC) (z₀ : ℂ) (T : Ω → ℝ≥0∞) :
     filledBallSigmaAt0 D h z₀ T ≤ filledBallSigmaAt D h z₀ T :=
   localSigma0_le_localSigma h _
@@ -99,6 +105,7 @@ theorem filledBallSigmaAt0_le (D : DistC → ContMetric) (h : Ω → DistC) (z�
 /-- the field normalized at the test function `ψ₀`: `h − h(ψ₀)` -/
 def normIn (h : Ω → DistC) (ψ₀ : TestC) : Ω → DistC := fun ω => addConst (h ω) (-(h ω ψ₀))
 
+omit [MeasurableSpace Ω] in
 theorem normIn_apply_psi (h : Ω → DistC) {ψ₀ : TestC} (hψ₀ : ∫ x, ψ₀ x = 1) (ω : Ω) :
     normIn h ψ₀ ω ψ₀ = 0 := by
   rw [normIn, GFFInv.addConst_apply, hψ₀, one_mul, add_neg_cancel]
@@ -107,6 +114,7 @@ theorem isWholePlaneGFF_normIn {P : Measure Ω} {h : Ω → DistC} (hh : IsWhole
     (ψ₀ : TestC) : IsWholePlaneGFF (normIn h ψ₀) P :=
   hh.addConst ((measurable_evalDist ψ₀).comp hh.measurable).neg
 
+omit [MeasurableSpace Ω] in
 theorem fieldSigma0On_normIn (h : Ω → DistC) (ψ₀ : TestC) (V : Set ℂ) :
     fieldSigma0On (normIn h ψ₀) V = fieldSigma0On h V :=
   fieldSigma0On_addConst h _ V

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdentL1 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGMetric.Dimension.GMCIdentL1 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_one_eq_lintegral_enorm takes the measurability argument, supplied by a.e. measurability of the a.e. limit. -/
 import LatticeProb.Bonanno.LQGMetric.Dimension.GMCSqExist
 
@@ -98,7 +98,7 @@ theorem tendsto_eLpNorm_sub_of_L1_rate {G : ℕ → Ω → ℝ} {Gl : Ω → ℝ
 
 /-- The `L¹` limit of an `L¹`-convergent sequence of integrable functions is integrable. -/
 lemma integrable_of_tendsto_eLpNorm {G : ℕ → Ω → ℝ} {Gl : Ω → ℝ} (hint : ∀ k, Integrable (G k) P)
-    (hGl : AEStronglyMeasurable Gl P)
+    (_hGl : AEStronglyMeasurable Gl P)
     (h : Tendsto (fun k => eLpNorm (G k - Gl) 1 P) atTop (𝓝 0)) : Integrable Gl P := by
   obtain ⟨k, hk⟩ := (h.eventually (gt_mem_nhds zero_lt_one)).exists
   have hm : MemLp (G k - Gl) 1 P := memLp_iff.2 (hk.trans ENNReal.one_lt_top)

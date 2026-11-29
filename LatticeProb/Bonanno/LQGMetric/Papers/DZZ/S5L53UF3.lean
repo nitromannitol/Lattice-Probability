@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S5L53UF3 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S5L53UF3 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53UF1
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S5L53UF2
 
@@ -42,6 +42,7 @@ lemma l53uf_exists_sim {u v : ℂ} (huv : u ≠ v) (z z' : ℂ) :
   · simp only [simMap]; ring
   · simp only [simMap]; field_simp; ring
 
+omit [MeasurableSpace Ω] in
 /-- the far relation is antitone in the threshold `T` -/
 lemma l53FarQ_of_le_T {M : Ω → ℚ × ℚ → ℚ → ℝ≥0∞} {δ T T' : ℝ} (hT : T ≤ T') {ω : Ω}
     {z z' : ℂ} (h : l53FarQ M δ T' ω z z') : l53FarQ M δ T ω z z' :=

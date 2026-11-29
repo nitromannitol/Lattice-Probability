@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovVer2Fub at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Field.MarkovVer2Fub at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovVer2Rect
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovVer2SFub
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovVerCont
@@ -198,6 +198,7 @@ theorem integral_d12_smul_rectVec (hh : IsWholePlaneGFF h P) {V : Opens ℂ}
   rw [extVec, ← key, ← hL]
   rfl
 
+omit [IsProbabilityMeasure P] in
 /-- `E[X Z] = ⟪u, Z⟫` for `X` a representative of `u ∈ L²(P)` -/
 lemma integral_mul_eq_inner (u : Lp ℝ 2 P) {X Z : Ω → ℝ} (hX : X =ᵐ[P] u) (hZ : MemLp Z 2 P) :
     ∫ ω, X ω * Z ω ∂P = ⟪u, hZ.toLp Z⟫ := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39J5a at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39J5a at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39H3
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D114S4
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412iStop
@@ -107,6 +107,7 @@ theorem t39j_aeEventIn_localSigma0 [MeasurableSpace Ω] {P : Measure Ω} (h : Ω
 variable [m0 : MeasurableSpace Ω]
 
 /-- the **a.s. trace** of `m` on `C`: the sets `S` with `S ∩ C` a.s. equal to `B ∩ C`, `B ∈ m` -/
+@[instance_reducible]
 def t39jTrAE (P : Measure Ω) (m : MeasurableSpace Ω) (C : Set Ω) : MeasurableSpace Ω where
   MeasurableSet' S := ∃ B, MeasurableSet[m] B ∧ S ∩ C =ᵐ[P] B ∩ C
   measurableSet_empty := ⟨∅, @MeasurableSet.empty Ω m, EventuallyEq.rfl⟩

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed.
+   source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L36Lower
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S1.Dilate
@@ -50,9 +50,11 @@ lemma mem_rS_iff (x : ℂ) : x ∈ rS 𝕣 ↔ (𝕣 : ℂ)⁻¹ * x ∈ rS 1 :=
   · intro hx
     exact ⟨_, hx, mul_inv_cancel_r h𝕣 x⟩
 
+omit h𝕣 in
 lemma re_inv_mul (x : ℂ) : ((𝕣 : ℂ)⁻¹ * x).re = x.re / 𝕣 := by
   rw [← Complex.ofReal_inv, Complex.re_ofReal_mul]; ring
 
+omit h𝕣 in
 lemma im_inv_mul (x : ℂ) : ((𝕣 : ℂ)⁻¹ * x).im = x.im / 𝕣 := by
   rw [← Complex.ofReal_inv, Complex.im_ofReal_mul]; ring
 
@@ -61,16 +63,16 @@ lemma mem_gridPts_iff {δ : ℝ} (x : ℂ) :
   constructor
   · rintro ⟨a, b, rfl⟩
     refine ⟨a, b, Complex.ext ?_ ?_⟩
-    · rw [re_inv_mul h𝕣]; simp; field_simp
-    · rw [im_inv_mul h𝕣]; simp; field_simp
+    · rw [re_inv_mul]; simp; field_simp
+    · rw [im_inv_mul]; simp; field_simp
   · rintro ⟨a, b, hab⟩
     refine ⟨a, b, Complex.ext ?_ ?_⟩
     · have := congrArg Complex.re hab
-      rw [re_inv_mul h𝕣] at this
+      rw [re_inv_mul] at this
       simp only at this ⊢
       field_simp at this; linarith
     · have := congrArg Complex.im hab
-      rw [im_inv_mul h𝕣] at this
+      rw [im_inv_mul] at this
       simp only at this ⊢
       field_simp at this; linarith
 
@@ -89,10 +91,10 @@ lemma mem_leftVerts_iff {δ : ℝ} (x : ℂ) :
   refine and_congr_right fun _ => ⟨fun H y hy => ?_, fun H y hy => ?_⟩
   · have := H ((𝕣 : ℂ) * y) (by rwa [← mul_assoc,
       inv_mul_cancel₀ (by exact_mod_cast h𝕣.ne'), one_mul])
-    rw [re_inv_mul h𝕣, div_le_iff₀ h𝕣]
+    rw [re_inv_mul, div_le_iff₀ h𝕣]
     rw [Complex.re_ofReal_mul] at this; linarith
   · have := H _ hy
-    rw [re_inv_mul h𝕣, re_inv_mul h𝕣] at this
+    rw [re_inv_mul, re_inv_mul] at this
     exact (div_le_div_iff_of_pos_right h𝕣).1 this
 
 lemma mem_rightVerts_iff {δ : ℝ} (x : ℂ) :
@@ -101,10 +103,10 @@ lemma mem_rightVerts_iff {δ : ℝ} (x : ℂ) :
   refine and_congr_right fun _ => ⟨fun H y hy => ?_, fun H y hy => ?_⟩
   · have := H ((𝕣 : ℂ) * y) (by rwa [← mul_assoc,
       inv_mul_cancel₀ (by exact_mod_cast h𝕣.ne'), one_mul])
-    rw [re_inv_mul h𝕣, le_div_iff₀ h𝕣]
+    rw [re_inv_mul, le_div_iff₀ h𝕣]
     rw [Complex.re_ofReal_mul] at this; linarith
   · have := H _ hy
-    rw [re_inv_mul h𝕣, re_inv_mul h𝕣] at this
+    rw [re_inv_mul, re_inv_mul] at this
     exact (div_le_div_iff_of_pos_right h𝕣).1 this
 
 /-- the admissible lists for `(δ𝕣, 𝕣𝕊)` are the images under `u ↦ 𝕣u` of those for `(δ, 𝕊)` -/

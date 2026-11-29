@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.Iterate6L422U at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module LQGMetric.Papers.GM.S4.Iterate6L422U at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.ManyGoodL422F
 
 /-!
@@ -74,8 +74,8 @@ theorem gm_epsOK_pos {β χ χ' a l3 l4 ℓ ξ ε : ℝ} (h : gmEpsOK β χ χ' 
 smallness of `ε` as the hypothesis `gmEpsOK`) -/
 theorem gm_L4_22P {Ω : Type} [MeasurableSpace Ω] {D : DistC → ContMetric} {P : Measure Ω}
     {h : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) {𝕣 a β : ℝ}
-    (h𝕣 : 0 < 𝕣) (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ R.ℓ) (hχ : 0 < R.χ) (hχ' : 0 < R.χ')
-    (hβ : 0 < β) (hβχ : β < R.χ) (hlam : 1 < R.lam 3) (hUV : R.U ⊆ R.V) (hc : 0 < R.c 𝕣)
+    (h𝕣 : 0 < 𝕣) (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ R.ℓ) (hχ : 0 < R.χ) (_hχ' : 0 < R.χ')
+    (hβ : 0 < β) (_hβχ : β < R.χ) (hlam : 1 < R.lam 3) (hUV : R.U ⊆ R.V) (hc : 0 < R.c 𝕣)
     (hξ : 0 ≤ R.ξ) {ε : ℝ} (hεP : gmEpsOK β R.χ R.χ' a (R.lam 3) (R.lam 4) R.ℓ R.ξ ε) :
     ∀ ω ∈ regEvent D P h H R 𝕣 a,
     ∀ 𝕫 ∈ rScale 𝕣 R.U, H 𝕣 0 ω = circleAvg (h ω) 𝕣 0 → H 𝕣 𝕫 ω = circleAvg (h ω) 𝕣 𝕫 →

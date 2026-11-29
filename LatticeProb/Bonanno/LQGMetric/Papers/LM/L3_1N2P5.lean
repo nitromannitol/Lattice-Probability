@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_1N2P5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_1N2P5 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_1N2P4
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4N6
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M6
@@ -36,7 +36,7 @@ open Blueprint GM.Bilip DFGPS.L219
 /-- `LMAnnulusIterInputQ` ((3.8) for field events and (3.10)) from the canonical nesting. -/
 theorem lmAnnulusIterInputQ_of_canon (hC : ∀ s₁ : ℝ, 0 < s₁ → s₁ < 1 → LMNestCanonLeaf s₁) :
     ∀ s₁ s₂ : ℝ, 0 < s₁ → s₁ < s₂ → s₂ < 1 → LMAnnulusIterInputQ s₁ s₂ :=
-  fun s₁ s₂ h1 h2 h3 => lmAnnulusIterInputQ_of MQ.mqLem4_1Gen (h1.trans h2) h3
+  fun s₁ _s₂ h1 h2 h3 => lmAnnulusIterInputQ_of MQ.mqLem4_1Gen (h1.trans h2) h3
     (lmGoodScaleLeaf_of_dom (lmScaleDomLeaf_of_incr h1 h2 h3 (lmIncrLeaf_of_nest (h1.trans h2) h3
       (lmNestLeaf_of_core (lmNestCoreLeaf_of_canon (hC s₁ h1 (h2.trans h3)))
         lmHarmCenterLeaf))))

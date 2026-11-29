@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DZZ.S3P32K5 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DZZ.S3P32K5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DZZ.S3P32K2
 
 /-!
@@ -60,8 +60,8 @@ lemma closedBox_sub_of_ball {B T : DyBox} (hn : B.n ≤ T.n) {x z : ℂ} {ρ : �
   obtain ⟨-, -, -, c2⟩ := mem _ he3
   obtain ⟨-, -, d1, -⟩ := mem _ he3'
   simp only [Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
-    Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero,
-    mul_one, sub_zero, zero_add, add_zero] at a2 b1 c2 d1
+    Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im, mul_zero,
+    mul_one, add_zero] at a2 b1 c2 d1
   obtain ⟨t1, t2, t3, t4⟩ := hzT'
   rw [hs] at t1 t2 t3 t4
   have hj1 : (T'.j : ℝ) < B.j + 1 := lt_of_mul_lt_mul_right (by linarith) hs0.le

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.LM.L3_4M5 at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.LM.L3_4M5 at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.LM.L3_4M4
 
 set_option autoImplicit false
@@ -74,14 +74,17 @@ lemma nestIncr_compl_ae (j : ℕ) (φ : TestC) :
   rfl
 
 include hh hr hrep in
+omit [IsProbabilityMeasure P] in
 lemma measurable_G (k : ℕ) : Measurable (G k) :=
   (hrep k).2.2.1.mono (MarkovZBIndep.fieldSigmaClosed_le
     (isWholePlaneGFF_lmScaled hh.1 (hr k)) _) le_rfl
 
 /-- `𝓕_j = σ(D_0, …, D_j)` -/
+@[instance_reducible]
 def nestF (D : ℕ → Ω → DistC) (j : ℕ) : MeasurableSpace Ω :=
   ⨆ (i : ℕ) (_ : i ≤ j), MeasurableSpace.comap (D i) inferInstance
 
+omit mΩ in
 lemma nestF_mono (D : ℕ → Ω → DistC) : Monotone (nestF D) := fun _ _ hab =>
   iSup₂_le fun i hi => le_iSup₂ (f := fun (i : ℕ) (_ : i ≤ _) =>
     MeasurableSpace.comap (D i) inferInstance) i (hi.trans hab)
@@ -89,6 +92,7 @@ lemma nestF_mono (D : ℕ → Ω → DistC) : Monotone (nestF D) := fun _ _ hab 
 lemma nestF_le {D : ℕ → Ω → DistC} (hD : ∀ j, Measurable (D j)) (j : ℕ) : nestF D j ≤ mΩ :=
   iSup₂_le fun i _ => (hD i).comap_le
 
+omit mΩ in
 lemma measurable_nestF (D : ℕ → Ω → DistC) (j : ℕ) : Measurable[nestF D j] (D j) :=
   Measurable.of_comap_le (le_iSup₂ (f := fun (i : ℕ) (_ : i ≤ j) =>
     MeasurableSpace.comap (D i) inferInstance) j le_rfl)

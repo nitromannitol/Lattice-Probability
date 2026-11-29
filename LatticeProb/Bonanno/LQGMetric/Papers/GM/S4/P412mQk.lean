@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.GM.S4.P412mQk at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.GM.S4.P412mQk at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412hQk2
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S4.P412mSel
 
@@ -35,7 +35,7 @@ in the sense (∗), for every weak LQG metric -/
 theorem p412m_centres (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2_7)
     (hC14 : CONFThm1_4) (hγ : 0 < γ) (hγ2 : γ < 2) (hD : IsWeakLQGMetric γ D c₀)
     (hh : IsWholePlaneGFF h P) (𝕫 : ℂ) {ℓ 𝕣 ε β κ : ℝ} (hℓ𝕣 : 0 < ℓ * 𝕣) (h𝕣 : 0 < 𝕣)
-    (hε : 0 < ε) (hβ : 0 ≤ β) (k L : ℕ) :
+    (hε : 0 < ε) (_hβ : 0 ≤ β) (k L : ℕ) :
     ∃ x : ℕ → Ω → ℂ,
       (∀ j, @Measurable Ω ℂ (gmSigA D h 𝕫 (s4T D h 𝕫 ℓ 𝕣 ε β k)) _ (x j)) ∧
       (∀ᵐ ω ∂P, ∀ j, x j ω ∈ frontier (filledBall (D (h ω)) 𝕫 (s4T D h 𝕫 ℓ 𝕣 ε β k ω))) ∧

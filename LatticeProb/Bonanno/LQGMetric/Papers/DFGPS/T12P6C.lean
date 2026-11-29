@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.DFGPS.T12P6C at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.DFGPS.T12P6C at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.T12P6B
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.L2_20Conv
 import LatticeProb.Bonanno.LQGMetric.Papers.DFGPS.ExistenceAsmV
@@ -65,7 +65,7 @@ theorem exists_subseq_coupling_ae' (h28 : Lem2_8) (h20 : Lem2_20) {γ : ℝ} (h�
 /-- a.s. locally uniform convergence ⇒ convergence in probability (`TendstoInProbLU`) -/
 theorem tendstoInProbLU_of_ae {ξ : ℝ} {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {h : Ω → DistC} (hh : IsGFFPlusBddCont h P) {εs : ℕ → ℝ}
-    (hεs : ∀ k, 0 < εs k) {Y : Ω → ContMetric} (hY : Measurable Y)
+    (hεs : ∀ k, 0 < εs k) {Y : Ω → ContMetric} (_hY : Measurable Y)
     (hae : ∀ᵐ ω ∂P, ∀ R : ℝ, 0 < R → TendstoUniformlyOn
       (fun n p => (aEpsDF ξ (εs n))⁻¹ * lfppDist ξ (εs n) (h ω) p)
       (fun p => (Y ω).1 p) atTop (closedBall 0 R ×ˢ closedBall 0 R)) :
