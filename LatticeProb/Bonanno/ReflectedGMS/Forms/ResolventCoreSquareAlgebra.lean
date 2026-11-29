@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreSquareAlgebra at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreSquareAlgebra at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinSquareCompensation
 
@@ -63,6 +63,7 @@ theorem norm_resolventCoreDrift_le
     _ = 2 * ∑ y ∈ q.support, |(q y : ℝ)| := by
       rw [Finset.mul_sum]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem norm_rawResolventCorePotential_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (q : CountableResolventCoreIndex V) (p : Option V) :

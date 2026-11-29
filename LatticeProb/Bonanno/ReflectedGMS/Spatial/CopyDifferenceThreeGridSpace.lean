@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.CopyDifferenceThreeGridSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.CopyDifferenceThreeGridSpace at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace
 
 /-!
@@ -530,7 +530,7 @@ theorem similarityBlockDataOn_tri [IsProbabilityMeasure ν] (hν : MassTransport
   measurableGraph m _ := (measurableBlockGraph_tri m).1
   measurableSide m _ := (measurableBlockGraph_tri m).2
   scaleCovariant m hm := blockScaleCovariantOn_tri m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_tri ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_tri ν hν hgood hm hU hUinv
 
 /-- **No regression**: where every good environment has a covered origin — the earlier
 manuscript's covering clause `⋃ v, cell v = univ` — the three-grid datum is the ungated
@@ -542,7 +542,7 @@ theorem similarityBlockData_tri [IsProbabilityMeasure ν] (hν : MassTransport �
   measurableGraph m _ := (measurableBlockGraph_tri m).1
   measurableSide m _ := (measurableBlockGraph_tri m).2
   scaleCovariant m hm := blockScaleCovariant_tri hcov m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_tri ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_tri ν hν hgood hm hU hUinv
 
 /-! ### Anti-vacuity: the space is inhabited at the actual data -/
 

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ActualThresholdArrayDescent at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ActualThresholdArrayDescent at commit fdb5cad; only the module paths of local imports are changed, unused binders are renamed to `_` or `_name`, and class-valued definitions are marked instance_reducible. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.WindowModulusGridTransfer
 
 /-!
@@ -62,14 +62,15 @@ variable {Ω : Type*}
 /-- **The augmented trace** of a σ-algebra `n` on the σ-algebra `m`: the `m`-measurable sets that
 agree `P`-almost everywhere with some `n`-measurable set.  With `n` a σ-algebra of the completion
 this is the natural sub-σ-algebra of `m` "known to `n` up to null sets". -/
+@[instance_reducible]
 def augTrace (m : MeasurableSpace Ω) (P : @Measure Ω m) (n : MeasurableSpace Ω) :
     MeasurableSpace Ω where
   MeasurableSet' s := MeasurableSet[m] s ∧ ∃ s' : Set Ω, MeasurableSet[n] s' ∧ s =ᵐ[P] s'
   measurableSet_empty := ⟨@MeasurableSet.empty _ m, ∅, @MeasurableSet.empty _ n,
     EventuallyEqSet.rfl⟩
-  measurableSet_compl := fun s hs =>
+  measurableSet_compl := fun _ hs =>
     ⟨hs.1.compl, (hs.2.choose)ᶜ, hs.2.choose_spec.1.compl, hs.2.choose_spec.2.compl⟩
-  measurableSet_iUnion := fun f hf =>
+  measurableSet_iUnion := fun _ hf =>
     ⟨MeasurableSet.iUnion fun i => (hf i).1, ⋃ i, (hf i).2.choose,
       MeasurableSet.iUnion fun i => (hf i).2.choose_spec.1,
       EventuallyEqSet.countable_iUnion fun i => (hf i).2.choose_spec.2⟩

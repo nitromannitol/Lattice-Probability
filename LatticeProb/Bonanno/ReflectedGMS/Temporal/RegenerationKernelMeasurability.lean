@@ -271,7 +271,7 @@ theorem measurable_labelPairLaw (N x : ℕ) : Measurable (labelPairLaw N x) := b
       funext e
       exact measure_iUnion hdisj hfm
     rw [heq]
-    exact Measurable.ennreal_tsum hC
+    exact Measurable.tsum hC
 
 /-- The labelled pair law at the level `n_x + k` of the start is measurable in the
 environment. -/

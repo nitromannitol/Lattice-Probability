@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GridCrossOrthogonalityPolarization at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GridCrossOrthogonalityPolarization at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.OwnedFieldPairingTransport
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.LabelBijectionProducer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.HarmonicGridIndependence
@@ -110,6 +110,7 @@ theorem rootedPairingDensity_sub_right (hF : Geometry F) (Θ H₁ H₂ : V → P
       simp only [rootedPairingDensity, hroot, Option.elim]
       exact pairingDensity_sub_right F hF Θ H₁ H₂ v
 
+omit [Countable V] in
 theorem pairingDensity_smul_left (t : ℝ) (Θ H : V → Plane) (v : V) :
     pairingDensity F (fun u => t • Θ u) H v = t * pairingDensity F Θ H v := by
   have hterm : ∀ w : V, F.graph.c v w * inner ℝ (t • Θ w - t • Θ v) (H w - H v)
@@ -122,6 +123,7 @@ theorem pairingDensity_smul_left (t : ℝ) (Θ H : V → Plane) (v : V) :
   rw [tsum_congr hterm, tsum_mul_left]
   ring
 
+omit [Countable V] in
 theorem rootedPairingDensity_smul_left (t : ℝ) (Θ H : V → Plane) (z : Plane) :
     rootedPairingDensity F (fun u => t • Θ u) H z = t * rootedPairingDensity F Θ H z := by
   cases hroot : rootAt F z with
@@ -130,6 +132,7 @@ theorem rootedPairingDensity_smul_left (t : ℝ) (Θ H : V → Plane) (z : Plane
       simp only [rootedPairingDensity, hroot, Option.elim]
       exact pairingDensity_smul_left F t Θ H v
 
+omit [Countable V] in
 theorem quadDensity_smul (t : ℝ) (Θ : V → Plane) (v : V) :
     quadDensity F (fun u => t • Θ u) v = t ^ 2 * quadDensity F Θ v := by
   have hterm : ∀ w : V, F.graph.c v w * ‖t • Θ w - t • Θ v‖ ^ 2
@@ -142,6 +145,7 @@ theorem quadDensity_smul (t : ℝ) (Θ : V → Plane) (v : V) :
   rw [tsum_congr hterm, tsum_mul_left]
   ring
 
+omit [Countable V] in
 theorem rootedQuadDensity_smul (t : ℝ) (Θ : V → Plane) (z : Plane) :
     rootedQuadDensity F (fun u => t • Θ u) z = t ^ 2 * rootedQuadDensity F Θ z := by
   cases hroot : rootAt F z with

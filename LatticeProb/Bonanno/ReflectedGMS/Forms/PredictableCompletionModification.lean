@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PredictableCompletionModification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.PredictableCompletionModification at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, redundant `<;>` combinators are replaced by `;`, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergySquareCompensation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.PolarizedJumpOccupation
@@ -171,7 +171,7 @@ theorem measurableSet_predictable_inter_null_prod
     show MeasurableSet[F.predictable] (Prod.fst ⁻¹' I ∩ (univ : Set ℝ≥0) ×ˢ N)
     have hrw : Prod.fst ⁻¹' I ∩ (univ : Set ℝ≥0) ×ˢ N = I ×ˢ N := by
       ext p
-      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and] <;> tauto
+      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and]
     rw [hrw]
     exact measurableSet_predictable_prod_of_null hnull hN hI
   have hsnd : MeasurableSpace.comap Prod.snd m₂ ≤ 𝒟 := by
@@ -180,7 +180,7 @@ theorem measurableSet_predictable_inter_null_prod
     have hDN : P (D ∩ N) = 0 := measure_mono_null inter_subset_right hN
     have hrw : Prod.snd ⁻¹' D ∩ (univ : Set ℝ≥0) ×ˢ N = (univ : Set ℝ≥0) ×ˢ (D ∩ N) := by
       ext p
-      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and] <;> tauto
+      simp only [mem_inter_iff, mem_preimage, mem_prod, mem_univ, true_and]
     rw [hrw]
     exact measurableSet_predictable_univ_prod_of_null hnull hDN
   exact (sup_le hfst hsnd) S hS
@@ -211,10 +211,10 @@ theorem isStronglyPredictable_of_ae_eq
     obtain ⟨r, ω⟩ := p
     by_cases hp : ¬ ∀ t : ℝ≥0, A t ω = B t ω
     · simp only [mem_preimage, mem_union, mem_inter_iff, Set.mem_sdiff, mem_prod, mem_univ,
-        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair] <;> tauto
+        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair]; tauto
     · have heq : A r ω = B r ω := not_not.mp hp r
       simp only [mem_preimage, mem_union, mem_inter_iff, Set.mem_sdiff, mem_prod, mem_univ,
-        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair, heq] <;> tauto
+        Set.mem_ofPred_eq, true_and, hp, uncurry_apply_pair, heq]; tauto
   rw [key]
   refine MeasurableSet.union ?_ ?_
   · exact measurableSet_predictable_inter_null_prod (m₂ := m₂) hnull hN (hB hs)

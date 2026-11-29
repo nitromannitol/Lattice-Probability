@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedRemainderIncrementEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StoppedRemainderIncrementEnergy at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyCoreAgreement
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyStationaryIsometry
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPairIncrement
@@ -63,6 +63,7 @@ noncomputable def remainderIncrement (G : ConductanceGraph V) (m : V → ℝ)
     (fullEnergyMartingaleLimit G m hm PF default W t ω -
       fullEnergyMartingaleLimit G m hm PF default W s ω)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem rawPathIncrement_sub (G : ConductanceGraph V) (m : V → ℝ)
     (PF : ProcessFamily V) (W₁ W₂ : hilbertDomain G m) (s t : ℝ≥0) (ω : PF.Ω) :
     rawPathIncrement G m PF (W₁ - W₂) s t ω =
@@ -171,6 +172,7 @@ theorem remainderIncrement_sq_integral_le (W : hilbertDomain G m) {s t : ℝ≥0
 /-! ## The core vectors: the remainder increment is the drift occupation over `[s, t]` -/
 
 omit h hG hm hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem countableResolventCoreFeature_eq_unweight_valueInclusion
     (q : CountableResolventCoreIndex V) :
     countableResolventCoreFeature G m q =
@@ -280,6 +282,7 @@ theorem remainderIncrement_core_sq_integral_le (q : CountableResolventCoreIndex 
 
 
 omit h hG hmsum in
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem energy_sub_core_tendsto_zero (U : hilbertDomain G m) :
     Tendsto (fun j : ℕ ↦ G.Energy (unweight m (valueInclusion G m
       (U - countableResolventCoreVector G m (fullEnergyCoreIndex G m hm U j))))) atTop (𝓝 0) := by

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryGridMaximal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryGridMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import LatticeProb.Bonanno.ReflectedGMS.Forms.MartingaleL2MaximalEnvelope
@@ -100,6 +100,7 @@ theorem stationaryGridMartingale_memLp_two
       simp only [Finset.sum_apply])).2 hs
   exact hpart.sub (hY2 0)
 
+omit [Nontrivial V] [DecidableEq V] in
 private theorem stationaryGridMartingale_succ_sub
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (U : hilbertDomain G m) (δ : ℝ≥0) (n : ℕ) :
@@ -112,7 +113,7 @@ private theorem stationaryGridMartingale_succ_sub
             stationaryGridPotential PF G m U δ n |
           stationaryGridFiltration PF δ n] := by
   simp only [stationaryGridMartingale, martingalePart_eq_sum,
-    Finset.sum_range_succ, Pi.add_apply, Pi.sub_apply, Finset.sum_apply]
+    Finset.sum_range_succ]
   abel
 
 private theorem stationaryGridPotential_increment_sq_integral_eq

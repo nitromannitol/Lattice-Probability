@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.SupTypeTimeIndex at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.SupTypeTimeIndex at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FlowSpaceBlockSystem
 
 /-!
@@ -529,7 +529,7 @@ theorem measurable_beta (hd : HoldingData G θΩ SΩ hold) (k : ℤ) :
 
 theorem measurable_kappa (hd : HoldingData G θΩ SΩ hold) (k : ℤ) :
     Measurable fun y : (Ω × Grid) × ℝ => kappa hold y.1.1 y.1.2 k y.2 :=
-  Measurable.ennreal_tsum fun j => (measurable_beta hold hd (k + j)).const_mul _
+  Measurable.tsum fun j => (measurable_beta hold hd (k + j)).const_mul _
 
 theorem measurableSet_goodK (hd : HoldingData G θΩ SΩ hold) (q : ℚ) (k : ℤ) :
     MeasurableSet {y : (Ω × Grid) × ℝ | GoodK hold q y.1.1 y.1.2 k y.2} :=
@@ -577,7 +577,7 @@ theorem exists_goodK (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω ∈ 
 
 /-- The ratio of a block whose side dominates `|s|` and the sublinearity threshold is at most
 `2ε`. -/
-theorem ratio_le_of_window (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω ∈ G) {ε : ℝ}
+theorem ratio_le_of_window (_hd : HoldingData G θΩ SΩ hold) {ω : Ω} (_hω : ω ∈ G) {ε : ℝ}
     (hε : 0 < ε) {T₀ : ℝ}
     (hT₀ : ∀ T : ℝ, T₀ ≤ T → windowSup hold ω T ≤ ENNReal.ofReal (ε * T)) {D : Grid} {k : ℤ}
     {s : ℝ} (hk : |s| ≤ side D k) (hk' : T₀ ≤ side D k) :
@@ -677,6 +677,7 @@ theorem alpha_pos (hd : HoldingData G θΩ SΩ hold) {ω : Ω} (hω : ω ∈ G) 
   unfold ratio
   exact ENNReal.div_pos hD.ne' ENNReal.ofReal_ne_top
 
+omit [MeasurableSpace Ω] in
 theorem alpha_le_pow_mul (ω : Ω) (D : Grid) (k : ℤ) (s : ℝ) (j : ℕ) :
     alpha hold ω D k s ≤ 2 ^ j * alpha hold ω D (k + j) s := by
   induction j with

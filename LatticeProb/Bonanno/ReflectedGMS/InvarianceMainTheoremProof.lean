@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.InvarianceMainTheoremProof at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.InvarianceMainTheoremProof at commit fdb5cad; only the module paths of local imports are changed, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CellRootedFrontier
 import LatticeProb.Bonanno.ReflectedGMS.Limit.InteriorRepresentative
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedRegenAllStarts
@@ -199,7 +199,7 @@ open HarmonicMainStatement StatementIngredients InvarianceMainStatement
 /-- **(i) The fibre shape of the closed-gate all-starts kernel** (definitional). -/
 theorem slotFibreShape_closedSlotKernel (z : CellField) (hz : IsCellRepresentative z) :
     SlotFibreShape z SimilarityClosedGate.similarityClosedGate
-      (FlowSlotKernel.closedSlotKernel z hz) := fun e he v =>
+      (FlowSlotKernel.closedSlotKernel z hz) := fun _ he v =>
   FlowSlotKernel.slotFibre_of_live (z := z) (G := SimilarityClosedGate.similarityClosedGate)
     ⟨he, v.property⟩
 

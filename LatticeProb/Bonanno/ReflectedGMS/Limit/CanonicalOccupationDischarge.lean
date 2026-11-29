@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.CanonicalOccupationDischarge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.CanonicalOccupationDischarge at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaTransitionReversibility
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.LogCutoffSpatialBoundedness
@@ -95,12 +95,14 @@ noncomputable def localizedStateRate (G : ConductanceGraph V) (m : V → ℝ) (u
     (S : Set V) : Option V → ℝ≥0∞ :=
   (some '' S).indicator (stateVertexCarreDuChamp G m u)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 theorem localizedStateRate_none (G : ConductanceGraph V) (m u : V → ℝ) (S : Set V) :
     localizedStateRate G m u S none = 0 := by
   unfold localizedStateRate
   apply Set.indicator_of_notMem
   simp
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem localizedStateRate_some_of_mem (G : ConductanceGraph V) (m u : V → ℝ)
     (S : Set V) {x : V} (hx : x ∈ S) :
     localizedStateRate G m u S (some x) =
@@ -109,6 +111,7 @@ theorem localizedStateRate_some_of_mem (G : ConductanceGraph V) (m u : V → ℝ
   rw [Set.indicator_of_mem (Set.mem_image_of_mem _ hx)]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem localizedStateRate_some_of_notMem (G : ConductanceGraph V) (m u : V → ℝ)
     (S : Set V) {x : V} (hx : x ∉ S) :
     localizedStateRate G m u S (some x) = 0 := by
@@ -123,6 +126,7 @@ noncomputable def localizedDyadicRate (PF : ProcessFamily V) (G : ConductanceGra
     (m : V → ℝ) (u : V → ℝ) (S : Set V) (ω : PF.Ω) (r : ℝ) : ℝ≥0∞ :=
   localizedStateRate G m u S (dyadicLimit PF.X (Real.toNNReal r) ω)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_uncurry_localizedDyadicRate (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (u : V → ℝ) (S : Set V) :
     Measurable (Function.uncurry (localizedDyadicRate PF G m u S)) := by
@@ -134,6 +138,7 @@ noncomputable def localizedJumpOccupation (PF : ProcessFamily V) (G : Conductanc
     (m : V → ℝ) (u : V → ℝ) (S : Set V) (t : ℝ≥0) (ω : PF.Ω) : ℝ≥0∞ :=
   ∫⁻ r : ℝ in Icc 0 (t : ℝ), localizedDyadicRate PF G m u S ω r
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_localizedJumpOccupation (PF : ProcessFamily V)
     (G : ConductanceGraph V) (m : V → ℝ) (u : V → ℝ) (S : Set V) (t : ℝ≥0) :
     Measurable (localizedJumpOccupation PF G m u S t) := by
@@ -150,6 +155,7 @@ theorem measurable_localizedJumpOccupation (PF : ProcessFamily V)
 
 /-! ## Part 2: the area cancels against the speed weight -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Row summability of the ordered energy row from finite degree alone. -/
 theorem summable_gradSq_row_of_finite_neighborSet (G : ConductanceGraph V)
     (u : V → ℝ) {x : V} (hx : (G.toSimpleGraph.neighborSet x).Finite) :
@@ -162,6 +168,7 @@ theorem summable_gradSq_row_of_finite_neighborSet (G : ConductanceGraph V)
   have h0 : G.c x y = 0 := le_antisymm (not_lt.mp h1) (G.c_nonneg x y)
   simp [ConductanceGraph.gradSq, h0]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **The speed cancels.**  `m x · Γ(u)(x)` is the ordered energy row at `x`,
 with no speed left; in `ℝ≥0∞` and with finite degree it is the `tsum` of the
 `ofReal` row terms. -/
@@ -263,6 +270,7 @@ theorem lintegral_localizedStateRate_le
 
 /-! ## Part 4: the rows over `S` are bounded by a patch energy -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- If every neighbour of a vertex of `S` lies in `P ⊇ S`, the energy rows over
 `S` are bounded by the ordered energy of `u` on `P`. -/
 theorem tsum_indicator_row_le_tsum_patch (G : ConductanceGraph V) (u : V → ℝ)
@@ -305,6 +313,7 @@ theorem tsum_indicator_row_le_tsum_patch (G : ConductanceGraph V) (u : V → ℝ
         (ENNReal.tsum_prod' (f := fun p : P × P ↦
           ENNReal.ofReal (G.gradSq u (p.1.1, p.2.1)))).symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- The ordered energy of `u` on the patch `P` is finite exactly when the
 restricted graph energy of `u ∘ val` is finite. -/
 theorem tsum_ofReal_gradSq_patch_ne_top (G : ConductanceGraph V) (u : V → ℝ)
@@ -406,6 +415,7 @@ theorem closedBall_subset_squareRect (R : ℝ) (hR : 0 < R) :
   have hj : |y i| ≤ R := le_trans (SpatialCutoff.abs_coord_le_norm y i) hyn
   exact ⟨(abs_le.1 hj).1, (abs_le.1 hj).2⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- A cell meeting `closedBall 0 R` is a patch vertex of the square `[-2R, 2R]²`. -/
 theorem mem_patchVertices_squareRect_of_hits (F : IndexedCells V) {R : ℝ} (hR : 0 < R)
     {x : V} (hx : Hits F (Metric.closedBall (0 : Plane) R) x) :
@@ -414,6 +424,7 @@ theorem mem_patchVertices_squareRect_of_hits (F : IndexedCells V) {R : ℝ} (hR 
   refine ⟨q, hqx, closedBall_subset_squareRect (2 * R) (by linarith) ?_⟩
   exact Metric.closedBall_subset_closedBall (by linarith) hqB
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Neighbour enclosure.**  If cells meeting `closedBall 0 R` have diameter at
 most `R / 100`, every graph neighbour of such a cell is a patch vertex of the
 square `[-2R, 2R]²` (adjacent cells meet, Geometry clause eight). -/

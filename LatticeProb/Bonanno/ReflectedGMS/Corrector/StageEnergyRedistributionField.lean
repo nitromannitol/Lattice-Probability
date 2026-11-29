@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StageEnergyRedistributionField at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StageEnergyRedistributionField at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingBlockOwnership
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.OwnedFieldLabelTransport
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.TransportAeGating
@@ -418,7 +418,7 @@ theorem measurable_blockDensityAt (Q : OwnedEdgeField actualReRooting m)
     Measurable (blockDensityAt Q k) := by
   have hnum : Measurable fun ω : Env × Grid =>
       ∑' p : ℕ × ℕ, {p : ℕ × ℕ | Q.owner ω p = some (originIndex k)}.indicator (Q.weight ω) p := by
-    refine Measurable.ennreal_tsum fun p => ?_
+    refine Measurable.tsum fun p => ?_
     have hEq : (fun ω : Env × Grid =>
           {p : ℕ × ℕ | Q.owner ω p = some (originIndex k)}.indicator (Q.weight ω) p)
         = {ω : Env × Grid | Q.owner ω p = some (originIndex k)}.indicator
@@ -497,7 +497,7 @@ theorem aemeasurable_ownerBlockDensity (Q : OwnedEdgeField actualReRooting m)
   have hmeas : Measurable fun ω : Env × Grid =>
       ∑' k : ℤ, {ω : Env × Grid | OriginSelected (decode ω.1) ω.2 m k}.indicator
         (blockDensityAt Q k) ω :=
-    Measurable.ennreal_tsum fun k => (measurable_blockDensityAt Q hweight howner k).indicator
+    Measurable.tsum fun k => (measurable_blockDensityAt Q hweight howner k).indicator
       (MeasurableSelectedAtIndex.measurableSet_originSelected_of_index m k)
   refine hmeas.aemeasurable.congr ?_
   filter_upwards [huniq] with ω hω

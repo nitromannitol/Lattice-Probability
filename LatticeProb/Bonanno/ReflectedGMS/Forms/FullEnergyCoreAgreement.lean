@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyCoreAgreement at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyCoreAgreement at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLinearity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreSquareAlgebra
 
@@ -26,6 +26,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem countableResolventCoreVector_sub_core
     (q r : CountableResolventCoreIndex V) :
     countableResolventCoreVector G m (q - r) =

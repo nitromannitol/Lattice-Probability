@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationFiltration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationFiltration at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationPath
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedAdaptedness
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BoundedStopping
@@ -278,16 +278,19 @@ noncomputable def fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : Process
     (t : ℝ≥0) (ω : PF.Ω) : ℝ≥0 :=
   if ClockGood F m PF ω then inverseAreaClock F m PF ω t else t
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem fastClockNN_of_good {ω : PF.Ω} (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     fastClockNN F m PF t ω = inverseAreaClock F m PF ω t := by
   unfold fastClockNN
   exact ite_eq_left hω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem fastClockNN_of_not_good {ω : PF.Ω} (hω : ¬ ClockGood F m PF ω) (t : ℝ≥0) :
     fastClockNN F m PF t ω = t := by
   unfold fastClockNN
   exact ite_eq_right hω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem fastClock_eq_coe_fastClockNN (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (t : ℝ≥0) (ω : PF.Ω) :
     fastClock F m PF t ω = ((fastClockNN F m PF t ω : ℝ≥0) : WithTop ℝ≥0) := by

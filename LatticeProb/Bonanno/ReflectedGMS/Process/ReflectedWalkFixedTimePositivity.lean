@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ReflectedWalkFixedTimePositivity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.ReflectedWalkFixedTimePositivity at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockRealTimeShift
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ExponentialTruncatedMean
 
@@ -65,6 +65,7 @@ theorem transition_mul_le (h : IsReflectedWalk G rate hmin PF) (x y z : V) (s r 
   exact ENNReal.le_tsum (f := fun w : V =>
     PF.transition x s w * PF.law w ((fun f : Trajectory V => f r) ⁻¹' {some z})) y
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **Staying** (property (iii)): from `x`, the walk is at `x` at every fixed time with positive
 probability (at least `P(exit time > t) = e^{-rate(x) t}`). -/
 theorem transition_self_ne_zero (h : IsReflectedWalk G rate hmin PF) (hw : ∀ x, 0 < rate x)

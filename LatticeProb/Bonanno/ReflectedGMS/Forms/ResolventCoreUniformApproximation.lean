@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreUniformApproximation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreUniformApproximation at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Forms.RightContinuousMartingaleMaximal
@@ -148,8 +148,7 @@ theorem countableResolventCore_centeredMartingale_successive_uniform_fixed
         _ ≤ C * (a n : ℝ≥0∞) :=
           mul_le_mul_of_nonneg_left hasq (by positivity)
         _ = C * (2 : ℝ≥0∞)⁻¹ ^ n := by
-          simp only [a, ENNReal.coe_pow, ENNReal.coe_div, ENNReal.coe_one,
-            ENNReal.coe_ofNat]
+          simp only [a, ENNReal.coe_pow]
           norm_num
     have hsumle : (∑' n, b n) ≤ ∑' n : ℕ, C * (2 : ℝ≥0∞)⁻¹ ^ n :=
       ENNReal.summable.tsum_le_tsum hble ENNReal.summable
@@ -213,8 +212,8 @@ theorem countableResolventCore_centeredMartingale_successive_uniform_fixed
       have hi : (∫ ω, (D n T ω) ^ 2 ∂PF.P z) ≤
           (4 * (T : ℝ) * (1 / 16 : ℝ) ^ n) / m z := by
         apply (le_div_iff₀ (hm z)).2
-        convert henergy.trans hupper using 1 <;> ring
-      convert hi using 1 <;> ring
+        convert henergy.trans hupper using 1; ring
+      convert hi using 1; ring
     refine (ENNReal.ofReal_le_ofReal hreal).trans_eq ?_
     rw [show (1 / 16 : ℝ) ^ n = ((1 / 2 : ℝ) ^ n) ^ 4 by
       calc
@@ -242,7 +241,7 @@ theorem countableResolventCore_centeredMartingale_successive_uniform_fixed
   rw [compactResolventCoreMartingale_sub] at hnt
   simp only [Pi.sub_apply, NNReal.coe_pow, NNReal.coe_div, NNReal.coe_one,
     NNReal.coe_ofNat] at hnt
-  convert hnt using 1 <;> ring
+  convert hnt using 1; ring
 
 /-- The preceding eventual uniform estimate holds simultaneously on all
 natural time horizons. -/

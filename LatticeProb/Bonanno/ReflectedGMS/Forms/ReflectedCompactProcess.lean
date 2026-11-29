@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedCompactProcess at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.ReflectedCompactProcess at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedCompactPaths
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCompactSpace
@@ -62,12 +62,14 @@ noncomputable def supportedRightExtension
     (f : ℝ≥0 → Ω → E) (t : ℝ≥0) (ω : Ω) : E :=
   limUnder atTop (fun n => f (supportedRightSequence S hS t n) ω)
 
+omit [T3Space E] in
 theorem stronglyMeasurable_supportedRightExtension
     (S : Set ℝ≥0) (hS : ∀ t, (𝓝[S ∩ Ioi t] t).NeBot)
     (f : ℝ≥0 → Ω → E) (hf : ∀ t, StronglyMeasurable (f t)) (t : ℝ≥0) :
     StronglyMeasurable (supportedRightExtension S hS f t) :=
   StronglyMeasurable.limUnder (fun n => hf (supportedRightSequence S hS t n))
 
+omit [MeasurableSpace Ω] in
 theorem tendsto_supportedRightExtension
     (S : Set ℝ≥0) (hS : ∀ t, (𝓝[S ∩ Ioi t] t).NeBot)
     (f : ℝ≥0 → Ω → E) (ω : Ω) (t : ℝ≥0)
@@ -112,6 +114,7 @@ noncomputable def reflectedCompactProcess (G : ConductanceGraph V) (m : V → �
   exact supportedRightExtension globalDyadicSupport
     globalDyadicSupport_nhdsWithin_Ioi_neBot (reflectedCompactSample G m hm PF default)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem stronglyMeasurable_reflectedCompactSample (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (PF : ProcessFamily V) (default : V) (t : ℝ≥0) :
     StronglyMeasurable (reflectedCompactSample G m hm PF default t) := by
@@ -123,6 +126,7 @@ theorem stronglyMeasurable_reflectedCompactSample (G : ConductanceGraph V) (m : 
     measurable_of_countable _
   exact (he.comp (PF.measurable_X t)).stronglyMeasurable
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem stronglyMeasurable_reflectedCompactProcess (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (PF : ProcessFamily V) (default : V) (t : ℝ≥0) :
     StronglyMeasurable (reflectedCompactProcess G m hm PF default t) := by
@@ -134,6 +138,7 @@ theorem stronglyMeasurable_reflectedCompactProcess (G : ConductanceGraph V) (m :
 
 namespace ResolventCompactSpace
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 @[simp] theorem toOption_eq_some_iff (G : ConductanceGraph V) (m : V → ℝ)
     (hm : ∀ v, 0 < m v) (p : Space G m hm) (x : V) :
     toOption G m hm p = some x ↔ p = vertex G m hm x := by

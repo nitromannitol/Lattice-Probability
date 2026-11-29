@@ -92,7 +92,7 @@ theorem measurable_clock_toReal (Gs : ℕ → Set V) (w : V → ℝ) (x : ℝ≥
     Measurable fun ω : Existence.Sample V =>
       (clock Gs ω.1 w ω.2 (fun _ => 1) x).toReal := by
   simp only [clock_eq_tsum_exactWeight]
-  exact (Measurable.ennreal_tsum fun a =>
+  exact (Measurable.tsum fun a =>
     (ENNReal.measurable_ofReal.comp ((measurable_pi_apply a).comp measurable_snd)).mul
       (measurable_exactWeight Gs w x a)).ennreal_toReal
 

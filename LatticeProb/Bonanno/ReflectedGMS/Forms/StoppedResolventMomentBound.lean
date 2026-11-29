@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedResolventMomentBound at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedResolventMomentBound at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CorePotentialUniformBound
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreApproximation
 
@@ -25,6 +25,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [DecidableEq V] in
 /-- A bounded state compensator remains integrable at an arbitrary stopping
 time because the actual stopped value at deterministic time `t` is bounded. -/
 theorem integrable_stopped_boundedStateOccupationVersion

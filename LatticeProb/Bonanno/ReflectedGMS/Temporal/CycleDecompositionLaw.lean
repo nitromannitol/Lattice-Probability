@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleDecompositionLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.CycleDecompositionLaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CycleDecompositionPathwise
 import Mathlib.Probability.Independence.InfinitePi
 
@@ -386,7 +386,7 @@ def sigInv (q : (Fin 2 × ℕ) × Fin 2) : (ℤ × Fin 2) ⊕ Unit :=
 
 theorem sigInv_sig : Function.LeftInverse sigInv sig := by
   rintro (⟨j, m⟩ | ⟨⟩)
-  · rcases j with k | (_ | k) <;> fin_cases m <;> first | rfl | simp [sig, blockBase, sigInv]
+  · rcases j with k | (_ | k) <;> fin_cases m <;> first | rfl
   · rfl
 
 theorem sig_injective : Function.Injective sig := sigInv_sig.injective

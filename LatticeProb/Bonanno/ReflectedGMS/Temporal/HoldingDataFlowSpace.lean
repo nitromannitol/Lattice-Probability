@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.HoldingDataFlowSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.HoldingDataFlowSpace at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.HoldingIntervalsSubmacroscopic
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SupTypeBlockSystem
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedTemporalTransport
@@ -269,7 +269,7 @@ def holdGate : Set FlowSpace :=
 theorem mem_holdGate_iff (ω : FlowSpace) :
     ω ∈ holdGate ↔ ω.1 ∈ similarityClosedGate ∧ WindowGood (Wsup ω)
       ∧ volume (nonvertexSet ω) = 0 := by
-  simp only [holdGate, Set.mem_inter_iff, Set.mem_ofPred_eq, mem_flowGate_iff, and_assoc]
+  simp only [holdGate, Set.mem_inter_iff, Set.mem_ofPred_eq, mem_flowGate_iff]
 
 /-- **Exact invariance of the gate under the re-rooting flow.** -/
 theorem reRootFlow_mem_holdGate_iff (r : ℝ) (ω : FlowSpace) :

@@ -175,7 +175,7 @@ theorem slotBallArea_eq (R : ℕ) (e : Env) (v : Vertex e.val) :
     _ = vertexBallArea R e v := tsum_congr fun w => by rw [slotCell_eq_cell]
 
 theorem measurable_slotBallArea (R n : ℕ) : Measurable fun e : Env => slotBallArea R e n :=
-  Measurable.ennreal_tsum fun x =>
+  Measurable.tsum fun x =>
     (measurable_reach R x n).mul (measurable_cellVolume.comp (measurable_slotCell_env x))
 
 theorem measurable_slotAreaRatio (R n : ℕ) : Measurable fun e : Env => slotAreaRatio R e n :=
@@ -301,7 +301,7 @@ theorem measurable_rootAt_elim {Ω : Type*} [MeasurableSpace Ω] {E : Ω → Env
         Set.indicator_of_mem hmemv, hv]
       rfl
   rw [hEq]
-  exact (Measurable.ennreal_tsum fun n =>
+  exact (Measurable.tsum fun n =>
     (hf n).indicator (measurableSet_rootSlotSet hE n)).indicator (measurableSet_maskAt hE).compl
 
 theorem geomSup_of_absent (R : ℕ) (e : Env) {n : ℕ} (hn : e.val.1 n = none) :

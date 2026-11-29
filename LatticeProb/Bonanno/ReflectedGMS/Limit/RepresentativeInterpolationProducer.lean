@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.RepresentativeInterpolationProducer at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.RepresentativeInterpolationProducer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ContinuousInterpolationMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.Forms.NonvertexContinuityEnvironment
 import LatticeProb.Bonanno.ReflectedGMS.Limit.RepresentativeInterpolationReduction
@@ -110,7 +110,7 @@ theorem restrictGraph_hasFiniteEnergy_coord_of_localPiMass {V : Type*} [Countabl
     ((hfirst.add hsecond).mul_left 2)
   intro p
   by_cases hc : F.graph.c p.1.1 p.2.1 = 0
-  · simp [ReflectedWalk.ConductanceGraph.gradSq, restrictGraph, hc, Metric.diam_nonneg]
+  · simp [ReflectedWalk.ConductanceGraph.gradSq, restrictGraph, hc]
   · have hadj : F.graph.toSimpleGraph.Adj p.1.1 p.2.1 :=
       lt_of_le_of_ne (F.graph.c_nonneg _ _) (Ne.symm hc)
     obtain ⟨q, hqv, hqw⟩ := hF.2.2.2.2.2.2.2 hadj

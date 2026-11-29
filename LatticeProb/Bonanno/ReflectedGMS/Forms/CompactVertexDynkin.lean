@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.CompactVertexDynkin at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.CompactVertexDynkin at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompactProcessFiltration
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.RightContinuousMartingaleTransfer
@@ -20,6 +20,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem ResolventCompactSpace.potentialCoordinate_norm_le_one
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (y : V) (p : ResolventCompactSpace.Space G m hm) :

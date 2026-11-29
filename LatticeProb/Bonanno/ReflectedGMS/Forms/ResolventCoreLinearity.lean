@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreLinearity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreLinearity at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreSquareAlgebra
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinEnergy
 
@@ -25,6 +25,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem countableResolventCoreFeature_sub
     (G : ConductanceGraph V) (m : V → ℝ)
     (q r : CountableResolventCoreIndex V) :
@@ -38,6 +39,7 @@ theorem countableResolventCoreFeature_sub
   intro y a b
   rw [Rat.cast_sub, sub_mul]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem compactResolventCoreMartingale_add
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V)
@@ -53,6 +55,7 @@ theorem compactResolventCoreMartingale_add
   · intro y _ a b
     rw [Rat.cast_add, add_smul]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem compactResolventCoreMartingale_sub
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V)

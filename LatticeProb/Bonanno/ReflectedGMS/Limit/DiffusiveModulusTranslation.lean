@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DiffusiveModulusTranslation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.DiffusiveModulusTranslation at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.TwoClockScalingLimitReduction
 
 /-!
@@ -59,6 +59,7 @@ endpoint allowed to be an arbitrary nonnegative real rather than a natural numbe
 def windowModulusFailure (b : ℝ≥0) (a δ : ℝ) : Set C(ℝ≥0, E) :=
   {f | ∃ s ≤ b, ∃ t ≤ b, dist s t < δ ∧ a < dist (f s) (f t)}
 
+omit [ProperSpace E] in
 /-- The window modulus failure set is open: evaluation at a fixed time is continuous on
 the compact-open path space, and the set is a union of the open sets on which one fixed
 pair of evaluations is far apart. -/
@@ -74,6 +75,7 @@ theorem isOpen_halfLineModulusFailure (m : ℕ) (c d : ℝ) :
   · exact isOpen_lt continuous_const
       ((continuous_eval_const s).dist (continuous_eval_const t))
 
+omit [ProperSpace E] in
 theorem measurableSet_halfLineModulusFailure (m : ℕ) (c d : ℝ) :
     MeasurableSet (halfLineModulusFailure (E := E) m c d) :=
   (isOpen_halfLineModulusFailure m c d).measurableSet

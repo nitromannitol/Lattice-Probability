@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy at commit fdb5cad; only the module paths of local imports are changed, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.GoodMarkedScaleAction
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedMassTransportProducer
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds
@@ -585,7 +585,7 @@ theorem similarityBlockDataOn_goodMarked [IsProbabilityMeasure ν] (hν : MassTr
   measurableGraph m _ := (measurableBlockGraph_goodMarked m).1
   measurableSide m _ := (measurableBlockGraph_goodMarked m).2
   scaleCovariant m hm := blockScaleCovariantOn_goodScale m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_eq ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_eq ν hν hgood hm hU hUinv
 
 /-- **No regression**: where every good environment has a covered origin — the earlier
 manuscript's covering clause `⋃ v, cell v = univ` — the datum is the ungated
@@ -597,7 +597,7 @@ theorem similarityBlockData_goodMarked [IsProbabilityMeasure ν] (hν : MassTran
   measurableGraph m _ := (measurableBlockGraph_goodMarked m).1
   measurableSide m _ := (measurableBlockGraph_goodMarked m).2
   scaleCovariant m hm := blockScaleCovariant_goodScale hcovered m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_eq ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_eq ν hν hgood hm hU hUinv
 
 /-- **`M(ρ_FE) < ∞` almost surely on the good marked space**: the third clause of
 `s:prop:maximal` for the (FE) functional, from `s:eq:MTP` and the (FE) moment. -/

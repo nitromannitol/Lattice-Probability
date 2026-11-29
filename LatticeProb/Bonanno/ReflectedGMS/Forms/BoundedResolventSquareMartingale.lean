@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.BoundedResolventSquareMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.BoundedResolventSquareMartingale at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedResolventSquareEvolution
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StateDynkinMartingale
@@ -55,6 +55,7 @@ noncomputable def boundedResolventSquareMartingale
       (oneResolventFunction G m (weightedValue m f hf))) ^ 2 -
       boundedResolventSquareCompensator PF G m f hf t ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem boundedResolventSquareDrift_eq
     (G : ConductanceGraph V) (m : V → ℝ) (f : V → ℝ)
     (hf : HasSpeedL2 m f) (x : V) :
@@ -64,6 +65,7 @@ theorem boundedResolventSquareDrift_eq
           (oneResolventFunction G m (weightedValue m f hf)) x := by
   simp [boundedResolventSquareGenerator, boundedResolventSquareDrift]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 private theorem boundedResolventSquareDrift_bound
     (G : ConductanceGraph V) (m : V → ℝ) (f : V → ℝ)
     (hf : HasSpeedL2 m f) {A N : ℝ}
@@ -168,9 +170,9 @@ private theorem squareCompensator_ae_eq_trajectoryIntegral
     (dyadicLimit PF.X (Real.toNNReal r) ω).elim 0 g
   rw [dyadicLimit_eq_of_rightRegular hreg]
   cases hx : PF.X (Real.toNNReal r) ω with
-  | none => simp [hx, stateVertexCarreDuChamp]
+  | none => simp [stateVertexCarreDuChamp]
   | some x =>
-      simp only [hx, Option.elim_some, stateVertexCarreDuChamp,
+      simp only [Option.elim_some, stateVertexCarreDuChamp,
         ENNReal.toReal_ofReal (vertexCarreDuChamp_nonneg G m hm u x)]
       exact (hg x).symm
 

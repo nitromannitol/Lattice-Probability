@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.TargetPathLawMoments at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.TargetPathLawMoments at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.FddClusterReduction
 import LatticeProb.Bonanno.ReflectedGMS.Limit.UnstoppedContinuousLindeberg
 import Mathlib.Probability.BrownianMotion.Basic
@@ -177,7 +177,7 @@ noncomputable def whiten (A : Matrix (Fin 2) (Fin 2) ℝ) (θ : EuclideanSpace �
 theorem inner_toLp_mulVec (B : Matrix (Fin 2) (Fin 2) ℝ) (θ x : EuclideanSpace ℝ (Fin 2)) :
     ⟪θ, (WithLp.toLp 2 (B *ᵥ fun j => x j) : EuclideanSpace ℝ (Fin 2))⟫_ℝ
       = ⟪(WithLp.toLp 2 (Bᵀ *ᵥ fun j => θ j) : EuclideanSpace ℝ (Fin 2)), x⟫_ℝ := by
-  simp [PiLp.inner_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+  simp [PiLp.inner_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; ring
 
 /-! ### The identification -/
 

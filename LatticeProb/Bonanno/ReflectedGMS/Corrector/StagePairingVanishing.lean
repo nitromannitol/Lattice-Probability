@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StagePairingVanishing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.StagePairingVanishing at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingBlockOwnership
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingProjection
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PairingTransportWeld
@@ -128,7 +128,7 @@ The gated stage difference field vanishes on the skeleton of the later stage.
 Compared with `StagePairingSkeletonData.stageDifferenceField_eq_zero_on_skeleton` this carries
 neither `∃ f, IsBlockInterpolation … m f` nor its analogue at `n`: where either is unavailable
 `phi` is the centroid embedding, and the identity holds for that reason instead. -/
-theorem stageDifferenceField_eq_zero_on_skeleton' {m n : ℕ} (hmn : m ≤ n) (hn : n ≠ 0)
+theorem stageDifferenceField_eq_zero_on_skeleton' {m n : ℕ} (hmn : m ≤ n) (_hn : n ≠ 0)
     (ω : MarkedEnvironment) {v : Vertex ω.1.val}
     (hv : v ∈ skeleton (decode ω.1) ω.2 (n : ℝ)) :
     stageDifferenceField m n ω v = 0 := by
@@ -167,7 +167,7 @@ noncomputable def stageOwnership (m : ℕ) {n : ℕ} (hmn : m ≤ n) (hn : n ≠
     PairingOwnership actualReRooting (n : ℝ) (stageField n) (stageDifferenceField m n) :=
   gatedPairingOwnership actualReRooting (n : ℝ) (stageField n) (stageDifferenceField m n)
     (fun ω hcov v => cover_or_vanish m hn ω hcov v)
-    (fun ω v hv => stageDifferenceField_eq_zero_on_skeleton' hmn hn ω hv)
+    (fun ω _ hv => stageDifferenceField_eq_zero_on_skeleton' hmn hn ω hv)
 
 /-! ### The two endpoint densities, written without the ownership datum -/
 

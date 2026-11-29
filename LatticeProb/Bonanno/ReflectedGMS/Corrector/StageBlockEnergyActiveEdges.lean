@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StageBlockEnergyActiveEdges at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StageBlockEnergyActiveEdges at commit fdb5cad; only the module paths of local imports are changed, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StageEnergyRedistributionField
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.NestedProjectionProducers
 
@@ -84,9 +84,7 @@ theorem activeEnergySum_add_inactiveEnergySum (f : patchVertices F (square D S) 
           (vectorGradSq (restrictGraph F.graph (patchVertices F (square D S))) f) q
       = vectorGradSq (restrictGraph F.graph (patchVertices F (square D S))) f q := by
     intro q
-    have := congrFun (Set.indicator_self_add_compl (activePairs F D m S)
-      (vectorGradSq (restrictGraph F.graph (patchVertices F (square D S))) f)) q
-    simpa using this
+    simp
   rw [tsum_congr h, vectorEnergy_eq_tsum_vectorGradSq]
   exact ((ENNReal.eq_div_iff (by simp : (2 : ℝ≥0∞) ≠ 0) (by simp : (2 : ℝ≥0∞) ≠ ∞)).1 rfl).symm
 

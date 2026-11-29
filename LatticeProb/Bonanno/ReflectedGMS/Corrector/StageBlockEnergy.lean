@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.StageBlockEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.StageBlockEnergy at commit fdb5cad; only the module paths of local imports are changed, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StageBlockEnergyActiveEdges
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.StagePairingVanishing
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedStageCoefficientScaling
@@ -115,7 +115,7 @@ noncomputable def varOwnership (m : ℕ) {k : ℕ} (hmk : m ≤ k) (hk : k ≠ 0
   gatedPairingOwnership actualReRooting (k : ℝ) (stageDifferenceField 0 m)
     (stageDifferenceField 0 m)
     (fun ω hcov v => var_cover_or_vanish m hk ω hcov v)
-    (fun ω v hv => var_eq_zero_on_skeleton m hmk hk ω hv)
+    (fun ω _ hv => var_eq_zero_on_skeleton m hmk hk ω hv)
 
 theorem varOwnership_owner (m : ℕ) {k : ℕ} (hmk : m ≤ k) (hk : k ≠ 0) (ω : MarkedEnvironment)
     (q : ℕ × ℕ) :

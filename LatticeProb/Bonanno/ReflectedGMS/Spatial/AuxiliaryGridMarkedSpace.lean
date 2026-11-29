@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Spatial.AuxiliaryGridMarkedSpace at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy
 
 /-!
@@ -561,7 +561,7 @@ theorem similarityBlockDataOn_aux [IsProbabilityMeasure ν] (hν : MassTransport
   measurableGraph m _ := (measurableBlockGraph_aux m).1
   measurableSide m _ := (measurableBlockGraph_aux m).2
   scaleCovariant m hm := blockScaleCovariantOn_aux m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_aux ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_aux ν hν hgood hm hU hUinv
 
 /-- **No regression**: where every good environment has a covered origin — the earlier
 manuscript's covering clause `⋃ v, cell v = univ` — the two-grid datum is the ungated
@@ -573,7 +573,7 @@ theorem similarityBlockData_aux [IsProbabilityMeasure ν] (hν : MassTransport �
   measurableGraph m _ := (measurableBlockGraph_aux m).1
   measurableSide m _ := (measurableBlockGraph_aux m).2
   scaleCovariant m hm := blockScaleCovariant_aux hcov m hm
-  transport m hm _ hU hUinv := lintegral_blockAverageLint_aux ν hν hgood hm hU hUinv
+  transport _ hm _ hU hUinv := lintegral_blockAverageLint_aux ν hν hgood hm hU hUinv
 
 /-! ### Anti-vacuity: the space is inhabited at the actual data -/
 

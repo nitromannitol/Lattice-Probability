@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationStopping at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationStopping at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationAdapted
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaTimeChangeJumpLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedFormAssociationExitTime
@@ -69,6 +69,7 @@ variable {F : IndexedCells V} {m : V → ℝ} {PF : ProcessFamily V} {ω : PF.Ω
 noncomputable def goodOrderIso (hω : ClockGood F m PF ω) : ℝ≥0 ≃o ℝ≥0 :=
   StrictMono.orderIsoOfSurjective (⇑hω.choose) hω.choose_spec.1 hω.choose.surjective
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem goodOrderIso_apply (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     ((goodOrderIso hω t : ℝ≥0) : ℝ≥0∞) = areaClock F m PF t ω := by
   have hcoe : (goodOrderIso hω) t = hω.choose t := by
@@ -103,16 +104,19 @@ noncomputable def fastClock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFa
   if ClockGood F m PF ω then ((inverseAreaClock F m PF ω t : ℝ≥0) : WithTop ℝ≥0)
   else ((t : ℝ≥0) : WithTop ℝ≥0)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem fastClock_of_good (hω : ClockGood F m PF ω) (t : ℝ≥0) :
     fastClock F m PF t ω = ((inverseAreaClock F m PF ω t : ℝ≥0) : WithTop ℝ≥0) := by
   unfold fastClock
   exact ite_eq_left hω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem fastClock_of_not_good (hω : ¬ ClockGood F m PF ω) (t : ℝ≥0) :
     fastClock F m PF t ω = ((t : ℝ≥0) : WithTop ℝ≥0) := by
   unfold fastClock
   exact ite_eq_right hω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **`hfin`**: the clock is finite at every time and every sample. -/
 theorem fastClock_ne_top (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFamily V)
     (t : ℝ≥0) (ω : PF.Ω) : fastClock F m PF t ω ≠ ⊤ := by
@@ -134,7 +138,7 @@ theorem monotone_fastClock (F : IndexedCells V) (m : V → ℝ) (PF : ProcessFam
 
 /-- A set differing from a measurable one by two null sets is measurable, for a σ-algebra
 containing the null events. -/
-theorem measurableSet_of_null_diff {Ω' : Type*} {m' : MeasurableSpace Ω'} {Q : Measure Ω'}
+theorem measurableSet_of_null_diff {Ω' : Type*} {_m' : MeasurableSpace Ω'} {Q : Measure Ω'}
     {𝔉 : MeasurableSpace Ω'} (hnull : ∀ S : Set Ω', Q S = 0 → MeasurableSet[𝔉] S)
     {A B : Set Ω'} (hB : MeasurableSet[𝔉] B)
     (h1 : Q (A \ B) = 0) (h2 : Q (B \ A) = 0) : MeasurableSet[𝔉] A := by

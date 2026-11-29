@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergySquareCompensation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergySquareCompensation at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullFormJumpRateConvergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpOccupationL1Continuity
@@ -50,8 +50,8 @@ theorem martingale_centered_square_compensation
     exact (pow_two _).symm
   have h0 := martingale_const_fun F P ((hM.stronglyMeasurable 0).pow 2) h0i
   have hc := (hN.sub ((martingale_initial_mul hM h2).smul 2)).add h0
-  convert hc using 1 <;> funext t ω <;>
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.pow_apply] <;> ring
+  convert hc using 1; funext t ω;
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.pow_apply]; ring
 
 open ReflectedWalk FullNetworkForm
 

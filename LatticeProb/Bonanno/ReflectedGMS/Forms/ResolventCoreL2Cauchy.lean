@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreL2Cauchy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreL2Cauchy at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreEnergy
 
@@ -91,7 +91,7 @@ theorem countableResolventCore_centeredMartingale_sq_difference_integral_le
           ((1 / 2 : ℝ) ^ (2 * n) + (1 / 2 : ℝ) ^ (2 * k)) ^ 2) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpair (by norm_num))
           (by positivity)
-  convert hi using 1 <;> ring
+  convert hi using 1; ring
 
 /-- The `L²` representatives of the centered compact martingales along the
 even subsequence of a geometric full-core approximation form a Cauchy sequence. -/

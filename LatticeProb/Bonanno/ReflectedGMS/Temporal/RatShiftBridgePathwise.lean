@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.RatShiftBridgePathwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.RatShiftBridgePathwise at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.RatShiftBridgeCadlag
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CellRootedRegenerativeInvariance
 
@@ -205,7 +205,7 @@ theorem exists_line (z : CellField) (e : Env) (p : TwoSidedReg)
 
 /-- **The position at a point of right constancy of the line path** is the representative. -/
 theorem pos_eq_of_right_const {z : CellField} {e : Env} {p : TwoSidedReg} {x : FlowCoding}
-    (hx1 : x.1.toFun = lineLabel p) (hx : ratRead x = ratCode z (e, p.1)) (hL : Lab p.1)
+    (_hx1 : x.1.toFun = lineLabel p) (hx : ratRead x = ratCode z (e, p.1)) (hL : Lab p.1)
     {s : ℝ} {c : ℕ∞} {ε : ℝ} (hε : 0 < ε) (hc : ∀ y, s < y → y < s + ε → lineLabel p y = c) :
     x.2.toFun s = repAt z e c := by
   have := comap_nhdsGT_neBot s

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ExactHoldingMeshProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.ExactHoldingMeshProducer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ClockCrossClosenessWeld
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.HoldingLengthDecay
 
@@ -69,7 +69,7 @@ theorem measurable_clock_expFamily (Gs : ℕ → Set V) (Y : ℕ → ℕ → V) 
       = fun E => ∑' a, ENNReal.ofReal (E a) * exactWeight Gs Y w u a :=
     funext fun E => clock_eq_tsum_exactWeight E u
   rw [hEq]
-  exact Measurable.ennreal_tsum fun a => (measurable_pi_apply a).ennreal_ofReal.mul_const _
+  exact Measurable.tsum fun a => (measurable_pi_apply a).ennreal_ofReal.mul_const _
 
 /-- **`𝔼 φ_E(u) = u` conditionally on the chain.** -/
 theorem lintegral_clock_expFamily (hcd : ChainData Gs Y w) (hd : ClockData Gs Y w (fun _ => 1))
@@ -112,10 +112,11 @@ section Mesh
 variable {V : Type u} [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
   [Nontrivial V]
 
+omit [Nontrivial V] in
 theorem measurable_clock_sample (Gs : ℕ → Set V) (w : V → ℝ) (x : ℝ≥0∞) :
     Measurable fun ω : Existence.Sample V => clock Gs ω.1 w ω.2 (fun _ => 1) x := by
   simp only [clock_eq_tsum_exactWeight]
-  exact Measurable.ennreal_tsum fun a =>
+  exact Measurable.tsum fun a =>
     (ENNReal.measurable_ofReal.comp ((measurable_pi_apply a).comp measurable_snd)).mul
       (measurable_exactWeight Gs w x a)
 

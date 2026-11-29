@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyPotentialPathLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyPotentialPathLimit at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, redundant `<;>` combinators are replaced by `;`, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CorePotentialUniformBound
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLinearity
@@ -16,6 +16,7 @@ open ReflectedWalk FullNetworkForm
 variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem compactResolventCorePotential_sub
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (q r : CountableResolventCoreIndex V) :
@@ -71,7 +72,7 @@ theorem fullEnergyPotential_successive_envelopes (T : ℝ≥0) :
     dsimp only [r] at hb
     rw [compactResolventCorePotential_sub] at hb
     simp only [Pi.sub_apply] at hb
-    convert hb using 1 <;> ring
+    convert hb using 1; ring
   · intro n
     rw [integral_div]
     have hpair : G.Energy (countableResolventCoreFeature G m (r n)) ≤
@@ -168,9 +169,9 @@ theorem compactResolventCorePotential_ae_isCadlag (q : CountableResolventCoreInd
         (reflectedCompactProcess G m hm PF default t ω)) := by
     have hy := (hc.1.continuous_comp
       (ResolventCompactSpace.potentialCoordinate G m hm y).continuous).const_smul (q y : ℝ)
-    convert hy using 1 <;> funext s <;> rfl
+    convert hy using 1; funext s; rfl
   induction q.support using Finset.induction_on with
-  | empty => simpa using (IsCadlag.const (c := (0 : ℝ)))
+  | empty => simp
   | @insert y s hy ih =>
       have hadd := (hpath y).add ih
       convert hadd using 1

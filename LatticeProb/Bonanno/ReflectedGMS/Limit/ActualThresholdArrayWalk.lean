@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.ActualThresholdArrayWalk at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.ActualThresholdArrayWalk at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ActualThresholdArrayRescale
 import LatticeProb.Bonanno.ReflectedGMS.Limit.ActualThresholdArrayDescent
 import LatticeProb.Bonanno.ReflectedGMS.Limit.BracketClausesScalarReduction
@@ -157,7 +157,7 @@ theorem ordinaryEdgeBracket_diag_monotone {Ω V : Type*} (cells : IndexedCells V
 theorem dirBracket_single {Ω : Type*} (B : Fin 2 → Fin 2 → ℝ≥0 → Ω → ℝ) (k : Fin 2) :
     dirBracket B (EuclideanSpace.single k 1) = B k k := by
   funext u ω
-  fin_cases k <;> simp [dirBracket, Fin.sum_univ_two, PiLp.single_apply]
+  fin_cases k <;> simp [dirBracket]
 
 /-! ## The start value -/
 

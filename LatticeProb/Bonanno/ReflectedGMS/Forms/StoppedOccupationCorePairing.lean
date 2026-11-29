@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedOccupationCorePairing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StoppedOccupationCorePairing at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ActualStoppedOccupationDensity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreApproximation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreInput
@@ -109,6 +109,7 @@ noncomputable def actualStoppedVertexOccupation (PF : ProcessFamily V)
     if ω ∈ B ∧ (r.toNNReal : WithTop ℝ≥0) < tau ω ∧
       PF.X r.toNNReal ω = some x then (1 : ℝ) else 0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem actualStoppedVertexOccupation_nonneg (PF : ProcessFamily V)
     (B : Set PF.Ω) (tau : PF.Ω → WithTop ℝ≥0) (s t : ℝ≥0) (x : V)
     (ω : PF.Ω) : 0 ≤ actualStoppedVertexOccupation PF B tau s t x ω := by
@@ -123,6 +124,7 @@ theorem actualStoppedVertexOccupation_nonneg (PF : ProcessFamily V)
     norm_num
   · rw [ite_eq_right hp]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Joint measurability is needed only for an indistinguishable dyadic version. -/
 theorem integrable_actualStoppedVertexOccupation
     {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CompleteCycleReversalProof at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.CompleteCycleReversalProof at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CompleteCycleReversalGrid
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.FirstCycleLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaTransitionReversibility
@@ -127,6 +127,7 @@ section Grid
 
 variable {r : RawCode} [Nontrivial (Vertex r)]
 
+omit [Nontrivial (Vertex r)] in
 /-- The word events of the label coding are vertex grid cylinders. -/
 theorem labelGridEvent_eq (PF : ProcessFamily (Vertex r)) (N n : ℕ) (u : ℕ → Vertex r)
     (w : Fin (n + 1) → Option ℕ) (hw : ∀ k : Fin (n + 1), w k = some (u k).val) :
@@ -146,6 +147,7 @@ theorem labelGridEvent_eq (PF : ProcessFamily (Vertex r)) (N n : ℕ) (u : ℕ �
     rw [hw]
     exact labelTraj_eq_some.2 ⟨u k, hω k k.isLt, rfl⟩
 
+omit [Nontrivial (Vertex r)] in
 /-- A word event with a letter that is not a vertex label is null. -/
 theorem measure_labelGridEvent_eq_zero (PF : ProcessFamily (Vertex r)) (z : Vertex r)
     (hdef : ∀ t, ∀ᵐ ω ∂PF.P z, ∃ x, PF.X t ω = some x) (N n : ℕ)

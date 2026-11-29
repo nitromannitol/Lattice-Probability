@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexDynkinEnergy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.VertexDynkinEnergy at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinSquareCompensation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompensatedPotentialL2
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupationMoments
@@ -60,12 +60,12 @@ open ReflectedWalk FullNetworkForm
 variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [Nontrivial V] [DecidableEq V] in
 theorem integral_reflectedSpeedLaw
-    (PF : ProcessFamily V) (m : V → ℝ) (hmsum : Summable m)
+    (PF : ProcessFamily V) (m : V → ℝ) (_hmsum : Summable m)
     {f : PF.Ω → ℝ} (hf : Integrable f (reflectedSpeedLaw PF m)) :
     (∫ ω, f ω ∂reflectedSpeedLaw PF m) =
       ∫ z, (∫ ω, f ω ∂PF.P z) ∂vertexSpeedMeasure m := by
-  let := vertexSpeedMeasure_isFinite m hmsum
   change Integrable f (reflectedStartKernel PF ∘ₘ vertexSpeedMeasure m) at hf
   rw [Measure.comp_eq_comp_const_apply] at hf
   change (∫ ω, f ω ∂(reflectedStartKernel PF ∘ₘ vertexSpeedMeasure m)) = _

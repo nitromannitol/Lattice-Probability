@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.ExactHoldingIntervalLength at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.ExactHoldingIntervalLength at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.ExactExponentialTimeChange
 import LatticeProb.Bonanno.ReflectedGMS.Process.PathwiseClockClauseLift
 
@@ -115,6 +115,7 @@ theorem chainLaw_ae_forall_ne {S : Type*} [MeasurableSpace S] [Countable S]
 variable {V : Type u} [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
   [Nontrivial V] {G : ConductanceGraph V}
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The transition probabilities (3.2)–(3.3) vanish on the diagonal: inside
 `VGₙ` because `c(x,x) = 0`, outside because the harmonic-measure jump lands in
 `VGₙ`. -/

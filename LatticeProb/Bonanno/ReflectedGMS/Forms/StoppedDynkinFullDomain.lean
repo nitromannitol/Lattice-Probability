@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedDynkinFullDomain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StoppedDynkinFullDomain at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationCorePairing
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationFormDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CorePotentialUniformBound
@@ -18,6 +18,7 @@ open ReflectedWalk FullNetworkForm
 variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Countable vertex occupations reconstruct the literal stopped drift, with
 zero contribution at a nonvertex state. -/
 theorem actualStoppedVertexOccupation_tsum_eq_integral
@@ -96,6 +97,7 @@ theorem actualStoppedVertexOccupation_tsum_eq_integral
   simp only [and_assoc]
   split_ifs <;> simp
 
+omit [DecidableEq V] in
 /-- Canonical bounded-state occupation stopped at `tau` is the literal dyadic
 time integral strictly before `tau`; a single endpoint has zero time measure. -/
 theorem stopped_boundedStateOccupationVersion_eq_integral
@@ -146,6 +148,7 @@ theorem stopped_boundedStateOccupationVersion_eq_integral
           rw [NNReal.coe_min]
           exact integral_Icc_eq_integral_Ico.symm
 
+omit [DecidableEq V] in
 /-- Increments of actual stopped occupation integrate exactly over the
 deterministic interval, with the strict pre-stopping indicator. -/
 theorem stopped_boundedStateOccupationVersion_sub_eq_integral

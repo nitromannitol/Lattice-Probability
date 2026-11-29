@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.GeometricMassQuadraticProducer at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.GeometricMassQuadraticProducer at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedCentroidSublinearityProducer
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureSpatialDiameterBounds
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.AlmostSureCutoffBounds
@@ -70,6 +70,7 @@ variable {V : Type*} [Countable V]
 
 /-! ### The `ℝ≥0∞` reciprocal conductance is the `ofReal` of the real one -/
 
+omit [Countable V] in
 /-- **The comparison the producer's docstring asked for, as an identity.**  Off the edge set
 both sides vanish, because `¬ Adj v w` means `c v w = 0` and `(0 : ℝ)⁻¹ = 0`; on the edge set
 `c v w > 0`, so `ENNReal.ofReal` commutes with the inverse. -/
@@ -107,6 +108,7 @@ theorem reciprocalConductanceMass_eq_ofReal_piStar (F : IndexedCells V) (hF : Ge
 
 /-! ### The cell diameter in `ℝ≥0∞` -/
 
+omit [Countable V] in
 /-- Cells are compact, so their extended diameter is the `ofReal` of their diameter. -/
 theorem cellDiameter_eq_ofReal (F : IndexedCells V) (v : V) :
     cellDiameter F v = ENNReal.ofReal (Metric.diam (F.cell v : Set Plane)) := by

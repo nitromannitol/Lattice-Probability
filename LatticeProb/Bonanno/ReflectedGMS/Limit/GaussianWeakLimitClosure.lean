@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GaussianWeakLimitClosure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.GaussianWeakLimitClosure at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.GaussianLimitInputAtTarget
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.Probability.Moments.Covariance
@@ -324,6 +324,7 @@ section Producer
 
 variable {α : Type*} {F : Filter α} [F.NeBot]
 
+omit [F.NeBot] in
 /-- Generalisation of the `Fin n`-indexed hypothesis to an arbitrary finite index type. -/
 theorem tendsto_fddCharFun_of_forall_fin (target : AnisotropicBrownianTarget)
     (𝓛 : α → ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2))
@@ -446,6 +447,6 @@ example (μ : ProbabilityMeasure (BouRabeeGwynne.BrownianPath 2))
     (target : AnisotropicBrownianTarget) (h : RescaledFddCharFunLimits μ target) :
     RescaledSequentialLimitIdentification μ target :=
   rescaledSequentialLimitIdentification_of_gaussianLimits μ target
-    fun ε ρ hε hρ => gaussianLimitInput_of_tendsto_fddCharFun target hρ (h ε hε)
+    fun ε _ hε hρ => gaussianLimitInput_of_tendsto_fddCharFun target hρ (h ε hε)
 
 end ReflectedGMS.GaussianWeakLimit

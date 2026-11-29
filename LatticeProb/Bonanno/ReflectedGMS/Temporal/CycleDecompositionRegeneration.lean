@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.CycleDecompositionRegeneration at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.CycleDecompositionRegeneration at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binders are renamed to `_` or `_name`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.CycleDecompositionLaw
 
 /-!
@@ -218,7 +218,7 @@ theorem measurable_cycLen : Measurable cycLen := by
     {o : Option ℕ | o ≠ none})
   exact hm (measurableSet_option _)
 
-theorem iSup_denseSeq_lt {r : ℝ≥0} (hr : 0 < r) :
+theorem iSup_denseSeq_lt {r : ℝ≥0} (_hr : 0 < r) :
     (⨆ k : ℕ, if TopologicalSpace.denseSeq ℝ≥0 k < r then
       ((TopologicalSpace.denseSeq ℝ≥0 k : ℝ≥0) : ℝ≥0∞) else 0) = (r : ℝ≥0∞) := by
   apply le_antisymm

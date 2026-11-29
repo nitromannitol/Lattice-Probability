@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.AreaClockFastSpeedOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.AreaClockFastSpeedOccupation at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section instances are omitted, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.AreaClockLevelZeroFiniteness
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockLocalFiniteness
 import Mathlib.Data.Finsupp.Encodable
@@ -114,6 +114,7 @@ theorem exists_rate_summable_speed (D : G.Exhaustion) (hG : G.toSimpleGraph.Conn
     FullNetworkForm.exists_summable_fast_speed G hG (D.rateFunction hG) (D.rateFunction_pos hG)
   exact ⟨w, hpos, hdom, hsum⟩
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 /-- `π / (π / w) = w`: the rate attached to the speed measure `m = π/w` is `w` again. -/
 theorem pi_div_pi_div_eq (hG : G.toSimpleGraph.Connected) (w : V → ℝ) :
     (fun v => G.pi v / (G.pi v / w v)) = w := by
@@ -133,6 +134,7 @@ theorem isReflectedWalk_pi_div_speed (D : G.Exhaustion) (hG : G.toSimpleGraph.Co
   rw [pi_div_pi_div_eq hG w]
   exact canonical_isReflectedWalk_of_rate_le D hG hmin w hw hdom
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] in
 /-- The speed measure `m = π/w` is strictly positive. -/
 theorem pi_div_pos (hG : G.toSimpleGraph.Connected) (w : V → ℝ) (hw : ∀ v, 0 < w v) (v : V) :
     0 < G.pi v / w v :=
@@ -310,6 +312,7 @@ section AreaOccupation
 variable {V : Type u} [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
   [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [DecidableEq V] in
 /-- **The pointwise time-change identity.**  The area holding time of `ξ` is the fast holding
 time of `ξ` times the area-clock density `cellArea/m` at `Y_ξ`, for the speed measure
 `m = π/w`: `(a/(π/w)) · (E_ξ/w) = E_ξ · a/π = E_ξ / areaRate`. -/
@@ -330,10 +333,9 @@ theorem holding_areaRate_eq (F : IndexedCells V) (hF : Geometry F)
   simp only [holding, AreaClockLocalFiniteness.areaClockDensity, areaRate,
     ← ENNReal.ofReal_mul hnn]
   congr 1
-  first
-  | (field_simp; ring)
-  | field_simp
+  field_simp
 
+omit [DecidableEq V] in
 /-- **The area clock at a level-`0` index is dominated by the fast walk's occupation clock.**
 Almost surely, for every `K`, with the horizon `T = τ^w_{[(0,K)]}` — finite by
 `ae_tau_lt_top_of_rateFunction_le`, with no open input. -/

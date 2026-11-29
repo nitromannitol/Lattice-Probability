@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.SpecificEnergyWeakMaximal at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.SpecificEnergyWeakMaximal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.SimilarityBlockAveraging
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SmallBlockResidualProducer
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridIndependenceDifferenceBridge
@@ -130,10 +130,12 @@ noncomputable def densityBallAverage (ρ : Ω → Plane → ℝ≥0∞) (r : ℝ
 noncomputable def densityMaximal (ρ : Ω → Plane → ℝ≥0∞) (ω : Ω) : ℝ≥0∞ :=
   ⨆ r : ℝ, ⨆ _ : 0 < r, densityBallAverage ρ r ω
 
+omit [MeasurableSpace Ω] in
 theorem densityBallAverage_le_densityMaximal (ρ : Ω → Plane → ℝ≥0∞) {r : ℝ} (hr : 0 < r)
     (ω : Ω) : densityBallAverage ρ r ω ≤ densityMaximal ρ ω :=
   le_iSup₂ (f := fun (r : ℝ) (_ : 0 < r) => densityBallAverage ρ r ω) r hr
 
+omit [MeasurableSpace Ω] in
 /-- The maximal function is monotone in the density. -/
 theorem densityMaximal_mono {ρ σ : Ω → Plane → ℝ≥0∞} (h : ∀ (ω : Ω) (z : Plane), ρ ω z ≤ σ ω z)
     (ω : Ω) : densityMaximal ρ ω ≤ densityMaximal σ ω := by
@@ -146,6 +148,7 @@ theorem densityMaximal_mono {ρ σ : Ω → Plane → ℝ≥0∞} (h : ∀ (ω :
       ∫⁻ z in Metric.closedBall (0 : Plane) r, σ ω z ∂volume
   exact mul_le_mul' le_rfl (lintegral_mono fun z => h ω z)
 
+omit [MeasurableSpace Ω] in
 /-- **A bound on the maximal function is a bound on every ball integral, and conversely.**
 This is the translation between the two shapes in which the consumers state `s:eq:maximal`. -/
 theorem lt_densityMaximal_iff (ρ : Ω → Plane → ℝ≥0∞) {t : ℝ} (ht : 0 < t) (ω : Ω) :

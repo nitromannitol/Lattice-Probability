@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.BlockInterpolantSelectionSolvability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.BlockInterpolantSelectionSolvability at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, redundant `<;>` combinators are replaced by `;`, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.PatchLabelMeasurability
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MeasurableInfinitePatchMinimizer
 import LatticeProb.Bonanno.ReflectedGMS.Forms.BoundedLevelEnergySolvability
@@ -85,10 +85,7 @@ open AnchoredFiniteExhaustion FiniteDirichletEnergyLimit
 
 /-- Coordinate evaluation on the plane is measurable. -/
 theorem measurable_planeCoord (i : Fin 2) : Measurable fun y : Plane => y i := by
-  first
-    | exact (PiLp.continuous_apply _ _ i).measurable
-    | fun_prop
-    | measurability
+  exact (PiLp.continuous_apply _ _ i).measurable
 
 /-! ### Masking a conductance graph outside a vertex set -/
 
@@ -445,7 +442,7 @@ theorem measurable_restrictedEnergy_finset (s : SquareIndex) (t : Finset ℕ)
           (patchGraph s ω).c q.1.1 q.2.1 * (f ω q.2.1 - f ω q.1.1) ^ 2) / 2 := by
     funext ω
     simp only [restrictedEnergy, ReflectedWalk.ConductanceGraph.Energy, tsum_fintype,
-      ReflectedWalk.ConductanceGraph.gradSq] <;> rfl
+      ReflectedWalk.ConductanceGraph.gradSq]; rfl
   rw [hEq]
   refine Measurable.div_const ?_ 2
   refine Finset.measurable_sum Finset.univ fun q _ => ?_

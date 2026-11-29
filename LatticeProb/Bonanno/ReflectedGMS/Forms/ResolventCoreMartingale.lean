@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ResolventCoreMartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ResolventCoreMartingale at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CountableResolventCore
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CompactVertexDynkin
 
@@ -44,6 +44,7 @@ noncomputable def rawResolventCorePotential
     (q : CountableResolventCoreIndex V) : Option V → ℝ :=
   fun p ↦ p.elim 0 (countableResolventCoreFeature G m q)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem resolventCoreDrift_eq_sum
     (G : ConductanceGraph V) (m : V → ℝ)
     (q : CountableResolventCoreIndex V) (p : Option V) :
@@ -67,6 +68,7 @@ theorem resolventCoreDrift_eq_sum
       congr 1
       simp [ConductanceGraph.indic]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem integrable_dyadic_state_on_Icc
     (PF : ProcessFamily V) (f : Option V → ℝ) (t : ℝ≥0)
     {C : ℝ} (hf : ∀ p, ‖f p‖ ≤ C) (omega : PF.Ω) :
@@ -147,9 +149,9 @@ theorem rawResolventCoreMartingale_eq_potential_sub_occupation
   rw [Finset.sum_sub_distrib]
   congr 1
   cases hx : PF.X t omega with
-  | none => simp [rawResolventCorePotential, hx]
+  | none => simp [rawResolventCorePotential]
   | some x =>
-      simp only [rawResolventCorePotential, hx, Option.elim_some]
+      simp only [rawResolventCorePotential, Option.elim_some]
       exact (countableResolventCoreFeature_eq_sum G m q x).symm
 
 /-- The compact realization of a finite countable-core Dynkin combination. -/

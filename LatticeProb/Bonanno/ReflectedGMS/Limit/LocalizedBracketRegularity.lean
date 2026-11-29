@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalizedBracketRegularity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.LocalizedBracketRegularity at commit fdb5cad; only the module paths of local imports are changed, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketOccupation
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssembly
 
@@ -247,19 +247,19 @@ theorem polarizedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top
      adaptedJumpOccupation_ae_zero_continuous_boundedVariation_of_ae_lt_top
       h (u + w) z hfinUW] with ω hU hW hUW
   refine ⟨polarizedJumpOccupation_zero PF G m u w ω, ?_, ?_⟩
-  · convert ((hUW.2.1.sub hU.2.1).sub hW.2.1).const_smul (1 / 2 : ℝ) using 1 <;>
-      funext t <;>
+  · convert ((hUW.2.1.sub hU.2.1).sub hW.2.1).const_smul (1 / 2 : ℝ) using 1;
+      funext t;
       simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
-        polarizedJumpOccupation, polarizedCompensator] <;> ring
+        polarizedJumpOccupation, polarizedCompensator]; ring
   · intro T
     have hBV := boundedVariationOn_const_smul (1 / 2 : ℝ)
       (boundedVariationOn_add
         (boundedVariationOn_add (hUW.2.2 T)
           (boundedVariationOn_const_smul (-1) (hU.2.2 T)))
         (boundedVariationOn_const_smul (-1) (hW.2.2 T)))
-    convert hBV using 1 <;> funext t <;>
+    convert hBV using 1; funext t;
       simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul,
-        polarizedJumpOccupation, polarizedCompensator] <;> ring
+        polarizedJumpOccupation, polarizedCompensator]; ring
 
 /-! ## Part 2: interval integrability of the bracket density -/
 

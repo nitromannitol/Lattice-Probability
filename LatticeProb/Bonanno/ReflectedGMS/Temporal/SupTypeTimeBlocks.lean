@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.SupTypeTimeBlocks at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.SupTypeTimeBlocks at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.SupTypeTimeIndex
 
 /-!
@@ -68,21 +68,25 @@ noncomputable def supBlock (G : Set Ω) (q : ℚ) (p : Ω × Grid) (s : ℝ) : S
 
 variable {G : Set Ω} {θΩ SΩ : ℝ → Ω → Ω}
 
+omit [MeasurableSpace Ω] in
 theorem supBlock_of_not_mem {q : ℚ} {p : Ω × Grid} (hp : p.1 ∉ G) (s : ℝ) :
     supBlock hold G q p s = timeBlockAt p.2 ⌊q⌋ s := by
   rw [supBlock, ite_eq_right hp]
 
+omit [MeasurableSpace Ω] in
 theorem supBlock_of_good {q : ℚ} {p : Ω × Grid} (hp : p.1 ∈ G) {s : ℝ}
     (hex : ∃ k : ℤ, GoodK hold q p.1 p.2 k s) :
     supBlock hold G q p s = timeBlockAt p.2 (selLevelK hold q p.1 p.2 s) s := by
   rw [supBlock, ite_eq_left hp, ite_eq_left hex]
 
+omit [MeasurableSpace Ω] in
 theorem supBlock_of_bad {q : ℚ} {p : Ω × Grid} (hp : p.1 ∈ G) {s : ℝ}
     (hex : ¬ ∃ k : ℤ, GoodK hold q p.1 p.2 k s) : supBlock hold G q p s = {s} := by
   rw [supBlock, ite_eq_left hp, ite_eq_right hex]
 
 /-! ### Lemmas not needing the holding data -/
 
+omit [MeasurableSpace Ω] in
 theorem self_mem_supBlock (q : ℚ) (p : Ω × Grid) (s : ℝ) : s ∈ supBlock hold G q p s := by
   by_cases hp : p.1 ∈ G
   · by_cases hex : ∃ k : ℤ, GoodK hold q p.1 p.2 k s
@@ -93,6 +97,7 @@ theorem self_mem_supBlock (q : ℚ) (p : Ω × Grid) (s : ℝ) : s ∈ supBlock 
   · rw [supBlock_of_not_mem hold hp]
     exact mem_timeBlockAt_self p.2 _ s
 
+omit [MeasurableSpace Ω] in
 theorem volume_supBlock_lt_top (q : ℚ) (p : Ω × Grid) (s : ℝ) :
     volume (supBlock hold G q p s) < ⊤ := by
   by_cases hp : p.1 ∈ G

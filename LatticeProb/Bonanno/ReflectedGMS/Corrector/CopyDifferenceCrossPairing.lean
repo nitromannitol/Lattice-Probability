@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.CopyDifferenceCrossPairing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.CopyDifferenceCrossPairing at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridCrossOrthogonalityOwnership
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.GridCrossOrthogonalityPolarization
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRectangleOrthogonalityProducer
@@ -238,6 +238,7 @@ theorem measurePreserving_passiveMarked :
   rw [hEq]
   exact (MeasurePreserving.id ν).prod measurePreserving_snd
 
+omit [SFinite ν] in
 /-- An almost-sure property of the environment lifts to the coupled law. -/
 theorem ae_coupled_of_ae_env {P : Env → Prop} (h : ∀ᵐ e ∂ν, P e) :
     ∀ᵐ p : CoupledSpace ∂(ν.prod (gridMeasure.prod gridMeasure)), P p.1 :=

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryGridMartingale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryGridMartingale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedMarkovConditional
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinEnergy
@@ -62,6 +62,7 @@ noncomputable def stationaryGridMartingale
       (stationaryGridFiltration PF δ) (reflectedSpeedLaw PF m) n -
     stationaryGridPotential PF G m U δ 0
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 private theorem measurable_X_naturalFiltration
     (PF : ProcessFamily V) (t : ℝ≥0) :
     Measurable[PF.naturalFiltration t] (PF.X t) := by
@@ -71,6 +72,7 @@ private theorem measurable_X_naturalFiltration
   refine ⟨{p | p ⟨t, by simp⟩ ∈ A}, ?_, rfl⟩
   exact hA.preimage (measurable_pi_apply _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem stronglyAdapted_stationaryGridPotential
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (U : hilbertDomain G m) (δ : ℝ≥0) :

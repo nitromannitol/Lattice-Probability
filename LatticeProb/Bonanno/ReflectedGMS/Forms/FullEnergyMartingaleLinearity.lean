@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullEnergyMartingaleLinearity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullEnergyMartingaleLinearity at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreLinearity
 
@@ -19,6 +19,7 @@ variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
   {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem countableResolventCoreVector_add
     (q r : CountableResolventCoreIndex V) :
     countableResolventCoreVector G m (q + r) =
@@ -27,6 +28,7 @@ private theorem countableResolventCoreVector_add
   rw [countableResolventCoreInput_add]
   exact map_add (oneResolventLift G m) _ _
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private theorem countableResolventCoreVector_sub
     (q r : CountableResolventCoreIndex V) :
     countableResolventCoreVector G m (q - r) =

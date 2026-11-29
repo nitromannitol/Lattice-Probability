@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.CopyDifferenceOrthogonalityLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.CopyDifferenceOrthogonalityLimit at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.CopyDifferenceCrossPairing
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.CopyDifferenceOriginEnergy
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.HarmonicCoordinateThreeInputs
@@ -296,6 +296,7 @@ theorem rootedSpecificEnergyDensity_blockError (ms : ℕ → ℕ) (m : ℕ) (p :
     rootedSpecificEnergyDensity (decode p.1) (blockError ms m p) 0
       = markedSpecificGradientError ms m (blockMarked p) := rfl
 
+omit [IsProbabilityMeasure ν] in
 theorem aemeasurable_rootedSpecificEnergyDensity_passiveError (hν : MassTransport ν)
     (hFE : FiniteEnergyMoment ν) (ms : ℕ → ℕ)
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n)
@@ -316,6 +317,7 @@ theorem aemeasurable_rootedSpecificEnergyDensity_passiveError (hν : MassTranspo
   unfold passiveError
   rw [passiveError_eq_label ms m hG]
 
+omit [IsProbabilityMeasure ν] in
 theorem aemeasurable_rootedSpecificEnergyDensity_blockError (hν : MassTransport ν)
     (hFE : FiniteEnergyMoment ν) (ms : ℕ → ℕ)
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n)
@@ -475,6 +477,7 @@ theorem integrable_pairing_swappedVariation (hν : MassTransport ν) (hFE : Fini
   rw [hEq] at h
   exact h.aestronglyMeasurable
 
+omit [IsProbabilityMeasure ν] in
 theorem aestronglyMeasurable_pairing_passiveError (hν : MassTransport ν)
     (hFE : FiniteEnergyMoment ν) (ms : ℕ → ℕ)
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n)
@@ -496,6 +499,7 @@ theorem aestronglyMeasurable_pairing_passiveError (hν : MassTransport ν)
   rw [passiveError_eq_label ms m hG]
   rfl
 
+omit [IsProbabilityMeasure ν] in
 theorem aestronglyMeasurable_pairing_blockError (hν : MassTransport ν)
     (hFE : FiniteEnergyMoment ν) (ms : ℕ → ℕ)
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n)
@@ -555,6 +559,7 @@ theorem integrable_pairing_blockError (hν : MassTransport ν) (hFE : FiniteEner
   rw [lintegral_rootedSpecificEnergyDensity_blockError ν hν hFE ms hmeas m]
   exact lintegral_markedSpecificGradientError_ne_top ν hν hFE ms hms hmeas hproj hconv m
 
+omit [IsProbabilityMeasure ν] in
 theorem aestronglyMeasurable_pairing_copyDifference (ms : ℕ → ℕ)
     (hmeas : ∀ m n : ℕ, Measurable fun ω : MarkedEnvironment => gatedApproximant m ω n) :
     AEStronglyMeasurable (fun p : CoupledSpace =>
@@ -585,6 +590,7 @@ theorem integrable_pairing_copyDifference (hν : MassTransport ν) (hFE : Finite
 
 /-! ### The expected pairings along the stages -/
 
+omit [IsProbabilityMeasure ν] in
 /-- The almost-sure decomposition, with the error and difference fields named. -/
 theorem ae_pairing_decomposition (hν : MassTransport ν) (hFE : FiniteEnergyMoment ν)
     (ms : ℕ → ℕ) (m : ℕ) :

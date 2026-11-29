@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.FullFormJumpRateConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.FullFormJumpRateConvergence at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpRateEnergyContinuity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FullEnergyMartingaleLimit
 
@@ -25,6 +25,7 @@ open ReflectedWalk FullNetworkForm
 variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem decode_sub (G : ConductanceGraph V) (m : V → ℝ)
     (U W : hilbertDomain G m) :
     unweight m (valueInclusion G m (U - W)) =
@@ -34,6 +35,7 @@ private theorem decode_sub (G : ConductanceGraph V) (m : V → ℝ)
   simp only [map_sub, unweight, lp.coeFn_sub, Pi.sub_apply]
   ring
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem decode_add (G : ConductanceGraph V) (m : V → ℝ)
     (U W : hilbertDomain G m) :
     unweight m (valueInclusion G m (U + W)) =
@@ -43,6 +45,7 @@ private theorem decode_add (G : ConductanceGraph V) (m : V → ℝ)
   simp only [map_add, unweight, lp.coeFn_add, Pi.add_apply]
   ring
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem sqrt_energy_decode_eq_gradient_norm
     (G : ConductanceGraph V) (m : V → ℝ) (U : hilbertDomain G m) :
     Real.sqrt (G.Energy (unweight m (valueInclusion G m U))) =
@@ -100,7 +103,7 @@ theorem fullForm_jumpRate_integral_norm_tendsto
   apply squeeze_zero'
   · exact Eventually.of_forall fun _ ↦ integral_nonneg fun _ ↦ norm_nonneg _
   · exact Eventually.of_forall hbound
-  · convert (tendsto_const_nhds.mul hgradD).mul hgradS using 1 <;> simp
+  · convert (tendsto_const_nhds.mul hgradD).mul hgradS using 1; simp
 
 /-- The canonical even-index resolvent-core features used in the full-energy
 martingale approximation have jump rates converging in

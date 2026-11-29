@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.InteriorRepresentative at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.InteriorRepresentative at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CellRootedEncodingRepair
 import LatticeProb.Bonanno.ReflectedGMS.Environment.UncoveredFacts
 import LatticeProb.Bonanno.ReflectedGMS.InvarianceAssembly
@@ -355,6 +355,7 @@ theorem notMem_boundaryMask_of_clear (hF : Geometry F) {v : V} {x : Plane} (h : 
     rw [Metric.infDist_zero_of_mem hxw] at h1
     linarith
 
+omit [Countable V] in
 /-- Points near a clear point with margin `δ` are clear. -/
 theorem clear_of_dist_lt {v : V} {p x : Plane} {δ : ℝ} (hδ : 0 < δ)
     (hp : ∀ w : V, w ≠ v → δ ≤ Metric.infDist p (F.cell w : Set Plane)) (hx : dist x p < δ / 2) :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.DirectionalBracketLLNGates at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.DirectionalBracketLLNGates at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.DirectionalBracketLLNWeld
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CanonicalOccupationDischarge
 import LatticeProb.Bonanno.ReflectedGMS.Limit.LocalizedBracketRegularity
@@ -191,6 +191,7 @@ section Uniqueness
 variable {V : Type*} [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V]
   [Nontrivial V] {G : ConductanceGraph V}
 
+omit [MeasurableSpace V] [Countable V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **The energy minimizer in `IsReflectedWalk` is immaterial** on a connected graph: every
 `EnergyMinimizer` bundle is Proposition 1.3's `energyMin` on non-empty sets. -/
 theorem isReflectedWalk_congr_energyMinimizer (hG : G.toSimpleGraph.Connected) {w : V → ℝ}

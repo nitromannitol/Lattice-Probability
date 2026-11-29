@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PolarizedJumpOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.PolarizedJumpOccupation at commit fdb5cad; only the module paths of local imports are changed, unused section instances are omitted, and redundant `<;>` combinators are replaced by `;`. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.PredictableJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SquareCovariationPolarization
 
@@ -58,10 +58,10 @@ theorem stronglyPredictable_rightCont_polarizedJumpOccupation
   have hv := stronglyPredictable_rightCont_adaptedJumpOccupation PF G m v
   have huv := stronglyPredictable_rightCont_adaptedJumpOccupation PF G m (u + v)
   unfold IsStronglyPredictable at hu hv huv ⊢
-  convert ((huv.sub hu).sub hv).const_smul (1 / 2 : ℝ) using 1 <;>
-    funext p <;> rcases p with ⟨t, ω⟩ <;>
+  convert ((huv.sub hu).sub hv).const_smul (1 / 2 : ℝ) using 1;
+    funext p; rcases p with ⟨t, ω⟩;
     simp only [Function.uncurry_apply_pair, Pi.smul_apply, Pi.sub_apply,
-      smul_eq_mul, polarizedJumpOccupation, polarizedCompensator] <;> ring
+      smul_eq_mul, polarizedJumpOccupation, polarizedCompensator]; ring
 
 @[simp] theorem polarizedJumpOccupation_zero
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
@@ -69,6 +69,7 @@ theorem stronglyPredictable_rightCont_polarizedJumpOccupation
     polarizedJumpOccupation PF G m u v 0 ω = 0 := by
   simp [polarizedJumpOccupation, polarizedCompensator]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Integer horizons suffice for pathwise finiteness of the occupation.**
 
 `stationaryJumpOccupation PF G m u t ω` is monotone in `t` (it is a set
@@ -94,6 +95,7 @@ theorem stationaryJumpOccupation_lt_top_all_of_nat
   exact (lintegral_mono_set (Icc_subset_Icc_right (by exact_mod_cast htn))).trans_lt
     (hfinite n)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 private theorem integrableOn_stateVertexCarreDuChamp_toReal
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (t : ℝ≥0) (ω : PF.Ω)

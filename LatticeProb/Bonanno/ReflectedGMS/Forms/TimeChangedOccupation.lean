@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TimeChangedOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TimeChangedOccupation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AreaFastClockIdentificationPath
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
@@ -170,6 +170,7 @@ section Reweighting
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **`Γ_m(u) = (a/m) · Γ_a(u)`** on the compact state space: the conductance row is the same,
 only the speed changes. -/
 theorem stateVertexCarreDuChamp_eq_areaClockDensity_mul (F : IndexedCells V) (hF : Geometry F)
@@ -189,6 +190,7 @@ theorem stateVertexCarreDuChamp_eq_areaClockDensity_mul (F : IndexedCells V) (hF
     refine tsum_congr fun y => ?_
     field_simp
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **The rate at a vertex reads `u` only at the vertex and its neighbours.** -/
 theorem stateVertexCarreDuChamp_some_congr (G : ConductanceGraph V) (m : V → ℝ)
     {u u' : V → ℝ} {v : V} (hv : u' v = u v) (hnbr : ∀ y, G.Adj v y → u' y = u y) :
@@ -203,6 +205,7 @@ theorem stateVertexCarreDuChamp_some_congr (G : ConductanceGraph V) (m : V → �
     have hc : G.c v y = 0 := le_antisymm (not_lt.1 hy') (G.c_nonneg v y)
     simp [hc]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **Step (c), pathwise.**  If `u'` and `u` have the same rate at every vertex of `A`, and the
 path visits only `A` before `σ`, then the two occupation integrals agree up to every `t ≤ σ`
 (the value at the single time `t = σ` is Lebesgue-null). -/
@@ -234,6 +237,7 @@ section Pathwise
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **Step (b), pathwise.**  On a sample whose area clock is good and along which the area path
 is the fast path read at the inverse clock, if both occupations are their raw path integrals, then
 the fast occupation read at the inverse clock is the area occupation, at every time. -/
