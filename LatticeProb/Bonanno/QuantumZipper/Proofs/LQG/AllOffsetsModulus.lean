@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AllOffsetsModulus at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.LQG.AllOffsetsModulus at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (GaussTK). -/
@@ -477,6 +477,7 @@ theorem chainT_band_moment [IsProbabilityMeasure P] (hX : IsFreeGFFModConstH X P
 def Ht (γ : ℝ) (X : Ω → FieldSample) (R ε t a : ℝ) (ω : Ω) : ℝ :=
   (a / 2) ^ (γ ^ 2 / 4) * exp (γ / 2 * (zV X R (a * ε) t ω - zV X R (2 * ε) t ω))
 
+omit [MeasurableSpace Ω] in
 theorem bdryDens_eq_mul_Ht (γ R : ℝ) {ε a : ℝ} (hε : 0 < ε) (ha : 0 < a) (t : ℝ) (ω : Ω) :
     bdryDens γ (zField X R ω) (a * ε) t =
       bdryDens γ (zField X R ω) (2 * ε) t * Ht γ X R ε t a ω := by

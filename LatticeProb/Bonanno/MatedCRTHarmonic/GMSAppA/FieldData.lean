@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.FieldData at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.FieldData at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.DiskMarkov
@@ -96,6 +96,7 @@ def Ed (M : DiskMarkov P h) (ω : Ω) : DistOn (ballO 0 1) :=
 /-- `Z = h̊|_𝔻` -/
 def Zd (M : DiskMarkov P h) (ω : Ω) : DistOn (ballO 0 1) := restrictTo (ballO 0 1) (M.hz ω)
 
+omit [MeasurableSpace Ω] in
 lemma measurable_cAvg_ext (h : Ω → DistC) : Measurable[extSigma h] (cAvg h) :=
   measurable_circleAvg_one h
 

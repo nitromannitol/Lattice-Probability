@@ -81,6 +81,7 @@ private lemma clockChoice_frozen (z : Euc d) (selector : Euc d → Option J)
   simp only [brownianClockChoice, hstate.2 t ω ht, frozenBrownianPath_apply,
     min_eq_left htime]
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 private lemma clockUpdate_respectsFreezing (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d) (selector : Euc d → Option J)
     {state : BrownianPath d → Bool × ℝ≥0∞} (hstate : ClockRespectsFreezing state) :
@@ -154,6 +155,7 @@ theorem standardBrownianLaw_ae_finiteSkeletonClock (hd : 1 ≤ d)
     exact standardBrownianLaw_ae_finiteSelectedNextExit hd hμ U hU hUb z
       (isStoppingTime_brownianSkeletonClock U hU z j₀ hselector n) ih _
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeletonClock_time_le_succ (U : J → Set (Euc d)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d) :
     (brownianSkeletonClock U z j₀ selector n ω).2 ≤

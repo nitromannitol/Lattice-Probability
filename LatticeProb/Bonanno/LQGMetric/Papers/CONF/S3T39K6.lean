@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Papers.CONF.S3T39K6 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Papers.CONF.S3T39K6 at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39K5b
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3T39J5a
 import LatticeProb.Bonanno.LQGMetric.Papers.CONF.S3D110A
@@ -161,6 +161,7 @@ section Transfer
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- `σ(B, h|_B)` modulo constants does not see the normalization -/
+omit [MeasurableSpace Ω] in
 theorem t39k6_localSigma0_normIn (h : Ω → DistC) (ψ : TestC) (B : Ω → Set ℂ) :
     localSigma0 (normIn h ψ) B = localSigma0 h B := by
   unfold localSigma0 hullSigma0

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.AreaExistenceTRL at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.LQG.AreaExistenceTRL at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.TwoRadius
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
@@ -123,6 +123,7 @@ lemma measurable_gC_t (hf : Measurable f) (h : TRLHypC P S δ K W L v w U Δ) (t
 
 variable [IsProbabilityMeasure P]
 
+omit [IsProbabilityMeasure P] in
 lemma integral_gC_sq_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHypC P S δ K W L v w U Δ)
     {t : ℂ} (ht : t ∈ S) (hM : |f t| ≤ M) :
     ∫ ω, gC γ α f L w U Δ t ω ^ 2 ∂P
@@ -130,6 +131,7 @@ lemma integral_gC_sq_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHypC P S δ K W L 
           exp ((-(γ ^ 2 / 2) + θ * α + (γ - θ) ^ 2) * L t))) :=
   integral_trlG_sq_le (f := fun _ => f t) hθ (h.point ht) (Set.mem_singleton 0) hM
 
+omit [IsProbabilityMeasure P] in
 lemma integral_abs_bC_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHypC P S δ K W L v w U Δ)
     {t : ℂ} (ht : t ∈ S) (hM : |f t| ≤ M) :
     ∫ ω, |bC γ α f L w U Δ t ω| ∂P
@@ -137,10 +139,12 @@ lemma integral_abs_bC_le {θ M : ℝ} (hθ : 0 ≤ θ) (h : TRLHypC P S δ K W L
           exp ((-(γ ^ 2 / 4) - θ * α + (γ / 2 + θ) ^ 2) * L t))) :=
   integral_abs_trlB_le (f := fun _ => f t) hθ (h.point ht) (Set.mem_singleton 0) hM
 
+omit [IsProbabilityMeasure P] in
 lemma memLp_gC (hγ : 0 ≤ γ) (h : TRLHypC P S δ K W L v w U Δ) {t : ℂ} (ht : t ∈ S) :
     MemLp (gC γ α f L w U Δ t) 2 P :=
   memLp_trlG (f := fun _ => f t) hγ measurable_const (h.point ht) (Set.mem_singleton 0)
 
+omit [IsProbabilityMeasure P] in
 lemma integrable_bC (h : TRLHypC P S δ K W L v w U Δ) {t : ℂ} (ht : t ∈ S) :
     Integrable (bC γ α f L w U Δ t) P :=
   integrable_trlB (f := fun _ => f t) measurable_const (h.point ht) (Set.mem_singleton 0)

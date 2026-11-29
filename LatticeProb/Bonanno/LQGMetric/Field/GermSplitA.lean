@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.GermSplitA at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.GermSplitA at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer2D
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovHarm
 import LatticeProb.Bonanno.LQGMetric.Field.GFFLaw
@@ -59,6 +59,7 @@ omit [IsProbabilityMeasure P] in
 lemma isNormalized_gsRec (hh : IsWholePlaneGFF h P) : IsNormalizedWPGFF (gsRec h) P :=
   DFGPS.isNormalizedAt_recenter hh one_pos 0
 
+omit [IsProbabilityMeasure P] in
 lemma toLp_gsRec (hh : IsWholePlaneGFF h P) :
     (fun χ : TestC0 => (memLp_pair (isNormalized_gsRec hh).1 χ).toLp
       (pairProc (gsRec h) χ)) = fun χ => (memLp_pair hh χ).toLp (pairProc h χ) :=

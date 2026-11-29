@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.HarmLocB at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.HarmLocB at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.HarmLocA
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovGermVer2D
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovHarm
@@ -60,6 +60,7 @@ lemma isNormalized_recF (hh : IsWholePlaneGFF h P) : IsNormalizedWPGFF (recF h) 
   DFGPS.isNormalizedAt_recenter hh one_pos 0
 
 /-- the germ spans of `h` and of `h − h_1(0)` agree -/
+omit [IsProbabilityMeasure P] in
 lemma germSpan_recF (hh : IsWholePlaneGFF h P) (O : Set ℂ) :
     germSpan (isNormalized_recF hh).1 O = germSpan hh O := by
   have e : (fun χ : TestC0 => (memLp_pair (isNormalized_recF hh).1 χ).toLp

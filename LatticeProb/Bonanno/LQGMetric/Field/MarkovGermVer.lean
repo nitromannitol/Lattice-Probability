@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Field.MarkovGermVer at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Field.MarkovGermVer at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Field.MarkovNorm
 import LatticeProb.Bonanno.LQGMetric.Papers.GM.S2.SpatialIndepCirc
 
@@ -50,10 +50,12 @@ def germSpan (hh : IsWholePlaneGFF h P) (O : Set ℂ) : Submodule ℝ (Lp ℝ 2 
   (Submodule.span ℝ ((fun χ : TestC0 => (memLp_pair hh χ).toLp (pairProc h χ)) ''
     {χ : TestC0 | tsupport (χ.1 : ℂ → ℝ) ⊆ O})).topologicalClosure
 
+omit [IsProbabilityMeasure P] in
 lemma toLp_mem_germSpan (hh : IsWholePlaneGFF h P) {O : Set ℂ} (χ : TestC0)
     (hχ : tsupport (χ.1 : ℂ → ℝ) ⊆ O) : (memLp_pair hh χ).toLp (pairProc h χ) ∈ germSpan hh O :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨χ, hχ, rfl⟩)
 
+omit [IsProbabilityMeasure P] in
 lemma germSpan_le_gaussSpace (hh : IsWholePlaneGFF h P) (O : Set ℂ) :
     germSpan hh O ≤ gaussSpace (pairProc h) (memLp_pair hh) := by
   refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 ?_)
@@ -61,6 +63,7 @@ lemma germSpan_le_gaussSpace (hh : IsWholePlaneGFF h P) (O : Set ℂ) :
   rintro _ ⟨χ, -, rfl⟩
   exact toLp_mem_gaussSpace (memLp_pair hh) χ
 
+omit [IsProbabilityMeasure P] in
 lemma germSpan_mono (hh : IsWholePlaneGFF h P) {O O' : Set ℂ} (hO : O ⊆ O') :
     germSpan hh O ≤ germSpan hh O' :=
   Submodule.topologicalClosure_mono (Submodule.span_mono (image_mono fun _ hχ => hχ.trans hO))
@@ -76,6 +79,7 @@ lemma fieldSigma_le (hh : IsWholePlaneGFF h P) (O : Opens ℂ) :
   exact h2.comp hh.measurable
 
 /-- `S(O) ⊆ L²(σ(h|_O))` -/
+omit [IsProbabilityMeasure P] in
 theorem germSpan_le_lpMeas (hh : IsWholePlaneGFF h P) (O : Opens ℂ) :
     germSpan hh O ≤ lpMeas ℝ ℝ (fieldSigma h O) 2 P := by
   refine Submodule.topologicalClosure_minimal _ (Submodule.span_le.2 ?_)

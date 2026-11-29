@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Gaussian.ConcentrationSmooth at commit 31e7483; only the module paths of local imports are changed. -/
+   source module LQGMetric.Gaussian.ConcentrationSmooth at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Gaussian.ConcentrationCov
 
 set_option autoImplicit false
@@ -31,6 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 variable {f : E → ℝ} {f' : E → E} {C L : ℝ}
 
 /-- `exp (t f)` is again bounded `C¹` with bounded gradient. -/
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma SmoothBdd.exp_mul (hf : SmoothBdd f f' C L) {t : ℝ} (ht : 0 ≤ t) :
     SmoothBdd (fun x => exp (t * f x)) (fun x => (t * exp (t * f x)) • f' x)
       (exp (t * C)) (t * exp (t * C) * L) where
@@ -50,6 +51,7 @@ lemma SmoothBdd.exp_mul (hf : SmoothBdd f f' C L) {t : ℝ} (ht : 0 ≤ t) :
     · exact hf.bdd' x
 
 /-- `-f` is again bounded `C¹` with bounded gradient. -/
+omit [MeasurableSpace E] [BorelSpace E] in
 lemma SmoothBdd.neg (hf : SmoothBdd f f' C L) : SmoothBdd (fun x => -f x) (fun x => -f' x) C L where
   hasGrad x := by
     rw [hasGradientAt_iff_hasFDerivAt, map_neg]

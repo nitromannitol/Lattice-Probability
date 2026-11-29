@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.MartingaleBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.RS.MartingaleBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.MartingaleBoundGen
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm11.NonSwallowing
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm12.OnePointExpansion
@@ -78,6 +78,7 @@ theorem rsTest_revMap {W : ℝ → ℝ} (hW : Continuous W) (κ r : ℝ) {T : �
 def rsProc (κ : ℝ) (B : ℝ≥0 → Ω → ℝ) (z : ℂ) (t : ℝ≥0) (ω : Ω) : ℂ × ℝ :=
   (revMap (drive κ B ω) t z, (∫ s in (0 : ℝ)..t, 2 / (revMap (drive κ B ω) s z) ^ 2).re)
 
+omit mΩ in
 theorem rsProc_integralEq (hBc : ∀ ω, Continuous (B · ω)) (κ : ℝ) {z : ℂ} (hz : 0 < z.im)
     (ω : Ω) (t : ℝ≥0) :
     rsProc κ B z t ω = (z, 0) + (∫ r in (0 : ℝ)..t, rsDrift z.im (rsProc κ B z r.toNNReal ω))

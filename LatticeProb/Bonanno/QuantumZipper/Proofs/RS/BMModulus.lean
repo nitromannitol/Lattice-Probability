@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.BMModulus at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.RS.BMModulus at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.ItoLite.Oscillation
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeRestriction
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
@@ -38,6 +38,7 @@ namespace RS
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- An increment inside the window is bounded by the oscillation (continuous path). -/
+omit [MeasurableSpace Ω] in
 theorem abs_sub_le_bmOsc {X : ℝ≥0 → Ω → ℝ} {ω : Ω} (hc : Continuous (X · ω)) {t δ r : ℝ≥0}
     (hr : r ∈ Icc t (t + δ)) : |X r ω - X t ω| ≤ bmOsc X t δ ω := by
   rw [bmOsc_eq_iSup_subtype hc]
