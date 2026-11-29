@@ -116,6 +116,7 @@ theorem exists_iInf_version_real {𝒢 : ℕ → MeasurableSpace Ω} (h𝒢 : An
     have : (fun m => G m ω) = fun _ => f ω := funext fun m => (hω m).symm
     rw [this, limsup_const]
 
+omit [IsProbabilityMeasure P] in
 /-- a variable lying in `S(B_ε(K))` for every `ε > 0` is `σ(h|_K)`-measurable up to a null set -/
 theorem exists_germ_version_of_mem (hh : IsWholePlaneGFF h P) (K : Set ℂ) {f : Ω → ℝ}
     (hloc : ∀ ε > 0, ∃ v ∈ germSpan hh (nbhdO ε K), f =ᵐ[P] (v : Ω → ℝ)) :

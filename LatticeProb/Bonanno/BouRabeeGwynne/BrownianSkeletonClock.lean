@@ -116,6 +116,7 @@ private lemma skeletonClock_respectsFreezing (U : J → Set (Euc d))
     rw [continuousExitTime_frozen (hU j₀), ite_eq_left ht]
   | succ n ih => exact clockUpdate_respectsFreezing U hU z (selector (n + 1)) ih
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeletonClock_frozen (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (n : ℕ) (t : ℝ≥0) (ω : BrownianPath d) :
@@ -124,6 +125,7 @@ theorem brownianSkeletonClock_frozen (U : J → Set (Euc d))
       then (brownianSkeletonClock U z j₀ selector n ω).2 else ∞ :=
   (skeletonClock_respectsFreezing U hU z j₀ selector n).1 t ω
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeletonClock_frozen_of_le (U : J → Set (Euc d))
     (hU : ∀ j, IsOpen (U j)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (n : ℕ) (t : ℝ≥0) (ω : BrownianPath d)

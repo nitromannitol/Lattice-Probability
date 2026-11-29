@@ -21,6 +21,7 @@ lemma brownianSkeletonClock_time_monotone (U : J → Set (Euc d)) (z : Euc d) (j
     Monotone (fun n ↦ (brownianSkeletonClock U z j₀ selector n ω).2) :=
   monotone_nat_of_le_succ (fun n ↦ brownianSkeletonClock_time_le_succ U z j₀ selector n ω)
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 lemma brownianSkeletonClock_finite_of_le (U : J → Set (Euc d)) (z : Euc d) (j₀ : J)
     (selector : ℕ → Euc d → Option J) (ω : BrownianPath d) {m n : ℕ} (hmn : m ≤ n)
     (hfinite : (brownianSkeletonClock U z j₀ selector n ω).2 ≠ ∞) :

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.TupleIndep at commit fdb5cad; only the module paths of local imports are changed.
+   source module MatedCRTHarmonic.GMSAppA.TupleIndep at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMSAppA.FieldData
 
@@ -143,6 +143,7 @@ lemma measurable_Ed_comap {M : DiskMarkov P h} :
     Measurable[MeasurableSpace.comap h inferInstance] M.Ed :=
   M.measurable_Ed_ext.mono (extSigma_le_comap h) le_rfl
 
+omit [MeasurableSpace Ω] in
 lemma measurable_cAvg_comap : Measurable[MeasurableSpace.comap h inferInstance] (cAvg h) :=
   (measurable_cAvg_ext h).mono (extSigma_le_comap h) le_rfl
 

@@ -65,11 +65,13 @@ lemma toLp_gsRec (hh : IsWholePlaneGFF h P) :
       (pairProc (gsRec h) χ)) = fun χ => (memLp_pair hh χ).toLp (pairProc h χ) :=
   funext fun χ => MemLp.toLp_congr _ _ (Eventually.of_forall fun ω => gsRec_pair h ω χ)
 
+omit [IsProbabilityMeasure P] in
 lemma germSpan_gsRec (hh : IsWholePlaneGFF h P) (O : Set ℂ) :
     germSpan (isNormalized_gsRec hh).1 O = germSpan hh O := by
   unfold germSpan
   rw [toLp_gsRec hh]
 
+omit [IsProbabilityMeasure P] in
 lemma gaussSpace_gsRec (hh : IsWholePlaneGFF h P) :
     gaussSpace (pairProc (gsRec h)) (memLp_pair (isNormalized_gsRec hh).1) =
       gaussSpace (pairProc h) (memLp_pair hh) := by
