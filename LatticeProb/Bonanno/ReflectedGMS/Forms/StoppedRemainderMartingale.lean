@@ -169,6 +169,7 @@ theorem remainderPath_zero (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v,
     fullEnergyPotentialApprox, sub_self]
   exact (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0 : ℝ)) atTop (𝓝 0)).limUnder_eq
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem stoppedRemainder_zero (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) (U : hilbertDomain G m) (A : Set V) (ω : PF.Ω) :
     stoppedRemainder G m hm PF default U A 0 ω = 0 := by

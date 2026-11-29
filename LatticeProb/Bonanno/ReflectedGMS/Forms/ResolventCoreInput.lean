@@ -49,6 +49,7 @@ theorem countableResolventCoreIndex_hasSpeedL2
     HasSpeedL2 m (fun x ↦ (q x : ℝ)) :=
   hasSpeedL2_of_abs_le hm hmsum (countableResolventCoreIndex_abs_le q)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The original finite sum of weighted vertex indicators is exactly the
 weighted value of the corresponding bounded rational coordinate function. -/
 theorem countableResolventCoreInput_eq_weightedValue

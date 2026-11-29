@@ -110,6 +110,7 @@ theorem norm_compactResolventCorePotential_le
       exact mul_le_of_le_one_right (abs_nonneg _)
         (ResolventCompactSpace.potentialCoordinate_norm_le_one G m hm y _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The compact core potential is measurable at each deterministic time. -/
 theorem stronglyMeasurable_compactResolventCorePotential
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)

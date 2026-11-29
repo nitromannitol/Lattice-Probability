@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.RootedSpecificEnergySpaceMeasurability at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.MarkedRootedSpecificEnergyMeasurability
 
 /-!
@@ -113,6 +113,7 @@ theorem measurableSet_maskAtPoint {E : Ω → Env} (hE : Measurable E)
   rw [hpre]
   exact (hE.prodMk hZ) measurableSet_maskSet
 
+omit [MeasurableSpace Ω] in
 /-- **Off the boundary mask the slot sum is the rooted specific energy at the sampled
 point.** -/
 theorem slotSpecificSumAt_eq_of_notMem_boundaryMask (E : Ω → Env) (Ψ : Ω → ℕ → Plane)

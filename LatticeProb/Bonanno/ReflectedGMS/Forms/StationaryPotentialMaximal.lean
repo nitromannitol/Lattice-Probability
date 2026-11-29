@@ -319,6 +319,7 @@ theorem gridPathCompensated_reverse (PF : ProcessFamily V)
 
 /-! ### The pointwise maximal decomposition -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- Pathwise forward/backward decomposition of the actual grid potential: the
 maximal potential increment is bounded by the forward compensated maximum, the
 reversed compensated maximum and the maximal drift. -/

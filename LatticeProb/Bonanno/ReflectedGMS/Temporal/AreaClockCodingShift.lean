@@ -362,6 +362,7 @@ theorem isPiSystem_ptCyls : IsPiSystem (ptCyls (S := S)) := by
         rw [this, ← hξ₁ q hq₁, hξ₂ q hq]
       · rwa [ite_eq_right hq₁] at this
 
+omit [TopologicalSpace S] [BorelSpace S] [TopologicalSpace.PseudoMetrizableSpace S] in
 theorem generateFrom_ptCyls [Countable S] :
     MeasurableSpace.generateFrom (ptCyls (S := S)) = MeasurableSpace.pi := by
   refine le_antisymm (MeasurableSpace.generateFrom_le ?_) ?_

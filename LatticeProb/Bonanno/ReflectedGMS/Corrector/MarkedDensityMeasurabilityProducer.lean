@@ -251,6 +251,7 @@ theorem labelNeighborhoodError_of_absent (E : Ω → Env) (Θ Ψ : Ω → ℕ �
   simp only [hz]
   exact ciSup_const
 
+omit [MeasurableSpace Ω] in
 /-- **The label form is the supremum over the graph ball.**  The two fields `f` and `g` are
 the normalized approximant and the limit, read on the decoded vertex type. -/
 theorem labelNeighborhoodError_eq (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (radius : ℕ) (ω : Ω)

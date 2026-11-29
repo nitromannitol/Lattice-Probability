@@ -168,6 +168,7 @@ theorem dist_apply_le_of_notMem_halfLineModulusFailure
   rw [hfull] at hchain
   exact hchain
 
+omit [ProperSpace E] in
 /-- **The window size failure is contained in the window modulus failure together with
 an initial-point failure.** -/
 theorem halfLineSizeFailure_subset_of_modulus (e₀ : E) {m : ℕ} {c d : ℝ} {N : ℕ}

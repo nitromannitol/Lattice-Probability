@@ -53,6 +53,7 @@ private theorem stronglyMeasurable_reflectedCompactSample_of_le
     measurable_of_countable _
   exact (he.comp (measurable_X_naturalFiltration_of_le PF hst)).stronglyMeasurable
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem stronglyMeasurable_reflectedCompactProcess_before
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
     (PF : ProcessFamily V) (default : V) {t u : ℝ≥0} (htu : t < u) :

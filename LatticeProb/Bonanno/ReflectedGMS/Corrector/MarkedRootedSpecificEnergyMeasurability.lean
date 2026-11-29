@@ -164,6 +164,7 @@ theorem measurable_slotSpecificSum {E : Ω → Env} (hE : Measurable E)
   Measurable.tsum fun n =>
     (measurable_slotSpecificEnergyDensity hE hΨ n).indicator (measurableSet_rootSlotSet hE n)
 
+omit [MeasurableSpace Ω] in
 /-- **Off the boundary mask the slot sum is the rooted specific energy.** -/
 theorem slotSpecificSum_eq_of_notMem_boundaryMask (E : Ω → Env) (Ψ : Ω → ℕ → Plane) (ω : Ω)
     (hz : (0 : Plane) ∉ boundaryMask (decode (E ω))) :

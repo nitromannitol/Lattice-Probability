@@ -155,6 +155,7 @@ theorem polarized_vertexCarreDuChamp_eq_tsum_of_finite_neighborSet
     Summable.tsum_sub (hP.sub hA) hB, Summable.tsum_sub hP hA]
   rfl
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- **The canonical polarized rate is the manuscript's `bracketDensity`, from
 finite degree.**
 

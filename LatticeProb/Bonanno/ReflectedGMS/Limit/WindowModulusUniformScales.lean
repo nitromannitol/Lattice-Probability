@@ -143,6 +143,7 @@ theorem iInter_windowModulusFailure_eq_empty (b : ℝ≥0) {a : ℝ} (ha : 0 < a
   obtain ⟨s, hs, t, ht, hst, hlt⟩ := hf k
   exact lt_asymm hlt (hfδ s ⟨zero_le, hs⟩ t ⟨zero_le, ht⟩ (hst.trans hk))
 
+omit [ProperSpace E] in
 /-- **A single finite law on continuous paths has a window modulus.** -/
 theorem finite_measure_windowModulusFailure_tail (μ : Measure C(ℝ≥0, E)) [IsFiniteMeasure μ]
     (b : ℝ≥0) {a : ℝ} (ha : 0 < a) {η : ℝ≥0∞} (hη : 0 < η) :

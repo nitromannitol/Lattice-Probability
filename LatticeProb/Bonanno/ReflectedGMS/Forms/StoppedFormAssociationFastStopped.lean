@@ -317,6 +317,7 @@ theorem isStoppingTime_completed_dyadicExit :
 
 include h
 
+omit [DecidableEq V] in
 /-- **The actual exit time is an exact stopping time of the completed fast filtration.** -/
 theorem isStoppingTime_completed_exitHitting :
     IsStoppingTime (ProcessFiltration.completedNaturalFiltration (PF.P z) X' hX')
