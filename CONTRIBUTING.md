@@ -59,7 +59,8 @@ A few practical notes for working with a development of this size:
 4. **Junk values.**  Where a definition divides, truncates or takes a `toReal`,
    the statements that use it carry the hypotheses under which it means what
    it says, and the docstring names the junk value it guards against.
-5. **Index it.**  Add the module to `LatticeProb.lean`; a principal theorem
+5. **Index it.**  Add the module to the umbrella module of its top folder
+   (`LatticeProb/<Top>.lean`, which `LatticeProb.lean` imports); a principal theorem
    also goes into the "Contents" subsection of "What is proved" in `README.md`
    and into `LatticeProb/Meta/AxiomsAudit.lean`.
 6. **Adapted code.**  A file adapted from another repository names its source in

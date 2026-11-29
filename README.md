@@ -10,7 +10,7 @@ Brownian motion, plane topology and Liouville quantum gravity. It is the shared 
 formalizations of Ahmed Bou-Rabee's papers: a result that several of them need is proved here once,
 and each formalization imports it.
 
-The library has 9987 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
+The library has 10010 modules, builds with Lean `v4.35.0-rc2`, has no `sorry` and adds no axiom.
 Its theorems are standard results, and each principal theorem cites its source in its docstring.
 The library states nineteen results of the literature as propositions. Seventeen of them are proved.
 The other two are stated without proof, and no theorem of the library uses them (see [Scope](#scope)).
@@ -106,8 +106,9 @@ require «lattice-probability» from git
   "https://github.com/nitromannitol/Lattice-Probability.git" @ "<commit>"
 ```
 
-Import the modules you need; each can be imported alone. The root module `LatticeProb` does not
-import every module. The comparator modules of `LatticeProbAudit/` are not a default target, so a
+Import the modules you need; each can be imported alone. Each top folder has an umbrella module
+that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`. The root module
+`LatticeProb` imports every umbrella except `LatticeProb.Meta`. The comparator modules of `LatticeProbAudit/` are not a default target, so a
 dependent repository does not build them.
 
 The library is built with Lean `v4.35.0-rc2`. The commits that the formalizations pin, on the earlier
@@ -214,7 +215,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 9987 modules
+LatticeProb/             the library, about 1.6 million lines of Lean in 10010 modules
   External/              the Gilbarg–Trudinger results stated as propositions
   Meta/                  the axiom reports
 LatticeProbAudit/        the Mathlib-only comparator pairs
