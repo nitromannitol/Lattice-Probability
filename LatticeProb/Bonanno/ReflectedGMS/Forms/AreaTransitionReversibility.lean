@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaTransitionReversibility at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AreaTransitionReversibility at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Temporal.AreaCylinderShiftIdentity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Environment.CellArea
@@ -178,6 +178,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The occupation-normalized finite-trace resolvent of a finite target graph is
 `m`-symmetric.  The finite target graph carries the same speed atoms, so this is
 the previous symmetry specialized to `finiteTargetGraph`. -/
@@ -201,6 +202,7 @@ theorem finiteTraceOccupationResolvent_indic_detailedBalance
   simp only [finiteTraceOccupationResolvent]
   linear_combination (1 / alpha) * hbal
 
+omit [DecidableEq V] in
 /-- The actual process occupation resolvent is the limit of the finite-trace
 occupation resolvents along any exhaustion.  This is the convergence half of
 `reflected_occupationResolvent_of_trace_approximation`; unlike the identification

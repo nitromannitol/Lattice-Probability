@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.PredictableJumpOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.PredictableJumpOccupation at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.AdaptedJumpOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Process.MartingaleIngredients
 import Mathlib.MeasureTheory.Function.Piecewise
@@ -184,6 +184,7 @@ theorem stronglyPredictable_of_continuous_stronglyAdapted
     exact Filter.Tendsto.comp (hcont p.2).continuousAt
       (tendsto_predictableGridTime p.1)
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Every bounded truncation of the jump occupation is predictable in the
 uncompleted natural filtration. -/
 theorem stronglyPredictable_boundedTruncatedJumpOccupation
@@ -202,6 +203,7 @@ theorem stronglyPredictable_boundedTruncatedJumpOccupation
       simpa [Real.norm_eq_abs] using
         norm_truncatedStateVertexCarreDuChamp_le G m u n q) ω
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The canonical real-valued jump occupation is predictable in the actual,
 uncompleted natural filtration. -/
 theorem stronglyPredictable_adaptedJumpOccupation
@@ -223,6 +225,7 @@ private theorem predictable_mono
   · exact measurableSet_predictable_singleton_bot_prod (hFF' 0 A hA)
   · exact measurableSet_predictable_Ioi_prod (hFF' i A hA)
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The same canonical occupation is predictable after passing to the
 right-continuous natural filtration. -/
 theorem stronglyPredictable_rightCont_adaptedJumpOccupation
@@ -233,12 +236,14 @@ theorem stronglyPredictable_rightCont_adaptedJumpOccupation
   exact (stronglyPredictable_adaptedJumpOccupation PF G m u).mono
     (predictable_mono PF.naturalFiltration.le_rightCont)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 @[simp] theorem adaptedJumpOccupation_zero
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (ω : PF.Ω) :
     adaptedJumpOccupation PF G m u 0 ω = 0 := by
   simp [adaptedJumpOccupation, boundedStateOccupationVersion]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem adaptedJumpOccupation_nonneg
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (t : ℝ≥0) (ω : PF.Ω) :

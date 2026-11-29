@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryPairIncrement at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused or redundant tactics are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryPotentialVariance
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupEnergyBound
 import LatticeProb.Bonanno.ReflectedGMS.Forms.CadlagJumpPartitionFatou
@@ -36,6 +36,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [Nontrivial V] in
 /-- The speed mixture evaluated on a measurable set is the speed-weighted series of the
 starting laws. -/
 theorem reflectedSpeedLaw_apply_eq_tsum (PF : ProcessFamily V) (m : V → ℝ)
@@ -51,6 +52,7 @@ section Markov
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- **The Markov property at a deterministic time, for one pair of positions.**  This is
 Lemma 3.10 at the constant stopping time `t`, evaluated on the cylinder `{X_s = b}`. -/
 theorem measure_pair_eq_mul (h : IsReflectedWalk G w hmin PF) (z x : V) (t s : ℝ≥0)
@@ -92,6 +94,7 @@ theorem measure_pair_eq_mul (h : IsReflectedWalk G w hmin PF) (z x : V) (t s : �
   rw [h1, h2, h3] at hSM
   exact hSM
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 /-- A fixed time is almost surely a vertex time, so the `none` fibre is null. -/
 theorem measure_none_eq_zero (h : IsReflectedWalk G w hmin PF) (z : V) (t : ℝ≥0) :
     PF.P z {ω | PF.X t ω = none} = 0 := by
@@ -143,6 +146,7 @@ theorem reflectedSpeedLaw_pair_eq (t s : ℝ≥0) (x : V) (b : Option V) :
   rw [ENNReal.tsum_mul_right, ← reflectedSpeedLaw_apply_eq_tsum PF m hm1,
     reflectedSpeedLaw_vertex_eq h hG hm hmsum]
 
+omit [Nontrivial V] in
 /-- The `none` fibre is null under the speed mixture as well. -/
 theorem reflectedSpeedLaw_none_eq_zero (t : ℝ≥0) :
     reflectedSpeedLaw PF m {ω | PF.X t ω = none} = 0 := by
@@ -218,10 +222,12 @@ end Stationary
 noncomputable def rawPath (PF : ProcessFamily V) (u : V → ℝ) (ω : PF.Ω) : ℝ≥0 → ℝ :=
   fun r => (PF.X r ω).elim 0 u
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_rawPath (PF : ProcessFamily V) (u : V → ℝ) (r : ℝ≥0) :
     Measurable (fun ω => rawPath PF u ω r) :=
   (measurable_of_countable (fun q : Option V => q.elim 0 u)).comp (PF.measurable_X r)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_partitionSquareSum_rawPath (PF : ProcessFamily V) (u : V → ℝ) (T : ℝ≥0)
     (n : ℕ) : Measurable (fun ω => partitionSquareSum (rawPath PF u ω) T n) := by
   unfold partitionSquareSum
@@ -288,7 +294,7 @@ theorem integral_partitionSquareSum_rawPath_le (T : ℝ≥0) (n : ℕ) :
     rw [NNReal.coe_div, NNReal.coe_pow, NNReal.coe_ofNat]
   rw [hcast]
   push_cast
-  field_simp <;> ring
+  field_simp
 
 /-- **Fatou over the dyadic partitions.**  The expectation under the speed mixture of the
 `liminf` of the partition square sums of the raw path is at most `2 T 𝓔(U)`. -/

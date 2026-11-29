@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ExponentialTruncatedMean at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.ExponentialTruncatedMean at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused hypothesis names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
 import Mathlib.Probability.Distributions.Exponential
 
@@ -54,7 +54,7 @@ theorem expMeasure_singleton (c : ℝ) : expMeasure r {c} = 0 := by
   exact withDensity_absolutelyContinuous _ _ (Real.volume_singleton)
 
 /-- The mass of `[0, c]` is carried by the open interval `(0, c)`. -/
-theorem expMeasure_Ioo_eq_Iic (c : ℝ) (hc : 0 ≤ c) :
+theorem expMeasure_Ioo_eq_Iic (c : ℝ) (_hc : 0 ≤ c) :
     expMeasure r (Ioo 0 c) = expMeasure r (Iic c) := by
   apply le_antisymm (measure_mono (Ioo_subset_Ioc_self.trans Ioc_subset_Iic_self))
   have hsub : Iic c ⊆ Iic 0 ∪ Ioo 0 c ∪ {c} := by
