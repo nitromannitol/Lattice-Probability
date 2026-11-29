@@ -10,8 +10,9 @@ Run from the repository root of a Lattice-Probability checkout (or of a dependen
   move_modules.py apply TABLE [--note TEXT]
                                          git mv, rewrite imports (LatticeProb/, LatticeProb.lean, LatticeProbAudit/,
                                          every other tracked .lean), lakefile.lean module names, NOTICE paths, exact
-                                         file paths in yaml/json/cff/toml records, and add the moves to MIGRATION.md;
-                                         prints what else mentions a moved path
+                                         file paths in yaml/json/cff/toml records, and add the moves to MIGRATION.md
+                                         (its sections after the module list, from the first `## ` heading on, are
+                                         kept as they are); prints what else mentions a moved path
   move_modules.py umbrellas [--exclude TOP ...] [--force]
                                          write LatticeProb/<Top>.lean importing every module of LatticeProb/<Top>/
                                          and make LatticeProb.lean import the umbrellas and the remaining top-level
@@ -186,9 +187,13 @@ def update_migration(modmap, note):
         ".lake/packages/lattice-probability/MIGRATION.md`\n"
         "(or by hand from the list below). Each line is `old module -> new module`, sorted by the old module.\n"
     )
-    notes = []
+    notes, tail = [], []
     if os.path.exists(MIGRATION):
         for line in open(MIGRATION, encoding="utf-8"):
+            # the sections after the list of module moves (from the first `## ` heading on) are kept as they are
+            if tail or line.startswith("## "):
+                tail.append(line)
+                continue
             m = re.match(r"^- `([^`]+)` -> `([^`]+)`\s*$", line)
             if m:
                 old[m.group(1)] = m.group(2)
@@ -210,6 +215,13 @@ def update_migration(modmap, note):
             fh.write("\n")
         for k in sorted(old):
             fh.write(f"- `{k}` -> `{old[k]}`\n")
+        if tail:
+            fh.write("\n")
+            fh.writelines(tail)
+    named = sorted({t for line in tail for t in re.findall(r"`([^`]+)`", line) if t in modmap})
+    if named:
+        print(f"{MIGRATION}: the sections after the module list name {len(named)} moved modules; "
+              f"update them by hand: {', '.join(named[:10])}{' ...' if len(named) > 10 else ''}")
 
 
 def path_forms(p):
