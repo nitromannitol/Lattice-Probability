@@ -11,7 +11,7 @@ label.  `readIndex` is that pair.
 The point of the file is `readIndex_injective`: distinct departures read
 distinct entries, so the whole process reads the family `stack` along an
 injective sequence of coordinates and never returns to one.  That is the
-hypothesis `IsExploration.fresh` of `LatticeProb.Prob.Exploration`, which is
+hypothesis `IsExploration.fresh` of `LatticeProb.Prob.ProductMeasuresAndResampling.Exploration`, which is
 why the instructions a single particle reads are independent draws and why
 distinct particles read independent instructions.
 

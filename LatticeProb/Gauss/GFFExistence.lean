@@ -16,7 +16,7 @@ Ingredients (labels B1-B4 are used in the statements below):
   It is now proved in LP as `wholePlaneCovPSD_proved` (module `LatticeProb.Gauss.GFFCovPSD7`); the sketch below is kept as written.
 * B4: the moment bound. Its elementary real-analysis core is `two_log_max_add_sub_log_le` below (proved). The covariance
   identity `Var(h_r(z) - h_s(w)) = -log r - log s + 2 ∫ log max(|x - w|, s) dρ_{z,r}(x)` is not yet formalized.
-* B3: continuity. `LatticeProb.exists_continuous_modification_spaceTime_all` (`LatticeProb.Prob.ChentsovPiModification`)
+* B3: continuity. `LatticeProb.exists_continuous_modification_spaceTime_all` (`LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification`)
   is proved; the box gluing is not yet formalized.
 
 The named Props below are hypotheses of the statements that use them.
@@ -38,7 +38,7 @@ def KolmogorovExtensionStmt : Prop :=
       ∃ μ : Measure (ι → ℝ), IsProbabilityMeasure μ ∧ IsProjectiveLimit (α := fun _ : ι => ℝ) μ P
 
 /-- B1 is discharged: the Kolmogorov extension for real coordinates on an arbitrary index set is proved in
-`LatticeProb.Prob.KolmogorovExtension` (`LatticeProb.exists_isProjectiveLimit_real`, source Anderson,
+`LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovExtension` (`LatticeProb.exists_isProjectiveLimit_real`, source Anderson,
 Advanced Probability II Notes, Thm 6.0.6, p. 60). -/
 theorem kolmogorovExtensionStmt_proved : KolmogorovExtensionStmt :=
   fun ι P hP h1 => LatticeProb.exists_isProjectiveLimit_real ι P hP h1

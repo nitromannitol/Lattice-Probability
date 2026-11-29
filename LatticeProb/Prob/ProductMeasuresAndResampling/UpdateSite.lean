@@ -3,7 +3,7 @@ Resampling one coordinate of an infinite product, and the Fubini identity it giv
 
 Under `Measure.infinitePi μ`, overwriting the coordinate `i` with an independent draw
 from `μ i` leaves the product law unchanged (`LatticeProb.measurePreserving_update_infinitePi`,
-in `LatticeProb/Prob/Splice.lean`).  This file records the two consequences used by the
+in `LatticeProb/Prob/ProductMeasuresAndResampling/Splice.lean`).  This file records the two consequences used by the
 sandpile formalization: the integral of a function of the resampled field equals the
 integral of the function itself, and a function of the resampled field may be averaged
 over the fresh coordinate first.

@@ -9,10 +9,10 @@ import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenLower
 For the truncated Green function `g_n(x) = ∑_{j<n} P^j(0, x)` of the simple random walk on
 `ℤ^d` and `n ≥ 2`: `‖g_n‖₂ ≍ n^{3/4}, n^{1/2}, n^{1/4}, √(log n), 1` in dimensions
 one, two, three, four and five upward (`exists_sqrt_tsum_srwGreen_sq_bounds`, the square root of
-the variance scale of `LatticeProb.Walk.VarianceScale`), and
+the variance scale of `LatticeProb.Walk.GreenAndPotential.VarianceScale`), and
 `max_x g_n(x) ≍ n^{1/2}, log n, 1` in dimensions one, two and three upward
 (`exists_iSup_srwGreen_le`, `exists_le_iSup_srwGreen`, from the pointwise bounds of
-`LatticeProb.Walk.SRWGreenSup` and `LatticeProb.Walk.SRWGreenLower`); together `greenNorms`, the
+`LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenSup` and `LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenLower`); together `greenNorms`, the
 display `eq:green-norms` that the parking formalization quotes from Bou-Rabee and Panagiotis,
 Section 3.1. The upper bound on the maximum goes through `ciSup_le`, which needs no boundedness,
 so the junk value of an unbounded real supremum never enters.

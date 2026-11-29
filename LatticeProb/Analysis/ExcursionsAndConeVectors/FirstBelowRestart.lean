@@ -5,7 +5,7 @@ import LatticeProb.Analysis.ExcursionsAndConeVectors.StraddlingLevelPairs
 
 For `f : ℝ → ℝ`, a base time `v` and a level `l`, `firstBelow f v l` is the first time at or after `v` at which
 `f ≤ l`, and `lastBelow f v l` is the last time at or before `v` at which `f ≤ l`
-(`LatticeProb.Analysis.StraddlingLevelPairs`). This file proves three deterministic facts about these passage
+(`LatticeProb.Analysis.ExcursionsAndConeVectors.StraddlingLevelPairs`). This file proves three deterministic facts about these passage
 times, used for the first passage processes `a ↦ firstBelow B 0 (-a)` of continuous paths.
 
 * `lastBelow_eq_neg_firstBelow`: the last passage before `v` is minus the first passage after `-v` of the

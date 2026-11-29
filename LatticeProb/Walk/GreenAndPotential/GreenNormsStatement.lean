@@ -10,7 +10,7 @@ quotes them from Bou-Rabee and Panagiotis, Section 3.1: `‖g_n‖₂ ≍ n^{3/4
 log n, 1` in dimensions one, two and three upward, for `n ≥ 2`.
 
 The statement is recorded here as a proposition so that a formalization citing it can carry it as
-an explicit hypothesis; it is proved in `LatticeProb.Walk.GreenNormsProved`.
+an explicit hypothesis; it is proved in `LatticeProb.Walk.GreenAndPotential.GreenNormsProved`.
 -/
 
 noncomputable section

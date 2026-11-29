@@ -179,7 +179,7 @@ the restarted motion is the motion started at the random point `B τ`, which ask
 of motions indexed by the starting point rather than one motion; and that the value of a
 stopping problem depends on the motion only through its law, which is what lets the value at
 the restart point be read off.  The discrete model of all three is
-`LatticeProb.markov_stopping_family` in `LatticeProb/Walk/Markov.lean`. -/
+`LatticeProb.markov_stopping_family` in `LatticeProb/Walk/SimpleRandomWalkKernels/Markov.lean`. -/
 structure HasStrongMarkovRestart {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
     (P : Measure Ω) (𝔽 : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)) : Prop where
   /-- The motion is adapted to the filtration.  Without this clause the property is empty:

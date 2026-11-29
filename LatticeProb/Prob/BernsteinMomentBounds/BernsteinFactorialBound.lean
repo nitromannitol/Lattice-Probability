@@ -8,7 +8,7 @@ The factorial-moment hypothesis `∑_i E[|ξ_i|^q | F_{i-1}] ≤ (q!/2) a^{q-2} 
 
 and hence the two-sided tail `P(|S| ≥ s) ≤ 2 e^{-s²/(2(v+as))}`.  This file closes that tail
 from the mgf by Chernoff's bound at the optimal `λ = s/(v+as)`, and then applies
-`LatticeProb.integral_rpow_le_of_tail` (`Prob/BernsteinFactorialClause.lean`) to obtain the actual
+`LatticeProb.integral_rpow_le_of_tail` (`Prob/BernsteinMomentBounds/BernsteinFactorialClause.lean`) to obtain the actual
 factorial-Bernstein `r`-th moment bound
 
   `(∫ |S|^r dμ)^{1/r} ≤ 32 (√(r v) + r a)`.

@@ -2,7 +2,7 @@
 # Normal comparison (Li--Shao): the smart path, entries, definiteness, derivative
 
 Route: `scratch/pk/normalcompare-route.md`, item 2.  The smart path
-`S_t = (1 - t) • (v • 1) + t • S` of `LatticeProb/Prob/NormalComparison.lean` joins the product
+`S_t = (1 - t) • (v • 1) + t • S` of `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean` joins the product
 law `v • 1` at `t = 0` to the covariance `S` at `t = 1`.  This file lands the facts about the
 path that the differentiation of the orthant probability (route item 3) and the final assembly
 (route item 8) consume.

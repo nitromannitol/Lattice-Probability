@@ -30,7 +30,7 @@ because `conv l 0` is the central binomial coefficient over `4^l`, and `(l+1)(co
 nonincreasing, so `conv l 0 ≤ (l+1)^{-1/2}`. The limit is therefore `2|q|`, and the shift
 energy is twice it.
 
-This object is distinct from `LatticeProb.Walk.binomPMF` of `LatticeProb/Walk/BinomialLocalCLT.lean`,
+This object is distinct from `LatticeProb.Walk.binomPMF` of `LatticeProb/Walk/LocalLimitTheorem/BinomialLocalCLT.lean`,
 which indexes the same fair binomial pmf by the simple-random-walk position (`binomPMF m j =
 C(m, (m+j)/2)/2^m`, requiring `j` and `m` to share parity) rather than the number of successes;
 that module builds the local-CLT Gaussian approximation, not this shift-correlation identity.

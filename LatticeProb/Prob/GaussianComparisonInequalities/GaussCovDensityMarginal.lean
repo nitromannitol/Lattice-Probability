@@ -4,7 +4,7 @@
 Li--Shao normal comparison, route item 5 (`scratch/pk/normalcompare-route.md`).  The boundary
 term of the covariance derivative is
 `D = ∫_{x'' ≤ b''} covDensity S (pairCorner σ b x'') dx''`
-(`LatticeProb/Prob/GaussCovDensityOrthant.lean`).  This file bounds it by the density of the pair
+(`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityOrthant.lean`).  This file bounds it by the density of the pair
 `(Y_{σ 0}, Y_{σ 1})` at `(b (σ 0), b (σ 1))`.
 
 Route.
@@ -17,7 +17,7 @@ Route.
    matrix `!![S (σ 0) (σ 0), S (σ 0) (σ 1); S (σ 1) (σ 0), S (σ 1) (σ 1)]` (symmetry of `S`);
    it is positive definite as a principal submatrix of `S`.
 3. `integral_covDensityOn_fromBlocks` (Schur-complement marginalisation,
-   `LatticeProb/Prob/GaussCovDensitySchur.lean`) integrates out the `x''` block:
+   `LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensitySchur.lean`) integrates out the `x''` block:
    `∫ covDensity S (pairCorner σ b x'') dx'' = covDensity A (b (σ 0), b (σ 1))`.
 4. The right side is positive (`covDensity_pos`), and an integral of a non-integrable function
    vanishes (`integral_undef`), so the integrand is integrable; the orthant integral is then at

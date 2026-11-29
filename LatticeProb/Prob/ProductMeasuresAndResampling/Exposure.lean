@@ -1,7 +1,7 @@
 /-
 Several fresh coordinates of an infinite product at once.
 
-`LatticeProb/Prob/Coordinate.lean` peels ONE coordinate off a function that does
+`LatticeProb/Prob/ProductMeasuresAndResampling/Coordinate.lean` peels ONE coordinate off a function that does
 not read it.  What an exposure argument needs is the same statement for a whole
 finite family of unread coordinates at once: the values read at fresh indices are
 independent of everything already exposed, and each has its own law.  That is

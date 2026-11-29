@@ -1,8 +1,8 @@
 /-
 The exponential Efron-Stein inequality itself, and the second-moment integrability
-lemmas it needs, completing `LatticeProb.Prob.EfronStein`.
+lemmas it needs, completing `LatticeProb.Prob.MomentInequalities.EfronStein`.
 
-`LatticeProb.Prob.EfronStein` proves the coordinate-telescoping bound and the
+`LatticeProb.Prob.MomentInequalities.EfronStein` proves the coordinate-telescoping bound and the
 exponential concentration inequality `exp_conc_pi`, but stops short of the
 Efron-Stein inequality proper: the variance of a coordinate-Lipschitz function
 of independent coordinates is at most the total resampling energy, under only a

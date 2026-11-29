@@ -5,8 +5,8 @@ Li--Shao normal comparison, route item 5 (`scratch/pk/normalcompare-route.md`). 
 term of the covariance derivative is controlled by the density of the pair `(Y_i, Y_j)`, a
 centred bivariate Gaussian with covariance `!![v, c; c, v]` (common variance `v`, covariance
 `c`, correlation `r = c / v`).  This file identifies
-`LatticeProb.covDensity` (`LatticeProb/Prob/GaussCovDensity.lean`) with
-`LatticeProb.bivariateGaussDensity` (`LatticeProb/Prob/NormalComparison.lean`) for `n = 2`, so
+`LatticeProb.covDensity` (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensity.lean`) with
+`LatticeProb.bivariateGaussDensity` (`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean`) for `n = 2`, so
 that the bivariate bounds can be applied to the density of the `{i, j}` marginal.
 
 Route.  With `r = c / v` and `|c| < v`:

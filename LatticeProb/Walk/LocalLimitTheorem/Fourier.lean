@@ -9,7 +9,7 @@ orthogonality of characters (`LatticeProb.integral_cos_int_mul_eq`).
 
 This is the first half of the `d`-dimensional local central limit theorem
 (`Sandpile.External.LocalCLT`); the three-region split of the θ-integral and
-the uniformity are in `LatticeProb/Walk/LocalCLT.lean`.
+the uniformity are in `LatticeProb/Walk/LocalLimitTheorem/LocalCLT.lean`.
 -/
 import LatticeProb.Walk.LocalLimitTheorem.Character
 import LatticeProb.Walk.SimpleRandomWalkKernels.SRW

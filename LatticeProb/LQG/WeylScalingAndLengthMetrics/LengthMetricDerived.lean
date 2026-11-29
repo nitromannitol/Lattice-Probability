@@ -5,7 +5,7 @@ import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
 # Length-metric statements
 
 Two statements of the deterministic metric geometry of the γ-Liouville quantum gravity (LQG) metric, in the vocabulary of
-`LatticeProb/LQG/LengthMetric.lean`, each with the same binders, quantifiers and conclusion as in its source:
+`LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean`, each with the same binders, quantifiers and conclusion as in its source:
 
 * `weylScaledEuclidean_derived`: the Weyl scaling `e^{ξ f} · D` of a Euclidean length metric `D` by a continuous
   compactly supported `f` is a Euclidean length metric (Gwynne-Miller, arXiv:1905.00383, (1.7)-(1.8)).
@@ -16,11 +16,11 @@ Both statements are proved with no hypothesis added. The proofs use the arc-leng
 `D`-length (Burago-Burago-Ivanov length structures), the comparison bounds of the Weyl scaling, and concatenation and
 reversal of curves.
 
-Provenance: the arc-length and Weyl comparison lemmas of `LatticeProb/LQG/WeylInternalClosed.lean` (provenance recorded
+Provenance: the arc-length and Weyl comparison lemmas of `LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylInternalClosed.lean` (provenance recorded
 there) are adapted here, together with the auxiliary path lemmas and the proofs of the Weyl scaling and of the internal
 metric of closed sets in the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity,
 arXiv:2208.11795], with namespace `LatticeProb.LQG`. The file imports only Mathlib and
-`LatticeProb.LQG.LengthMetric`. `LatticeProb/LQG/WeylInternalClosed.lean` imports this file and uses its declarations
+`LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric`. `LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylInternalClosed.lean` imports this file and uses its declarations
 so the two modules can be imported together.
 -/
 

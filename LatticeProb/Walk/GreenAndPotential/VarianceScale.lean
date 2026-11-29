@@ -1,8 +1,8 @@
 /-
 The variance scale of the truncated Green function: the upper half of the table.
 
-`LatticeProb/Walk/GreenSq.lean` reduces `∑_y g_t(y)^2` to the one-dimensional
-sum `∑_{s < 2t} min(s+1, t) p_s(0,0)`, and `LatticeProb/Walk/SRWDiag.lean`
+`LatticeProb/Walk/GreenAndPotential/GreenSq.lean` reduces `∑_y g_t(y)^2` to the one-dimensional
+sum `∑_{s < 2t} min(s+1, t) p_s(0,0)`, and `LatticeProb/Walk/SimpleRandomWalkKernels/SRWDiag.lean`
 bounds the return probability by `s^{-d/2}`.  What is left is elementary: split
 the sum at the horizon `t`, use `min(s+1,t) ≤ 2s` below it and `min(s+1,t) ≤ t`
 above it, and read off the five dimensional regimes from

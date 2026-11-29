@@ -1,7 +1,7 @@
 /-
 # Li--Shao normal comparison: permuting the coordinates of an orthant integral (route item 4)
 
-Continuing `LatticeProb/Prob/NormalComparisonOrthantDeriv.lean`: the orthant box-Fubini
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantDeriv.lean`: the orthant box-Fubini
 `lintegral_Iic_cons₂` only peels the coordinates `0` and `1` of `Set.Iic b ⊆ (Fin n → ℝ)`.
 Route item 4 needs the mixed derivative `∂_i ∂_j` in an *arbitrary* pair of coordinates
 `i ≠ j`, so we move `(i, j)` to the positions `(0, 1)` by a coordinate permutation.  This file

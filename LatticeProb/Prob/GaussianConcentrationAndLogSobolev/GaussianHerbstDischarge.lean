@@ -10,7 +10,7 @@ import Mathlib.Probability.Distributions.Gaussian.Multivariate
 # The Gaussian Herbst bound holds in every dimension
 
 The cited Herbst exponential moment input `LatticeProb.GaussianHerbstBound n` of
-`LatticeProb.Prob.GaussianHerbst` holds for every `n`, unconditionally. The proof transfers a
+`LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianHerbst` holds for every `n`, unconditionally. The proof transfers a
 Lipschitz function on `Fin n → ℝ` with the sup metric to the Euclidean space
 `EuclideanSpace ℝ (Fin n)`, where the standard Gaussian pushes forward to the product of
 standard Gaussians. There the sharp sub-Gaussian MGF bound of the Gaussian concentration
@@ -18,7 +18,7 @@ inequality for Lipschitz functions (`LatticeProb.GaussConc.mgf_le_of_lipschitz`)
 the same constant.
 
 The corollary `gaussian_lipschitz_concentration_unconditional` is the concentration inequality
-of `LatticeProb.Prob.GaussianHerbst` with the Herbst hypothesis removed.
+of `LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianHerbst` with the Herbst hypothesis removed.
 -/
 
 open MeasureTheory ProbabilityTheory

@@ -16,7 +16,7 @@ file works over `RWRS.iidLaw V ν`, defined as `Measure.infinitePi fun _ : V =>
 ν`; that definition is not paper-specific, so it is inlined here rather than
 imported, and the coordinate facts (`RWRS.Support.map_eval_iidLaw`,
 `RWRS.Support.integral_coord`, `RWRS.Support.iIndepFun_coord`) are replaced by
-the corresponding facts already in `LatticeProb.Prob.Coordinate` and Mathlib's
+the corresponding facts already in `LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate` and Mathlib's
 `Measure.infinitePi` API (`Measure.infinitePi_map_eval`, `iIndepFun_infinitePi`).
 -/
 import Mathlib

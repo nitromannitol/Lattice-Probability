@@ -1,10 +1,10 @@
 /-
 The gradient of the truncated lazy Green function.
 
-Summing the kernel gradient of `LatticeProb/Walk/LazyGrad.lean` over time
+Summing the kernel gradient of `LatticeProb/Walk/SimpleRandomWalkKernels/LazyGrad.lean` over time
 against its own Gaussian factor turns the time decay `r^{-(d+1)/2}` into the
 space decay `(1 + |x|)^{1-d}`, uniformly in the horizon: that is the summation
-estimate of `LatticeProb/Walk/GaussSeries.lean`.  The zero-step term of the sum
+estimate of `LatticeProb/Walk/SimpleRandomWalkKernels/GaussSeries.lean`.  The zero-step term of the sum
 vanishes off the two sites next to the origin and so costs only a constant.
 -/
 import Mathlib

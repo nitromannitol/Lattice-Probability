@@ -1,7 +1,7 @@
 /-
 # The full maximal-form cross-term bound for the Bernstein/Rosenthal route
 
-This file combines the verified pieces of `LatticeProb/Prob/BernsteinCrossTerm.lean`
+This file combines the verified pieces of `LatticeProb/Prob/BernsteinMomentBounds/BernsteinCrossTerm.lean`
 
 * `crossTerm_le_max_mul` — the pointwise finite-maximum domination,
 * `crossTerm_integral_le` — the Hölder pairing of the cross term with

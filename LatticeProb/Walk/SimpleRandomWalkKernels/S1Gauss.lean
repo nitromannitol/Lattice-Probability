@@ -2,9 +2,9 @@
 A Gaussian off-diagonal bound for the one-dimensional simple random walk kernel.
 
 At an even time `2m` the simple walk sits on the even sites, where it is the
-lazy walk of `LatticeProb/Walk/OneDim.lean`: `S1 (2m) (2j) = P1 m j`.  The
+lazy walk of `LatticeProb/Walk/SimpleRandomWalkKernels/OneDim.lean`: `S1 (2m) (2j) = P1 m j`.  The
 Gaussian bound `P1 m j ≤ P1 m 0 exp(-j^2 / (2(m+1)))` of
-`LatticeProb/Walk/OneDimGauss.lean` and the peak bound
+`LatticeProb/Walk/SimpleRandomWalkKernels/OneDimGauss.lean` and the peak bound
 `P1 m 0 ≤ (m+1)^{-1/2}` therefore give
 `S1 (2m) k ≤ (m+1)^{-1/2} exp(-k^2 / (8(m+1)))` for every integer `k`, the odd
 sites contributing nothing because the kernel vanishes there.

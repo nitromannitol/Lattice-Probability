@@ -7,7 +7,7 @@ dimension.
 Summing the on-diagonal sup bound `LatticeProb.srwHeat_sup_bound`, which reads
 `srwHeat d j x ≤ √2^d · C_d · j^{-d/2}`, over `1 ≤ j < n`, and bounding the
 `j = 0` term by `1`, reduces every estimate to one of the three elementary
-series bounds of `LatticeProb/Walk/Series.lean`.  The result is the simple-walk
+series bounds of `LatticeProb/Walk/SimpleRandomWalkKernels/Series.lean`.  The result is the simple-walk
 counterpart of the lazy statements `LatticeProb.gR_one_dim_le`,
 `LatticeProb.gR_two_dim_le` and `LatticeProb.gR_high_dim_le`: order `√n` in
 `d = 1`, order `log n` in `d = 2`, and bounded uniformly in the horizon for

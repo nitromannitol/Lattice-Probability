@@ -5,7 +5,7 @@ import LatticeProb.Prob.ReturnTime
 # The return-time Birkhoff sum, the induced family, and the linear-bound sets
 
 Three definitions shared by every stage of the linear-bound Kingman theorem
-(`LatticeProb.Prob.KingmanLinear`): `retSum T A j x`, the Birkhoff sum of the return time
+(`LatticeProb.Prob.ErgodicTheorems.KingmanLinear`): `retSum T A j x`, the Birkhoff sum of the return time
 `retTime T A` along the first-return map (the `j`-th return time); `indG g T A j x`, the family
 `g` sampled along that Birkhoff sum (the induced family); and `linSet g C k`, the set of points
 on which `g` obeys the linear bound `g n x ≤ C * n + k`.

@@ -6,7 +6,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure
 
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Fact 2.1 II. `IsLQGLimit γ hε m` is the deterministic vague-limit
-statement defining the LQG measure (Duplantier-Sheffield 2011, Prop. 1.1; module `LatticeProb.LQG.LQGMeasure`). Two elementary
+statement defining the LQG measure (Duplantier-Sheffield 2011, Prop. 1.1; module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure`). Two elementary
 properties: if two circle-average families agree at all small dyadic scales on each compact subset of an open set `U`,
 then their vague limits agree on `U` (`isLQGLimit_restrict_eq`), and the measures of compact sets are ordered accordingly..
 -/

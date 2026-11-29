@@ -6,7 +6,7 @@ import LatticeProb.Walk.GreenAndPotential.BallGreenBounds
 The seven displays of `Sandpile.External.BallGreenBounds`, transcribed in the library's own
 `LatticeProb.BallGreen` vocabulary. The proposition is stated here so that a formalization citing
 it can carry it as an explicit hypothesis; it is proved in
-`LatticeProb.Walk.BallGreenBoundsProved`.
+`LatticeProb.Walk.GreenAndPotential.BallGreenBoundsProved`.
 -/
 
 noncomputable section

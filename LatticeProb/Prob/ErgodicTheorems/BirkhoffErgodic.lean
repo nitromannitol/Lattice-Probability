@@ -9,15 +9,15 @@ ergodic, and `f` integrable. Then the Cesàro averages `(∑ n < k, f (T^[n] y))
 the constant `∫ f ∂ν`.
 
 Route:
-* `ae_tendsto_bLimsup` and `ae_bLimsup_comp` (`LatticeProb.Prob.Birkhoff`): the averages converge a.e. to a measurable
+* `ae_tendsto_bLimsup` and `ae_bLimsup_comp` (`LatticeProb.Prob.ErgodicTheorems.Birkhoff`): the averages converge a.e. to a measurable
   limit `bLimsup T f` which is a.e. `T`-invariant;
 * `Ergodic.ae_eq_const_of_ae_eq_comp₀` (Mathlib): an a.e. invariant measurable function is a.e. constant;
 * for bounded `g`, `∫ bLimsup T g = ∫ g` (dominated convergence along `n ↦ bAvg T g (n + 1)`, as in
-  `LatticeProb.Prob.ErgodicDecomposition`);
-* the truncations `clip N f` with `tendsto_integral_abs_sub_clip` (`LatticeProb.Prob.Birkhoff`), a pointwise comparison of
+  `LatticeProb.Prob.ErgodicTheorems.ErgodicDecomposition`);
+* the truncations `clip N f` with `tendsto_integral_abs_sub_clip` (`LatticeProb.Prob.ErgodicTheorems.Birkhoff`), a pointwise comparison of
   the averages and Fatou's lemma for nonnegative averages identify the constant with `∫ f`.
 
-Imports: Mathlib and `LatticeProb.Prob.Birkhoff` only. `LatticeProb.Prob.ErgodicDecomposition` is not imported because it
+Imports: Mathlib and `LatticeProb.Prob.ErgodicTheorems.Birkhoff` only. `LatticeProb.Prob.ErgodicTheorems.ErgodicDecomposition` is not imported because it
 does not build at the pinned commit (see the report).
 -/
 

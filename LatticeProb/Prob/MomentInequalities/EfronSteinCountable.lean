@@ -1,12 +1,12 @@
 /-
 The Efron-Stein inequality over a countable index set.
 
-`LatticeProb/Prob/EfronSteinCov.lean` proves the inequality with the classical
+`LatticeProb/Prob/MomentInequalities/EfronSteinCov.lean` proves the inequality with the classical
 constant `1/2` for a function of finitely many independent coordinates.  What a
 lattice application needs is the same bound for a functional of the whole
 field, indexed by a countable set of sites, under `Measure.infinitePi`.
 
-The passage is the partial integral of `LatticeProb/Prob/Splice.lean`: average
+The passage is the partial integral of `LatticeProb/Prob/ProductMeasuresAndResampling/Splice.lean`: average
 the functional over the coordinates outside a finite set `S`.  The result reads
 only the coordinates in `S`, so the finite inequality applies to it; its
 resampling energies are Jensen against those of the functional; its mean is the

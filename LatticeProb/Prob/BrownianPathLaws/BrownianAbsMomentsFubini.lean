@@ -25,7 +25,7 @@ after checking that `(r, ω) ↦ |B r ω| ^ n` is jointly measurable, which foll
 the paths by a dyadic approximation in the time variable.
 
 The one-time moment bounds it relies on are `brownian_integrable_abs_pow` and
-`brownian_integral_abs_pow_le` from `LatticeProb.Prob.BrownianAbsMoments`.
+`brownian_integral_abs_pow_le` from `LatticeProb.Prob.BrownianPathLaws.BrownianAbsMoments`.
 -/
 
 noncomputable section

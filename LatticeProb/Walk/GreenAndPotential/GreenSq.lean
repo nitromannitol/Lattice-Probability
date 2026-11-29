@@ -12,7 +12,7 @@ Grouping the double sum by `s = a + b` reduces it to a one-dimensional sum, with
 the number of pairs at level `s` as the weight.  That weight is exactly
 `min (s+1) m` when `n = m` and `s < m`, and at most `min (s+1) m` always, which
 is what makes the double sum comparable with `∑_s min(s, t) s^{-d/2}` once the
-on-diagonal bounds of `LatticeProb/Walk/SRWDiag.lean` are put in.
+on-diagonal bounds of `LatticeProb/Walk/SimpleRandomWalkKernels/SRWDiag.lean` are put in.
 -/
 import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
 

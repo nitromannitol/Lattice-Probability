@@ -26,7 +26,7 @@ For a standard Gaussian vector `x` of a finite-dimensional real inner product sp
   (`tail_le_of_lipschitz`, `lowerTail_le_of_lipschitz`).
 
 No boundedness of `F` is assumed. The bounded case is `GaussConc.mgf_le_of_lipschitz_bdd`, proved
-by mollification in `LatticeProb.Prob.GaussMollify`. For general `F`, the truncations
+by mollification in `LatticeProb.Prob.GaussianComparisonInequalities.GaussMollify`. For general `F`, the truncations
 `max (min F m) (-m)` are `L`-Lipschitz and bounded by `m`. Their centred MGFs satisfy the bound,
 Fatou's lemma passes it to the limit `m → ∞`, and Chernoff's bound gives the tails.
 With `L = 0` the right-hand sides equal `1`, since Lean's convention gives `u ^ 2 / 0 = 0`.

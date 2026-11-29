@@ -9,7 +9,7 @@ random variables with finite `p`-th moments satisfies
 where `M_p = ∑ E|Y_i|^p` is read through the lower integral, exactly as the
 frozen External proposition of the RWRS repository states it.  The proof is
 the paper's: the pointwise inequality `abs_add_rpow_le` (in
-`LatticeProb.Prob.VonBahrEsseen`) is integrated over the partial sums one
+`LatticeProb.Prob.MomentInequalities.VonBahrEsseen`) is integrated over the partial sums one
 summand at a time; the middle term vanishes because a partial sum is
 independent of the new summand, which is centred; Markov's inequality at
 exponent `p` turns the moment bound into the tail bound.  The constant is

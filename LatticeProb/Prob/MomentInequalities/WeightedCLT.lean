@@ -10,7 +10,7 @@ The source file's final theorem, `weighted_iid_central_limit_pick`, specializes
 the array to distinct sites of an i.i.d. field on the lattice, reading it
 through `Sandpile.Support.FiniteCoord.measurePreserving_pick`; that lemma is
 itself a rederivation of the already-existing `LatticeProb.measurePreserving_pick`
-(`LatticeProb/Prob/FiniteMarginal.lean`), so the specialization is restated here
+(`LatticeProb/Prob/MomentInequalities/FiniteMarginal.lean`), so the specialization is restated here
 directly against the library's own `LatticeProb.iidLaw` and
 `LatticeProb.measurePreserving_pick`, with no new lattice-specific content.
 -/

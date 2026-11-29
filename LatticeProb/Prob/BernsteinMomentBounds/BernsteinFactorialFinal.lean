@@ -11,7 +11,7 @@ moments `∑_i E[|ξ_i|^q | F_{i-1}]` (the landed `LatticeProb.condExp_exp_le_of
 per-increment series; the product over the filtration is what sums the exponents).
 
 This file assembles that conditional bound with `LatticeProb.moment_le_of_mgf`
-(`Prob/BernsteinFactorialBound.lean`): the tower property `∫ e^{λS} = ∫ E[e^{λS} | F 0]` turns the
+(`Prob/BernsteinMomentBounds/BernsteinFactorialBound.lean`): the tower property `∫ e^{λS} = ∫ E[e^{λS} | F 0]` turns the
 conditional mgf into the unconditional one, and then Chernoff, the two-sided tail and the
 tail-to-moment step give the actual factorial-Bernstein `r`-th moment bound
 

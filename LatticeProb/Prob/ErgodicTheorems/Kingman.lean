@@ -16,7 +16,7 @@ which is invariant almost everywhere by `ae_gLow_comp`.
 The proof of the almost sure half is Steele's.  The upper bound comes from
 iterating subadditivity, which dominates `g n` by the `n`-th Birkhoff sum of
 `g 1`, so `ae_limsup_div_le` bounds the upper limit by the Birkhoff limit of
-`g 1`, using the pointwise ergodic theorem of `LatticeProb/Prob/Birkhoff.lean`.
+`g 1`, using the pointwise ergodic theorem of `LatticeProb/Prob/ErgodicTheorems/Birkhoff.lean`.
 The lower bound is the block decomposition: for a horizon `N` and a tolerance
 `ε`, split `[0, m)` greedily into blocks on which the family already beats
 `gLow + ε` and single steps elsewhere; the cost of the single steps is

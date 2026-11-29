@@ -5,10 +5,10 @@ The simple walk has a parity obstruction: for neighbouring sites `y` and `z` the
 kernels `P^j(0,y)` and `P^j(0,z)` are supported on complementary sets of times,
 so no cancellation is visible time by time and the schedule decomposition gives
 only `r^{-d/2}` for the difference.  The lazy walk has no such obstruction, and
-`LatticeProb/Walk/GRGrad.lean` proves the gradient bound for its truncated Green
+`LatticeProb/Walk/SimpleRandomWalkKernels/GRGrad.lean` proves the gradient bound for its truncated Green
 function uniformly in the horizon.
 
-What carries the bound across is the profile of `LatticeProb/Walk/BinomWindow.lean`:
+What carries the bound across is the profile of `LatticeProb/Walk/LocalLimitTheorem/BinomWindow.lean`:
 the lazy Green function truncated at `2m` is `∑_k A_{2m}(k) P^k(0,·)`, a smoothed
 version of `2 ∑_{k < m} P^k(0,·)`, and the two differ by the transition window,
 whose mass is `O(√m)` and which sits at times of order `m`, where the kernel is
@@ -18,7 +18,7 @@ window the profile is exponentially close to its full weight `2`, which keeps th
 small times, where the kernel is not small, out of the estimate.
 
 The conclusion is `LatticeProb.exists_srwGreen_gradient`, uniform in the
-truncation, which the infinite-horizon form of `LatticeProb/Walk/SimpleTransfer.lean`
+truncation, which the infinite-horizon form of `LatticeProb/Walk/GreenAndPotential/SimpleTransfer.lean`
 does not give and which is what a sum over horizons needs.
 -/
 import Mathlib

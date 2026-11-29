@@ -32,7 +32,7 @@ general-target smoothing `esseen_smoothing`, and the law-based and random-variab
 `berryEsseen_oneDim`/`berryEsseen_oneDim_indep`).  C1 has no reference formalization and no Mathlib
 infrastructure: the orthant kernel is not the one-dimensional `∏ sin(t_j)/t_j` (an orthant is
 not an integrable difference of boxes in dimension `> 1`), so it must be a Gaussian-smoothed orthant
-indicator with a tail controlled by the orthant estimate in `LatticeProb/Prob/GaussOrthant.lean`, or
+indicator with a tail controlled by the orthant estimate in `LatticeProb/Prob/GaussianComparisonInequalities/GaussOrthant.lean`, or
 else one needs a disintegration of `Measure.pi ν` (absent from Mathlib).  Its consumer D1 — the
 assembly `multivariateBerryEsseen` — is bookkeeping once C1 exists.
 -/

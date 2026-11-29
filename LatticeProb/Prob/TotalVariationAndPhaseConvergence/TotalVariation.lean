@@ -33,7 +33,7 @@ laws are perturbed:
 
 This is the standard tool for comparing a perturbed product law to a
 reference one, complementary to the correlation inequalities of
-`LatticeProb.Prob.Harris`/`LatticeProb.Prob.HarrisVariants` (which compare two
+`LatticeProb.Prob.HarrisInequality.Harris`/`LatticeProb.Prob.HarrisInequality.HarrisVariants` (which compare two
 events under one law, rather than one event under two laws).
 -/
 

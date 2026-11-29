@@ -7,7 +7,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureDerived
 
 The statement `LocalLQGInsertionWeylOffOrigin` has the same binders, quantifiers and conclusion as the source. It is stated for the LP definitions `IsWholePlaneGFF`
 (`LatticeProb/Gauss/GFF.lean`), `IsLQGMeasureOfField`, `IsLQGLimit`, `lqgApprox`, `dyadicScale`, `lqgQ`
-(`LatticeProb/LQG/LQGMeasure.lean`) and `ProfileDerived.dyadicScale_pos` (`LatticeProb/LQG/LQGMeasureDerived.lean`).
+(`LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean`) and `ProfileDerived.dyadicScale_pos` (`LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureDerived.lean`).
 
 Proof: the derivation of the Weyl relation off the origin, adapted from the Lean formalization accompanying
 [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795], with the LP names. The Weyl factor and its test identity, and the

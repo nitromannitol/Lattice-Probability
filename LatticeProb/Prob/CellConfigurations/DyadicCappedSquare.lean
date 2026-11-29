@@ -5,7 +5,7 @@ import LatticeProb.Lattice.Euclidean.CappedSquare
 # The largest square of bounded mass in a dyadic system of the plane
 
 For the dyadic system of the plane with scale `s` and compatible offset sequences `o₁`, `o₂`
-(`LatticeProb.Prob.DyadicSystemSquares`), this file verifies the hypotheses of the general results
+(`LatticeProb.Prob.CellConfigurations.DyadicSystemSquares`), this file verifies the hypotheses of the general results
 of `LatticeProb.Lattice.Euclidean.CappedSquare` on the square `Ŝ_m^w` of Gwynne, Miller and Sheffield
 (*An invariance principle for ergodic scale-free random environments*, arXiv 1807.07515, (2.1)
 and Lemma 2.2):

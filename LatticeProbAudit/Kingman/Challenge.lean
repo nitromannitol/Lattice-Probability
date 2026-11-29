@@ -6,7 +6,7 @@ import Mathlib
 Mathlib-only comparator challenge for Kingman's subadditive ergodic theorem as
 the library proves it: `LatticeProb.ae_tendsto_div` (the almost sure half) and
 `LatticeProb.tendsto_integral_div` (the half about the means), both in
-`LatticeProb/Prob/Kingman.lean`.
+`LatticeProb/Prob/ErgodicTheorems/Kingman.lean`.
 
 Content: let `T` preserve a finite measure `μ`, and let `g n` be measurable,
 integrable, subadditive along `T`, that is `g (m + n) x ≤ g m x + g n (T^m x)`,

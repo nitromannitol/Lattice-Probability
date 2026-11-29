@@ -13,7 +13,7 @@ remaining increment is large.
 Nothing here is about a particular process: the independence, the disjointness
 and the inclusion enter as hypotheses, and the conclusion is the inequality
 between the two probabilities.  The application to Brownian motion is in
-`LatticeProb/Prob/BrownianMax.lean`.
+`LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean`.
 -/
 import Mathlib
 

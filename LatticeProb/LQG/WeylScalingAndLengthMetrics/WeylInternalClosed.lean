@@ -14,8 +14,8 @@ telescoping over a partition bounds the `E`-length of the path. The proof uses o
 
 Provenance: the arclength reparametrization lemmas are adapted from the Lean formalization accompanying
 [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795], with the namespace changed to `LatticeProb.LQG` and the
-imports changed to Mathlib and `LatticeProb.LQG.LengthMetric`. The Weyl comparison lemmas are adapted from the same
-source. The arclength and curve-length lemmas they use are the `LatticeProb.LQG` declarations of `LatticeProb/LQG/LengthMetricDerived.lean`, imported here
+imports changed to Mathlib and `LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric`. The Weyl comparison lemmas are adapted from the same
+source. The arclength and curve-length lemmas they use are the `LatticeProb.LQG` declarations of `LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetricDerived.lean`, imported here
 -/
 
 namespace LatticeProb.LQG

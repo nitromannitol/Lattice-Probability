@@ -4,7 +4,7 @@ import LatticeProb.Prob.InducedMap.Ergodicity
 # Iterates of the induced map
 
 The `j`-th iterate of `inducedMap T A` is the `T`-iterate along the Birkhoff sum of the return
-time (used by `LatticeProb.Prob.KingmanLinear`); pulling `ae_retTime_pos` back along the
+time (used by `LatticeProb.Prob.ErgodicTheorems.KingmanLinear`); pulling `ae_retTime_pos` back along the
 quasi-measure-preserving iterates of `inducedMap T A` shows every iterate lands back in `A` at a
 positive return time, for a.e. starting point in `A`.
 -/

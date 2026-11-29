@@ -1,18 +1,18 @@
 /-
 The Laplace transform of the negated one-site law, in two parameter regimes:
 a quadratic bound `exp(Cμ²)` for `μ ≤ 1`, which is what a centred law with an
-exponential moment gives through `LatticeProb.Prob.SubGaussian`, and the bound
+exponential moment gives through `LatticeProb.Prob.MomentInequalities.SubGaussian`, and the bound
 `exp(Cμ^(γ/(γ-1)))` for `μ ≥ 1`, which is what a stretched-exponential lower
 tail with exponent `γ > 1` gives through Young's inequality.
 
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/Mgf.lean`. The
 source file's own import, `Sandpile.Support.SubExponential`, is a full
-duplicate of `LatticeProb.Prob.SubGaussian` (identical declaration set,
+duplicate of `LatticeProb.Prob.MomentInequalities.SubGaussian` (identical declaration set,
 verified directly): every fact this file needs from it
 (`subGaussianOn_of_exp_moment`, `integrable_id_of_exp_moment`) is already in
 the library under that name. The bound by the half-line masses is named
 `lintegral_exp_neg_le_tsum_Iic` here, since `LatticeProb.lintegral_exp_neg_le` is the bound of
-`LatticeProb.Prob.LaplaceNegMoment`.
+`LatticeProb.Prob.MomentInequalities.LaplaceNegMoment`.
 -/
 import LatticeProb.Prob.MomentInequalities.SubGaussian
 

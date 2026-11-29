@@ -6,7 +6,7 @@ import LatticeProb.Walk.GreenAndPotential.LineKernel
 
 `lineGauss s k = (2πs)^{-1/2} e^{-k²/(2s)}` is the Gaussian of variance `s` at the integer `k`.
 This module proves the ingredients of the local limit theorem for `lineKernel`
-(`LatticeProb/Walk/LineKernelLocalLimit.lean`). The Gaussian integral along every horizontal
+(`LatticeProb/Walk/GreenAndPotential/LineKernelLocalLimit.lean`). The Gaussian integral along every horizontal
 line `Im z = l` is computed exactly; on the line `Im z = l` with `|l| ≤ 1/2`, the lattice and
 the Gaussian integrands differ by `O(s(θ⁴ + l⁴))` against a Gaussian in `θ`; and after the
 contour shift, `2π(lineKernel s k - lineGauss s k)` splits into the integral of that

@@ -4,7 +4,7 @@ The relative entropy between two Gaussians of a common variance.
 Mathlib has `InformationTheory.klDiv` and the Gaussian density, but no relative
 entropy between two Gaussians.  The one-dimensional value is `m²/(2v)` for means
 `0` and `m` and variance `v`; the finite product form is in
-`LatticeProb/Prob/KlDivGaussianPi.lean`.
+`LatticeProb/Prob/GaussianConcentrationAndLogSobolev/KlDivGaussianPi.lean`.
 -/
 import Mathlib
 

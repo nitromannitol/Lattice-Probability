@@ -7,7 +7,7 @@ has a volume-normalised mean that converges along the cubes `[0, n)^d`: `akcoglu
 proves `(∫ f (latticeCube d n) dμ) / n^d → L` for some `L`. Subadditivity is required only for a
 box split into two boxes, which is all that cube partitions use and what the random Abelian
 sandpile verifies (its boxes are connected). The one-parameter theorem is
-`LatticeProb.Prob.Kingman`, proved there for both halves by Steele's argument; the almost sure
+`LatticeProb.Prob.ErgodicTheorems.Kingman`, proved there for both halves by Steele's argument; the almost sure
 half here needs a multiparameter ergodic theorem the library does not yet have, so only the mean
 half is proved.
 

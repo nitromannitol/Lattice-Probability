@@ -1,7 +1,7 @@
 /-
 # Li--Shao normal comparison: the mixed-derivative orthant integral (route item 4)
 
-Continuing `LatticeProb/Prob/NormalComparisonOrthantDeriv.lean`.  There the orthant box-Fubini
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantDeriv.lean`.  There the orthant box-Fubini
 (`integral_Iic_cons`, `integral_Iic_cons₂`) peels the coordinates `0` and `1` off the orthant
 `Set.Iic b ⊆ (Fin (m+2) → ℝ)`, producing the nesting `∫ x₀ ∫ x₁ ∫ x''`, while the
 two-dimensional fundamental theorem of calculus `integral_integral_mixed_deriv` is stated for

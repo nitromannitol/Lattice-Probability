@@ -3,8 +3,8 @@
 
 Li--Shao normal comparison, route items 3 and 4 (`scratch/pk/normalcompare-route.md`).  The mixed
 derivative integration by parts `LatticeProb.integral_Iic_mixed_deriv₂`
-(`LatticeProb/Prob/NormalComparisonOrthantMixed.lean`) needs, for the density
-`p = covDensity S` of `N(0, S)` (`LatticeProb/Prob/GaussCovDensity.lean`) and `a x = S⁻¹ *ᵥ x`,
+(`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantMixed.lean`) needs, for the density
+`p = covDensity S` of `N(0, S)` (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensity.lean`) and `a x = S⁻¹ *ᵥ x`,
 the integrability on `Set.Iic b` of
 
   `∂_i p = -(a x)_i p`  and  `∂_j ∂_i p = ((a x)_i (a x)_j - S⁻¹ i j) p`.

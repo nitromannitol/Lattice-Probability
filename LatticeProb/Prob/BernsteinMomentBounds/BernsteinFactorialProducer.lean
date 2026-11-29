@@ -1,7 +1,7 @@
 /-
 # The raw-factorial conditional-exponential producer
 
-`LatticeProb.condExp_exp_le_of_factorial` (`Prob/BernsteinSteps.lean`) bounds the conditional
+`LatticeProb.condExp_exp_le_of_factorial` (`Prob/BernsteinMomentBounds/BernsteinSteps.lean`) bounds the conditional
 exponential moment of a centred increment `X` by the **constant** Bernstein exponent
 `exp (lam^2 v / (2 (1 - a lam)))`, from per-increment factorial-moment bounds.  The `Parking`
 clause 2 hypothesis, however, is a bound on the *sum over the increments* of the conditional

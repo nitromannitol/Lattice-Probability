@@ -77,7 +77,7 @@ theorem pos_succ {d n : ℕ} (w : Fin n → Dir d) (i : ℕ) (hi : i < n) :
   simp
 
 /-- Past the length of the word the position is frozen at the total displacement.
-This is an artefact of the finite-horizon model of `LatticeProb.Walk.Basic`; the paper's
+This is an artefact of the finite-horizon model of `LatticeProb.Walk.SimpleRandomWalkKernels.Basic`; the paper's
 walk is never evaluated past time `n`. -/
 theorem pos_of_length_le {d n : ℕ} (w : Fin n → Dir d) {k : ℕ} (hk : n ≤ k) :
     pos w k = ∑ t : Fin n, dirVec (w t) :=

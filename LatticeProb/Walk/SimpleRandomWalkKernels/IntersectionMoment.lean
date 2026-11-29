@@ -12,7 +12,7 @@ number `I(X, Y) = ∑_{i,j ≥ 0} 1{X_i = Y_j}` of their intersections has
 *Intersections of Random Walks*, proof of Theorem 3.3.2 with Proposition 3.2.1). The proof writes
 `I = ∑_z L_X(z) L_Y(z)` through the local times, bounds `E_x[L(z) L(w)]` by the Green function
 over the two orderings of the visits, and sums the resulting four products with the convolution
-bounds of `LatticeProb.Walk.GreenPointwise`.
+bounds of `LatticeProb.Walk.GreenAndPotential.GreenPointwise`.
 -/
 
 open MeasureTheory

@@ -3,7 +3,7 @@ import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChains
 /-!
 # Gluing along fine chains, pair by pair
 
-`LatticeProb.Topology.LocalAgreementChains` glues two locally agreeing distance functions `d₁, d₂` on a set `D`
+`LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChains` glues two locally agreeing distance functions `d₁, d₂` on a set `D`
 from the fine-chain property `HasFineChains D d` at *all* pairs of `D`. The proof of the one-sided bound
 `d₂ x y ≤ d₁ x y` uses the chains of `d₁` for the single pair `(x, y)` only. This module records that.
 

@@ -1,6 +1,6 @@
 /-
 Generic packaging of the library's own Kolmogorov-Chentsov boundedness theorem
-(`LatticeProb.kolmogorovBoundPi`, from the module `LatticeProb.Prob.KolmogorovBound`) into a
+(`LatticeProb.kolmogorovBoundPi`, from the module `LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound`) into a
 `Good`/`M`/`hGoodBound`/`hgoodtail` shape suited to a continuum random field built as a
 countable increasing union of boxes.
 

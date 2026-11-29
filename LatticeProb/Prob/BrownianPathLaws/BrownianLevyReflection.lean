@@ -13,7 +13,7 @@ survival probability `P (∀ s ≤ T, -a ≤ B s - B 0)` at least `P (|B T - B 0
 of order `a / √T`.
 
 The route is Lévy's inequality on a finite grid, as for the Gaussian maximal estimate in
-`LatticeProb/Prob/BrownianMax.lean`: no reflection principle at stopping times and no
+`LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean`: no reflection principle at stopping times and no
 continuous-time martingale theory is needed.  If the path first passes `a` at the grid point
 `t k`, it ends above `a` as soon as the increment from `t k` to the last grid point is
 nonnegative; that increment is independent of the first passage event and is a centred Gaussian

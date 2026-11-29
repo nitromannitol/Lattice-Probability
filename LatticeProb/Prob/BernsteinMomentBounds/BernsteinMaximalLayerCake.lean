@@ -1,7 +1,7 @@
 /-
 # The weak-type / truncation step toward the `L^p` Doob maximal inequality
 
-`LatticeProb.integral_rpow_eq_integral_meas_le` (`Prob/BernsteinLayerCake.lean`) is the Bochner
+`LatticeProb.integral_rpow_eq_integral_meas_le` (`Prob/BernsteinMomentBounds/BernsteinLayerCake.lean`) is the Bochner
 layer-cake identity `∫ M^p dμ = ∫_0^∞ p t^{p-1} μ{M ≥ t} dt`.  Feeding the
 weak-type (Doob) bound
 `μ{M ≥ t} ≤ t⁻¹ ∫_{M ≥ t} f` into the integrand turns it into the

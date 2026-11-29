@@ -1,7 +1,7 @@
 /-
 # Raw-factorial producer, part three: the exponent-sum interchange and majorant value
 
-`LatticeProb.summable_expMomentSeries` (`Prob/BernsteinFactorialProducerTwo.lean`) makes each
+`LatticeProb.summable_expMomentSeries` (`Prob/BernsteinMomentBounds/BernsteinFactorialProducerTwo.lean`) makes each
 per-increment exponent series `d_λ(i) = ∑_{q≥2} (λ^q/q!) E[|ξ_i|^q | m]` summable.  To run
 the
 super-martingale consumer the exponents must be **added over the increments**, and the raw

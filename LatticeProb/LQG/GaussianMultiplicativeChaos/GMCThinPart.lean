@@ -10,7 +10,7 @@ Let `h` be a whole-plane GFF with circle averages `h_r(z)`, and write `X_z = h_�
 Then `ε^{γ²/2} T_z` is the thin-point part of the coarse-to-fine increment
 `(ε/2)^{γ²/2} e^{γ (X_z + D_z)} - ε^{γ²/2} e^{γ X_z}` (`LatticeProb.Gauss.rpow_mul_exp_add_sub_eq`).
 
-This file integrates the pointwise thin-point bounds of `LatticeProb.LQG.GMCPointwiseMoments` against a weight `g`
+This file integrates the pointwise thin-point bounds of `LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments` against a weight `g`
 (the second half of the truncated second-moment method of Duplantier-Sheffield 2011, Section 3):
 * `integral_sq_integral_thin_le`: for `α ≤ 2γ` and `g` supported where `‖z‖ + ε ≤ R`,
   `E[(∫ g T dν)²] ≤ (2^{γ²} - 1) e^{L (2γ² - (2γ - α)²/2)} ∫∫_{‖z - w‖ < 2ε} |g(z)| |g(w)| dν(z) dν(w)`;

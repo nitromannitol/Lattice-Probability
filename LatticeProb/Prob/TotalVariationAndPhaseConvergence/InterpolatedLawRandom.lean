@@ -4,7 +4,7 @@ import LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLawMeasura
 /-!
 # Measurability of interpolated laws with random cells
 
-In `LatticeProb.Prob.InterpolatedLawMeasurable` the covering sets `H k` were fixed and only the components `Q k`
+In `LatticeProb.Prob.TotalVariationAndPhaseConvergence.InterpolatedLawMeasurable` the covering sets `H k` were fixed and only the components `Q k`
 depended on the parameter. Here the sets themselves depend measurably on a parameter `ω` (through their distance
 functions `ω ↦ infDist z (H ω k)`), and the covering and local finiteness hypotheses of the interpolated law need
 hold only for almost every `ω`.

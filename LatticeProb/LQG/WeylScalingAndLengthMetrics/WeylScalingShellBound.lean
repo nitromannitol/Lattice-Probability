@@ -5,7 +5,7 @@ import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylLogTruncation
 # Bounds on the extended Weyl scaling along curves and over shells
 
 Let `D` be a Euclidean length metric on `ℂ`, `ξ ∈ ℝ` and `f : ℂ → ℝ`. The Weyl scaling `e^{ξ f} · D` (`weylScaling`)
-takes values in `[0, ∞]`. The bounds of `LatticeProb.LQG.WeylPiecewiseLength` and `LatticeProb.LQG.WeylShellChaining`
+takes values in `[0, ∞]`. The bounds of `LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylPiecewiseLength` and `LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylShellChaining`
 bound the length of a curve for a real-valued metric `E` with `E = e^{ξ f} · D`, which presupposes that the Weyl
 scaling is finite everywhere. This file proves the same bounds for the extended value of the Weyl scaling itself, so
 that they apply before finiteness is known. For the weight `f = -α log |·|` of a logarithmic singularity at `0` with

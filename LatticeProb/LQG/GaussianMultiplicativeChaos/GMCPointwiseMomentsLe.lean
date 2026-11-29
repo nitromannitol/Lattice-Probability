@@ -3,7 +3,7 @@ import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments
 /-!
 # Pointwise exponential moments of circle averages at a general scale ratio
 
-This is the version of `LatticeProb.LQG.GMCPointwiseMoments` for the increment `D = h_s(z) - h_ε(z)` between the
+This is the version of `LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments` for the increment `D = h_s(z) - h_ε(z)` between the
 circle averages of radii `s` and `ε`, for arbitrary `0 < s ≤ ε`, instead of the dyadic increment `s = ε / 2`.
 With `X = h_ε(z) - h_R(0)` (law `N(0, log (R / ε))`) the increment `D` has law `N(0, log (ε / s))` and is independent
 of `X` (and of `(X_z, X_w, D_w)` when `2 ε ≤ |z - w|`). The martingale increment

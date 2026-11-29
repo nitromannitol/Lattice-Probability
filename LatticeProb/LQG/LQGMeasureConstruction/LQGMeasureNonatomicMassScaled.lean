@@ -32,7 +32,7 @@ def rescaledBallMassEvent {Ω : Type*} (γ : ℝ) (hcirc : Ω → ℝ → ℂ �
         ENNReal.ofReal (dyadicScale k ^ (γ * lqgQ γ) * Real.exp (γ * hcirc ω (dyadicScale k) 0) * r ^ βplus)}
 
 /-- The uniform rescaled ball-mass step, Ding-Gwynne Lemma 3.8 for the rescaled fields uniformly in the scale. A
-definition; proved in the module `LatticeProb.LQG.LQGMeasureNonatomicMassRescaled`. -/
+definition; proved in the module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomicMassRescaled`. -/
 def RescaledBallMassUniformStepLP : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 →
   ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ) (hcirc : Ω → ℝ → ℂ → ℝ)
@@ -42,7 +42,7 @@ def RescaledBallMassUniformStepLP : Prop :=
       P (rescaledBallMassEvent γ hcirc μ₀ R βplus βminus k r)ᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) + 1) ^ 2 * r ^ p)
 
 /-- The multiscale ball-mass step of arXiv:2208.11795, Lemma 2.4: the multiscale ball bound for `h^ℂ` around the origin, with
-polynomially high probability. A definition; proved in the module `LatticeProb.LQG.LQGMeasureNonatomicMassRescaled`. -/
+polynomially high probability. A definition; proved in the module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomicMassRescaled`. -/
 def WholePlaneScaledBallMassStepLP : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 →
   ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) (hC : Ω → (ℂ → ℝ) → ℝ) (hcirc : Ω → ℝ → ℂ → ℝ)

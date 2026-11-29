@@ -9,7 +9,7 @@ import LatticeProb.Walk.SimpleRandomWalkKernels.Range
 Lower bounds for the truncated Green function of the simple random walk at the origin.
 
 `exists_le_srwGreen_one_dim` and `exists_le_srwGreen_two_dim` give the matching lower halves of
-the max-norm rates proved in `LatticeProb/Walk/SRWGreenSup.lean`: `srwGreen 1 n 0 ≳ √n` and
+the max-norm rates proved in `LatticeProb/Walk/SimpleRandomWalkKernels/SRWGreenSup.lean`: `srwGreen 1 n 0 ≳ √n` and
 `srwGreen 2 n 0 ≳ log n`.  They are the two-sided companion of the upper bounds
 `srwGreen_one_dim_le` and `srwGreen_two_dim_le`, and the `d ≥ 3` case needs nothing new
 (`LatticeProb.one_le_srwGreen_origin`).

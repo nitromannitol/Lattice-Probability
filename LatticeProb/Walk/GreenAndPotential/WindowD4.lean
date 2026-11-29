@@ -4,7 +4,7 @@ The dimension-four window estimates.
 In dimension four the return probability is of order `s^{-2}`, so the kernel
 summed over a window of times `[m, n)` is of order `1/m`, and the `ℓ²` mass of
 that window is of order `log(n/m)`.  Both are elementary consequences of the
-identity of `LatticeProb/Walk/GreenSq.lean`,
+identity of `LatticeProb/Walk/GreenAndPotential/GreenSq.lean`,
 
   `∑_z (∑_{a ∈ S} p_a(0,z)) (∑_{b ∈ T} p_b(0,z)) = ∑_{a ∈ S} ∑_{b ∈ T} p_{a+b}(0,0)`,
 

@@ -2,7 +2,7 @@
 The Euclidean norm on the lattice: the volume of a ball, and the radial series
 it controls.
 
-The sup-norm shells of `LatticeProb/Walk/Shells.lean` count the lattice; what
+The sup-norm shells of `LatticeProb/Walk/GreenAndPotential/Shells.lean` count the lattice; what
 the estimates of the papers are written in is the Euclidean norm of the notation
 section.  The sup-norm is at most the Euclidean norm and the Euclidean norm is
 at most `√d` times the sup-norm, so a ball of Euclidean radius `R` sits inside

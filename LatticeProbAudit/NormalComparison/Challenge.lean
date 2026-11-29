@@ -6,7 +6,7 @@ import Mathlib
 Mathlib-only comparator challenge for the normal comparison inequality of Li and Shao
 (*Probability Theory and Related Fields* 122 (2002), Corollary 2.1), specialised to nonnegative
 correlations, `LatticeProb.normalComparison_exists` in
-`LatticeProb/Prob/NormalComparisonFinal.lean`.
+`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonFinal.lean`.
 
 Content: there is a constant `C > 0` such that, for every dimension `m`, every variance `v > 0`,
 every positive semidefinite `m × m` matrix `S` with constant diagonal `v` and nonnegative entries,

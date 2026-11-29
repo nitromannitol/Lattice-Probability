@@ -1,7 +1,7 @@
 /-
 # Li--Shao normal comparison: the integrated bivariate contribution
 
-Continuing `LatticeProb/Prob/NormalComparison.lean` (commit `3833332`) and the
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean` (commit `3833332`) and the
 route `scratch/pk/normalcompare-route.md`.  The smart-path derivative is a sum of
 boundary contributions, one for each pair `i < j`, and after the conditional
 factorisation each contribution is at most the bivariate density at the running

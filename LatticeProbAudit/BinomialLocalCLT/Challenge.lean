@@ -5,7 +5,7 @@ import Mathlib
 
 Mathlib-only comparator challenge for the binomial local central limit theorem
 with an explicit `1/m` error, `LatticeProb.BinomialLCLT.exists_binomPMF_localCLT`
-in `LatticeProb/Walk/BinomialLocalCLT.lean`.
+in `LatticeProb/Walk/LocalLimitTheorem/BinomialLocalCLT.lean`.
 
 Content: there is a constant `C` such that for every `m ≥ 1` and every integer
 `j` with `|j| ≤ m` and `j ≡ m (mod 2)`,

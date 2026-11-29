@@ -18,7 +18,7 @@ only involves measurable maps of the law. Tools:
 
 * `exists_skorokhod_representation_sb` — Skorokhod's representation theorem (Billingsley,
   *Convergence of Probability Measures*, 2nd ed., Thm 6.7; proof copied from
-  `exists_skorokhod_representation_of_pseudoMetric`, Prob/Skorokhod.lean) with in addition a
+  `exists_skorokhod_representation_of_pseudoMetric`, Prob/WeakConvergenceAndTightness/Skorokhod.lean) with in addition a
   **standard Borel** underlying space (the product space of Billingsley's construction).
 * `comap_le_aeClosure_of_rep` — if on a standard Borel space a measurable `Z` a.s. takes values
   in a set `Good` on which `G` is constant along the fibres of `R`, then `σ(G) ⊆ σ(R)` mod null

@@ -3,7 +3,7 @@
 
 The Bernstein tail is integrable against a nonnegative real moment weight.
 The proof uses the Gaussian and exponential comparison in
-`LatticeProb.Prob.BernsteinIntegrate`.
+`LatticeProb.Prob.BernsteinMomentBounds.BernsteinIntegrate`.
 -/
 import Mathlib
 

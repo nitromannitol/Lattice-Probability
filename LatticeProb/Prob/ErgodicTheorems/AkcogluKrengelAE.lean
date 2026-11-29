@@ -22,8 +22,8 @@ A set function `f` on boxes of `ℤ^d`, stationary under a measure-preserving ac
 lattice, bounded by a multiple of the volume, and subadditive when a box splits into two boxes,
 has a volume-normalised limit along the cubes `[0, n)^d` almost surely: `akcoglu_krengel` proves
 `f (latticeCube d n) ω / n^d → L ω` for a.e. `ω`. The mean half is
-`LatticeProb.akcoglu_krengel_mean` (`LatticeProb/Prob/AkcogluKrengel.lean`), proved there by a
-multiparameter Fekete argument; the one-parameter theorem is `LatticeProb.Prob.Kingman`.
+`LatticeProb.akcoglu_krengel_mean` (`LatticeProb/Prob/ErgodicTheorems/AkcogluKrengel.lean`), proved there by a
+multiparameter Fekete argument; the one-parameter theorem is `LatticeProb.Prob.ErgodicTheorems.Kingman`.
 
 This file only imports its children, one per proof step, under `LatticeProb/Prob/AkcogluKrengelAE/`.
 

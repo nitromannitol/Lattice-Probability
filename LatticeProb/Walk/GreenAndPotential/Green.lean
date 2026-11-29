@@ -9,7 +9,7 @@ alone, so every estimate is an estimate at the origin.
 
 The upper bounds come from the sup bound `Q^r(0,x) = O(r^{-d/2})` of
 `LatticeProb.iterate_delta0_sup_bound` together with the three series bounds of
-`LatticeProb.Walk.Series`, and are the ones the papers cite.  The lower bounds
+`LatticeProb.Walk.SimpleRandomWalkKernels.Series`, and are the ones the papers cite.  The lower bounds
 come from the opposite estimate `Q^r(0,0) ≥ (4r+1)^{-d/2}`, which needs no local
 limit theorem: the coordinate decomposition writes `Q^r(0,0)` as an average over
 schedules of a product of one-dimensional central weights, each schedule spends
@@ -90,7 +90,7 @@ theorem lazyKernel_eq (k : ℕ) (y x : Site d) :
   exact Q_iterate_translate _ y k x
 
 /-- The truncated Green function depends only on the displacement, and at the
-origin it is the `g_R` of `LatticeProb.Walk.Lazy`. -/
+origin it is the `g_R` of `LatticeProb.Walk.SimpleRandomWalkKernels.Lazy`. -/
 theorem lazyGreen_eq (n : ℕ) (y x : Site d) : lazyGreen n y x = gR n (x - y) := by
   unfold lazyGreen gR
   exact Finset.sum_congr rfl fun k _ => lazyKernel_eq k y x

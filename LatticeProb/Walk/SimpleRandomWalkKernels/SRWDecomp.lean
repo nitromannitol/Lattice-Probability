@@ -9,7 +9,7 @@ kernel `∏_i s_{N_i(c)}(x_i)`, where `N_i(c)` counts the times at which `c`
 selects coordinate `i` and `s_n` is the one-dimensional simple walk kernel.
 That is `LatticeProb.srwHeat_eq_sched` below.
 
-This mirrors `LatticeProb.iterate_delta0_eq` of `LatticeProb/Walk/Decomp.lean`,
+This mirrors `LatticeProb.iterate_delta0_eq` of `LatticeProb/Walk/SimpleRandomWalkKernels/Decomp.lean`,
 which does the same for the lazy walk.  The only difference is the one-step
 identity: the lazy walk keeps a holding term of weight `1/2`, while here the two
 neighbours carry weight `1/2` each and there is no holding term.

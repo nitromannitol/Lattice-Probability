@@ -3,10 +3,10 @@
 
 Li--Shao normal comparison (`scratch/pk/normalcompare-route.md`, item 5).  Let `S` be a positive
 semidefinite matrix with constant diagonal `v > 0`, and `S_t = (1 - t) • (v • 1) + t • S` the smart
-path (`LatticeProb/Prob/NormalComparison.lean`).  For `t ∈ [0, 1)` the matrix `S_t` is positive
+path (`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean`).  For `t ∈ [0, 1)` the matrix `S_t` is positive
 definite, and the boundary integral of `covDensity S_t` over the orthant of the remaining
 coordinates at the corner point `pairCorner σ b` (`integral_Iic_partial2_covDensity` of
-`LatticeProb/Prob/GaussCovDensityOrthant.lean`) is nonnegative and at most the bivariate Gaussian
+`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityOrthant.lean`) is nonnegative and at most the bivariate Gaussian
 density at variance `v` and correlation `t * S (σ 0) (σ 1) / v`.
 
 ## Route
@@ -14,9 +14,9 @@ density at variance `v` and correlation `t * S (σ 0) (σ 1) / v`.
 * `abs_apply_le_of_posSemidef_diag`: the quadratic form of `S` at `e_i ± e_j` is nonnegative, which
   gives `2 v ± 2 S i j ≥ 0`.
 * `boundary_covDensity_path_le`: the marginal bound `integral_Iic_pairCorner_covDensity_le`
-  (`LatticeProb/Prob/GaussCovDensityMarginal.lean`) reduces the boundary integral to the `2 × 2`
+  (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityMarginal.lean`) reduces the boundary integral to the `2 × 2`
   density, whose matrix is `!![v, c; c, v]` with `c = t * S (σ 0) (σ 1)` and `|c| < v`, so
-  `covDensity_two_cov` (`LatticeProb/Prob/GaussCovDensityTwo.lean`) identifies it with
+  `covDensity_two_cov` (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityTwo.lean`) identifies it with
   `bivariateGaussDensity v (c / v)`.
 -/
 import Mathlib

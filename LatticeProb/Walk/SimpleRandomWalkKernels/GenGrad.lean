@@ -3,7 +3,7 @@ The same-parity total-variation gradient of the simple random walk, in every
 dimension.
 
 The Green-function estimate asks for `∑_y |p_n(x,y) - p_n(w,y)| ≤ C |x-w| n^{-1/2}`
-when `x` and `w` have the same parity.  `LatticeProb/Walk/ShiftGrad.lean` reduces
+when `x` and `w` have the same parity.  `LatticeProb/Walk/SimpleRandomWalkKernels/ShiftGrad.lean` reduces
 that to the shift by a SUM OF TWO signed unit vectors, and this file proves the
 bound for such a shift.
 

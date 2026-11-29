@@ -1,7 +1,7 @@
 /-
 # Li--Shao normal comparison: the bivariate density along the path on `[0, T]`
 
-Continuing `LatticeProb/Prob/NormalComparisonOrthant.lean` (route items 6 + 7).  The
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthant.lean` (route items 6 + 7).  The
 assembly integrates the derivative of the orthant probability over `[0, T]` with
 `T < 1`, because at `t = 1` the smart path degenerates when a pair correlation
 `r = S i j / v` equals `1`.  This file supplies the `[0, T]` version of the integrated

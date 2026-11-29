@@ -1,7 +1,7 @@
 /-
 The law of simple random walk and of the lazy walk on infinite paths.
 
-`LatticeProb.Walk.Path` carries the law of the first `n` steps as a probability
+`LatticeProb.Walk.SimpleRandomWalkKernels.Path` carries the law of the first `n` steps as a probability
 mass function on the finite type of words.  Here the same walk is built on
 infinite paths, as the product measure `Measure.infinitePi` of the one-step
 laws, which is Mathlib's form of the Ionescu-Tulcea construction for an
@@ -14,7 +14,7 @@ measure is the product of the one-step masses.
 The lazy walk holds with probability `1/2` and otherwise steps to a uniform
 neighbour, so its one-step law is carried by `Option (Dir d)`, the extra point
 being the hold.  Its transition operator on functions is the `Q` of
-`LatticeProb.Walk.Lazy`, and `LatticeProb.Q_eq_pushforward` is the statement
+`LatticeProb.Walk.SimpleRandomWalkKernels.Lazy`, and `LatticeProb.Q_eq_pushforward` is the statement
 that averaging a function over the neighbours and pushing a measure forward by
 one step are the same operator.
 -/
@@ -93,7 +93,7 @@ theorem preimage_take_singleton {d n : ℕ} (w : Fin n → Dir d) :
     exact hi
 
 /-- The law of the first `n` steps of the infinite path is the law of the first
-`n` steps of `LatticeProb.Walk.Path`. -/
+`n` steps of `LatticeProb.Walk.SimpleRandomWalkKernels.Path`. -/
 theorem pathLaw_map_take (d n : ℕ) [NeZero d] :
     (pathLaw d).map (take d n) = walkLaw d n := by
   refine Measure.ext_of_singleton fun w => ?_

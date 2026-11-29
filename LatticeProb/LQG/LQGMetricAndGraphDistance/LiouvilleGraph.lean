@@ -7,7 +7,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure
 General copies of the Liouville graph-distance objects of Ding and Gwynne, arXiv:1807.01072v3, Definition 1.3, and of the
 whole-plane LQG dimension characterization of their Theorem 1.4, at the generality of their source. They are stated over
 the whole-plane field layer of `LatticeProb/Gauss/GFF.lean` (namespace `LatticeProb.Gauss`) and the γ-LQG measure of
-`LatticeProb/LQG/LQGMeasure.lean` (namespace `LatticeProb.LQG`).
+`LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean` (namespace `LatticeProb.LQG`).
 
 * `LatticeProb.LQG.IsLiouvilleGraphCover μ ε z w count`: `count` balls of positive radius and `μ`-mass at most `ε`
   cover a path from `z` to `w`.

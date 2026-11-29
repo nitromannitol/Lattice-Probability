@@ -18,10 +18,10 @@ component of `ℂ \ K` is a simple loop. The classical proof splits into three i
 
 `torhorstSimpleLoop_of_ingredients` assembles them: given the three statements, Torhorst's theorem holds. The
 remaining facts of the assembly (the frontier is compact and has two points) are proved in
-`LatticeProb.Topology.ComplementComponents`. Ingredient 3 is
-`nonempty_homeomorph_circle_of_forall_not_isPreconnected_diff_pair` (`LatticeProb.Topology.CircleCharacterization`),
+`LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents`. Ingredient 3 is
+`nonempty_homeomorph_circle_of_forall_not_isPreconnected_diff_pair` (`LatticeProb.Topology.CrosscutsAndCutPoints.CircleCharacterization`),
 so `torhorstSimpleLoop_of_unicoherent_of_pairSeparates` needs only ingredients 1 and 2. Ingredient 1 is
-`isConnected_frontier_of_mem_connectedComponentsIn_compl` (`LatticeProb.Topology.Unicoherence`), so
+`isConnected_frontier_of_mem_connectedComponentsIn_compl` (`LatticeProb.Topology.CrosscutsAndCutPoints.Unicoherence`), so
 `torhorstSimpleLoop_of_pairSeparates` needs only ingredient 2.
 -/
 

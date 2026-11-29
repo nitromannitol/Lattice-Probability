@@ -1,7 +1,7 @@
 /-
 # Li--Shao normal comparison: the orthant transport to `EuclideanSpace`, signed form
 
-Continuing `LatticeProb/Prob/NormalComparisonOrthantDeriv.lean`, where
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantDeriv.lean`, where
 `lintegral_orthant_eq` transports the `ℝ≥0∞`-valued orthant integral on
 `EuclideanSpace ℝ (Fin n)` to `Set.Iic b ⊆ (Fin n → ℝ)` along the volume-preserving
 `WithLp.toLp 2`.  Route item 4 integrates the *signed* mixed derivative `∂_i ∂_j p` of the

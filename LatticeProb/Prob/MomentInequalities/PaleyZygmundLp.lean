@@ -14,7 +14,7 @@ and, solving for the probability,
   `P(t < X) ≥ ((E X - t) / (E X^p)^{1/p})^q`.
 
 This is the `L^p` form of the second moment method: with `p = 2` it is the classical
-Paley-Zygmund inequality (see `LatticeProb/Prob/PaleyZygmund.lean` for the Bochner-integral
+Paley-Zygmund inequality (see `LatticeProb/Prob/MomentInequalities/PaleyZygmund.lean` for the Bochner-integral
 version), while exponents `p` close to `1` give lower bounds `P(t < X) ≳ (E X / ‖X‖_p)^q` with
 large `q`, the form used to turn a lower bound for an expected exit time and an upper bound for
 its higher moments into a lower bound for the probability that the exit time is large.

@@ -11,7 +11,7 @@ function `F` of finitely many pairings `(h, φ_i)` with test functions,
 `E [F ((h, φ_i)_i) ∫ g dμ] = ∫ g(z) E [F ((h, φ_i) + γ ∫ φ_i(x) Cov (h(x), h(z)) dx)_i] dz`.
 It is the limit of the approximate Palm identity `integral_mul_integral_lqgApprox_eq` along the dyadic scales:
 the left-hand sides converge by the `L¹` convergence of the approximations, the right-hand sides by dominated
-convergence, using the covariance limits of `LatticeProb.LQG.MarkedRootingCov`.
+convergence, using the covariance limits of `LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCov`.
 
 ## Main statements
 

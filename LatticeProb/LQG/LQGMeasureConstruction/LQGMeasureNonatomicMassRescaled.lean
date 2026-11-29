@@ -12,7 +12,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs
 
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Lemma 2.4. The uniform rescaled ball-mass step is proved from the literature input `WholePlaneLQGBallMassBoundsLP`
-(Ding-Gwynne 2020, Lemma 3.8; module `LatticeProb.LQG.LQGMeasureInputs`, used as a hypothesis), the affine invariance
+(Ding-Gwynne 2020, Lemma 3.8; module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`, used as a hypothesis), the affine invariance
 `wholePlaneGFFAffineInvariance_lp`, the coordinate change `LQGMeasureCoordChangeLP` at `α₀ = 0` (hypothesis), and the proved
 mixture `wholePlaneGFFMixtureStep_lp`.
 
@@ -279,7 +279,7 @@ theorem rescaledMeas_ball (γ : ℝ) (hcirc : Ω → ℝ → ℂ → ℝ) (μ₀
 end Rescaled
 
 /-- **Reduction**: `RescaledBallMassUniformStepLP` from the
-literature inputs `WholePlaneLQGBallMassBoundsLP` (Ding-Gwynne 2020, Lemma 3.8; module `LatticeProb.LQG.LQGMeasureInputs`) and
+literature inputs `WholePlaneLQGBallMassBoundsLP` (Ding-Gwynne 2020, Lemma 3.8; module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`) and
 `LQGMeasureCoordChangeLP` at `α₀ = 0` (Duplantier-Sheffield 2011, Prop. 2.1; Sheffield-Wang 2016, Thm. 1.1), used only as
 hypotheses. The whole-plane affine invariance is PROVED (`wholePlaneGFFAffineInvariance_lp`), and the mixture
 `wholePlaneGFFMixtureStep_lp` is proved, so neither is a hypothesis here. -/

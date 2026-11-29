@@ -4,7 +4,7 @@ import LatticeProb.Prob.CellConfigurations.DyadicOffsetLaw
 # Dilation invariance of the uniform dyadic offset law
 
 For the uniform dyadic system of the line with offset sequence `o` (generation `k` is the grid
-`-o k + 2^k ℤ`, see `LatticeProb.Prob.DyadicOffsetLaw`), the image of the system under `x ↦ x / 2`
+`-o k + 2^k ℤ`, see `LatticeProb.Prob.CellConfigurations.DyadicOffsetLaw`), the image of the system under `x ↦ x / 2`
 has the offsets `halfOffsets o`, with `halfOffsets o k = o (k + 1) / 2`, and the image under
 `x ↦ 2 x` has the offsets `doubleOffsets o`, with `doubleOffsets o (k + 1) = 2 o k` and with
 generation `0` the refinement `toIcoMod 1 0 (2 o 0)` of generation `1`.

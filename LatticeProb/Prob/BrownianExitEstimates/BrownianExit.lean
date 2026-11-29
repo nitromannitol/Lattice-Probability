@@ -1,7 +1,7 @@
 /-
 The exit time of Brownian motion on `ℝ ^ d` from a ball.
 
-`LatticeProb/Prob/BrownianMax.lean` proves the Gaussian maximal estimate for a
+`LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean` proves the Gaussian maximal estimate for a
 real Brownian motion whose values are measurable.  Here it is transported to a
 Brownian motion on `ℝ ^ d` with generator `Δ / (2 d)`, presented as in
 `LatticeProb/Gauss/BrownianCont.lean` by its three properties: it starts at `x`,

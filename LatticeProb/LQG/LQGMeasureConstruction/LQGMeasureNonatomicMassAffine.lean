@@ -12,7 +12,7 @@ Prop. 2.1, and Sheffield-Wang 2016, Theorem 1.1, as the literature hypothesis `L
 the additive constant of `IsLQGLimit`), and on balls it reads `e^{-γ (h^ℂ_{|a|}(b) + Q log |a|)} μ₀(B_{|a| r}(a w + b))`.
 These are the rescalings of Fact 2.1 IV used for Lemma 2.4 of Bou-Rabee-Gwynne.
 
-The only literature input is `LQGMeasureCoordChangeLP` (module `LatticeProb.LQG.LQGMeasureInputs`), used as a hypothesis.
+The only literature input is `LQGMeasureCoordChangeLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`), used as a hypothesis.
 -/
 
 namespace LatticeProb.LQG.LQGMeasureNonatomicMass

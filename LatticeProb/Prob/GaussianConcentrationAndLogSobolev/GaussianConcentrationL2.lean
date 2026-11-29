@@ -2,7 +2,7 @@
 The l2-versus-sup transport step for the Gaussian Herbst input, and the
 `Fin n` Gaussian concentration in the l2 (Cameron–Martin) form.
 
-`LatticeProb.gaussian_lipschitz_concentration` (`Prob/GaussianHerbst.lean`)
+`LatticeProb.gaussian_lipschitz_concentration` (`Prob/GaussianConcentrationAndLogSobolev/GaussianHerbst.lean`)
 consumes `GaussianHerbstBound n`, whose `LipschitzWith` is taken with respect to
 the Pi (sup) metric on `Fin n → ℝ`.  The frozen form used downstream
 (`Sandpile.External.GaussianLipschitzConcentration`) instead hypothesises the

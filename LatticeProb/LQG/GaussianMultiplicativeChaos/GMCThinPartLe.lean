@@ -4,7 +4,7 @@ import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
 /-!
 # Thin points of the circle-average approximations at a general scale ratio
 
-This is the version of `LatticeProb.LQG.GMCThinPart` for the increment `D_z = h_s(z) - h_ε(z)` between the circle
+This is the version of `LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart` for the increment `D_z = h_s(z) - h_ε(z)` between the circle
 averages of radii `s` and `ε`, for arbitrary `0 < s ≤ ε`, instead of the dyadic increment `s = ε / 2`.
 With `X_z = h_ε(z) - h_R(0)`, `L = log (R / ε)` and
 `T_z = e^{γ X_z} 1{X_z ≤ α L} W(D_z)`, where `W(d) = (s / ε)^{γ²/2} e^{γ d} - 1` has variance `(ε / s)^{γ²} - 1`

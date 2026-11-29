@@ -17,7 +17,7 @@ constant `κ`.
 
 The statement is recorded here as a proposition so that a formalization citing the
 expansion can carry it as an explicit hypothesis; it is proved in
-`LatticeProb.Walk.PotentialKernelAsymptoticsProved`. The gradient estimate, their
+`LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved`. The gradient estimate, their
 Corollary 4.3.3, is not part of it.
 -/
 

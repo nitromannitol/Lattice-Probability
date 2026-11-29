@@ -3,7 +3,7 @@ The Green function of the simple walk, and the transfer of a gradient bound to
 it from the lazy walk.
 
 For `d \u2265 3` both walks have a finite Green function and they differ by the
-factor two of `LatticeProb/Walk/GreenIdentity.lean`, so any bound proved for
+factor two of `LatticeProb/Walk/GreenAndPotential/GreenIdentity.lean`, so any bound proved for
 the truncated lazy Green function, uniformly in the horizon, passes to the
 limit and halves.
 -/

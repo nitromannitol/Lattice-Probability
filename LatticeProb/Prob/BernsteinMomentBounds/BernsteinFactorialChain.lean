@@ -1,7 +1,7 @@
 /-
 # The conditional Bernstein mgf of the martingale sum
 
-`LatticeProb.condExp_exp_sum_le` (`Prob/BernsteinFactorialAssemble.lean`) gives
+`LatticeProb.condExp_exp_sum_le` (`Prob/BernsteinMomentBounds/BernsteinFactorialAssemble.lean`) gives
 `E[e^{λ ∑_{i<n} ξ_{i+1}} | F 0] ≤ᵐ e^{∑_{i<n} d_{i+1}}` from the per-increment conditional
 mgf bounds `E[e^{λ ξ_{i+1}} | F i] ≤ᵐ e^{d_{i+1}}`.  The factorial-moment hypothesis
 `∑_i E[|ξ_i|^q | F_{i-1}] ≤ (q!/2) a^{q-2} v` bounds the exponent sum by the Bernstein
@@ -11,7 +11,7 @@ Bernstein mgf
   `E[e^{λ ∑_{i<n} ξ_{i+1}} | F 0] ≤ᵐ e^{λ²v/(2(1-aλ))}`,
 
 which is exactly the hypothesis consumed by `LatticeProb.moment_le_of_condMgf`
-(`Prob/BernsteinFactorialFinal.lean`) for the `r`-th moment bound `32(√(rv)+ra)`.
+(`Prob/BernsteinMomentBounds/BernsteinFactorialFinal.lean`) for the `r`-th moment bound `32(√(rv)+ra)`.
 -/
 import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialAssemble
 

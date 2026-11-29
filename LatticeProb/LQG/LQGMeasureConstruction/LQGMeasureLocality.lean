@@ -14,7 +14,7 @@ Fact 2.1 II. The general statement is locality of the γ-Liouville quantum gravi
   whole-plane GFF premise), `μ(U)` is a.s. equal to a `σ(h|_U)`-measurable variable for every open `U`.
 
 The link is a hypothesis of this file. Its unconditional proof (`LQGCircleAverageLink` for every whole-plane GFF) is
-not included here; it requires the whole-plane circle-average limit (see `LatticeProb.LQG.LQGMeasureLocality2`).
+not included here; it requires the whole-plane circle-average limit (see `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureLocality2`).
 Everything else is proved here.
 
 Contents: the definitions `LQGLocality` and `LQGCircleAverageLink`; the GFF pairing measurability `measurable_gff_pairing`;
@@ -23,9 +23,9 @@ the distance to the complement and the exhaustion by cut-offs; the dyadic grid a
 
 Sources: the pairing and locality arguments follow Fact 2.1 II of the source, and the joint measurability of the circle
 averages follows Section 5 of the source. Definitions reused: `LatticeProb.LQG.IsLQGMeasureOfField` (module
-`LatticeProb.LQG.LQGMeasure`), `LatticeProb.Gauss.fieldSigmaAlgebra` (module `LatticeProb.Gauss.GFF`), and
+`LatticeProb.LQG.LQGMeasureConstruction.LQGMeasure`), `LatticeProb.Gauss.fieldSigmaAlgebra` (module `LatticeProb.Gauss.GFF`), and
 `LatticeProb.LQG.ProfileDerived.dyadicScale_pos` and `continuous_circleAverage_log_norm` (module
-`LatticeProb.LQG.LQGMeasureDerived`).
+`LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureDerived`).
 -/
 
 open MeasureTheory Set Filter Topology ProbabilityTheory

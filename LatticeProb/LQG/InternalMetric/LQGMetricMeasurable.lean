@@ -6,7 +6,7 @@ import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
 
 Deterministic half of the measurability argument for the inner LQG metric. It ports into `LatticeProb.LQG` the
 metric-geometry lemmas used in the proof of the measurability of the inner internal diameter
-(`LatticeProb/LQG/LQGMetricMeasurable2.lean`):
+(`LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetricMeasurable2.lean`):
 
 * `IsEuclideanLengthMetric.continuous_left`;
 * `IsEuclideanLengthMetric.exists_pathLength_lt`, `ofReal_two_segment_le_pathLength`;
@@ -19,8 +19,8 @@ metric-geometry lemmas used in the proof of the measurability of the inner inter
 
 The statements and proofs are adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum
 gravity, arXiv:2208.11795], with the namespace changed to `LatticeProb.LQG`; the definitions (`pathLength`, `internalMetric`,
-`IsEuclideanLengthMetric`) are those of `LatticeProb/LQG/LengthMetric.lean`, with the same bodies as in the source. Only Mathlib
-and `LatticeProb/LQG/LengthMetric.lean` are imported.
+`IsEuclideanLengthMetric`) are those of `LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean`, with the same bodies as in the source. Only Mathlib
+and `LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean` are imported.
 Terminology: length metric, internal metric and internal distance as in Burago-Burago-Ivanov and Armstrong-Kuusi-Mourrat.
 -/
 

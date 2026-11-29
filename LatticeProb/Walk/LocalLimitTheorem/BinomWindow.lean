@@ -2,7 +2,7 @@
 The weight a truncated lazy Green function gives to each simple-walk kernel.
 
 The lazy kernel is the binomial average `Q^r(0,·) = ∑_k 2^{-r} C(r,k) P^k(0,·)`
-of `LatticeProb/Walk/GreenIdentity.lean`, so the truncated lazy Green function
+of `LatticeProb/Walk/GreenAndPotential/GreenIdentity.lean`, so the truncated lazy Green function
 `g_R = ∑_{r < R} Q^r(0,·)` is `∑_k A_R(k) P^k(0,·)` with
 
   `A_R(k) = ∑_{r < R} 2^{-r} C(r,k)`,

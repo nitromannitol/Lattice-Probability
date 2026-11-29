@@ -6,7 +6,7 @@ import LatticeProb.LQG.LQGMetricAndGraphDistance.LQGMetric
 /-!
 # Universe transport of the LQG metric axioms
 
-`IsLQGMetric` (`LatticeProb/LQG/LQGMetric.lean`) quantifies its probability spaces over `Type` only. This file transports the
+`IsLQGMetric` (`LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetric.lean`) quantifies its probability spaces over `Type` only. This file transports the
 axioms I-IV to a sample space in an arbitrary universe `Type u`, with no hypothesis beyond `IsLQGMetric`:
 
 * `LQGMetricSatisfiesAxiomsUnivLP`: the axioms I-IV of the γ-LQG metric in universe-transported form, proved as
@@ -21,8 +21,8 @@ Type-0 sample space `UnivSample = CircleSample × ContShift`. The pushed-forward
 `addFunPairing (hC ω) (f ω)` exactly, so no pairing is changed.
 
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795]
-(mechanical ports, with the LP names of `LatticeProb/Gauss/GFF.lean`, `LatticeProb/LQG/LQGMetric.lean` and
-`LatticeProb/LQG/LengthMetric.lean` reused, not redefined).
+(mechanical ports, with the LP names of `LatticeProb/Gauss/GFF.lean`, `LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetric.lean` and
+`LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean` reused, not redefined).
 -/
 
 open MeasureTheory ProbabilityTheory Filter Set

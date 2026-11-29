@@ -7,7 +7,7 @@ sequences converge to `√π`, so `C(2m,m)/4^m · √(πm) → 1`.
 
 Together with the binomial form of the one-dimensional kernel this is the
 normalization of the one-dimensional local limit theorem: the ratio
-`C(2m,m+k)/C(2m,m)` is handled without Stirling in `LatticeProb.Walk.BinomRatio`,
+`C(2m,m+k)/C(2m,m)` is handled without Stirling in `LatticeProb.Walk.LocalLimitTheorem.BinomRatio`,
 and the peak value is handled here.
 -/
 import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim

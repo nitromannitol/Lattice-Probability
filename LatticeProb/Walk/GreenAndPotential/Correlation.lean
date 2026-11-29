@@ -1,7 +1,7 @@
 /-
 The correlation of two truncated Green functions, `eq:corr-bound`.
 
-`LatticeProb/Walk/GreenSq.lean` makes `∑_y g_m(y) g_n(y)` the double sum
+`LatticeProb/Walk/GreenAndPotential/GreenSq.lean` makes `∑_y g_m(y) g_n(y)` the double sum
 `∑_{a<m} ∑_{b<n} p_{a+b}(0,0)`.  Grouping by `s = a+b` and using that the number
 of pairs at level `s` is at most `min(s+1, m)`, the double sum splits at the
 smaller horizon into

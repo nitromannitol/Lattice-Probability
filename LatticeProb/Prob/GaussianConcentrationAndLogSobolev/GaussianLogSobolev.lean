@@ -20,12 +20,12 @@ function of `f - ∫ f` is at most `exp (λ² L² / 2)` for every `λ > 0`.  The
 library proves the passage from this bound to the concentration inequality of
 Tsirelson–Ibragimov–Sudakov (`LatticeProb.gaussian_lipschitz_concentration`).
 The bound itself holds for every `n`: `LatticeProb.gaussianHerbstBound_all`
-(`LatticeProb/Prob/GaussianHerbstDischarge.lean`) derives it from the Gaussian
+(`LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianHerbstDischarge.lean`) derives it from the Gaussian
 concentration inequality for Lipschitz functions, so
 `LatticeProb.gaussian_lipschitz_concentration_unconditional` uses no cited input.
 
 `GaussianLogSobolev` holds for every `n`: it is proved in
-`LatticeProb.Prob.GaussianLogSobolevProved` (`LatticeProb.gaussianLogSobolev_holds`).
+`LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevProved` (`LatticeProb.gaussianLogSobolev_holds`).
 -/
 
 noncomputable section

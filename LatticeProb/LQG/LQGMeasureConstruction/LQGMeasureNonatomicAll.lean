@@ -7,10 +7,10 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomic
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Fact 2.1 I, in universal form: for every whole-plane GFF model `(Ω, P, hC, hcirc)` and every `γ, α₀`, the LQG measure has
 no atom at any point almost surely. It is the universal form of `LQGMeasureNonatomicLP` (module
-`LatticeProb.LQG.LQGMeasureNonatomic`; Fact 2.1 I of Bou-Rabee and Gwynne, arXiv:2208.11795, p. 9).
+`LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureNonatomic`; Fact 2.1 I of Bou-Rabee and Gwynne, arXiv:2208.11795, p. 9).
 
 PROVED from the forms of the literature inputs (hypotheses only): `WholePlaneLQGBallMassBoundsLP` (Ding and Gwynne 2020,
-Lemma 3.8), `LQGMeasureCoordChangeLP` at `α₀ = 0` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureInputs`).
+Lemma 3.8), `LQGMeasureCoordChangeLP` at `α₀ = 0` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`).
 The universal form is derived from these inputs.
 -/
 

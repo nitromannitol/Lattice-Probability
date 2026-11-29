@@ -13,7 +13,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Fact 2.1 I, with the same binders and conclusion. It is PROVED here, not assumed: `lqgMeasureNonatomic_lp` takes the
 forms of the literature inputs `WholePlaneLQGBallMassBoundsLP` (Ding and Gwynne 2020, Lemma 3.8), `LQGMeasureCoordChangeLP`
-at `α₀ = 0` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureInputs`) as hypotheses only. The argument
+at `α₀ = 0` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`) as hypotheses only. The argument
 follows the non-atomicity argument of the source: the atom at `0` is removed by a strictly stronger insertion
 (`ae_origin_nonatomic_of_stronger_existence`), and non-atomicity off `0` follows from the whole-plane multiscale ball-mass
 bound and the Weyl identity. The whole-plane affine invariance and the mixture are proved results

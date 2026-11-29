@@ -1,7 +1,7 @@
 /-
 The integration step of the Herbst argument.
 
-`LatticeProb.Prob.HerbstFromLSI` proves that the Gaussian log-Sobolev inequality
+`LatticeProb.Prob.MomentInequalities.HerbstFromLSI` proves that the Gaussian log-Sobolev inequality
 gives the entropy bound `Ent(h_λ) ≤(λ L)² / 2` for the tilted density
 `h_λ = exp(λ (f - ∫f)) / M(λ)` of an `L`-Lipschitz functional `f`, where
 `M(λ) = ∫ exp(λ (f - ∫f))` is the moment generating function of `f - ∫f`.

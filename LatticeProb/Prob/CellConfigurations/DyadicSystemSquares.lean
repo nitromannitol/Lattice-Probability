@@ -11,11 +11,11 @@ the left ends of the intervals of generation `j : ℤ` form the progression
 `gridPoints s o j = -2^s o_{max j 0} + 2^(s + j) ℤ`; the squares of generation `j` are the
 products of two such intervals (`generationSquares`), and the system is the union over `j`
 (`dyadicSquares`). For the uniform dyadic system, `s` is uniform on `[0, 1)` and the offsets have
-law `offsetLaw` (see `LatticeProb.Prob.DyadicOffsetLaw`); `originSquare` is the square of
+law `offsetLaw` (see `LatticeProb.Prob.CellConfigurations.DyadicOffsetLaw`); `originSquare` is the square of
 generation `k ∈ ℕ` that contains the origin.
 
 This file proves the covariance of these squares under the maps whose measure preservation is
-proved in `LatticeProb.Prob.DyadicSystemInvariance`: the image of the system under `z ↦ 2^t z`
+proved in `LatticeProb.Prob.CellConfigurations.DyadicSystemInvariance`: the image of the system under `z ↦ 2^t z`
 is the system with coordinates `(fract (s + t), dilateOffsets ⌊s + t⌋ o¹, dilateOffsets ⌊s + t⌋ o²)`,
 generation `j` going to generation `j + ⌊s + t⌋`, and the image under `z ↦ z + w` is the
 system with coordinates `(s, shiftOffsets (2^(-s) Re w) o¹, shiftOffsets (2^(-s) Im w) o²)`.

@@ -2,7 +2,7 @@
 # Li--Shao normal comparison: the mixed-derivative orthant integral in an arbitrary pair of
 coordinates (route item 4)
 
-Continuing `LatticeProb/Prob/NormalComparisonOrthantMixed.lean`: there
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantMixed.lean`: there
 `integral_Iic_mixed_deriv₂` integrates the mixed derivative `∂₁ ∂₀ p = pxy` over the orthant
 `Set.Iic b ⊆ (Fin (m+2) → ℝ)`, but only in the coordinates `0` and `1`.  The Gaussian density of
 the next packets is differentiated through `Function.update x i s` in an *arbitrary* ordered

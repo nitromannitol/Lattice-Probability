@@ -1,8 +1,8 @@
 /-
 A lower bound in convex order for a near-family of mean-zero integer laws recentred to the
-real line (`shiftLaw`, `NearFamily` of `LatticeProb.Prob.NearFamily`), matching a companion
+real line (`shiftLaw`, `NearFamily` of `LatticeProb.Prob.MomentInequalities.NearFamily`), matching a companion
 upper bound by a fixed exponential reference law (`LatticeProb.ConvexOrder.convex_integral_le_refLaw`
-of `LatticeProb/Prob/ConvexOrder.lean`): there is a symmetric two-point law at `±a₀` and a
+of `LatticeProb/Prob/MomentInequalities/ConvexOrder.lean`): there is a symmetric two-point law at `±a₀` and a
 horizon `δ₁ > 0` such that every law of the family at parameter `δ ∈ (0, δ₁]` dominates that
 two-point law in convex order, tested against every convex Lipschitz function.
 

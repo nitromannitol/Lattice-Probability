@@ -7,7 +7,7 @@ probability bounded below by the ratio of its two moments:
   `P(X > θ E X) ≥ (1-θ)^2 (E X)^2 / E X^2`   for `0 ≤ θ ≤ 1`.
 
 The proof is one line of bookkeeping and one Cauchy-Schwarz, which is
-`LatticeProb.abs_integral_mul_le` of `LatticeProb/Prob/EfronSteinCov.lean`.
+`LatticeProb.abs_integral_mul_le` of `LatticeProb/Prob/MomentInequalities/EfronSteinCov.lean`.
 Splitting `E X` over the event `A = {X > θ E X}` and its complement bounds
 `E X ≤ θ E X + E[X 1_A]`, so `(1-θ) E X ≤ E[X 1_A] ≤ (E X^2)^{1/2} P(A)^{1/2}`,
 and squaring is legitimate because `θ ≤ 1` makes the left side nonnegative.

@@ -6,7 +6,7 @@ import LatticeProb.Gauss.GFFAffineInvariance
 # Covariance of observables with a small circle average of the whole-plane free field
 
 Limits, as the radius `r → 0+`, of the covariances that appear when the law of the whole-plane Gaussian free
-field is tilted by `exp (γ h_r(z))` (the approximate Palm identity of `LatticeProb.LQG.MarkedRootingApprox`):
+field is tilted by `exp (γ h_r(z))` (the approximate Palm identity of `LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingApprox`):
 
 * the variance of the circle average: `Var h_r(z) + log r → 2 log max(|z|, 1)`, with the quantitative bound
   `|Var h_r(z) + log r - 2 log max(|z|, 1)| ≤ 2 r` for every centre `z`;

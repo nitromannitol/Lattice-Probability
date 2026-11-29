@@ -6,7 +6,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureLocality
 
 Let `h` be a whole-plane GFF with circle averages `h_r(z)`, and write `X_z = h_ε(z) - h_R(0)`,
 `D_z = h_{ε/2}(z) - h_ε(z)` and `L = log (R / ε)`. For a measurable weight `g ≥ 0` supported where `‖z‖ + ε ≤ R`,
-this file integrates the pointwise thick-point bounds of `LatticeProb.LQG.GMCPointwiseMoments` over the plane
+this file integrates the pointwise thick-point bounds of `LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments` over the plane
 (the first half of the truncated second-moment method of Duplantier-Sheffield 2011, Section 3):
 
 * `lintegral_lintegral_thick_le`: `E ∫ g(z) e^{γ X_z} 1{X_z ≥ α L} dν(z) ≤ (∫ g dν) e^{L (γ²/2 - (α - γ)²/2)}`;

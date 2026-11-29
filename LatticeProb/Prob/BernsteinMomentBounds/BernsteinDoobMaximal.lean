@@ -1,7 +1,7 @@
 /-
 # The `L^p` Doob maximal inequality for the partial sums
 
-`LatticeProb.integral_rpow_le_integral_weak_type` (`Prob/BernsteinMaximalLayerCake.lean`) turns the
+`LatticeProb.integral_rpow_le_integral_weak_type` (`Prob/BernsteinMomentBounds/BernsteinMaximalLayerCake.lean`) turns the
 layer-cake identity and the weak-type (Doob) bound into
 
   `∫ M^p dμ ≤ ∫_0^∞ p t^{p-2} (∫_{M ≥ t} f) dt`.

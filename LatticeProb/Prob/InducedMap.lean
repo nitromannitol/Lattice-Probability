@@ -38,7 +38,7 @@ This file only imports its children, one per proof stage, under `LatticeProb/Pro
   `T⁻¹ entSet =ᵐ[μ] entSet` (exact off `A ∩ {retTime = 0}`), and `entSet ∩ A = E ∩ A`; apply
   Mathlib's `QuasiErgodic.aeconst_set₀` to `entSet` and restrict to `A`.
 * Iterates (`Iterates`): the iterates of the induced map are iterates of `T` along the Birkhoff
-  sums of the return time (`inducedMap_iterate`), which `LatticeProb.Prob.KingmanLinear` uses.
+  sums of the return time (`inducedMap_iterate`), which `LatticeProb.Prob.ErgodicTheorems.KingmanLinear` uses.
 * Main theorem (`MainTheorem`): assembles the three parts into `induced_map`.
 
 -/

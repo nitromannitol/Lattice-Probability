@@ -10,7 +10,7 @@ import LatticeProb.Gauss.GFFAffineInvariance
 The parameter domain `LocalParam` of the circles in a disc `ball c R`, its unit-mass bump `bumpRho`, the local tests
 `localTest`, the observation `obsAt`, the circle coordinate `localCoord`, and the existence of a local decoder
 `exists_localDecoder`. The circle coordinates of the observation converge almost surely to the centred circle averages
-of a whole-plane GFF. The approximants, the discrete decoder and the kernel are in `LatticeProb.LQG.LocalMeasureKernel3`.
+of a whole-plane GFF. The approximants, the discrete decoder and the kernel are in `LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel3`.
 The general lemmas used here are proved in this file: `integrable_mul_wholePlaneCov`,
 `wholePlaneGFFCov_pairing_linear_left/right`, `ae_pairing_linear_combination`, and `tendsto_unitCircleDensity_mul_log`.
 No hypothesis is added.

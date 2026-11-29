@@ -4,7 +4,7 @@ The simple random walk kernel on `ℤ^d` and its truncated Green function.
 `srwHeat d j` is `P^j(0, ·)`, the law of the walk at time `j` started at the
 origin, built as the `j`-th iterate of `LatticeProb.walkOp` on the indicator of
 the origin, and `srwGreen d m = ∑_{j < m} srwHeat d j`.  The lazy walk of
-`LatticeProb/Walk/Lazy.lean` is a different operator; the simple walk carries a
+`LatticeProb/Walk/SimpleRandomWalkKernels/Lazy.lean` is a different operator; the simple walk carries a
 parity constraint the lazy one does not, and that constraint is what this file
 records first: the kernel vanishes off the ball of radius `j`, and inside it
 vanishes unless the `ℓ¹` norm of the site agrees with `j` in parity.

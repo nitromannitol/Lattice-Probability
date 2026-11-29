@@ -1,7 +1,7 @@
 /-
 The simple random walk on a general graph, on path space.
 
-`LatticeProb/Walk/Markov.lean` proves the Markov property for the lattice walk
+`LatticeProb/Walk/SimpleRandomWalkKernels/Markov.lean` proves the Markov property for the lattice walk
 from the fact that its increments are independent of the position, which is
 false on a general graph.  What replaces it is the first-step decomposition of
 the law itself: the instruction sequence splits into its head and its tail, the

@@ -1,7 +1,7 @@
 /-
 The exploration lemma in conditional form.
 
-`LatticeProb/Prob/Exploration.lean` shows that the sequence an exploration
+`LatticeProb/Prob/ProductMeasuresAndResampling/Exploration.lean` shows that the sequence an exploration
 reveals is an independent sequence with the common law `ν` of the values.  A
 martingale argument needs the conditional form of the same fact: the index the
 exploration reads at step `n` is a function of what it has already revealed,

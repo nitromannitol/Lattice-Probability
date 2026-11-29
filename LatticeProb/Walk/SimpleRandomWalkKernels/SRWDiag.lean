@@ -2,7 +2,7 @@
 The on-diagonal heat kernel of the simple random walk.
 
 `p_{2n}(0,0) ≍ n^{-d/2}`.  The upper bound is the Gaussian bound of
-`LatticeProb/Walk/SRWGaussBound.lean` read on the diagonal.  The lower bound
+`LatticeProb/Walk/SimpleRandomWalkKernels/SRWGaussBound.lean` read on the diagonal.  The lower bound
 needs no local central limit theorem: Chapman-Kolmogorov writes `p_{2n}(0,0)`
 as `∑_y p_n(0,y)^2`, the second moment of the walk is exactly `n`, so Chebyshev
 keeps half the mass inside the Euclidean ball of radius `√(2n)`, and

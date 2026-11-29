@@ -12,12 +12,12 @@ the pointwise second-order bound
 
   `E[|S + ξ|^p | m] = |S|^p + C (|S|^{p-2} E[ξ² | m] + E[|ξ|^p | m])`
 
-(`LatticeProb.condExp_abs_add_rpow_eq`, `Prob/MartingaleRosenthal.lean`).  This file
+(`LatticeProb.condExp_abs_add_rpow_eq`, `Prob/BernsteinMomentBounds/MartingaleRosenthal.lean`).  This file
 integrates that identity: the linear term has mean zero, so
 
   `E |S + ξ|^p ≤ E |S|^p + C (E[|S|^{p-2} ξ²] + E |ξ|^p)`.
 
-This is step 1 of the route recorded in `Prob/MartingaleRosenthal.lean.DONE`; the
+This is step 1 of the route recorded in `Prob/BernsteinMomentBounds/MartingaleRosenthal.lean.DONE`; the
 remaining assembly (Pinelis's induction over the filtration and the factorial-moment
 clause) is recorded in `scratch/pk/bernstein-route.md`.
 -/

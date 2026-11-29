@@ -10,7 +10,7 @@ The source file's own imports (`Sandpile.Support.FiniteLindeberg`,
 `matchingThirdMoments_gaussian_of_exp` and
 `exists_uniform_matching_gaussian_inputs`, which are left behind: that
 predicate is a separate, unaudited cluster, not part of this one) and the
-sub-Gaussian toolkit already in `LatticeProb.Prob.SubGaussian` (a verified
+sub-Gaussian toolkit already in `LatticeProb.Prob.MomentInequalities.SubGaussian` (a verified
 exact duplicate of `Sandpile.Support.SubExponential`). `integral_ge_of_nonneg_and_bound`
 is copied in from `Sandpile.Support.StableIntegral`, which is Mathlib-only and
 purely generic (a set integral is at least the measure of the set times a

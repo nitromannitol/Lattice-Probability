@@ -6,9 +6,9 @@ one one-dimensional factor of the coordinate decomposition from `P1 N k` to
 `P1 N (k+1)`, and those two do not sit in disjoint parity classes, so their
 difference genuinely cancels.  The one-dimensional gradient
 `|P1 m k - P1 m (k+1)| ≤ 8 (m+1)^{-1} exp(-k^2/(8(m+1)))` of
-`LatticeProb/Walk/P1Grad.lean` is a full power of `m` better than the peak
+`LatticeProb/Walk/SimpleRandomWalkKernels/P1Grad.lean` is a full power of `m` better than the peak
 bound, and averaging it over schedules with the sharper estimate of
-`LatticeProb/Walk/SchedExtra.lean` gives `R^{-(d+1)/2}` in place of `R^{-d/2}`,
+`LatticeProb/Walk/SimpleRandomWalkKernels/SchedExtra.lean` gives `R^{-(d+1)/2}` in place of `R^{-d/2}`,
 with the Gaussian factor in the `l1` norm preserved.
 -/
 import Mathlib

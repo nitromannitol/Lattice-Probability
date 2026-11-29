@@ -6,7 +6,7 @@ rerooting-invariant σ-algebra `RWRS.invariantSigma 0` and asserts that the cond
 components are again stationary and ergodic.  The first ingredient is that the
 rerooting-invariant events are invariant for the uniform-neighbour rerooting *kernel*
 `κ`, so that `RWRS.invariantSigma 0` sits below the library's carrier
-`LatticeProb.kernelInvariantSigma κ` (`LatticeProb.Prob.KernelErgodicDecomposition`).
+`LatticeProb.kernelInvariantSigma κ` (`LatticeProb.Prob.ErgodicTheorems.KernelErgodicDecomposition`).
 
 This file supplies that ingredient.  Because the shared library and the RWRS repository
 are separate Lean projects, it carries a verbatim copy of the minimal `RWRS/Network.lean`

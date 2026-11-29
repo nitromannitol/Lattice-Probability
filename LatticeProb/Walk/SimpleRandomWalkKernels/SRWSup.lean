@@ -1,11 +1,11 @@
 /-
 The on-diagonal sup bound for the simple random walk kernel on `ℤ^d`.
 
-The schedule decomposition of `LatticeProb/Walk/SRWDecomp.lean` writes the
+The schedule decomposition of `LatticeProb/Walk/SimpleRandomWalkKernels/SRWDecomp.lean` writes the
 `r`-step simple kernel as the average over coordinate schedules of a product of
-one-dimensional kernels, and `LatticeProb/Walk/SRWOneDim.lean` bounds each such
+one-dimensional kernels, and `LatticeProb/Walk/SimpleRandomWalkKernels/SRWOneDim.lean` bounds each such
 factor by `√2 / √(n+1)`.  Feeding those two facts into the multinomial Chernoff
-estimate already used for the lazy walk in `LatticeProb/Walk/GreenBounds.lean`
+estimate already used for the lazy walk in `LatticeProb/Walk/SimpleRandomWalkKernels/GreenBounds.lean`
 gives `srwHeat d R x ≤ √2^d · C_d · R^{-d/2}`, the simple-walk counterpart of
 `LatticeProb.iterate_delta0_sup_bound`.  The only difference from the lazy
 statement is the constant `√2^d`, one factor of `√2` per coordinate coming from

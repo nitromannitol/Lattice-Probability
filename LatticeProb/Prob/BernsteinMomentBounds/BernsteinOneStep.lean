@@ -1,7 +1,7 @@
 /-
 The filtration instantiation of the one-step moment estimate.
 
-`LatticeProb.integral_abs_add_rpow_le` (`Prob/BernsteinMartingale.lean`) is the integrated
+`LatticeProb.integral_abs_add_rpow_le` (`Prob/BernsteinMomentBounds/BernsteinMartingale.lean`) is the integrated
 one-step estimate for a single martingale increment.  This file reads it along a filtration
 `F`: with `S i = ∑_{j=1}^{i} ξ_j` and `v i = μ[ξ_i² | F (i-1)]`, it gives
 

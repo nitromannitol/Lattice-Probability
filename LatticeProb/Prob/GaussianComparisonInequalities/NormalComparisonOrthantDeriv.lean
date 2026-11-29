@@ -1,8 +1,8 @@
 /-
 # Li--Shao normal comparison: the orthant integration by parts (route item 4)
 
-Continuing `LatticeProb/Prob/NormalComparison.lean` and
-`LatticeProb/Prob/NormalComparisonOrthant.lean`: the smart-path derivative of the
+Continuing `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean` and
+`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthant.lean`: the smart-path derivative of the
 orthant probability is a sum of boundary contributions `D_{ij}`, and each `D_{ij}`
 is the `(m-2)`-fold integral of the density over the orthant of the remaining
 coordinates (`route item 4`).  Getting there needs three measure-theory facts:

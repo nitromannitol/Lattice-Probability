@@ -9,8 +9,8 @@ Chapter 2; and Thomassen, *The Jordan-Schoenflies theorem and the classification
 of surfaces*, Amer. Math. Monthly 99 (1992) 116-130.  They are stated here as
 `Prop`-valued predicates so that a paper's chain can be sealed with them as an
 explicit hypothesis. Both are proved: `LatticeProb.polygonalUnicoherence`
-(`LatticeProb.Topology.PolygonalUnicoherenceProved`) and `LatticeProb.polygonalJaniszewski`
-(`LatticeProb.Topology.PolygonalJaniszewskiProved`).
+(`LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalUnicoherenceProved`) and `LatticeProb.polygonalJaniszewski`
+(`LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalJaniszewskiProved`).
 -/
 import LatticeProb.Topology.PolygonalChainsAndDisks.Polygonal
 

@@ -3,7 +3,7 @@
 
 Li--Shao normal comparison, route item 3 (`scratch/pk/normalcompare-route.md`).  The orthant
 probability is differentiated along the covariance path `t ↦ A + t B`; the pointwise core is the
-derivative of the density `covDensity` (`LatticeProb/Prob/GaussCovDensity.lean`) in `t`.  The
+derivative of the density `covDensity` (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensity.lean`) in `t`.  The
 classical identity is `∂ₜ p = (1/2) ∑ᵢⱼ Bᵢⱼ ∂ᵢ∂ⱼ p`, where
 `∂ᵢ∂ⱼ p = ((S⁻¹x)ᵢ (S⁻¹x)ⱼ - S⁻¹ᵢⱼ) p`, `S = A + t₀ B`.  Here:
 

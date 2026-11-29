@@ -4,8 +4,8 @@ The multi-parameter Kolmogorov-Chentsov theorem.
 A process indexed by `Fin k → ℝ` (the product sup pseudo-emetric) whose
 increments satisfy `∫⁻ edist (X s) (X t) ^ p ≤ M * edist s t ^ q` with
 `q > k` has a modification with continuous paths.  The proof is the
-k-parameter analogue of the one-parameter chaining in `LatticeProb.Prob.DyadicChain`
-and `LatticeProb.Prob.Chentsov`: the level-`n` dyadic grid of the box of
+k-parameter analogue of the one-parameter chaining in `LatticeProb.Prob.KolmogorovChentsovContinuity.DyadicChain`
+and `LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov`: the level-`n` dyadic grid of the box of
 radius `n` in `k` coordinates has `≈ 2 ^ (n k)` points rather than `2 ^ n`,
 and it is the comparison of `2 ^ (n k)` with `2 ^ (- n q)` that forces the
 exponent condition `k < q`.  Two grid points whose indices differ by one

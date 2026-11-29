@@ -4,7 +4,7 @@ theorems that the unique-continuation formalization cites from outside itself.
 
 `LatticeProb.IsPolygonal A` says that `A` is a finite union of closed segments,
 the setting of the cited plane-topology theorems, which are stated as
-`Prop`-valued predicates in `LatticeProb.Topology.PolygonalTopology`.
+`Prop`-valued predicates in `LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalTopology`.
 -/
 import Mathlib
 

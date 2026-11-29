@@ -9,7 +9,7 @@ Statement: the measurability of the γ-LQG mass of a closed set as a functional 
 Duplantier-Sheffield 2011, Proposition 1.1; Bou-Rabee-Gwynne (arXiv:2208.11795) eq. (2.6) and Fact 2.1 I-II, p. 9), with the same
 binders, quantifiers and conclusion, stated for the LP definitions of `LatticeProb/Gauss/GFF.lean`
 (`IsWholePlaneGFF`, `addFunPairing`, `distributionMeasurableSpace`, `LatticeProb.Gauss`) and
-`LatticeProb/LQG/LQGMeasure.lean` (`lqgQ`, `IsLQGMeasureOfField`, `LatticeProb.LQG`).
+`LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean` (`lqgQ`, `IsLQGMeasureOfField`, `LatticeProb.LQG`).
 
 Terminology: whole-plane Gaussian free field and its circle averages (Berestycki-Powell; Duplantier-Sheffield 2011),
 γ-LQG area measure as the vague limit of regularized measures along powers of two (Duplantier-Sheffield 2011,
@@ -73,7 +73,7 @@ def LQGMassFunctionalMeasurableLP : Prop :=
       ∀ f : ℂ → ℝ, Continuous f → (∀ x ∈ S, f x = 0) →
         ∀ᵐ ω ∂P, F (addFunPairing (hC ω) f) = μ ω S
 
-/-- The dyadic scales `2^{-k}` are positive (the same fact is `dyadicScale_pos` in `LatticeProb/LQG/LQGMeasureDerived.lean`). -/
+/-- The dyadic scales `2^{-k}` are positive (the same fact is `dyadicScale_pos` in `LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureDerived.lean`). -/
 theorem dyadicScale_pos (k : ℕ) : 0 < dyadicScale k := pow_pos (by norm_num) k
 
 open MeasureTheory Filter Topology Set Metric

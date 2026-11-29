@@ -1,7 +1,7 @@
 /-
 # Bernstein: the Pinelis induction assembly
 
-`LatticeProb.martingaleOneStep` (`Prob/BernsteinOneStep.lean`) is the per-step moment estimate
+`LatticeProb.martingaleOneStep` (`Prob/BernsteinMomentBounds/BernsteinOneStep.lean`) is the per-step moment estimate
 
   `E |S (i+1)|^p ≤ E |S i|^p + C (E[|S i|^{p-2} v (i+1)] + E |ξ (i+1)|^p)`
 

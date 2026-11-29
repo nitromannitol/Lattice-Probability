@@ -22,9 +22,9 @@ side is `∑ i E[(F - E[F | σ(X j : j ≠ i)])²]`, the sum over `i` of the exp
 variances of `F` given all the other coordinates.
 
 This is the σ-algebra form: the blocks `G i` are arbitrary independent sub-σ-algebras of an
-arbitrary probability space. It is not the product-space form. `LatticeProb.Prob.EfronSteinCov`
+arbitrary probability space. It is not the product-space form. `LatticeProb.Prob.MomentInequalities.EfronSteinCov`
 bounds the variance of a function on a product measure `Measure.pi μ` by resampling energies, and
-`LatticeProb.Prob.EfronStein` proves exponential concentration for product measures. Neither is a
+`LatticeProb.Prob.MomentInequalities.EfronStein` proves exponential concentration for product measures. Neither is a
 special case of this file, and this file changes neither of them.
 
 ## Proof
@@ -34,7 +34,7 @@ The proof is by induction on `s`. The first increment is split off with the law 
 hypothesis applied to `E[F | ⨆ j ∈ s, G j]`. The Jensen step `E[(E[Z | m])²] ≤ E[Z²]` is
 `es_integral_condExp_sq_le`. The independence step is `condExp_sup_indep_eq`: if `Y` is
 `H`-measurable, `A ≤ H`, and `G` is independent of `H`, then `E[Y | G ⊔ A] = E[Y | A]`. Its
-π–λ argument uses the π-system `interPi` of `LatticeProb.Prob.CondIndepEv`.
+π–λ argument uses the π-system `interPi` of `LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEv`.
 
 References: Efron and Stein, *The jackknife estimate of variance*, Ann. Statist. 9 (1981); Steele,
 *An Efron–Stein inequality for nonsymmetric statistics*, Ann. Statist. 14 (1986); van Handel,

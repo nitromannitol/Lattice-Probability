@@ -8,7 +8,7 @@ import LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs
 Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity, arXiv:2208.11795],
 Fact 2.1 I: the origin part of the non-atomicity argument, together with its comparison lemma for vague limits. The
 statements use the names `IsWholePlaneGFF`, `IsLQGLimit`, `IsLQGMeasureOfField`, `lqgApprox`, `fieldCircleAverage`,
-`addCircleAverage`, `dyadicScale`, `lqgQ` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureInputs`).
+`addCircleAverage`, `dyadicScale`, `lqgQ` and `LQGMeasureExistenceLP` (module `LatticeProb.LQG.LQGMeasureConstruction.LQGMeasureInputs`).
 
 Content: a locally finite vague limit with a stronger logarithmic singularity has no atom at `0`, so an LQG measure of
 strength `α` has no atom at `0` when existence holds at a strictly larger strength `β ∈ (α, Q)` (Duplantier-Sheffield 2011,

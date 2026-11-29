@@ -1,10 +1,10 @@
 /-
 # The conditional-variance pairing for the Rosenthal cross term
 
-`LatticeProb.crossTerm_le_variance_of_doob` (`Prob/BernsteinCrossTermBound.lean`) bounds the
+`LatticeProb.crossTerm_le_variance_of_doob` (`Prob/BernsteinMomentBounds/BernsteinCrossTermBound.lean`) bounds the
 cumulative cross term by `(p/(p-1))^{p-2} (∫ V^{p/2})^{2/p} (∫ |S n|^p)^{(p-2)/p}` **on the
 hypothesis** of the `L^p` Doob maximal inequality `∫ (max |S|)^p ≤ (p/(p-1))^p ∫ |S n|^p`.
-`LatticeProb.doob_maximal_crossTermMax` (`Prob/BernsteinDoobMaximal.lean`) supplies exactly that
+`LatticeProb.doob_maximal_crossTermMax` (`Prob/BernsteinMomentBounds/BernsteinDoobMaximal.lean`) supplies exactly that
 hypothesis.  Composing them makes the pairing unconditional (modulo the layer-cake/weak-type
 hypotheses of the Doob step):
 

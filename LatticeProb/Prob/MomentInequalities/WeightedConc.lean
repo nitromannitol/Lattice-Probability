@@ -4,10 +4,10 @@ Weighted exponential concentration on a product measure.
 The logarithmic moment generating function of a weighted sum of independent
 centred variables with an exponential moment is Gaussian, for parameters small
 against the largest weight; the one-site law is sub-Gaussian on the range
-`θ₀/2` by `LatticeProb/Prob/SubGaussian.lean`, the property passes to
+`θ₀/2` by `LatticeProb/Prob/MomentInequalities/SubGaussian.lean`, the property passes to
 independent weighted sums, and the weights only have to be small enough that
 every `λ ℓ_i` stays in the range.  From the exponential form of
-`LatticeProb/Prob/EfronStein.lean` the same argument gives the deviation bound
+`LatticeProb/Prob/MomentInequalities/EfronStein.lean` the same argument gives the deviation bound
 for a coordinate-Lipschitz function of the whole configuration, and its
 Bernstein tail by Chernoff.
 -/

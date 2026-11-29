@@ -15,7 +15,7 @@ supported function `g` of the root, times a bounded nonnegative continuous funct
 `(h, φ_i)`:
 `E [F ((h, φ_i)_i) ∫ g dλ_ε] = ∫ g(z) exp (γ² (Var h_ε(z) + log ε) / 2) E [F ((h, φ_i) + γ Cov ((h, φ_i), h_ε(z)))_i] dz`.
 The limit `ε → 0` of the right-hand side is taken using the covariance limits of
-`LatticeProb.LQG.MarkedRootingCov`.
+`LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCov`.
 
 ## Main statements
 

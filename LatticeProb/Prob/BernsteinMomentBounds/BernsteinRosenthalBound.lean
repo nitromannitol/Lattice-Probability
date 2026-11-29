@@ -1,13 +1,13 @@
 /-
 # The assembled Rosenthal bound for the martingale partial sums
 
-`LatticeProb.crossTerm_le_variancePair` (`Prob/BernsteinVariancePair.lean`) bounds the cumulative
+`LatticeProb.crossTerm_le_variancePair` (`Prob/BernsteinMomentBounds/BernsteinVariancePair.lean`) bounds the cumulative
 cross term by the conditional-variance term and the endpoint,
 
   `B = ∑_{i<n} ∫ |S i|^{p-2} v (i+1) ≤ K · (∫ V n^{p/2})^{2/p} · A^{(p-2)/p}`,
   `K = (p/(p-1))^{p-2}`, `A = ∫ |S n|^p`,
 
-and `LatticeProb.martingaleOneStep_iterate` (`Prob/BernsteinInduction.lean`) telescopes the one-step
+and `LatticeProb.martingaleOneStep_iterate` (`Prob/BernsteinMomentBounds/BernsteinInduction.lean`) telescopes the one-step
 estimate into `A ≤ C (B + V)`, `V = ∑_{i<n} ∫ |ξ (i+1)|^p`.  Feeding these into
 `LatticeProb.rosenthal_of_crossTerm` gives the actual Rosenthal bound with the source constants:
 

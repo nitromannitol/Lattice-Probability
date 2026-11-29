@@ -6,7 +6,7 @@ import LatticeProb.Prob.CellConfigurations.DyadicOffsetDilation
 A uniform dyadic system of the plane (Gwynne, Miller and Sheffield, *An invariance principle for
 ergodic scale-free random environments*, arXiv 1807.07515, Section 2.1) is described by a scale
 `s ∈ [0, 1)` and, for each of the two coordinates, an offset sequence `o` with law `offsetLaw`
-(see `LatticeProb.Prob.DyadicOffsetLaw`): the origin-containing square of generation `k ∈ ℕ` has
+(see `LatticeProb.Prob.CellConfigurations.DyadicOffsetLaw`): the origin-containing square of generation `k ∈ ℕ` has
 side length `2^(s + k)` and, in each coordinate, left end `-2^s o k`. The scale is uniform on
 `[0, 1)` and independent of the two offset sequences, which are independent of each other.
 

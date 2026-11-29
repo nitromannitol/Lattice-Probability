@@ -1,7 +1,7 @@
 /-
 # The conditional mgf of the sum from the per-increment bounds
 
-`LatticeProb.condExp_prod_range_le` (`Prob/BernsteinFactorialFull.lean`) is the conditional
+`LatticeProb.condExp_prod_range_le` (`Prob/BernsteinMomentBounds/BernsteinFactorialFull.lean`) is the conditional
 product/tower bound `E[∏_{i<n} f (i+1) | F 0] ≤ᵐ ∏_{i<n} c (i+1)`.  Specialising
 `f i = e^{λ ξ_i}` and `c i = e^{d i}` and using
 `∏ e^{λ ξ_{i+1}} = e^{λ ∑ ξ_{i+1}}`, it becomes the conditional mgf of the martingale sum

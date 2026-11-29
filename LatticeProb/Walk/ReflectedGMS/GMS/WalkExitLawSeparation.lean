@@ -10,7 +10,7 @@ The proof of Lemma 3.14 of Gwynne, Miller and Sheffield (arXiv:1807.07515, p. 45
 Lemma 3.12 (p. 44): if the walk started from `x` disconnects `y` from the boundary cells before
 hitting them with probability at least `1 - δ`, the exit laws of the walks started from `x` and
 from `y` are at total variation distance at most `δ`. This module specializes the Lévy–Prokhorov
-form of Lemma 3.12 proved in `LatticeProb.Walk.CellConfigFirstHitExitLaw` to the law
+form of Lemma 3.12 proved in `LatticeProb.Walk.CellWalks.CellConfigFirstHitExitLaw` to the law
 `walkExitLaw` of the point where `Ŷ` exits a bounded convex open set `U`, the boundary cells being
 the cells meeting the frontier of an open set `V ⊆ U`.
 

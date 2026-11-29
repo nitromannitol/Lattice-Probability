@@ -14,9 +14,9 @@ second half of the measurability argument. The two statements below are derived 
 * `LatticeProb.LQG.LQGInternalDiamInnerMeasurableLP`: measurability of the inner internal diameter of an LQG metric set;
   proof `lqgInternalDiamInnerMeasurable_lp`.
 
-The only hypothesis of each proof is the LP input `LQGMetricFieldAxioms` (`LatticeProb/LQG/LQGMetric.lean`), quantified
-over the carriers. The deterministic inputs are `LatticeProb/LQG/LQGMetricMeasurable.lean` (continuity of
-the internal metric on `O × O`) and `LatticeProb/LQG/LQGMassInner.lean` (monotonicity of the field σ-algebra in the open set).
+The only hypothesis of each proof is the LP input `LQGMetricFieldAxioms` (`LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetric.lean`), quantified
+over the carriers. The deterministic inputs are `LatticeProb/LQG/InternalMetric/LQGMetricMeasurable.lean` (continuity of
+the internal metric on `O × O`) and `LatticeProb/LQG/LQGMassMoments/LQGMassInner.lean` (monotonicity of the field σ-algebra in the open set).
 Terminology: LQG metric, internal metric, internal diameter (Gwynne-Miller arXiv:1905.00383 Sec. 1.2 and Axiom II
 (Locality), p. 6; Bou-Rabee-Gwynne arXiv:2208.11795, Fact 2.2 I-II, p. 9).
 -/

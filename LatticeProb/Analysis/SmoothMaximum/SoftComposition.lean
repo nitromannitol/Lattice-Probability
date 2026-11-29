@@ -1,5 +1,5 @@
 /-
-Composition of smooth maxima and minima (`LatticeProb.Analysis.SoftMaximum`)
+Composition of smooth maxima and minima (`LatticeProb.Analysis.SmoothMaximum.SoftMaximum`)
 with dimension-independent coordinate derivative bounds: first-derivative sums
 stay at most `1`, and second- and third-derivative sums grow at most linearly
 and quadratically with the number of composition layers.

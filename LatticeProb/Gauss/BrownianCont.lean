@@ -3,7 +3,7 @@ Brownian motion exists.
 
 `LatticeProb/Gauss/Brownian.lean` builds a pre-Brownian motion out of white
 noise, with no Kolmogorov extension theorem.  Kolmogorov-Chentsov, proved in
-`LatticeProb/Prob/Chentsov.lean`, turns it into a Brownian motion: the fourth
+`LatticeProb/Prob/KolmogorovChentsovContinuity/Chentsov.lean`, turns it into a Brownian motion: the fourth
 moment of a centred Gaussian of variance `v` is a fixed multiple of `v ^ 2`, so
 a pre-Brownian motion satisfies the Kolmogorov condition with exponents
 `p = 4`, `q = 2`, and `q > 1` is what the chaining needs.

@@ -17,7 +17,7 @@ the one-step estimate `E|S + ξ|^p ≤ E|S|^p + C (E[|S|^{p-2} E[ξ² | F]] + E|
 from which the Rosenthal–Burkholder bound is assembled by induction on `p`.
 
 The conditional moment generating function that plays the same role in the
-Bernstein (tail) route is `LatticeProb.condExp_exp_le` in `Prob/Freedman.lean`;
+Bernstein (tail) route is `LatticeProb.condExp_exp_le` in `Prob/BernsteinMomentBounds/Freedman.lean`;
 the pointwise input here is `LatticeProb.exists_abs_add_rpow_bound`.
 -/
 import Mathlib

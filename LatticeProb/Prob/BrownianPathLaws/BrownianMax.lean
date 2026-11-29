@@ -1,7 +1,7 @@
 /-
 The Gaussian maximal estimate for Brownian motion.
 
-`LatticeProb/Prob/BrownianTail.lean` has the tail of the value at a single
+`LatticeProb/Prob/BrownianPathLaws/BrownianTail.lean` has the tail of the value at a single
 time.  What an application needs is the tail of the whole path: the chance that
 a Brownian path ever leaves a band of width `a` before time `T` is again
 Gaussian in `a ^ 2 / T`, with constants that do not depend on anything.

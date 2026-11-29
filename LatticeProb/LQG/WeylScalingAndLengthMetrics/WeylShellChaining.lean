@@ -34,7 +34,7 @@ open scoped ENNReal NNReal
 namespace LatticeProb.LQG
 
 /-- A curve has length zero on a degenerate parameter interval (as `curveLength_self_eq_zero` of
-`LatticeProb.LQG.WeylChainLower`, restated here to keep the imports of this file small). -/
+`LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower`, restated here to keep the imports of this file small). -/
 private theorem IsEuclideanLengthMetric.curveLength_self {D : ℂ → ℂ → ℝ} (hD : IsEuclideanLengthMetric D)
     (p : ℝ → ℂ) (t : ℝ) : curveLength D p t t = 0 := by
   unfold curveLength

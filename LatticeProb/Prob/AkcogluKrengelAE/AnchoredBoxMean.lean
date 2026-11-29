@@ -5,7 +5,7 @@ import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
 /-!
 # The `Lᵖ` box mean ergodic theorem, and the pair-to-anchored-box reduction
 
-Source main read: `01de1d0`.  `LatticeProb.akcoglu_krengel_mean` (`Prob/AkcogluKrengel.lean:730`) is
+Source main read: `01de1d0`.  `LatticeProb.akcoglu_krengel_mean` (`Prob/ErgodicTheorems/AkcogluKrengel.lean:730`) is
 a *scalar* cube statement, not an `Lᵖ` norm convergence, so it does not supply the mean half.  The
 library's `KrengelLpBall` (`BallMaximalLp.lean:74`) is the `ℓ¹`-ball `Lᵖ` maximal bound (the maximal
 half); a box is contained in an `ℓ¹` ball, so it dominates the box maximal.

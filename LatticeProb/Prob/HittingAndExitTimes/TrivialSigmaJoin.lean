@@ -21,7 +21,7 @@ independent. If both germ σ-algebras `⨅ n, 𝒜 n` and `⨅ n, ℬ n` are tri
 
 The proof shows that the germ of the join is independent of `𝒜 0 ⊔ ℬ 0` on rectangles `a ∩ b`.
 It uses the mixing lemma `tendsto_integral_abs_condExp_sub_of_memLp` from
-`LatticeProb.Prob.TrivialSigma`, and the fact that rectangles form a π-system generating the join.
+`LatticeProb.Prob.HittingAndExitTimes.TrivialSigma`, and the fact that rectangles form a π-system generating the join.
 -/
 
 open MeasureTheory ProbabilityTheory Filter Topology

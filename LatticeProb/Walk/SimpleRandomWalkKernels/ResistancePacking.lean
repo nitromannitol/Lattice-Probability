@@ -7,7 +7,7 @@ of `{x 0, …, x i}` sum to at most `C M`, with `C` depending only on `d`.
 number of steps whose escape radius `esc` from the next prefix is at least `r`: the boxes
 `qbox` of side about `r / (2d)` around those sites are disjoint and lie in the image of `x`.
 `resistance_packing` combines this with the flow bound `Reff ≤ 2 esc` of
-`LatticeProb.Walk.Energy` (`reff_le_nrm1`), writes the sum of escape radii as a sum of level
+`LatticeProb.Walk.SimpleRandomWalkKernels.Energy` (`reff_le_nrm1`), writes the sum of escape radii as a sum of level
 counts, and sums the resulting bound `M (2d)^d / (r+1)^2` on the `r`-th level against the
 telescoping series `∑ 1/((r+1)(r+2)) ≤ 1`.  The series converges because `d ≥ 2`.
 

@@ -27,7 +27,7 @@ Efron–Stein inequality `efronStein_sigma` written with a resampled copy, and i
 positive-part forms.
 
 In the product-space case with real coordinates, the resulting inequality is the variance bound
-`efron_stein_var` of `LatticeProb.Prob.EfronSteinCov`. This file does not reprove it.
+`efron_stein_var` of `LatticeProb.Prob.MomentInequalities.EfronSteinCov`. This file does not reprove it.
 
 The inequalities are the Efron–Stein inequality in the forms of van Handel, *Probability in High
 Dimension* (lecture notes, 2016), §2.1, and of Boucheron–Lugosi–Massart, *Concentration

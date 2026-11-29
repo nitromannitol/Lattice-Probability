@@ -3,15 +3,15 @@
 
 Li--Shao normal comparison (`scratch/pk/normalcompare-route.md`, item 4).  For a positive definite
 `S` and the density `p = covDensity S` of `N(0, S)` on `Fin (m+2) → ℝ`
-(`LatticeProb/Prob/GaussCovDensity.lean`), the coordinate partials are
+(`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensity.lean`), the coordinate partials are
 
   `∂_i p = -(S⁻¹ x)_i p`,    `∂_j ∂_i p = ((S⁻¹ x)_i (S⁻¹ x)_j - S⁻¹ i j) p`.
 
 This file assembles the general-coordinate mixed-derivative orthant integral
 `LatticeProb.exists_perm_integral_Iic_mixed_deriv`
-(`LatticeProb/Prob/NormalComparisonOrthantPair.lean`) with the one-variable differentiation and
-decay lemmas of `LatticeProb/Prob/GaussCovDensityPartials.lean` and the global integrability of
-`LatticeProb/Prob/GaussCovDensityIntegrable.lean`.
+(`LatticeProb/Prob/GaussianComparisonInequalities/NormalComparisonOrthantPair.lean`) with the one-variable differentiation and
+decay lemmas of `LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityPartials.lean` and the global integrability of
+`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityIntegrable.lean`.
 
 ## Route
 

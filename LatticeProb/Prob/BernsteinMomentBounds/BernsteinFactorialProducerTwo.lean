@@ -1,7 +1,7 @@
 /-
 # Raw-factorial producer, part two: per-term extraction and exponent summability
 
-`LatticeProb.condExp_exp_le_of_momentSeries` (`Prob/BernsteinFactorialProducer.lean`) turns a
+`LatticeProb.condExp_exp_le_of_momentSeries` (`Prob/BernsteinMomentBounds/BernsteinFactorialProducer.lean`) turns a
 per-increment bound `E[|X|^q | m] ≤ (q!/2) a^{q-2} v` into the conditional-exponential bound whose
 exponent is the increment's own moment series `∑_{q≥2} (λ^q/q!) E[|X|^q | m]`.  To run it
 from the
