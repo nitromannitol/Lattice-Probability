@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexIndicatorRightContinuity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexIndicatorRightContinuity at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessSkeleton
 import Mathlib.Topology.Order.Cadlag
 
@@ -44,6 +44,7 @@ theorem isRightContinuous_vertexIndicator [DecidableEq V]
 
 variable [MeasurableSpace V]
 
+omit [MeasurableSpace V] in
 /-- One event of full probability controls every vertex-indicator coordinate. -/
 theorem reflected_vertexIndicators_ae_isRightContinuous [DecidableEq V]
     {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}

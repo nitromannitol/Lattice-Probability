@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexIndicatorLeftLimits at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexIndicatorLeftLimits at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceHoldingDivergence
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnClockCompatibility
 import Mathlib.Topology.Order.Cadlag
@@ -31,6 +31,7 @@ universe u
 variable {V Ω : Type u} [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V]
 
+omit [MeasurableSpace Ω] [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- A finite-target return decomposition with positive retained holds and
 divergent retained clock makes every target-vertex indicator locally constant
 immediately to the left of each positive time. -/

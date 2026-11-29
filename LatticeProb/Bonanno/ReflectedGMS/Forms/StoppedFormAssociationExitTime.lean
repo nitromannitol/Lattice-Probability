@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StoppedFormAssociationExitTime at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.StoppedFormAssociationExitTime at commit fdb5cad; the module paths of local imports are changed, unused hypothesis names are prefixed with an underscore, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessSkeleton
 import LatticeProb.Bonanno.ReflectedGMS.Forms.GlobalDyadicDensity
 import LatticeProb.Bonanno.ReflectedGMS.Process.NaturalFiltration
@@ -100,15 +100,18 @@ noncomputable def dyadicHitting (X : ℝ≥0 → Ω → Option V) (S : Set (Opti
     WithTop ℝ≥0 :=
   ⨅ (d : globalDyadicSupport) (_ : X d.1 ω ∈ S), ((d.1 : ℝ≥0) : WithTop ℝ≥0)
 
+omit [MeasurableSpace Ω] in
 theorem hittingAfter_le_dyadicHitting (X : ℝ≥0 → Ω → Option V) (S : Set (Option V))
     (ω : Ω) : hittingAfter X S 0 ω ≤ dyadicHitting X S ω :=
-  le_iInf₂ fun d hd => hittingAfter_le_of_mem zero_le hd
+  le_iInf₂ fun _ hd => hittingAfter_le_of_mem zero_le hd
 
+omit [MeasurableSpace Ω] in
 theorem dyadicHitting_le_of_mem (X : ℝ≥0 → Ω → Option V) (S : Set (Option V)) (ω : Ω)
     {d : ℝ≥0} (hd : d ∈ globalDyadicSupport) (hS : X d ω ∈ S) :
     dyadicHitting X S ω ≤ ((d : ℝ≥0) : WithTop ℝ≥0) :=
   iInf₂_le (⟨d, hd⟩ : globalDyadicSupport) hS
 
+omit [MeasurableSpace Ω] in
 /-- The strict sublevel sets of the dyadic hitting time belong to the raw natural
 filtration: they are countable unions of vertex-fibre events at earlier dyadic times. -/
 theorem measurableSet_dyadicHitting_lt (X : ℝ≥0 → Ω → Option V) (S : Set (Option V))
@@ -149,6 +152,7 @@ theorem exists_dyadic_between (r η : ℝ≥0) (hη : 0 < η) :
   obtain ⟨d, ⟨hdD, hdr⟩, hdlt⟩ := (h1.and h2).exists
   exact ⟨d, hdD, hdr, hdlt⟩
 
+omit [MeasurableSpace Ω] in
 /-- **On a right regular path the dyadic hitting time of a vertex target is the hitting
 time.**  A visit to a vertex of `S` lasts for a positive time, which contains a dyadic
 time. -/
@@ -197,6 +201,7 @@ theorem ae_dyadicHitting_eq_hittingAfter [MeasurableSpace V] [MeasurableSingleto
 
 /-! ## The pre-exit region -/
 
+omit [MeasurableSpace Ω] in
 /-- Strictly before the first visit to a vertex outside `A`, every vertex visited lies in
 `A`; this holds for every sample. -/
 theorem mem_of_lt_exitHitting (X : ℝ≥0 → Ω → Option V) (A : Set V) (ω : Ω)

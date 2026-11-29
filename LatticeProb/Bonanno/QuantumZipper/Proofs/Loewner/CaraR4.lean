@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.CaraR4 at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.CaraR4 at commit fdb5cad; only the module paths of local imports are changed; calls drop the omitted unused hypotheses and an unused binder is renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR1
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CaraR3Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.WeldingConsistency
@@ -60,7 +60,7 @@ theorem eq_realRevMap_of_extension {W : ℝ → ℝ} (hW : Continuous W) {t : �
 /-- **R4, composition.** For `s ≤ t` and `x` not swallowed by time `s`, the extension `F` of
 `revMap W t` at `x` is the extension `F'` of the shifted map `revMap W⁺ (t - s)` at the real point
 `realRevMap W s x`. -/
-theorem eq_comp_of_extension {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0) {s t : ℝ}
+theorem eq_comp_of_extension {W : ℝ → ℝ} (hW : Continuous W) (_hW0 : W 0 = 0) {s t : ℝ}
     (hs : 0 ≤ s) (hst : s ≤ t) {F F' : ℂ → ℂ} (hEq : EqOn F (revMap W t) H)
     (hF : ContinuousOn F Hbar) (hEq' : EqOn F' (revMap (fun r => W (s + r) - W s) (t - s)) H)
     (hF' : ContinuousOn F' Hbar) {x : ℝ} (hx : x ∉ swallowedSet W s) :
@@ -84,7 +84,7 @@ theorem eq_comp_of_extension {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 
   refine tendsto_nhds_unique h1 (h2.congr' ?_)
   filter_upwards [self_mem_nhdsWithin] with y (hy : (0 : ℝ) < y)
   have hz : ((x : ℂ) + y * I) ∈ H := show 0 < ((x : ℂ) + y * I).im by simpa using hy
-  exact (WeldingConsistency.revMap_comp hW hW0 hs hst hz).symm
+  exact (WeldingConsistency.revMap_comp hW hs hst hz).symm
 
 /-- **R4 for `RevExt`.** Outside the swallowed interval `[a,b]` the extension is real, negative
 to the left and positive to the right, and tends to `∓∞` at `∓∞`. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.RandomBracketLindeberg at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.RandomBracketLindeberg at commit fdb5cad; only the module paths of local imports are changed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.UnstoppedContinuousLindeberg
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CompensatedCylinderIdentity
 
@@ -736,7 +736,7 @@ def bigIncrementSet (N : ℝ≥0 → Ω → ℝ) (δ : ℝ) (s t : ℝ≥0) (n :
 
 theorem measurableSet_bigIncrementSet {N : ℝ≥0 → Ω → ℝ} (hNm : ∀ v, Measurable (N v))
     (δ : ℝ) (s t : ℝ≥0) (n : ℕ) : MeasurableSet (bigIncrementSet N δ s t n) :=
-  Finset.measurableSet_biUnion _ fun i _ =>
+  Finset.measurableSet_biUnion _ fun _ _ =>
     measurableSet_lt measurable_const
       (continuous_abs.measurable.comp ((hNm _).sub (hNm _)))
 
@@ -895,7 +895,7 @@ every Lindeberg indicator vanishes; on it the summands are dominated by the real
 sum `Q_n ≤ (Q_n - λ)⁺ + λ`. -/
 theorem lindebergSum_le_integral_max_add [IsFiniteMeasure P] {N : ℝ≥0 → Ω → ℝ}
     (hNm : ∀ v, Measurable (N v)) (h2 : ∀ v, MemLp (N v) 2 P) (δ : ℝ) (s t : ℝ≥0) (n : ℕ)
-    {lam : ℝ} (hlam : 0 ≤ lam) :
+    {lam : ℝ} (_hlam : 0 ≤ lam) :
     lindebergSum P N δ s t n
       ≤ (∫ ω, max (realizedQuadraticSum N s t n ω - lam) 0 ∂P)
         + lam * P.real (bigIncrementSet N δ s t n) := by

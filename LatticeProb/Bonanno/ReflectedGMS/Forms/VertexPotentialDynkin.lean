@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexPotentialDynkin at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.VertexPotentialDynkin at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused or redundant tactics are removed, and unused hypothesis names are prefixed with an underscore. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexResolventExcessive
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SemigroupAlphaLaplace
@@ -289,7 +289,7 @@ theorem spectralSemigroup_occupationResolvent_dynkin
   simpa only [hcfc_integrand] using hi
 
 theorem cfc_occupationResolventMultiplier
-    (R : H →L[ℂ] H) (hR : IsSelfAdjoint R)
+    (R : H →L[ℂ] H) (_hR : IsSelfAdjoint R)
     (hspec : spectrum ℝ R ⊆ Icc (0 : ℝ) 1)
     {alpha : ℝ} (ha : 0 < alpha) :
     cfc (occupationResolventMultiplier alpha) R =
@@ -396,8 +396,6 @@ theorem fullFormSemigroup_scaledResolvent_dynkin
     change spectralSemigroup R (Real.toNNReal s)
       (alpha • Q (ofReal V F) - ofReal V F) = _
     rw [hQU]
-    change spectralSemigroup R (Real.toNNReal s)
-      (alpha • ofReal V U - ofReal V F) = _
     have harg : alpha • ofReal V U - ofReal V F = ofReal V g := by
       simp only [g, map_sub, map_smul]
     rw [harg]

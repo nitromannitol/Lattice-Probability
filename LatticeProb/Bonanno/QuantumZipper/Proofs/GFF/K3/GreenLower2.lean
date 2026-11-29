@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.GreenLower2 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.K3.GreenLower2 at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.GreenLower1
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.ZeroRegularization
 
@@ -45,7 +45,7 @@ lemma contDiff_φσ [IsFiniteMeasure μ] (hε : 0 < ε) :
     contDiff_integral_comp_sub μ (continuous_cε ε) n (contDiff_ηε ε) (hasCompactSupport_ηε hε)
 
 lemma φσ_nonneg (hε : 0 < ε) (a : ℂ) : 0 ≤ φσ μ ε a :=
-  integral_nonneg fun y => ηε_nonneg hε _
+  integral_nonneg fun _y => ηε_nonneg hε _
 
 /-- The compact set carrying `σε`. -/
 def Kσ (K : Set ℂ) (ε : ℝ) : Set ℂ :=
@@ -54,7 +54,7 @@ def Kσ (K : Set ℂ) (ε : ℝ) : Set ℂ :=
 lemma isCompact_Kσ {K : Set ℂ} (hK : IsCompact K) (ε : ℝ) : IsCompact (Kσ K ε) :=
   (hK.prod (isCompact_closedBall 0 ε)).image (by unfold cε; fun_prop)
 
-lemma Kσ_subset {K : Set ℂ} (hKH : K ⊆ Hbar) (hε : 0 < ε) : Kσ K ε ⊆ {a | ε ≤ a.im} := by
+lemma Kσ_subset {K : Set ℂ} (hKH : K ⊆ Hbar) (_hε : 0 < ε) : Kσ K ε ⊆ {a | ε ≤ a.im} := by
   rintro _ ⟨⟨y, v⟩, ⟨hy, hv⟩, rfl⟩
   have hy' : 0 ≤ y.im := hKH hy
   have hv' : ‖v‖ ≤ ε := by simpa using hv
@@ -90,7 +90,7 @@ lemma integrable_ηε_shift [IsFiniteMeasure μ] (hε : 0 < ε) (a : ℂ) :
 lemma ofReal_φσ [IsFiniteMeasure μ] (hε : 0 < ε) (a : ℂ) :
     ENNReal.ofReal (φσ μ ε a) = ∫⁻ y, ENNReal.ofReal (ηε ε (a - cε ε y)) ∂μ :=
   ofReal_integral_eq_lintegral_ofReal (integrable_ηε_shift hε a)
-    (ae_of_all _ fun y => ηε_nonneg hε _)
+    (ae_of_all _ fun _y => ηε_nonneg hε _)
 
 lemma measurable_φσ [IsFiniteMeasure μ] (hε : 0 < ε) : Measurable (φσ μ ε) :=
   (contDiff_φσ hε).continuous.measurable
@@ -120,7 +120,7 @@ theorem lintegral_σε [IsFiniteMeasure μ] (hε : 0 < ε) {g : ℂ → ℝ≥0�
           have h2 := (continuous_cε ε).measurable
           fun_prop
         rw [ofReal_φσ hε, ← lintegral_mul_const _ hb]
-        simp only [Function.comp_apply, mul_comm]
+        simp only [mul_comm]
     _ = _ := lintegral_lintegral_swap hm.aemeasurable
 
 theorem isAdmissibleH_σε (hμ : IsAdmissibleH μ) (hε : 0 < ε) : IsAdmissibleH (σε μ ε) := by
@@ -237,7 +237,7 @@ lemma tendsto_Lk {x y : ℂ} (hx : x ∈ Hbar) (hy : y ∈ Hbar) (hxy : x ≠ y)
       ((continuous_id.max (hc.sub continuous_const).norm).continuousAt.log h2)
   have hval : Lk 0 x y = greenH x y := by
     rw [greenH_symm]
-    simp [Lk, cε, greenH, max_eq_right (norm_nonneg _)]
+    simp [Lk, cε, greenH]
   rw [← hval]
   exact hcont.tendsto.comp tendsto_one_div_add_atTop_nhds_zero_nat
 
@@ -387,7 +387,7 @@ theorem exists_σε_close {μ : Measure ℂ} (hμ : IsAdmissibleH μ) {δ : ℝ}
       have hle : ‖cε (e k) p.1 - conj (cε (e k) p.2)‖ ≤ 2 * R + 4 := by
         have e1 : cε (e k) p.1 - conj (cε (e k) p.2) =
             p.1 - conj p.2 + ((4 * e k : ℝ) : ℂ) * Complex.I := by
-          apply Complex.ext <;> simp [cε] <;> ring
+          apply Complex.ext <;> simp [cε]; ring
         rw [e1]
         calc ‖p.1 - conj p.2 + ((4 * e k : ℝ) : ℂ) * Complex.I‖
             ≤ ‖p.1‖ + ‖conj p.2‖ + ‖((4 * e k : ℝ) : ℂ) * Complex.I‖ :=

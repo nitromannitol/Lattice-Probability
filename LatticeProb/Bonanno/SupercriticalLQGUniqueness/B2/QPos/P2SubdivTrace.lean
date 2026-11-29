@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivTrace at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused section instances are omitted and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Avoid
 
@@ -30,6 +30,7 @@ theorem sum_ind_mul_some (a : Option V) (F : Option V → ℝ) :
   cases a <;> simp
 
  
+omit [DecidableEq E] in
 theorem sum_bdryCond_mul (F : Option V → ℝ) :
     ∑ x, Γ.bdryCond x * F (some x) =
       ∑ e, Γ.cond e * ((if Γ.head e = none then F (Γ.tail e) else 0) +
@@ -58,6 +59,7 @@ theorem sum_bdryCond_mul (F : Option V → ℝ) :
  
 def interpAvoid (Y : V → ℝ) : SubV V E M → ℝ := fun x => Γ.interp M (ext 1 Y) (some x)
 
+omit [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] in
 theorem ext_interpAvoid (Y : V → ℝ) : ext 1 (Γ.interpAvoid M Y) = Γ.interp M (ext 1 Y) := by
   funext x
   cases x <;> rfl
@@ -124,11 +126,9 @@ theorem sum_bdryCond_subdiv_interp (hM : 2 ≤ M) (g : Option V → ℝ) (hg : g
     · have h0 : k.val ≠ 0 := by omega
       have hM1' : M - 1 ≠ 0 := by omega
       simp only [h1, hM1', true_and, false_and, ite_false, ite_true, add_zero]
-      try (split_ifs <;> ring)
     · simp only [h1, false_and, ite_false, zero_add]
       by_cases h0 : k.val = 0
       · simp only [h0, true_and, ite_true, zero_add]
-        try (split_ifs <;> ring)
       · simp only [h0, false_and, ite_false, mul_zero]
   rw [Finset.sum_congr rfl (fun k _ => hterm k), Finset.sum_add_distrib,
     sum_fin_val_ite M (by omega : M - 1 < M), sum_fin_val_ite M (by omega : 0 < M)]
@@ -138,7 +138,7 @@ theorem sum_bdryCond_subdiv_interp (hM : 2 ≤ M) (g : Option V → ℝ) (hg : g
   have hne := Γ.tail_ne_head e
   rcases ht : Γ.tail e with _ | v <;> rcases hh : Γ.head e with _ | w
   · exact absurd (ht.trans hh.symm) hne
-  all_goals simp only [hg, reduceCtorEq, ite_true, ite_false, ite_true, ite_false]
+  all_goals simp only [hg, reduceCtorEq, ite_true, ite_false]
   all_goals field_simp
   all_goals ring
 

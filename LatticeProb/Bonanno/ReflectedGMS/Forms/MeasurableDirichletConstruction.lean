@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.MeasurableDirichletConstruction at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.MeasurableDirichletConstruction at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteMinimizerPointwiseConvergence
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -86,6 +86,7 @@ noncomputable def boundaryLoad (G : ReflectedWalk.ConductanceGraph V) (B : Finse
     (u : V → ℝ) : FreeIndex B → ℝ :=
   fun i => ∑ a ∈ B, G.c ↑i a * u a
 
+omit [Fintype V] [DecidableEq V] in
 theorem boundaryLoad_apply (G : ReflectedWalk.ConductanceGraph V) (B : Finset V)
     (u : V → ℝ) (i : FreeIndex B) :
     boundaryLoad G B u i = ∑ a ∈ B, G.c ↑i a * u a := rfl
@@ -131,6 +132,7 @@ theorem dirichletMatrix_mulVec_apply (G : ReflectedWalk.ConductanceGraph V) (B :
 
 /-! ### Summation by parts on a finite vertex type -/
 
+omit [DecidableEq V] in
 /-- **The Dirichlet energy is the quadratic form of the discrete Laplacian.** On a finite
 vertex type, `Energy g = ∑_x g(x) ∑_y c(x,y) (g(x) − g(y))`. -/
 theorem energy_eq_sum_mul_lap (G : ReflectedWalk.ConductanceGraph V) (g : V → ℝ) :
@@ -173,11 +175,13 @@ theorem energy_eq_sum_mul_lap (G : ReflectedWalk.ConductanceGraph V) (g : V → 
 noncomputable def freeExtend (B : Finset V) (w : FreeIndex B → ℝ) : V → ℝ :=
   fun x => if hx : x ∈ B then 0 else w ⟨x, hx⟩
 
+omit [Fintype V] in
 theorem freeExtend_apply_free (B : Finset V) (w : FreeIndex B → ℝ) (j : FreeIndex B) :
     freeExtend B w ↑j = w j := by
   show (if hx : (↑j : V) ∈ B then (0 : ℝ) else w ⟨↑j, hx⟩) = w j
   rw [dite_eq_right j.2]
 
+omit [Fintype V] in
 theorem freeExtend_apply_anchor (B : Finset V) (w : FreeIndex B → ℝ) {a : V} (ha : a ∈ B) :
     freeExtend B w a = 0 := dite_eq_left ha
 
@@ -356,6 +360,7 @@ theorem measurable_dirichletMatrix_entry {G : Ω → ReflectedWalk.ConductanceGr
   · simp only [ite_eq_right hij]
     exact (hG _ _).neg
 
+omit [Fintype V] [DecidableEq V] in
 /-- The load vector is measurable in the conductance and boundary data. -/
 theorem measurable_boundaryLoad {G : Ω → ReflectedWalk.ConductanceGraph V}
     (hG : ∀ x y : V, Measurable fun ω => (G ω).c x y) (B : Finset V)

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGDimension.LFPP.Lemma51Aux3 at commit fdb5cad; only the module paths of local imports are changed.
+   source module LQGDimension.LFPP.Lemma51Aux3 at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.LQGDimension.LFPP.Lemma51Aux2
 
@@ -150,15 +150,15 @@ lemma edgeSim_sub_hpt_le {n : ℕ} {f : ℝ → ℝ} (hf : f ∈ V n) {K : ℝ} 
     apply Complex.ext
     · simp only [Complex.add_re, Complex.sub_re, Complex.mul_re,
         Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.add_im,
-        Complex.sub_im, Complex.mul_im, mul_zero, mul_one, sub_zero, zero_add, add_zero,
-        zero_mul, sub_self]
+        Complex.sub_im, Complex.mul_im, mul_zero, mul_one, zero_add, add_zero,
+        sub_self]
       rw [hx]
       field_simp
       ring
     · simp only [Complex.add_re, Complex.sub_re, Complex.mul_re,
         Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.add_im,
-        Complex.sub_im, Complex.mul_im, mul_zero, mul_one, sub_zero, zero_add, add_zero,
-        zero_mul, sub_self]
+        Complex.sub_im, Complex.mul_im, mul_zero, mul_one, zero_add, add_zero,
+        sub_self]
       field_simp
       ring
   rw [hdiff]

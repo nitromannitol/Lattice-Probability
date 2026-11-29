@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.RS.TraceGrid at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.RS.TraceGrid at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TailBounds
 import LatticeProb.Bonanno.QuantumZipper.Proofs.RS.TraceShift
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
@@ -100,17 +100,19 @@ def gridBad (κ θ : ℝ) (B : ℝ≥0 → Ω → ℝ) (N n : ℕ) : Set Ω :=
 
 /-- The same grid point, for the reverse map driven by the time-reversed Brownian path
 `revBM B (k/4ⁿ)`: the event that E2 controls. -/
-def gridBadRev (κ θ : ℝ) (B : ℝ≥0 → Ω → ℝ) (N n k : ℕ) : Set Ω :=
+def gridBadRev (κ θ : ℝ) (B : ℝ≥0 → Ω → ℝ) (_N n k : ℕ) : Set Ω :=
   {ω | (2 : ℝ) ^ ((n : ℝ) * (1 - θ)) <
     ‖deriv (revMap (drive κ (revBM B ((k : ℝ) / 4 ^ n).toNNReal) ω) ((k : ℝ) / 4 ^ n))
       (((2 : ℝ) ^ (-(n : ℝ)) : ℝ) * Complex.I)‖}
 
+omit [MeasurableSpace Ω] in
 theorem gridVal_nonneg (κ θ : ℝ) (B : ℝ≥0 → Ω → ℝ) (ω : Ω) (n k : ℕ) :
     0 ≤ gridVal κ θ B ω n k :=
   div_nonneg (norm_nonneg _) (Real.rpow_nonneg (by norm_num) _)
 
 /-! ## The derivative under time reversal (P3(e), differentiated) -/
 
+omit [MeasurableSpace Ω] in
 /-- P3(e) at the level of derivatives: on `H`, `f̂_t` and the reverse map of the time-reversed
 Brownian path agree, so their derivatives agree at every point of `H`. -/
 theorem deriv_fwdMapInv_eq_deriv_revMap_revBM (κ : ℝ) {B : ℝ≥0 → Ω → ℝ} {t : ℝ} (ht : 0 ≤ t)
@@ -118,7 +120,7 @@ theorem deriv_fwdMapInv_eq_deriv_revMap_revBM (κ : ℝ) {B : ℝ≥0 → Ω →
     deriv (fwdMapInv (drive κ B ω) t) w =
       deriv (revMap (drive κ (revBM B t.toNNReal) ω) t) w :=
   Filter.EventuallyEq.deriv_eq <|
-    eventually_of_mem (isOpen_H.mem_nhds hw) fun z hz =>
+    eventually_of_mem (isOpen_H.mem_nhds hw) fun _z hz =>
       fwdMapInv_drive_eq_revMap_revBM κ B ht hc h0 hz
 
 /-! ## E2 in grid coordinates -/
@@ -152,7 +154,7 @@ The hypothesis `κ ≤ 8` is not in the blueprint statement: E2's side condition
 `λ + ζ > 2` (the maximum over `r ≤ 4/κ` is `2`), so the Borel–Cantelli sum diverges for every
 `θ > 0`. See the module docstring; the case proved here is the one TR2–TR4 (`κ < 8`) consume. -/
 theorem ae_grid_bound_le_eight (hB : IsBrownianReal B P) {κ : ℝ} (hκ : 0 < κ) (hκ8 : κ ≤ 8)
-    {θ : ℝ} (hθ : 0 < θ) (hθ0 : θ < (κ / 16 + 4 / κ - 1) / (κ / 16 + 4 / κ + 1)) (N : ℕ) :
+    {θ : ℝ} (_hθ : 0 < θ) (hθ0 : θ < (κ / 16 + 4 / κ - 1) / (κ / 16 + 4 / κ + 1)) (N : ℕ) :
     ∀ᵐ ω ∂P, ∃ C : ℝ, ∀ n k : ℕ, (k : ℝ) / 4 ^ n ≤ N →
       ‖deriv (fwdMapInv (drive κ B ω) ((k : ℝ) / 4 ^ n)) (Complex.I / 2 ^ n)‖ ≤
         C * 2 ^ ((n : ℝ) * (1 - θ)) := by

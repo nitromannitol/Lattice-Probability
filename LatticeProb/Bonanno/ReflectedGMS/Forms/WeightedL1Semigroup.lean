@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.WeightedL1Semigroup at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.WeightedL1Semigroup at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationarySpeedMeasure
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
@@ -36,6 +36,7 @@ noncomputable def weightedL1SemigroupAction
     (hmsum : Summable m) (t : ℝ≥0) (g : V → ℝ) (x : V) : ℝ :=
   ∫ y, g y ∂semigroupProbabilityKernel G m hm hmsum t x
 
+omit [Nontrivial V] in
 /-- The kernel action of a speed-integrable function is itself
 speed-integrable. -/
 theorem integrable_weightedL1SemigroupAction
@@ -58,6 +59,7 @@ theorem integrable_weightedL1SemigroupAction
     _ = ‖∫ y, ‖g y‖ ∂K x‖ := (Real.norm_of_nonneg
       (integral_nonneg_of_ae (ae_of_all _ fun y ↦ norm_nonneg (g y)))).symm
 
+omit [Nontrivial V] in
 /-- The full-form probability kernel is an `L¹(m)` contraction. -/
 theorem integral_norm_weightedL1SemigroupAction_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ v, 0 < m v)
@@ -92,6 +94,7 @@ theorem integral_norm_weightedL1SemigroupAction_le
     _ = ∫ x, ‖g x‖ ∂vertexSpeedMeasure m := by
       rw [semigroupProbabilityKernel_comp_vertexSpeedMeasure]
 
+omit [Nontrivial V] in
 /-- The stationary two-time measure is symmetric, as a measure-level form of
 detailed balance. -/
 theorem map_swap_vertexSpeedMeasure_compProd_semigroupProbabilityKernel
@@ -130,6 +133,7 @@ theorem map_swap_vertexSpeedMeasure_compProd_semigroupProbabilityKernel
     ← ENNReal.ofReal_mul (hm x).le,
     semigroupKernel_detailedBalance G m hm t y x]
 
+omit [Nontrivial V] in
 /-- Reversibility extends from `L²(m)` to the pairing of a bounded test with
 an arbitrary speed-integrable function. -/
 theorem integral_mul_weightedL1SemigroupAction_comm

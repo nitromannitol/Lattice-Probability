@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CircleContinuity at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.CircleContinuity at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Field.Sample
 import LatticeProb.Bonanno.QuantumZipper.GFF.Defs
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.BMMoments
@@ -308,7 +308,7 @@ theorem pow_ratio_eq (j : ℕ) : (1 / 2 ^ j : ℝ) ^ 4 / (θc ^ j) ^ 8 = r1 ^ j 
 theorem norm_lpt_sub_re (j : ℕ) (a b : ℤ) : ‖lpt j (a + 1) b - lpt j a b‖ = 1 / 2 ^ j := by
   have : lpt j (a + 1) b - lpt j a b = ((1 / 2 ^ j : ℝ) : ℂ) := by
     apply Complex.ext <;> simp only [lpt, Complex.sub_re, Complex.sub_im, Complex.ofReal_re,
-      Complex.ofReal_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] <;>
+      Complex.ofReal_im] <;>
       push_cast <;> ring
   rw [this, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
 
@@ -657,7 +657,7 @@ increments `z ↦ X(foldedCircle z) − X(foldedCircle z₀)` have a modificatio
 `Hbar` for every `ω`, and almost surely the regularized circle average `avgReg` equals
 `Y z + X(foldedCircle z₀)` at every point of `Hbar`. -/
 theorem _root_.QuantumZipper.exists_continuous_circleAvg (hX : IsFreeGFFModConstH X P) (k : ℕ) (z₀ : ℂ)
-    (hz₀ : z₀ ∈ Hbar) :
+    (_hz₀ : z₀ ∈ Hbar) :
     ∃ Y : ℂ → Ω → ℝ, (∀ ω, ContinuousOn (fun z => Y z ω) Hbar) ∧
       (∀ z ∈ Hbar, (fun ω => Y z ω) =ᵐ[P]
         fun ω => X ω (foldedCircle z (radius k)) - X ω (foldedCircle z₀ (radius k))) ∧

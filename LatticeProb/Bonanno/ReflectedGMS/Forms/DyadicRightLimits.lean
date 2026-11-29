@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.DyadicRightLimits at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.DyadicRightLimits at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicPotentialCrossings
 import LatticeProb.Bonanno.ReflectedGMS.Forms.UpcrossingSampling
 import LatticeProb.Bonanno.ReflectedGMS.Forms.OneSidedAlternation
@@ -96,7 +96,7 @@ theorem exists_common_dyadic_grid (T : ℝ≥0) (hT : 0 < T)
   let rep : ∀ j : Fin (2 * m + 1), ∃ n k : ℕ,
       k ≤ 2 ^ n ∧ p j = dyadicTime T n k := fun j ↦ by
     by_cases hj : (j : ℕ) = 2 * m
-    · exact ⟨0, 1, by simp, by simpa [hj, hpT, dyadicTime]⟩
+    · exact ⟨0, 1, by simp, by simp [hj, hpT, dyadicTime]⟩
     · obtain ⟨n, k, hk, heq⟩ := hmem j (by omega)
       exact ⟨n, k, hk.le, heq⟩
   choose level index hindex htime using rep
@@ -151,7 +151,7 @@ theorem exists_dyadic_right_limit_of_finite_upcrossings
       have : m = 0 := Nat.eq_zero_of_not_pos hm
       subst m
       have hbad := (show (0 : ℝ≥0∞) ≤ L from bot_le).trans_lt hLm
-      simpa using hbad
+      simp at hbad
     have hlowNear : ∀ r, t < r →
         ∃ x ∈ dyadicSupport T, t < x ∧ x < r ∧ f x < (a : ℝ) := by
       intro r htr

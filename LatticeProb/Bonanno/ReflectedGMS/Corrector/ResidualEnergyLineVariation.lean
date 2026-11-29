@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.ResidualEnergyLineVariation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Corrector.ResidualEnergyLineVariation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.SpecificEnergyLocalControl
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -94,6 +94,7 @@ theorem squareBox_subset_closedBall {R : ℝ} (hR : 0 ≤ R) :
 
 /-! ### `s:eq:DR` in the form needed by `s:lem:localcontrol` -/
 
+omit [Countable V] in
 /-- A cell meeting `clB R` has diameter at most any real bound on `D_R`. -/
 theorem diam_le_of_maxDiamHittingBall_le (F : IndexedCells V) {R D : ℝ} (hD : 0 ≤ D)
     (h : maxDiamHittingBall F R ≤ ENNReal.ofReal D) {v : V}
@@ -174,6 +175,7 @@ theorem sqrt_mass_mul_sqrt_energy_le {mass energy M A : ℝ≥0∞} {K : ℝ}
 
 /-! ### The mean line variation on `Q_R` -/
 
+omit [Countable V] in
 /-- One coordinate of a vector field carries at most the full vector energy of the patch. -/
 theorem patchEnergyENN_coord_le_vectorEnergy (F : IndexedCells V) (A : Set V)
     (r : V → Plane) (i : Fin 2) :

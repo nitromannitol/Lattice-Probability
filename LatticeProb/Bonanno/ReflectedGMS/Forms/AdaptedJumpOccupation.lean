@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AdaptedJumpOccupation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.AdaptedJumpOccupation at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.JumpOccupationIntegrability
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexDynkinMartingale
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -38,11 +38,13 @@ noncomputable def truncatedStateVertexCarreDuChamp
     Option V → ℝ :=
   fun q ↦ (min (n : ℝ≥0∞) (stateVertexCarreDuChamp G m u q)).toReal
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem truncatedStateVertexCarreDuChamp_nonneg
     (G : ConductanceGraph V) (m : V → ℝ) (u : V → ℝ) (n : ℕ) (q : Option V) :
     0 ≤ truncatedStateVertexCarreDuChamp G m u n q :=
   ENNReal.toReal_nonneg
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem norm_truncatedStateVertexCarreDuChamp_le
     (G : ConductanceGraph V) (m : V → ℝ) (u : V → ℝ) (n : ℕ) (q : Option V) :
     ‖truncatedStateVertexCarreDuChamp G m u n q‖ ≤ (n : ℝ) := by
@@ -60,6 +62,7 @@ noncomputable def adaptedJumpOccupation
     (boundedStateOccupationVersion PF
       (truncatedStateVertexCarreDuChamp G m u n) t ω)).toReal
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The candidate occupation is strongly adapted to the uncompleted natural
 filtration. -/
 theorem stronglyAdapted_adaptedJumpOccupation
@@ -79,6 +82,7 @@ theorem iSup_min_natCast_ennreal (a : ℝ≥0∞) :
   rw [ENNReal.iSup_natCast]
   simp
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem adaptedJumpOccupation_eq_stationary_of_rightRegular
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (t : ℝ≥0) (ω : PF.Ω)
@@ -164,6 +168,7 @@ theorem adaptedJumpOccupation_eq_stationary_of_rightRegular
       simp only [dyadicVertexCarreDuChamp,
         dyadicLimit_eq_of_rightRegular hreg]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem stationaryJumpOccupation_toReal_eq_rawIntegral
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (t : ℝ≥0) (ω : PF.Ω)
@@ -193,6 +198,7 @@ theorem stationaryJumpOccupation_toReal_eq_rawIntegral
       cases PF.X (Real.toNNReal r) ω <;>
         simp [stateVertexCarreDuChamp]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem stationaryJumpOccupation_mono
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (ω : PF.Ω) :
@@ -201,6 +207,7 @@ theorem stationaryJumpOccupation_mono
   unfold stationaryJumpOccupation
   exact lintegral_mono_set (Icc_subset_Icc_right (by exact_mod_cast hst))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem continuous_stationaryJumpOccupation_toReal
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (ω : PF.Ω)

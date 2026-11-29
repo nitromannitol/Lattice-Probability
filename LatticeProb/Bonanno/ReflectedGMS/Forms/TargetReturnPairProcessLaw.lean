@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnPairProcessLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.TargetReturnPairProcessLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnRecursion
 import LatticeProb.Bonanno.ReflectedWalk.UniquenessGeneralSide
 
@@ -151,6 +151,7 @@ lemma exitAfter_targetReturnTime_le_succ {Ω : Type u}
     exitAfter X (targetReturnTime X A m) ω ≤ targetReturnTime X A (m + 1) ω := by
   exact le_hitAfter ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private lemma targetPairCylEvent_subset (X : ℝ≥0 → PF.Ω → Option V)
     (A : Finset V) (g : ℕ → V) (B : ℕ → Set ℝ) (m : ℕ) :
     targetPairCylEvent X A g B m ⊆
@@ -159,6 +160,7 @@ private lemma targetPairCylEvent_subset (X : ℝ≥0 → PF.Ω → Option V)
   | zero => exact subset_rfl
   | succ m => exact Set.inter_subset_right.trans Set.inter_subset_right
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 private lemma aemeasurableSetStopped_targetPairCylEvent
     (h : IsReflectedWalk G w hmin PF) (hG : G.toSimpleGraph.Connected)
     {A : Finset V} (hA : A.Nonempty) {x : V} (hx : x ∈ A)
@@ -206,6 +208,7 @@ private lemma aemeasurableSetStopped_targetPairCylEvent
         {ω | targetReturnHolding PF.X A m ω ∈ ENNReal.toReal ⁻¹' B m}
       exact hhold.preimage (hτ (m + 1)) (ENNReal.measurable_toReal (hB m))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 private lemma mem_targetPairCylEvent_iff {Ω : Type u}
     (X : ℝ≥0 → Ω → Option V) (A : Finset V) (g : ℕ → V)
     (B : ℕ → Set ℝ) (m : ℕ) (ω : Ω) :
@@ -237,6 +240,7 @@ private lemma mem_targetPairCylEvent_iff {Ω : Type u}
           fun i hi => hhold i (hi.trans_le (Nat.le_succ m))⟩,
           hhold m (Nat.lt_succ_self m), hpos (m + 1) le_rfl⟩
 
+omit [MeasurableSingletonClass V] in
 theorem aemeasurable_targetReturnPair (h : IsReflectedWalk G w hmin PF)
     (hG : G.toSimpleGraph.Connected) {A : Finset V} (hA : A.Nonempty)
     {x : V} (hx : x ∈ A) :

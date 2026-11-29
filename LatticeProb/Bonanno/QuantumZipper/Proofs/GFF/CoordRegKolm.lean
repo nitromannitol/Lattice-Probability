@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegKolm at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegKolm at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.RegularSample
 
 /-!
@@ -243,7 +243,7 @@ def badSetG (θ : ℝ) (R j : ℕ) : Set Ω := {ω | ¬ GoodG θ (fun q => Z q �
 
 variable {Z}
 
-theorem pow_ratio_G {a : ℝ} (ha : 0 ≤ a) (p j : ℕ) :
+theorem pow_ratio_G {a : ℝ} (_ha : 0 ≤ a) (p j : ℕ) :
     (1 / 2 ^ j : ℝ) ^ a / (θ ^ j) ^ p = ((1 / 2 : ℝ) ^ a / θ ^ p) ^ j := by
   have e1 : (1 / 2 ^ j : ℝ) ^ a = ((1 / 2 : ℝ) ^ a) ^ j := by
     rw [one_div, ← inv_pow, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), mul_comm,

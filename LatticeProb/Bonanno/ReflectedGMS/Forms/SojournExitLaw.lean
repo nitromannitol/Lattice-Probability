@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SojournExitLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.SojournExitLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnConditional
 
 /-!
@@ -39,6 +39,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 
 /-! ## The exit kernel -/
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Every subset of the discrete state space `Option V` is measurable. -/
 theorem measurableSet_option' (S : Set (Option V)) : MeasurableSet S :=
   MeasurableSpace.measurableSet_top
@@ -47,16 +48,19 @@ theorem measurableSet_option' (S : Set (Option V)) : MeasurableSet S :=
 noncomputable def exitKernel (G : ConductanceGraph V) (x : V) : Measure (Option V) :=
   Measure.sum fun v : V => ENNReal.ofReal (G.c x v / G.pi x) • Measure.dirac (some v)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem exitKernel_apply (G : ConductanceGraph V) (x : V) (S : Set (Option V)) :
     exitKernel G x S = ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) * S.indicator 1 (some v) := by
   rw [exitKernel, Measure.sum_apply _ (measurableSet_option' S)]
   simp only [Measure.smul_apply, smul_eq_mul, Measure.dirac_apply' _ (measurableSet_option' S)]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem lintegral_exitKernel (G : ConductanceGraph V) (x : V) (f : Option V → ℝ≥0∞) :
     (∫⁻ q, f q ∂exitKernel G x) = ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) * f (some v) := by
   rw [exitKernel, lintegral_sum_measure]
   simp only [lintegral_smul_measure, smul_eq_mul, lintegral_dirac]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 /-- The exit probabilities from `x` sum to one. -/
 theorem tsum_ofReal_exit_eq_one (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected)
     (x : V) : ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) = 1 := by
@@ -69,12 +73,14 @@ theorem tsum_ofReal_exit_eq_one (G : ConductanceGraph V) (hG : G.toSimpleGraph.C
     (fun v => div_nonneg (G.c_nonneg x v) (G.pi_pos_of_connected hG x).le) hs, h,
     ENNReal.ofReal_one]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 theorem exitKernel_univ (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected) (x : V) :
     exitKernel G x univ = 1 := by
   rw [exitKernel_apply]
   simp only [indicator_univ, Pi.one_apply, mul_one]
   exact tsum_ofReal_exit_eq_one G hG x
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] in
 theorem isFiniteMeasure_exitKernel (G : ConductanceGraph V) (hG : G.toSimpleGraph.Connected)
     (x : V) : IsFiniteMeasure (exitKernel G x) :=
   ⟨by rw [exitKernel_univ G hG x]; exact ENNReal.one_lt_top⟩
@@ -97,14 +103,17 @@ variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
 
 include h hτm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem aemeasurable_exitTime :
     AEMeasurable (hitAfter PF.X {s : Option V | s ≠ some x} τ) (PF.P z) :=
   aemeasurable_hitAfter PF.measurable_X (h z).2.2.1 (h z).2.2.2.1 (admissibleTarget_ne x) hτm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem aemeasurable_holding :
     AEMeasurable (fun ω => hitAfter PF.X {s : Option V | s ≠ some x} τ ω - τ ω) (PF.P z) :=
   measurable_sub_withTop.comp_aemeasurable ((aemeasurable_exitTime h z x hτm).prodMk hτm)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem aemeasurable_exitTriple : AEMeasurable (exitTriple PF.X x τ) (PF.P z) := by
   have hXρ : AEMeasurable (stoppedValue PF.X (hitAfter PF.X {s : Option V | s ≠ some x} τ))
       (PF.P z) :=
@@ -114,6 +123,7 @@ theorem aemeasurable_exitTriple : AEMeasurable (exitTriple PF.X x τ) (PF.P z) :
 
 include hG hτ
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The one-step exit law on a `τ`-cylinder.**  `measure_exitPair_completed` at
 `F = {τ ∈ C}`, which is a stopped-past event since `τ` is `𝓕_τ`-measurable. -/
 theorem measure_exit_rect {C B : Set (WithTop ℝ≥0)} (hC : MeasurableSet C)
@@ -127,6 +137,7 @@ theorem measure_exit_rect {C B : Set (WithTop ℝ≥0)} (hC : MeasurableSet C)
     ((AEStoppedTime.of_le hτ fun _ => le_rfl).preimage hτ hC)
     (Finset.singleton_nonempty x) (Finset.mem_singleton_self x) hB v
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **On `{τ < ∞, X_τ = x}` the sojourn almost surely ends at a finite time, at a vertex.** -/
 theorem ae_exit_vertex_of_stopEvent :
     ∀ᵐ ω ∂PF.P z, ω ∈ stopEvent PF.X τ x →
@@ -181,6 +192,7 @@ theorem ae_exit_vertex_of_stopEvent :
   obtain ⟨v, hv⟩ := mem_iUnion.1 hmem
   exact ⟨hv.2.1, v, hv.2.2⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **The joint law of `(τ, (ρ − τ, X_ρ))` on `{τ < ∞, X_τ = x}` is a product**: the law of
 `τ` times `Exp(w x) ⊗ (c(x,·)/π(x))`. -/
 theorem map_exitTriple_eq :
@@ -268,6 +280,7 @@ theorem map_exitTriple_eq :
   refine tsum_congr fun v => ?_
   rw [lintegral_indicator_const (htv v), mul_comm]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- **Tonelli for the exit triple.**  A nonnegative functional of `(τ, ρ − τ, X_ρ)` integrates
 over `{τ < ∞, X_τ = x}` by first averaging the holding length against `Exp(w x)` and the exit
 vertex against `c(x,·)/π(x)`, with the start time `τ` frozen. -/
@@ -286,7 +299,7 @@ theorem lintegral_exitTriple (g : WithTop ℝ≥0 × (WithTop ℝ≥0 × Option 
     g (s, (l, some v)) ∂(expMeasure (w x)).map toWithTop
   have hinner : Measurable (fun p : WithTop ℝ≥0 × WithTop ℝ≥0 =>
       ∑' v : V, ENNReal.ofReal (G.c x v / G.pi x) * g (p.1, (p.2, some v))) :=
-    Measurable.ennreal_tsum fun v => measurable_const.mul
+    Measurable.tsum fun v => measurable_const.mul
       (hg.comp (measurable_fst.prodMk (measurable_snd.prodMk measurable_const)))
   have hF : Measurable F := hinner.lintegral_prod_right'
   calc (∫⁻ ω in stopEvent PF.X τ x, g (exitTriple PF.X x τ ω) ∂PF.P z) =

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2FlipLimit at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipBox
 
  
@@ -17,7 +17,7 @@ namespace SupercriticalLQGUniqueness.B2.QPos
 
 open WiredConductances
 
-theorem sqrt_pow_twenty_div_four (N : ℝ) (hN : 0 ≤ N) :
+theorem sqrt_pow_twenty_div_four (N : ℝ) (_hN : 0 ≤ N) :
     Real.sqrt (N ^ 20 / 4) = N ^ 10 / 2 := by
   rw [show N ^ 20 / 4 = (N ^ 10 / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
 

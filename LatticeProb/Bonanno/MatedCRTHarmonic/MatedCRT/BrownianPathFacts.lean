@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MatedCRT.BrownianPathFacts at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.MatedCRT.BrownianPathFacts at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.MatedCRT.BrownianLaw
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.TailTrivial
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Probability.Williams.OccupationHit2
@@ -102,7 +102,7 @@ private theorem gaussianReal_leftTail_ge {m n : ℕ} (hn : (m + 1) ^ 2 ≤ n) :
     exact_mod_cast (show (0 : ℕ) < n by omega)
   have hvar : (NNReal.mk (Real.sqrt (n : ℝ) ^ 2) (sq_nonneg _) * 1) = (n : ℝ≥0) := by
     apply NNReal.eq
-    simp only [NNReal.coe_mul, NNReal.coe_mk, NNReal.coe_one, mul_one]
+    simp only [NNReal.coe_mk, mul_one]
     rw [Real.sq_sqrt (by positivity)]
     norm_cast
   have hscale : (gaussianReal 0 1).map S = gaussianReal 0 (n : ℝ≥0) := by
@@ -170,7 +170,7 @@ theorem ae_unboundedBelowInt {B : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
           ((fun ω => B n ω) ⁻¹' Iio (-(m : ℝ)))
         exact measurableSet_preimage (hcoord n hsn) measurableSet_Iio
       simpa [hn, Set.ofPred_and] using hmeas
-    · simp [hn, Set.ofPred_and]
+    · simp [hn]
   let : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
   let c : ℝ≥0∞ := gaussianReal 0 1 (Iio (-1 : ℝ))
   have htriv := QuantumZipper.TailTrivial.isTrivialSigma_tailFar hB hBm

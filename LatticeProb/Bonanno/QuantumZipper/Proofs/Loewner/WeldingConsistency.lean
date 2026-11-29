@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.Loewner.WeldingConsistency at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.Loewner.WeldingConsistency at commit fdb5cad; only the module paths of local imports are changed; unused section hypotheses are omitted and an unused binder is renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Loewner.CoreArc1
 import LatticeProb.Bonanno.QuantumZipper.Proofs.Thm14.WeldingData
 import LatticeProb.Bonanno.QuantumZipper.Zipper.Welding
@@ -184,6 +184,7 @@ section Chain
 variable {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
 include hW hW0
 
+omit hW hW0 in
 /-- The shifted driver `W_s = W(s + ·) - W s` is the time reversal on `[0, t-s]` of the
 time reversal of `W` on `[0,t]`. -/
 theorem trev_trev_eq {s t : ℝ} :
@@ -193,38 +194,44 @@ theorem trev_trev_eq {s t : ℝ} :
   rw [show t - (t - s - r) = s + r by ring, show t - (t - s) = s by ring]
   ring
 
+omit hW0 in
 theorem continuous_trev' {t : ℝ} : Continuous (ArcDriver.trev W t) :=
   ArcDriver.continuous_trev hW t
 
+omit hW hW0 in
 theorem trev_zero' {t : ℝ} : ArcDriver.trev W t 0 = 0 := ArcDriver.trev_zero W t
 
 theorem revHull_eq_fwdHull_trev {t : ℝ} (ht : 0 < t) :
     revHull W t = fwdHull (ArcDriver.trev W t) t :=
   LoewnerAlgebra.revHull_eq_fwdHull_timeRev W hW hW0 ht
 
+omit hW0 in
 theorem revHull_shift_eq {s t : ℝ} (hst : s < t) :
     revHull (fun r => W (s + r) - W s) (t - s) = fwdHull (ArcDriver.trev W t) (t - s) := by
-  rw [← trev_trev_eq hW hW0]
-  exact ArcDriver.revHull_trev (continuous_trev' hW hW0) (trev_zero' hW hW0) (by linarith)
+  rw [← trev_trev_eq (W := W)]
+  exact ArcDriver.revHull_trev (continuous_trev' hW) (trev_zero' (W := W)) (by linarith)
 
+omit hW0 in
 theorem revMap_comp {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) {z : ℂ} (hz : z ∈ H) :
     revMap W t z = revMap (fun r => W (s + r) - W s) (t - s) (revMap W s z) := by
   have := ReverseFlow.revMap_add W hW z hz hs (sub_nonneg.2 hst)
   rwa [show s + (t - s) = t by ring] at this
 
+omit hW0 in
 theorem shift_spec {s t : ℝ} (hst : s < t) {z : ℂ} (hz : z ∈ H) :
     revMap (fun r => W (s + r) - W s) (t - s) z ∈ H \ fwdHull (ArcDriver.trev W t) (t - s) ∧
       fwdMap (ArcDriver.trev W t) (t - s) (revMap (fun r => W (s + r) - W s) (t - s) z) = z := by
-  rw [← trev_trev_eq hW hW0]
-  exact ArcDriver.revMap_trev_spec (continuous_trev' hW hW0) (trev_zero' hW hW0)
+  rw [← trev_trev_eq (W := W)]
+  exact ArcDriver.revMap_trev_spec (continuous_trev' hW) (trev_zero' (W := W))
     (by linarith) hz
 
+omit hW0 in
 theorem shift_inv_spec {s t : ℝ} (hst : s < t) {p : ℂ}
     (hp : p ∈ H \ fwdHull (ArcDriver.trev W t) (t - s)) :
     fwdMap (ArcDriver.trev W t) (t - s) p ∈ H ∧
       revMap (fun r => W (s + r) - W s) (t - s) (fwdMap (ArcDriver.trev W t) (t - s) p) = p := by
-  rw [← trev_trev_eq hW hW0]
-  exact ArcDriver.fwdMap_trev_spec (continuous_trev' hW hW0) (trev_zero' hW hW0)
+  rw [← trev_trev_eq (W := W)]
+  exact ArcDriver.fwdMap_trev_spec (continuous_trev' hW) (trev_zero' (W := W))
     (by linarith) hp
 
 end Chain
@@ -241,7 +248,7 @@ theorem exists_arc_data (hArc : LoewnerSubhullsOfArc) {W : ℝ → ℝ} (hW : Co
           Tendsto (fun w => fwdMap (ArcDriver.trev W t) r (γ w)) (𝓝[>] (τ r)) (𝓝 0) := by
   obtain ⟨γ, hγc, hγi, hγ0, hγH, hKγ⟩ := hK
   refine ⟨γ, hγc, hγi, hγ0, hγH, hKγ, ?_⟩
-  exact hArc _ (continuous_trev' hW hW0) (trev_zero' hW hW0) t ht γ hγc hγi hγ0 hγH
+  exact hArc _ (continuous_trev' hW) (trev_zero' (W := W)) t ht γ hγc hγi hγ0 hγH
     (by rw [← revHull_eq_fwdHull_trev hW hW0 ht, hKγ])
 
 /-! ### L-sub -/
@@ -265,7 +272,7 @@ theorem isSimpleCurveHull_revHull_of_le (hArc : LoewnerSubhullsOfArc) {W : ℝ �
   have hτ1 : τ h < 1 := hτt ▸ hτm hhI htI hht
   set ρ := τ h with hρ
   set A := ArcDriver.trev W t with hA
-  have hAc : Continuous A := continuous_trev' hW hW0
+  have hAc : Continuous A := continuous_trev' hW
   have hB : fwdHull A h = γ '' Ioc 0 ρ := hτK h hhI
   -- the arc
   set E : ℝ → ℂ := fun u => fwdMap A h (γ (ρ + u * (1 - ρ))) with hE
@@ -352,12 +359,12 @@ theorem isSimpleCurveHull_revHull_of_le (hArc : LoewnerSubhullsOfArc) {W : ℝ �
     ext w
     constructor
     · rintro ⟨hwH, hwn⟩
-      obtain ⟨hpB, hpinv⟩ := shift_spec hW hW0 hst hwH
+      obtain ⟨hpB, hpinv⟩ := shift_spec hW hst hwH
       set p := revMap (fun r => W (s + r) - W s) (t - s) w with hp
       have hpK : p ∈ revHull W t := by
         refine ⟨hpB.1, ?_⟩
         rintro ⟨z, hz, hzp⟩
-        rw [revMap_comp hW hW0 hs.le hst.le hz] at hzp
+        rw [revMap_comp hW hs.le hst.le hz] at hzp
         have hzs : revMap W s z ∈ H := lt_of_lt_of_le hz (im_le_im_revMap W hW z hz hs.le)
         have := injOn_revMap _ (by fun_prop : Continuous fun r => W (s + r) - W s)
           (sub_nonneg.2 hst.le) hzs hwH hzp
@@ -379,14 +386,14 @@ theorem isSimpleCurveHull_revHull_of_le (hArc : LoewnerSubhullsOfArc) {W : ℝ �
       have hv := hmem u hu
       set v := ρ + u * (1 - ρ)
       have hpB := hnotB v hv
-      obtain ⟨hzH, hzp⟩ := shift_inv_spec hW hW0 hst hpB
+      obtain ⟨hzH, hzp⟩ := shift_inv_spec hW hst hpB
       simp only [hδ, hu.1.ne', ↓reduceIte, hE]
       refine ⟨hzH, ?_⟩
       rintro ⟨y, hy, hyz⟩
       have hγK : γ v ∈ revHull W t := by rw [hKγ]; exact ⟨v, ⟨by linarith [hv.1], hv.2⟩, rfl⟩
       apply hγK.2
       refine ⟨y, hy, ?_⟩
-      rw [revMap_comp hW hW0 hs.le hst.le hy, hyz, hzp]
+      rw [revMap_comp hW hs.le hst.le hy, hyz, hzp]
 
 theorem simpleCurveHull_nonempty {K : Set ℂ} (hK : IsSimpleCurveHull K) : K.Nonempty := by
   obtain ⟨γ, -, -, -, -, rfl⟩ := hK
@@ -404,11 +411,11 @@ theorem base_simple (hArc : LoewnerSubhullsOfArc) {W : ℝ → ℝ} (hW : Contin
   have hhI : t - s ∈ Icc (0 : ℝ) t := ⟨by linarith, by linarith⟩
   have hτpos : 0 < τ (t - s) := hτ0 ▸ hτm ⟨le_rfl, ht.le⟩ hhI (by linarith)
   have hτ1 : τ (t - s) ≤ 1 := hτt ▸ hτm.monotoneOn hhI ⟨ht.le, le_rfl⟩ (by linarith)
-  rw [revHull_shift_eq hW hW0 hst, hτK _ hhI]
+  rw [revHull_shift_eq hW hst, hτK _ hhI]
   exact ⟨isSimpleCurveHull_initial hγc hγi hγ0 hγH hτpos hτ1,
     ⟨γ (τ (t - s)), τ (t - s), ⟨hτpos, le_rfl⟩, rfl⟩⟩
 
-theorem car_comp {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0) {s t : ℝ} (hs : 0 < s)
+theorem car_comp {W : ℝ → ℝ} (hW : Continuous W) (_hW0 : W 0 = 0) {s t : ℝ} (hs : 0 < s)
     (hst : s < t) {Ft Fs FG : ℂ → ℂ} (hFt : Blueprint.IsCaratheodoryRevExt W t Ft)
     (hFs : Blueprint.IsCaratheodoryRevExt W s Fs)
     (hFG : Blueprint.IsCaratheodoryRevExt (fun r => W (s + r) - W s) (t - s) FG) :
@@ -419,7 +426,7 @@ theorem car_comp {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0) {s t : �
     · intro z hz
       have hzs : revMap W s z ∈ H := lt_of_lt_of_le hz (im_le_im_revMap W hW z hz hs.le)
       simp only [Function.comp]
-      rw [hFt.1 hz, hFs.1 hz, hFG.1 hzs, revMap_comp hW hW0 hs.le hst.le hz]
+      rw [hFt.1 hz, hFs.1 hz, hFG.1 hzs, revMap_comp hW hs.le hst.le hz]
     · show Hbar ⊆ closure {z : ℂ | 0 < z.im}
       rw [Complex.closure_setOfPred_lt_im]
       exact fun z hz => hz
@@ -585,7 +592,7 @@ theorem tendsto_zeroMinus_left (hCar : Blueprint.RevMapCaratheodory)
     have hc := car_comp hW hW0 hs'0 hs's hFs hFs' hFG (zeroMinus W s')
     rw [hFs'.2.2.2.1] at hc
     have hmem := car_zero_mem_revHull hWs (by linarith) hFG hBne
-    rw [revHull_shift_eq hW hW0 hs's] at hmem
+    rw [revHull_shift_eq hW hs's] at hmem
     have hM : ∀ r ∈ Icc (0 : ℝ) (s - s'), |ArcDriver.trev W s r| ≤ ε / 16 := by
       intro r hr
       have := hosc (-r) ⟨by linarith [hr.2], by linarith [hr.1]⟩
@@ -594,7 +601,7 @@ theorem tendsto_zeroMinus_left (hCar : Blueprint.RevMapCaratheodory)
     have hbound : ‖FG 0‖ ≤ 4 * (ε / 16 + Real.sqrt (s - s')) := by
       by_contra hc'
       push Not at hc'
-      exact (CoreArc.fwd_far (continuous_trev' hW hW0) (by linarith) hM hmem.1 hc').1 hmem
+      exact (CoreArc.fwd_far (continuous_trev' hW) (by linarith) hM hmem.1 hc').1 hmem
     rw [hc, dist_zero_right]
     linarith
   refine (isCompact_Icc (a := zeroMinus W s) (b := 0)).tendsto_nhds_of_unique_mapClusterPt ?_ ?_
@@ -651,10 +658,10 @@ theorem eqOn_of_revMap_eq_general (hCar : Blueprint.RevMapCaratheodory)
   have hrevHull : revHull W' T = revHull W T := by unfold revHull; rw [h.image_eq]
   have hfin' : fwdHull (ArcDriver.trev W' T) T = γ '' Ioc 0 1 := by
     rw [← revHull_eq_fwdHull_trev hW' hW'0 hT, hrevHull, hKγ]
-  obtain ⟨τ', hτ'0, hτ'T, -, hτ'm, hτ'K, -⟩ := hArc _ (continuous_trev' hW' hW'0)
-    (trev_zero' hW' hW'0) T hT γ hγc hγi hγ0 hγH hfin'
-  have hV := continuous_trev' hW hW0 (t := T)
-  have hV' := continuous_trev' hW' hW'0 (t := T)
+  obtain ⟨τ', hτ'0, hτ'T, -, hτ'm, hτ'K, -⟩ := hArc _ (continuous_trev' hW')
+    (trev_zero' (W := W')) T hT γ hγc hγi hγ0 hγH hfin'
+  have hV := continuous_trev' hW (t := T)
+  have hV' := continuous_trev' hW' (t := T)
   have hfin : fwdHull (ArcDriver.trev W' T) T = fwdHull (ArcDriver.trev W T) T := by
     rw [← revHull_eq_fwdHull_trev hW' hW'0 hT, ← revHull_eq_fwdHull_trev hW hW0 hT, hrevHull]
   have hrel : ∀ s ∈ Ioc 0 T, ∀ w ∈ H \ fwdHull (ArcDriver.trev W T) s,
@@ -677,11 +684,11 @@ theorem eqOn_of_revMap_eq_general (hCar : Blueprint.RevMapCaratheodory)
     have hsimple : IsSimpleCurveHull (fwdHull (ArcDriver.trev W T) r) := by
       rw [hτK r hr, hτr]
       exact isSimpleCurveHull_initial hγc hγi hγ0 hγH hτ'pos hτ'1
-    obtain ⟨hrs, hmap⟩ := ArcDriver.fwdHull_eq_imp hCar hV hV' (trev_zero' hW hW0)
-      (trev_zero' hW' hW'0) hr0 hs.1 hsimple hKt
+    obtain ⟨hrs, hmap⟩ := ArcDriver.fwdHull_eq_imp hCar hV hV' (trev_zero' (W := W))
+      (trev_zero' (W := W')) hr0 hs.1 hsimple hKt
     subst hrs
     exact hmap
-  have hVV := ArcDriver.eqOn_of_fwdMap_rel hV hV' (trev_zero' hW hW0) (trev_zero' hW' hW'0) hT
+  have hVV := ArcDriver.eqOn_of_fwdMap_rel hV hV' (trev_zero' (W := W)) (trev_zero' (W := W')) hT
     hfin hrel
   have hWT : W T = W' T := by
     have := hVV ⟨hT.le, le_rfl⟩

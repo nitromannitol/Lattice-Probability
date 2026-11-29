@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.LocalMartingaleCombination at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Limit.LocalMartingaleCombination at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Limit.CommonSquareLocalizer
 import LatticeProb.Bonanno.ReflectedGMS.Limit.StoppedAdaptedness
 
@@ -199,7 +199,6 @@ theorem isLocalMartingale_sub
     have h := hω.const_smul (-1 : ℝ)
     first
       | exact h
-      | (convert h using 1; funext t; simp)
   have h := isLocalMartingale_add hM (isLocalMartingale_const_mul hN (-1)) hnull hrM hrN'
   have heq : (fun t ω => M t ω - N t ω) = fun t ω => M t ω + -1 * N t ω := by
     funext t ω; ring

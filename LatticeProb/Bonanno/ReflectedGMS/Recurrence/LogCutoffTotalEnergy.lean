@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Recurrence.LogCutoffTotalEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Recurrence.LogCutoffTotalEnergy at commit fdb5cad; only the module paths of local imports are changed, a `<;>` is replaced by a sequence, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Recurrence.LogCutoffEnergy
 
 /-!
@@ -28,7 +28,7 @@ def dyadicShell (r₀ : ℝ) (z : V → Plane) (j : ℕ) : Set (V × V) :=
 
 /-- Every number between `r₀` and `2^n r₀` belongs to one of the first `n`
 dyadic shells. -/
-theorem exists_dyadicShell {r₀ s : ℝ} (hr₀ : 0 < r₀) {n : ℕ}
+theorem exists_dyadicShell {r₀ s : ℝ} (_hr₀ : 0 < r₀) {n : ℕ}
     (hlower : r₀ ≤ s) (hupper : s < (2 : ℝ) ^ n * r₀) :
     ∃ j < n, (2 : ℝ) ^ j * r₀ ≤ s ∧ s < 2 * ((2 : ℝ) ^ j * r₀) := by
   induction n with
@@ -40,7 +40,7 @@ theorem exists_dyadicShell {r₀ s : ℝ} (hr₀ : 0 < r₀) {n : ℕ}
       · obtain ⟨j, hjn, hjlower, hjupper⟩ := ih h
         exact ⟨j, hjn.trans (Nat.lt_succ_self n), hjlower, hjupper⟩
       · refine ⟨n, Nat.lt_succ_self n, le_of_not_gt h, ?_⟩
-        convert hupper using 1 <;> ring
+        (convert hupper using 1; ring)
 
 /-- The full extended energy is bounded by the sum of the first `n` shell
 energies.  This is the countable-edge partition step and requires no prior
@@ -109,7 +109,7 @@ extended-energy bound. -/
 theorem dyadicShell_energy_le [Countable V]
     (F : IndexedCells V) (hF : Geometry F)
     (z : V → Plane) (hz : StatementIngredients.CellRepresentatives F z)
-    {r₀ C : ℝ} (hr₀ : 0 < r₀) (hC : 0 ≤ C) {n : ℕ} (hn : 1 ≤ n)
+    {r₀ C : ℝ} (hr₀ : 0 < r₀) (_hC : 0 ≤ C) {n : ℕ} (hn : 1 ≤ n)
     (hD : ∀ R, r₀ ≤ R → ∀ v, Hits F (Metric.closedBall (0 : Plane) R) v →
       Metric.diam (F.cell v : Set Plane) ≤ R / 100)
     (hW : ∀ R, r₀ ≤ R →

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.AreaFastClockIdentificationAdapted at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.AreaFastClockIdentificationAdapted at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClockContinuity
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
@@ -52,6 +52,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 def cappedProcess (PF : ProcessFamily V) (t : ℝ≥0) : ℝ≥0 → PF.Ω → Option V :=
   fun s ω => PF.X (min s t) ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem measurable_cappedProcess_naturalFiltration (PF : ProcessFamily V) (t s : ℝ≥0) :
     Measurable[PF.naturalFiltration t] (cappedProcess PF t s) := by
   change Measurable[pastSigma PF.X t] (PF.X (min s t))
@@ -60,6 +61,7 @@ theorem measurable_cappedProcess_naturalFiltration (PF : ProcessFamily V) (t s :
   refine ⟨{p | p ⟨min s t, show min s t ≤ t from min_le_right _ _⟩ ∈ A}, ?_, rfl⟩
   exact hA.preimage (measurable_pi_apply _)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 theorem dyadicLimit_cappedProcess_eq_of_lt (PF : ProcessFamily V) (t s : ℝ≥0) (ω : PF.Ω)
     (hω : RightRegularAt PF.X ω) (hst : s < t) :
     dyadicLimit (cappedProcess PF t) s ω = PF.X s ω := by
@@ -88,6 +90,7 @@ noncomputable def occupationVersion (PF : ProcessFamily V) (q : V → ℝ≥0∞
   ∫⁻ r in Icc (0 : ℝ) (t : ℝ),
     (dyadicLimit (cappedProcess PF t) (Real.toNNReal r) ω).elim 0 q
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- **The adapted version is measurable in the uncompleted natural filtration at its
 horizon.** -/
 theorem measurable_occupationVersion (PF : ProcessFamily V) (q : V → ℝ≥0∞) (t : ℝ≥0) :
@@ -113,6 +116,7 @@ theorem measurable_occupationVersion (PF : ProcessFamily V) (q : V → ℝ≥0�
     lintegral_indicator measurableSet_Icc] using
       hjoint'.lintegral_prod_right' (ν := (volume : Measure ℝ))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The adapted version agrees almost surely with the literal occupation clock.** -/
 theorem occupationVersion_ae_eq {G : ConductanceGraph V} {w : V → ℝ}
     {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}
@@ -140,11 +144,13 @@ noncomputable def areaClockVersion (F : IndexedCells V) (m : V → ℝ) (PF : Pr
     (t : ℝ≥0) (ω : PF.Ω) : ℝ≥0∞ :=
   occupationVersion PF (areaClockDensity F m) t ω
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 theorem measurable_areaClockVersion (F : IndexedCells V) (m : V → ℝ)
     (PF : ProcessFamily V) (t : ℝ≥0) :
     Measurable[PF.naturalFiltration t] (areaClockVersion F m PF t) :=
   measurable_occupationVersion PF (areaClockDensity F m) t
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- **The area clock has a version measurable at its own horizon.** -/
 theorem areaClockVersion_ae_eq {G : ConductanceGraph V} {w : V → ℝ}
     {hmin : G.EnergyMinimizer} {PF : ProcessFamily V}

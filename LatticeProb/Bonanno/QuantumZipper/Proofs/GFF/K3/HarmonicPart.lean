@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.HarmonicPart at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.K3.HarmonicPart at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
@@ -359,8 +359,8 @@ theorem laplacian_eq_zero_of_meanValue {u : ℂ → ℝ} (hu : Continuous u) {U 
 on an open set is harmonic there. -/
 theorem harmonicOnNhd_of_meanValue {u : ℂ → ℝ} (hu : Continuous u) {U : Set ℂ}
     (hU : IsOpen U) (hmv : MeanValueOn u U) : InnerProductSpace.HarmonicOnNhd u U :=
-  fun z hz => ⟨(laplacian_eq_zero_of_meanValue hu hU hmv hz).2,
-    Filter.mem_of_superset (hU.mem_nhds hz) fun z' hz' =>
+  fun _z hz => ⟨(laplacian_eq_zero_of_meanValue hu hU hmv hz).2,
+    Filter.mem_of_superset (hU.mem_nhds hz) fun _z' hz' =>
       (laplacian_eq_zero_of_meanValue hu hU hmv hz').1⟩
 
 /-! ## Symmetry and averaging of half-disc Poisson measures -/
@@ -559,6 +559,7 @@ section Paths
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → FieldSample}
 
+omit [MeasurableSpace Ω] in
 theorem harmH_conj (t r r' : ℝ) (ω : Ω) (z : ℂ) :
     harmH X t r r' ω (conj z) = harmH X t r r' ω z := by
   simp only [harmH, foldH_conj_k3]

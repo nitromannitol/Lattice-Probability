@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.HoldingTimeChange at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Process.HoldingTimeChange at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Process.AreaClocks
 import LatticeProb.Bonanno.ReflectedWalk.PathProperties
 
@@ -377,7 +377,7 @@ theorem clock_mem_interval (hcd : ChainData Gs Y w) (hd₁ : ClockData Gs Y w E�
 /-- **Gaps correspond.**  A time lying in no `E₂`-holding interval is carried to
 a time lying in no `E₁`-holding interval. -/
 theorem clock_notMem (hcd : ChainData Gs Y w) (hd₁ : ClockData Gs Y w E₁)
-    (hd₂ : ClockData Gs Y w E₂) {t : ℝ≥0∞} (ht : t ≠ ⊤)
+    (hd₂ : ClockData Gs Y w E₂) {t : ℝ≥0∞} (_ht : t ≠ ⊤)
     (hgap : ∀ η, ¬ InInterval Gs Y w E₂ η t) (η : ℕ →₀ ℕ) :
     ¬ InInterval Gs Y w E₁ η (clock Gs Y w E₁ E₂ t) := by
   rintro ⟨hη, h1, h2⟩

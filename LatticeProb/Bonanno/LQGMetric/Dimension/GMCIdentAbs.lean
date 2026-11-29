@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module LQGMetric.Dimension.GMCIdentAbs at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted.
+   source module LQGMetric.Dimension.GMCIdentAbs at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed and unused section instance arguments are omitted.
    Changed for Lean v4.35: eLpNorm_add_le and eLpNorm_eq_zero_iff no longer take measurability arguments. -/
 import Mathlib.Probability.Martingale.Convergence
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
@@ -52,7 +52,7 @@ omit [IsFiniteMeasure μ] in
 theorem ae_eq_condExp_of_tendsto_L1 {m : MeasurableSpace Ω} {Y : ℕ → Ω → ℝ} {Yl Z : Ω → ℝ}
     (hYi : ∀ k, Integrable (Y k) μ) (hYl : Integrable Yl μ)
     (hY : Tendsto (fun k => eLpNorm (Y k - Yl) 1 μ) atTop (𝓝 0))
-    (hZm : AEStronglyMeasurable[m0] Z μ)
+    (_hZm : AEStronglyMeasurable[m0] Z μ)
     (hZ : Tendsto (fun k => eLpNorm (μ[Y k | m] - Z) 1 μ) atTop (𝓝 0)) :
     Z =ᵐ[μ] μ[Yl | m] := by
   have h1 := tendsto_eLpNorm_condExp_sub (m := m) hYi hYl hY

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StateDynkinMartingale at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StateDynkinMartingale at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1SemigroupTimeIntegral
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1TrajectoryOccupation
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIntegrableTrajectoryConditional
@@ -28,6 +28,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [DecidableEq V] in
 private theorem integrable_bounded_vertexSpeedMeasure
     (m : V → ℝ) (hmsum : Summable m) (u : V → ℝ) (C : ℝ)
     (hu : ∀ x, ‖u x‖ ≤ C) :
@@ -65,6 +66,7 @@ private theorem integrable_stateDynkinCompensator
     rfl
   exact hraw.congr (hAeq t z).symm
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 private theorem measurable_stateDynkinTrajectoryIncrement
     (u g : V → ℝ) (t : ℝ≥0) :
     Measurable (fun γ : Trajectory V ↦
@@ -250,9 +252,9 @@ theorem stateDynkinMartingale_isMartingale
     apply hce.trans
     filter_upwards [] with ω
     cases hx : PF.X s ω with
-    | none => simp [hx]
+    | none => simp
     | some x =>
-        simp only [hx, Option.elim_some]
+        simp only [Option.elim_some]
         exact integral_stateDynkinTrajectoryIncrement_law
           h hG hm hmsum u g C hu hg hdynkin (t - s) x
   have hAint := integrable_stateDynkinCompensator

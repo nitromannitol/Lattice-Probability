@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.WedgeTranslation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module QuantumZipper.Proofs.LQG.WedgeTranslation at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeRestriction
 import LatticeProb.Bonanno.QuantumZipper.Proofs.LQG.WedgeMeasurable
@@ -399,7 +399,7 @@ section Hit
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
 theorem ae_exists_below {W : ℝ≥0 → Ω → ℝ} (hW : IsPreBrownianReal W P)
-    (hWm : ∀ t, Measurable (W t)) {μ c : ℝ} (hμ : 0 < μ) (hc : 0 < c) :
+    (_hWm : ∀ t, Measurable (W t)) {μ c : ℝ} (hμ : 0 < μ) (hc : 0 < c) :
     ∀ᵐ ω ∂P, ∃ n : ℕ, √2 * W n ω - μ * n < -c := by
   rw [ae_iff]
   set E := {ω | ¬ ∃ n : ℕ, √2 * W n ω - μ * n < -c} with hE
@@ -415,7 +415,7 @@ theorem ae_exists_below {W : ℝ≥0 → Ω → ℝ} (hW : IsPreBrownianReal W P
     have hsub : E ⊆ {ω | a ≤ |W n ω - P[W n]|} := by
       intro ω hω
       simp only [hE, mem_ofPred_eq, not_exists, not_lt] at hω
-      simp only [mem_ofPred_eq, hW.integral_eval, sub_zero, NNReal.coe_natCast]
+      simp only [mem_ofPred_eq, hW.integral_eval, sub_zero]
       have h1 := hω n
       have h2 : a ≤ W n ω := by
         rw [ha, div_le_iff₀ (by positivity)]

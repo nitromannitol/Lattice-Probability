@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryJumpOccupation at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryJumpOccupation at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialSupermartingale
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ProcessOccupationLaplace
@@ -48,6 +48,7 @@ noncomputable def dyadicVertexCarreDuChamp
   stateVertexCarreDuChamp G m u
     (dyadicLimit PF.X (Real.toNNReal r) ω)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 /-- The dyadic ordinary-edge rate is jointly measurable in sample and real
 time. -/
 theorem measurable_uncurry_dyadicVertexCarreDuChamp
@@ -66,6 +67,7 @@ noncomputable def stationaryJumpOccupation
   ∫⁻ r : ℝ in Icc 0 (t : ℝ),
     dyadicVertexCarreDuChamp PF G m u ω r
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] [DecidableEq V] in
 theorem measurable_stationaryJumpOccupation
     (PF : ProcessFamily V) (G : ConductanceGraph V) (m : V → ℝ)
     (u : V → ℝ) (t : ℝ≥0) :
@@ -82,6 +84,7 @@ theorem measurable_stationaryJumpOccupation
   simpa only [F, lintegral_indicator measurableSet_Icc] using
     hF.lintegral_prod_right
 
+omit [Nontrivial V] in
 /-- For positive speed atoms, an event has full speed-mixture measure exactly
 when it has full measure under every starting law. -/
 theorem ae_reflectedSpeedLaw_iff

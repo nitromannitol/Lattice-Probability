@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2LocalTime at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2LocalTime at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed and unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2PathSum
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2Soup
@@ -92,7 +92,7 @@ theorem isProbabilityMeasure_localTimeLaw (hK : G.precision.PosDef) {t : ℝ} (h
     ENNReal.ofReal_one]
 
  
-theorem integral_localTimeLaw (hK : G.precision.PosDef) {t : ℝ} (ht : 0 ≤ t)
+theorem integral_localTimeLaw (_hK : G.precision.PosDef) {t : ℝ} (ht : 0 ≤ t)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (f : (V → ℝ) → E) (hf : Integrable f (G.localTimeLaw t)) :
     ∫ L, f L ∂(G.localTimeLaw t) = ∑' s, G.soupMassAt t s • ∫ L, f L ∂(G.holdingLaw s) := by
@@ -140,7 +140,7 @@ theorem precisionShift_mulVec_eq_zero (hK : G.precision.PosDef) (θ : V → ℝ)
       Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
       Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_sub] at h
     simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
-      Complex.I_im, mul_zero, mul_one, zero_mul, add_zero] at h
+      Complex.I_im, mul_zero, mul_one, add_zero] at h
     simp only [Matrix.mulVec, dotProduct, x, y]
     linarith
   have him : ∀ i, (G.precision *ᵥ y) i - θ i * x i = 0 := by
@@ -151,8 +151,8 @@ theorem precisionShift_mulVec_eq_zero (hK : G.precision.PosDef) (θ : V → ℝ)
     simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Complex.im_sum,
       Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
       Complex.I_re, Complex.I_im, mul_zero, mul_one] at h
-    simp only [Complex.mul_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-      Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_mul, add_zero, sub_zero] at h
+    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_mul, sub_zero] at h
     simp only [Matrix.mulVec, dotProduct, x, y]
     linarith
   have hsum : x ⬝ᵥ (G.precision *ᵥ x) + y ⬝ᵥ (G.precision *ᵥ y) = 0 := by

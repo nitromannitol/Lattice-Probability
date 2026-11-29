@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Process.QuenchedLimit at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Process.QuenchedLimit at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.StatementIngredients
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianScaling
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -89,12 +89,12 @@ noncomputable def diffusivelyRescaledPathLaw
 /-- The reused scaler has exactly the manuscript normalization at every
 positive scale: spatial multiplication by `ε` and time multiplication by
 `ε⁻²` (equivalently, evaluation at `t / ε²`). -/
-lemma scaledBrownianPath_inv_apply (ε : ℝ≥0) (hε : 0 < ε)
+lemma scaledBrownianPath_inv_apply (ε : ℝ≥0) (_hε : 0 < ε)
     (ω : BouRabeeGwynne.BrownianPath 2) (t : ℝ≥0) :
     BouRabeeGwynne.scaledBrownianPath ε⁻¹ ω t =
       (ε : ℝ) • ω (ε⁻¹ ^ 2 * t) := by
   rw [BouRabeeGwynne.scaledBrownianPath_apply]
-  simp [hε.ne']
+  simp
 
 /-- Quenched weak convergence for one fixed environment and one fixed starting
 vertex, along all positive real scales `ε → 0`.

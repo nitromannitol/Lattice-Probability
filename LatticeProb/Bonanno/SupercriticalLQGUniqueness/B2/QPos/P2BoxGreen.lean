@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted. -/
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2GreenBounds
 import LatticeProb.Bonanno.SupercriticalLQGUniqueness.B2.QPos.P2FlipSum
 
@@ -44,6 +44,7 @@ theorem energy_interpInd_le (hM : 2 ≤ M) (A : Finset V) :
   rw [Γ.energy_interpVec M hM]
   exact Γ.toWired.energy_indicator_le A
 
+omit [Fintype V] [Fintype E] [DecidableEq E] in
 theorem interpInd_inr (A : Finset V) (e : E) (k : Fin (M - 1)) :
     Γ.interpInd M A (Sum.inr (e, k)) =
       ext 0 (fun v => if v ∈ A then (1 : ℝ) else 0) (Γ.tail e) +

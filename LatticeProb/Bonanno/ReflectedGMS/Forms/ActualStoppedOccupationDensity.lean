@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ActualStoppedOccupationDensity at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.ActualStoppedOccupationDensity at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StoppedOccupationFormDomain
 import LatticeProb.Bonanno.ReflectedGMS.Forms.L1TrajectoryOccupation
@@ -30,11 +30,13 @@ noncomputable def actualStoppedOccupationMass (PF : ProcessFamily V)
     (PF.P z {ω | ω ∈ B ∧ (r.toNNReal : WithTop ℝ≥0) < tau ω ∧
       PF.X r.toNNReal ω = some x}).toReal
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 theorem actualStoppedOccupationMass_nonneg (PF : ProcessFamily V)
     (z : V) (B : Set PF.Ω) (tau : PF.Ω → WithTop ℝ≥0) (s t : ℝ≥0) (x : V) :
     0 ≤ actualStoppedOccupationMass PF z B tau s t x :=
   integral_nonneg fun _ ↦ ENNReal.toReal_nonneg
 
+omit [DecidableEq V] in
 /-- Reversibility bounds even arbitrary event-restricted transition masses. -/
 theorem actualStoppedOccupation_probability_le
     {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
@@ -53,6 +55,7 @@ theorem actualStoppedOccupation_probability_le
         (PF.P x {ω | PF.X r ω = some z}).toReal ≤ 1) (hm x).le).trans_eq
           (mul_one _)
 
+omit [DecidableEq V] in
 /-- The exact finite-interval domination of the actual occupation mass. -/
 theorem actualStoppedOccupationMass_le
     {G : ConductanceGraph V} {m : V → ℝ} {hmin : G.EnergyMinimizer}
@@ -76,6 +79,7 @@ theorem actualStoppedOccupationMass_le
       rw [integral_const, measureReal_restrict_apply_univ, smul_eq_mul,
         Real.volume_real_Icc_of_le (by exact_mod_cast hst)]
 
+omit [DecidableEq V] in
 /-- The actual stopped occupation density is square summable after the
 required division by the square root of the speed. -/
 theorem actualStoppedOccupationDensity_memℓp
@@ -118,6 +122,7 @@ noncomputable def actualStoppedOccupationDensity
     (tau : PF.Ω → WithTop ℝ≥0) {s t : ℝ≥0} (hst : s ≤ t) : ValueSpace V :=
   ⟨_, actualStoppedOccupationDensity_memℓp h hG hm hmsum z B tau hst⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 open Classical in
 /-- Each coordinate of the occupation vector is the expected actual stopped
 path occupation. The jointly measurable version is used only to justify Fubini. -/

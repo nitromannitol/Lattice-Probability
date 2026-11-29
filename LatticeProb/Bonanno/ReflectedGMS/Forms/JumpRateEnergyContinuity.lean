@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.JumpRateEnergyContinuity at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.JumpRateEnergyContinuity at commit fdb5cad; the module paths of local imports are changed, unused or redundant tactics are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Analysis.WeightedGradient
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryJumpOccupation
 
@@ -28,12 +28,14 @@ universe u_1
 variable {V : Type u_1} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [DecidableEq V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem weightedGradient_norm_eq_sqrt_energy
     (G : ConductanceGraph V) {f : V → ℝ} (hf : G.HasFiniteEnergy f) :
     ‖weightedGradient G f hf‖ = Real.sqrt (G.Energy f) := by
   apply (Real.sqrt_sq (norm_nonneg _)).symm.trans
   rw [weightedGradient_norm_sq G f hf]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem summable_abs_gradSq_sub
     (G : ConductanceGraph V) {u v : V → ℝ}
     (hu : G.HasFiniteEnergy u) (hv : G.HasFiniteEnergy v) :
@@ -48,6 +50,7 @@ private theorem summable_abs_gradSq_sub
             abs_of_nonneg (G.gradSq_nonneg v p)])
     (Summable.add hu hv)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem tsum_abs_gradSq_sub_le
     (G : ConductanceGraph V) {u v : V → ℝ}
     (hu : G.HasFiniteEnergy u) (hv : G.HasFiniteEnergy v) :
@@ -112,6 +115,7 @@ private theorem tsum_abs_gradSq_sub_le
         weightedGradient_norm_eq_sqrt_energy G hadd]
       ring
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem summable_speed_mul_abs_vertexCarreDuChamp_sub
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ x, 0 < m x)
     {u v : V → ℝ} (hu : G.HasFiniteEnergy u) (hv : G.HasFiniteEnergy v) :
@@ -123,6 +127,7 @@ private theorem summable_speed_mul_abs_vertexCarreDuChamp_sub
   intro x
   rw [← mul_sub, abs_mul, abs_of_pos (hm x)]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [DecidableEq V] in
 private theorem tsum_speed_mul_abs_vertexCarreDuChamp_sub_le
     (G : ConductanceGraph V) (m : V → ℝ) (hm : ∀ x, 0 < m x)
     {u v : V → ℝ} (hu : G.HasFiniteEnergy u) (hv : G.HasFiniteEnergy v) :
@@ -158,6 +163,7 @@ private theorem tsum_speed_mul_abs_vertexCarreDuChamp_sub_le
     _ ≤ 2 * Real.sqrt (G.Energy (u - v)) * Real.sqrt (G.Energy (u + v)) :=
       tsum_abs_gradSq_sub_le G hu hv
 
+omit [DecidableEq V] in
 /-- The difference of two canonical real ordinary-edge rates is speed-`L¹`
 integrable on the full finite-energy domain. -/
 theorem integrable_stateVertexCarreDuChamp_toReal_sub
@@ -169,9 +175,6 @@ theorem integrable_stateVertexCarreDuChamp_toReal_sub
       (vertexSpeedMeasure m) := by
   simp only [stateVertexCarreDuChamp,
     ENNReal.toReal_ofReal (vertexCarreDuChamp_nonneg G m hm _ _)]
-  change Integrable (fun x : V ↦
-    vertexCarreDuChamp G m u x - vertexCarreDuChamp G m v x)
-    (vertexSpeedMeasure m)
   change Integrable _
     (Measure.sum (fun x ↦ ENNReal.ofReal (m x) • Measure.dirac x))
   apply integrable_sum_dirac (fun x ↦ ENNReal.ofReal_ne_top)

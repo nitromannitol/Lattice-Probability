@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.LQG.LogSingularity at commit fdb5cad; only the module paths of local imports are changed.
+   source module QuantumZipper.Proofs.LQG.LogSingularity at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (Positivity). -/
@@ -117,7 +117,7 @@ theorem radius_rpow (j : ℕ) (x : ℝ) : radius j ^ x = (2 : ℝ) ^ (-(j : ℝ)
   rw [inv_pow]
 
 /-- The geometric series behind "`α < Q − γp/2`". -/
-theorem summable_annuli {b e p : ℝ} (hp : 0 ≤ p) (hneg : b * p + e < 0) :
+theorem summable_annuli {b e p : ℝ} (_hp : 0 ≤ p) (hneg : b * p + e < 0) :
     Summable fun n : ℕ => (radius (n + 1) ^ (-b)) ^ p * (2 : ℝ) ^ ((n : ℝ) * e) := by
   have hr : (2 : ℝ) ^ (b * p + e) < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) hneg
   refine ((summable_geometric_of_lt_one (by positivity) hr).mul_left

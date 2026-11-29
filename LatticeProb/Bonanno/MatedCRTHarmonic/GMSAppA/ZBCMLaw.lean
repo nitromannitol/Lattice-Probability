@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.GMSAppA.ZBCMLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.GMSAppA.ZBCMLaw at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused section instances are omitted. -/
 import LatticeProb.Bonanno.LQGMetric.Papers.MQ.Lem41
 
 /-!
@@ -36,6 +36,7 @@ lemma measurable_zbDensity {U : Opens ℂ} (f : zsSub (U : Set ℂ)) : Measurabl
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
+omit [IsProbabilityMeasure P] in
 lemma tiltDensity_cmSigma {U : Opens ℂ} (hadm : ZBAdmissible U) {Z : Ω → DistOn U}
     (hZ : IsZeroBoundaryGFF U Z P) (f : zsSub (U : Set ℂ)) (ω : Ω) :
     tiltDensity (fun φ ω => Z ω φ) P (cmSigma f) ω = zbDensity f (Z ω) := by
@@ -44,6 +45,7 @@ lemma tiltDensity_cmSigma {U : Opens ℂ} (hadm : ZBAdmissible U) {Z : Ω → Di
   simp only [comb, cmSigma, Finsupp.support_single _ one_ne_zero,
     Finset.sum_singleton, Finsupp.single_eq_same, one_mul]
 
+omit [IsProbabilityMeasure P] in
 /-- **Cameron–Martin, law form**: `∫ Ψ(z + T) dν_Z = ∫ Ψ(z) ρ(z) dν_Z`. -/
 theorem zbcm_lintegral {U : Opens ℂ} (hadm : ZBAdmissible U) (hne : (U : Set ℂ).Nonempty)
     {Z : Ω → DistOn U} (hZ : IsZeroBoundaryGFF U Z P) (f : zsSub (U : Set ℂ)) {T : DistOn U}
@@ -77,7 +79,7 @@ theorem zbcm_lintegral {U : Opens ℂ} (hadm : ZBAdmissible U) (hne : (U : Set �
           (hΨ.comp hZ.measurable)
     _ = ∫⁻ ω, Ψ (Z ω) * ENNReal.ofReal (zbDensity f (Z ω)) ∂P := by
         refine lintegral_congr fun ω => ?_
-        simp only [Pi.mul_apply]
+        simp only
         rw [mul_comm, tiltDensity_cmSigma hadm hZ f ω]
         rfl
     _ = ∫⁻ z, Ψ z * ENNReal.ofReal (zbDensity f z) ∂(P.map Z) :=

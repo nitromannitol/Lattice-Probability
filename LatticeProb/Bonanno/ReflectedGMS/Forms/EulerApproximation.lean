@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.EulerApproximation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.EulerApproximation at commit fdb5cad; the module paths of local imports are changed, and unused or redundant tactics are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.SpectralSemigroup
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Topology.UniformSpace.Dini
@@ -61,7 +61,6 @@ theorem eulerStep_eq_inv (h : ℝ) {x : ℝ} (hx : x ≠ 0) :
     eulerStep h x = (1 + h * (1 / x - 1))⁻¹ := by
   have heq : 1 + h * (1 / x - 1) = (x + h * (1 - x)) / x := by
     field_simp [hx]
-    <;> ring
   rw [eulerStep, heq, inv_div]
 
 /-- The Euler product with a dyadic number of equal time steps. -/
@@ -90,8 +89,7 @@ theorem dyadicEuler_tendsto {t : ℝ≥0} (ht : 0 < t) {x : ℝ}
   by_cases hx0 : x = 0
   · subst x
     have hk : k t 0 = 0 := by simp [k, ht.ne', expNegInvGlue.zero]
-    simpa [dyadicEuler, eulerStep, hk] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
+    simp [dyadicEuler, eulerStep, hk]
   · have hxpos : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm hx0)
     let a : ℝ := (t : ℝ) * (1 / x - 1)
     have heq (n : ℕ) : dyadicEuler t n x =

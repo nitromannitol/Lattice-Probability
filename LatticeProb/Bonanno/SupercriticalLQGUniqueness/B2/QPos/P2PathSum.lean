@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module SupercriticalLQGUniqueness.B2.QPos.P2PathSum at commit fdb5cad; only the module paths of local imports are changed.
+   source module SupercriticalLQGUniqueness.B2.QPos.P2PathSum at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed for Lean v4.35: in hasSum_excursionWeight, the last bullet `· simp` after `convert this using 1` is removed (the newer `convert` already closes that goal). -/
@@ -76,6 +76,7 @@ namespace WiredConductances
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : WiredConductances V)
 
+omit [DecidableEq V] in
 theorem totalRate_nonneg (i : V) : 0 ≤ G.totalRate i := by
   unfold totalRate
   exact add_nonneg (G.boundary_nonneg i)
@@ -88,9 +89,11 @@ theorem totalRate_pos (hK : G.precision.PosDef) (i : V) : 0 < G.totalRate i := b
   rw [← G.precision_diag]
   exact hK.diag_pos
 
+omit [DecidableEq V] in
 theorem killedTransition_nonneg (i j : V) : 0 ≤ G.killedTransition i j :=
   div_nonneg (G.edge_nonneg i j) (G.totalRate_nonneg i)
 
+omit [DecidableEq V] in
 theorem killedTransition_row_le (i : V) : ∑ j, G.killedTransition i j ≤ 1 := by
   unfold killedTransition
   rw [← Finset.sum_div]
@@ -130,6 +133,7 @@ def excursionWeight (γ : Excursion V) : ℝ :=
   G.boundary (γ.2 0) * (∏ j : Fin γ.1, G.killedTransition (γ.2 j.castSucc) (γ.2 j.succ)) *
     (G.boundary (γ.2 (Fin.last γ.1)) / G.totalRate (γ.2 (Fin.last γ.1)))
 
+omit [DecidableEq V] in
 theorem excursionWeight_nonneg (γ : Excursion V) : 0 ≤ G.excursionWeight γ := by
   unfold excursionWeight
   refine mul_nonneg (mul_nonneg (G.boundary_nonneg _) ?_)

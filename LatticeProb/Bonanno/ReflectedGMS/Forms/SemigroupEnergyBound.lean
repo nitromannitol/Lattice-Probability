@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.SemigroupEnergyBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.SemigroupEnergyBound at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused simp arguments are removed. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.RealSemigroup
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ResolventCoreDensity
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
@@ -143,14 +143,13 @@ private theorem resolventLift_semigroup_energy_bound
   simp only [Algebra.algebraMap_eq_smul_one, sub_apply,
     smul_apply, one_apply_eq_self,
     mul_apply_eq_comp, complexOneResolvent_ofReal,
-    fullFormSemigroupComplex_ofReal, ofReal_inner, Complex.ofReal_re,
-    inner_sub_right, inner_smul_real_right, inner_smul_left, map_sub, map_smul,
-    real_inner_self_eq_norm_sq] at hip
+    fullFormSemigroupComplex_ofReal, ofReal_inner,
+    inner_sub_right, map_sub] at hip
   have hsmul (u : ValueSpace V) :
       (RCLike.re ⟪ofReal V f, (t : ℝ) • ofReal V u⟫_ℂ) =
         (t : ℝ) * ⟪f, u⟫_ℝ := by
     rw [← map_smul, ofReal_inner]
-    simp only [inner_smul_right, starRingEnd_apply, star_trivial, smul_eq_mul]
+    simp only [inner_smul_right]
     exact Complex.ofReal_re _
   rw [hsmul, hsmul] at hip
   change 0 ≤

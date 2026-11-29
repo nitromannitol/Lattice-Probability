@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryFiniteGridLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryFiniteGridLaw at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedMarkovConditional
 
@@ -24,6 +24,7 @@ def reflectedGridEvent (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ)
     (v : ℕ → V) : Set PF.Ω :=
   {ω | ∀ i ∈ Finset.range (n + 1), PF.X ((i : ℝ≥0) * δ) ω = some (v i)}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 lemma measurableSet_reflectedGridEvent (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ)
     (v : ℕ → V) : MeasurableSet (reflectedGridEvent PF δ n v) := by
   classical
@@ -36,6 +37,7 @@ lemma measurableSet_reflectedGridEvent (PF : ProcessFamily V) (δ : ℝ≥0) (n 
   intro i hi
   exact (PF.measurable_X ((i : ℝ≥0) * δ)) (measurableSet_singleton (some (v i)))
 
+omit [DecidableEq V][MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 lemma measurableSet_reflectedGridEvent_naturalFiltration
     (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ) (v : ℕ → V) :
     MeasurableSet[PF.naturalFiltration ((n : ℝ≥0) * δ)]
@@ -69,6 +71,7 @@ lemma measurableSet_reflectedGridEvent_naturalFiltration
         (ReflectedMarkovConditional.measurableSet_vertexFiber_naturalFiltration
           (PF := PF) (((n + 1 : ℕ) : ℝ≥0) * δ) (v (n + 1)))
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] [DecidableEq V] in
 private lemma reflectedGridEvent_succ (PF : ProcessFamily V) (δ : ℝ≥0) (n : ℕ)
     (v : ℕ → V) :
     reflectedGridEvent PF δ (n + 1) v =
@@ -152,7 +155,7 @@ theorem reflected_gridEvent_start_real
                   (fun _ => (1 : ℝ)) ω ∂PF.P (v 0) := by
               apply setIntegral_congr_fun hF
               intro ω hω
-              have hn := hω n (by simp [F, reflectedGridEvent])
+              have hn := hω n (by simp)
               simp only [Nat.cast_add, Nat.cast_one]
               cases hq : PF.X (((n : ℝ≥0) + 1) * δ) ω with
               | none => simp [hn, f, hq]
@@ -168,7 +171,7 @@ theorem reflected_gridEvent_start_real
           _ = ∫ _ in F, semigroupKernel G m δ (v n) (v (n + 1)) ∂PF.P (v 0) := by
             apply setIntegral_congr_fun hF
             intro ω hω
-            have hn := hω n (by simp [F, reflectedGridEvent])
+            have hn := hω n (by simp)
             simp [hn]
           _ = _ := by rw [setIntegral_const, smul_eq_mul]
       rw [reflectedGridEvent_succ]
@@ -197,7 +200,7 @@ theorem reflectedSpeedLaw_reflectedGridEvent_real
       apply measure_mono_null (t := {ω | PF.X 0 ω ≠ some z})
       · intro ω hω hzero
         apply hz
-        have hv := hω 0 (by simp [E, reflectedGridEvent])
+        have hv := hω 0 (by simp)
         exact Option.some.inj (hzero.symm.trans (by simpa using hv))
       · simpa only [ae_iff, mem_compl_iff, mem_ofPred_eq, not_not] using (h z).1
   have hmass :

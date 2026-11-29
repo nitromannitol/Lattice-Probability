@@ -249,7 +249,7 @@ theorem setLIntegral_verticalLineVariation_le_patch [Countable V] (F : IndexedCe
 theorem measurable_horizontalLineVariation [Countable V] (F : IndexedCells V) (f : V → ℝ)
     (a b : ℝ) : Measurable (horizontalLineVariation F f a b) := by
   have h : Measurable fun y => ∑' p : V × V, horizontalLineEdgeTerm F f a b p y :=
-    Measurable.ennreal_tsum fun p => measurable_horizontalLineEdgeTerm F f a b p
+    Measurable.tsum fun p => measurable_horizontalLineEdgeTerm F f a b p
   have heq : horizontalLineVariation F f a b
       = fun y => (2 : ℝ≥0∞)⁻¹ * ∑' p : V × V, horizontalLineEdgeTerm F f a b p y := by
     funext y
@@ -260,7 +260,7 @@ theorem measurable_horizontalLineVariation [Countable V] (F : IndexedCells V) (f
 theorem measurable_verticalLineVariation [Countable V] (F : IndexedCells V) (f : V → ℝ)
     (a b : ℝ) : Measurable (verticalLineVariation F f a b) := by
   have h : Measurable fun x => ∑' p : V × V, verticalLineEdgeTerm F f a b p x :=
-    Measurable.ennreal_tsum fun p => measurable_verticalLineEdgeTerm F f a b p
+    Measurable.tsum fun p => measurable_verticalLineEdgeTerm F f a b p
   have heq : verticalLineVariation F f a b
       = fun x => (2 : ℝ≥0∞)⁻¹ * ∑' p : V × V, verticalLineEdgeTerm F f a b p x := by
     funext x

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.StationaryPotentialVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Forms.StationaryPotentialVariance at commit fdb5cad; the module paths of local imports are changed, deprecated names are replaced, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.StationaryReflectedLaw
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedSemigroupAction
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexPotentialDynkin
@@ -30,6 +30,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V] [DecidableEq V]
 
+omit [Nontrivial V] [DecidableEq V] in
 private theorem integral_sq_vertexSpeedMeasure
     (m : V → ℝ) (hm : ∀ x, 0 < m x) (f : V → ℝ)
     (hf : HasSpeedL2 m f) :
@@ -39,6 +40,7 @@ private theorem integral_sq_vertexSpeedMeasure
   simp only [ENNReal.toReal_ofReal (hm _).le, smul_eq_mul]
   exact (weightedValue_norm_sq m hm f hf).symm
 
+omit [Nontrivial V] in
 private theorem reflectedSpeedLaw_eq_sum
     (PF : ProcessFamily V) (m : V → ℝ) :
     reflectedSpeedLaw PF m =

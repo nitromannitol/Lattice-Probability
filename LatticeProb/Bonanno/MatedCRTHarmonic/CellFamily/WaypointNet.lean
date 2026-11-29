@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.CellFamily.WaypointNet at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module MatedCRTHarmonic.CellFamily.WaypointNet at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and redundant tactic steps are removed. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.CellFamily.Interfaces
 
 /-!
@@ -30,7 +30,7 @@ private def waypointPolarPoint (z : ℂ) (r : ℝ) (s₀ : ℝ) (i j : ℕ) : �
   z + (((17 / 20 + (3 / 10) * (i : ℝ) / waypointRadialCount s₀) * r : ℝ) : ℂ) *
     Complex.exp (((2 * Real.pi * (j : ℝ) / waypointAngularCount s₀ : ℝ) : ℂ) * Complex.I)
 
-private theorem waypointRadialCount_pos {s₀ : ℝ} (hs₀ : 0 < s₀) (hs₀le : s₀ ≤ 1 / 10) :
+private theorem waypointRadialCount_pos {s₀ : ℝ} (hs₀ : 0 < s₀) (_hs₀le : s₀ ≤ 1 / 10) :
     0 < waypointRadialCount s₀ := by
   apply Nat.ceil_pos.mpr
   positivity
@@ -40,11 +40,11 @@ private theorem waypointAngularCount_pos {s₀ : ℝ} (hs₀ : 0 < s₀) :
   apply Nat.ceil_pos.mpr
   positivity
 
-private theorem waypointRadialCount_lower {s₀ : ℝ} (hs₀ : 0 < s₀) :
+private theorem waypointRadialCount_lower {s₀ : ℝ} (_hs₀ : 0 < s₀) :
     93 / s₀ ≤ (waypointRadialCount s₀ : ℝ) := by
   exact_mod_cast (Nat.le_ceil (93 / s₀))
 
-private theorem waypointAngularCount_lower {s₀ : ℝ} (hs₀ : 0 < s₀) :
+private theorem waypointAngularCount_lower {s₀ : ℝ} (_hs₀ : 0 < s₀) :
     4200 / s₀ ≤ (waypointAngularCount s₀ : ℝ) := by
   exact_mod_cast (Nat.le_ceil (4200 / s₀))
 
@@ -88,7 +88,7 @@ private theorem waypoint_polar_norm {z : ℂ} {r R : ℝ} {θ : ℝ}
 private theorem waypointPolarPoint_annulus {z : ℂ} {r s₀ : ℝ} {i j : ℕ}
     (hr : 0 < r) (hs₀ : 0 < s₀) (hs₀le : s₀ ≤ 1 / 10)
     (hi : i ≤ waypointRadialCount s₀)
-    (hj : j < waypointAngularCount s₀) :
+    (_hj : j < waypointAngularCount s₀) :
     (17 / 20) * r ≤ ‖waypointPolarPoint z r s₀ i j - z‖ ∧
       ‖waypointPolarPoint z r s₀ i j - z‖ ≤ (23 / 20) * r := by
   have hN : 0 < (waypointRadialCount s₀ : ℝ) := by
@@ -387,7 +387,6 @@ theorem exists_waypoint_polar_annular_net (z : ℂ) {r s₀ : ℝ}
     refine ⟨w, hwi, ?_⟩
     have hpoint : w - z = ((R' * r : ℝ) : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) := by
       dsimp [w, waypointPolarPoint, R', θ, nr, na]
-      congr 1
       push_cast
       ring
     have hwy : w - y = (w - z) - (y - z) := by ring

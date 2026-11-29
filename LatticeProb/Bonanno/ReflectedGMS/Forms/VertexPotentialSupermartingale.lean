@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.VertexPotentialSupermartingale at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.VertexPotentialSupermartingale at commit fdb5cad; the module paths of local imports are changed, unused simp arguments are removed, unused hypothesis names are prefixed with an underscore, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.VertexResolventExcessive
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedIdentification
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedMarkovConditional
@@ -24,7 +24,7 @@ variable {V : Type*}
 /-- A vertex occupation potential is nonnegative. -/
 theorem vertexOccupationPotential_nonneg
     (G : ReflectedWalk.ConductanceGraph V) (m : V → ℝ)
-    (hm : ∀ v, 0 < m v) {alpha : ℝ} (ha : 0 < alpha) (x y : V) :
+    (hm : ∀ v, 0 < m v) {alpha : ℝ} (_ha : 0 < alpha) (x y : V) :
     0 ≤ vertexOccupationPotential G m alpha x y := by
   apply integral_nonneg_of_ae
   exact ae_restrict_of_forall_mem measurableSet_Ioi fun t _ ↦
@@ -54,7 +54,7 @@ theorem vertexOccupationPotential_le_inv
       rw [show (fun t : ℝ ↦ Real.exp (-alpha * t)) =
           (fun t : ℝ ↦ Real.exp ((-alpha) * t)) by rfl,
         integral_exp_mul_Ioi (neg_lt_zero.mpr ha) 0]
-      simp only [mul_zero, neg_zero, Real.exp_zero]
+      simp only [mul_zero, Real.exp_zero]
       ring
 
 /-- ENNReal excessivity expressed as integration against the analytic
@@ -120,6 +120,7 @@ universe u
 variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The current state is measurable with respect to the actual natural
 filtration at the current time. -/
 private theorem measurable_X_naturalFiltration (PF : ProcessFamily V) (t : ℝ≥0) :
@@ -137,7 +138,7 @@ theorem integral_reflected_vertexOccupationPotential_at_time [DecidableEq V]
     {PF : ProcessFamily V}
     (h : IsReflectedWalk G (fun v ↦ G.pi v / m v) hmin PF)
     (hG : G.toSimpleGraph.Connected) (hm : ∀ v, 0 < m v)
-    (hmsum : Summable m) {alpha : ℝ} (ha : 0 < alpha)
+    (hmsum : Summable m) {alpha : ℝ} (_ha : 0 < alpha)
     (t : ℝ≥0) (x y : V) :
     (∫ ω, (PF.X t ω).elim 0 (vertexOccupationPotential G m alpha · y) ∂PF.P x) =
       ∫ z, vertexOccupationPotential G m alpha z y
@@ -162,6 +163,7 @@ theorem integral_reflected_vertexOccupationPotential_at_time [DecidableEq V]
       simpa only [g, Function.comp_apply, Option.elim_some] using
         integral_map hsome.aemeasurable hg.aestronglyMeasurable
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The discounted potential evaluated along the path is strongly adapted to
 the actual natural filtration. -/
 theorem stronglyAdapted_discountedVertexOccupationPotential
@@ -220,7 +222,7 @@ theorem reflected_vertexOccupationPotential_supermartingale [DecidableEq V]
     apply hce'.trans_le
     filter_upwards [] with ω
     cases hx : PF.X s ω with
-    | none => simp [f, hx]
+    | none => simp [f]
     | some x =>
         have hkernel : Real.exp (-alpha * ((t - s : ℝ≥0) : ℝ)) *
               ∫ q, U q ∂semigroupProbabilityKernel G m hm hmsum (t - s) x ≤ U x := by

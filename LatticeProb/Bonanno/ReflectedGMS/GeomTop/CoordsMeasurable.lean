@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.GeomTop.CoordsMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.GeomTop.CoordsMeasurable at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
 import LatticeProb.Bonanno.ReflectedGMS.GeomTop.Statement
 import LatticeProb.Bonanno.ReflectedGMS.GMS.CodeMeasurable
 import LatticeProb.Bonanno.ReflectedGMS.MeasureTheory.HausdorffPlane
@@ -108,7 +108,7 @@ theorem term_le_dSing (H H' : CellConfig) (j N : ℕ) :
 `(j,N)` integrand drops below `c` somewhere on `[a,b]`.  No measurability of the integrand is
 needed: the lower Lebesgue integral dominates `c · 1_{[a,b]}`. -/
 theorem exists_mem_Icc_integrand_lt {H H' : CellConfig} {j N : ℕ} {a b : ℝ} (ha : 0 < a)
-    (hab : a < b) {c : ℝ≥0∞}
+    (_hab : a < b) {c : ℝ≥0∞}
     (hc : dSing H H' < (2 : ℝ≥0∞)⁻¹ ^ ((j + 1) + (N + 1)) * (c * ENNReal.ofReal (b - a))) :
     ∃ r ∈ Icc a b, integrand H H' j N r < c := by
   by_contra hcon

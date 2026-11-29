@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.CoordRegHarm at commit 31e7483; only the module paths of local imports are changed. -/
+   source module QuantumZipper.Proofs.GFF.CoordRegHarm at commit 31e7483; only the module paths of local imports are changed; unused section hypotheses are omitted. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.CoordRegPush
 import Mathlib.Analysis.Complex.JensenFormula
 import Mathlib.Analysis.Complex.RemovableSingularity
@@ -92,6 +92,7 @@ theorem dslope_symm (f : ℂ → ℂ) (u v : ℂ) : dslope f v u = dslope f u v 
 variable (hW : Continuous W) (hT : 0 ≤ T)
 include hW hT
 
+omit hW hT in
 theorem hK_symm {u v : ℂ} : hK W T u v = hK W T v u := by
   unfold hK
   rw [dslope_symm, norm_sub_conj_comm (revMap W T u), norm_sub_conj_comm u]

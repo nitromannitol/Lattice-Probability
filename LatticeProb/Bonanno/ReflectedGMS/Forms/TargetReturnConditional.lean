@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.TargetReturnConditional at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.TargetReturnConditional at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DiscountedTraceStep
 import LatticeProb.Bonanno.ReflectedGMS.Forms.FiniteTraceTransition
 
@@ -28,6 +28,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- The exit holding-time/exit-vertex law after an arbitrary completed stopping
 time, on a stopped-past event.  This is the one-step adapter used below. -/
 theorem measure_exitPair_completed (h : IsReflectedWalk G w hmin PF)
@@ -82,6 +83,7 @@ theorem measure_exitPair_completed (h : IsReflectedWalk G w hmin PF)
       (by rw [hFx.2.2]; exact admissibleTarget_ne x), hexit, hnext, hnextVal] at hfut
     exact ⟨hFx, hfut.1, hfut.2.1, hfut.2.2⟩
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The exit history in `measure_exitPair_completed` belongs to the stopped
 sigma-algebra at the exit time.  This permits a second completed strong-Markov
 step for an excursion whose exit vertex is outside the finite target. -/
@@ -118,6 +120,7 @@ theorem aemeasurableSetStopped_exitPair_history (h : IsReflectedWalk G w hmin PF
     aemeasurableSetStopped_stopEvent PF.measurable_X hii hR hρ v
   exact hFρ.inter hxρ |>.inter (hholdρ.inter hvρ)
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] in
 /-- Conditional mass of an exit through `v`, followed by a return to `A` at
 `y`.  The first factor records only the holding time at `x`; the duration of
 the outside excursion is absent. -/

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ClockTraceApproximation at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ClockTraceApproximation at commit fdb5cad; only the module paths of local imports are changed, and unused section instances are omitted from one theorem. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetOccupationClock
 
 /-!
@@ -35,6 +35,7 @@ def ClockCompatible (A : ℕ → Set V) (X : ℝ≥0 → Ω → Option V)
   ∀ n u, X u ω ∈ some '' A n →
     Q n (occupationClock (A n) X u ω).toNNReal ω = X u ω
 
+omit [MeasurableSpace Ω] in
 /-- Deterministic compression comparison at one time and outcome.
 
 If `X` stays at a target vertex just to the right of `t`, clock convergence makes the lag

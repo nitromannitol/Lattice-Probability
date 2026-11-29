@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module QuantumZipper.Proofs.GFF.K3.BubbleTransfer at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module QuantumZipper.Proofs.GFF.K3.BubbleTransfer at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.BubbleCutoff
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.BubbleHardy
 import LatticeProb.Bonanno.QuantumZipper.Proofs.GFF.K3.DualNorm
@@ -234,7 +234,7 @@ lemma bubbleTransfer_integral_abs_sq_le {f : ℂ → ℝ} (hcont : Continuous f)
 
 /-- **K3-BUB3, transfer from `D` to `Ω`.** EXT_PP §B, node BUB-3. -/
 theorem exists_zeroSpace_transfer {D Ω : Set ℂ} (hD : IsOpen D) (hDH : D ⊆ H) (hΩ : IsOpen Ω)
-    (hΩD : Ω ⊆ D) {p : ℂ} {r R : ℝ} (hr : 0 < r) (hrR : 2 * r < R)
+    (_hΩD : Ω ⊆ D) {p : ℂ} {r R : ℝ} (hr : 0 < r) (hrR : 2 * r < R)
     (hgate : frontier Ω ∩ D ⊆ Metric.closedBall p r)
     (hfat : ∀ s ∈ Set.Ioo (2 * r) R, ∃ z, ‖z - p‖ = s ∧ z ∉ D)
     {g : ℂ → ℝ} (hg : Measurable g) {M : ℝ} (hgM : ∀ z, |g z| ≤ M) (hg0 : ∀ z ∉ Ω, g z = 0)

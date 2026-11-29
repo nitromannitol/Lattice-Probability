@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Temporal.ActualExcursionErgodicIdentification at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Temporal.ActualExcursionErgodicIdentification at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.TargetReturnRecursion
 
 /-! # Actual whole-cycle regeneration at a vertex
@@ -136,6 +136,7 @@ lemma measurable_pastSigma_X (X : ℝ≥0 → Ω → Option V) {u t : ℝ≥0} (
 
 variable [Countable V]
 
+omit [Countable V] in
 /-- The killed path is a.e.-measurable as soon as the killing time is. -/
 lemma aemeasurable_killedPathAt {X : ℝ≥0 → Ω → Option V} (hX : ∀ t, Measurable (X t))
     {P : Measure Ω} {τ : Ω → WithTop ℝ≥0} (hτm : AEMeasurable τ P) :
@@ -155,6 +156,7 @@ lemma aemeasurable_futureAt' {X : ℝ≥0 → Ω → Option V} (hX : ∀ t, Meas
   filter_upwards [hτm.ae_eq_mk] with ω hω
   exact futureAt_congr hω.symm
 
+omit [Countable V] in
 /-- **The path killed at `τ` is `ℱ_τ`-measurable.**  For every measurable set `B`
 of trajectories, `{killedPathAt X τ ∈ B}` belongs to the stopped σ-algebra of `τ`
 (up to null sets), which is what the strong Markov property of `IsReflectedWalk`

@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Corrector.EventuallySelectedEngulfing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
+   source module ReflectedGMS.Corrector.EventuallySelectedEngulfing at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section instances are omitted from some lemmas. -/
 import LatticeProb.Bonanno.ReflectedGMS.Corrector.ActiveBlockEdges
 import LatticeProb.Bonanno.ReflectedGMS.Spatial.NonmacroscopicSelectedBlocks
 import LatticeProb.Bonanno.ReflectedGMS.Forms.DyadicGridLaw
@@ -282,6 +282,7 @@ section Selected
 
 variable {V : Type*} [Countable V]
 
+omit [Countable V] in
 /-- **The lower bound on the side of a selected square through the origin.**  Its parent
 contains the origin too, so the parent's block index is at most `2 ℓ(parent)/d`, and
 selection forces that to exceed `m`. -/

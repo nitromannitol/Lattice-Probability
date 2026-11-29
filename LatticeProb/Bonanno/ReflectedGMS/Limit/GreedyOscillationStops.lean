@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Limit.GreedyOscillationStops at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Limit.GreedyOscillationStops at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import Mathlib.Probability.Process.HittingTime
 
 /-!
@@ -138,7 +138,7 @@ theorem greedyOscillationStop_strict_step
 /-- Between two successive greedy times the displacement from the earlier
 stopped value is strictly below `ε`. -/
 theorem abs_sub_lt_of_between_greedyOscillationStops
-    (X : ℕ → Ω → ℝ) {ε : ℝ} (hε : 0 < ε) (N k j : ℕ) (ω : Ω)
+    (X : ℕ → Ω → ℝ) {ε : ℝ} (_hε : 0 < ε) (N k j : ℕ) (ω : Ω)
     (hleft : greedyOscillationStop X ε N k ω ≤ j)
     (hright : j < greedyOscillationStop X ε N (k + 1) ω) :
     |X j ω - X (greedyOscillationStop X ε N k ω) ω| < ε := by

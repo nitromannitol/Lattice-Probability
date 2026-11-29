@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module ReflectedGMS.Forms.ReflectedIntegrableTrajectoryConditional at commit fdb5cad; only the module paths of local imports are changed. -/
+   source module ReflectedGMS.Forms.ReflectedIntegrableTrajectoryConditional at commit fdb5cad; the module paths of local imports are changed, and unused instance arguments are omitted from some theorems. -/
 import LatticeProb.Bonanno.ReflectedGMS.Forms.ReflectedTrajectoryConditional
 
 /-! The deterministic-time trajectory Markov formula for integrable observables. -/
@@ -19,6 +19,7 @@ variable {V : Type u} [MeasurableSpace V] [MeasurableSingletonClass V]
 variable {G : ConductanceGraph V} {w : V → ℝ} {hmin : G.EnergyMinimizer}
   {PF : ProcessFamily V}
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The restricted trajectory-law identity on one vertex fibre extends from
 bounded tests to tests integrable under that vertex's trajectory law. -/
 theorem setIntegral_trajectoryFiber_integrable
@@ -100,6 +101,7 @@ theorem setIntegral_trajectoryFiber_integrable
     rw [Measure.restrict_apply hA]
   rw [← hleft, heq, hright]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- Conditional expectation on one vertex fibre for an integrable trajectory test. -/
 theorem condExp_trajectoryFiber_integrable
     (h : IsReflectedWalk G w hmin PF) (z x : V) (s : ℝ≥0)
@@ -128,6 +130,7 @@ theorem condExp_trajectoryFiber_integrable
     · exact (measurable_const.indicator hE).aestronglyMeasurable
   exact hchar.symm
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The deterministic-time trajectory Markov formula for a measurable test
 that is integrable under the shifted starting law and every vertex law. -/
 theorem condExp_trajectory_test_integrable

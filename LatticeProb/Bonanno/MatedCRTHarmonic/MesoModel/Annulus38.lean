@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module MatedCRTHarmonic.MesoModel.Annulus38 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
+   source module MatedCRTHarmonic.MesoModel.Annulus38 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Lemma38Inputs
 import LatticeProb.Bonanno.MatedCRTHarmonic.GMS3.Cells
@@ -268,7 +268,7 @@ private theorem annulus38_gridCard_mul_mesh_rpow {α : ℝ} (hα : 0 < α) (k : 
     ring
   have hmeshPow : CellFamily.mesh k ^ α = (CellFamily.mesh k ^ (α / 2)) ^ 2 := by
     calc
-      CellFamily.mesh k ^ α = CellFamily.mesh k ^ (α / 2 + α / 2) := by congr 1 <;> ring
+      CellFamily.mesh k ^ α = CellFamily.mesh k ^ (α / 2 + α / 2) := by congr 1; ring
       _ = CellFamily.mesh k ^ (α / 2) * CellFamily.mesh k ^ (α / 2) :=
         Real.rpow_add (zpow_pos (by norm_num : (0 : ℝ) < 2) _) _ _
       _ = (CellFamily.mesh k ^ (α / 2)) ^ 2 := by ring
