@@ -5,7 +5,7 @@ import Mathlib
 
 Mathlib-only comparator challenge for the Berry-Esseen theorem for independent, centred,
 non-identically distributed summands with finite third absolute moments,
-`LatticeProb.berryEsseen_oneDim` in `LatticeProb/Prob/BerryEsseen/BerryEsseenOneDim.lean`.
+`LatticeProb.berryEsseen_oneDim` in `LatticeProb/Prob/BerryEsseenOneDim.lean`.
 
 Content: there is an absolute constant `C > 0` such that for every finite family of probability
 laws `ν i` on `ℝ` with mean `0`, finite third absolute moments and total variance `V > 0`, the
