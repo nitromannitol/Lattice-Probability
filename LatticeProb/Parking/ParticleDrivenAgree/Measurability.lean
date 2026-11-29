@@ -4,7 +4,7 @@
    versions of this repository where needed; unused simp arguments are removed. -/
 import LatticeProb.Parking.ParticleDrivenAgree.Transport
 import LatticeProb.Parking.Invariance
-import LatticeProb.Prob.CountableMeasurable
+import LatticeProb.Prob.ProductMeasuresAndResampling.CountableMeasurable
 
 /-!
 # Measurability from a countable partition

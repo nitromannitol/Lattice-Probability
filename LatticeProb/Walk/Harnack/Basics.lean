@@ -2,8 +2,8 @@ import LatticeProb.Lattice.Site
 import LatticeProb.Network.KilledGreen
 import LatticeProb.Graph.Zd
 import LatticeProb.Network.MaximumPrinciple
-import LatticeProb.Walk.SRW
-import LatticeProb.Walk.GreenTwoSided
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+import LatticeProb.Walk.GreenAndPotential.GreenTwoSided
 
 
 /-!

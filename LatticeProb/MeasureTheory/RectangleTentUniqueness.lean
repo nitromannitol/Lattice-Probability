@@ -1,4 +1,4 @@
-import LatticeProb.Prob.ProductTestFunctionsDetermine
+import LatticeProb.Prob.WalkBrownianCoupling.ProductTestFunctionsDetermine
 
 /-!
 # Tents over rational rectangles determine locally finite measures on `ℂ`

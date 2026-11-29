@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkExitLawSeparation
 import LatticeProb.Walk.ReflectedGMS.GMS.OriginExitLaw
 import LatticeProb.Walk.ReflectedGMS.GMS.CodingValid
-import LatticeProb.Walk.CellConfigLawRelabel
+import LatticeProb.Walk.CellWalks.CellConfigLawRelabel
 
 /-!
 # Covariance of the walk, of its exit law and of separation events under similarities

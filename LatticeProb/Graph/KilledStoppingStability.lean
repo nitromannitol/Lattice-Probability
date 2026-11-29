@@ -71,8 +71,8 @@ This file states the library analogue and proves the sub-lemma.
 
 import LatticeProb.Graph.Killed
 import LatticeProb.Graph.Zd
-import LatticeProb.Prob.BrownianExit
-import LatticeProb.Prob.BrownianMarkov
+import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal

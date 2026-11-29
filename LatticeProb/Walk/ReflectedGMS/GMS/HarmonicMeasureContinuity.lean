@@ -1,6 +1,6 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.OriginParentBlock
-import LatticeProb.Prob.LevyProkhorovMaps
-import LatticeProb.Prob.StoppedPathCoupling
+import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 
 /-!
 # Continuity of the Euclidean harmonic measure in the base point

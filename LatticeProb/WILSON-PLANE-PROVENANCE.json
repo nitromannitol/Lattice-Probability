@@ -29,7 +29,7 @@
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/FiniteCellFactorization.lean",
+      "path": "LatticeProb/Prob/TotalVariationAndPhaseConvergence/FiniteCellFactorization.lean",
       "original_source_sha256": "f160aadc94f4a15fc6d6f8ea3e54466c61c732ca468a3097648a500e007ccced",
       "sha256": "f160aadc94f4a15fc6d6f8ea3e54466c61c732ca468a3097648a500e007ccced",
       "symbol_import_and_executable_token_map": "identity",
@@ -43,7 +43,7 @@
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/AdaptiveReads.lean",
+      "path": "LatticeProb/Prob/CellConfigurations/AdaptiveReads.lean",
       "original_source_sha256": "717db76e0d6e34aa1ecb5b4692aa8e93032d9cda1a3528c5a6dbcf942678dfc6",
       "sha256": "1f7043d5debe2bae46c73f41995f595fd5ebcd1faa92cb5e965f8f26f3b26a10",
       "symbol_import_and_executable_token_map": "identity",
@@ -78,42 +78,42 @@
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/CellTranscripts.lean",
+      "path": "LatticeProb/Prob/CellConfigurations/CellTranscripts.lean",
       "original_source_sha256": "9140de1c88a04ed82e14ae4fa4f40cb0b52cbb859df1f1ec763fb8fa305b7a1d",
       "sha256": "16d347730771648b3e6cb63f9ea4d8be67f32ea65b74b8c3e08e93e6e1e48fcc",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": true
     },
     {
-      "path": "LatticeProb/Prob/CountablePartition.lean",
+      "path": "LatticeProb/Prob/ProductMeasuresAndResampling/CountablePartition.lean",
       "original_source_sha256": "edacfc4e219191a5c2bab57569ed692ad5fc6e36738d059ce57864404af8971f",
       "sha256": "edacfc4e219191a5c2bab57569ed692ad5fc6e36738d059ce57864404af8971f",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/IidBlocks.lean",
+      "path": "LatticeProb/Prob/ProductMeasuresAndResampling/IidBlocks.lean",
       "original_source_sha256": "f144f80070da15c193827f48fc840a2580cba634dc5fd26edfde4191f8090bef",
       "sha256": "f144f80070da15c193827f48fc840a2580cba634dc5fd26edfde4191f8090bef",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/FiniteOutputNormalization.lean",
+      "path": "LatticeProb/Prob/TotalVariationAndPhaseConvergence/FiniteOutputNormalization.lean",
       "original_source_sha256": "5eda3d70f3bd8682d819b69afe0a8df081bf5cf58a1a31997c75e723753b3838",
       "sha256": "5eda3d70f3bd8682d819b69afe0a8df081bf5cf58a1a31997c75e723753b3838",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Topology/ArcFaceIncidence.lean",
+      "path": "LatticeProb/Topology/CrosscutsAndCutPoints/ArcFaceIncidence.lean",
       "original_source_sha256": "f2454233950735a286fbf5f927e9ddee55317a4e50bef3f938131c143fad526c",
       "sha256": "526d73d7d2048fcdbaf8c0f5064b77996934287ff18e53cfd7d55fbc47665540",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": true
     },
     {
-      "path": "LatticeProb/Topology/AxisNeighborhood.lean",
+      "path": "LatticeProb/Topology/CrosscutsAndCutPoints/AxisNeighborhood.lean",
       "original_source_sha256": "cbc3c86ed0bad53a00a34094301ab0d3d924e8c0e76840bf5d3129887753785e",
       "sha256": "6857f01441bc0315e1d84712fef20de7b1cf9e105c902f1925aa1411d13ce01f",
       "symbol_import_and_executable_token_map": "identity",
@@ -127,14 +127,14 @@
       "comment_only_changed": true
     },
     {
-      "path": "LatticeProb/Topology/FinitePointComplement.lean",
+      "path": "LatticeProb/Topology/ComponentsOfCompactSets/FinitePointComplement.lean",
       "original_source_sha256": "5eac5613d69f25323428460b3607f9230d5c0f7673183d792b2194c2234c1140",
       "sha256": "bba859adaa486d902da89325ef6d69b81393f8356932fd3405355a8a119fd5a9",
       "symbol_import_and_executable_token_map": "identity",
       "comment_only_changed": true
     },
     {
-      "path": "LatticeProb/Topology/LocalFaceIncidence.lean",
+      "path": "LatticeProb/Topology/CrosscutsAndCutPoints/LocalFaceIncidence.lean",
       "original_source_sha256": "9a55e9319dd3cfc02937b80abbab08825a35094446401936af9ebfde56af737d",
       "sha256": "22abb28bbd8fb28308cced07b562d6d5a6c77cee0ee88b37215fdca27fa736e2",
       "symbol_import_and_executable_token_map": "identity",

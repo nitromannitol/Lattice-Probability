@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.DecodedDistanceAEMeasurable
-import LatticeProb.Prob.CellConfigCodeInjective
+import LatticeProb.Prob.CellConfigurations.CellConfigCodeInjective
 
 /-! # Distances of almost-everywhere valid coded configurations -/
 

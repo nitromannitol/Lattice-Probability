@@ -2,7 +2,7 @@ import LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodic
 import LatticeProb.Prob.AkcogluKrengelAE.MaximalInequalityCore
 import LatticeProb.Prob.AkcogluKrengelAE.UpperBound
 import LatticeProb.Prob.AkcogluKrengelAE.Assembly
-import LatticeProb.Prob.AkcogluKrengel
+import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
 
 /-!
 # Reading of the multiparameter maximal-inequality machinery

@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.CameronMartin
+import LatticeProb.Prob.GaussianComparisonInequalities.CameronMartin
 import LatticeProb.Gauss.CameronMartinLimitShift
 import LatticeProb.Gauss.GaussianSpaceShift
 

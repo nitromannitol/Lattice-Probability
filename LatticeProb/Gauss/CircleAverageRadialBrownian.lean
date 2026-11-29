@@ -1,6 +1,6 @@
 import LatticeProb.Gauss.CircleAverageCovariance
 import LatticeProb.Gauss.CircleAverageIncrement
-import LatticeProb.Prob.BrownianSupTail
+import LatticeProb.Prob.BrownianPathLaws.BrownianSupTail
 
 /-!
 # Circle averages of the whole-plane GFF as a Brownian motion in the logarithmic radius

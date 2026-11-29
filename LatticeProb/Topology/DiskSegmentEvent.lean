@@ -1,4 +1,4 @@
-import LatticeProb.Topology.CompactImagesArcWitness
+import LatticeProb.Topology.ComponentsOfCompactSets.CompactImagesArcWitness
 import LatticeProb.Topology.MovingIntervalCurve
 import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 

@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314Statement
-import LatticeProb.Prob.DyadicCellMass
+import LatticeProb.Prob.CellConfigurations.DyadicCellMass
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.14: good starting points are dense at the scale of `S_k`

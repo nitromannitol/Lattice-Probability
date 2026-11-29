@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.TimedStepCurveLaw
-import LatticeProb.Walk.CellConfigScaledAffine
-import LatticeProb.Walk.CellConfigSRWValidPaths
-import LatticeProb.Prob.StoppedPathCoupling
+import LatticeProb.Walk.CellWalks.CellConfigScaledAffine
+import LatticeProb.Walk.CellWalks.CellConfigSRWValidPaths
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 
 /-!
 # Interpolated walks through two choices of points in the cells

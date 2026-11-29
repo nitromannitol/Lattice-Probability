@@ -1,5 +1,5 @@
 import LatticeProb.Percolation.Planar.JoinedCrossingSymmetry
-import LatticeProb.Prob.Harris
+import LatticeProb.Prob.HarrisInequality.Harris
 
 /-!
 # Harris inequality for joined crossings

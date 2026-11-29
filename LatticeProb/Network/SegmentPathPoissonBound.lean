@@ -1,6 +1,6 @@
 import LatticeProb.Network.SegmentPathFlow
-import LatticeProb.Analysis.FatCellFlowEnergy
-import LatticeProb.Analysis.FatInballFlowEnergy
+import LatticeProb.Analysis.HessianAndViscosityEstimates.FatCellFlowEnergy
+import LatticeProb.Analysis.HessianAndViscosityEstimates.FatInballFlowEnergy
 
 /-!
 # Green function bounds by paths through the cells met by a random segment

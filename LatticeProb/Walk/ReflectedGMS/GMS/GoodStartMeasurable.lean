@@ -3,10 +3,10 @@ import LatticeProb.Walk.ReflectedGMS.GMS.HarmonicMeasureContinuity
 import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurable
 import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable
 import LatticeProb.Walk.ReflectedGMS.Spatial.CellSlotMeasurable
-import LatticeProb.Prob.CellConfigLabelCellPathLaw
-import LatticeProb.Prob.ProbabilityMeasureDistance
-import LatticeProb.Walk.RelabelledHittingTrace
-import LatticeProb.Walk.RelabelledGraphSeparation
+import LatticeProb.Prob.CellConfigurations.CellConfigLabelCellPathLaw
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureDistance
+import LatticeProb.Walk.RelabelledSeparation.RelabelledHittingTrace
+import LatticeProb.Walk.RelabelledSeparation.RelabelledGraphSeparation
 
 /-!
 # The good-start events are Borel

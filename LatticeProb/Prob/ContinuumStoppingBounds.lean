@@ -2,7 +2,7 @@
 Bounds on the optimal-stopping value from bounds on the stopped field,
 the Gaussian law of the field, and vanishing outside the time window.
 -/
-import LatticeProb.Prob.ContinuumNoiseField
+import LatticeProb.Prob.SpaceTimeWhiteNoise.ContinuumNoiseField
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal

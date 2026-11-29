@@ -1,5 +1,5 @@
-import LatticeProb.Walk.LineConnectedCellWalkRange
-import LatticeProb.Walk.CellConfigBoundaryTarget
+import LatticeProb.Walk.GraphClocks.LineConnectedCellWalkRange
+import LatticeProb.Walk.CellWalks.CellConfigBoundaryTarget
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkExitLawSeparation
 
 /-!

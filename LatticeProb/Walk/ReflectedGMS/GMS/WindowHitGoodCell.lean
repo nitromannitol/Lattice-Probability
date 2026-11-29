@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.AnnulusGoodHit
-import LatticeProb.Prob.CellConfigDiamSqDegreeSum
-import LatticeProb.Prob.DyadicCellMass
-import LatticeProb.Walk.CellConfigSRWChain
+import LatticeProb.Prob.CellConfigurations.CellConfigDiamSqDegreeSum
+import LatticeProb.Prob.CellConfigurations.DyadicCellMass
+import LatticeProb.Walk.CellWalks.CellConfigSRWChain
 
 /-!
 # Hitting a good cell from a window bound

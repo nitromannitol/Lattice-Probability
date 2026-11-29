@@ -1,5 +1,5 @@
 import LatticeProb.LQG.MatedCRT.GMSMain.EpsAProp210
-import LatticeProb.Analysis.AnnulusThickeningVolume
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusThickeningVolume
 
 /-!
 # [18] Proposition 2.10 on a Euclidean ball with the test function one

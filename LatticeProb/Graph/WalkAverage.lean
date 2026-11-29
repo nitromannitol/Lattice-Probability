@@ -18,7 +18,7 @@ vanishes elsewhere changes neither side and is bounded.
 -/
 import LatticeProb.Graph.Zd
 import LatticeProb.Graph.WalkLemmas
-import LatticeProb.Walk.Markov
+import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
 import LatticeProb.Parking.ParticleHoleLemmas
 
 open MeasureTheory

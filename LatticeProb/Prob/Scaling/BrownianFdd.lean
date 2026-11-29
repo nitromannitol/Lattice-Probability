@@ -25,7 +25,7 @@ per-coordinate Gaussian exponentials into the stated joint exponential.
 Moved from Parking-Sharpness.
 -/
 import Mathlib
-import LatticeProb.Prob.BrownianExit
+import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
 
 open MeasureTheory ProbabilityTheory Filter Topology LatticeProb
 open scoped ENNReal NNReal RealInnerProductSpace

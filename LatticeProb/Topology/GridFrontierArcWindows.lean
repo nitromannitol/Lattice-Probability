@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.TouchingMinimaGridWindow
+import LatticeProb.Analysis.ExcursionsAndConeVectors.TouchingMinimaGridWindow
 import Mathlib.Topology.Compactness.Compact
 
 /-! # Shared frontier arcs on ordered windows -/

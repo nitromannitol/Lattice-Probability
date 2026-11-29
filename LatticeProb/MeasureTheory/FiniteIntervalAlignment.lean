@@ -1,5 +1,5 @@
 import LatticeProb.MeasureTheory.FiniteIntervalGrid
-import LatticeProb.Analysis.IntervalCellPartition
+import LatticeProb.Analysis.IntervalSineModes.IntervalCellPartition
 
 /-! # Alignment in an interval cover -/
 

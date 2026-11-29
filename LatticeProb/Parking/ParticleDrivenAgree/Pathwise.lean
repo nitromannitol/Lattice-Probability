@@ -4,7 +4,7 @@
    versions of this repository where needed. -/
 import LatticeProb.Parking.ParticleDrivenAgree.OneParticle
 import LatticeProb.Parking.ParticleDrivenAgree.Error
-import LatticeProb.Prob.InfinitePiSplit
+import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
 
 /-!
 # Lemma 5.1: the corrected odometer stays within `w^\star`

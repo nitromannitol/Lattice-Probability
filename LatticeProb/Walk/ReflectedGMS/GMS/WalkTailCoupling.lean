@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.CurvePrefixDistance
 import LatticeProb.Walk.ReflectedGMS.GMS.Theorem310Statement
-import LatticeProb.Walk.CellConfigHittingRestart
-import LatticeProb.Prob.StoppedPathCoupling
+import LatticeProb.Walk.CellWalks.CellConfigHittingRestart
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 
 /-!
 # The walk curve after the first hit of a good cell

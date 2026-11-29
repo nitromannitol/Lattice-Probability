@@ -3,13 +3,13 @@ import LatticeProb.Graph.Zd
 import LatticeProb.Graph.ExitDecomp
 import LatticeProb.Network.Killed
 import LatticeProb.Network.KilledGreen
-import LatticeProb.Walk.SRWGaussBound
-import LatticeProb.Walk.GreenIdentity
-import LatticeProb.Walk.Decomp
-import LatticeProb.Walk.LocalCLTOne
-import LatticeProb.Walk.SRWOneDim
-import LatticeProb.Walk.LocalCLT
-import LatticeProb.Walk.ExitBox
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+import LatticeProb.Walk.LocalLimitTheorem.LocalCLTOne
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
 import LatticeProb.Walk.GreenTwoSided.Kernels
 import LatticeProb.Walk.GreenTwoSided.PointwiseBounds
 

@@ -1,6 +1,6 @@
-import LatticeProb.Prob.FirstHitForwardAreaTime
-import LatticeProb.Prob.SpatialExitObservation
-import LatticeProb.Prob.AELeSigma
+import LatticeProb.Prob.HittingAndExitTimes.FirstHitForwardAreaTime
+import LatticeProb.Prob.StoppedPathExitTrials.SpatialExitObservation
+import LatticeProb.Prob.StoppedPathExitTrials.AELeSigma
 
 /-! # First-hit and forward exit observations -/
 

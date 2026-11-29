@@ -1,10 +1,10 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodPathStart
 import LatticeProb.Walk.ReflectedGMS.GMS.OriginParentBlock
 import LatticeProb.Walk.ReflectedGMS.GMS.UniformStartBadFraction
-import LatticeProb.Prob.ConvergesWeaklyInCMapping
-import LatticeProb.Prob.FiniteMeasureLevyProkhorov
-import LatticeProb.Prob.CellConfigWalkMeasurable
-import LatticeProb.Prob.StoppedPathCoupling
+import LatticeProb.Prob.HittingAndExitTimes.ConvergesWeaklyInCMapping
+import LatticeProb.Prob.LevyProkhorovDistance.FiniteMeasureLevyProkhorov
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
+import LatticeProb.Prob.LevyProkhorovDistance.StoppedPathCoupling
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkExitLawSeparation
 
 /-!

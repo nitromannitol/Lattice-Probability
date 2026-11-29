@@ -21,9 +21,9 @@ concentrated.  The `ℓ¹` norm is at least `a` only when some coordinate is at
 least `a/d`, so a union bound over the `2d` signed coordinates finishes.  Every
 integral is a lower integral, so no integrability hypothesis is needed.
 -/
-import LatticeProb.Walk.Markov
-import LatticeProb.Walk.SRW
-import LatticeProb.Prob.InfinitePiSplit
+import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
 
 noncomputable section
 

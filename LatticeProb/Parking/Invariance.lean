@@ -11,7 +11,7 @@ translating a uniform choice of a neighbour of `y + v` by `-v` is a uniform
 choice of a neighbour of `y`, so that factor is invariant too.
 -/
 import LatticeProb.Parking.Equivariance
-import LatticeProb.Prob.ZeroOne
+import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 
 noncomputable section
 

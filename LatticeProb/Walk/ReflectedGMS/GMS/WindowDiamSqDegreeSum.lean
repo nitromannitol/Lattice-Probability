@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.BadStartFractionErgodic
-import LatticeProb.Prob.CellConfigKernelAverage
+import LatticeProb.Prob.CellConfigurations.CellConfigKernelAverage
 
 /-!
 # Diameter-squared degree sums over the squares of a window

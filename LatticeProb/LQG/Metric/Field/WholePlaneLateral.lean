@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
-import LatticeProb.Analysis.DistributionalLaplacian
-import LatticeProb.Analysis.TestFunctionLogIntegrable
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
 import LatticeProb.LQG.Metric.Field.CircleParameter
 import LatticeProb.LQG.Metric.Field.WholePlaneCov
 import LatticeProb.LQG.Metric.Field.CircleAvgBridge

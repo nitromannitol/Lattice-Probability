@@ -1,5 +1,5 @@
 import LatticeProb.Gauss.GFF
-import LatticeProb.Prob.CountableCoordinatesMeasurable
+import LatticeProb.Prob.ProductMeasuresAndResampling.CountableCoordinatesMeasurable
 
 /-!
 # Measurable functionals of pairings depend on countably many test functions

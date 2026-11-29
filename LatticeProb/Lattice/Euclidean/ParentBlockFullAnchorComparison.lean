@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlockCollarPrefixComparison
-import LatticeProb.Topology.StoppedKnotTailTransfer
+import LatticeProb.Topology.StoppedKnotsAndSegments.StoppedKnotTailTransfer
 
 /-! # Stopped parent-block paths with full-anchor bounds -/
 

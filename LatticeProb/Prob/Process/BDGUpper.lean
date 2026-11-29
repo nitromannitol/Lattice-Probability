@@ -1,6 +1,6 @@
 import LatticeProb.Prob.Process.QuadraticVariation
 import LatticeProb.Prob.Process.BDGFreedman
-import LatticeProb.Prob.StoppingDyadic
+import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
 
 /-!
 # Upper half of the continuous Burkholder–Davis–Gundy inequality

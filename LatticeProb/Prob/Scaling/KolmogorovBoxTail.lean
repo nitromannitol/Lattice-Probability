@@ -19,7 +19,7 @@ family `hGoodBound`/`hgoodtail` needs, with no further dyadic chaining construct
 Moved from Parking-Sharpness.
 -/
 import Mathlib
-import LatticeProb.Prob.KolmogorovBound
+import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound
 
 open MeasureTheory Filter Topology
 open scoped ENNReal

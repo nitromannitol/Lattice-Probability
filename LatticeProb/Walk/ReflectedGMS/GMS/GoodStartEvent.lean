@@ -2,8 +2,8 @@ import LatticeProb.Walk.ReflectedGMS.GMS.WalkSimilarityCovariance
 import LatticeProb.Walk.ReflectedGMS.GMS.OriginParentBlock
 import LatticeProb.Walk.ReflectedGMS.GMS.UniformStartBadFraction
 import LatticeProb.Walk.ReflectedGMS.InvarianceAssembly
-import LatticeProb.Prob.CellConfigWalkMeasurable
-import LatticeProb.Prob.CellConfigSimilarity
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
+import LatticeProb.Prob.CellConfigurations.CellConfigSimilarity
 
 /-!
 # The good starting points of Lemma 3.14 and their covariance under similarities

@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 import LatticeProb.Prob.BrownianBalls.BrownianScaling
 
 /-!

@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlockCollarKnots
-import LatticeProb.Topology.StoppedAnchorComparison
+import LatticeProb.Topology.StoppedKnotsAndSegments.StoppedAnchorComparison
 
 /-! # Comparison of stopped paths with common-prefix anchor bounds -/
 

@@ -1,8 +1,8 @@
 import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedHeatEstimates
 import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
 import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.Analysis.GaussianRadialAverage
-import LatticeProb.Prob.WeightedAverageSecondMoment
+import LatticeProb.Analysis.GaussianBallMasses.GaussianRadialAverage
+import LatticeProb.Prob.MomentInequalities.WeightedAverageSecondMoment
 import LatticeProb.LQG.Estimates.HeatCircleAverageGaussian
 import LatticeProb.Gauss.IsonormalSum
 

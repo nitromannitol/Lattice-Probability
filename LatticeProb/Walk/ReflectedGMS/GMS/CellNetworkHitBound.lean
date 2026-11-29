@@ -1,4 +1,4 @@
-import LatticeProb.Walk.CellConfigSRWChain
+import LatticeProb.Walk.CellWalks.CellConfigSRWChain
 import LatticeProb.Network.Dirichlet
 import LatticeProb.Walk.ReflectedGMS.GMS.SuperharmonicHitBound
 

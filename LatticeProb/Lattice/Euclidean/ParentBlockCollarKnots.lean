@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlockCollar
-import LatticeProb.Topology.StoppedKnotPackage
+import LatticeProb.Topology.StoppedKnotsAndSegments.StoppedKnotPackage
 
 /-! # Stopped knots for paths in parent-block collars -/
 

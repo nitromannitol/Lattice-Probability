@@ -1,6 +1,6 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314Statement
-import LatticeProb.Walk.CellConfigConstantStepComparison
-import LatticeProb.Prob.CellConfigWalkExitMeasurable
+import LatticeProb.Walk.CellWalks.CellConfigConstantStepComparison
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkExitMeasurable
 import LatticeProb.Prob.BrownianBalls.BrownianNextExit
 
 /-!

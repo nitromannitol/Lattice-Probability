@@ -1,8 +1,8 @@
-import LatticeProb.Topology.IntervalReparamScale
-import LatticeProb.Topology.CurveSpace
-import LatticeProb.Topology.UnboundedRayCurveSpace
-import LatticeProb.Prob.NormalizedPrefixCurve
-import LatticeProb.Prob.BrownianOpenExit
+import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamScale
+import LatticeProb.Topology.ComponentVisitCodes.CurveSpace
+import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayCurveSpace
+import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 /-!

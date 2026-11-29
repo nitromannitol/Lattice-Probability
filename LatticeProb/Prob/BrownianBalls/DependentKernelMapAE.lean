@@ -1,7 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.DependentKernelMapAE at commit fdb5cad; the proof uses the corresponding theorem in LatticeProb. -/
 import LatticeProb.Prob.BrownianBalls.DependentKernelMap
-import LatticeProb.Prob.DependentKernelMap
+import LatticeProb.Prob.WalkBrownianCoupling.DependentKernelMap
 
 /-! A joint past-dependent map may intertwine transition rows almost surely;
 the irrelevant invalid histories need not satisfy the row identity. -/

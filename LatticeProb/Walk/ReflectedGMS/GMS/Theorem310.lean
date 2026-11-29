@@ -5,8 +5,8 @@ import LatticeProb.Walk.ReflectedGMS.GMS.WindowDiamSqDegreeSum
 import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116
 import LatticeProb.Walk.ReflectedGMS.GMS.Theorem310Statement
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkLeavesBoundedSets
-import LatticeProb.Prob.GMSRealMeshDiameter
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Prob.CellConfigurations.GMSRealMeshDiameter
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # Gwynne–Miller–Sheffield, Theorem 3.10

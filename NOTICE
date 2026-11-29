@@ -8,14 +8,14 @@ https://github.com/anthropics/formal-math, percolation subdirectory,
 commit 795efb86, Copyright 2026 Anthropic, PBC, and are used under the
 Apache License, Version 2.0 (see LICENSE):
 
-  LatticeProb/Prob/Harris.lean
+  LatticeProb/Prob/HarrisInequality/Harris.lean
       adapted from percolation/Percolation/Literature/HarrisInequality.lean
 
-  LatticeProb/Prob/ZeroOne.lean
+  LatticeProb/Prob/ErgodicTheorems/ZeroOne.lean
       adapted from percolation/Percolation/Literature/ZeroOneLaw.lean
       (the abstract and product sections only)
 
-  LatticeProb/Prob/HarrisVariants.lean
+  LatticeProb/Prob/HarrisInequality/HarrisVariants.lean
       adapted from percolation/Percolation/Literature/LocallyMonotoneFKG.lean
       (the product section only)
 
@@ -39,21 +39,21 @@ https://github.com/nitromannitol/Parking-Sharpness,
 Copyright 2026 Ahmed Bou-Rabee, under the Apache License, Version 2.0
 (see LICENSE):
 
-  LatticeProb/Prob/WhiteNoise.lean
+  LatticeProb/Prob/SpaceTimeWhiteNoise/WhiteNoise.lean
   LatticeProb/Prob/ContinuumHeatKernel.lean
-  LatticeProb/Prob/ContinuumNoiseField.lean
+  LatticeProb/Prob/SpaceTimeWhiteNoise/ContinuumNoiseField.lean
   LatticeProb/Prob/ContinuumStoppingBounds.lean
   LatticeProb/Prob/ContinuumStoppingValue.lean
   LatticeProb/Prob/ContinuumQuarterBrownian.lean
   LatticeProb/Prob/DoobMaximal.lean
   LatticeProb/Analysis/KolmogorovChentsov.lean
   LatticeProb/Analysis/WeightedJensen.lean
-  LatticeProb/Prob/Lyapunov.lean
-  LatticeProb/Prob/MomentNorm.lean
-  LatticeProb/Prob/WeakLimit.lean
-  LatticeProb/Prob/ExtendedMapping.lean
+  LatticeProb/Prob/MomentInequalities/Lyapunov.lean
+  LatticeProb/Prob/MomentInequalities/MomentNorm.lean
+  LatticeProb/Prob/WeakConvergenceAndTightness/WeakLimit.lean
+  LatticeProb/Prob/MarkovAndConditionalLaws/ExtendedMapping.lean
   LatticeProb/Analysis/BoxClamp.lean
-  LatticeProb/Analysis/HeatKernelHolder.lean
+  LatticeProb/Analysis/HeatEquation/HeatKernelHolder.lean
   LatticeProb/Prob/ZHolder.lean
 
 The first fourteen files come from commit
@@ -84,7 +84,7 @@ incidence, root-matching and Cauchy–Binet proofs are original to this library.
 
 Disk alternation and polygonal separation
 
-LatticeProb/Topology/PolygonalChain.lean, PolygonalParityGeometry.lean and
+LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalChain.lean, PolygonalParityGeometry.lean and
 PolygonalParity.lean adapt code by Álvaro Begué from
 https://github.com/alonamaloh/schoenflies-lean,
 commit 05a43d29cde026618777db3d4e4316204ccca237, under Apache-2.0.
@@ -129,7 +129,7 @@ file names its source module in its header). The following modules under Lattice
 to this library: CircleAvgVersion, CircleBumpRadial, CirclePairing, CircleParameter, LQGMeasureFieldMeasurable,
 LQGMeasureFieldMeasurableAmbient, RadialPointIntegrals, RadialPointRotation, WholePlaneCov, WholePlaneLateral. Apart from
 Mathlib, they build only on the copied modules, on one another, and on the original modules
-LatticeProb.Analysis.RotationalAverage and LatticeProb.Analysis.DistributionalLaplacian.
+LatticeProb.Analysis.AnnuliAndCircleIntegrals.RotationalAverage and LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian.
 The following modules under LatticeProb/Walk/ReflectedGMS/GMS/ are original to this library: AnnulusGoodHit,
 BadStartFractionErgodic, CappedHitBound, CellNetworkHitBound, CenteredLabelPath, CompactOffsetExitLaw,
 CurvePrefixDistance, DirichletRampEnergy, ExitPointClock, ExitPointRegularity, GoodCellCurveLaw, GoodPathStart,
@@ -161,7 +161,7 @@ JordanPick/JordanCurve.lean, JordanPick/JordanCurve/Arcs.lean and JordanPick/Jor
 original file and the changes made (imports, namespaces, and edits forced by the Lean version); the assembly theorems
 jordan_curve_components and jordan_curve_components_complex are additions of that repository.
 
-LatticeProb/Prob/AnalyticUniversalMeasurable.lean is adapted from
+LatticeProb/Prob/MeasurableSelection/AnalyticUniversalMeasurable.lean is adapted from
 https://github.com/nitromannitol/subdiffusive-process, file
 SubdiffusiveProcess/Paper/prop_quenched_convergence.lean, commit
 c14a982f42e4bc206d88ef2f80dd4bf3cb79aea8, under the Apache License,
@@ -194,7 +194,7 @@ repository:
   LatticeProb/Graph/Konig.lean
   LatticeProb/Percolation/BondPercolation.lean
   LatticeProb/Percolation/FiniteProductPivotal.lean
-  LatticeProb/Prob/TotalVariation.lean
+  LatticeProb/Prob/TotalVariationAndPhaseConvergence/TotalVariation.lean
 
 The files under LatticeProb/Prob/Scaling/ and LatticeProb/Parking/ParticleDrivenAgree/ (the latter from
 commit 66d817d), and the following files, are also adapted from
@@ -202,16 +202,16 @@ https://github.com/nitromannitol/Parking-Sharpness,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
 repository:
 
-  LatticeProb/Prob/ConvexOrder.lean
-  LatticeProb/Prob/ConvexProduct.lean
-  LatticeProb/Prob/ExpTail.lean
-  LatticeProb/Prob/IntegerConvexMinorant.lean
-  LatticeProb/Prob/Laplace.lean
-  LatticeProb/Prob/LinearConvex.lean
-  LatticeProb/Prob/NearFamily.lean
-  LatticeProb/Prob/TwoPointOrder.lean
-  LatticeProb/Walk/BinomLaw.lean
-  LatticeProb/Walk/LatticeKernel.lean
+  LatticeProb/Prob/MomentInequalities/ConvexOrder.lean
+  LatticeProb/Prob/MomentInequalities/ConvexProduct.lean
+  LatticeProb/Prob/MomentInequalities/ExpTail.lean
+  LatticeProb/Prob/MomentInequalities/IntegerConvexMinorant.lean
+  LatticeProb/Prob/MomentInequalities/Laplace.lean
+  LatticeProb/Prob/MomentInequalities/LinearConvex.lean
+  LatticeProb/Prob/MomentInequalities/NearFamily.lean
+  LatticeProb/Prob/MomentInequalities/TwoPointOrder.lean
+  LatticeProb/Walk/LocalLimitTheorem/BinomLaw.lean
+  LatticeProb/Walk/LocalLimitTheorem/LatticeKernel.lean
   LatticeProb/Walk/RiemannLattice.lean
 
 The following files are adapted from https://github.com/nitromannitol/Exploding-Sandpiles,
@@ -252,39 +252,39 @@ https://github.com/nitromannitol/Harmonic-Balls-LQG, under the Apache License, V
   LatticeProb/Gauss/CircleAverageApprox2.lean
   LatticeProb/Gauss/GFF.lean
   LatticeProb/Gauss/GFFAffineInvariance.lean
-  LatticeProb/LQG/LQGMeasure.lean
-  LatticeProb/LQG/LQGMeasureDerived.lean
-  LatticeProb/LQG/LQGMeasureFullSupport.lean
-  LatticeProb/LQG/LQGMeasureFullSupport2.lean
-  LatticeProb/LQG/LQGMeasureFullSupport3.lean
-  LatticeProb/LQG/LQGMeasureInputs.lean
-  LatticeProb/LQG/LQGMeasureLocality.lean
-  LatticeProb/LQG/LQGMeasureLocality2.lean
-  LatticeProb/LQG/LQGMeasureNonatomic.lean
-  LatticeProb/LQG/LQGMeasureNonatomicAll.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassAffine.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassLocality.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassMixture.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassPoly.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassRescaled.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassScaled.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassTail.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassWeight.lean
-  LatticeProb/LQG/LQGMeasureNonatomicMassWholePlane.lean
-  LatticeProb/LQG/LQGMeasureNonatomicOrigin.lean
-  LatticeProb/LQG/LQGMeasureSquare.lean
-  LatticeProb/LQG/LQGMetric.lean
-  LatticeProb/LQG/LQGMetricMeasurable.lean
-  LatticeProb/LQG/LQGMetricUniv.lean
-  LatticeProb/LQG/LQGWeylScaling.lean
-  LatticeProb/LQG/LengthMetric.lean
-  LatticeProb/LQG/LengthMetricDerived.lean
-  LatticeProb/LQG/LiouvilleGraph.lean
-  LatticeProb/LQG/MassFunctional.lean
-  LatticeProb/LQG/WeylCompositionOuter.lean
-  LatticeProb/LQG/WeylCompositionOuter2.lean
-  LatticeProb/LQG/WeylInternalClosed.lean
-  LatticeProb/LQG/WeylOffOrigin.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasure.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureDerived.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport2.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureFullSupport3.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureInputs.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureLocality.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureLocality2.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomic.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicAll.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassAffine.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassLocality.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassMixture.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassPoly.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassRescaled.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassScaled.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassTail.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassWeight.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicMassWholePlane.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureNonatomicOrigin.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGMeasureSquare.lean
+  LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetric.lean
+  LatticeProb/LQG/InternalMetric/LQGMetricMeasurable.lean
+  LatticeProb/LQG/LQGMetricAndGraphDistance/LQGMetricUniv.lean
+  LatticeProb/LQG/LQGMeasureConstruction/LQGWeylScaling.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetricDerived.lean
+  LatticeProb/LQG/LQGMetricAndGraphDistance/LiouvilleGraph.lean
+  LatticeProb/LQG/LQGMeasureConstruction/MassFunctional.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylCompositionOuter2.lean
+  LatticeProb/LQG/WeylScalingAndLengthMetrics/WeylInternalClosed.lean
+  LatticeProb/LQG/RadialSplicesAndMarkedRooting/WeylOffOrigin.lean
   LatticeProb/Prob/WeylMassMeasurable.lean
   LatticeProb/Prob/WeylSupMeasurable.lean
 
@@ -293,32 +293,32 @@ https://github.com/nitromannitol/Divisible-Sandpile-Percolation,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
 repository:
 
-  LatticeProb/Analysis/SoftComposition.lean
-  LatticeProb/Analysis/SoftMaximum.lean
-  LatticeProb/Analysis/SoftStability.lean
-  LatticeProb/Prob/EfronSteinInequality.lean
-  LatticeProb/Prob/ExponentialMoments.lean
-  LatticeProb/Prob/LaplaceTransform.lean
-  LatticeProb/Prob/MultivariateBerryEsseen.lean
-  LatticeProb/Prob/MultivariateBerryEsseenTarget.lean
+  LatticeProb/Analysis/SmoothMaximum/SoftComposition.lean
+  LatticeProb/Analysis/SmoothMaximum/SoftMaximum.lean
+  LatticeProb/Analysis/SmoothMaximum/SoftStability.lean
+  LatticeProb/Prob/MomentInequalities/EfronSteinInequality.lean
+  LatticeProb/Prob/MomentInequalities/ExponentialMoments.lean
+  LatticeProb/Prob/MomentInequalities/LaplaceTransform.lean
+  LatticeProb/Prob/BerryEsseen/MultivariateBerryEsseen.lean
+  LatticeProb/Prob/BerryEsseen/MultivariateBerryEsseenTarget.lean
   LatticeProb/Percolation/Crossing.lean
   LatticeProb/Percolation/RSW.lean
   LatticeProb/Prob/TaylorComparison.lean
-  LatticeProb/Prob/WeightedCLT.lean
+  LatticeProb/Prob/MomentInequalities/WeightedCLT.lean
 
 The following files are adapted from https://github.com/nitromannitol/ORRW-Lower-Bound,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
 repository:
 
-  LatticeProb/Walk/InsertionSum.lean
-  LatticeProb/Walk/Lazy.lean
-  LatticeProb/Walk/ResistancePacking.lean
+  LatticeProb/Walk/SimpleRandomWalkKernels/InsertionSum.lean
+  LatticeProb/Walk/SimpleRandomWalkKernels/Lazy.lean
+  LatticeProb/Walk/SimpleRandomWalkKernels/ResistancePacking.lean
 
 The following files are adapted from https://github.com/nitromannitol/Divisible-Sandpile-RWRS,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
 repository:
 
-  LatticeProb/Prob/WeightedWeakLaw.lean
+  LatticeProb/Prob/MomentInequalities/WeightedWeakLaw.lean
 
 The following files are adapted from https://github.com/nitromannitol/Dynamic-Dimensional-Reduction,
 under the Apache License, Version 2.0 (see LICENSE). The header of each file names that
@@ -340,13 +340,13 @@ Bonanno's lean-formalizations, of code from https://github.com/RemyDegenne/brown
 commit 314f04a34ff75e18fd383917ae7fe7d77beb1b6f, and from
 https://github.com/RemyDegenne/kolmogorov_extension4, commit
 7d76e184c3d2138a2741baf923b57e9a01b9cf25, both under the Apache License, Version 2.0; each
-file keeps the copyright and author lines of its source. LatticeProb/Prob/DyadicExitApprox.lean
+file keeps the copyright and author lines of its source. LatticeProb/Prob/BrownianExcursions/DyadicExitApprox.lean
 and LatticeProb/Prob/BrownianBalls/DyadicExitApprox.lean adapt a section of
 BrownianMotion/StochasticIntegral/ApproxSeq.lean of the first, and
 LatticeProb/Prob/BrownianBalls/BrownianProjectiveLaw.lean adapts the extension proof of
 the second.
 
-LatticeProb/Topology/ContinuousMapBorel.lean is adapted from Mathlib's
+LatticeProb/Topology/ComponentVisitCodes/ContinuousMapBorel.lean is adapted from Mathlib's
 Mathlib/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean (commit a4c8ef0a), and
 LatticeProb/Topology/Length/VariationCompat.lean from Mathlib's
 Mathlib/Topology/EMetricSpace/BoundedVariation.lean (commit 06535612). Mathlib is Apache-2.0

@@ -26,8 +26,8 @@ Both propositions stated here are proved:
   shifted point, and the box maximal function is bounded by applying `birkhoffLpMaximal` once
   per coordinate.
 -/
-import LatticeProb.Prob.Birkhoff
-import LatticeProb.Walk.Ball
+import LatticeProb.Prob.ErgodicTheorems.Birkhoff
+import LatticeProb.Walk.GreenAndPotential.Ball
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

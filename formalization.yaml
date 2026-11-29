@@ -42,7 +42,7 @@ sources:
     id: "https://github.com/anthropics/formal-math"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/Prob/Harris.lean, ZeroOne.lean and HarrisVariants.lean are adapted from it"
+    note: "LatticeProb/Prob/HarrisInequality/Harris.lean, ZeroOne.lean and HarrisVariants.lean are adapted from it"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "rotor-23, commit 703754d6"
@@ -96,7 +96,7 @@ sources:
     id: "https://github.com/nitromannitol/subdiffusive-process"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/Prob/AnalyticUniversalMeasurable.lean adapts its capacitability argument"
+    note: "LatticeProb/Prob/MeasurableSelection/AnalyticUniversalMeasurable.lean adapts its capacitability argument"
     license: "Apache-2.0"
     author_endorsement: "n/a"     # the same author
   - title: "finite-avalanche, commit 6696f7cd"
@@ -114,7 +114,7 @@ sources:
     id: "https://github.com/alonamaloh/schoenflies-lean"
     type: "software"
     relationship: "adapts"
-    note: "LatticeProb/Topology/PolygonalChain.lean, PolygonalParityGeometry.lean and PolygonalParity.lean adapt its code"
+    note: "LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalChain.lean, PolygonalParityGeometry.lean and PolygonalParity.lean adapt its code"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "finite-avalanches formalization (loop erasure and local plane topology)"
@@ -208,13 +208,13 @@ status:
     - "Quot.sound"
   main_results:
     - declaration: "LatticeProb.ae_tendsto_div"
-      file: "LatticeProb/Prob/Kingman.lean"
+      file: "LatticeProb/Prob/ErgodicTheorems/Kingman.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "LatticeProbAudit/Kingman/comparator.json"
       literature_dependencies: []
     - declaration: "LatticeProb.tendsto_integral_div"
-      file: "LatticeProb/Prob/Kingman.lean"
+      file: "LatticeProb/Prob/ErgodicTheorems/Kingman.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "LatticeProbAudit/Kingman/comparator.json"
@@ -232,25 +232,25 @@ status:
       comparator_config: "LatticeProbAudit/GFF/comparator.json"
       literature_dependencies: []
     - declaration: "LatticeProb.BinomialLCLT.exists_binomPMF_localCLT"
-      file: "LatticeProb/Walk/BinomialLocalCLT.lean"
+      file: "LatticeProb/Walk/LocalLimitTheorem/BinomialLocalCLT.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "LatticeProbAudit/BinomialLocalCLT/comparator.json"
       literature_dependencies: []
     - declaration: "LatticeProb.exists_abs_srwGreenInf_sub_le"
-      file: "LatticeProb/Walk/GreenAsymptotic.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/GreenAsymptotic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.exists_abs_potentialKernel_sub_log_le"
-      file: "LatticeProb/Walk/PotentialKernel.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/PotentialKernel.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.potentialKernelAsymptotics_holds"
-      file: "LatticeProb/Walk/PotentialKernelAsymptoticsProved.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/PotentialKernelAsymptoticsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -274,43 +274,43 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.greenNorms"
-      file: "LatticeProb/Walk/GreenNorms.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/GreenNorms.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.greenNorms_holds"
-      file: "LatticeProb/Walk/GreenNormsProved.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/GreenNormsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.External.ballGreenBounds_holds"
-      file: "LatticeProb/Walk/BallGreenBoundsProved.lean"
+      file: "LatticeProb/Walk/GreenAndPotential/BallGreenBoundsProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.LocalCLT.exists_abs_srwHeat_add_succ_sub_le"
-      file: "LatticeProb/Walk/PairedLocalCLT.lean"
+      file: "LatticeProb/Walk/LocalLimitTheorem/PairedLocalCLT.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.LocalCLT.exists_abs_srwHeat_sub_le"
-      file: "LatticeProb/Walk/PairedLocalCLT.lean"
+      file: "LatticeProb/Walk/LocalLimitTheorem/PairedLocalCLT.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.Intersection.exists_lintegral_interCount_sq_le"
-      file: "LatticeProb/Walk/IntersectionMoment.lean"
+      file: "LatticeProb/Walk/SimpleRandomWalkKernels/IntersectionMoment.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.gaussian_lipschitz_concentration"
-      file: "LatticeProb/Prob/GaussianHerbst.lean"
+      file: "LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianHerbst.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -320,13 +320,13 @@ status:
     - declaration: "LatticeProb.Sobolev.sobolevNormSq_add_le"
       file: "LatticeProb/Analysis/Sobolev/Additivity.lean"
     - declaration: "LatticeProb.ouSemigroup_sq_le"
-      file: "LatticeProb/Prob/GaussianLogSobolevOU.lean"
+      file: "LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianLogSobolevOU.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.ouSemigroup_add"
-      file: "LatticeProb/Prob/GaussianLogSobolevOU.lean"
+      file: "LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianLogSobolevOU.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -370,7 +370,7 @@ status:
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.gaussianHerbstBound_of_logSobolev"
-      file: "LatticeProb/Prob/HerbstFromLSI.lean"
+      file: "LatticeProb/Prob/MomentInequalities/HerbstFromLSI.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -378,7 +378,7 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolev_holds; the Herbst exponential moment bound follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussian_lipschitz_concentration_of_logSobolev"
-      file: "LatticeProb/Prob/HerbstFromLSI.lean"
+      file: "LatticeProb/Prob/MomentInequalities/HerbstFromLSI.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -386,7 +386,7 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality (LatticeProb.GaussianLogSobolev), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolev_holds; the Tsirelson-Ibragimov-Sudakov tail bound follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.herbstBound_l2_of_logSobolevL2"
-      file: "LatticeProb/Prob/HerbstFromLSI.lean"
+      file: "LatticeProb/Prob/MomentInequalities/HerbstFromLSI.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -394,7 +394,7 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Herbst exponential moment bound with the exact constant follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussian_lipschitz_concentration_l2_of_logSobolevL2"
-      file: "LatticeProb/Prob/HerbstFromLSI.lean"
+      file: "LatticeProb/Prob/MomentInequalities/HerbstFromLSI.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -402,25 +402,25 @@ status:
         - statement: "The Gaussian logarithmic Sobolev inequality in the Cameron-Martin gradient form (LatticeProb.GaussianLogSobolevL2), taken as an explicit hypothesis and proved for every n by LatticeProb.gaussianLogSobolevL2_holds; the Tsirelson-Ibragimov-Sudakov tail bound in the l2-Lipschitz form follows"
           source: "Gross 1975; Bakry-Emery 1985; Herbst 1975"
     - declaration: "LatticeProb.gaussianLogSobolev_holds"
-      file: "LatticeProb/Prob/GaussianLogSobolevProved.lean"
+      file: "LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianLogSobolevProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.gaussianHerbstBound_all"
-      file: "LatticeProb/Prob/GaussianHerbstDischarge.lean"
+      file: "LatticeProb/Prob/GaussianConcentrationAndLogSobolev/GaussianHerbstDischarge.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.polygonalUnicoherence"
-      file: "LatticeProb/Topology/PolygonalUnicoherenceProved.lean"
+      file: "LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalUnicoherenceProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
       literature_dependencies: []
     - declaration: "LatticeProb.polygonalJaniszewski"
-      file: "LatticeProb/Topology/PolygonalJaniszewskiProved.lean"
+      file: "LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalJaniszewskiProved.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: ""
@@ -752,7 +752,7 @@ alignment:
   statements:
     - source: "Kingman's subadditive ergodic theorem (Kingman 1968)"
       lean: "LatticeProb.ae_tendsto_div"
-      module: "LatticeProb.Prob.Kingman"
+      module: "LatticeProb.Prob.ErgodicTheorems.Kingman"
       status: "proved"
       note: "With LatticeProb.tendsto_integral_div. Comparator challenge LatticeProbAudit/Kingman/."
     - source: "The discrete Gaussian free field with zero boundary values"
@@ -762,22 +762,22 @@ alignment:
       note: "With killedGreenMatrix_posSemidef and integral_gff. Comparator challenge LatticeProbAudit/GFF/."
     - source: "The binomial local central limit theorem with a 1/m error"
       lean: "LatticeProb.BinomialLCLT.exists_binomPMF_localCLT"
-      module: "LatticeProb.Walk.BinomialLocalCLT"
+      module: "LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT"
       status: "proved"
       note: "Comparator challenge LatticeProbAudit/BinomialLocalCLT/."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorems 4.3.1 (d >= 3) and 4.4.4 (d = 2): the Green function and potential kernel asymptotics"
       lean: "LatticeProb.External.potentialKernelAsymptotics_holds"
-      module: "LatticeProb.Walk.PotentialKernelAsymptoticsProved"
+      module: "LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved"
       status: "proved"
       note: "From LatticeProb.exists_abs_srwGreenInf_sub_le, LatticeProb.tendsto_potentialKernel and LatticeProb.exists_abs_potentialKernel_sub_log_le."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorem 2.1.3, Eq. (2.8): the local central limit theorem on Z^d with error n^(-(d+2)/2)"
       lean: "LatticeProb.LocalCLT.exists_abs_srwHeat_add_succ_sub_le"
-      module: "LatticeProb.Walk.PairedLocalCLT"
+      module: "LatticeProb.Walk.LocalLimitTheorem.PairedLocalCLT"
       status: "proved"
       note: "Parity form LatticeProb.LocalCLT.exists_abs_srwHeat_sub_le; window and d = 4 forms in LatticeProb.Walk.LocalCLTWindow."
     - source: "Lawler, Intersections of Random Walks, proof of Theorem 3.3.2 with Proposition 3.2.1: the second moment of the intersection count of two walks in d >= 5"
       lean: "LatticeProb.Intersection.exists_lintegral_interCount_sq_le"
-      module: "LatticeProb.Walk.IntersectionMoment"
+      module: "LatticeProb.Walk.SimpleRandomWalkKernels.IntersectionMoment"
       status: "proved"
       note: "E_x E_y I(X, Y)^2 <= C (1 + |x - y|)^(4 - d), through the local times and the Green function convolution bounds of LatticeProb.Walk.GreenPointwise."
     - source: "Fey, Meester and Redig, Stabilizability and percolation in the infinite volume sandpile model, Ann. Probab. 37 (2009), Theorem 2.8: the least action principle for legal topplings"
@@ -792,7 +792,7 @@ alignment:
       note: "Heat-kernel form LatticeProb.Graph.heat_le_carneVaropoulos; the proposition LatticeProb.External.CarneVaropoulos by LatticeProb.External.carneVaropoulos_holds."
     - source: "Bou-Rabee and Panagiotis, Section 3.1 (as quoted in parking.tex, eq:green-norms): the l2 norm and the maximum of the truncated Green function"
       lean: "LatticeProb.greenNorms"
-      module: "LatticeProb.Walk.GreenNorms"
+      module: "LatticeProb.Walk.GreenAndPotential.GreenNorms"
       status: "proved"
       note: "The proposition LatticeProb.External.GreenNorms by LatticeProb.External.greenNorms_holds."
     - source: "The principal theorems named in LatticeProb/Meta/AxiomsAudit.lean and described by area in README.md"
@@ -807,22 +807,22 @@ alignment:
       note: "Proves the proposition LatticeProb.External.RellichKondrachovNegSobolev."
     - source: "The Herbst bound for the standard Gaussian law on R^n"
       lean: "LatticeProb.gaussianHerbstBound_all"
-      module: "LatticeProb.Prob.GaussianHerbstDischarge"
+      module: "LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianHerbstDischarge"
       status: "proved"
       note: "Proves LatticeProb.GaussianHerbstBound n for every n; the Gaussian concentration inequality LatticeProb.gaussian_lipschitz_concentration_unconditional uses no cited input."
     - source: "The Gaussian logarithmic Sobolev inequality (Gross 1975; Bakry-Emery 1985)"
       lean: "LatticeProb.gaussianLogSobolev_holds"
-      module: "LatticeProb.Prob.GaussianLogSobolevProved"
+      module: "LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolevProved"
       status: "proved"
       note: "Proves LatticeProb.GaussianLogSobolev n for every n."
     - source: "Unicoherence for polygonal sets (Newman, Elements of the Topology of Plane Sets of Points, Chapter VI)"
       lean: "LatticeProb.polygonalUnicoherence"
-      module: "LatticeProb.Topology.PolygonalUnicoherenceProved"
+      module: "LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalUnicoherenceProved"
       status: "proved"
       note: "Proves LatticeProb.PolygonalUnicoherence."
     - source: "Janiszewski's theorem for polygonal sets (Newman, Chapter V, Theorem 9.3)"
       lean: "LatticeProb.polygonalJaniszewski"
-      module: "LatticeProb.Topology.PolygonalJaniszewskiProved"
+      module: "LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalJaniszewskiProved"
       status: "proved"
       note: "Proves LatticeProb.PolygonalJaniszewski."
     - source: "Fey and den Boer and Redig, Theorem 4.1, lower-radius part (arXiv:math/0702450v2): the cubical toppling cluster"

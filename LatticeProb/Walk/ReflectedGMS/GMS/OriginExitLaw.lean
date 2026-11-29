@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.ExitPointClock
-import LatticeProb.Prob.ExtendedMappingAE
-import LatticeProb.Prob.FiniteMeasureLevyProkhorov
-import LatticeProb.Prob.ConvergesWeaklyInCMapping
+import LatticeProb.Prob.MarkovAndConditionalLaws.ExtendedMappingAE
+import LatticeProb.Prob.LevyProkhorovDistance.FiniteMeasureLevyProkhorov
+import LatticeProb.Prob.HittingAndExitTimes.ConvergesWeaklyInCMapping
 
 /-!
 # Exit laws from translated domains under weak convergence

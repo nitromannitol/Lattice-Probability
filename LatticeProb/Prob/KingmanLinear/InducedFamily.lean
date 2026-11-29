@@ -1,7 +1,7 @@
 import LatticeProb.Prob.KingmanLinear.Defs
 import LatticeProb.Prob.KingmanLinear.Restated
 import LatticeProb.Prob.KingmanLinear.LinearSets
-import LatticeProb.Prob.Kingman
+import LatticeProb.Prob.ErgodicTheorems.Kingman
 
 /-!
 # 2. The induced family

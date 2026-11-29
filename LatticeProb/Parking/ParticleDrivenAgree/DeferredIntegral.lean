@@ -4,7 +4,7 @@
    versions of this repository where needed. -/
 import LatticeProb.Parking.ParticleDrivenAgree.Measurability
 import LatticeProb.Parking.ParticleDrivenAgree.Deferred
-import LatticeProb.Prob.Coordinate
+import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
 import LatticeProb.Parking.Invariance
 
 /-!

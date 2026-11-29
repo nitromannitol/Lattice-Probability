@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlock
-import LatticeProb.LQG.InternalMetricDyadicChaining
+import LatticeProb.LQG.InternalMetric.InternalMetricDyadicChaining
 
 /-!
 # Dyadic covers of parent blocks

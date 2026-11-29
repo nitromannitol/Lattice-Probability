@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.MeasureTheory.Measure.NullMeasurable
-import LatticeProb.Analysis.AngularIntegralMeasurable
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AngularIntegralMeasurable
 
 /-!
 # Radial integrals and good samples for circle-average processes

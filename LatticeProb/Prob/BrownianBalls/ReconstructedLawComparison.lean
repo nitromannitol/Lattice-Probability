@@ -1,7 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.ReconstructedLawComparison at commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82;
    imports and the coupling lemma reference are adapted to the local library. -/
-import LatticeProb.Prob.LevyProkhorovMaps
+import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovMaps
 import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
 
 /-! Compare an actual stopped law with its finite reconstruction on the same

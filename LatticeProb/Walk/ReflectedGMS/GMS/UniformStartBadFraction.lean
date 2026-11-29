@@ -1,4 +1,4 @@
-import LatticeProb.Prob.CellConfigCovariantDyadicRelatives
+import LatticeProb.Prob.CellConfigurations.CellConfigCovariantDyadicRelatives
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.14: few bad starting points in the squares around the origin

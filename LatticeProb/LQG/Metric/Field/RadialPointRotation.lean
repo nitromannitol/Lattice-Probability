@@ -1,4 +1,4 @@
-import LatticeProb.Analysis.RotationalAverage
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.RotationalAverage
 import LatticeProb.LQG.Metric.Field.WholePlaneLateral
 
 /-!

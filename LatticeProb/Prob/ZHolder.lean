@@ -5,7 +5,7 @@ arbitrary function satisfying the explicit heat-kernel formula. Space increments
 have exponent `1/2`; time increments have exponent `1-d/4`, hence at least `1/4`
 when `d ≤ 3`. The joint estimate combines these bounds. No Gaussianity is required.
 -/
-import LatticeProb.Analysis.HeatKernelHolder
+import LatticeProb.Analysis.HeatEquation.HeatKernelHolder
 
 open MeasureTheory Filter Topology
 open scoped NNReal ENNReal

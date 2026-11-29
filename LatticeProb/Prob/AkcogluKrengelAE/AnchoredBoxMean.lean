@@ -1,6 +1,6 @@
 import LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodic
 import LatticeProb.Prob.AkcogluKrengelAE.BallMaximalLp
-import LatticeProb.Prob.AkcogluKrengel
+import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
 
 /-!
 # The `Lᵖ` box mean ergodic theorem, and the pair-to-anchored-box reduction

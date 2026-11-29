@@ -2,7 +2,7 @@ import LatticeProb.Walk.ReflectedGMS.GMS.VariableRadiusSlotNear
 import LatticeProb.Walk.ReflectedGMS.GMS.AdmissibleIndexed
 import LatticeProb.Walk.ReflectedGMS.GMS.RestrictedCodeSlots
 import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable
-import LatticeProb.Topology.CompactImageMatching
+import LatticeProb.Topology.ComponentsOfCompactSets.CompactImageMatching
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 

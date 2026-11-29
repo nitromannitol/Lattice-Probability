@@ -4,8 +4,8 @@ import LatticeProb.Walk.ReflectedGMS.GMS.OriginParentBlock
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartTransfer
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314LexMin
 import LatticeProb.Prob.BrownianBalls.BrownianStrongMarkov
-import LatticeProb.Prob.PlanarBrownianGermZeroOne
-import LatticeProb.Topology.AnisotropicBrownianCurveSupport
+import LatticeProb.Prob.HittingAndExitTimes.PlanarBrownianGermZeroOne
+import LatticeProb.Topology.BrownianCurveLaws.AnisotropicBrownianCurveSupport
 
 /-!
 # Brownian motion exits a box regularly

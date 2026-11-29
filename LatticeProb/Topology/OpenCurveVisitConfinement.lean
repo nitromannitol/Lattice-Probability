@@ -1,4 +1,4 @@
-import LatticeProb.Topology.ComponentVisitIdentity
+import LatticeProb.Topology.ComponentVisitCodes.ComponentVisitIdentity
 import Mathlib.MeasureTheory.Measure.OpenPos
 import Mathlib.Topology.Order.DenselyOrdered
 

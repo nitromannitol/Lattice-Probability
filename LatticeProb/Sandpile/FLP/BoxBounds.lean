@@ -1,5 +1,5 @@
 import LatticeProb.Sandpile.Parallel
-import LatticeProb.Walk.SRWPos
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRWPos
 
 /-!
 # Bounds for sandpile odometers on boxes

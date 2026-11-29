@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Walk.BinomialLocalCLT
+import LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT
 
 /-!
 # Solution: BinomialLocalCLT

@@ -2,12 +2,12 @@
    source module Parking.Basic at commit 66d817d; only the module paths and the namespace `Parking` are renamed
    (to `LatticeProb.ParticleDrivenAgree`). -/
 import LatticeProb.Lattice.Site
-import LatticeProb.Prob.IID
+import LatticeProb.Prob.ProductMeasuresAndResampling.IID
 import LatticeProb.Parking.ParticleHole
 import LatticeProb.Combinatorics.Finset.Rank
 import LatticeProb.Parking.ParticleHoleLemmas
-import LatticeProb.Walk.SRW
-import LatticeProb.Walk.Shells
+import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+import LatticeProb.Walk.GreenAndPotential.Shells
 
 /-!
 # The parking model

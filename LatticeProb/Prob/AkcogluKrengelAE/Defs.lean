@@ -1,5 +1,5 @@
-import LatticeProb.Prob.Kingman
-import LatticeProb.Prob.AkcogluKrengel
+import LatticeProb.Prob.ErgodicTheorems.Kingman
+import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
 import LatticeProb.Lattice.Site
 
 set_option linter.unnecessarySeqFocus false

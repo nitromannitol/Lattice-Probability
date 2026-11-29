@@ -1,5 +1,5 @@
 import LatticeProb.Percolation.Planar.VerticalJoinedExposure
-import LatticeProb.Prob.FiniteCellFactorization
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteCellFactorization
 
 /-!
 # Independence for finite edge exposures

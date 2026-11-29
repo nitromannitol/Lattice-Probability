@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.NormalComparisonFinal
+import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonFinal
 
 /-!
 # Solution: NormalComparison

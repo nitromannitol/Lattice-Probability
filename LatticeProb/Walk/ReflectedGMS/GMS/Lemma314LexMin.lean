@@ -2,9 +2,9 @@ import LatticeProb.Walk.ReflectedGMS.GMS.ParentBlockSmallCells
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartTransfer
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartDensity
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314Statement
-import LatticeProb.Prob.LevyProkhorovIsometricEmbedding
-import LatticeProb.Walk.CellConfigSRWChain
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Prob.WalkBrownianCoupling.LevyProkhorovIsometricEmbedding
+import LatticeProb.Walk.CellWalks.CellConfigSRWChain
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.14 for the walk through the lexicographic minima

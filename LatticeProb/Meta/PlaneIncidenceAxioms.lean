@@ -5,11 +5,11 @@ Axiom reports for principal reusable results, complementing the complete
 library declaration and generated-constant census.
 -/
 import LatticeProb.Topology.DenseLocalLabels
-import LatticeProb.Topology.FinitePointComplement
-import LatticeProb.Topology.LocalFaceIncidence
+import LatticeProb.Topology.ComponentsOfCompactSets.FinitePointComplement
+import LatticeProb.Topology.CrosscutsAndCutPoints.LocalFaceIncidence
 import LatticeProb.Topology.SubintervalParameter
-import LatticeProb.Topology.ArcFaceIncidence
-import LatticeProb.Topology.AxisNeighborhood
+import LatticeProb.Topology.CrosscutsAndCutPoints.ArcFaceIncidence
+import LatticeProb.Topology.CrosscutsAndCutPoints.AxisNeighborhood
 
 #print axioms LatticeProb.PlaneTopology.interior_subset_component_incidence_of_regular_axis
 #print axioms LatticeProb.PlaneTopology.axis_mem_closure_compl

@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.BerryEsseenOneDim
+import LatticeProb.Prob.BerryEsseen.BerryEsseenOneDim
 
 /-!
 # Solution: BerryEsseen

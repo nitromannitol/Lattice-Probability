@@ -1,5 +1,5 @@
 import LatticeProb.LQG.MatedCRT.Frozen.Theorem3_2
-import LatticeProb.Analysis.AnnulusEnergyClass
+import LatticeProb.Analysis.AnnuliAndCircleIntegrals.AnnulusEnergyClass
 
 /-!
 # Energy of the discrete harmonic extension of the logarithmic annulus function

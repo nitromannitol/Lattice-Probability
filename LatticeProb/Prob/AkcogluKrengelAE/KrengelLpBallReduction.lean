@@ -23,7 +23,7 @@ Every statement here is proved.
 -/
 import LatticeProb.Prob.AkcogluKrengelAE.BirkhoffLpMaximalProved
 import LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodic
-import LatticeProb.Walk.Range
+import LatticeProb.Walk.SimpleRandomWalkKernels.Range
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

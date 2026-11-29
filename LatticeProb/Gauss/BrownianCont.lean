@@ -9,7 +9,7 @@ a pre-Brownian motion satisfies the Kolmogorov condition with exponents
 `p = 4`, `q = 2`, and `q > 1` is what the chaining needs.
 -/
 import Mathlib
-import LatticeProb.Prob.Chentsov
+import LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov
 import LatticeProb.Gauss.Brownian
 
 noncomputable section

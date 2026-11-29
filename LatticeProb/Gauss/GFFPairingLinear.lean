@@ -1,4 +1,4 @@
-import LatticeProb.LQG.LocalMeasureKernel2
+import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
 
 /-!
 # Almost sure linearity of the pairings of a whole-plane GFF

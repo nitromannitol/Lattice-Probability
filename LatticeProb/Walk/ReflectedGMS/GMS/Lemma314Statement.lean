@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.Theorem310Statement
-import LatticeProb.Prob.CellConfigCovariantDyadicRelatives
+import LatticeProb.Prob.CellConfigurations.CellConfigCovariantDyadicRelatives
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.14 — the statement

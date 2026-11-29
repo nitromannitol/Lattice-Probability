@@ -24,8 +24,8 @@ pushes forward to the SAME displacement law (`instructionLaw_map_sub`).
 -/
 import LatticeProb.Parking.ReadIndex
 import LatticeProb.Parking.Invariance
-import LatticeProb.Prob.DagExploration
-import LatticeProb.Prob.PiSum
+import LatticeProb.Prob.ProductMeasuresAndResampling.DagExploration
+import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum
 
 noncomputable section
 

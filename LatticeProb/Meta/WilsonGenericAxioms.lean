@@ -7,14 +7,14 @@ library declaration and generated-constant census.
 import LatticeProb.Combinatorics.LoopErasure.Basic
 import LatticeProb.Graph.CyclePopping.Basic
 import LatticeProb.Graph.TreeOrientation
-import LatticeProb.Prob.CountablePartition
-import LatticeProb.Prob.FiniteCellFactorization
-import LatticeProb.Prob.FiniteOutputNormalization
-import LatticeProb.Prob.IidBlocks
+import LatticeProb.Prob.ProductMeasuresAndResampling.CountablePartition
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteCellFactorization
+import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteOutputNormalization
+import LatticeProb.Prob.ProductMeasuresAndResampling.IidBlocks
 import LatticeProb.Combinatorics.LoopErasure.Composition
-import LatticeProb.Prob.AdaptiveReads
+import LatticeProb.Prob.CellConfigurations.AdaptiveReads
 import LatticeProb.Graph.CyclePopping.Trace
-import LatticeProb.Prob.CellTranscripts
+import LatticeProb.Prob.CellConfigurations.CellTranscripts
 import LatticeProb.Graph.CyclePopping.Erasure
 
 #print axioms LatticeProb.Graph.adj_eq_snd_or_eq_snd

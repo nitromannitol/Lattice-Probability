@@ -1,6 +1,6 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.Lemma314LexMin
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
-import LatticeProb.Prob.CellConfigCovariantDyadicRelatives
+import LatticeProb.Prob.CellConfigurations.CellConfigCovariantDyadicRelatives
 
 /-!
 # Uniform exit laws for the squares of bounded relative depth

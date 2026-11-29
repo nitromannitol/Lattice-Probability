@@ -1,4 +1,4 @@
-import LatticeProb.Prob.NormalizedPathPrefix
+import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPathPrefix
 import Mathlib.Analysis.Convex.Segment
 
 /-! # Continuous curves on moving real intervals -/

@@ -1,5 +1,5 @@
 import LatticeProb.Lattice.Euclidean.ParentBlockCollarKnots
-import LatticeProb.Topology.AsymmetricKnotComparison
+import LatticeProb.Topology.StoppedKnotsAndSegments.AsymmetricKnotComparison
 
 /-! # Comparison of stopped paths in parent-block collars -/
 

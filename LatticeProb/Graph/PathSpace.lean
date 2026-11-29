@@ -15,7 +15,7 @@ off it.
 import Mathlib
 import LatticeProb.Graph.Walk
 import LatticeProb.Graph.WalkLemmas
-import LatticeProb.Prob.InfinitePiSplit
+import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
 
 open MeasureTheory
 open scoped ENNReal NNReal

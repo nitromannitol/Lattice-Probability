@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartEvent
-import LatticeProb.Prob.CellConfigCellDiameterSublinear
+import LatticeProb.Prob.CellConfigurations.CellConfigCellDiameterSublinear
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.14: the cells meeting the boundary of the inner block

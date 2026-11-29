@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.ExitPointClock
-import LatticeProb.Walk.CellConfigFirstHitExitLaw
-import LatticeProb.Walk.CellConfigSRWValidPaths
-import LatticeProb.Walk.CellConfigFiniteExit
+import LatticeProb.Walk.CellWalks.CellConfigFirstHitExitLaw
+import LatticeProb.Walk.CellWalks.CellConfigSRWValidPaths
+import LatticeProb.Walk.CellWalks.CellConfigFiniteExit
 
 /-!
 # Gwynne–Miller–Sheffield, Lemma 3.12 for the exit law of the walk from a parent block

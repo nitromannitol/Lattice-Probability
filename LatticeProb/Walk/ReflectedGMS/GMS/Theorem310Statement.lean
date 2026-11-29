@@ -1,6 +1,6 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
-import LatticeProb.Topology.TranslatedCurveLawContinuity
-import LatticeProb.Walk.CellConfigVisitPathLaw
+import LatticeProb.Topology.BrownianCurveLaws.TranslatedCurveLawContinuity
+import LatticeProb.Walk.GraphClocks.CellConfigVisitPathLaw
 
 /-!
 # Gwynne–Miller–Sheffield, Theorem 3.10 — the statement

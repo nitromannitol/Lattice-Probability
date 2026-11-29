@@ -10,7 +10,7 @@ and the characteristic function of the linear combination is the product of the
 characteristic functions, each a Gaussian one.
 -/
 import Mathlib
-import LatticeProb.Prob.FiniteMarginal
+import LatticeProb.Prob.MomentInequalities.FiniteMarginal
 import LatticeProb.Gauss.Limit
 
 noncomputable section

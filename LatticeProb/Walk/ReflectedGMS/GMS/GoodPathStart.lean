@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.CenteredLabelPath
-import LatticeProb.Prob.PathSpaceDUnif
+import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
 import LatticeProb.Topology.PolishContinuousMap
 
 /-!

@@ -1,8 +1,8 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.GoodStartMeasurable
 import LatticeProb.Walk.ReflectedGMS.GMS.ValidCodeSet
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
-import LatticeProb.Prob.CellConfigLabelComparison
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Prob.CellConfigurations.CellConfigLabelComparison
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # The timed walk of GMS read off the labels of the cells

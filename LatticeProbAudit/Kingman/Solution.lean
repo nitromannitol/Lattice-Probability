@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.Kingman
+import LatticeProb.Prob.ErgodicTheorems.Kingman
 
 /-!
 # Solution: Kingman

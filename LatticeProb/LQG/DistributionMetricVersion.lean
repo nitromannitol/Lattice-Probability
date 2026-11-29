@@ -1,4 +1,4 @@
-import LatticeProb.Prob.CountableCoordinatesMeasurable
+import LatticeProb.Prob.ProductMeasuresAndResampling.CountableCoordinatesMeasurable
 import LatticeProb.LQG.Metric.Statement.Metric
 import LatticeProb.LQG.Metric.Statement.Field
 

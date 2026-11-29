@@ -26,7 +26,7 @@ How the paper's objects are modelled here:
 - The particles that can be at `y` after round `t` started within sup-distance
   `t` of `y`, so every count below is over an explicit finite set.
 -/
-import LatticeProb.Prob.IID
+import LatticeProb.Prob.ProductMeasuresAndResampling.IID
 
 noncomputable section
 

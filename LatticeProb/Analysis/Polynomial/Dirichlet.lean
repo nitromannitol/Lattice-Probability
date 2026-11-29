@@ -7,9 +7,9 @@ import LatticeProb.Analysis.Polynomial.Analytic
 import LatticeProb.Analysis.Polynomial.BallVanishing
 import LatticeProb.Analysis.Polynomial.Degree
 import LatticeProb.Analysis.Polynomial.Laplacian
-import LatticeProb.Prob.BrownianPathCoords
-import LatticeProb.Prob.BrownianPathHarmonicExit
-import LatticeProb.Prob.BrownianPathSpace
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
+import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic

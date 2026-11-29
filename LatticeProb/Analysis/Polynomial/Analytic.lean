@@ -3,7 +3,7 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/PolynomialAnalyticLaplacian.lean.
 -/
-import LatticeProb.Analysis.HarmonicBridge
+import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
 import LatticeProb.Analysis.Polynomial.Laplacian
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM

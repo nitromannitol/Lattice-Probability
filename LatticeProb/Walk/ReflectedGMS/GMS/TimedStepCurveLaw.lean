@@ -1,7 +1,7 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkTailCoupling
 import LatticeProb.Walk.ReflectedGMS.GMS.WalkExitLawSeparation
-import LatticeProb.Walk.CellConfigConstantStepComparison
-import LatticeProb.Prob.CellConfigWalkMeasurable
+import LatticeProb.Walk.CellWalks.CellConfigConstantStepComparison
+import LatticeProb.Prob.CellConfigurations.CellConfigWalkMeasurable
 
 /-!
 # The walk curve law and the interpolated walk of Theorem 1.16

@@ -1,7 +1,7 @@
 import LatticeProb.Sandpile.FLP.Basic
-import LatticeProb.Walk.PotentialKernel
-import LatticeProb.Walk.ExteriorDirichlet
-import LatticeProb.Walk.GreenAsymptotic
+import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+import LatticeProb.Walk.GreenAndPotential.GreenAsymptotic
 import LatticeProb.Network.Dirichlet
 
 /-!

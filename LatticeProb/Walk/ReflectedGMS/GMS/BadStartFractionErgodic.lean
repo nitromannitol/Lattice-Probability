@@ -1,9 +1,9 @@
-import LatticeProb.Prob.CellConfigDiamSqDegreeSum
-import LatticeProb.Prob.CellConfigKernelExactCovariance
-import LatticeProb.Prob.CellConfigKernelReverse
-import LatticeProb.Prob.CellConfigSquareMeasurable
-import LatticeProb.Prob.CellConfigSimilarity
-import LatticeProb.Prob.DyadicOffGrid
+import LatticeProb.Prob.CellConfigurations.CellConfigDiamSqDegreeSum
+import LatticeProb.Prob.CellConfigurations.CellConfigKernelExactCovariance
+import LatticeProb.Prob.CellConfigurations.CellConfigKernelReverse
+import LatticeProb.Prob.CellConfigurations.CellConfigSquareMeasurable
+import LatticeProb.Prob.CellConfigurations.CellConfigSimilarity
+import LatticeProb.Prob.CellConfigurations.DyadicOffGrid
 import LatticeProb.Walk.ReflectedGMS.GMS.UniformStartBadFraction
 
 /-!
