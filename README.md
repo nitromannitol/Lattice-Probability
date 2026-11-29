@@ -83,9 +83,10 @@ require «lattice-probability» from git
 Import the modules you need; each can be imported alone, or import an umbrella such as `LatticeProb.LQG`.
 The comparator modules of `LatticeProbAudit/` are not a default target, so a dependent repository does not build them.
 
-When you move your pin to a newer commit, module paths may have changed. Declaration names and namespaces never change.
-[`MIGRATION.md`](MIGRATION.md) lists every renamed module as `old module -> new module`. After the bump, run this in your
-own checkout to rewrite your `import` lines from that list:
+When you move your pin to a newer commit, module paths may have changed. [`MIGRATION.md`](MIGRATION.md) lists every
+renamed module as `old module -> new module`. The module moves it lists did not change declaration names or namespaces.
+Its section "Declaration changes" lists the declarations whose names, arguments or statements changed. After the bump,
+run this in your own checkout to rewrite your `import` lines from the module list:
 
 ```bash
 python3 .lake/packages/lattice-probability/tools/move_modules.py dependent \
@@ -123,7 +124,7 @@ propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are 
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
 | `GilbargTrudingerZeroBoundaryApproximation` | Gilbarg–Trudinger, Section 7.5 | `LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds` |
 
-Some theorems still state a proved proposition as a hypothesis. For example,
+Some theorems state a proved proposition as a hypothesis. For example,
 `LatticeProb.gaussian_lipschitz_concentration` takes `GaussianHerbstBound n`, and
 `LatticeProb.gaussian_lipschitz_concentration_unconditional` does not.
 
@@ -174,7 +175,7 @@ revision pinned in [`lake-manifest.json`](lake-manifest.json).
 
 ```bash
 lake exe cache get   # the first time: fetch the Mathlib build cache
-lake build           # the default target LatticeProbV435: the Liouville quantum gravity modules and the modules they import
+lake build           # the default target LatticeProbV435: the folders LQG, Network/MeshOnly, Prob/BrownianBalls, Walk/Reflected and Walk/ReflectedGMS, the module Gauss/GaussianLQG, and the modules they import
 lake build LatticeProb                       # every module of the library
 lake build LatticeProb.Meta.AxiomsAudit      # print the axioms of the principal theorems
 lake build LatticeProbAudit                  # the comparator challenges and solutions
