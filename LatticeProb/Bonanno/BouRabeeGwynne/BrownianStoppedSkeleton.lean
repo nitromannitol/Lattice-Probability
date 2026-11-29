@@ -44,6 +44,7 @@ theorem brownianSkeletonClock_exit_le_of_stopped (W : J → Set (Euc d))
       exact he.trans (brownianSkeletonClock_time_le_succ W z j₀ selector n ω)
 
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeleton_stopped_concatenate (W : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J)
     (n : ℕ) (ω : BrownianPath d)

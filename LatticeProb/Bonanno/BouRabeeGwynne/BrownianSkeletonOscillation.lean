@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianSkeletonOscillation at commit fdb5cad; local import paths and a deprecated lemma name are adapted. -/
+   source module BouRabeeGwynne.BrownianSkeletonOscillation at commit fdb5cad; local import paths and a deprecated lemma name are adapted; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.UnitCurveOscillation
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
 
@@ -67,6 +67,7 @@ theorem physical_clock_not_unitCurveExitOscillationBad {d : ℕ}
 variable {d : ℕ} {J : Type*} [Countable J]
   [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)]
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeleton_not_unitCurveExitOscillationBad (W : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J)
     (n : ℕ) (ω : BrownianPath d)

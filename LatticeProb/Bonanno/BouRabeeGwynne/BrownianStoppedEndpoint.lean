@@ -1,5 +1,5 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
-   source module BouRabeeGwynne.BrownianStoppedEndpoint at commit fdb5cad; local import path is adapted. -/
+   source module BouRabeeGwynne.BrownianStoppedEndpoint at commit fdb5cad; local import path is adapted; unused section instance arguments are omitted. -/
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianStoppedSkeleton
 import LatticeProb.Bonanno.BouRabeeGwynne.BrownianSkeletonExcursion
 import LatticeProb.Bonanno.BouRabeeGwynne.ExcursionTrajectory
@@ -48,6 +48,7 @@ theorem brownianSkeletonClock_position_not_mem_of_stopped (W : J → Set (Euc d)
       rw [ht]
       exact hnone (n + 1) _ hsel
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 theorem brownianSkeleton_concatenate_endPoint (W : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J)
     (n : ℕ) (ω : BrownianPath d)

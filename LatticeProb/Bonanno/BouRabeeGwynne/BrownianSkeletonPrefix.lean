@@ -112,6 +112,7 @@ theorem brownianSkeleton_prefixChain_eq (U : J → Set (Euc d))
   rw [ExcursionTrajectory.prefixChain_apply hcompat]
   exact (heq i).symm
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 /-- Pointwise recovery retains the monotone clock for later stopping arguments. -/
 theorem brownianSkeleton_concatenate_eq_comp (U : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d)
@@ -127,6 +128,7 @@ theorem brownianSkeleton_concatenate_eq_comp (U : J → Set (Euc d))
     WeakTimeKnots.concatenate_restrictChain]
   rfl
 
+omit [Countable J] [MeasurableSpace (Option J)] [MeasurableSingletonClass (Option J)] in
 /-- Exact recovery of the genuine prefix in curve space, including duration zero. -/
 theorem brownianSkeleton_concatenatedCurve_eq_prefix (U : J → Set (Euc d))
     (z : Euc d) (j₀ : J) (selector : ℕ → Euc d → Option J) (n : ℕ) (ω : BrownianPath d)
