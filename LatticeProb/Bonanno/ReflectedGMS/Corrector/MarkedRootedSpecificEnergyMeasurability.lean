@@ -213,6 +213,7 @@ theorem measurableSet_maskAt {E : Ω → Env} (hE : Measurable E) : MeasurableSe
   rw [hpre]
   exact (hE.prodMk measurable_const) measurableSet_maskSet
 
+omit [MeasurableSpace Ω] in
 /-- **The rooted specific energy is the mask-complement indicator of the slot sum.** -/
 theorem rootedSpecificEnergyDensity_eq_indicator (E : Ω → Env) (Ψ : Ω → ℕ → Plane) (ω : Ω) :
     rootedSpecificEnergyDensity (decode (E ω)) (fun v : Vertex (E ω).val => Ψ ω v.val) 0

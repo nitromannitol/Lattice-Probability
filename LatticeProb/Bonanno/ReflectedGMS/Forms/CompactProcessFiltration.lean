@@ -98,6 +98,7 @@ private theorem stronglyMeasurable_reflectedCompactProcess_before
     simp [g, hn]
   simpa only [q, heq] using hlim
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Nontrivial V] in
 /-- The law-independent compact reflected process is strongly adapted to
 mathlib's right continuation of its raw natural filtration. -/
 theorem stronglyAdapted_reflectedCompactProcess_rightCont

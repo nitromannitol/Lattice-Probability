@@ -187,6 +187,7 @@ theorem diffusive_windowModulusFailure_subset_of_le_scale {a ε : ℝ≥0} (ha :
     exact mul_le_of_le_one_right hc hε1R
   exact windowModulusFailure_mono hwin hthr (mul_le_mul_of_nonneg_right hsqR hd)
 
+omit [ProperSpace E] in
 /-- **Dilated window moduli, uniformly over the scales `ε ∈ (0, 1]`, from dilated window
 moduli along every positive null sequence of scales.**
 

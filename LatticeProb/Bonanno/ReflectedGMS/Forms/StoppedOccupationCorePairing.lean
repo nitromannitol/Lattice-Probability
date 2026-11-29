@@ -68,6 +68,7 @@ theorem local_variational_resolventCore_generator_bound
 variable [MeasurableSpace V] [MeasurableSingletonClass V]
   [Countable V] [Nontrivial V]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- The weighted generator used in the full variational estimate decodes to
 exactly the state density in the already proved core Dynkin martingale. -/
 theorem resolventCore_generator_unweight_eq_drift

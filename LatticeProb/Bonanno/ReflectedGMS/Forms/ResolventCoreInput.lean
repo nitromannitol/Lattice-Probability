@@ -81,6 +81,7 @@ theorem countableResolventCoreInput_eq_weightedValue
         exact hx hy
       simp [ConductanceGraph.indic, Ne.symm hyx]
 
+omit [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V] [Nontrivial V] in
 /-- Consequently the existing countable-core feature is the checked
 one-resolvent of its bounded rational coordinate input. -/
 theorem countableResolventCoreFeature_eq_oneResolventFunction

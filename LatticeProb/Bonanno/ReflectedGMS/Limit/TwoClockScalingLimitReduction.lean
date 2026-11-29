@@ -188,6 +188,7 @@ theorem halfLineSizeFailure_subset_of_modulus (e₀ : E) {m : ℕ} {c d : ℝ} {
   have htri : dist (f t) e₀ ≤ dist (f t) (f 0) + dist (f 0) e₀ := dist_triangle _ _ _
   linarith
 
+omit [ProperSpace E] in
 /-- **The window size tail follows from the window modulus tail and an initial-point
 tail**, uniformly over an arbitrary index set `T`.  No measurability of the failure sets
 is used, only monotonicity and subadditivity. -/

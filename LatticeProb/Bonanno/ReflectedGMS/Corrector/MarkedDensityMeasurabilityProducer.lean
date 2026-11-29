@@ -383,6 +383,7 @@ theorem measurable_rootedNeighborhoodRepr {E : Ω → Env} (hE : Measurable E)
   exact (measurable_labelNeighborhoodError hE hΘ hΨ radius r).indicator
     (measurableSet_rootSlotSet hE r)
 
+omit [MeasurableSpace Ω] in
 /-- **The representative is the rooted neighbourhood error.** -/
 theorem rootedNeighborhoodRepr_eq (E : Ω → Env) (Θ Ψ : Ω → ℕ → Plane) (radius : ℕ) (ω : Ω)
     (P : Vertex (E ω).val → Vertex (E ω).val → Plane) (Q : Vertex (E ω).val → Plane)

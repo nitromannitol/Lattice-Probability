@@ -154,6 +154,7 @@ theorem slotSpecificSumAt_eq_of_notMem_boundaryMask (E : Ω → Env) (Ψ : Ω �
 
 /-! ### The masked observable and its measurability -/
 
+omit [MeasurableSpace Ω] in
 /-- **The rooted specific energy at the sampled point is the mask-complement indicator of the
 slot sum.** -/
 theorem rootedSpecificEnergyDensity_at_eq_indicator (E : Ω → Env) (Ψ : Ω → ℕ → Plane)
