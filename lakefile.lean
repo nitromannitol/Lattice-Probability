@@ -15,8 +15,8 @@ lean_lib «LatticeProb» where
 mated-CRT library, adapted from Leonardo Bonanno's lean-formalizations (each copied file names its source module). -/
 @[default_target]
 lean_lib «LatticeProbV435» where
-  roots := #[`LatticeProb.V435]
-  globs := #[.andSubmodules `LatticeProb.LQG, .andSubmodules `LatticeProb.MatedCRT, .andSubmodules `LatticeProb.Bonanno]
+  roots := #[`LatticeProb.V435, `LatticeProb.Gauss.GaussianLQG]
+  globs := #[.andSubmodules `LatticeProb.LQG, .submodules `LatticeProb.Network.MeshOnly, .submodules `LatticeProb.Prob.BrownianBalls, .submodules `LatticeProb.Walk.Reflected, .submodules `LatticeProb.Walk.ReflectedGMS]
 
 /-- The comparator audit surface (`LatticeProbAudit/`): Mathlib-only challenges, their
 solutions, and the vocabulary and bridge modules the solutions use.  Not a default target: it

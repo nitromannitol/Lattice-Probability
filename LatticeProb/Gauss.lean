@@ -40,6 +40,7 @@ import LatticeProb.Gauss.GFFIncrementBound
 import LatticeProb.Gauss.GFFPairingLinear
 import LatticeProb.Gauss.GaussianBorelCantelli
 import LatticeProb.Gauss.GaussianClosure
+import LatticeProb.Gauss.GaussianLQG
 import LatticeProb.Gauss.GaussianProcessLawExt
 import LatticeProb.Gauss.GaussianSpaceShift
 import LatticeProb.Gauss.GaussianTilt
