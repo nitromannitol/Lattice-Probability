@@ -9,7 +9,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.LocalMartingaleCombination
 
 `Limit/ActualThresholdArrayShift` repaired the centering trap and the linear time change of the
 càdlàg paths.  This module is the rescaling wrapper the predecessor packet named "mechanical": it
-turns **one scalar coordinate's** data `(𝔽, N, A, C)` into the threshold-lane inputs of the
+turns **one scalar coordinate's** data `(𝔽, N, A, C)` into the threshold-part inputs of the
 diffusively rescaled rows
 
 `Yₙ(u) = εₙ · N(εₙ⁻² u)`,   `Vₙ(u) = εₙ² · A(εₙ⁻² u)`,   filtrations `rescaleFiltration 𝔽 εₙ`,

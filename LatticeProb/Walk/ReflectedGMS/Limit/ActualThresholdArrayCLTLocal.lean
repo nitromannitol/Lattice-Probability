@@ -4,14 +4,14 @@ import LatticeProb.Walk.ReflectedGMS.Limit.ActualThresholdArrayWalk
 import LatticeProb.Walk.ReflectedGMS.Limit.LocalizingExit
 
 /-!
-# The Euclidean assembly and the double-stop exit bound for the local CLT lane
+# The Euclidean assembly and the double-stop exit bound for the local CLT part
 
 The CLT bridge `ApproximateBracketCLT.rescaledIncrementCharFunLimit_of_localizedBracketArrays`
 (`Limit/ApproximateBracketCLTRescaled.lean`) accepts, for each scale sequence, direction `η` and
 time pair `s ≤ t`, a `LocalizedBracketArray` of the rescaled filtrations together with the
 vanishing of the probability that the array rows disagree with the rescaled projection
 `⟪η, εₖ M(·/εₖ²)⟫` at `s` or `t`.  At the walk `M` is only a *local* martingale, and the
-diagonal-localizer packet (`outputs/opus-lindeberg-diagonal-localizer-handoff.md` §4) left two
+diagonal-localizer reduction left two
 pieces for the local assembly.  Both are here.
 
 * **The Euclidean assembly.**  `isLocallySquareIntegrableMartingale_inner` and
@@ -32,7 +32,7 @@ pieces for the local assembly.  Both are here.
 
 The local assembly of the whole `LocalizedBracketArray` needs, besides these two pieces, the
 **Lindeberg field for the doubly-stopped rows** `N'' k` (localizer stop, then bracket stop).  The
-Lindeberg lane (`Limit/StoppedRescaledLindeberg`, owned by a live neighbour) produces it only for
+Lindeberg part (`Limit/StoppedRescaledLindeberg`, proved separately) produces it only for
 the singly-stopped rows `N' k` of a *global* martingale.  It does not transfer for free: off the
 localizer exit event the increments agree, but on it the Lindeberg integrand is not controlled
 without uniform integrability.  The neighbour's two atoms do transfer — small increments by a
@@ -52,7 +52,7 @@ section Merged_DiagonalLocalizer
 `ReflectedGMS.MartingaleLimit.exists_common_square_localizer` turns a locally square-integrable
 martingale whose compensated square is a local martingale into a *sequence* of true
 square-integrable martingales, indexed by a localizing sequence `ρ`.  Every consumer in the
-rescaled FCLT lane, however, is a limit statement along a sequence of scales `ε k → 0⁺`, where
+rescaled FCLT part, however, is a limit statement along a sequence of scales `ε k → 0⁺`, where
 the relevant time horizon at scale `k` is `(ε k)⁻¹ ^ 2 * t` and therefore *grows without bound*.
 A single localizer index never suffices for such a family: the exit probability
 `P {ρ j ≤ T}` is small for fixed `T` and large `j`, not for a horizon that moves with the index.
@@ -62,7 +62,7 @@ is an index sequence `j k → ∞` whose exit probabilities at the matching hori
 
 * `exists_diagonal_localizer_index` — the general statement;
 * `exists_diagonal_localizer_index_rescaled` — the same at the parabolic horizons
-  `(ε k)⁻¹ ^ 2 * t` of the rescaled lane.
+  `(ε k)⁻¹ ^ 2 * t` of the rescaled part.
 
 The only input is `LocalizingExit.localizing_exit_tendsto_zero`, i.e. the definition of a genuine
 localizing sequence; no path regularity, no martingale property and no integrability is used, so
@@ -115,7 +115,7 @@ theorem exists_diagonal_localizer_index
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hinv
     (fun _ => zero_le) hjle
 
-/-- **The diagonal localizer index at the parabolic horizons of the rescaled lane.**  At scale
+/-- **The diagonal localizer index at the parabolic horizons of the rescaled part.**  At scale
 `ε k` the rescaled process on `[0, t]` reads the original process on `[0, (ε k)⁻¹ ^ 2 * t]`, so
 this is the form in which the localizer index must be chosen for a statement along `ε k → 0⁺`. -/
 theorem exists_diagonal_localizer_index_rescaled

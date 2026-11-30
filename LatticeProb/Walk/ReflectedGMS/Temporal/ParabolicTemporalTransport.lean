@@ -28,7 +28,7 @@ This module states that annealed identity as a predicate, `ParabolicTemporalTran
 and derives from it the same signed clause and integrability transfer that
 `TemporalMassTransport` derives from stationarity — for kernels that carry the extra degree
 `-2` covariance.  It is the hypothesis that replaces `∀ r, MeasurePreserving (θ r) (P.prod ν)`
-(`RootChainSystem.flowInvariant`, the old `hθP`) in the bracket lane; see
+(`RootChainSystem.flowInvariant`, the old `hθP`) in the bracket part; see
 `Temporal/ScaledConditionalTemporalAveraging` and `Limit/ScaledRootChainSystem`.
 
 ## Why the weakening matters

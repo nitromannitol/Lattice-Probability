@@ -91,7 +91,7 @@ theorem polarMatrix_one_zero (a b c : ℝ) : polarMatrix a b c 1 0 = (c - a - b)
   rw [polarMatrix_apply, ite_eq_right (by decide : ¬((1 : Fin 2) = 0))]
 
 /-- **The polarization matrix is symmetric**, so the `hSsymm` hypothesis of every consumer in
-the bracket lane is discharged for it. -/
+the bracket part is discharged for it. -/
 theorem polarMatrix_symm (a b c : ℝ) (i j : Fin 2) :
     polarMatrix a b c i j = polarMatrix a b c j i := by
   rcases eq_or_ne i j with rfl | hne

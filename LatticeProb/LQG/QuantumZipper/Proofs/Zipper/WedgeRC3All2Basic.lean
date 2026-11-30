@@ -287,7 +287,7 @@ and `p = g ∘ ‖·‖` (`rp g`). Then
 * `tendsto_integral_smoothFun_rp`: for every folded circle `fc(w, ρ)` (also through `0`),
   `∫∫ p d fc(u, 2^{-k}) d fc(w, ρ)(u) → ∫ p d fc(w, ρ)`.
 
-Route (**own elementary argument**, AGENT_GUIDE cost rule; no source was searched for beyond the
+Route (**own elementary argument**; no source was searched for beyond the
 repository, the statement being a routine truncation estimate). Truncate `p` at modulus `δ = s²`
 (`rpT g δ = g (max ‖·‖ δ)`, continuous on `ℂ`); the error is bounded pointwise by
 `8C (log max(s, ‖v‖) − log ‖v‖)` (`abs_rp_sub_rpT_le`). The only external input is the classical

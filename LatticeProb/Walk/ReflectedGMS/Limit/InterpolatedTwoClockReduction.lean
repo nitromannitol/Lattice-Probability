@@ -19,7 +19,7 @@ assertions about them: an almost-sure **pathwise** assertion (the extensions are
 regular and the interpolations are the linear interpolations over the complete
 holding intervals) and an **analytic** assertion (the two rescaled path laws
 converge weakly to the same anisotropic Brownian target).  Carrying them as a
-single input hides the fact that they belong to two different lanes of the
+single input hides the fact that they belong to two different parts of the
 project.
 
 This file splits them:
@@ -34,7 +34,7 @@ This file splits them:
   interpolations satisfying those same pathwise clauses, the two diffusively
   rescaled path laws converge to `target.pathLaw`.  This is manuscript
   `p:thm:areaclt`, the quenched invariance principle, and it is the clause the
-  martingale-CLT lane (`Limit/ActualArrayBracketLimit`,
+  martingale-CLT part (`Limit/ActualArrayBracketLimit`,
   `Limit/UnstoppedContinuousLindeberg`,
   `Limit/MultivariateBrownianIdentification`) has to produce.
 
@@ -160,7 +160,7 @@ the two area clocks), the covariance normalisation
 representative rule.  What the split removes is the packaging: the per-label
 quantifier `∀ n, ∀ hn : (e.val.1 n).isSome` becomes a quantifier over actual
 starting cells, and the single existential conclusion becomes one construction
-obligation plus one weak-convergence obligation, each of which can be staffed
+obligation plus one weak-convergence obligation, each of which can be proved
 and checked on its own. -/
 theorem hlimit_of_ae_interpolation_data_of_scaling_limit (ν : Measure Env)
     (Φ : CellField)

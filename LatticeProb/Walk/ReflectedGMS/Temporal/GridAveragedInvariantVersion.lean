@@ -428,6 +428,6 @@ theorem gridScale_of_pos {C : ℝ} (hC : 0 < C) (D : Grid) :
     gridScale C D = dilate (C ^ 2) (pow_pos hC 2) D := by
   rw [gridScale, dite_eq_left hC]
 
-/-! ### Composition with the bracket lane -/
+/-! ### Composition with the bracket part -/
 
 end ReflectedGMS.GridAveragedInvariantVersion

@@ -235,7 +235,7 @@ Two inputs of the manuscript lemma are deliberately *not* claimed:
 * the shift invariance itself for the actual area clock, which reduces (by
   `ReflectedGMS.Temporal.SigmaFiniteTwoSidedShift`) to the area-weighted
   finite-cylinder shift identity `TwoSidedCylinderShiftIdentity PF (cellArea F) δ`,
-  staffed separately;
+  proved separately;
 * the passage from the fixed environment to the **annealed** law, which is the
   part of the manuscript proof that uses the spatial transport
   `T(H,w,z) = a_{H_z}^{-1} E_H^{H_w} ∫ 1_{X_t = H_z} V(Ω,0,t) dt` of

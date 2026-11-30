@@ -45,7 +45,7 @@ it is vacuous there and cannot be used by a consumer:
   rooted energy *density*; a coordinate with positive specific energy on an
   infinite environment has infinite total energy.
 
-Both hypotheses enter that lane through
+Both hypotheses enter that part through
 `ActualHarmonicBracketIdentification.polarizedJumpOccupation_ae_eq_ordinaryEdgeBracket`,
 which is the a.e. identification of the manuscript's bracket integral with the
 canonical occupation.  The *predictability of the occupation itself* needs

@@ -11,7 +11,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 The bracket law of large numbers is an almost-sure statement about the Cesàro average
 `A(T)/T` of an additive functional `A(T) = ∫₀ᵀ f(X_s) ds` of the reflected walk.  The
-regeneration lane (`Limit/BracketLLNDisintegratedWeld`) can read it off only for the quenched
+regeneration part (`Limit/BracketLLNDisintegratedWeld`) can read it off only for the quenched
 law started where its fibre law is rooted.  This module moves it to **every** start vertex.
 
 ## The route, and why it is not the literal shift-invariance lemma
@@ -58,7 +58,7 @@ argument directly with only the **one-sided** invariance that is true:
   ratio form `A(T)/T → C` and the rescaled real-scale form `e² A(t/e²) → C t` in which the weld
   delivers and `RescaledBracketLLN` consumes.
 
-Nothing here is about the environment, the bracket or the regeneration lane.
+Nothing here is about the environment, the bracket or the regeneration part.
 -/
 
 set_option autoImplicit false

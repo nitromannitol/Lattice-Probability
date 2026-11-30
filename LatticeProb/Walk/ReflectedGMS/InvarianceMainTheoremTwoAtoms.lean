@@ -4,7 +4,7 @@ import LatticeProb.Walk.ReflectedGMS.InvarianceMainTheoremThreeAtoms
 import LatticeProb.Walk.ReflectedGMS.Limit.DiagonalCompensatedSquaresProducer
 
 /-!
-# Main theorem 2 from exactly two process-lane atoms
+# Main theorem 2 from exactly two process-part atoms
 
 `InvarianceMainTheoremThreeAtoms.reflectedInvarianceConclusions_of_three_atoms` needed bracket
 atom 2 on the area clock, `hsq : UniformDiagonalCompensatedSquares ν`.

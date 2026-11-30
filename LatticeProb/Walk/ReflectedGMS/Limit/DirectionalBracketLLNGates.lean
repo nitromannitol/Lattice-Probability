@@ -59,7 +59,7 @@ The local integrability of the bracket density at the root, which the old gate c
 `CanonicalBracket` at the root, is no longer a gate clause: it is PROVED from MTP + FE at every
 exhaustion with walk data (`CanonicalOccupationWeld.ae_intervalIntegrable_bracketDensity`).
 
-## Remaining named inputs (all owned by the regeneration lane)
+## Remaining named inputs (all proved in the regeneration part)
 
 `hsys`, `hθ`, `hS`, `hregen` (kernel and flows), `herg`, and per harmonic `Φ`:
 `hF`, `hdensscale` and `∀ᵐ e, PathOriginRootedFibre` (or `RootTimeDensity` +
@@ -74,7 +74,7 @@ path-space coding `rootedLaw` meets every clause of `PathOriginRootedFibre` stru
 section Merged_CanonicalOccupationWeld
 
 /-!
-# Welding the occupation discharge into the bracket lane
+# Welding the occupation discharge into the bracket part
 
 `Limit/CanonicalOccupationDischarge.ae_canonicalOccupationLocallyFinite` proves
 `CanonicalOccupationLocallyFinite` for `ν`-almost every environment from
@@ -413,7 +413,7 @@ def PathRootReadOffGate (κ : Kernel Env X) (dens : (Fin 2 → ℝ) → Env × X
           κ e (π ⁻¹' E) = 0 →
             areaSampleLaw (decode e) D hG root (areaTrajectory (decode e) D ⁻¹' E) = 0)
 
-/-- **The repaired origin-rooted fibre** (the regeneration lane's realization, tex:1345): at ONE
+/-- **The repaired origin-rooted fibre** (the regeneration part's realization, tex:1345): at ONE
 exhaustion with walk data, the fibre is rooted at the ORIGIN cell, and its path read-off is
 mutually absolutely continuous with the area-trajectory law from that cell (forward: every set of
 paths; backward: measurable sets of paths), with the density clause. -/

@@ -51,7 +51,7 @@ coordinate array vanish in probability, *derived* from the closeness hypothesis
   array with a compensator making `Y² - B` a martingale, uniform terminal second moments, an
   integrable bracket-error envelope with vanishing mean, and agreeing with the rescaled
   coordinate of `G` on `[0, H]` with probability tending to one.  These are exactly the outputs
-  of the threshold-stopped lane (`ThresholdStoppedMartingaleMoments`, `StoppedCadlagPaths`,
+  of the threshold-stopped part (`ThresholdStoppedMartingaleMoments`, `StoppedCadlagPaths`,
   `UCPBracketLocalization`, `LocalizedBracketEnvelope`).  The array may live on another
   measurable structure `Q` with the same outer measure as `P` (e.g. the completion).
 
@@ -345,7 +345,7 @@ the terminal second moments at `H` are uniformly bounded; the bracket error agai
 bracket `v t` has an integrable envelope `R n` with vanishing mean; and `Y n` agrees with `X n`
 on `[0, H]` with probability tending to one.
 
-These are exactly the outputs of the project's threshold-stopped lane:
+These are exactly the outputs of the project's threshold-stopped part:
 `MartingaleLimit.threshold_stopped_martingale_tightness_inputs_with_cadlag` (martingale,
 compensated square, `L²`, càdlàg, terminal moment) and
 `MartingaleLimit.exists_threshold_bracket_localization_of_ucp` (rare exits, bounded stopped

@@ -10,7 +10,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.BracketLLNUniformProbability
 # `RescaledIncrementCharFunLimit` from the approximate-bracket CLT
 
 `RescaledFddCharFunReduction.RescaledIncrementCharFunLimit P 𝔽 M target` is the `hinc` atom of
-the FCLT lane: along every `ε k → 0⁺`, for every direction `η` and `s ≤ t`, the conditional
+the FCLT part: along every `ε k → 0⁺`, for every direction `η` and `s ≤ t`, the conditional
 characteristic function of the rescaled increment `⟪η, εₖ M(t/εₖ²) - εₖ M(s/εₖ²)⟫` given the
 rescaled past converges in `L¹` to `exp (-(ηᵀΣη)(t - s)/2)`.  This file feeds it from the
 abstract theorem `ApproximateBracketCLT.tendsto_integral_norm_condExp_cexp_sub_of_exists_localized`.
@@ -40,7 +40,7 @@ abstract theorem `ApproximateBracketCLT.tendsto_integral_norm_condExp_cexp_sub_o
 Neither named hypothesis is proved here.  The bracket LLN is the regeneration statement of
 its own packet (`ActualArrayBracketLimit.phi_bracket_limit_of_canonicalBracket` gives its
 almost-sure locally uniform form conditional on `hLLN`); the Lindeberg condition is the
-small-jumps statement of the `hmod` lane.  The true-martingale form of the bracket data is
+small-jumps statement of the `hmod` part.  The true-martingale form of the bracket data is
 the localised form produced by `CommonSquareLocalizer.exists_common_square_localizer`.
 -/
 

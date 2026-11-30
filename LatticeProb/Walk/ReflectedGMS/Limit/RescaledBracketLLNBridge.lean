@@ -46,9 +46,9 @@ and none of them is a real mismatch:
 
 ## One hypothesis, two consumers
 
-The `hinc` input of the FCLT lane
+The `hinc` input of the FCLT part
 (`ApproximateBracketCLTRescaled.rescaledIncrementCharFunLimit_of_bracket_data`, field `hLLN`)
-and the `ucp` input of the tightness lane
+and the `ucp` input of the tightness part
 (`Limit/LocalizedArrayProducer.ThresholdArrayInputs`, reduced to its fixed-time `lln` form by
 `Limit/BracketLLNThresholdWiring.thresholdArrayInputs_of_pointwise`) are fed by **the same**
 bracket hypothesis.  `lln_of_rescaledBracketLLN` and `thresholdArrayInputs_of_rescaledBracketLLN`
@@ -185,7 +185,7 @@ theorem tendsto_coe_nhdsWithin {ε : ℕ → ℝ≥0}
 /-- **`RescaledBracketLLN` from the almost-sure real-scale limit at each fixed time.**
 
 `hmeas` is fixed-time measurability of the bracket (an `AEStronglyMeasurable` at each
-deterministic time, which the `adapted_bracket` field of the array lane already supplies), and
+deterministic time, which the `adapted_bracket` field of the array part already supplies), and
 `hae` is the almost-sure convergence along the **real** scale filter `𝓝[>] 0` at each fixed
 time.  Only a finite measure is needed.
 
@@ -263,7 +263,7 @@ theorem ae_tendsto_dirBracket {P : Measure Ω} {B : Fin 2 → Fin 2 → ℝ≥0 
 
 /-! ## One hypothesis, two consumers -/
 
-/-- The rescaled bracket array: the `k`-th process of the localized array lane is
+/-- The rescaled bracket array: the `k`-th process of the localized array part is
 `t ↦ εₖ² A(t/εₖ²)`, the very object `RescaledBracketLLN` is about. -/
 noncomputable def rescaledBracket (A : ℝ≥0 → Ω → ℝ) (ε : ℕ → ℝ≥0) (k : ℕ) (t : ℝ≥0) (ω : Ω) :
     ℝ :=

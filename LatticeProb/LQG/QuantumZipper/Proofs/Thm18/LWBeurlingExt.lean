@@ -12,8 +12,7 @@ set_option relaxedAutoImplicit false
 
 We prove `ExtLocalFormStmt` (see `LWBeurlingDefs.lean` and `handoff/LW-BEURLING.md`).
 
-Own elementary point-set topology argument (no published source needed; cost rule of
-`AGENT_GUIDE.md`). Let `Vc = connectedComponentIn (D ∩ B(w, ρ)) w`, an open set. For
+Own elementary point-set topology argument (no published source needed). Let `Vc = connectedComponentIn (D ∩ B(w, ρ)) w`, an open set. For
 `x ∈ B(w, ρ)`:
 * `x ∈ Vc`: on the open set `Vc` the function is `φ ∘ h = φ ∘ Re f` near `x`;
 * `x ∉ closure Vc`: the indicator vanishes near `x`, and `φ 0 = 0`;

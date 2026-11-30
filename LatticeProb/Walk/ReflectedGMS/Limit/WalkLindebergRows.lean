@@ -41,7 +41,7 @@ time map `g` that is `1`-Lipschitz with `g r ≤ r`.  The unstopped rescaled pro
 `{τ > 0}`-indicator stopping at ANY random time (`IsRescaledStopRow.indicator_stopped`).  So it
 contains both the singly-stopped rows `N' k` of `StoppedRescaledLindeberg`
 (`isRescaledStopRow_stoppedRescaledProjection`) and the doubly-stopped rows `N'' k` (localizer,
-then bracket threshold) of the local CLT lane (`isRescaledStopRow_twice`); starting from the
+then bracket threshold) of the local CLT part (`isRescaledStopRow_twice`); starting from the
 written-out projection (`isRescaledStopRow_rescaled_inner`) or from a coordinate row of the
 `harray` binder (`isRescaledStopRow_coord`), any finite chain of indicator stops is covered by
 `IsRescaledStopRow.indicator_stopped`.
@@ -767,7 +767,7 @@ array of square-integrable martingale rows of the rescaled filtrations that are 
 rows of `M` and carry a monotone compensator with values in `[0, K]` satisfies the Lindeberg
 field of `ApproximateBracketCLT.LocalizedBracketArray`, as soon as `M` is adapted, càdlàg, with
 small jumps from bounded regions and compactly contained.  This covers the doubly-stopped rows of
-the local CLT lane (`isRescaledStopRow_twice`). -/
+the local CLT part (`isRescaledStopRow_twice`). -/
 theorem lindeberg_of_rescaledStopRows [IsProbabilityMeasure P]
     (𝔽 : Filtration ℝ≥0 mΩ) {M : ℝ≥0 → Ω → BouRabeeGwynne.Euc 2} (η : BouRabeeGwynne.Euc 2)
     (hadapt : ∀ t, StronglyMeasurable[𝔽 t] (M t))

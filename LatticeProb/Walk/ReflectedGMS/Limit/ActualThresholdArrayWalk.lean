@@ -13,7 +13,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.BracketLLNPolarizedWeld
 but the supplier of `hLLN`/`hdir` named below and in the docstring of
 `harray_of_canonicalBracket_of_directionalLLN`,
 `RescaledBracketLLNBridgeWalk.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_target`, is
-VACUOUS at a continuous environment law (its `hQP`, AGENTS.md "VACUITY (fifth)").  Use
+VACUOUS at a continuous environment law (its `hQP`).  Use
 `RescaledBracketLLNBridgeDisintegrated.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_disintegrated_target`
 or, from every start, `BracketLLNAllStarts.rescaledBracketLLN_dirBracket_allStarts_target`.
 
@@ -33,7 +33,7 @@ where `M` is the walk's harmonic-coordinate spatial extension.  This module prod
   completed natural filtration, the invariance assembly's `hbracket`), the start value of `M`,
   and the bracket law of large numbers `RescaledBracketLLN` of each diagonal bracket.  This is
   `ActualThresholdArray.harray_of_local_coordinate` at the coordinate `N = M·k`, `A = [M]_{kk}`,
-  `p = Φ(start) k`; every field of the local threshold lane is discharged from `CanonicalBracket`
+  `p = Φ(start) k`; every field of the local threshold part is discharged from `CanonicalBracket`
   except the bracket LLN.
 * `harray_of_canonicalBracket` — **the consumer shape**, on the original sample space, via the
   completion descent `ActualThresholdArrayDescent.nonempty_localizedMartingaleArray_of_completion`.
@@ -41,7 +41,7 @@ where `M` is the walk's harmonic-coordinate spatial extension.  This module prod
   a.s. from `PathwiseClockClauses`, which every consumer already holds.
 * `harray_of_canonicalBracket_of_directionalLLN` — the same with the bracket LLN in the directional
   form `∀ η, RescaledBracketLLN P (dirBracket B η) (ηᵀΣη)`, which is verbatim the conclusion of the
-  regeneration lane's
+  regeneration part's
   `RescaledBracketLLNBridgeWalk.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_target`
   (at `η = eₖ`, `dirBracket B eₖ = B k k`, `dirBracket_single`).
 
@@ -51,10 +51,10 @@ The final `example` feeds `harray_of_canonicalBracket` into
 ## What `harray` costs at the walk (honest list)
 
 * `hclock : PathwiseClockClauses …` — already a hypothesis of every consumer.
-* `hbr : CanonicalBracket e D Φ P M` — the invariance assembly's `hbracket` input, owned by the
-  bracket lane (`Limit/CanonicalBracketClauses`, `Limit/BracketClausesScalarReduction` reduce it to
+* `hbr : CanonicalBracket e D Φ P M` — the invariance assembly's `hbracket` input, proved in the
+  bracket part (`Limit/CanonicalBracketClauses`, `Limit/BracketClausesScalarReduction` reduce it to
   atomic clauses).
-* `hLLN` / `hdir` — the bracket law of large numbers, owned by the regeneration lane.
+* `hLLN` / `hdir` — the bracket law of large numbers, proved in the regeneration part.
 
 Nothing else: no true-martingale hypothesis (the local→global passage is inside the producer),
 no `null`-set hypothesis on the original space (which would be unsatisfiable, see
@@ -238,7 +238,7 @@ theorem harray_completion_of_canonicalBracket (e : Env) [Nontrivial (Vertex e.va
 
 * `hclock` — the pathwise clock clauses (already held by every consumer);
 * `hbr` — the walk's bracket `CanonicalBracket` (the invariance assembly's `hbracket`);
-* `hLLN` — the bracket law of large numbers of each diagonal bracket (the regeneration lane). -/
+* `hLLN` — the bracket law of large numbers of each diagonal bracket (the regeneration part). -/
 theorem harray_of_canonicalBracket (e : Env) [Nontrivial (Vertex e.val)]
     (D : (decode e).graph.Exhaustion) (hG : (decode e).graph.toSimpleGraph.Connected)
     (Φ : CellField) (start : Vertex e.val)
@@ -262,7 +262,7 @@ theorem harray_of_canonicalBracket (e : Env) [Nontrivial (Vertex e.val)]
       ε hεpos hεlim k H)
 
 /-- **`harray` at the walk from the directional bracket LLN** — the exact output form of the
-regeneration lane (`RescaledBracketLLNBridgeWalk.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_target`),
+regeneration part (`RescaledBracketLLNBridgeWalk.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_target`),
 with slopes `C k = eₖᵀ Σ eₖ`.  (⚠ 2026-09-18: that supplier is vacuous through its `hQP`; use
 `BracketLLNAllStarts.rescaledBracketLLN_dirBracket_allStarts_target`.) -/
 theorem harray_of_canonicalBracket_of_directionalLLN (e : Env) [Nontrivial (Vertex e.val)]

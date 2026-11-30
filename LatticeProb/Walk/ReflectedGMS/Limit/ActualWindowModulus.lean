@@ -31,7 +31,7 @@ containment probability, and nothing else.
 
 `harray` — a `LocalizedMartingaleArray` for each coordinate of the rescaled `M` — is
 **not** proved here and is not provable from anything currently in the tree: it is the
-threshold-stopped bracket lane (manuscript `p:lem:bracketlimit`), and the search recorded
+threshold-stopped bracket part (manuscript `p:lem:bracketlimit`), and the search recorded
 in the packet handoff found no producer of `LocalizedMartingaleArray` anywhere.  It is a
 named hypothesis below, as are compact containment (`p:lem:lindeberg`) and the almost-sure
 right-density of vertex times.
@@ -178,7 +178,7 @@ at `T := Set.Ioc 0 1`, which is a neighbourhood of `0` within the positive scale
 (`WindowModulusUniformScales.Ioc_zero_one_mem_nhdsWithin`).
 
 CONDITIONAL on `hcont`, `hdense` and `harray`.  Of these, `harray` is the threshold-stopped
-bracket lane and has no producer in the tree. -/
+bracket part and has no producer in the tree. -/
 theorem rescaledWindowModulusTail_exp_of_inputs (e : Env) [Nontrivial (Vertex e.val)]
     (D : (decode e).graph.Exhaustion)
     (hG : (decode e).graph.toSimpleGraph.Connected) (z Φ : CellField)

@@ -61,8 +61,8 @@ verbatim the hypothesis `hMax` already carried by
 `Spatial/AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses` and by
 `Recurrence/QuenchedFormulation.ae_quenchedWalkConclusion_of_massTransport`.
 
-So this module does not create a new obligation: it *identifies* the corrector lane's
-open hypothesis `hW` with the recurrence lane's open hypothesis `hMax`, and a single future
+So this module does not create a new obligation: it *identifies* the corrector part's
+open hypothesis `hW` with the recurrence part's open hypothesis `hMax`, and a single future
 producer of `s:prop:maximal` discharges both.  At the time of writing `s:prop:maximal` has
 no producer: `SpatialMaximalInequality.ballMaximal_lt_top_ae` still carries
 `OriginChainRegular`, `BlockData` and `EnvironmentGrid`, and those three structures occur
@@ -225,7 +225,7 @@ The hypothesis `hMax` here is *verbatim* the one already carried by
 `Spatial/AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses` and by
 `Recurrence/QuenchedFormulation.ae_quenchedWalkConclusion_of_massTransport`: almost every
 environment admits a finite random maximal constant `M` with `∫_{B̄_r} ρ_FE ≤ r² M` at every
-positive radius.  So the corrector lane's open hypothesis `hW` and the recurrence lane's
+positive radius.  So the corrector part's open hypothesis `hW` and the recurrence part's
 open hypothesis `hMax` are the *same* obligation, namely `s:prop:maximal`. -/
 theorem ae_spatialDiameterCellBounds_of_ballBound (ν : Measure Env) (hν : MassTransport ν)
     (hFE : (∫⁻ e : Env, RootDensities.rootedFiniteEnergyDensity (decode e) 0 ∂ν) ≠ ∞)

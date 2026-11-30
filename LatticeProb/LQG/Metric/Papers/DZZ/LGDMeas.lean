@@ -7,7 +7,7 @@ import LatticeProb.LQG.Metric.Papers.DZZ.S3L8
 
 DZZ (Ding–Zeitouni–Zhang, arXiv:1807.00422, `LBM_LGDarXiv.tex` l. 121–124) take expectations of
 `log D_{γ,δ}(u,v)` (Lemma 2.12, l. 740–759; (eq-very-crude), l. 849–853; Lemma 3.10) without
-commenting on measurability. Here we prove it (own elementary argument, AGENT_GUIDE cost rule):
+commenting on measurability. Here we prove it (own elementary argument):
 
 * `lgdMinSet_eq_lgdRat`: the radii in `lgdDZZ` may be taken rational. The path image is compact,
   so it is already covered by the balls shrunk by a factor `1 - 1/(n+2)` for one `n`

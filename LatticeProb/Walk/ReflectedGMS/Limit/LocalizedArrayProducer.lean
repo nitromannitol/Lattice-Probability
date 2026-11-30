@@ -9,7 +9,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.StoppedCadlagPaths
 `WindowModulusGridTransfer.eventually_window_tail_of_localized_arrays` (and hence the whole
 `hmodExp` weld) consumes a `LocalizedMartingaleArray`, but the project had **no producer** of
 that structure: every occurrence of the name was a consumer hypothesis.  This module supplies
-one, from the threshold-stopped lane that the structure's docstring already names.
+one, from the threshold-stopped part that the structure's docstring already names.
 
 The inputs are bundled as `ThresholdArrayInputs`: a sequence of square-integrable càdlàg
 martingales `M n` with compensators `V n` of their squares, where each `V n` is a continuous,
@@ -146,7 +146,7 @@ theorem tendsto_indicator_stopped_disagree
 
 /-! ## The producer -/
 
-/-- **The inputs of the threshold-stopped lane**, bundled.  `M n` are square-integrable càdlàg
+/-- **The inputs of the threshold-stopped part**, bundled.  `M n` are square-integrable càdlàg
 martingales, `V n` compensators of their squares which are continuous, monotone, nonnegative and
 adapted, and `V n` converges in probability, uniformly on `[0,T]`, to the linear bracket
 `v · t`.  `K` is a level strictly above the terminal linear bracket `v · T`.
@@ -191,7 +191,7 @@ structure ThresholdArrayInputs {Ω : Type*} {m : MeasurableSpace Ω} (P : @Measu
   ucp : ∀ ε : ℝ, 0 < ε → Tendsto (fun n =>
     P {ω | ∃ t ∈ Icc (0 : ℝ≥0) T, ε < |V n t ω - v * (t : ℝ)|}) atTop (𝓝 0)
 
-/-- **The `LocalizedMartingaleArray` producer.**  The threshold-stopped lane delivers, for the
+/-- **The `LocalizedMartingaleArray` producer.**  The threshold-stopped part delivers, for the
 target array `M` and horizon `T`, a localized martingale array in exactly the shape consumed by
 `WindowModulusGridTransfer.eventually_window_tail_of_localized_arrays`.
 

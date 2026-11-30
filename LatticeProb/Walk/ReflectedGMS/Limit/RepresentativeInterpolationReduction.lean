@@ -17,8 +17,8 @@ This file does three things to it, none of which is the construction itself.
 ## 1. The two clocks separate
 
 `OneClockInterpolationData` is the same statement for **one** lifted path.  The two clocks
-are staffed by different lanes (the exponential clock by the area-clock construction, the
-exact clock by the clock-collapse lane), and
+are proved in different parts (the exponential clock by the area-clock construction, the
+exact clock by the clock-collapse part), and
 `representativeInterpolationData_of_clocks` recombines them.  Nothing is lost: the four
 pathwise clauses of `PathwiseInterpolationClauses` are two clauses about `Xexp, Zexp, Iexp`
 and two about `Xexact, Zexact, Iexact`, with no clause coupling the clocks.

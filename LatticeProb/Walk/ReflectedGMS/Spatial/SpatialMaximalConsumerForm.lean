@@ -8,9 +8,9 @@ import LatticeProb.Walk.ReflectedGMS.Spatial.ActualSpatialDensityBridge
 The two consumers of manuscript Proposition `s:prop:maximal` in this project,
 
 * `Spatial/AlmostSureSpatialDiameterBounds.ae_spatialDiameterCellBounds_of_ballBound`
-  (corrector lane, rows `n = 1` and `n = 16`) and
+  (corrector part, rows `n = 1` and `n = 16`) and
 * `Recurrence/QuenchedFormulation.ae_quenchedWalkConclusion_of_massTransport` /
-  `Spatial/AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses` (recurrence lane),
+  `Spatial/AlmostSureCutoffBounds.ae_exists_logCutoff_hypotheses` (recurrence part),
 
 carry the *same* hypothesis, verbatim:
 

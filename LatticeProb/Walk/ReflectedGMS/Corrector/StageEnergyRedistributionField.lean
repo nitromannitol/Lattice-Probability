@@ -10,7 +10,7 @@ import LatticeProb.Walk.ReflectedGMS.Spatial.GoodMarkedSpace
 # The owned energy coefficient field, and the endpoint density of an energy coefficient
 
 `Corrector/StagePairingVanishing` reduces `hproj` to two block-local inputs, the first of
-which (`MarkedStageBlockEnergy`, the long-standing `hmE`) has blocked the lane because every
+which (`MarkedStageBlockEnergy`, the long-standing `hmE`) has blocked this part because every
 naive route bounds the wrong side of the minimality inequality.  The route that does close it
 runs the checked redistribution `s:lem:redistribution` for the **nonnegative energy coefficient**
 `q_e = c_e |∇_e Ψ|²` of a field `Ψ`, restricted to the edges owned by a selected square.  This

@@ -3,7 +3,7 @@
 import LatticeProb.Walk.ReflectedGMS.Temporal.TwoSidedCycleSplice
 
 /-!
-# `hcyc` modulo clauses 2 and 3 (regeneration lane, milestone 2 reduced to two named inputs)
+# `hcyc` modulo clauses 2 and 3 (regeneration part, milestone 2 reduced to two named inputs)
 
 `Temporal/TwoSidedCycleSplice` proves `CycleErgodic (entranceLaw ν) rho` for the
 entrance-rooted i.i.d.-cycle law of any cycle law `ν` (milestone 2(a)).  This module states the

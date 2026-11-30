@@ -17,8 +17,7 @@ theory), together with Wolff's length–area lemma `exists_short_semicircle`
 
 * `exists_extend_Icc_of_lintegral`: a curve on `(a,b)` whose increments are dominated by the
   integral of a density with finite total integral has a continuous extension to `[a,b]`, whose
-  increments are bounded by the total integral. Own elementary proof (standard fact; cost rule of
-  `AGENT_GUIDE.md`): the density measure `ν` has no atoms, so `ν (closedBall x τ) → 0`, the image
+  increments are bounded by the total integral. Own elementary proof (standard fact): the density measure `ν` has no atoms, so `ν (closedBall x τ) → 0`, the image
   filter `map c (𝓝[(a,b)] x)` is Cauchy, and `extendFrom` gives the extension.
 * `enorm_sub_le_lintegral_semicircle`: the increment of a holomorphic `ψ` along the semicircle
   `x₀ + r e^{iθ}` is bounded by the length integral `∫⁻ ‖ψ'(x₀ + r e^{iθ})‖ r dθ`. Own elementary

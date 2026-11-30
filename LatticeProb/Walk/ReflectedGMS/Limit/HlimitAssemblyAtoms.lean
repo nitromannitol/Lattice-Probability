@@ -42,7 +42,7 @@ conditions of the modulus route from hypotheses the invariance assembly already 
    canonical, and reduces the path-space measurability to the time evaluations);
 2. `UniformAnalyticPacket ν` — per environment, per admissible datum, four things:
    * the localized martingale arrays for the rescaled harmonic extension (`harray`, the
-     bracket-LLN lane);
+     bracket-LLN part);
    * `ExactClockModulus.ClockCrossClosenessSlot` (the clock equivalence `p:eq:clockequiv`);
    * `TwoClockLiftEnvironment.GaussSlotExp` and `GaussSlotExact` (the two identification
      atoms, which `Limit/RescaledFddCharFunReduction` reduces to the conditional increment
@@ -114,7 +114,7 @@ asked here.  Nothing below weakens any conclusion.
   the first conjunct of the previous weld's bracket binder and it is gone, paid for by `hΦ`
   through `CanonicalOccupationDischarge.ae_canonicalOccupationLocallyFinite` — a genuine
   discharge, not a reduction: no new hypothesis replaces it.  Likewise `hcut` (the spatial-cutoff
-  half of `hreg`) and, inside the harmonic lane, `hmax`, `hsub` and the marked-space producer of
+  half of `hreg`) and, inside the harmonic part, `hmax`, `hsub` and the marked-space producer of
   `hcopies`.
 * **REDUCED, not discharged**: bracket clauses one and five, which are now asked in their scalar
   diagonal form (`CoordinateLocallySquareIntegrable`, `DiagonalCompensatedSquares`) rather than
@@ -130,7 +130,7 @@ compact containment; the two are unrelated, and the latter is untouched by any o
 
 ## Honest count: **four** named open inputs
 
-| input | lane | content |
+| input | part | content |
 |---|---|---|
 | `hproj`   | harmonic | `SpecificEnergyConvergence.MarkedNestedProjectionBound ν` |
 | `hzero`   | harmonic | cross orthogonality, `ℝ≥0∞` form — the irreducible content of `hcopies` |
@@ -152,11 +152,11 @@ Two of the four that disappeared are **DISCHARGED outright**, not reduced:
 
 ## The standing caveat is inherited, not introduced
 
-`HarmonicCoordinateConclusions ν` is an existential, so the coordinate the harmonic lane produces
-is not available to the statement, and the three process-lane atoms must be asked **uniformly in
+`HarmonicCoordinateConclusions ν` is an existential, so the coordinate the harmonic part produces
+is not available to the statement, and the three process-part atoms must be asked **uniformly in
 `Φ`**.  That is a genuine strengthening relative to asking them at a single `Φ` fixed in advance,
 exactly as in the previous weld; the total here is therefore better organised and strictly fewer
-inputs, but it is not a claim that the two lanes together are cheaper than the lanes apart.
+inputs, but it is not a claim that the two parts together are cheaper than the parts apart.
 
 **This file proves no main theorem.**  All six named inputs are open; every statement is an
 implication and certifies none of them.
@@ -170,7 +170,7 @@ section Merged_LocalBracketMainTheoremsWeld
 
 `MainTheoremsWeld.reflectedInvarianceConclusions_of_harmonic_inputs_and_three_atoms` welded the
 two main theorems together against the *old* bracket head: it asked for the full canonical
-bracket identification `hbracket` as one of its three process-lane atoms.  Since then
+bracket identification `hbracket` as one of its three process-part atoms.  Since then
 `Limit/LocalBracketInvarianceWeld.reflectedInvarianceConclusions_of_local_bracket_inputs` replaced
 that binder by the strictly weaker `hlocal`, because
 `Limit/LocalizedBracketRegularity.hbracket_of_ae_local_inputs` discharges the càdlàg clause, the
@@ -197,7 +197,7 @@ carries the current frontier rather than a superseded one.
 Besides the environment hypotheses `hmt : MassTransport ν` and `hFE : FiniteEnergyMoment ν`, the
 theorem takes
 
-| input | lane | manuscript |
+| input | part | manuscript |
 |---|---|---|
 | `hmeas`  | harmonic | measurability of the gated approximants |
 | `hproj`  | harmonic | `SpecificEnergyConvergence.MarkedNestedProjectionBound` |
@@ -222,12 +222,12 @@ not be read as a discharge.
 
 ## The standing caveat: `Φ` is an output, so the atoms are asked for every harmonic `Φ`
 
-`HarmonicCoordinateConclusions ν` is an existential, so the coordinate that the harmonic lane
-produces is not available to the statement.  The three process-lane atoms must therefore be asked
+`HarmonicCoordinateConclusions ν` is an existential, so the coordinate that the harmonic part
+produces is not available to the statement.  The three process-part atoms must therefore be asked
 **uniformly in `Φ`**, for every field satisfying `IsHarmonicCoordinate ν Φ` — see
 `UniformNonvertexContinuity`, `UniformLocalBracketClauses`, `UniformAreaClockLimit` below.  That
 is a genuine strengthening relative to asking them at a single `Φ` fixed in advance, as the
-two-lane bookkeeping does.  **So the total here is not strictly better than keeping the two lanes
+two-part bookkeeping does.  **So the total here is not strictly better than keeping the two parts
 separate**; it is better organized, and it is honest about the overlap the separate bookkeeping
 hides.  (The same phenomenon occurs one level down, with `hcopies`/`hsubl` asked uniformly in the
 subsequence `ms` inside the five-input harmonic theorem.)
@@ -417,7 +417,7 @@ open ReflectedGMS.ScalarBracketMainTheoremsWeld
 
 /-! ## The analytic packet -/
 
-/-- **The four open analytic atoms of the `hlimit` lane, gated to almost every
+/-- **The four open analytic atoms of the `hlimit` part, gated to almost every
 environment.**
 
 Per environment, per exhaustion, per start, per admissible pair of lifts and harmonic

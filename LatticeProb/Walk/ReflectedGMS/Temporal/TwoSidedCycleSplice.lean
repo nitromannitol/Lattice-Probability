@@ -5,7 +5,7 @@ import LatticeProb.Walk.ReflectedGMS.Temporal.CadlagRegenerationActual
 import LatticeProb.Walk.ReflectedGMS.Temporal.BernoulliCycleInvariant
 
 /-!
-# The two-sided cycle splice (regeneration lane, milestone 2(a))
+# The two-sided cycle splice (regeneration part, milestone 2(a))
 
 Handoff `outputs/fable-regenerative-invariance-handoff.md`, "Milestones 2–3", item (a).  On the
 two-sided label coding `Trajectory ℕ × Trajectory ℕ` (`TwoSidedRegenerationCoding.TwoSidedCoding`:

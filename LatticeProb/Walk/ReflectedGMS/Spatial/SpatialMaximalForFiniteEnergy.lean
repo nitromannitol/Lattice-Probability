@@ -22,7 +22,7 @@ i.e. the third clause of manuscript Proposition `s:prop:maximal` for the (FE) fu
 consumers are then discharged verbatim at the end of the file: `s:eq:Wbound`
 (`ae_spatialDiameterCellBounds`), the block interpolant and `s:lem:smallblocks` for the
 concrete interpolant (rows `n = 1`, `n = 16`), the hypotheses of `r:prop:log`, and the
-recurrence-lane quenched wrapper.
+recurrence-part quenched wrapper.
 
 ## The last producer: the marked block transport from `s:eq:MTP`
 

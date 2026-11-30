@@ -214,7 +214,7 @@ def AeGaussianClockLimitAtoms (ν : Measure Env) (Φ : CellField) (T : Set ℝ�
 
 /-- **THE LIFT, at the Gaussian atoms.**  Same statement with the two finite-dimensional
 atoms replaced by the Gaussian input at every sequential limit point — the form the
-martingale-CLT lane produces.
+martingale-CLT part produces.
 
 CONDITIONAL on `h`; certifies nothing. -/
 theorem aeTwoClockScalingLimit_of_aeGaussianClockLimitAtoms (ν : Measure Env)

@@ -46,7 +46,7 @@ bound follows from the window modulus bound by chaining `N ≈ m/d` steps
 Both remaining inputs are genuinely open in this development: a full sweep of the
 `Limit/` modulus track found no producer of `hmod` (all checked modulus work lives on
 `C(Set.Icc (0:ℝ) T, ℝ)`, scalar-valued, indexed by `atTop : Filter ℕ`), and no bridge at
-all from the martingale-CLT lane to `hfdd` (that lane is scalar-valued with a scalar
+all from the martingale-CLT part to `hfdd` (that part is scalar-valued with a scalar
 rate, and every weak convergence of prelimit path laws in the corpus is a hypothesis).
 
 ## Main results

@@ -25,7 +25,7 @@ area measure `qAreaMeasureOn γ (x p) (U p)` is a genuine vague limit:
 * `aemeasurable_integral_qAreaMeasureOn`: hence the pairing is a.e.-measurable in `p` as soon as
   `goodSet` is null-measurable (off `goodSet` the measure is the junk `0`).
 
-Own elementary proof (monotone and dominated convergence; AGENT_GUIDE cost rule), following the
+Own elementary proof (monotone and dominated convergence), following the
 approach of `LQGMeas.measurable_qAreaMeasure_open` (`Proofs/LQG/Measurability.lean`).
 -/
 

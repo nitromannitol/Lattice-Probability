@@ -18,7 +18,7 @@ The missing input was the a.e.-measurability of `ω ↦ μ_{X ω}(B(x,ρ))`
 vague limit on `(0,1)²` (`ae_isVagueLimitOn_qAreaMeasureOn_openSquare`), the integral of a
 continuous compactly supported test function is the measurable limit `Meas.Psi` of pre-limit
 integrals, and the mass of the open ball is the monotone limit of the integrals of the cut-offs
-`min 1 (n · dist(z, B(x,ρ)ᶜ))` (monotone convergence). Own elementary glue (AGENT_GUIDE cost rule).
+`min 1 (n · dist(z, B(x,ρ)ᶜ))` (monotone convergence). Own elementary glue.
 -/
 
 set_option autoImplicit false

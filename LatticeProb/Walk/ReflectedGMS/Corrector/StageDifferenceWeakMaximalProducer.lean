@@ -7,7 +7,7 @@ import LatticeProb.Walk.ReflectedGMS.Corrector.StageDifferenceWeakMaximal
 # `s:eq:maximal` for the stage differences, from a two-grid marked space
 
 `Corrector/StageDifferenceWeakMaximal.MarkedStageDifferenceWeakMaximal` — the input `hmax` of the
-`hpatch`/`hconv` lane — had **no producer at all**: unlike `hsub`'s
+`hpatch`/`hconv` part — had **no producer at all**: unlike `hsub`'s
 `MarkedResidualWeakMaximal` and `hcopies`' `CopyDifferenceWeakMaximal`, no theorem anywhere
 concluded it, not even conditionally on a marked space.  This module supplies the missing
 consumer head, in the embedding-free shape of

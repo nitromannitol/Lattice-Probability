@@ -44,7 +44,7 @@ applied to each row of each coordinate array:
 
 The radius produced is `R = max R₀ (4 b)` with `R₀` depending only on `hsub` and
 `b` only on the arrays' second-moment constants and on `η`: **both are fixed
-before `n`**, which is the anti-vacuity requirement of this lane.
+before `n`**, which is the anti-vacuity requirement of this part.
 
 Nothing here certifies `harray`, `hΦ`, or tightness.
 -/

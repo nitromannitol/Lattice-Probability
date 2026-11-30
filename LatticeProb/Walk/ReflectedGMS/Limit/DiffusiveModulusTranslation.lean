@@ -10,7 +10,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.TwoClockScalingLimitReduction
 `RescaledWindowModulusTail` — a uniform modulus-of-continuity tail for the *diffusively
 rescaled* path laws `diffusivelyRescaledPathLaw μ ε`, uniformly over the small scales.
 Stated that way the input mentions `BouRabeeGwynne.scaledBrownianPath` and a
-`ProbabilityMeasure.map`, neither of which the martingale lane of this development ever
+`ProbabilityMeasure.map`, neither of which the martingale part of this development ever
 produces: every estimate there is about the law of the interpolation itself.
 
 This file removes that mismatch.  Because the rescaling `f ↦ ε • f (ε⁻² ·)` is an exact

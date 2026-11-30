@@ -5,7 +5,7 @@ import LatticeProb.Walk.ReflectedGMS.Temporal.TwoSidedCycleSpliceKernel
 import LatticeProb.Walk.ReflectedGMS.Temporal.RegenerationKernelMeasurability
 
 /-!
-# The bridge kernel `κF : Kernel Env FlowCoding` of the regeneration lane
+# The bridge kernel `κF : Kernel Env FlowCoding` of the regeneration part
 
 The regeneration kernel lives on the raw two-sided label coding
 (`RegenerationKernelMeasurability.regenerationKernel`, fibre `TwoSidedRegenerationCoding.rootedLaw`)

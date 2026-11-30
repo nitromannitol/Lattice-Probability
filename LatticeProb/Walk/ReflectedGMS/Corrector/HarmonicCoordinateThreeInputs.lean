@@ -26,7 +26,7 @@ statement carried the resulting count.  This file composes them.
 
 * **DISCHARGED** (no residue at all beyond the manuscript's own `hν`, `hFE` and the assembly's
   `hmeas`): the entire marked-space producer for all three binders — `hchain`, `hdata`, `henv`,
-  `hprojA`, `hmap`, `hshift`, `hdilate`, and for the copy lane also `hcov`, `hinv`.  Also
+  `hprojA`, `hmap`, `hshift`, `hdilate`, and for the copy part also `hcov`, `hinv`.  Also
   discharged outright: `MarkedGeometricMassQuadratic` (inside
   `markedCentroidSublinearity_of_residualMaximal`), and `hgeom`, `hconv`, `hpatch`, `hharm`,
   `hspec`, which are produced from `hproj`, `hmax` and `hmeas` inside the five-input route.
@@ -57,7 +57,7 @@ manuscript's own environment hypotheses, `s:eq:MTP` and (FE), not open obligatio
 
 * `hmeas` — measurability of the gated approximants, the assembly's own input.
 * `hproj` — `SpecificEnergyConvergence.MarkedNestedProjectionBound ν`.  Deliberately taken as a
-  binder: a separate lane owns its reduction and is editing there, so nothing here depends on it.
+  binder: its reduction is proved separately, so nothing here depends on it.
 * `hzero` — the manuscript's cross orthogonality in its integrability-free `ℝ≥0∞` form, the
   vanishing of the expected rooted specific-energy density at the origin of the difference of the
   two grid-copy potentials.  By

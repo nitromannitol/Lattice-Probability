@@ -58,7 +58,7 @@ No summability of the weight, no `IsFiniteMeasure`, no analytic semigroup.
 This is a statement about the two independent copies `twoSidedSpeedLaw PF w` on
 `PF.Ω × PF.Ω`, read at finitely many real times.  It is **not** a statement about a law on
 the càdlàg coding `TrajectoryCoding.CadlagPath`: no two-sided càdlàg coding of the actual
-process is constructed anywhere in the tree (the regeneration lane's `TwoSidedCoding` is a
+process is constructed anywhere in the tree (the regeneration part's `TwoSidedCoding` is a
 raw product of forward trajectories).  The bridge to the coding is
 `Temporal/AreaClockCodingShift`, consumed by `Temporal/FixedEnvironmentTemporalTransport`.
 Nothing here certifies `p:lem:timeMTP`,

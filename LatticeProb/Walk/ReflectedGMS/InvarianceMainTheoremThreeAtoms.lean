@@ -4,7 +4,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.AnalyticPacketAssembly
 import LatticeProb.Walk.ReflectedGMS.Corrector.StageBlockEnergyHarmonicWeld
 
 /-!
-# Main theorem 2 from exactly three process-lane atoms
+# Main theorem 2 from exactly three process-part atoms
 
 `Limit/AnalyticPacketAssembly.reflectedInvarianceConclusions_of_frontier_atoms` still carried the
 harmonic-side binders `hproj` and `hzero`, the latter quantified over **every** strictly monotone

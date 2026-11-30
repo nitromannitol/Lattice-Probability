@@ -4,7 +4,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.LocalizedThresholdArrayInputs
 import LatticeProb.Walk.ReflectedGMS.Limit.RescaledBracketLLNBridge
 
 /-!
-# The bracket law of large numbers enters the *local* threshold lane
+# The bracket law of large numbers enters the *local* threshold part
 
 `Limit/BracketLLNThresholdWiring.thresholdArrayInputs_of_pointwise` replaces the uniform `ucp`
 field of the **global** `LocalizedArrayProducer.ThresholdArrayInputs` by the fixed-time bracket law
@@ -21,7 +21,7 @@ uniform one.  This module is the missing adapter:
   the fixed-time convergence in probability at every `t ≤ T`;
 * `localThresholdArrayInputs_of_rescaledBracketLLN` — the same at the rescaled bracket
   `εₙ² A(·/εₙ²)`, fed by `ApproximateBracketCLT.RescaledBracketLLN P A C`, the very hypothesis
-  the CLT lane consumes;
+  the CLT part consumes;
 * `nonempty_localizedMartingaleArray_of_local_rescaledBracketLLN` — the composition with
   `LocalizedThresholdArray.nonempty_localizedMartingaleArray_of_localThresholdInputs`.
 
@@ -48,7 +48,7 @@ open ReflectedGMS.ApproximateBracketCLT
 
 variable {Ω : Type*} {m : MeasurableSpace Ω}
 
-/-- **The local threshold-lane inputs with the bracket law of large numbers at its fixed-time
+/-- **The local threshold-part inputs with the bracket law of large numbers at its fixed-time
 form.**  Every hypothesis except the last is verbatim a field of
 `LocalizedThresholdArray.LocalThresholdArrayInputs`; the last, `lln`, replaces `ucp`. -/
 theorem localThresholdArrayInputs_of_pointwise
@@ -85,11 +85,11 @@ theorem localThresholdArrayInputs_of_pointwise
   ucp := fun _ε hε =>
     tendsto_measure_exists_gt_of_tendsto_pointwise v_nonneg monotone_bracket lln hε
 
-/-- **The local threshold-lane inputs at the rescaled bracket, fed by the CLT's bracket
+/-- **The local threshold-part inputs at the rescaled bracket, fed by the CLT's bracket
 hypothesis.**  The bracket rows are `rescaledBracket A ε n = εₙ² A(·/εₙ²)`, and the `ucp` field
 is supplied by `RescaledBracketLLN P A C` — the `hLLN` input of
 `ApproximateBracketCLTRescaled.rescaledIncrementCharFunLimit_of_bracket_data`.  So one bracket
-law of large numbers feeds the CLT lane and the *local* tightness lane at once. -/
+law of large numbers feeds the CLT part and the *local* tightness part at once. -/
 theorem localThresholdArrayInputs_of_rescaledBracketLLN
     {P : Measure Ω} {F : ℕ → Filtration ℝ≥0 m} {M : ℕ → ℝ≥0 → Ω → ℝ}
     {A : ℝ≥0 → Ω → ℝ} {T : ℝ≥0} {C K : ℝ}

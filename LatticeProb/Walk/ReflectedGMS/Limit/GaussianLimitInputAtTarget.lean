@@ -259,7 +259,7 @@ theorem isGaussianProcess_pathLaw (target : AnisotropicBrownianTarget) :
 
 /-- **ANTI-VACUITY, in full.**  The target path law satisfies the Gaussian limit input.
 Together with `eq_pathLaw_of_gaussianLimitInput` — which says nothing else can — the input is
-satisfiable, at exactly one law, and the lane it feeds is not vacuous. -/
+satisfiable, at exactly one law, and the part it feeds is not vacuous. -/
 theorem gaussianLimitInput_pathLaw (target : AnisotropicBrownianTarget) :
     GaussianLimitInput target target.pathLaw where
   gaussian := isGaussianProcess_pathLaw target

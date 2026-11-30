@@ -29,7 +29,7 @@ by the triangle inequality in probability, at the cost of one genuinely new inpu
 > on every horizon, in probability.
 
 That input is the manuscript's clock equivalence `p:eq:clockequiv` in exactly the form this
-lane needs: the two interpolations trace the same polygonal curve, at speeds that differ by
+part needs: the two interpolations trace the same polygonal curve, at speeds that differ by
 the clock defect, so their diffusively scaled distance is controlled by the scaled clock
 deviation.  `Process/ClockDefectMaximalIndex` supplies the maximal-index half of that
 estimate (`abs_scaled_visitClock_sub_le_of_notMem`, `measure_exists_abs_scaled_clockDefect_ge`);
@@ -123,7 +123,7 @@ theorem tendsto_measure_dist_gt_of_triangle {Ω : Type*} [MeasurableSpace Ω]
 
 /-! ## The new input: the two interpolations are close after diffusive scaling -/
 
-/-- **The clock-equivalence input, `p:eq:clockequiv`, in the shape this lane consumes.**
+/-- **The clock-equivalence input, `p:eq:clockequiv`, in the shape this part consumes.**
 
 After diffusive scaling, the exact-clock and exponential-clock interpolations stay uniformly
 close on every horizon, in probability.  This is the *only* thing `hmodExact` asks beyond

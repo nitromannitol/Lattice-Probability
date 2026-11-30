@@ -27,7 +27,7 @@ of a global graph energy.
 Consumers: `Corrector/NestedEnergyProjections` (`e_m`, `e_0`) and
 `Corrector/LimitingHarmonicPotential` (`e_∞`); the expected Pythagoras identity
 `E[ρ_θ] = E[ρ_ψ] + E[ρ_{θ-ψ}]` is available here as soon as the expected pairing vanishes,
-which is the separately staffed probabilistic input.
+which is the separate probabilistic input.
 -/
 
 set_option autoImplicit false

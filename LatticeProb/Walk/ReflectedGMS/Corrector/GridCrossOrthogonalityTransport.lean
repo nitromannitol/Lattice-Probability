@@ -11,7 +11,7 @@ import LatticeProb.Walk.ReflectedGMS.Corrector.CopyDifferenceDensitySimilarity
 on the joint law of the environment and **two** independent grids: the variation
 `φ_m² − b` lives on the blocks of the second grid, while the field `Φ¹` it is paired with is
 the limiting potential of the first grid.  Every checked transport statement of the
-`s:prop:projection` lane (`Corrector/MarkedMassTransportProducer`,
+`s:prop:projection` part (`Corrector/MarkedMassTransportProducer`,
 `Corrector/TransportAeGating`) is on the one-grid space `Env × Grid`.  This module carries the
 two of them that the cross orthogonality needs over to the coupled space
 `GridIndependenceCoupling.CoupledSpace = Env × Grid × Grid` with law

@@ -284,7 +284,7 @@ the crosscut `flSim σ m ∘ η`, the unbounded component `H_η` onto `H_{flSim 
 measure `h` of `η` in `H_η` to the harmonic measure `h ∘ flSim σ m⁻¹` (conformal invariance of
 harmonic measure; `flSim` is conformal or anticonformal). Also: reversing the parameter of a
 crosscut swaps its endpoints and keeps its point set. Own elementary proofs of these standard
-facts (cost rule of AGENT_GUIDE).
+facts.
 -/
 
 noncomputable section

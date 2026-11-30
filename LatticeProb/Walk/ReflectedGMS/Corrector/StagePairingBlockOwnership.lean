@@ -105,7 +105,7 @@ project already made for `OriginChainRegular` in `Spatial/GoodMarkedSpace`.
 ## What is **not** proved
 
 The existence of block interpolants `∃ f, IsBlockInterpolation (decode e) D k f`, which is the
-separately staffed `hmeas`-lane atom (per-square Dirichlet solvability); it is a visible
+separate `hmeas` atom (per-square Dirichlet solvability); it is a visible
 hypothesis of `phi_eq_cellCentroid_on_skeleton` and
 `stageDifferenceField_eq_zero_on_skeleton`.  This file proves no main theorem.
 -/

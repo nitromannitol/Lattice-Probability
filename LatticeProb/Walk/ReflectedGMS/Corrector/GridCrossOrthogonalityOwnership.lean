@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 `Corrector/GridCrossOrthogonalityTransport` supplies `s:eq:redistribute` on the coupled space
 `Env × Grid × Grid` for the re-rooting `coupledReRooting` (block grid = first copy).  This module
-supplies everything the signed pairing transport of the `s:prop:projection` lane
+supplies everything the signed pairing transport of the `s:prop:projection` part
 (`Corrector/OwnedFieldPairingTransport`, `Corrector/PairingOwnershipInstance`,
 `Corrector/TransportAeGating`) needs on top of it, and welds them:
 

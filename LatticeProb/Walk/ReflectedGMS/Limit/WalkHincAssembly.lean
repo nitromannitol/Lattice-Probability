@@ -8,7 +8,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.LocalizedArrayProducer
 import LatticeProb.Walk.ReflectedGMS.Limit.RescaledFddCharFunReduction
 
 /-!
-# `hinc` at the actual walk through the LOCAL CLT lane
+# `hinc` at the actual walk through the LOCAL CLT part
 
 `RescaledFddCharFunReduction.rescaledFddCharFunLimits_of_increment_limits` (:207) takes
 `hinc : RescaledIncrementCharFunLimit P 𝔽 M target`.  At the walk `M` is only a LOCAL martingale,
@@ -31,8 +31,8 @@ through `ApproximateBracketCLT.rescaledIncrementCharFunLimit_of_localizedBracket
 * `rescaledIncrementCharFunLimit_walk` — **`hinc` at the actual walk**, on the completed sample
   space with the completed area filtration.  Beyond the consumer context (`hclock`, `hz`,
   `hsub`, `hdiam`, all held by the walk consumers), its hypotheses are exactly
-  `hbr : CanonicalBracket …` (bracket lane) and the directional bracket LLN `hdir` (regeneration
-  lane; verbatim the conclusion of
+  `hbr : CanonicalBracket …` (bracket part) and the directional bracket LLN `hdir` (regeneration
+  part; verbatim the conclusion of
   `RescaledBracketLLNBridgeDisintegrated.rescaledBracketLLN_dirBracket_of_regenerativeInvariance_disintegrated_target`
   at a fixed environment).
 
@@ -540,13 +540,13 @@ end Generic
 
 /-! ## `hinc` at the actual walk -/
 
-/-- **`hinc` at the actual walk, through the local CLT lane.**  On the completed sample space
+/-- **`hinc` at the actual walk, through the local CLT part.**  On the completed sample space
 with the completed area filtration (where `CanonicalBracket` lives), the rescaled increments of
 the walk's harmonic-coordinate path `M` satisfy `RescaledIncrementCharFunLimit`.
 
 Hypotheses beyond the consumer context (`hclock`, `hz`, `hsub`, `hdiam`): exactly
-* `hbr : CanonicalBracket …` — the bracket lane (the invariance assembly's `hbracket`);
-* `hdir` — the directional bracket LLN on `areaSampleLaw`, the regeneration lane's output shape.
+* `hbr : CanonicalBracket …` — the bracket part (the invariance assembly's `hbracket`);
+* `hdir` — the directional bracket LLN on `areaSampleLaw`, the regeneration part's output shape.
 
 Everything else is read off `hbr` (adaptedness, null events, local martingale projections,
 continuity of the bracket) or proved here (monotonicity and nonnegativity of the directional

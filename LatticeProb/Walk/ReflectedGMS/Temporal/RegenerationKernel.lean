@@ -448,7 +448,7 @@ theorem measurable_rootLabel : Measurable rootLabel := by
   · simp [hn]
 
 /-- **The rooted two-sided law as a kernel in the environment**: `ℙ_H^{H_0}` in the label coding,
-the `κ` of the regeneration lane. -/
+the `κ` of the regeneration part. -/
 noncomputable def rootedKernel (G : Set Env) (hG : MeasurableSet G)
     (hwalk : ∀ e ∈ G, EnvironmentAreaClockAdmissible e)
     (hmeas : ∀ (n : ℕ) (t : ℝ≥0) (m : ℕ), Measurable (slotTransition G n t m)) :

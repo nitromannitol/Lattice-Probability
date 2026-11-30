@@ -368,7 +368,7 @@ theorem measurable_slotTransition (G : Set Env) (hG : MeasurableSet G)
 
 /-! ### 5. The regeneration kernel with `hmeas` discharged -/
 
-/-- **The two-sided rooted kernel `κ` of the regeneration lane, with `hmeas` discharged**: its
+/-- **The two-sided rooted kernel `κ` of the regeneration part, with `hmeas` discharged**: its
 only inputs are the gate's (`hG`, `hwalk`). -/
 noncomputable def regenerationKernel (G : Set Env) (hG : MeasurableSet G)
     (hwalk : ∀ e ∈ G, EnvironmentAreaClockAdmissible e) : Kernel Env TwoSidedCoding :=

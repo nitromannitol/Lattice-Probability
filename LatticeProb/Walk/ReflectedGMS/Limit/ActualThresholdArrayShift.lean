@@ -42,7 +42,7 @@ then constant), so no positivity hypothesis on the scale is needed anywhere down
 **This is structure algebra, not a discharge.**  Nothing here certifies the martingale,
 compensator, integrability or bracket fields at the walk, and nothing here produces a
 `LocalizedMartingaleArray` from scratch: the input of `localizedMartingaleArray_add_const` is an
-array, and `LocalizedArrayProducer.thresholdArrayInputs_zero` already shows that lane is
+array, and `LocalizedArrayProducer.thresholdArrayInputs_zero` already shows that part is
 inhabited, so no statement below is vacuous.
 -/
 

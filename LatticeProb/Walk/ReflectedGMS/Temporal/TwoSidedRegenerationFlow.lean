@@ -10,7 +10,7 @@ import Mathlib.Data.Nat.Nth
 import Mathlib.Topology.Instances.ENat
 
 /-!
-# The exact re-rooting flow `θΩ` and the parabolic scaling `SΩ` of the regeneration lane
+# The exact re-rooting flow `θΩ` and the parabolic scaling `SΩ` of the regeneration part
 
 `p:lem:regeninvariant` (Lean: `GridAveragedConstantReduction.RegenerativeInvariance`) and the
 root-chain system (`ScaledRootChain.ScaledRootChainSystem`) need, on the carrier `Env × X` of the
@@ -676,7 +676,7 @@ theorem flowScaleIntertwine_reRootFlow : FlowScaleIntertwine reRootFlow reScale 
 
 /-- **The coupling of the two paths by a representative field** `rep`: at every rational time at
 which the label path sits at an active label `n`, the position path is at `rep e n`.  (For the
-kernel of the regeneration lane, `rep` is the cell centroid and `P` its extension to the
+kernel of the regeneration part, `rep` is the cell centroid and `P` its extension to the
 cemetery times.) -/
 def Coupled (rep : Env → ℕ → Plane) : Set FlowSpace :=
   {ω | ∀ (q : ℚ) (n : ℕ), ω.2.1.toFun q = n → (ω.1.val.1 n).isSome →
@@ -734,7 +734,7 @@ theorem exists_of_liftLabel_eq {σ : ℕ → ℕ} {x : ℕ∞} {m : ℕ} (h : li
 
 /-! ### 10. Frames, the plain shift and the rooting map
 
-The regeneration lane's laws are started at the root cell `H_0` in the environment's own frame
+The regeneration part's laws are started at the root cell `H_0` in the environment's own frame
 (`TwoSidedRegenerationCoding.rootedLaw`), and the time-transport computation of
 `outputs/area-clock-reversibility-handoff.2026-09-18.md` (item T2) asks for a rooting map
 `root` with `θΩ t ∘ root = root ∘ (id × timeShift t)` and `SΩ C ∘ root = root ∘ (dilation)`.

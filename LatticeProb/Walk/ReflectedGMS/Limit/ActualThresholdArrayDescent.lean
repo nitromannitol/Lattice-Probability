@@ -7,7 +7,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.WindowModulusGridTransfer
 
 ## Why this is needed
 
-Every threshold-lane producer (`LocalizedArrayProducer.ThresholdArrayInputs`,
+Every threshold-part producer (`LocalizedArrayProducer.ThresholdArrayInputs`,
 `LocalizedThresholdArray.LocalThresholdArrayInputs`) asks the row filtrations to contain the null
 events:
 

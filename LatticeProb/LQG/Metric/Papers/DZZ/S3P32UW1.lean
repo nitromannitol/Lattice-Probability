@@ -9,7 +9,7 @@ import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YCross
 
 DZZ (arXiv:1807.00422, `LBM_LGDarXiv.tex`) Prop 3.2, upper half (Eq.boundDprime), l. 1088–1103,
 for the walled LGD `D^{B̄w}` (Remark 5.2, l. 2281–2284) and the walled approximate distance
-`D'_S`, `S = cellsInside Bw`. Reuse (near miss, route (a) of AGENT_GUIDE): the deterministic
+`D'_S`, `S = cellsInside Bw`. Reuse (adapting a nearby proved statement): the deterministic
 crossing claim at `𝕍` is the proved `l32BallCrossingW_holds` (S3P32YCross, D102). The wall box
 `B̄w` is the image of `𝕍` under the similarity `wHom Bw` (S3L5W1, P2-DZZL35W), which maps the dyadic
 grid of `𝕍` onto the dyadic sub-boxes of `B̄w` (`wEmb Bw`). Hence:

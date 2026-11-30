@@ -5,7 +5,7 @@ import LatticeProb.Walk.ReflectedGMS.Spatial.SpatialMaximalForFiniteEnergy
 /-!
 # The auxiliary two-grid marked space
 
-The manuscript's `s:prop:maximal` is applied twice in the corrector lane: once with the
+The manuscript's `s:prop:maximal` is applied twice in the corrector part: once with the
 interpolation grid playing the role of the auxiliary dyadic system `𝔻'`, and once with a
 *second, independent* dyadic system, because the residual/difference functionals are
 themselves functions of the interpolation grid and the single grid of `goodSet × Grid`

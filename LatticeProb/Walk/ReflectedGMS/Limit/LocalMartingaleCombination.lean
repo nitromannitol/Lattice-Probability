@@ -10,7 +10,7 @@ import LatticeProb.Walk.ReflectedGMS.Limit.StoppedAdaptedness
 `IsLocallySquareIntegrableMartingale` are mathlib's `Locally` predicate applied to the
 martingale property, i.e. they carry an explicit localizing sequence and the exact
 `{τ > ⊥}`-indicator stopping of `Probability/Process/LocalProperty`.  Two facts about
-them are needed by the bracket lane and exist nowhere in the tree in this form:
+them are needed by the bracket part and exist nowhere in the tree in this form:
 
 * **linear combinations**: the sum of two local martingales, and a scalar multiple of
   one, are local martingales, with the pointwise minimum of the two localizing

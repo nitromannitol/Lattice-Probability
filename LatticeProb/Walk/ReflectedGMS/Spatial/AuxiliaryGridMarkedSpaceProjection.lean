@@ -12,7 +12,7 @@ import LatticeProb.Walk.ReflectedGMS.Corrector.GatedWeakMaximalOn
 together with its `OriginChainRegularOn`, `SimilarityBlockDataOn`, `InvariantDomain` and
 `EnvironmentGrid` — the first two read, as the singular-set manuscript's §3.1 requires, on the
 invariant domain `coveredAux` of configurations whose origin lies in a cell.  The
-corrector-lane consumers (`Corrector/ResidualDensitySimilarity`,
+corrector-part consumers (`Corrector/ResidualDensitySimilarity`,
 `Corrector/SpecificEnergyWeakMaximal`) additionally need a projection
 
 ```

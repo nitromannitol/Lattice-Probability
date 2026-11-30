@@ -28,9 +28,8 @@ This file constructs exactly that coding and proves exactly those sentences.
 
 ## Why the raw product space does not work, and what this file supplies
 
-The handoff `outputs/opus-annealed-temporal-transport-handoff.md` records the
-precise obstacle that stopped the instantiation of
-`ReflectedGMS.AnnealedTemporalTransport.ConditionalPathIntegral`:
+The obstacle to instantiating
+`ReflectedGMS.AnnealedTemporalTransport.ConditionalPathIntegral` on the raw product space is the following:
 
 > on the full product path space `ℝ → Option CompactCell` neither `(ω,t) ↦ ω t`
 > nor `ω ↦ ∫⁻ t, 1_{ω t = L} V ω 0 t dt` is measurable, and an individual `ω`

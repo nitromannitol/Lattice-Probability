@@ -29,10 +29,10 @@ This module proves all three at the actual walk:
   `harray` producer `ActualThresholdArray.harray_of_canonicalBracket` through
   `WalkLindeberg.rescaledCompactContainment_of_arrays`.
   `walkLindebergInputs_completion` — the same on the completed sample space, where the CLT
-  lane's arrays live.
+  part's arrays live.
 * `lindeberg_of_rescaledStopRows_walk` — **the Lindeberg field of `LocalizedBracketArray` at the
   walk, for arbitrary rescaled stopped rows**, in particular for the doubly-stopped rows of the
-  local CLT lane (`lindeberg_twice_walk`).
+  local CLT part (`lindeberg_twice_walk`).
 * `stoppedRescaledSmallIncrements_walk`, `stoppedRescaledTerminalSquareTail_walk` — the two named
   atoms of `Limit/StoppedRescaledLindeberg` at the walk's bracket-stopped rescaled projection,
   under that consumer's own structural hypotheses; `rescaledIncrementCharFunLimit_walk_of_bracket_data`
@@ -40,15 +40,15 @@ This module proves all three at the actual walk:
 
 ## Cost (the honest list)
 
-Every hypothesis below is either held by every walk consumer or owned by a live lane:
+Every hypothesis below is either held by every walk consumer or proved in another part:
 `hclock : PathwiseClockClauses …` (held by every consumer), `hbr : CanonicalBracket …` (bracket
-lane), `hLLN` (diagonal bracket LLN, regeneration lane), and the geometric side conditions
+part), `hLLN` (diagonal bracket LLN, regeneration part), and the geometric side conditions
 `hz : IsCellRepresentative z`, `hsub : UniformlySublinearError (decode e) (Φ.at e) (z.at e)`,
 `hdiam : SubmacroscopicDiameters (decode e)` — free a.e. from `hmt`/`hFE`/`hΦ`
 (`InvarianceAssembly.ae_submacroscopicDiameters`,
 `HarmonicCoordinateAssembly.uniformlySublinearError_of_representatives`).  The row hypotheses of
 `lindeberg_of_rescaledStopRows_walk` (martingale, compensator in `[0, K]`, right continuity) are
-the other fields of the array the local lane is building, not new inputs.
+the other fields of the array of the local part, not new inputs.
 -/
 
 set_option autoImplicit false
@@ -142,7 +142,7 @@ theorem walkLindebergInputs (e : Env) [Nontrivial (Vertex e.val)]
       (ActualThresholdArray.harray_of_canonicalBracket e D hG Φ start Xexp Xexact M hclock hbr
         C hLLN)
 
-/-- **The same three inputs on the completed sample space**, where the CLT lane's arrays live
+/-- **The same three inputs on the completed sample space**, where the CLT part's arrays live
 (the `null` field of the arrays forces the completion).  The completed law agrees with the
 original law on every set, so each clause transfers definitionally. -/
 theorem walkLindebergInputs_completion (e : Env) [Nontrivial (Vertex e.val)]

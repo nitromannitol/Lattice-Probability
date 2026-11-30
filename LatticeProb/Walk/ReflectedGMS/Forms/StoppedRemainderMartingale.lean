@@ -38,7 +38,7 @@ section Merged_StoppedFormAssociationPathBound
 # A uniform almost-sure bound on the full-energy potential path of a bounded vector
 
 The clock change of `StoppedFormAssociationOptionalSampling` transports a **bounded**
-fast-clock martingale.  The fast-clock martingale of the bracket lane is the stopped
+fast-clock martingale.  The fast-clock martingale of the bracket part is the stopped
 full-energy potential path `fullEnergyPotentialPathLimit … U` of a spatial cutoff `U` of the
 harmonic coordinate, which is a bounded vertex function.  At vertex times the path is
 `U(X_t) − U(X_0)` (`fullEnergyPotentialPathLimit_ae_eq_at_vertex_times`); at every other

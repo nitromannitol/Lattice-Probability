@@ -39,8 +39,7 @@ area clock by the time change (`noJumpsAtNonvertexTimes_of_timeChange`).
 
 ## Remaining named inputs for `hreg` once these are wired into a producer (open, not certified)
 
-The environment-level producer (`ae_hreg_of_cutoffs_and_continuity`) is not in this file; see
-`outputs/opus-hreg-spatial-extension-handoff.md`.  This file is UNCHECKED as of 2026-09-16.
+The environment-level producer (`ae_hreg_of_cutoffs_and_continuity`) is not in this file.  This file is UNCHECKED as of 2026-09-16.
 
 1. `hcut` — `p:lem:spatialcutoffs` for `Φ` (unchanged from `ae_hreg_of_inputs`).
 2. `hcont` — `NoJumpsAtNonvertexTimes` for the summable fast path, i.e. the nonvertex-time part

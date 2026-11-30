@@ -7,14 +7,14 @@ import LatticeProb.Walk.ReflectedGMS.Limit.ExactClockModulus
 # `hinterp`: the fixed-time interpolation error of the rescaled walk
 
 `RescaledFddCharFunReduction.RescaledInterpolationErrorVanishes P Iw M` (`:177`) is the
-`hinterp` atom of the FCLT identification lane, consumed by
+`hinterp` atom of the FCLT identification part, consumed by
 `rescaledFddCharFunLimits_of_increment_limits` (`:207`): along every sequence of scales
 `εₖ → 0⁺` and at every fixed rescaled time `u`,
 
   `εₖ • Iw(u/εₖ²) − εₖ • M(u/εₖ²) ⟶ 0`  in probability.
 
-It was the last atom of that lane with no reduction.  **It is strictly weaker than the
-`hclose` input the `hmod` lane already discharges**, and this file proves exactly that.
+It was the last atom of that part with no reduction.  **It is strictly weaker than the
+`hclose` input the `hmod` part already discharges**, and this file proves exactly that.
 
 ## Route
 
@@ -54,7 +54,7 @@ Two mismatches have to be absorbed, and both are cheap:
   walk with compact containment and right-density discharged**: from the clock clauses, the
   environment walk data, `hz`/`hsub`/`hdiam` and `harray`, i.e. *exactly* the inputs of
   `CompactContainmentProducer.hmodExp_of_clock_inputs_and_arrays`.  So `hinterp` costs the
-  `hmodExp` lane nothing new.
+  `hmodExp` part nothing new.
 * `rescaledInterpolationErrorVanishes_exact_of_crossCloseness` — the exact-clock analogue,
   at the additional cost of `ExactClockModulus.ClockCrossCloseness`, which is the *same*
   extra input `hmodExact` already pays.
@@ -67,7 +67,7 @@ walk's own sample space, with no law, no tightness and no weak limit in it.  Not
 assumes a scaling limit, a finite-dimensional convergence, or `hinc`.
 
 CONDITIONAL, in the walk instances, on the same `harray` (and, for the exact clock,
-`ClockCrossCloseness`) that the `hmod` lane names; nothing about the reflected walk is
+`ClockCrossCloseness`) that the `hmod` part names; nothing about the reflected walk is
 certified here.
 -/
 
@@ -236,11 +236,11 @@ The hypotheses are *exactly* those of
 `CompactContainmentProducer.hmodExp_of_clock_inputs_and_arrays` plus the interpolation
 clauses the `hmodExp` slot is quantified over: the environment walk data, the pathwise
 clock clauses, the cell representatives, the corrector sublinearity, the submacroscopic
-diameters and the localized martingale arrays.  So **`hinterp` costs the `hmodExp` lane
+diameters and the localized martingale arrays.  So **`hinterp` costs the `hmodExp` part
 nothing beyond what it already pays**; in particular it adds no new open atom.
 
-`harray` is the threshold-stopped bracket lane and is not proved anywhere; every other
-input is discharged inside the lane. -/
+`harray` is the threshold-stopped bracket part and is not proved anywhere; every other
+input is discharged inside the part. -/
 theorem rescaledInterpolationErrorVanishes_exp_of_clock_inputs_and_arrays (e : Env)
     [Nontrivial (Vertex e.val)]
     (D : (decode e).graph.Exhaustion)

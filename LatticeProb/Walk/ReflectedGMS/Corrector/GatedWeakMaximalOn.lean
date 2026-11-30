@@ -22,7 +22,7 @@ gated forms `OriginChainRegularOn`, `SimilarityBlockDataOn` and the
 `InvariantDomain` conditions that let them be used, and proves the gated maximal inequality
 `ballMaximal_lt_top_ae_similarityOn` / `measure_ballMaximal_gt_le_similarityOn`.
 
-This module carries that single replacement up through the four statements the corrector lane
+This module carries that single replacement up through the four statements the corrector part
 consumes.  Each theorem below is its ungated counterpart with
 
 * `hchain : OriginChainRegular R` replaced by `hchain : OriginChainRegularOn R G`,

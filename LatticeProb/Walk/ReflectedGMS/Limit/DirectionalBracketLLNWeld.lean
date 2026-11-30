@@ -21,7 +21,7 @@ for every harmonic coordinate `Φ`, for the directional bracket LLN at EVERY sta
 `ηᵀ (meanCovariance ν Φ) η`.  The producer
 `BracketLLNAllStarts.rescaledBracketLLN_dirBracket_allStarts` delivers it with slope
 `ηᵀ (polarMatrix (∫ Fdir (1,0)) (∫ Fdir (0,1)) (∫ Fdir (1,1))) η`, the integrals against the
-annealed law `νenv ⊗ₘ κ` of the regeneration lane, for a generic kernel `κ`.
+annealed law `νenv ⊗ₘ κ` of the regeneration part, for a generic kernel `κ`.
 
 ## What is discharged here
 
@@ -62,7 +62,7 @@ the consumer can meet (after the consumer's own `start`, `M`, `CanonicalBracket`
 start-rooted form (`rootReadOffGate_of_startRooted`) and the origin-rooted form
 (`rootReadOffGate_of_originRootedFibre`) imply it.
 
-## Remaining named inputs (all owned by the regeneration lane)
+## Remaining named inputs (all proved in the regeneration part)
 
 `hsys`, `hθ`, `hS`, `hregen` (the kernel `κ` and its flows), `herg` (the main theorem's own
 `AmbientEnvironmentErgodic`), and per harmonic coordinate the density data

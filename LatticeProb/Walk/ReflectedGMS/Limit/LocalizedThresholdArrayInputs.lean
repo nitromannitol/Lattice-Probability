@@ -48,7 +48,7 @@ original, unstopped rows** (`localizedMartingaleArray_of_agree`).  The consumer 
 **Discharge or reduction?**  This is a *strict weakening of an existing reduction*, not a
 discharge of `hmodExp`: the open input is still an input.  What is discharged is the mismatch
 itself — `thresholdArrayInputs_toLocal` proves the old hypothesis implies the new one, so the
-new lane is inhabited (via `LocalizedArrayProducer.thresholdArrayInputs_zero`) and never harder
+new hypothesis is inhabited (via `LocalizedArrayProducer.thresholdArrayInputs_zero`) and never harder
 to satisfy, and the local martingale form is now literally the form `hbracket` produces.
 
 **Not closed here**: the passage from the plane-valued `HasOrdinaryEdgeBracket` to its scalar

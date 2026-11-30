@@ -13,7 +13,7 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 
 `FddBrownianWeld.LevyLimitInput target ρ` is the hypothesis that discharges `hfddExp` /
 `hfddExact`.  By `FddBrownianWeld.eq_pathLaw_of_levyLimitInput` it *forces*
-`ρ = target.pathLaw`, so it is satisfiable **only** at `target.pathLaw`.  A lane whose
+`ρ = target.pathLaw`, so it is satisfiable **only** at `target.pathLaw`.  A part whose
 only admissible witness fails its own necessary conditions is vacuous, and that is exactly
 the failure mode already found twice in this project (`canonicalBracket_of_parts`, and the
 `hdata` of `canonicalBracket_bracket_limit_of_rootBlockData`).
@@ -39,7 +39,7 @@ symmetric positive definite covariance by
 What this file does **not** do: it does not produce the filtration of `LevyLimitInput`
 (the full martingale property of the target path law is still open — mathlib's pinned
 Brownian-motion API has no martingale statements).  It certifies that no moment obstruction
-stands in the way, i.e. that the lane is not vacuous for the reason the earlier vacuous
+stands in the way, i.e. that the part is not vacuous for the reason the earlier vacuous
 consumers were.
 -/
 

@@ -104,11 +104,11 @@ Both hold at EVERY live environment of EVERY admissible gate, so:
 * **`cycleErgodic_rootedRegKernel`**: `CycleErgodic (rootedRegKernel G hG hwalk
   (measurable_slotTransition G hG hwalk) e) rho` at every `e` (off the live set the fibre is the
   cemetery point mass), for every measurable admissible gate `G` — no named input;
-* `hcyc_rootedRegKernel_actual`: the a.e. form consumed by the regeneration lane, for every
+* `hcyc_rootedRegKernel_actual`: the a.e. form consumed by the regeneration part, for every
   environment law;
 * **`hcyc_similarityClosedGate`**: at the law-independent similarity-closed gate, from MTP + (FE):
   the gate is conull and `hcyc` holds;
-* `fiberwiseConstant_rootedRegKernel_of_hroot`: (F1) of the regeneration lane at the actual kernel
+* `fiberwiseConstant_rootedRegKernel_of_hroot`: (F1) of the regeneration part at the actual kernel
   from the flow owner's `hroot` ALONE (clauses (b), (c) and `hmeas` are all discharged).
 -/
 

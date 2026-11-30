@@ -200,7 +200,7 @@ theorem scaleInvariant_of_densscale {Ω : Type*} [MeasurableSpace Ω]
   rw [zero_div] at h3
   exact (h1.trans h3).trans h2.symm
 
-/-! ### Composition with the bracket lane -/
+/-! ### Composition with the bracket part -/
 
 /-! ### Welds, machine-checked
 

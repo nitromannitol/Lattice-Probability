@@ -765,7 +765,7 @@ def LowerAssembly : Prop :=
   AOneFinite → ASubadditiveE → SegCombLaw → Oscillation37 → DiscreteBlockConstruction →
     CouplingAtPoints → PolygonRiemannBound → ExponentFromProb → Prop12Lower
 
-/-- Inputs of `M46` (for its proving agent). -/
+/-- Inputs of `M46`. -/
 def RecordMeanLimitInputs : Prop :=
   SudakovFernique → ZCovPSD → AOneFinite → ASubadditiveE → CircCovDominated →
     ConstrainedCovLimit → ExpectedSupLimit → Lemma33 → RecordMeanLimit
