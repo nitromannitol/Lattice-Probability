@@ -3,7 +3,7 @@
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoarsePhi
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1IndexedTransfer
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSmallAnnulusCompare
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.SmallAnnulusCompare
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockCrossLaw
 
  

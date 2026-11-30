@@ -2,7 +2,7 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearRoundOsc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundShapes
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLargeAnnulusOsc
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.LargeAnnulusOsc
 
  
 

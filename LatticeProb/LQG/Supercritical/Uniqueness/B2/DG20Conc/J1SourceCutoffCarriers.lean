@@ -4,7 +4,7 @@ import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CutoffHalfPower
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundShapes
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1OscExtended
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSmallAnnulusCompare
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.SmallAnnulusCompare
 
  
 

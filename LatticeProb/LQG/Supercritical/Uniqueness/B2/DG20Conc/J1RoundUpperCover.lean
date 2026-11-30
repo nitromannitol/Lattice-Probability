@@ -3,8 +3,8 @@
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1AffineAround
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RectLaw
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoverUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBRepairedLargeAnnulusGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitLong
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.RepairedLargeAnnulusGeometry
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.UnitLong
 
  
 

@@ -19,10 +19,10 @@ import LatticeProb.LQG.Metric.Field.StandardBorelRange
 import LatticeProb.LQG.Metric.Field.RandomDistVersion
 import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3B
 import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundWitness
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.AroundWitness
 import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36Conf
 import LatticeProb.LQG.Metric.Field.StandardBorelMetric
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLFPPMetricMeas
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.LFPPMetricMeas
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.HeatVersionMeasurable
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.LFPP
 

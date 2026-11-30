@@ -2,7 +2,7 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPUnitTails at commit fdb5cad; only the module paths of local imports are changed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ThresholdShift
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1FixedPHigh
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUnitGeometry
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.UnitGeometry
 
  
 

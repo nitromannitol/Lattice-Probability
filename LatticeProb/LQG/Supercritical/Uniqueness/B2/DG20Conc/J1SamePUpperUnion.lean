@@ -5,9 +5,9 @@
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ShiftRate
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ThresholdShift
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SamePRawSmall
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUnitGeometry
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.ThresholdExp
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA.Shift
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.UnitGeometry
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockUnion
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockCrossLaw
 

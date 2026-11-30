@@ -2,7 +2,7 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundCrossPoint at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed; redundant tactic steps are removed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceCrossLaw
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ShiftRate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2LargeSameP
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.LargeSameP
 
  
 

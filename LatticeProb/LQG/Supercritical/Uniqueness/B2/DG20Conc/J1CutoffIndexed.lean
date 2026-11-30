@@ -2,7 +2,7 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CutoffIndexed at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundSourceFull
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1IndexedTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLogThreshold
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.LogThreshold
 
  
 

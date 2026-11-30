@@ -1,9 +1,9 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.B4ExponentRelation at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Defs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBX0Window
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSqrtAbsorb
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.X0Window
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.SqrtAbsorb
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA.Law
 import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Final
 
  

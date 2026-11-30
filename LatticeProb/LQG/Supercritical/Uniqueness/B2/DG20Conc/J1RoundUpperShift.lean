@@ -1,7 +1,7 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperShift at commit fdb5cad; only the module paths of local imports are changed. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundUpperCover
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ShiftRates
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.ShiftRates
 
  
 

@@ -2,10 +2,10 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1ShiftRate at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ThresholdShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2LargeSameP
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUnitGeometry
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.ThresholdExp
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA.Shift
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartA2.LargeSameP
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.UnitGeometry
 
  
 

@@ -3,9 +3,9 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.ScaleCutoff
 import Mathlib.Data.Nat.Choose.Bounds
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIndexRange
+import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.CoarseIndexRange
 
  
 
