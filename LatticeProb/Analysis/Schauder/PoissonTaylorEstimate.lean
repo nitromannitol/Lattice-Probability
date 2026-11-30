@@ -18,7 +18,7 @@ private abbrev Sphere := sphere (0 : E (d := d)) 1
 private noncomputable abbrev ν : Measure (Sphere (d := d)) :=
   (volume : Measure (E (d := d))).toSphere
 
-set_option maxHeartbeats 1500000 in
+set_option maxHeartbeats 400000 in
 /-- The kernel and sphere moment bounds control the third derivative of a
 Poisson integral whose boundary data admit harmonic quadratic approximations. -/
 theorem exists_norm_iteratedFDeriv_three_poissonIntegral_le_of_remainders
