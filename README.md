@@ -9,8 +9,8 @@ ergodic theory, percolation, Brownian motion, plane topology, Liouville quantum 
 It is the shared base of the Lean formalizations of Ahmed Bou-Rabee's papers: a result that several of them
 need is proved here once, and each formalization imports it.
 
-The library has 10151 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
-The library proves all nineteen cited propositions.
+The library has 10154 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
+Every cited proposition listed under [Cited results](#cited-results) is proved in the library.
 
 ## What the library contains
 
@@ -19,7 +19,7 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 | Folder | What it holds | Modules |
 | --- | --- | ---: |
 | `Prob` | Brownian paths and exit times, couplings, the Skorokhod construction, the Bernstein, Freedman and Efron–Stein inequalities, the Kingman and Birkhoff-type ergodic theorems, the Hewitt–Savage zero-one law, the Berry–Esseen theorem, determinantal processes | 1767 |
-| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5377 |
+| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5380 |
 | `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
 | `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
 | `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 674 |
@@ -38,7 +38,7 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 
 Each folder has an umbrella module that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`.
 The root module `LatticeProb` imports every umbrella except `LatticeProb.Meta`. The 17 umbrellas and `LatticeProb.V435`
-make up the other 18 of the 10151 modules.
+make up the other 18 of the 10154 modules.
 
 [`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems and prints their axioms.
 The `alignment` section of [`formalization.yaml`](formalization.yaml) matches the theorems that formalize a cited
@@ -191,7 +191,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 10151 modules, in the 17 folders above
+LatticeProb/             the library, about 1.6 million lines of Lean in 10154 modules, in the 17 folders above
 LatticeProbAudit/        the Mathlib-only comparator pairs
 MIGRATION.md             the old and new path of every renamed module
 formalization.yaml       the record of the tooling, the sources and the cited results

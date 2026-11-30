@@ -15,9 +15,9 @@ abstract: >-
   inequalities, Brownian motion and its strong Markov property, scaling-limit
   infrastructure, regular variation, Sobolev and Gilbarg-Trudinger estimates,
   Jordan separation and plane topology, and Liouville quantum gravity.  The
-  library is built with Lean v4.35.0-rc2.  Nineteen results of the literature
-  are stated as propositions; seventeen are proved with no hypothesis and two
-  are stated and used by no theorem.  The library contains no sorry and no
+  library is built with Lean v4.35.0-rc2.  Results of the literature that a
+  formalization may cite are stated as propositions; those listed in the
+  README are proved with no hypothesis.  The library contains no sorry and no
   custom axiom; each of the five Mathlib-only comparator challenges contains
   one intentional statement-level sorry whose completed solution is checked
   separately.
