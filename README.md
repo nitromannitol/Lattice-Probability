@@ -97,9 +97,9 @@ Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of th
 
 ## Cited results
 
-The library states nineteen results of the literature as propositions, so that a formalization that cites one
-can carry it as a hypothesis. Thirteen are stated next to their proofs. Six are the Gilbarg–Trudinger
-propositions in [`LatticeProb/External/`](LatticeProb/External/). The table lists all nineteen proofs.
+The propositions listed below have proofs in the library. A formalization that cites one
+can also carry it as a named hypothesis. The six Gilbarg–Trudinger propositions are in
+[`LatticeProb/External/`](LatticeProb/External/).
 
 | Proposition | Source | Proof |
 | --- | --- | --- |
@@ -118,6 +118,7 @@ propositions in [`LatticeProb/External/`](LatticeProb/External/). The table list
 | `RellichKondrachovNegSobolev` | the Rellich–Kondrachov embedding in negative Sobolev order | `LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds` |
 | `GilbargTrudingerSchauderEstimate` | Gilbarg–Trudinger, Theorem 6.6, pp. 98–99, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds` |
 | `GilbargTrudingerBoundaryRegularity` | Gilbarg–Trudinger, Theorem 6.19, p. 111, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds` |
+| `WholePlaneLQGGraphDimension` | Ding–Gwynne, Theorem 1.4 and (1.8), [arXiv:1807.01072v3](https://arxiv.org/abs/1807.01072v3) | `LatticeProb.LQG.wholePlaneLQGGraphDimension_holds` |
 | `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
 | `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |

@@ -904,6 +904,10 @@ library.
 #print axioms LatticeProb.TestFunctionLogIntegrable.integrable_abs_test_mul_diag
 #print axioms LatticeProb.measurable_radialPoint
 
+/-! ### Whole-plane Liouville graph dimension -/
+
+#print axioms LatticeProb.LQG.wholePlaneLQGGraphDimension_holds
+
 /-! ### The cited statements of `LatticeProb/External/` with their proofs -/
 
 #print axioms LatticeProb.gaussianLogSobolev_holds
