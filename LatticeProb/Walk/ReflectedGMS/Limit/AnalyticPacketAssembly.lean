@@ -37,18 +37,18 @@ Beyond the main theorem's own `MassTransport ν`, `FiniteEnergyMoment ν`, EXACT
 inputs, each uniform in the harmonic coordinate and gated to almost every environment:
 
 1. `UniformDiagonalCompensatedSquares ν` — bracket atom 2 (the `hsq` binder of
-   `hbracket_of_ae_diagonalCompensatedSquares`, verbatim).  Proved in: the atom-2 part.  It is also
+   `hbracket_of_ae_diagonalCompensatedSquares`, verbatim).  Treated in: the atom-2 part.  It is also
    the only non-discharged half of main theorem 2's own `hscalar`
    (`uniformDiagonalCompensatedSquares_of_scalar`, and conversely
    `uniformScalarBracketClauses_of_diagonalCompensatedSquares`), so against main theorem 2 the
    bracket costs NOTHING new.
 2. `UniformDirectionalBracketLLN ν` — the directional bracket LLN at EVERY start, with slope
    `ηᵀ (meanCovariance ν Φ) η`, in the shape of `hdir`, gated by `EnvironmentWalkData` and
-   `CanonicalBracket` at the start.  Proved in: the regeneration part (`Limit/BracketLLNAllStarts*`);
+   `CanonicalBracket` at the start.  Treated in: the regeneration part (`Limit/BracketLLNAllStarts*`);
    its producer states the slope as a `polarMatrix` of annealed means, so its weld must also
    identify that matrix with `meanCovariance ν Φ`.
 3. `UniformClockCrossCloseness ν` — `ClockCrossClosenessSlot` (`p:eq:clockequiv`), target-free.
-   Proved in: the clock-cross-closeness part.
+   Treated in: the clock-cross-closeness part.
 
 **Everything here is an implication** certifying none of those three, nor `p:thm:areaclt`, nor
 either main theorem.

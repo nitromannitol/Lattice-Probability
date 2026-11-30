@@ -57,7 +57,7 @@ manuscript's own environment hypotheses, `s:eq:MTP` and (FE), not open obligatio
 
 * `hmeas` — measurability of the gated approximants, the assembly's own input.
 * `hproj` — `SpecificEnergyConvergence.MarkedNestedProjectionBound ν`.  Deliberately taken as a
-  binder: its reduction is proved separately, so nothing here depends on it.
+  binder: its reduction is treated separately, so nothing here depends on it.
 * `hzero` — the manuscript's cross orthogonality in its integrability-free `ℝ≥0∞` form, the
   vanishing of the expected rooted specific-energy density at the origin of the difference of the
   two grid-copy potentials.  By

@@ -59,7 +59,7 @@ The local integrability of the bracket density at the root, which the old gate c
 `CanonicalBracket` at the root, is no longer a gate clause: it is PROVED from MTP + FE at every
 exhaustion with walk data (`CanonicalOccupationWeld.ae_intervalIntegrable_bracketDensity`).
 
-## Remaining named inputs (all proved in the regeneration part)
+## Remaining named inputs (all treated in the regeneration part)
 
 `hsys`, `hθ`, `hS`, `hregen` (kernel and flows), `herg`, and per harmonic `Φ`:
 `hF`, `hdensscale` and `∀ᵐ e, PathOriginRootedFibre` (or `RootTimeDensity` +

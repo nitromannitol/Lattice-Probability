@@ -66,7 +66,7 @@ polarized coefficient:
 
 What is still missing for the expected root densities is the packaging of the positive and
 negative parts of that block sum as an `OwnedEdgeField` with measurable owner labels, and the
-polarization of the expected root density itself; both are proved separately.
+polarization of the expected root density itself; both are treated separately.
 -/
 
 set_option autoImplicit false

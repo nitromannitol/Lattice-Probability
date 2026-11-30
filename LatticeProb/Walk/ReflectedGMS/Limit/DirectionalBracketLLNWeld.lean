@@ -62,7 +62,7 @@ the consumer can meet (after the consumer's own `start`, `M`, `CanonicalBracket`
 start-rooted form (`rootReadOffGate_of_startRooted`) and the origin-rooted form
 (`rootReadOffGate_of_originRootedFibre`) imply it.
 
-## Remaining named inputs (all proved in the regeneration part)
+## Remaining named inputs (all treated in the regeneration part)
 
 `hsys`, `hθ`, `hS`, `hregen` (the kernel `κ` and its flows), `herg` (the main theorem's own
 `AmbientEnvironmentErgodic`), and per harmonic coordinate the density data

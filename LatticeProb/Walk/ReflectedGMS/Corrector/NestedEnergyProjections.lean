@@ -80,7 +80,7 @@ What is deliberately **not** claimed here is the assembly of that vanishing pair
 `s:eq:pyth0` for the expected root densities.  That last step needs the polarization of the
 root density `ρ_{θ+η}` together with the marked-law producers (joint measurability of the
 kernel, the marked mass transport, and the re-rooting covariance of the owner field for the
-actual `g_m`), which are proved separately.  No finite total energy of the infinite
+actual `g_m`), which are treated separately.  No finite total energy of the infinite
 environment is used or assumed anywhere in this module: the specific energy stays an expected
 root density throughout, and every energy hypothesis is local to one block.
 -/

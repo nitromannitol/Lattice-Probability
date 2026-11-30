@@ -32,7 +32,7 @@ pieces for the local assembly.  Both are here.
 
 The local assembly of the whole `LocalizedBracketArray` needs, besides these two pieces, the
 **Lindeberg field for the doubly-stopped rows** `N'' k` (localizer stop, then bracket stop).  The
-Lindeberg part (`Limit/StoppedRescaledLindeberg`, proved separately) produces it only for
+Lindeberg part (`Limit/StoppedRescaledLindeberg`, treated separately) produces it only for
 the singly-stopped rows `N' k` of a *global* martingale.  It does not transfer for free: off the
 localizer exit event the increments agree, but on it the Lindeberg integrand is not controlled
 without uniform integrability.  The neighbour's two atoms do transfer — small increments by a

@@ -51,10 +51,10 @@ The final `example` feeds `harray_of_canonicalBracket` into
 ## What `harray` costs at the walk (honest list)
 
 * `hclock : PathwiseClockClauses …` — already a hypothesis of every consumer.
-* `hbr : CanonicalBracket e D Φ P M` — the invariance assembly's `hbracket` input, proved in the
+* `hbr : CanonicalBracket e D Φ P M` — the invariance assembly's `hbracket` input, treated in the
   bracket part (`Limit/CanonicalBracketClauses`, `Limit/BracketClausesScalarReduction` reduce it to
   atomic clauses).
-* `hLLN` / `hdir` — the bracket law of large numbers, proved in the regeneration part.
+* `hLLN` / `hdir` — the bracket law of large numbers, treated in the regeneration part.
 
 Nothing else: no true-martingale hypothesis (the local→global passage is inside the producer),
 no `null`-set hypothesis on the original space (which would be unsatisfiable, see

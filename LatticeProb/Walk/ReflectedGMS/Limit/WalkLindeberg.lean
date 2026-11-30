@@ -40,7 +40,7 @@ This module proves all three at the actual walk:
 
 ## Cost (the honest list)
 
-Every hypothesis below is either held by every walk consumer or proved in another part:
+Every hypothesis below is either held by every walk consumer or treated in another part:
 `hclock : PathwiseClockClauses …` (held by every consumer), `hbr : CanonicalBracket …` (bracket
 part), `hLLN` (diagonal bracket LLN, regeneration part), and the geometric side conditions
 `hz : IsCellRepresentative z`, `hsub : UniformlySublinearError (decode e) (Φ.at e) (z.at e)`,

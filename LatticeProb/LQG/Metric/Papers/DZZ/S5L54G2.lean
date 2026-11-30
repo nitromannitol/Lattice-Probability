@@ -11,7 +11,7 @@ rectangle crossings can be formed by a constant number of point to point geodesi
 probability tending to 1 … `D̃(x,y) ≤ δ^{−χ+ι}` for all such `(x,y)`").
 
 `ring_pairs_whp` is the probabilistic half of `dzzL61GlueK_of_scale` (S6L61H3, P2-DZZ125),
-copied and cut at the event `∀ j, PairsOK …` (an adaptation of a nearby proved statement: the
+copied and cut at the event `∀ j, PairsOK …` (an adaptation of a nearby statement: the
 original proves the L6.1 gluing inequality directly), with a bound uniform over the centres
 `c` with `|c − (1/2 + i/2)|_∞ ≤ 1/20`.
 -/

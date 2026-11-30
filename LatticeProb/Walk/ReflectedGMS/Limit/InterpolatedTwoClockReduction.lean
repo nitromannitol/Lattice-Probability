@@ -160,7 +160,7 @@ the two area clocks), the covariance normalisation
 representative rule.  What the split removes is the packaging: the per-label
 quantifier `∀ n, ∀ hn : (e.val.1 n).isSome` becomes a quantifier over actual
 starting cells, and the single existential conclusion becomes one construction
-obligation plus one weak-convergence obligation, each of which can be proved
+obligation plus one weak-convergence obligation, each of which can be treated
 and checked on its own. -/
 theorem hlimit_of_ae_interpolation_data_of_scaling_limit (ν : Measure Env)
     (Φ : CellField)
