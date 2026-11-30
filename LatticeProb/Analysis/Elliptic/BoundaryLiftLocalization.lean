@@ -223,4 +223,36 @@ theorem norm_iteratedFDeriv_height_cutoff_mul_le_on_slab {d : ℕ} (n : Fin d)
     _ ≤ 8 * A * (4 * B) := hb
     _ = 32 * A * B := by ring
 
+/-- Multiplication by a smooth height cutoff preserves C³ regularity on the half-space. -/
+theorem contDiffOn_height_cutoff_mul {d : ℕ} (n : Fin d)
+    {χ : ℝ → ℝ} (hχ : ContDiff ℝ 3 χ) {F : (Fin d → ℝ) → ℝ}
+    (hF : ContDiffOn ℝ 3 F {x | 0 < x n}) :
+    ContDiffOn ℝ 3 (fun x => χ (x n) * F x) {x | 0 < x n} := by
+  exact (hχ.comp (contDiff_apply ℝ ℝ n)).contDiffOn.mul hF
+
+/-- Below the transition slab, the cutoff product has the same jets as the original function. -/
+theorem iteratedFDeriv_height_cutoff_mul_eq_self {d : ℕ} (n : Fin d)
+    {χ : ℝ → ℝ} (hχ : ∀ t, |t| < 3 / 2 → χ t = 1)
+    (F : (Fin d → ℝ) → ℝ) (k : ℕ) {x : Fin d → ℝ} (hx : |x n| < 3 / 2) :
+    iteratedFDeriv ℝ k (fun y => χ (y n) * F y) x = iteratedFDeriv ℝ k F x := by
+  have hopen : IsOpen {y : Fin d → ℝ | |y n| < 3 / 2} :=
+    isOpen_lt (continuous_apply n).abs continuous_const
+  have heq : (fun y : Fin d → ℝ => χ (y n) * F y) =ᶠ[𝓝 x] F := by
+    filter_upwards [hopen.mem_nhds hx] with y hy
+    simp only [hχ _ hy, one_mul]
+  exact (heq.iteratedFDeriv ℝ k).self_of_nhds
+
+/-- Above the transition slab, the cutoff product and all its jets vanish. -/
+theorem iteratedFDeriv_height_cutoff_mul_eq_zero {d : ℕ} (n : Fin d)
+    {χ : ℝ → ℝ} (hχ : ∀ t, 2 ≤ t → χ t = 0)
+    (F : (Fin d → ℝ) → ℝ) (k : ℕ) {x : Fin d → ℝ} (hx : 2 < x n) :
+    iteratedFDeriv ℝ k (fun y => χ (y n) * F y) x = 0 := by
+  have hopen : IsOpen {y : Fin d → ℝ | 2 < y n} :=
+    isOpen_lt continuous_const (continuous_apply n)
+  have heq : (fun y : Fin d → ℝ => χ (y n) * F y) =ᶠ[𝓝 x] (fun _ => 0) := by
+    filter_upwards [hopen.mem_nhds hx] with y hy
+    simp only [hχ _ (le_of_lt hy), zero_mul]
+  have h := (heq.iteratedFDeriv ℝ k).self_of_nhds
+  simpa only [iteratedFDeriv_fun_zero, Pi.zero_apply] using h
+
 end LatticeProb.Elliptic
