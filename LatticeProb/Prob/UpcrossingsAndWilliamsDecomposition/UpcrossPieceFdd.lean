@@ -1,8 +1,8 @@
 import Mathlib
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossPieceGap
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConvergingTogether
+import LatticeProb.Prob.ConvergenceInLawCriteria.ConvergingTogether
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossStay
-import LatticeProb.Prob.MarkovAndConditionalLaws.LawFromFiniteCoordinates
+import LatticeProb.Prob.PathSpaceLaws.LawFromFiniteCoordinates
 import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftConditionedTightFamily
 
 /-!

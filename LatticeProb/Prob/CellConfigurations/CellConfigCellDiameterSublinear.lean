@@ -3,7 +3,7 @@ import LatticeProb.Prob.CellConfigurations.CellConfigNonnegAverage
 import LatticeProb.Prob.CellConfigurations.CellConfigKernelExactCovariance
 import LatticeProb.Prob.CellConfigurations.CellConfigKernelReverse
 import LatticeProb.Prob.CellConfigurations.CellConfigCellMassMeasurable
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondExpJointInvariant
+import LatticeProb.Prob.ConditionalExpectationFacts.CondExpJointInvariant
 import LatticeProb.Walk.ReflectedGMS.Spatial.RootedMassBounds
 
 /-!

@@ -8,8 +8,8 @@ import LatticeProb.Combinatorics.LoopErasure.Basic
 import LatticeProb.Graph.CyclePopping.Basic
 import LatticeProb.Graph.TreeOrientation
 import LatticeProb.Prob.ProductMeasuresAndResampling.CountablePartition
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteCellFactorization
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteOutputNormalization
+import LatticeProb.Prob.ProductMeasuresAndResampling.FiniteCellFactorization
+import LatticeProb.Prob.ProductMeasuresAndResampling.FiniteOutputNormalization
 import LatticeProb.Prob.ProductMeasuresAndResampling.IidBlocks
 import LatticeProb.Combinatorics.LoopErasure.Composition
 import LatticeProb.Prob.CellConfigurations.AdaptiveReads

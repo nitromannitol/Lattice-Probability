@@ -4,7 +4,7 @@ import LatticeProb.Walk.ReflectedGMS.GMS.CodeMeasurable
 import LatticeProb.Walk.ReflectedGMS.GMS.LineConnectedMeasurable
 import LatticeProb.Walk.ReflectedGMS.Spatial.CellSlotMeasurable
 import LatticeProb.Prob.CellConfigurations.CellConfigLabelCellPathLaw
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityMeasureDistance
+import LatticeProb.Prob.SpacesOfMeasures.ProbabilityMeasureDistance
 import LatticeProb.Walk.RelabelledSeparation.RelabelledHittingTrace
 import LatticeProb.Walk.RelabelledSeparation.RelabelledGraphSeparation
 

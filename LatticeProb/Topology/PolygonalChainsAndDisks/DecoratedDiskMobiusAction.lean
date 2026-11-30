@@ -1,5 +1,5 @@
 import LatticeProb.Topology.PolygonalChainsAndDisks.DiskMobiusAction
-import LatticeProb.Prob.MarkovAndConditionalLaws.VaryingFiniteMeasureAction
+import LatticeProb.Prob.ConvergenceInLawCriteria.VaryingFiniteMeasureAction
 
 /-! # Möbius actions on continuously varying disk decorations -/
 

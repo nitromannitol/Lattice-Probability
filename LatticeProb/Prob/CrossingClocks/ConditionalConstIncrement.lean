@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.KernelIndepIncrements
+import LatticeProb.Prob.ConditionalIndependence.KernelIndepIncrements
 
 /-!
 # Conditionally independent increments of a continuous nondecreasing process are determined

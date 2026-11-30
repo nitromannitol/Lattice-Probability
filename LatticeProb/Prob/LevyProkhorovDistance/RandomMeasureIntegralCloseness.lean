@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConvergingTogetherProjection
+import LatticeProb.Prob.ConvergenceInLawCriteria.ConvergingTogetherProjection
 
 /-!
 # Integrals against random probability measures that are close in the Lévy-Prokhorov distance

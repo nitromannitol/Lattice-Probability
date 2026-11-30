@@ -1,5 +1,5 @@
 import LatticeProb.Topology.FirstExitTraces.MeasurableVariableRadiusExitBall
-import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentRandomParameter
+import LatticeProb.Prob.ConditionalIndependence.IndependentRandomParameter
 
 /-! # Exit-ball bounds at an independent random radius -/
 

@@ -260,10 +260,10 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Prob/SupportedLaw.lean`
 - `LatticeProb/Prob/LevyProkhorovDistance/LevyProkhorovMaps.lean`
 - `LatticeProb/Prob/WalkBrownianCoupling/DependentKernelMap.lean`
-- `LatticeProb/Prob/TotalVariationAndPhaseConvergence/SubcouplingCompletion.lean`
-- `LatticeProb/Prob/TotalVariationAndPhaseConvergence/MatchedCellCoupling.lean`
-- `LatticeProb/Prob/TotalVariationAndPhaseConvergence/FinitePartitionCoupling.lean`
-- `LatticeProb/Prob/TotalVariationAndPhaseConvergence/FinitePartitionCouplingKernel.lean`
+- `LatticeProb/Prob/CouplingConstructions/SubcouplingCompletion.lean`
+- `LatticeProb/Prob/CouplingConstructions/MatchedCellCoupling.lean`
+- `LatticeProb/Prob/CouplingConstructions/FinitePartitionCoupling.lean`
+- `LatticeProb/Prob/CouplingConstructions/FinitePartitionCouplingKernel.lean`
 - `LatticeProb/Prob/GaussianComparisonInequalities/CameronMartin.lean`
 - `LatticeProb/Prob/GaussianComparisonInequalities/GaussProductRotation.lean`
 - `LatticeProb/Prob/GaussianComparisonInequalities/GaussSteinIBP.lean`
@@ -294,7 +294,7 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Prob/HittingAndExitTimes/TrivialSigma.lean`
 - `LatticeProb/Prob/QuantilesAndStieltjesMeasures/QuantileMap.lean`
 - `LatticeProb/Prob/QuantilesAndStieltjesMeasures/QuantileLimit.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/BinomialDomination.lean`
+- `LatticeProb/Prob/BernsteinMomentBounds/BinomialDomination.lean`
 - `LatticeProb/Prob/WeakConvergenceAndTightness/SkorokhodSpace.lean`
 - `LatticeProb/Prob/HittingAndExitTimes/TrivialSigmaJoin.lean`
 - `LatticeProb/Prob/GaussianComparisonInequalities/GaussPittCore.lean`
@@ -330,7 +330,7 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Prob/GaussianComparisonInequalities/GaussKahaneRpow.lean`
 - `LatticeProb/Topology/Length/Geodesic.lean`
 - `LatticeProb/Topology/Length/LengthLimit.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/CondIndepEv.lean`
+- `LatticeProb/Prob/ConditionalIndependence/CondIndepEv.lean`
 - `LatticeProb/Analysis/PowerAndExponentialBounds/ReciprocalPowerDecay.lean`
 - `LatticeProb/Analysis/MatrixHeat.lean`
 - `LatticeProb/Network/Conductance.lean`
@@ -347,7 +347,7 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Network/AnchoredEnergy.lean`
 - `LatticeProb/Analysis/Polynomial/BallVanishing.lean`
 - `LatticeProb/Analysis/Polynomial/Analytic.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/CondIndepDetermined.lean`
+- `LatticeProb/Prob/ConditionalIndependence/CondIndepDetermined.lean`
 - `LatticeProb/Network/ConductanceHarmonic.lean`
 - `LatticeProb/Network/EnergyENN.lean`
 - `LatticeProb/Network/HeatPositivity.lean`
@@ -358,13 +358,13 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 - `LatticeProb/Network/ConductanceBridge.lean`
 - `LatticeProb/Analysis/Polynomial/BoundaryApproximation.lean`
 - `LatticeProb/Analysis/Polynomial/Dirichlet.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/AEDetermined.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/CondIndepEvJoin.lean`
+- `LatticeProb/Prob/ConditionalIndependence/AEDetermined.lean`
+- `LatticeProb/Prob/ConditionalIndependence/CondIndepEvJoin.lean`
 - `LatticeProb/Network/HeatKernel.lean`
 - `LatticeProb/Network/AnchoredMinimizer.lean`
 - `LatticeProb/Topology/Length/InternalOps.lean`
 - `LatticeProb/Prob/MomentInequalities/EfronSteinSigmaResample.lean`
-- `LatticeProb/Prob/MarkovAndConditionalLaws/CondCopies.lean`
+- `LatticeProb/Prob/ConditionalIndependence/CondCopies.lean`
 - `LatticeProb/Topology/Length/InternalLimit.lean`
 
 </details>

@@ -1,4 +1,4 @@
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteRangeSecondMoment
+import LatticeProb.Prob.MomentInequalities.FiniteRangeSecondMoment
 import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPart
 
 /-!

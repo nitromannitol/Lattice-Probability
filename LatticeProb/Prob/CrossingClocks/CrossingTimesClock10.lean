@@ -3,7 +3,7 @@ Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
 import LatticeProb.Prob.CrossingClocks.CrossingTimesClock8
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEvMarkov
+import LatticeProb.Prob.ConditionalIndependence.CondIndepEvMarkov
 
 /-!
 # Conditional independence at the inverse crossing clock

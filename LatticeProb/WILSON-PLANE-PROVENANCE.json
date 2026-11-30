@@ -29,7 +29,7 @@
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/TotalVariationAndPhaseConvergence/FiniteCellFactorization.lean",
+      "path": "LatticeProb/Prob/ProductMeasuresAndResampling/FiniteCellFactorization.lean",
       "original_source_sha256": "f160aadc94f4a15fc6d6f8ea3e54466c61c732ca468a3097648a500e007ccced",
       "sha256": "f160aadc94f4a15fc6d6f8ea3e54466c61c732ca468a3097648a500e007ccced",
       "symbol_import_and_executable_token_map": "identity",
@@ -99,7 +99,7 @@
       "comment_only_changed": false
     },
     {
-      "path": "LatticeProb/Prob/TotalVariationAndPhaseConvergence/FiniteOutputNormalization.lean",
+      "path": "LatticeProb/Prob/ProductMeasuresAndResampling/FiniteOutputNormalization.lean",
       "original_source_sha256": "5eda3d70f3bd8682d819b69afe0a8df081bf5cf58a1a31997c75e723753b3838",
       "sha256": "5eda3d70f3bd8682d819b69afe0a8df081bf5cf58a1a31997c75e723753b3838",
       "symbol_import_and_executable_token_map": "identity",

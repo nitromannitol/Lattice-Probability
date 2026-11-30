@@ -1,6 +1,6 @@
 import LatticeProb.Prob.StoppedPathExitTrials.CompletedStoppedHistory
 import LatticeProb.Prob.StoppedPathExitTrials.AELeSigma
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalTrialHistory
+import LatticeProb.Prob.BernsteinMomentBounds.ConditionalTrialHistory
 
 /-! # Conditional bounds for almost surely included histories -/
 

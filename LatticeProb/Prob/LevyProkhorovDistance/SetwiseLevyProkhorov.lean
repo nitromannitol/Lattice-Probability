@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.TotalVariation
+import LatticeProb.Prob.TotalVariationBounds.TotalVariation
 
 /-!
 # Setwise bounds and Lévy–Prokhorov distance

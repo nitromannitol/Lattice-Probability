@@ -1,5 +1,5 @@
 import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteMeasureContinuousAction
+import LatticeProb.Prob.SpacesOfMeasures.FiniteMeasureContinuousAction
 
 /-! # Continuous disk Möbius actions -/
 

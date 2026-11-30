@@ -1,6 +1,6 @@
 import LatticeProb.Walk.CellWalks.CellConfigHittingRestart
 import LatticeProb.Walk.CellWalks.CellConfigSRWSetSeparation
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.KernelTVContraction
+import LatticeProb.Prob.TotalVariationBounds.KernelTVContraction
 
 /-!
 # Restarted cell walks and separation

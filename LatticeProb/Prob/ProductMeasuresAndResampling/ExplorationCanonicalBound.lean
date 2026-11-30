@@ -1,4 +1,4 @@
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalTrialHistory
+import LatticeProb.Prob.BernsteinMomentBounds.ConditionalTrialHistory
 import LatticeProb.Prob.ProductMeasuresAndResampling.ExplorationCond
 
 /-! # Conditional bounds on a pushforward law -/

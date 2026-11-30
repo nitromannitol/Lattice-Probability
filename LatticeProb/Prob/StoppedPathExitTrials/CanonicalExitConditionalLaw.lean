@@ -1,5 +1,5 @@
 import LatticeProb.Prob.StoppedPathExitTrials.CanonicalOpenExitHistory
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalLawLowerBound
+import LatticeProb.Prob.ConditionalExpectationFacts.ConditionalLawLowerBound
 
 /-! # Conditional bounds for canonical open-exit histories -/
 

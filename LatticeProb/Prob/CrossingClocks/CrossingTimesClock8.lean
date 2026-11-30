@@ -3,7 +3,7 @@ Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
 import LatticeProb.Prob.CrossingClocks.CrossingTimesCoupling
-import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelStrictStopping
+import LatticeProb.Prob.MarkovPathLaws.MarkovPathKernelStrictStopping
 
 /-!
 # The inverse crossing clock is a strict stopping time

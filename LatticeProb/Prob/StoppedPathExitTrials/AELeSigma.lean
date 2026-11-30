@@ -2,7 +2,7 @@
 Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEvChain
+import LatticeProb.Prob.ConditionalIndependence.CondIndepEvChain
 
 /-!
 # Containment of sigma-algebras up to null sets

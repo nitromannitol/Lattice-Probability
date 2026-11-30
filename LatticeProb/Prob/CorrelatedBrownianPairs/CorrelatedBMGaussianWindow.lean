@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMThreeWindows
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMIncrementGaussian
-import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentGaussianWindow
+import LatticeProb.Prob.ConditionalIndependence.IndependentGaussianWindow
 
 /-! # Gaussian window estimates for Brownian increments
 

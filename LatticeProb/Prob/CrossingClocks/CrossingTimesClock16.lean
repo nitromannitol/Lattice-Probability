@@ -3,7 +3,7 @@ Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
 import LatticeProb.Prob.CrossingClocks.CrossingTimesClock12
-import LatticeProb.Prob.MarkovAndConditionalLaws.AdaptedOfCondIndep
+import LatticeProb.Prob.ConditionalIndependence.AdaptedOfCondIndep
 
 /-!
 # The inverse crossing clock at a rational time is adapted to the clock-read past

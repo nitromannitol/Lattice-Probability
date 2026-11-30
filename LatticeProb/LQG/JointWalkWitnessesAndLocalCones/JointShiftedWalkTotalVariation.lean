@@ -1,5 +1,5 @@
 import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.JointShiftedWalkRandomScaleVarying
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.TotalVariationContiguity
+import LatticeProb.Prob.TotalVariationBounds.TotalVariationContiguity
 import LatticeProb.Prob.RandomScaleEvents.ContiguousNullEvents
 
 /-! # Shifted walk witnesses under total variation convergence -/

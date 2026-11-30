@@ -1,6 +1,6 @@
 import Mathlib
 import LatticeProb.Prob.CrossingClocks.CrossingTimesClock6
-import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovStepShiftedPath
+import LatticeProb.Prob.MarkovPathLaws.MarkovStepShiftedPath
 
 /-!
 # Time-changed paths and the crossing clock: transfer along a coupling

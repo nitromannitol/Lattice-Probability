@@ -1,4 +1,4 @@
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalEventLaw
+import LatticeProb.Prob.ConditionalExpectationFacts.ConditionalEventLaw
 import LatticeProb.Prob.StoppedPathExitTrials.RealNormalizedExitObservations
 
 /-! # Conditional exit-segment bounds under normalized path laws -/

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.StoppedPathExitTrials.BallExitRadius
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalTrialFailure
+import LatticeProb.Prob.BernsteinMomentBounds.ConditionalTrialFailure
 import LatticeProb.Topology.FirstExitTraces.RealFirstExitClock
 
 /-! # Ball containment in nested first-exit traces -/

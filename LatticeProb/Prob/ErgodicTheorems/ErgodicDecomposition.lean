@@ -11,7 +11,7 @@ or one.
 
 No countable-generation assumption on the invariant σ-algebra is needed.
 -/
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalMeasure
+import LatticeProb.Prob.ConditionalExpectationFacts.ConditionalMeasure
 import LatticeProb.Prob.ErgodicTheorems.Kingman
 import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 

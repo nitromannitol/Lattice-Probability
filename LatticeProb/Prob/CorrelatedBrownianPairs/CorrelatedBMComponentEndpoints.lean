@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMCompletedObservations
-import LatticeProb.Prob.MarkovAndConditionalLaws.AEDetermined
+import LatticeProb.Prob.ConditionalIndependence.AEDetermined
 import LatticeProb.Topology.ComponentVisitCodes.ComponentVisitCodeEndpointGeneral
 
 /-! # Component endpoints observed from correlated Brownian increments -/

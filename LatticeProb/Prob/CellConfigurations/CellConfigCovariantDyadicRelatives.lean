@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WeakConvergenceAndTightness.UniformChainLookahead
-import LatticeProb.Prob.MarkovAndConditionalLaws.ReverseLastTime
+import LatticeProb.Prob.ConditionalIndependence.ReverseLastTime
 import LatticeProb.Prob.CellConfigurations.CellConfigOriginSquares
 import LatticeProb.Prob.CellConfigurations.CellConfigSquareMeasurable
 import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum

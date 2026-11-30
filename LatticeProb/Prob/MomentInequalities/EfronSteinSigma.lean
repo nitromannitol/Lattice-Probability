@@ -9,7 +9,7 @@ import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Moments.Variance
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEv
+import LatticeProb.Prob.ConditionalIndependence.CondIndepEv
 
 /-!
 # The Efron–Stein inequality for independent σ-algebras

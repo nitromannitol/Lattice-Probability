@@ -1,4 +1,4 @@
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.KernelCurveImage
+import LatticeProb.Prob.SpacesOfMeasures.KernelCurveImage
 import LatticeProb.LQG.MatingOfTrees.Couplings.AreaParametrizedCurve
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic

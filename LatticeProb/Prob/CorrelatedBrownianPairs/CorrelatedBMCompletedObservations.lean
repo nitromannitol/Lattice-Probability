@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMIncrementConditioning
-import LatticeProb.Prob.MarkovAndConditionalLaws.ConditionalIntersectionDetermination
+import LatticeProb.Prob.ConditionalIndependence.ConditionalIntersectionDetermination
 
 /-! # Almost-sure observations of correlated Brownian increments -/
 

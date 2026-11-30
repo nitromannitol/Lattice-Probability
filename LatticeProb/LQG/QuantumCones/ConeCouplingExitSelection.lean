@@ -1,6 +1,6 @@
 import LatticeProb.LQG.MatedCRT.CellScaling.JointScalingOMain
 import LatticeProb.LQG.QuantumCones.ConeScaleSelectionMeasurable
-import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentFiniteSelection
+import LatticeProb.Prob.ConditionalIndependence.IndependentFiniteSelection
 import LatticeProb.Topology.FirstExitTraces.FirstExitBallDirectional
 
 /-! # Exit failures at cone-dependent scales -/

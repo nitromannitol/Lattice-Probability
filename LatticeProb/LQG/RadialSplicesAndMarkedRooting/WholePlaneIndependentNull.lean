@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneAreaNull
-import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentNullSection
+import LatticeProb.Prob.ConditionalIndependence.IndependentNullSection
 
 /-! # Independent null sections of whole-plane quantum area -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CellSelectorCouplings.SelectorOuterRestriction
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FinitePartitionCoupling
+import LatticeProb.Prob.CouplingConstructions.FinitePartitionCoupling
 
 /-! # Coupling errors for restricted selectors -/
 

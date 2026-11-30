@@ -1,5 +1,5 @@
 import LatticeProb.LQG.RadialSplicesAndMarkedRooting.RadialLateralIndep
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.ProbabilityIntegralTransform
+import LatticeProb.Prob.QuantilesAndStieltjesMeasures.ProbabilityIntegralTransform
 
 /-!
 # A uniform variable from the radial part of the whole-plane Gaussian free field

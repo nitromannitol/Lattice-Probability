@@ -1,6 +1,6 @@
 import LatticeProb.LQG.PeanosphereAndShiftedGrids.ShiftedMeshWalkDomain
 import LatticeProb.LQG.MatedCRT.CellScaling.MeshMeasurableLawCylinders
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.CountablePathMeasureKernel
+import LatticeProb.Prob.SpacesOfMeasures.CountablePathMeasureKernel
 
 /-! # Coded walk laws on shifted meshes -/
 

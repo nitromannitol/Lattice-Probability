@@ -1,5 +1,5 @@
 import LatticeProb.Topology.FirstExitTraces.NestedExitTrial
-import LatticeProb.Prob.MarkovAndConditionalLaws.FlooredTrialRate
+import LatticeProb.Prob.BernsteinMomentBounds.FlooredTrialRate
 
 /-! # Inverse-scale bounds for nested exit traces -/
 

@@ -1,5 +1,5 @@
 import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayProjectionLimit
-import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
+import LatticeProb.Prob.PathSpaceLaws.PathSpaceDUnif
 
 /-! # Continuity of the projection to local curve classes -/
 

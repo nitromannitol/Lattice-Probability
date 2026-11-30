@@ -1,5 +1,5 @@
 import LatticeProb.Prob.BrownianExitEstimates.BrownianRestrictedSelectorCoupling
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.DyadicNullNeighborhood
+import LatticeProb.Prob.SpacesOfMeasures.DyadicNullNeighborhood
 
 /-! # Restricted selectors with small boundary error -/
 

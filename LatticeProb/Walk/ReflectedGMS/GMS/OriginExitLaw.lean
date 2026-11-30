@@ -1,5 +1,5 @@
 import LatticeProb.Walk.ReflectedGMS.GMS.ExitPointClock
-import LatticeProb.Prob.MarkovAndConditionalLaws.ExtendedMappingAE
+import LatticeProb.Prob.ConvergenceInLawCriteria.ExtendedMappingAE
 import LatticeProb.Prob.LevyProkhorovDistance.FiniteMeasureLevyProkhorov
 import LatticeProb.Prob.HittingAndExitTimes.ConvergesWeaklyInCMapping
 

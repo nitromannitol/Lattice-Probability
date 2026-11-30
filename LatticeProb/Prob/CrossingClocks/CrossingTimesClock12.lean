@@ -1,7 +1,7 @@
 import Mathlib
 import LatticeProb.Prob.CrossingClocks.CrossingTimesClock9
 import LatticeProb.Prob.CrossingClocks.CrossingTimesClock11
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEvChain
+import LatticeProb.Prob.ConditionalIndependence.CondIndepEvChain
 import LatticeProb.Prob.CrossingClocks.ConditionalConstIncrement
 import LatticeProb.Prob.ProductMeasuresAndResampling.ICondIndepFunCongr
 import LatticeProb.LQG.Metric.Prob.PolishContinuousMap

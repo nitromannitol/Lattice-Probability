@@ -1,4 +1,4 @@
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.AreaCurveLocalFiniteEvent
+import LatticeProb.Prob.SpacesOfMeasures.AreaCurveLocalFiniteEvent
 import LatticeProb.Topology.ComponentVisitCodes.StrictComponentIntervalWitness
 import LatticeProb.Topology.ComponentVisitCodes.PrescribedComponentWitnessMeasurable
 

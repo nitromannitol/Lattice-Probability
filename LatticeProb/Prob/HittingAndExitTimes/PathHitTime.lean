@@ -2,7 +2,7 @@
 Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelStrong
+import LatticeProb.Prob.MarkovPathLaws.MarkovPathKernelStrong
 
 /-!
 # First hitting time of a closed set by a continuous path

@@ -1,5 +1,5 @@
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMSeparatedHalves
-import LatticeProb.Prob.MarkovAndConditionalLaws.AEDetermined
+import LatticeProb.Prob.ConditionalIndependence.AEDetermined
 
 /-! # Independent observations of correlated Brownian half-paths -/
 

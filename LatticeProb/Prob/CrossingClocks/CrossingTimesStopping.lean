@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelStrong
+import LatticeProb.Prob.MarkovPathLaws.MarkovPathKernelStrong
 import LatticeProb.Analysis.ExcursionsAndConeVectors.CrossingTimes
 
 /-!

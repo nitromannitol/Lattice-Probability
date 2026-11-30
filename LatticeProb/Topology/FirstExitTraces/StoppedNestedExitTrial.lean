@@ -1,4 +1,4 @@
-import LatticeProb.Prob.MarkovAndConditionalLaws.PerStepHistoryTrial
+import LatticeProb.Prob.BernsteinMomentBounds.PerStepHistoryTrial
 import LatticeProb.Topology.FirstExitTraces.MeasurableSegmentBall
 import LatticeProb.Topology.FirstExitTraces.RealFirstExitClock
 import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitStopping

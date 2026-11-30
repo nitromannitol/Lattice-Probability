@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.PathOscillationSet
+import LatticeProb.Prob.PathSpaceLaws.PathOscillationSet
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StayWeakLimitStop
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StayLastZero
 import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossAttempt

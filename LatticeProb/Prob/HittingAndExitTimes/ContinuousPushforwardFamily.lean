@@ -1,4 +1,4 @@
-import LatticeProb.Prob.MarkovAndConditionalLaws.MarkovPathKernelDense
+import LatticeProb.Prob.MarkovPathLaws.MarkovPathKernelDense
 
 /-! # Continuous families of pushforward probability measures -/
 

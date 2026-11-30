@@ -51,7 +51,7 @@ Copyright 2026 Ahmed Bou-Rabee, under the Apache License, Version 2.0
   LatticeProb/Prob/MomentInequalities/Lyapunov.lean
   LatticeProb/Prob/MomentInequalities/MomentNorm.lean
   LatticeProb/Prob/WeakConvergenceAndTightness/WeakLimit.lean
-  LatticeProb/Prob/MarkovAndConditionalLaws/ExtendedMapping.lean
+  LatticeProb/Prob/ConvergenceInLawCriteria/ExtendedMapping.lean
   LatticeProb/Analysis/BoxClamp.lean
   LatticeProb/Analysis/HeatEquation/HeatKernelHolder.lean
   LatticeProb/Prob/ZHolder.lean
@@ -194,7 +194,7 @@ repository:
   LatticeProb/Graph/Konig.lean
   LatticeProb/Percolation/BondPercolation.lean
   LatticeProb/Percolation/FiniteProductPivotal.lean
-  LatticeProb/Prob/TotalVariationAndPhaseConvergence/TotalVariation.lean
+  LatticeProb/Prob/TotalVariationBounds/TotalVariation.lean
 
 The files under LatticeProb/Prob/Scaling/ and LatticeProb/Parking/ParticleDrivenAgree/ (the latter from
 commit 66d817d), and the following files, are also adapted from

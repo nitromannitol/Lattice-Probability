@@ -1,5 +1,5 @@
 import LatticeProb.Prob.WeakConvergenceAndTightness.UniformPhaseCells
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.TVCommonMass
+import LatticeProb.Prob.TotalVariationBounds.TVCommonMass
 import LatticeProb.Analysis.IntervalSineModes.IntervalCellPartition
 
 /-! Uniform control of phase distributions on bounded intervals. -/

@@ -1,5 +1,5 @@
 import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceDUnif
+import LatticeProb.Prob.PathSpaceLaws.PathSpaceDUnif
 import LatticeProb.Prob.WalkBrownianCoupling.CoupledStoppedPaths
 
 /-!

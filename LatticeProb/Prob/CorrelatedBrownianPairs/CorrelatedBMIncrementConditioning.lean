@@ -1,6 +1,6 @@
 import LatticeProb.Prob.CorrelatedBrownianPairs.CorrelatedBMSeparatedHalves
 import LatticeProb.Prob.CorrelatedBrownianPairs.IncrementSigmaHalfPaths
-import LatticeProb.Prob.MarkovAndConditionalLaws.IndependentExtensionConditioning
+import LatticeProb.Prob.ConditionalIndependence.IndependentExtensionConditioning
 
 /-! # Conditioning centered increments of a correlated Brownian pair -/
 
