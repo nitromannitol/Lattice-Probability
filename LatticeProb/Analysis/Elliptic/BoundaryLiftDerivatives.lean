@@ -1,4 +1,5 @@
 import LatticeProb.Analysis.Elliptic.BoundaryLiftMass
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Derivatives of the boundary lift
@@ -189,5 +190,91 @@ theorem iteratedFDeriv_integral_boundaryLiftKernel_comp_sub_mul {η g : V → �
     filter_upwards with z
     rw [map_smul]
     rfl
+
+/-- A Hölder datum gives the expected homogeneous bound after removing the quadratic trace. -/
+theorem exists_norm_iteratedFDeriv_boundaryLift_sub_quadratic_le
+    {η : V → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hSupport : tsupport η ⊆ Metric.closedBall (0 : V) 1)
+    (hMass : ∫ z, η z ∂ν = 1)
+    {σ : ℝ} (hσ : 0 < σ) (k : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {g : V → ℝ} (_ : Continuous g) {H : ℝ} (_ : 0 ≤ H),
+      (∀ x y, |g x - g y| ≤ H * ‖x - y‖ ^ σ) →
+      ∀ (s : ℝ), 0 < s → ∀ x : V,
+        ‖iteratedFDeriv ℝ k
+          (fun p : ℝ × V => (∫ z, boundaryLiftKernel η (p.1, p.2 - z) * g z ∂ν)
+            - p.1 ^ 2 / 2 * g x) (s, x)‖ ≤ C * H * s ^ (2 + σ - k) := by
+  obtain ⟨C₀, hC₀, hkernel⟩ := exists_norm_iteratedFDeriv_boundaryLiftKernel_le hη hSupport k
+  let U₁ : Set V := Metric.closedBall 0 1
+  refine ⟨C₀ * ν.real U₁, mul_nonneg hC₀ measureReal_nonneg, ?_⟩
+  intro g hg H hH hHolder s hs x
+  have hηc : HasCompactSupport η :=
+    (isCompact_closedBall (0 : V) 1).of_isClosed_subset (isClosed_tsupport η) hSupport
+  let w : V → ℝ := fun z => g z - g x
+  have hw : Continuous w := hg.sub continuous_const
+  have hpositive : IsOpen {p : ℝ × V | 0 < p.1} :=
+    isOpen_lt continuous_const continuous_fst
+  have heq : (fun p : ℝ × V => (∫ z, boundaryLiftKernel η (p.1, p.2 - z) * g z ∂ν)
+      - p.1 ^ 2 / 2 * g x) =ᶠ[𝓝 (s, x)]
+      (fun p : ℝ × V => ∫ z, boundaryLiftKernel η (p.1, p.2 - z) * w z ∂ν) := by
+    filter_upwards [hpositive.mem_nhds hs] with p hp
+    have hkg : Integrable (fun z => boundaryLiftKernel η (p.1, p.2 - z) * g z) ν :=
+      integrable_boundaryLiftKernel_comp_sub_mul ν hη.continuous hηc hg hp p.2
+    have hk : Integrable (fun z => boundaryLiftKernel η (p.1, p.2 - z)) ν := by
+      simpa only [mul_one] using
+        (integrable_boundaryLiftKernel_comp_sub_mul (g := fun _ => 1)
+          ν hη.continuous hηc continuous_const hp p.2)
+    have hconst : (∫ z, boundaryLiftKernel η (p.1, p.2 - z) * g x ∂ν) =
+        p.1 ^ 2 / 2 * g x := by
+      rw [integral_mul_const, integral_boundaryLiftKernel_comp_sub ν hMass p.1 hp p.2]
+    rw [← hconst, ← integral_sub hkg (hk.mul_const (g x))]
+    apply integral_congr_ae
+    filter_upwards with z
+    dsimp [w]
+    ring
+  rw [(heq.iteratedFDeriv ℝ k).self_of_nhds,
+    iteratedFDeriv_integral_boundaryLiftKernel_comp_sub_mul ν hη hSupport hw k hs x]
+  let B : Set V := Metric.closedBall x s
+  let A : ℝ := H * s ^ σ * (C₀ * s ^ (2 - (Module.finrank ℝ V : ℝ) - (k : ℝ)))
+  have hA : 0 ≤ A := by dsimp [A]; positivity
+  have hB : MeasurableSet B := Metric.isClosed_closedBall.measurableSet
+  have hboundInt : Integrable (B.indicator (fun _ => A)) ν := by
+    rw [integrable_indicator_iff hB]
+    exact integrableOn_const ((isCompact_closedBall x s).measure_ne_top)
+  have hpoint : ∀ z, ‖w z • iteratedFDeriv ℝ k (boundaryLiftKernel η) (s, x - z)‖ ≤
+      B.indicator (fun _ => A) z := by
+    intro z
+    by_cases hz : z ∈ B
+    · rw [Set.indicator_of_mem hz, norm_smul, Real.norm_eq_abs]
+      have hdist : ‖z - x‖ ≤ s := by
+        simpa only [B, Metric.mem_closedBall, dist_eq_norm] using hz
+      have hpow : ‖z - x‖ ^ σ ≤ s ^ σ :=
+        Real.rpow_le_rpow (norm_nonneg _) hdist hσ.le
+      have hwz : |w z| ≤ H * s ^ σ := by
+        calc
+          _ ≤ H * ‖z - x‖ ^ σ := hHolder z x
+          _ ≤ _ := mul_le_mul_of_nonneg_left hpow hH
+      have hkz := hkernel s hs (x - z)
+      dsimp [A]
+      exact mul_le_mul hwz hkz (norm_nonneg _) (mul_nonneg hH (Real.rpow_nonneg hs.le σ))
+    · have hz' : s < ‖x - z‖ := by
+        simpa only [B, Metric.mem_closedBall, not_le, dist_eq_norm, norm_sub_rev] using hz
+      rw [Set.indicator_of_notMem hz,
+        iteratedFDeriv_boundaryLiftKernel_eq_zero_of_lt_norm hSupport k hs hz', smul_zero,
+        norm_zero]
+  have hpow : s ^ (2 - (Module.finrank ℝ V : ℝ) - (k : ℝ)) * s ^ σ *
+      s ^ (Module.finrank ℝ V) = s ^ (2 + σ - (k : ℝ)) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_add hs, ← Real.rpow_add hs]
+    congr 1
+    ring
+  calc
+    _ ≤ ∫ z, B.indicator (fun _ => A) z ∂ν :=
+      norm_integral_le_of_norm_le hboundInt (Eventually.of_forall hpoint)
+    _ = ν.real B * A := by rw [integral_indicator_const A hB, smul_eq_mul]
+    _ = _ := by
+      rw [show ν.real B = s ^ (Module.finrank ℝ V) * ν.real U₁ from
+        Measure.addHaar_real_closedBall' ν x hs.le]
+      dsimp [A]
+      rw [← hpow]
+      ring
 
 end LatticeProb.Elliptic
