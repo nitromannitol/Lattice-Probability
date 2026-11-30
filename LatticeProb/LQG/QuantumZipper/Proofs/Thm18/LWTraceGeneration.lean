@@ -89,10 +89,75 @@ private theorem ofReal_norm_sub_le_semicircle {g : ℂ → ℂ} (hg : Differenti
         funext θ
         rw [hnormF, ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
 
+/-- The inverse forward maps are uniformly bounded on the unit half-disk
+through a compact time interval. -/
+theorem exists_uniform_fwdMapInv_bound {W : ℝ → ℝ}
+    (hW : Continuous W) (hW0 : W 0 = 0) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ R₀ : ℝ, ∀ s ∈ Icc 0 t, ∀ w ∈ H, ‖w‖ < 1 → ‖fwdMapInv W s w‖ < R₀ := by
+  -- the uniform bound `R₀` of `f̂_s` on the unit half-disk
+  obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (hW.continuousOn (s := Icc 0 t))
+  have hM' : ∀ x ∈ Icc (0 : ℝ) t, |W x| ≤ M := fun x hx => by
+    simpa [Real.norm_eq_abs] using hM x hx
+  let R₀ : ℝ := 2 + 24 * M + 8 * Real.sqrt t
+  have hM0 : 0 ≤ M := (abs_nonneg (W 0)).trans (hM' 0 ⟨le_rfl, ht⟩)
+  have hR : ∀ s ∈ Icc (0 : ℝ) t, ∀ w ∈ H, ‖w‖ < 1 → ‖fwdMapInv W s w‖ < R₀ := by
+    intro s hs w hw hw1
+    set V : ℝ → ℝ := fun r => W (s - r) - W s with hVdef
+    have hV : Continuous V := by fun_prop
+    have hV0 : V 0 = 0 := by simp [hVdef]
+    rw [UnzipInvariance.fwdMapInv_eq_revMap_timeRev W hW hW0 hs.1 hw]
+    rcases eq_or_lt_of_le hs.1 with h | h
+    · subst s
+      obtain ⟨u, hu⟩ := exists_isReverseSol V hV w hw 0 le_rfl
+      rw [revMap_eq V hV w le_rfl le_rfl hu, (hu.2 0 ⟨le_rfl, le_rfl⟩).2]
+      simp only [hV0, Complex.ofReal_zero, sub_zero, intervalIntegral.integral_same]
+      linarith [Real.sqrt_nonneg t]
+    · have hVb : ∀ r ∈ Icc 0 s, |V r| ≤ 2 * M := by
+        intro r hr
+        have hz := hM' (s - r) ⟨by linarith [hr.2], by linarith [hr.1, hs.2]⟩
+        have hs' := hM' s hs
+        exact (abs_sub _ _).trans (by linarith)
+      have hmap := CoreArc.norm_revMap_sub_le hV hV0 h hVb hw
+      have hsum := norm_add_le (revMap V s w - w) w
+      rw [sub_add_cancel] at hsum
+      linarith [Real.sqrt_le_sqrt hs.2]
+  exact ⟨R₀, hR⟩
+
+
+/-- Choose the input scale in Wolff's estimate small enough for a given
+distance, image lower bound, and radial convergence scale. -/
+theorem exists_semicircle_scale {d m y₀ : ℝ} (hdpos : 0 < d) (hm : 0 < m)
+    (hy₀ : 0 < y₀) (R₀ : ℝ) :
+    ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ε ≤ m ∧ ε ≤ y₀ ∧
+      2 * π ^ 2 * R₀ ^ 2 / Real.log (1 / ε) < (d / 2) ^ 2 := by
+  set K := 2 * π ^ 2 * R₀ ^ 2 / (d / 2) ^ 2 with hK
+  set ε := min (min (1 / 2) m) (min y₀ (Real.exp (-(K + 1)))) with hεdef
+  have hε0 : 0 < ε := by
+    have := Real.exp_pos (-(K + 1)); have : (0 : ℝ) < y₀ := hy₀
+    positivity
+  have hε1 : ε < 1 := (min_le_left _ _).trans_lt ((min_le_left _ _).trans_lt (by norm_num))
+  have hεm : ε ≤ m := (min_le_left _ _).trans (min_le_right _ _)
+  have hεy : ε ≤ y₀ := (min_le_right _ _).trans (min_le_left _ _)
+  have hlogε : K + 1 ≤ Real.log (1 / ε) := by
+    have h1 : Real.log ε ≤ -(K + 1) := by
+      rw [← Real.log_exp (-(K + 1))]
+      exact Real.log_le_log hε0 ((min_le_right _ _).trans (min_le_right _ _))
+    rw [one_div, Real.log_inv]; linarith
+  have hK0 : K * (d / 2) ^ 2 = 2 * π ^ 2 * R₀ ^ 2 := by
+    rw [hK]; field_simp
+  have hc : 2 * π ^ 2 * R₀ ^ 2 / Real.log (1 / ε) < (d / 2) ^ 2 := by
+    have hlog : 0 < Real.log (1 / ε) := by
+      have : 0 ≤ K := by rw [hK]; positivity
+      linarith
+    rw [div_lt_iff₀ hlog]
+    have hd2 : 0 < (d / 2) ^ 2 := by positivity
+    nlinarith
+  exact ⟨ε, hε0, hε1, hεm, hεy, hc⟩
+
 /-- **GEN, step 5 (Wolff).** If `f̂_s` is bounded by `R₀` on the unit half-disk and
 `0 < ε < 1`, there is a radius `r ∈ (ε², ε)` such that every point `f̂_s w`, `w ∈ H`, `|w| = r`,
 satisfies `‖f̂_s w − f̂_s(ir)‖² ≤ 2π²R₀²/log(1/ε)`. -/
-private theorem exists_semicircle_close (hW : Continuous W) (hW0 : W 0 = 0) {s : ℝ} (hs : 0 ≤ s)
+theorem exists_semicircle_close (hW : Continuous W) (hW0 : W 0 = 0) {s : ℝ} (hs : 0 ≤ s)
     {R₀ : ℝ} (hR : ∀ w ∈ H, ‖w‖ < 1 → ‖fwdMapInv W s w‖ < R₀) {ε : ℝ} (hε0 : 0 < ε)
     (hε1 : ε < 1) :
     ∃ r ∈ Ioo (ε ^ 2) ε, ∀ w ∈ H, ‖w‖ = r →
@@ -157,33 +222,7 @@ theorem gen_no_path (hW : Continuous W) (hW0 : W 0 = 0) {t : ℝ} (ht : 0 ≤ t)
   set A := trace W '' Icc 0 t with hAdef
   have hAc : IsCompact A := isCompact_Icc.image_of_continuousOn hcont
   have hAne : A.Nonempty := ⟨_, 0, ⟨le_rfl, ht⟩, rfl⟩
-  -- the uniform bound `R₀` of `f̂_s` on the unit half-disk
-  obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn (hW.continuousOn (s := Icc 0 t))
-  have hM' : ∀ x ∈ Icc (0 : ℝ) t, |W x| ≤ M := fun x hx => by
-    simpa [Real.norm_eq_abs] using hM x hx
-  set R₀ : ℝ := 2 + 24 * M + 8 * Real.sqrt t with hR₀
-  have hM0 : 0 ≤ M := (abs_nonneg (W 0)).trans (hM' 0 ⟨le_rfl, ht⟩)
-  have hR : ∀ s ∈ Icc (0 : ℝ) t, ∀ w ∈ H, ‖w‖ < 1 → ‖fwdMapInv W s w‖ < R₀ := by
-    intro s hs w hw hw1
-    set V : ℝ → ℝ := fun r => W (s - r) - W s with hVdef
-    have hV : Continuous V := by fun_prop
-    have hV0 : V 0 = 0 := by simp [hVdef]
-    rw [UnzipInvariance.fwdMapInv_eq_revMap_timeRev W hW hW0 hs.1 hw]
-    rcases eq_or_lt_of_le hs.1 with h | h
-    · subst s
-      obtain ⟨u, hu⟩ := exists_isReverseSol V hV w hw 0 le_rfl
-      rw [revMap_eq V hV w le_rfl le_rfl hu, (hu.2 0 ⟨le_rfl, le_rfl⟩).2]
-      simp only [hV0, Complex.ofReal_zero, sub_zero, intervalIntegral.integral_same]
-      linarith [Real.sqrt_nonneg t]
-    · have hVb : ∀ r ∈ Icc 0 s, |V r| ≤ 2 * M := by
-        intro r hr
-        have hz := hM' (s - r) ⟨by linarith [hr.2], by linarith [hr.1, hs.2]⟩
-        have hs' := hM' s hs
-        exact (abs_sub _ _).trans (by linarith)
-      have hmap := CoreArc.norm_revMap_sub_le hV hV0 h hVb hw
-      have hsum := norm_add_le (revMap V s w - w) w
-      rw [sub_add_cancel] at hsum
-      linarith [Real.sqrt_le_sqrt hs.2]
+  obtain ⟨R₀, hR⟩ := exists_uniform_fwdMapInv_bound hW hW0 ht
   -- the distance `d` between the path and `A`
   obtain ⟨u₁, -, hu₁⟩ := isCompact_univ.exists_isMinOn univ_nonempty
     ((continuous_infDist_pt A).comp β.continuous).continuousOn
@@ -197,29 +236,7 @@ theorem gen_no_path (hW : Continuous W) (hW0 : W 0 = 0) {t : ℝ} (ht : 0 ≤ t)
   -- the radial scale `y₀`
   obtain ⟨y₀, hy₀, hy₀s⟩ := (mem_nhdsGT_iff_exists_Ioo_subset).1
     ((Metric.tendstoUniformlyOn_iff.1 hunif) (d / 2) (by positivity))
-  -- the choice of `ε`
-  set K := 2 * π ^ 2 * R₀ ^ 2 / (d / 2) ^ 2 with hK
-  set ε := min (min (1 / 2) m) (min y₀ (Real.exp (-(K + 1)))) with hεdef
-  have hε0 : 0 < ε := by
-    have := Real.exp_pos (-(K + 1)); have : (0 : ℝ) < y₀ := hy₀
-    positivity
-  have hε1 : ε < 1 := (min_le_left _ _).trans_lt ((min_le_left _ _).trans_lt (by norm_num))
-  have hεm : ε ≤ m := (min_le_left _ _).trans (min_le_right _ _)
-  have hεy : ε ≤ y₀ := (min_le_right _ _).trans (min_le_left _ _)
-  have hlogε : K + 1 ≤ Real.log (1 / ε) := by
-    have h1 : Real.log ε ≤ -(K + 1) := by
-      rw [← Real.log_exp (-(K + 1))]
-      exact Real.log_le_log hε0 ((min_le_right _ _).trans (min_le_right _ _))
-    rw [one_div, Real.log_inv]; linarith
-  have hK0 : K * (d / 2) ^ 2 = 2 * π ^ 2 * R₀ ^ 2 := by
-    rw [hK]; field_simp
-  have hc : 2 * π ^ 2 * R₀ ^ 2 / Real.log (1 / ε) < (d / 2) ^ 2 := by
-    have hlog : 0 < Real.log (1 / ε) := by
-      have : 0 ≤ K := by rw [hK]; positivity
-      linarith
-    rw [div_lt_iff₀ hlog]
-    have hd2 : 0 < (d / 2) ^ 2 := by positivity
-    nlinarith
+  obtain ⟨ε, hε0, hε1, hεm, hεy, hc⟩ := exists_semicircle_scale hdpos hm hy₀ R₀
   -- step 1: the last point of the path in `K_t`
   set γ : ℝ → ℂ := fun x => β.extend x with hγdef
   have hγc : Continuous γ := β.continuous_extend

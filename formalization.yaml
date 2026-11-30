@@ -175,9 +175,8 @@ status:
     Gilbarg-Trudinger estimates, Jordan separation and plane topology, spanning
     forests, and Liouville quantum gravity (the Gaussian free field in the plane,
     Gaussian multiplicative chaos, quantum cones, mated-CRT maps, the LQG metric and
-    the quantum zipper).  Nineteen results from the literature are stated
-    as propositions: thirteen next to their proofs, and the six Gilbarg-Trudinger
-    statements in LatticeProb/External/.  Seventeen are proved with no hypothesis:
+    the quantum zipper).  The alignment lists cited propositions and their proofs.
+    Its proved results include:
     the Gaussian logarithmic Sobolev inequality and its Herbst bound
     (LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianHerbstBound_all),
     polygonal unicoherence and Janiszewski's theorem for polygonal sets
@@ -189,6 +188,7 @@ status:
     CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
     Panagiotis, Section 3.1) and BallGreenBounds (the *Proved.lean files of
     LatticeProb/Walk/, LatticeProb/Sandpile/ and LatticeProb/Graph/),
+    the chordal SLE boundary hitting estimate (Lawler-Werness, Proposition 2.6),
     the Rellich-Kondrachov embedding in negative Sobolev order
     (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and four Gilbarg-Trudinger
     statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Two Gilbarg-Trudinger
@@ -731,7 +731,7 @@ fidelity:
     from.  Where a definition divides, truncates or takes a toReal, the
     theorems that use it carry the hypotheses under which it has its intended
     meaning (for example |j| <= m in the binomial local limit theorem, a vertex
-    outside C for the killed Green function).  The nineteen cited results are
+    outside C for the killed Green function).  The cited results in the alignment include
     propositions whose Lean statements render the cited theorems; that they do
     so faithfully is a reading, not a check.
 
@@ -743,7 +743,7 @@ review:
     Correctness of every proof is guaranteed by the Lean kernel and Mathlib (no
     sorry, no custom axiom).  The statements of the five audited theorems are
     additionally checked by the Lean comparator against the Mathlib-only
-    restatements in LatticeProbAudit/.  That the nineteen cited
+    restatements in LatticeProbAudit/.  That the listed cited
     propositions render the cited theorems faithfully is a reading, not a
     check.  This is not external peer review.
 
@@ -765,6 +765,11 @@ alignment:
       module: "LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT"
       status: "proved"
       note: "Comparator challenge LatticeProbAudit/BinomialLocalCLT/."
+    - source: "Lawler-Werness, arXiv:1011.3551v4, Proposition 2.6"
+      lean: "QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds"
+      module: "LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBoundaryHitProved"
+      status: "proved"
+      note: "The boundary estimate for open disks about nonzero real points."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorems 4.3.1 (d >= 3) and 4.4.4 (d = 2): the Green function and potential kernel asymptotics"
       lean: "LatticeProb.External.potentialKernelAsymptotics_holds"
       module: "LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved"

@@ -100,9 +100,9 @@ Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of th
 
 ## Cited results
 
-The library states nineteen results of the literature as propositions, so that a formalization that cites one
-can carry it as a hypothesis. Thirteen are stated next to their proofs. Six are the Gilbarg–Trudinger
-propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are proved in the library with no hypothesis:
+The propositions listed below have proofs in the library. A formalization that cites one
+can also carry it as a named hypothesis. The six Gilbarg–Trudinger propositions are in
+[`LatticeProb/External/`](LatticeProb/External/).
 
 | Proposition | Source | Proof |
 | --- | --- | --- |
@@ -114,6 +114,7 @@ propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are 
 | `FeyLevinePeresRadius` | Fey–Levine–Peres, Theorem 1.1, [arXiv:0901.3805v2](https://arxiv.org/abs/0901.3805v2) | `LatticeProb.External.feyLevinePeresRadius_holds` |
 | `LevinePeresShellBound` | Levine–Peres, Theorem 4.1, [arXiv:0704.0688](https://arxiv.org/abs/0704.0688) | `LatticeProb.External.levinePeresShellBound_holds` |
 | `FeyMeesterRedigLeastAction` | Fey–Meester–Redig, Theorem 2.8 | `LatticeProb.External.feyMeesterRedigLeastAction_holds` |
+| `BdryHitStmt` | Lawler–Werness, Proposition 2.6, [arXiv:1011.3551v4](https://arxiv.org/abs/1011.3551v4) | `QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds` |
 | `PotentialKernelAsymptotics` | Lawler–Limic, Theorems 4.3.1 and 4.4.4 | `LatticeProb.External.potentialKernelAsymptotics_holds` |
 | `CarneVaropoulos` | Lyons–Peres, Theorem 13.4 | `LatticeProb.External.carneVaropoulos_holds` |
 | `GreenNorms` | Bou-Rabee–Panagiotis, Section 3.1 | `LatticeProb.External.greenNorms_holds` |

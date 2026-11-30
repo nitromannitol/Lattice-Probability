@@ -263,7 +263,7 @@ namespace Thm18Asm
 namespace LWFar
 
 /-- **LWF-2. Boundary hitting estimate** (LW Prop 2.6, p. 10, for a disk about a real point;
-exponent `8/κ − 1`). -/
+exponent `8/κ − 1`). The proof is `QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds`. -/
 def BdryHitStmt (κ : ℝ) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P → ∀ x r : ℝ, 0 < r → 2 * r ≤ |x| →
