@@ -20,7 +20,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
  
 
 
-theorem laneB_measure_le_of_ae_good_imp
+theorem partB_measure_le_of_ae_good_imp
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (A B Bad : Set Ω)
     (h : ∀ᵐ ω ∂P, ω ∈ A → ω ∉ Bad → ω ∈ B) :

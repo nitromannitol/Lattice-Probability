@@ -17,8 +17,8 @@ c ∈ (-∞, 25)*, Theorem 1.9) and the point-to-point tightness of supercritica
 Section 4). Both follow from the Ding-Gwynne percolation estimate and exponent relation, together
 with the positivity of the exponent and the existence of the LFPP normalizers
 (`iface_plThm19_of_dg20`, `dg20Section4_point_tight_of_inputs`). The percolation estimate and the
-exponent relation are themselves proved for every `ξ > 0` (`laneA4_dg20PercEstimate_proved`,
-`laneA4_dg20ExponentRelation_proved`).
+exponent relation are themselves proved for every `ξ > 0` (`partA4_dg20PercEstimate_proved`,
+`partA4_dg20ExponentRelation_proved`).
 
 ## Main results
 
@@ -52,7 +52,7 @@ theorem distExp_eq_of_isWeakLQGMetric :
     ∀ ξ Q D, SupercriticalLQGUniqueness.IsWeakLQGMetric ξ Q D →
       HigherDimLQGMetric.distExp 2 ξ = Q :=
   distExp_eq_of_isWeakLQGMetric_of_dg20
-    SupercriticalLQGUniqueness.B2.DG20Conc.laneA4_dg20PercEstimate_proved
-    SupercriticalLQGUniqueness.B2.DG20Conc.laneA4_dg20ExponentRelation_proved
+    SupercriticalLQGUniqueness.B2.DG20Conc.partA4_dg20PercEstimate_proved
+    SupercriticalLQGUniqueness.B2.DG20Conc.partA4_dg20ExponentRelation_proved
 
 end LQGMetric.HeatCircle

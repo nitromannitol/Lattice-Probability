@@ -25,7 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
-theorem laneC_um_aroundDist_lt (A E F : Set ℂ) (hA : IsOpen A) (c : ℝ≥0∞) :
+theorem partC_um_aroundDist_lt (A E F : Set ℂ) (hA : IsOpen A) (c : ℝ≥0∞) :
     UMeasurableSet {D : ContMetric | D.aroundDist A E F < c} := by
   let R : Set (ContMetric × C(unitInterval, ℂ)) :=
     {p | range p.2 ⊆ A ∧ LQGMetric.Disconnects (range p.2) E F ∧
@@ -60,7 +60,7 @@ theorem laneC_um_aroundDist_lt (A E F : Set ℂ) (hA : IsOpen A) (c : ℝ≥0∞
   constructor
   · intro h
     obtain ⟨a, b, P, hab, hcont, hcar', hsep', hlen'⟩ :=
-      laneC_exists_around_witness_of_lt D A E F h
+      partC_exists_around_witness_of_lt D A E F h
     obtain ⟨η, hη⟩ := (GM.exists_path_iff D
       (fun I l => I ⊆ A ∧ LQGMetric.Disconnects I E F ∧ l < c)).mp
         ⟨a, b, P, hab, hcont, hcar', hsep', hlen'⟩
@@ -77,7 +77,7 @@ theorem laneC_um_aroundDist_lt (A E F : Set ℂ) (hA : IsOpen A) (c : ℝ≥0∞
             (iInf_le_of_le hsep' le_rfl))))))
     exact hle.trans_lt hlen'
 
-theorem laneC_aemeasurable_aroundDist
+theorem partC_aemeasurable_aroundDist
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsFiniteMeasure P] (D : Ω → ContMetric) (hD : Measurable D)
     (A E F : Set ℂ) (hA : IsOpen A) :
@@ -88,36 +88,36 @@ theorem laneC_aemeasurable_aroundDist
     intro c
     have hpre : NullMeasurableSet
         ((fun ω => (D ω).aroundDist A E F) ⁻¹' Set.Iio c) P :=
-      (laneC_um_aroundDist_lt A E F hA c).nullMeasurableSet_preimage
+      (partC_um_aroundDist_lt A E F hA c).nullMeasurableSet_preimage
         hD.aemeasurable
     exact hpre
   exact (show NullMeasurable (fun ω => (D ω).aroundDist A E F) P from hm).aemeasurable
 
-theorem laneC_sourceAround_isOpen (K m : ℕ) (b : ℤ × ℤ) :
-    IsOpen (LaneCInputs.sourceAround K m b) := by
-  unfold LaneCInputs.sourceAround
+theorem partC_sourceAround_isOpen (K m : ℕ) (b : ℤ × ℤ) :
+    IsOpen (PartCInputs.sourceAround K m b) := by
+  unfold PartCInputs.sourceAround
   exact (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
     (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
 
-theorem laneC_aemeasurable_psi_aroundDist
+theorem partC_aemeasurable_psi_aroundDist
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
     (Qψ : PsiParams) (ξ : ℝ) (n K m : ℕ) (b : ℤ × ℤ) :
     AEMeasurable (fun ω =>
       (lfppContMetric ξ (fun z => psiMN Qψ W P 0 n z ω)
         ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-        (LaneCInputs.sourceAround K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b)) P := by
+        (PartCInputs.sourceAround K m b)
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b)) P := by
   let : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let Y : ℂ → Ω → ℝ := psiMN Qψ W P 0 n
   have hYc : ∀ ω, Continuous fun z => Y z ω :=
     (isPsiVersion_psiMN hW (Nat.zero_le n)).cont
   have hYm : ∀ z, Measurable (Y z) :=
     (isPsiVersion_psiMN hW (Nat.zero_le n)).meas
-  exact laneC_aemeasurable_aroundDist
+  exact partC_aemeasurable_aroundDist
     (fun ω => lfppContMetric ξ (fun z => Y z ω) (hYc ω))
-    (laneC_measurable_lfppContMetric Y hYc hYm ξ)
-    _ _ _ (laneC_sourceAround_isOpen K m b)
+    (partC_measurable_lfppContMetric Y hYc hYm ξ)
+    _ _ _ (partC_sourceAround_isOpen K m b)
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

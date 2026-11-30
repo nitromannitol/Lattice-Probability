@@ -11,7 +11,7 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA2_low_threshold {E Q B T S ell ratio : ℝ}
+theorem partA2_low_threshold {E Q B T S ell ratio : ℝ}
     (hE : 0 < E) (hQ : 0 < Q) (hB : 1 ≤ B)
     (hS : 0 < S) (hSsq : S^2 = T)
     (hS8 : 8 * E ≤ S) (hSQ : Q⁻¹ ≤ S)

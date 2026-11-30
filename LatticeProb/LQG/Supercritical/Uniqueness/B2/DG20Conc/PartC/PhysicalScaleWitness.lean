@@ -15,7 +15,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
  
 
 
-theorem laneC_eventual_physical_scale_witness
+theorem partC_eventual_physical_scale_witness
     (Q : PsiParams) (hR : Q.r₀ ≤ (1 : ℝ) / 100)
     (hε : Q.ε₀ ≤ (1 : ℝ) / 100) :
     ∃ K₀ : ℕ, ∀ K m n : ℕ, K₀ ≤ K → K ≤ n → m + 1 ≤ K →
@@ -23,14 +23,14 @@ theorem laneC_eventual_physical_scale_witness
       ∃ s : ℝ,
         (∀ t ∈ Icc (((2 : ℝ)⁻¹ ^ n) ^ 2)
           (((2 : ℝ)⁻¹ ^ K) ^ 2), Q.sigma t ≤ s) ∧
-        (2 : ℝ)⁻¹ ^ K + 2 * s ≤ LaneCInputs.sourceRadius K m := by
-  obtain ⟨K₁, hK₁⟩ := laneC_eventually_two_le_K_pow Q.ε₀_pos
+        (2 : ℝ)⁻¹ ^ K + 2 * s ≤ PartCInputs.sourceRadius K m := by
+  obtain ⟨K₁, hK₁⟩ := partC_eventually_two_le_K_pow Q.ε₀_pos
   refine ⟨max 1 K₁, ?_⟩
   intro K m n hK hKn hmK hmHi
   let s : ℝ := ((K : ℝ) ^ Q.ε₀ / 4) * (2 : ℝ)⁻¹ ^ K
   refine ⟨s, ?_, ?_⟩
   · intro t ht
-    exact laneC_sigma_le_quarter_source_scale Q hR hε
+    exact partC_sigma_le_quarter_source_scale Q hR hε
       (le_trans (le_max_left 1 K₁) hK)
       (lt_of_lt_of_le (by positivity) ht.1) ht.2
   · have hpow : 0 < (2 : ℝ) ^ K := by positivity
@@ -38,7 +38,7 @@ theorem laneC_eventual_physical_scale_witness
       hK₁ K (le_trans (le_max_right 1 K₁) hK)
     have hbound : 1 + 2 * ((K : ℝ) ^ Q.ε₀ / 4) ≤ (2 : ℝ) ^ m := by
       nlinarith
-    rw [laneC_source_radius_eq_ratio (by omega : m ≤ K)]
+    rw [partC_source_radius_eq_ratio (by omega : m ≤ K)]
     dsimp [s]
     rw [inv_pow, inv_eq_one_div]
     calc

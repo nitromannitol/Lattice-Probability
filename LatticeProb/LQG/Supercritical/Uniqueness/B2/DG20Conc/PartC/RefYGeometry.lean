@@ -13,61 +13,61 @@ open scoped ComplexConjugate
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
-def laneCRefY (z : ℂ) : ℂ := conj z + Complex.I
+def partCRefY (z : ℂ) : ℂ := conj z + Complex.I
 
-theorem laneC_refY_re (z : ℂ) : (laneCRefY z).re = z.re := by
-  simp [laneCRefY]
+theorem partC_refY_re (z : ℂ) : (partCRefY z).re = z.re := by
+  simp [partCRefY]
 
-theorem laneC_refY_im (z : ℂ) : (laneCRefY z).im = 1 - z.im := by
-  simp [laneCRefY]
+theorem partC_refY_im (z : ℂ) : (partCRefY z).im = 1 - z.im := by
+  simp [partCRefY]
   ring
 
-theorem laneC_refY_involutive (z : ℂ) : laneCRefY (laneCRefY z) = z := by
-  simp [laneCRefY, map_add]
+theorem partC_refY_involutive (z : ℂ) : partCRefY (partCRefY z) = z := by
+  simp [partCRefY, map_add]
 
-theorem laneC_refY_continuous : Continuous laneCRefY :=
+theorem partC_refY_continuous : Continuous partCRefY :=
   continuous_conj.add continuous_const
 
-theorem laneC_refY_dist (z w : ℂ) :
-    dist (laneCRefY z) (laneCRefY w) = dist z w := by
-  simp [laneCRefY, dist_eq_norm, ← map_sub]
+theorem partC_refY_dist (z w : ℂ) :
+    dist (partCRefY z) (partCRefY w) = dist z w := by
+  simp [partCRefY, dist_eq_norm, ← map_sub]
 
-theorem laneC_refY_sphere (c : ℂ) (r : ℝ) :
-    laneCRefY '' sphere c r = sphere (laneCRefY c) r := by
+theorem partC_refY_sphere (c : ℂ) (r : ℝ) :
+    partCRefY '' sphere c r = sphere (partCRefY c) r := by
   ext z
   constructor
   · rintro ⟨w, hw, rfl⟩
-    simpa only [mem_sphere, laneC_refY_dist] using hw
+    simpa only [mem_sphere, partC_refY_dist] using hw
   · intro hz
-    refine ⟨laneCRefY z, ?_, laneC_refY_involutive z⟩
+    refine ⟨partCRefY z, ?_, partC_refY_involutive z⟩
     rw [mem_sphere] at hz ⊢
-    have heq := laneC_refY_dist (laneCRefY z) c
-    rw [laneC_refY_involutive] at heq
+    have heq := partC_refY_dist (partCRefY z) c
+    rw [partC_refY_involutive] at heq
     rw [← heq]
     exact hz
 
-theorem laneC_refY_square {z : ℂ}
+theorem partC_refY_square {z : ℂ}
     (hz : z ∈ (rectAB 1 1).toSet) :
-    laneCRefY z ∈ (rectAB 1 1).toSet := by
+    partCRefY z ∈ (rectAB 1 1).toSet := by
   rw [mem_rectAB_toSet] at hz ⊢
-  rw [laneC_refY_re, laneC_refY_im]
+  rw [partC_refY_re, partC_refY_im]
   rcases hz with ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩
   exact ⟨⟨hx0, hx1⟩, ⟨by linarith, by linarith⟩⟩
 
-theorem laneC_refY_left {z : ℂ}
+theorem partC_refY_left {z : ℂ}
     (hz : z ∈ (rectAB 1 1).side₁) :
-    laneCRefY z ∈ (rectAB 1 1).side₁ := by
+    partCRefY z ∈ (rectAB 1 1).side₁ := by
   rw [mem_rectAB_side₁] at hz ⊢
-  rw [laneC_refY_re, laneC_refY_im]
+  rw [partC_refY_re, partC_refY_im]
   rcases hz with ⟨hx, hy⟩
   rw [mem_Icc] at hy ⊢
   exact ⟨hx, by linarith [hy.2], by linarith [hy.1]⟩
 
-theorem laneC_refY_right {z : ℂ}
+theorem partC_refY_right {z : ℂ}
     (hz : z ∈ (rectAB 1 1).side₂) :
-    laneCRefY z ∈ (rectAB 1 1).side₂ := by
+    partCRefY z ∈ (rectAB 1 1).side₂ := by
   rw [mem_rectAB_side₂] at hz ⊢
-  rw [laneC_refY_re, laneC_refY_im]
+  rw [partC_refY_re, partC_refY_im]
   rcases hz with ⟨hx, hy⟩
   rw [mem_Icc] at hy ⊢
   exact ⟨hx, by linarith [hy.2], by linarith [hy.1]⟩

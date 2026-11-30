@@ -16,7 +16,7 @@ open LQGMetric
  
 
 
-theorem laneC_normalized_separator_lifted_return
+theorem partC_normalized_separator_lifted_return
     {ρ : ℝ → ℂ} (hρ : ContinuousOn ρ (Icc (0 : ℝ) 1))
     {c v : ℂ} {r : ℝ} (hr : 0 < r)
     (hρann : ∀ t ∈ Icc (0 : ℝ) 1,
@@ -58,11 +58,11 @@ theorem laneC_normalized_separator_lifted_return
     simpa [L, G, projIcc_of_mem zero_le_one ht] using hM ⟨t, ht⟩
   have hNoLog : ¬ QuantumZipper.CA.Topo.HasLogOn
       (fun z => (z - c) / (z - v)) (ρ '' Icc (0 : ℝ) 1) :=
-    laneC_separator_has_no_ratio_log
+    partC_separator_has_no_ratio_log
       (isCompact_Icc.image_of_continuousOn hρ)
       hr (by rintro z ⟨t, ht, rfl⟩; exact hρann t ht) hv hsep
   obtain ⟨s, hs, t, ht, heq, hne⟩ :=
-    laneC_exists_fiber_lift_disagreement hρ hL hExp hNoLog
+    partC_exists_fiber_lift_disagreement hρ hL hExp hNoLog
   exact ⟨L, hL, hExp, s, hs, t, ht, heq, hne⟩
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

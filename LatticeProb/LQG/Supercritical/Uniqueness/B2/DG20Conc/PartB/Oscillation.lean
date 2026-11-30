@@ -22,7 +22,7 @@ open LQGMetric.DDDF
 
  
 
-theorem laneB_coarse_oscillation_on_annuli
+theorem partB_coarse_oscillation_on_annuli
     {ι Ω : Type*} [MeasurableSpace Ω] (K : ℕ) (Y : ℂ → Ω → ℝ) (ω : Ω)
     (hY : ContDiff ℝ 1 (fun x => Y x ω))
     (A : ι → Set ℂ) (v : ι → ℂ) (M : ℝ)

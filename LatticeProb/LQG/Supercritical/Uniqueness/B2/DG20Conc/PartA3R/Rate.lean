@@ -24,7 +24,7 @@ open Filter Real
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneA3R_eventually_log_le (M a : ℝ) (ha : 0 < a) :
+theorem partA3R_eventually_log_le (M a : ℝ) (ha : 0 < a) :
     ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → M * (Real.log K + 1) ≤ (K : ℝ) ^ a := by
   have hM : 0 < |M| + 1 := by positivity
   have h1 : ∀ᶠ x : ℝ in atTop, Real.log x ≤ (1 / (2 * (|M| + 1))) * x ^ a := by
@@ -51,19 +51,19 @@ theorem laneA3R_eventually_log_le (M a : ℝ) (ha : 0 < a) :
     _ ≤ (K : ℝ) ^ a / 2 + (K : ℝ) ^ a / 2 := by linarith
     _ = (K : ℝ) ^ a := by ring
 
-theorem laneA3R_one_lt_log_three : 1 < Real.log 3 := by
+theorem partA3R_one_lt_log_three : 1 < Real.log 3 := by
   rw [Real.lt_log_iff_exp_lt (by norm_num)]
   have := Real.exp_one_lt_d9
   linarith
 
-theorem laneA3R_log_five_lt_two : Real.log 5 < 2 := by
+theorem partA3R_log_five_lt_two : Real.log 5 < 2 := by
   rw [Real.log_lt_iff_lt_exp (by norm_num)]
   have h := Real.exp_one_gt_d9
   have : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
   nlinarith
 
  
-theorem laneA3R_tail_rate {C₀ c₀ ε : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c₀) (hε0 : 0 < ε)
+theorem partA3R_tail_rate {C₀ c₀ ε : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c₀) (hε0 : 0 < ε)
     (hε : ε < 1 / 100) :
     ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K → ∀ t : ℝ, (K : ℝ) ^ (2 / 3 : ℝ) < t →
       (2 : ℝ) ^ ((K : ℝ) ^ ((1 / 2 : ℝ) + 3 * ε)) < Real.exp (t / 4) ∧
@@ -71,10 +71,10 @@ theorem laneA3R_tail_rate {C₀ c₀ ε : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c
         (C₀ * (5 : ℝ) ^ K * Real.exp (-c₀ * (t / 4) ^ 2 / (K : ℝ) ^ (3 * ε)) +
           C₀ * (5 : ℝ) ^ K * Real.exp (-c₀ * (t / 4) ^ 2 /
             ((K : ℝ) ^ (3 * ε) * Real.log (t / 4)))) ≤ Real.exp (-t) := by
-  obtain ⟨K₁, hK₁⟩ := laneA3R_eventually_log_le 12 (2 / 3) (by norm_num)
-  obtain ⟨K₂, hK₂⟩ := laneA3R_eventually_log_le (4 * Real.log 2) (1 / 6 - 3 * ε) (by linarith)
-  obtain ⟨K₃, hK₃⟩ := laneA3R_eventually_log_le (192 / c₀) (2 / 3 - 3 * ε) (by linarith)
-  obtain ⟨K₄, hK₄⟩ := laneA3R_eventually_log_le (64 * (|Real.log (4 * C₀)| + 2) / c₀)
+  obtain ⟨K₁, hK₁⟩ := partA3R_eventually_log_le 12 (2 / 3) (by norm_num)
+  obtain ⟨K₂, hK₂⟩ := partA3R_eventually_log_le (4 * Real.log 2) (1 / 6 - 3 * ε) (by linarith)
+  obtain ⟨K₃, hK₃⟩ := partA3R_eventually_log_le (192 / c₀) (2 / 3 - 3 * ε) (by linarith)
+  obtain ⟨K₄, hK₄⟩ := partA3R_eventually_log_le (64 * (|Real.log (4 * C₀)| + 2) / c₀)
     (1 / 3 - 3 * ε) (by linarith)
   refine ⟨max 1 (max (max K₁ K₂) (max K₃ K₄)), le_max_left _ _, ?_⟩
   intro K hK t ht
@@ -91,7 +91,7 @@ theorem laneA3R_tail_rate {C₀ c₀ ε : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c
   have ht0 : 0 < t := by linarith
   have hs3 : 3 < t / 4 := by linarith
   have hlogs : 1 < Real.log (t / 4) :=
-    laneA3R_one_lt_log_three.trans (Real.log_lt_log (by norm_num) hs3)
+    partA3R_one_lt_log_three.trans (Real.log_lt_log (by norm_num) hs3)
   constructor
   · 
     have hsplit : x₀ = (K : ℝ) ^ (1 / 6 - 3 * ε) * (K : ℝ) ^ ((1 / 2 : ℝ) + 3 * ε) := by
@@ -155,7 +155,7 @@ theorem laneA3R_tail_rate {C₀ c₀ ε : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c
       have hA : Real.log (4 * C₀) + K * Real.log 5 + 3 * t ≤ D + 3 * t := by
         have := le_abs_self (Real.log (4 * C₀))
         have : (K : ℝ) * Real.log 5 ≤ 2 * K := by
-          nlinarith [laneA3R_log_five_lt_two]
+          nlinarith [partA3R_log_five_lt_two]
         rw [hD]; linarith
       have hlpos : 0 < Real.log (t / 4) := by linarith
       have htx : x₀ ≤ t := ht.le

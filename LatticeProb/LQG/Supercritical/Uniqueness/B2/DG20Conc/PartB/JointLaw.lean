@@ -18,7 +18,7 @@ open LQGMetric.WhiteNoise
 
  
 
-theorem laneB_map_whiteNoise_eq
+theorem partB_map_whiteNoise_eq
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (P : Measure Ω) (P' : Measure Ω')
     (W : WNSpace → Ω → ℝ) (V : WNSpace → Ω' → ℝ)

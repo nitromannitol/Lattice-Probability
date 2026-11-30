@@ -17,11 +17,11 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
 universe u
 
-theorem laneB_fine_short_finite_tail
+theorem partB_fine_short_finite_tail
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     {ξ p Cneg cNeg Cpos cPos : ℝ}
-    (hunit : LaneA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos)
+    (hunit : PartA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos)
     (K n : ℕ) (hKn : K ≤ n)
     {ι : Type*} (J : Finset ι) (rot : ι → Circle) (center : ι → ℂ)
     (T : ℝ) (hT : 3 < T) :

@@ -21,7 +21,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_same_p_physical_round_all
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ CN cN CP cP : ℝ,
@@ -37,8 +37,8 @@ theorem j1_same_p_physical_round_all
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
             (j1SourceCross K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b) <
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
               ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -48,9 +48,9 @@ theorem j1_same_p_physical_round_all
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
             (lfppContMetric ξ (fun z => phiMN W P K n z ω)
               ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-              (LaneCInputs.sourceAround K m b)
-              (LaneCInputs.sourceInner K m b)
-              (LaneCInputs.sourceOuter K m b)} ≤
+              (PartCInputs.sourceAround K m b)
+              (PartCInputs.sourceInner K m b)
+              (PartCInputs.sourceOuter K m b)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
             ENNReal.ofReal (CP * Real.exp
               (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
@@ -71,8 +71,8 @@ theorem j1_same_p_physical_round_all
   let Es : Set Ω := {ω | ∃ b ∈ T20B.nearIdx K,
     crossLenIn ξ (fun z => phiMN W P K n z ω)
       (j1SourceCross K m b)
-      (LaneCInputs.sourceInner K m b)
-      (LaneCInputs.sourceOuter K m b) <
+      (PartCInputs.sourceInner K m b)
+      (PartCInputs.sourceOuter K m b) <
       ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
         ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))}
   let Ea : Set Ω := {ω | ∃ b ∈ T20B.nearIdx K,
@@ -80,9 +80,9 @@ theorem j1_same_p_physical_round_all
       ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (LaneCInputs.sourceAround K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b)}
+        (PartCInputs.sourceAround K m b)
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b)}
   have hs : P Es ≤ ENNReal.ofReal ((5 : ℝ)^K) *
       ENNReal.ofReal (CN' * Real.exp (-cN' * (Real.log T)^2)) := by
     apply hlowExt P K hK T hT Es

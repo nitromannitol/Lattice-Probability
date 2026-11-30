@@ -25,12 +25,12 @@ open LQGMetric LQGMetric.DDDF
 
  
 
-def laneCTopConnector : MarkedRect := ⟨0, 1, 1, 3, false⟩
-def laneCTopConnectorMiddle : MarkedRect := ⟨0, 2, 1, 1, false⟩
+def partCTopConnector : MarkedRect := ⟨0, 1, 1, 3, false⟩
+def partCTopConnectorMiddle : MarkedRect := ⟨0, 2, 1, 1, false⟩
 
  
 
-theorem laneC_subpath_len_le {ξ : ℝ} {f : ℂ → ℝ} {δ : ℝ → ℂ}
+theorem partC_subpath_len_le {ξ : ℝ} {f : ℂ → ℝ} {δ : ℝ → ℂ}
     {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
     lfppLen ξ f (LFPP.subPath δ a b) ≤ lfppLen ξ f δ := by
   rw [LFPP.lfppLen_subPath δ hab, LFPP.lfppLen_eq]
@@ -38,24 +38,24 @@ theorem laneC_subpath_len_le {ξ : ℝ} {f : ℂ → ℝ} {δ : ℝ → ℂ}
 
  
 
-theorem laneC_top_connector_middle
+theorem partC_top_connector_middle
     {δ : ℝ → ℂ}
-    (hδ : AdmPath laneCTopConnector.toSet
-      laneCTopConnector.side₁ laneCTopConnector.side₂ δ) :
+    (hδ : AdmPath partCTopConnector.toSet
+      partCTopConnector.side₁ partCTopConnector.side₂ δ) :
     ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧ b ≤ 1 ∧
-      AdmPath laneCTopConnectorMiddle.toSet
-        laneCTopConnectorMiddle.side₁ laneCTopConnectorMiddle.side₂
+      AdmPath partCTopConnectorMiddle.toSet
+        partCTopConnectorMiddle.side₁ partCTopConnectorMiddle.side₂
         (LFPP.subPath δ a b) ∧
-      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ laneCDoublePrimeCross := by
+      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ partCDoublePrimeCross := by
   obtain ⟨z, hz, w, hw, hδp, hδU⟩ := hδ
   have hδ0 : (δ 0).im = 1 := by
     rw [hδp.source]
-    norm_num [laneCTopConnector, MarkedRect.side₁,
+    norm_num [partCTopConnector, MarkedRect.side₁,
       Complex.mem_reProdIm] at hz
     exact hz.2
   have hδ1 : (δ 1).im = 4 := by
     rw [hδp.target]
-    norm_num [laneCTopConnector, MarkedRect.side₂,
+    norm_num [partCTopConnector, MarkedRect.side₂,
       Complex.mem_reProdIm] at hw
     exact hw.2
   obtain ⟨a, b, ha0, hab, hb1, ha, hb, hmid⟩ :=
@@ -74,70 +74,70 @@ theorem laneC_top_connector_middle
     intro t ht
     constructor <;> nlinarith [ht.1, ht.2]
   have hδrect : ∀ t ∈ Icc a b,
-      δ t ∈ laneCTopConnectorMiddle.toSet := by
+      δ t ∈ partCTopConnectorMiddle.toSet := by
     intro t ht
     have hfull := hδU t (Icc_subset_Icc ha0 hb1 ht)
     have hvertical := hmid t ht
-    norm_num [laneCTopConnectorMiddle, laneCTopConnector,
+    norm_num [partCTopConnectorMiddle, partCTopConnector,
       MarkedRect.toSet, Complex.mem_reProdIm] at hfull hvertical ⊢
     exact ⟨hfull.1, hvertical⟩
-  have hmiddle : AdmPath laneCTopConnectorMiddle.toSet
-      laneCTopConnectorMiddle.side₁ laneCTopConnectorMiddle.side₂
+  have hmiddle : AdmPath partCTopConnectorMiddle.toSet
+      partCTopConnectorMiddle.side₁ partCTopConnectorMiddle.side₂
       (LFPP.subPath δ a b) := by
     refine ⟨δ a, ?_, δ b, ?_,
       LFPP.isPiecewiseC1Path_subPath hδp ha0 hab' hb1, ?_⟩
     · have h := hδrect a ⟨le_rfl, hab⟩
-      norm_num [laneCTopConnectorMiddle, MarkedRect.side₁,
+      norm_num [partCTopConnectorMiddle, MarkedRect.side₁,
         MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨h.1, ha⟩
     · have h := hδrect b ⟨hab, le_rfl⟩
-      norm_num [laneCTopConnectorMiddle, MarkedRect.side₂,
+      norm_num [partCTopConnectorMiddle, MarkedRect.side₂,
         MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨h.1, hb⟩
     · intro t ht
       exact hδrect _ (hsub t ht)
   refine ⟨a, b, ha0, hab', hb1, hmiddle, ?_⟩
   rintro x ⟨t, ht, rfl⟩
-  exact (laneC_double_prime_long_rect_subset (0 : Fin 8))
+  exact (partC_double_prime_long_rect_subset (0 : Fin 8))
     (by
       have h := hδrect _ (hsub t ht)
-      norm_num [laneCTopConnectorMiddle, laneCDoublePrimeLongRect,
+      norm_num [partCTopConnectorMiddle, partCDoublePrimeLongRect,
         LFPP.subPath, MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩, h.2⟩)
 
  
 
 
-theorem laneC_top_connector_meets_both
+theorem partC_top_connector_meets_both
     {γ₀ γ₁ δ : ℝ → ℂ}
-    (hγ₀ : AdmPath (laneCDoublePrimeLongRect 0).toSet
-      (laneCDoublePrimeLongRect 0).side₁
-      (laneCDoublePrimeLongRect 0).side₂ γ₀)
-    (hγ₁ : AdmPath (laneCDoublePrimeLongRect 1).toSet
-      (laneCDoublePrimeLongRect 1).side₁
-      (laneCDoublePrimeLongRect 1).side₂ γ₁)
-    (hδ : AdmPath laneCTopConnector.toSet
-      laneCTopConnector.side₁ laneCTopConnector.side₂ δ) :
+    (hγ₀ : AdmPath (partCDoublePrimeLongRect 0).toSet
+      (partCDoublePrimeLongRect 0).side₁
+      (partCDoublePrimeLongRect 0).side₂ γ₀)
+    (hγ₁ : AdmPath (partCDoublePrimeLongRect 1).toSet
+      (partCDoublePrimeLongRect 1).side₁
+      (partCDoublePrimeLongRect 1).side₂ γ₁)
+    (hδ : AdmPath partCTopConnector.toSet
+      partCTopConnector.side₁ partCTopConnector.side₂ δ) :
     ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧ b ≤ 1 ∧
-      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ laneCDoublePrimeCross ∧
+      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ partCDoublePrimeCross ∧
       (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         γ₀ s = LFPP.subPath δ a b t) ∧
       (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         γ₁ s = LFPP.subPath δ a b t) := by
   obtain ⟨a, b, ha0, hab, hb1, hmid, hring⟩ :=
-    laneC_top_connector_middle hδ
+    partC_top_connector_middle hδ
   have hmeet₀ : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
       γ₀ s = LFPP.subPath δ a b t := by
-    apply hv_meet (H := laneCDoublePrimeLongRect 0)
-      (V := laneCTopConnectorMiddle)
-    all_goals first | assumption | norm_num [laneCDoublePrimeLongRect,
-      laneCTopConnectorMiddle]
+    apply hv_meet (H := partCDoublePrimeLongRect 0)
+      (V := partCTopConnectorMiddle)
+    all_goals first | assumption | norm_num [partCDoublePrimeLongRect,
+      partCTopConnectorMiddle]
   have hmeet₁ : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
       γ₁ s = LFPP.subPath δ a b t := by
-    apply hv_meet (H := laneCDoublePrimeLongRect 1)
-      (V := laneCTopConnectorMiddle)
-    all_goals first | assumption | norm_num [laneCDoublePrimeLongRect,
-      laneCTopConnectorMiddle]
+    apply hv_meet (H := partCDoublePrimeLongRect 1)
+      (V := partCTopConnectorMiddle)
+    all_goals first | assumption | norm_num [partCDoublePrimeLongRect,
+      partCTopConnectorMiddle]
   exact ⟨a, b, ha0, hab, hb1, hring, hmeet₀, hmeet₁⟩
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

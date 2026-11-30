@@ -11,16 +11,16 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA2_shifted_lower_tail_rate {D T C c : ℝ}
+theorem partA2_shifted_lower_tail_rate {D T C c : ℝ}
     (hD : 1 ≤ D) (hT : max (3 * D) (D^2) < T)
     (hC : 0 ≤ C) (hc : 0 < c) :
     C * Real.exp (-c * (Real.log (T / D))^2) ≤
       C * Real.exp (-(c / 4) * (Real.log T)^2) := by
-  obtain ⟨_, hrate⟩ := laneA2_shifted_sq_rate hD hT
+  obtain ⟨_, hrate⟩ := partA2_shifted_sq_rate hD hT
   apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hC
   nlinarith [mul_le_mul_of_nonneg_left hrate hc.le]
 
-theorem laneA2_shifted_upper_tail_rate {D₁ D₂ T C₁ C₂ c₁ c₂ : ℝ}
+theorem partA2_shifted_upper_tail_rate {D₁ D₂ T C₁ C₂ c₁ c₂ : ℝ}
     (hD₁ : 1 ≤ D₁) (hD₂ : 1 ≤ D₂)
     (hT₁ : max (3 * D₁) (D₁^2) < T)
     (hT₂ : max (3 * D₂) (D₂^2) < T)
@@ -40,8 +40,8 @@ theorem laneA2_shifted_upper_tail_rate {D₁ D₂ T C₁ C₂ c₁ c₂ : ℝ}
     exact Real.log_pos (hlog3.trans (Real.log_lt_log (by norm_num) hT3))
   have hr : 0 ≤ (Real.log T)^2 / Real.log (Real.log T) :=
     div_nonneg (sq_nonneg _) hloglog.le
-  have hshift₁ := laneA_shifted_log_rate hD₁ hT₁
-  have hshift₂ := laneA_shifted_log_rate hD₂ hT₂
+  have hshift₁ := partA_shifted_log_rate hD₁ hT₁
+  have hshift₂ := partA_shifted_log_rate hD₂ hT₂
   have hr4 : 0 ≤ (Real.log T)^2 /
       (4 * Real.log (Real.log T)) := by positivity
   have hbase₁ : (min c₁ c₂ / 4) * (Real.log T)^2 /

@@ -51,7 +51,7 @@ private lemma eventual_dyadic_constant_bounds
 theorem whiteNoiseMedianPowerWindow_proved : Inputs.WhiteNoiseMedianPowerWindow := by
   intro ξ Q hQ Ω _ P W hW δ hδ
   obtain ⟨c, C, hc, hC, hwindow⟩ :=
-    DG20Conc.laneB_whiteNoise_median_window ξ Q hQ (δ / 2) (by linarith : 0 < δ / 2)
+    DG20Conc.partB_whiteNoise_median_window ξ Q hQ (δ / 2) (by linarith : 0 < δ / 2)
   have hbounds := eventual_dyadic_constant_bounds
     (a := 1 - (ξ : ℝ) * Q) hδ hc hC
   filter_upwards [hbounds] with n hn

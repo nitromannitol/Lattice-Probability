@@ -21,7 +21,7 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
 
 
-theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
+theorem partB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
     {c : ℝ≥0∞} (C : SiteCirc ξ f z c) {U : Set ℂ}
     (hU : SiteCirc.Sub U z) :
     ∃ (W : ℝ → ℂ) (a b : ℂ),
@@ -59,7 +59,7 @@ theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
       C.hB C.hR
     exact ⟨s, hs, t, ht, e⟩
   obtain ⟨W, hpW, hmW, htrace, hcost⟩ :=
-    laneB_four_crossings_walk (ξ := ξ) (f := f) hpB hpL hpT hpR
+    partB_four_crossings_walk (ξ := ξ) (f := f) hpB hpL hpT hpR
       (fun t ht => hUB (hmB t ht))
       (fun t ht => hUL (hmL t ht))
       (fun t ht => hUT (hmT t ht))

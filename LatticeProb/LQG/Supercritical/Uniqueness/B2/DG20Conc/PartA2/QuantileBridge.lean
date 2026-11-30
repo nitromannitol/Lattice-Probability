@@ -32,7 +32,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
-theorem laneA2_LambdaN_mono {Ω : Type*} [MeasurableSpace Ω]
+theorem partA2_LambdaN_mono {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (W : WNSpace → Ω → ℝ) (ξ : ℝ) (p : ℝ≥0∞)
     {j m : ℕ} (hjm : j ≤ m) :
     LambdaN ξ W P j p ≤ LambdaN ξ W P m p := by
@@ -45,7 +45,7 @@ theorem laneA2_LambdaN_mono {Ω : Type*} [MeasurableSpace Ω]
       ((Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)).trans hjm)))
 
  
-theorem laneA2_lambdaN_le_B_ellN
+theorem partA2_lambdaN_le_B_ellN
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     (ξ : ℝ) {p B : ℝ} (hp : 0 < p) (hpHalf : p ≤ 1 / 2)
@@ -81,7 +81,7 @@ theorem laneA2_lambdaN_le_B_ellN
  
 
 
-theorem laneA2_three_octave_of_local_eq698
+theorem partA2_three_octave_of_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     (ξ : ℝ) {p B D : ℝ} (hp : 0 < p) (hpHalf : p ≤ 1 / 2)
@@ -105,20 +105,20 @@ theorem laneA2_three_octave_of_local_eq698
     T20B.ellN_le_lambdaN hpq0 hpq m
   have hprev : lambdaN ξ W P (m - 3) ≤
       B * ellN ξ W P (m - 3) (ENNReal.ofReal p) :=
-    laneA2_lambdaN_le_B_ellN P hW ξ hp hpHalf
-      ((laneA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
+    partA2_lambdaN_le_B_ellN P hW ξ hp hpHalf
+      ((partA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
         (Nat.sub_le m 3)).trans hΛ)
   have h₁ : m - 3 + 1 < m := by omega
   have h₂ : m - 3 + 2 < m := by omega
   have h₃ : m - 3 + 3 = m := by omega
   have hs₁ := hstep (m - 3) (by omega)
-    ((laneA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
+    ((partA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
       (by omega : m - 3 ≤ m)).trans hΛ)
   have hs₂ := hstep (m - 3 + 1) h₁
-    ((laneA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
+    ((partA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
       (by omega : m - 3 + 1 ≤ m)).trans hΛ)
   have hs₃ := hstep (m - 3 + 2) h₂
-    ((laneA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
+    ((partA2_LambdaN_mono P W ξ (ENNReal.ofReal p)
       (by omega : m - 3 + 2 ≤ m)).trans hΛ)
   have hDB : 0 ≤ D * B := by positivity
   have hchain : lambdaN ξ W P m ≤

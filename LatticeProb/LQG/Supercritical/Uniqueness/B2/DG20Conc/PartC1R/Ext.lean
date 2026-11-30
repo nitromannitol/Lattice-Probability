@@ -23,43 +23,43 @@ open Set Complex
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-def laneC1RSegPath (x y : ℂ) : Path x y where
+def partC1RSegPath (x y : ℂ) : Path x y where
   toFun t := x + ((t : ℝ) : ℂ) * (y - x)
   continuous_toFun := by fun_prop
   source' := by simp
   target' := by simp
 
-theorem laneC1RSegPath_mem (x y : ℂ) {z : ℂ} (hz : z ∈ range (laneC1RSegPath x y)) :
+theorem partC1RSegPath_mem (x y : ℂ) {z : ℂ} (hz : z ∈ range (partC1RSegPath x y)) :
     ∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ z = x + (s : ℂ) * (y - x) := by
   obtain ⟨t, rfl⟩ := hz
   exact ⟨t, t.2.1, t.2.2, rfl⟩
 
  
-def laneC1ROut (e : ℂ) : ℂ := if e.re = 0 then e - 1 else e + I
+def partC1ROut (e : ℂ) : ℂ := if e.re = 0 then e - 1 else e + I
 
  
-def laneC1RCorner : ℂ := -1 + 2 * I
+def partC1RCorner : ℂ := -1 + 2 * I
 
  
-def laneC1RExt (e₁ e₂ : ℂ) : Path e₁ e₂ :=
-  (((laneC1RSegPath e₁ (laneC1ROut e₁)).trans
-      (laneC1RSegPath (laneC1ROut e₁) laneC1RCorner)).trans
-    (laneC1RSegPath laneC1RCorner (laneC1ROut e₂))).trans
-    (laneC1RSegPath (laneC1ROut e₂) e₂)
+def partC1RExt (e₁ e₂ : ℂ) : Path e₁ e₂ :=
+  (((partC1RSegPath e₁ (partC1ROut e₁)).trans
+      (partC1RSegPath (partC1ROut e₁) partC1RCorner)).trans
+    (partC1RSegPath partC1RCorner (partC1ROut e₂))).trans
+    (partC1RSegPath (partC1ROut e₂) e₂)
 
  
-def laneC1RBdry (e : ℂ) : Prop :=
+def partC1RBdry (e : ℂ) : Prop :=
   0 ≤ e.re ∧ e.re < 1 ∧ 0 < e.im ∧ e.im ≤ 1 ∧ (e.re = 0 ∨ e.im = 1)
 
  
-def laneC1RExtGood (e₁ e₂ z : ℂ) : Prop :=
+def partC1RExtGood (e₁ e₂ z : ℂ) : Prop :=
   (z.re ≤ 0 ∨ 1 ≤ z.im) ∧
     ((0 ≤ z.re ∧ z.re ≤ 1 ∧ 0 ≤ z.im ∧ z.im ≤ 1) → z = e₁ ∨ z = e₂) ∧
     z.re < 1 ∧ (e₁.re ≠ 0 → e₂.re ≠ 0 → 0 < z.re ∨ z.im = 2)
 
-theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
+theorem partC1R_spoke_good {e : ℂ} (he : partC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
     (_hs1 : s ≤ 1) :
-    let z := e + (s : ℂ) * (laneC1ROut e - e)
+    let z := e + (s : ℂ) * (partC1ROut e - e)
     (z.re ≤ 0 ∨ 1 ≤ z.im) ∧
       ((0 ≤ z.re ∧ z.re ≤ 1 ∧ 0 ≤ z.im ∧ z.im ≤ 1) → z = e) ∧
       z.re < 1 ∧ (e.re ≠ 0 → 0 < z.re) := by
@@ -67,7 +67,7 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
   intro z
   by_cases h : e.re = 0
   · have hz : z = e - (s : ℂ) := by
-      simp only [z, laneC1ROut, ite_eq_left h]
+      simp only [z, partC1ROut, ite_eq_left h]
       ring
     have hzre : z.re = -s := by rw [hz]; simp [h]
     refine ⟨Or.inl (by rw [hzre]; linarith), fun hsq => ?_, by rw [hzre]; linarith,
@@ -77,7 +77,7 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
     simp
   · have him : e.im = 1 := hside.resolve_left h
     have hz : z = e + (s : ℂ) * I := by
-      simp only [z, laneC1ROut, ite_eq_right h]
+      simp only [z, partC1ROut, ite_eq_right h]
       ring
     have hzre : z.re = e.re := by rw [hz]; simp
     have hzim : z.im = 1 + s := by rw [hz]; simp [him]
@@ -87,9 +87,9 @@ theorem laneC1R_spoke_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤
     rw [hz, this]
     simp
 
-theorem laneC1R_rim_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
+theorem partC1R_rim_good {e : ℂ} (he : partC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s)
     (_hs1 : s ≤ 1) :
-    let z := laneC1ROut e + (s : ℂ) * (laneC1RCorner - laneC1ROut e)
+    let z := partC1ROut e + (s : ℂ) * (partC1RCorner - partC1ROut e)
     (z.re ≤ 0 ∨ 1 ≤ z.im) ∧
       ¬(0 ≤ z.re ∧ z.re ≤ 1 ∧ 0 ≤ z.im ∧ z.im ≤ 1) ∧
       z.re < 1 ∧ (e.re ≠ 0 → z.im = 2) := by
@@ -97,17 +97,17 @@ theorem laneC1R_rim_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s
   intro z
   by_cases h : e.re = 0
   · have hzre : z.re = -1 := by
-      simp only [z, laneC1ROut, ite_eq_left h, laneC1RCorner]
+      simp only [z, partC1ROut, ite_eq_left h, partC1RCorner]
       simp [h]
     refine ⟨Or.inl (by rw [hzre]; norm_num), fun hsq => by linarith [hsq.1],
       by rw [hzre]; norm_num, fun hne => absurd h hne⟩
   · have him : e.im = 1 := hside.resolve_left h
     have hzim : z.im = 2 := by
-      simp only [z, laneC1ROut, ite_eq_right h, laneC1RCorner]
+      simp only [z, partC1ROut, ite_eq_right h, partC1RCorner]
       simp [him]
       norm_num
     have hzre : z.re = e.re - s * (1 + e.re) := by
-      simp only [z, laneC1ROut, ite_eq_right h, laneC1RCorner]
+      simp only [z, partC1ROut, ite_eq_right h, partC1RCorner]
       simp
       ring
     refine ⟨Or.inr (by rw [hzim]; norm_num), fun hsq => by linarith [hsq.2.2.2],
@@ -115,35 +115,35 @@ theorem laneC1R_rim_good {e : ℂ} (he : laneC1RBdry e) {s : ℝ} (hs0 : 0 ≤ s
     rw [hzre]
     nlinarith [mul_nonneg hs0 (by linarith : (0 : ℝ) ≤ 1 + e.re)]
 
-theorem laneC1RExt_good {e₁ e₂ : ℂ} (h₁ : laneC1RBdry e₁) (h₂ : laneC1RBdry e₂)
-    (t : unitInterval) : laneC1RExtGood e₁ e₂ (laneC1RExt e₁ e₂ t) := by
-  suffices h : ∀ z ∈ range (laneC1RExt e₁ e₂), laneC1RExtGood e₁ e₂ z from h _ ⟨t, rfl⟩
+theorem partC1RExt_good {e₁ e₂ : ℂ} (h₁ : partC1RBdry e₁) (h₂ : partC1RBdry e₂)
+    (t : unitInterval) : partC1RExtGood e₁ e₂ (partC1RExt e₁ e₂ t) := by
+  suffices h : ∀ z ∈ range (partC1RExt e₁ e₂), partC1RExtGood e₁ e₂ z from h _ ⟨t, rfl⟩
   intro z hmem
-  simp only [laneC1RExt, Path.trans_range, mem_union] at hmem
+  simp only [partC1RExt, Path.trans_range, mem_union] at hmem
   rcases hmem with ((hA | hB) | hC) | hD
-  · obtain ⟨s, hs0, hs1, hz⟩ := laneC1RSegPath_mem _ _ hA
-    obtain ⟨ha, hb, hc, hd⟩ := laneC1R_spoke_good h₁ hs0 hs1
+  · obtain ⟨s, hs0, hs1, hz⟩ := partC1RSegPath_mem _ _ hA
+    obtain ⟨ha, hb, hc, hd⟩ := partC1R_spoke_good h₁ hs0 hs1
     rw [hz]
     exact ⟨ha, fun hsq => Or.inl (hb hsq), hc, fun hne _ => Or.inl (hd hne)⟩
-  · obtain ⟨s, hs0, hs1, hz⟩ := laneC1RSegPath_mem _ _ hB
-    obtain ⟨ha, hb, hc, hd⟩ := laneC1R_rim_good h₁ hs0 hs1
+  · obtain ⟨s, hs0, hs1, hz⟩ := partC1RSegPath_mem _ _ hB
+    obtain ⟨ha, hb, hc, hd⟩ := partC1R_rim_good h₁ hs0 hs1
     rw [hz]
     exact ⟨ha, fun hsq => absurd hsq hb, hc, fun hne _ => Or.inr (hd hne)⟩
-  · obtain ⟨s, hs0, hs1, hz⟩ := laneC1RSegPath_mem _ _ hC
-    have e : laneC1RCorner + (s : ℂ) * (laneC1ROut e₂ - laneC1RCorner) =
-        laneC1ROut e₂ + ((1 - s : ℝ) : ℂ) * (laneC1RCorner - laneC1ROut e₂) := by
+  · obtain ⟨s, hs0, hs1, hz⟩ := partC1RSegPath_mem _ _ hC
+    have e : partC1RCorner + (s : ℂ) * (partC1ROut e₂ - partC1RCorner) =
+        partC1ROut e₂ + ((1 - s : ℝ) : ℂ) * (partC1RCorner - partC1ROut e₂) := by
       push_cast
       ring
-    obtain ⟨ha, hb, hc, hd⟩ := laneC1R_rim_good h₂ (by linarith : (0 : ℝ) ≤ 1 - s)
+    obtain ⟨ha, hb, hc, hd⟩ := partC1R_rim_good h₂ (by linarith : (0 : ℝ) ≤ 1 - s)
       (by linarith : 1 - s ≤ 1)
     rw [hz, e]
     exact ⟨ha, fun hsq => absurd hsq hb, hc, fun _ hne => Or.inr (hd hne)⟩
-  · obtain ⟨s, hs0, hs1, hz⟩ := laneC1RSegPath_mem _ _ hD
-    have e : laneC1ROut e₂ + (s : ℂ) * (e₂ - laneC1ROut e₂) =
-        e₂ + ((1 - s : ℝ) : ℂ) * (laneC1ROut e₂ - e₂) := by
+  · obtain ⟨s, hs0, hs1, hz⟩ := partC1RSegPath_mem _ _ hD
+    have e : partC1ROut e₂ + (s : ℂ) * (e₂ - partC1ROut e₂) =
+        e₂ + ((1 - s : ℝ) : ℂ) * (partC1ROut e₂ - e₂) := by
       push_cast
       ring
-    obtain ⟨ha, hb, hc, hd⟩ := laneC1R_spoke_good h₂ (by linarith : (0 : ℝ) ≤ 1 - s)
+    obtain ⟨ha, hb, hc, hd⟩ := partC1R_spoke_good h₂ (by linarith : (0 : ℝ) ≤ 1 - s)
       (by linarith : 1 - s ≤ 1)
     rw [hz, e]
     exact ⟨ha, fun hsq => Or.inr (hb hsq), hc, fun _ hne => Or.inl (hd hne)⟩

@@ -13,7 +13,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneA2_lower_tail_absorb
+theorem partA2_lower_tail_absorb
     {ξ A Cg Cu cu S M T : ℝ} (hξ : 0 < ξ) (hA : 0 < A)
     (hCg : 0 ≤ Cg) (hCu : 0 ≤ Cu)
     (he : Real.exp (|ξ| * M) = S)
@@ -23,17 +23,17 @@ theorem laneA2_lower_tail_absorb
       ENNReal.ofReal ((Cg + Cu) * Real.exp
         (-(min (3 / (4 * ξ^2 * A^2 * Real.log 4)) (cu / 4)) *
           (Real.log T)^2)) := by
-  have hG := laneA2_coarse_rate_eq hξ hA he hlog
+  have hG := partA2_coarse_rate_eq hξ hA he hlog
   have hU : -cu * (Real.log S)^2 = -(cu / 4) * (Real.log T)^2 := by
     rw [hlog]
     ring
   rw [hG, hU]
   simpa only [neg_mul] using
-    (laneA2_two_exp (c₁ := 3 / (4 * ξ^2 * A^2 * Real.log 4))
+    (partA2_two_exp (c₁ := 3 / (4 * ξ^2 * A^2 * Real.log 4))
       (c₂ := cu / 4) hCg hCu (sq_nonneg (Real.log T)))
 
  
-theorem laneA2_upper_tail_absorb
+theorem partA2_upper_tail_absorb
     {ξ A Cg Cu cu S M T : ℝ} (hξ : 0 < ξ) (hA : 0 < A)
     (hCg : 0 ≤ Cg) (hCu : 0 ≤ Cu) (hcu : 0 ≤ cu)
     (hS : 6 < S) (hSsq : S ^ 2 = T)
@@ -59,12 +59,12 @@ theorem laneA2_upper_tail_absorb
     dsimp [cg]
     positivity
   have hgrate : cg * k * q ≤ (M / A)^2 * 3 / Real.log 4 := by
-    rw [laneA2_coarse_rate_eq hξ hA he hlog]
+    rw [partA2_coarse_rate_eq hξ hA he hlog]
     simpa only [cg, k, q, mul_assoc] using
-      (mul_le_mul_of_nonneg_left (laneA2_loglog_rate_le_sq hT) hcg)
+      (mul_le_mul_of_nonneg_left (partA2_loglog_rate_le_sq hT) hcg)
   have hurate : (cu / 16) * q ≤
       cu * ((Real.log (S / 2))^2 / Real.log (Real.log (S / 2))) := by
-    have hr := laneA2_sqrt_shifted_log_rate hS hSsq hlog
+    have hr := partA2_sqrt_shifted_log_rate hS hSsq hlog
     have hc := mul_le_mul_of_nonneg_left hr hcu
     calc
       (cu / 16) * q = cu *
@@ -88,7 +88,7 @@ theorem laneA2_upper_tail_absorb
       add_le_add (ENNReal.ofReal_le_ofReal hG) (ENNReal.ofReal_le_ofReal hU)
     _ ≤ ENNReal.ofReal ((Cg + Cu) * Real.exp (-(min (cg * k) (cu / 16)) * q)) := by
       simpa only [neg_mul] using
-        (laneA2_two_exp (c₁ := cg * k) (c₂ := cu / 16) hCg hCu hq)
+        (partA2_two_exp (c₁ := cg * k) (c₂ := cu / 16) hCg hCu hq)
     _ = _ := rfl
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

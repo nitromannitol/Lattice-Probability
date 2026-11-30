@@ -22,7 +22,7 @@ universe u
 
 theorem j1_round_source_cutoff_raw_tails
     {ξ p : ℝ} (hξ : 0 < ξ)
-    (hunit : LaneA2HasUnitTails.{u} ξ p)
+    (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
     (C : ℝ) (hC : 0 ≤ C) :
@@ -36,7 +36,7 @@ theorem j1_round_source_cutoff_raw_tails
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
         (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         let T' := T^(1 / 2 : ℝ)
@@ -54,7 +54,7 @@ theorem j1_round_source_cutoff_raw_tails
     hCN, hcN, hCP, hcP, hK₀, hfull⟩ :=
     j1_round_source_full_tails_half hunit hp hpHalf Q hε C hC
   obtain ⟨Cg, cg, hCg, hcg, hbad⟩ :=
-    laneB_Xbig_real_gaussian_tail_uniform Q
+    partB_Xbig_real_gaussian_tail_uniform Q
   refine ⟨CN, cN, CP, cP, Cg, cg, K₀,
     hCN, hcN, hCP, hcP, hCg, hcg, hK₀, ?_⟩
   intro Ω _ P W hW K n hK hKn hH T hT
@@ -63,8 +63,8 @@ theorem j1_round_source_cutoff_raw_tails
   have hK6 : 6 ≤ K := by omega
   have hr : j1SourceRadius Q K ≤ 1 / 4 :=
     j1_source_radius_le_quarter Q K hε hK6
-  have hm : laneBCoarseIndex Q K + 1 ≤ K :=
-    laneB_coarseIndex_add_one_le Q K hε (by omega)
+  have hm : partBCoarseIndex Q K + 1 ≤ K :=
+    partB_coarseIndex_add_one_le Q K hε (by omega)
   have hT1 : 1 < T := by
     have hKpos : (0 : ℝ) < K := by exact_mod_cast (by omega : 0 < K)
     have ha : 0 < (K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀) :=
@@ -74,10 +74,10 @@ theorem j1_round_source_cutoff_raw_tails
   obtain ⟨hl, hu⟩ := hfull P W hW K n hK hKn hH
     (T^(1 / 2 : ℝ)) hhalf
   obtain ⟨htl, htu⟩ := j1_source_round_cutoff_transfer
-    P W hW Q ξ hξ K n (laneBCoarseIndex Q K) hm hr T
+    P W hW Q ξ hξ K n (partBCoarseIndex Q K) hm hr T
     (lambdaN ξ W P (n - K)) hT1
   have hg := hbad P W hW ((1 / (2 * ξ) : ℝ) * Real.log T)
-    (laneB_cutoff_log_pos _ _ (j1_half_cutoff_delta ξ hξ).1 hT1)
+    (partB_cutoff_log_pos _ _ (j1_half_cutoff_delta ξ hξ).1 hT1)
   exact ⟨htl.trans (add_le_add hl hg),
     htu.trans (add_le_add hu hg)⟩
 

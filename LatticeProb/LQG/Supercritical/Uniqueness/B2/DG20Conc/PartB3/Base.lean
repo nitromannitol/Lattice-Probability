@@ -24,7 +24,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneB3_phi_lower_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_phi_lower_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ A a T₀ : ℝ, 0 < A ∧ 0 < a ∧ 1 < T₀ ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -33,8 +33,8 @@ theorem laneB3_phi_lower_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
           T⁻¹ * (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q + ζ) * (K : ℝ)) * lambdaN (ξ : ℝ) W P 0} ≤
           ENNReal.ofReal (A * Real.exp (-a * (Real.log T) ^ 2)) := by
   obtain ⟨pa, ca, Ca, Cna, cna, Cpa, cpa, hpa, hpaH, hca, hCa, hCna, hcna, hCpa, hcpa,
-    hapr⟩ := laneB_apriori_unit_square_power_tails ξ Q hQ ζ hζ
-  obtain ⟨c0, C0, hc0, hC0, hwin⟩ := laneB_whiteNoise_median_window ξ Q hQ ζ hζ
+    hapr⟩ := partB_apriori_unit_square_power_tails ξ Q hQ ζ hζ
+  obtain ⟨c0, C0, hc0, hC0, hwin⟩ := partB_whiteNoise_median_window ξ Q hQ ζ hζ
   set y₀ : ℝ := 2 * (Real.log 3 + |Real.log ca| + |Real.log C0| + |Real.log Ca|) + 1 with hy₀
   have hl3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
   have h1 := abs_nonneg (Real.log ca)
@@ -89,7 +89,7 @@ theorem laneB3_phi_lower_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
 
  
 
-theorem laneB3_phi_upper_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_phi_upper_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ A a T₀ : ℝ, 0 < A ∧ 0 < a ∧ Real.exp 9 ≤ T₀ ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -98,8 +98,8 @@ theorem laneB3_phi_upper_tail_base (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
           lenObs (ξ : ℝ) (phiMN W P 0 K) (rectAB 1 1) ω} ≤
           ENNReal.ofReal (A * Real.exp (-a * (Real.log T) ^ 2 / Real.log (Real.log T))) := by
   obtain ⟨pa, ca, Ca, Cna, cna, Cpa, cpa, hpa, hpaH, hca, hCa, hCna, hcna, hCpa, hcpa,
-    hapr⟩ := laneB_apriori_unit_square_power_tails ξ Q hQ ζ hζ
-  obtain ⟨c0, C0, hc0, hC0, hwin⟩ := laneB_whiteNoise_median_window ξ Q hQ ζ hζ
+    hapr⟩ := partB_apriori_unit_square_power_tails ξ Q hQ ζ hζ
+  obtain ⟨c0, C0, hc0, hC0, hwin⟩ := partB_whiteNoise_median_window ξ Q hQ ζ hζ
   set y₀ : ℝ := 2 * (Real.log 3 + |Real.log ca| + |Real.log c0| + |Real.log Ca|) + 9
     with hy₀
   have hl3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)

@@ -24,11 +24,11 @@ theorem j1_cross_scale_law
     let r : ℝ := (2 : ℝ)⁻¹ ^ K
     let F : ℂ → ℂ := fun z => (r : ℂ) * z + c
     P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
-      (F '' laneCUnitUcross i)
-      (F '' laneCUnitInner i) (F '' laneCUnitOuter i) <
+      (F '' partCUnitUcross i)
+      (F '' partCUnitInner i) (F '' partCUnitOuter i) <
         ENNReal.ofReal r * t} =
     P {ω | crossLenIn ξ (fun z => phiMN W P 0 (n - K) z ω)
-      (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) < t} := by
+      (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) < t} := by
   dsimp only
   have hr : 0 < (2 : ℝ)⁻¹ ^ K := by positivity
   have hr0 : ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) ≠ 0 :=
@@ -40,17 +40,17 @@ theorem j1_cross_scale_law
     exact add_comm _ _
   have hevent :
       {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
-        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' laneCUnitUcross i)
-        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' laneCUnitInner i)
-        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' laneCUnitOuter i) <
+        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' partCUnitUcross i)
+        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' partCUnitInner i)
+        ((fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z + c) '' partCUnitOuter i) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) * t} =
       {ω | crossLenIn ξ (fun z => phiMN W P K n
         (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c) ω)
-        (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) < t} := by
+        (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) < t} := by
     ext ω
     simp only [Set.mem_ofPred_eq, hF]
     rw [j1_crossLen_image_affine ξ (fun z => phiMN W P K n z ω)
-      (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) hr c]
+      (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) hr c]
     have hg : (fun z : ℂ => phiMN W P K n
         (c + (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z) ω) =
         (fun z : ℂ => phiMN W P K n

@@ -39,9 +39,9 @@ universe u
 
 
 
-theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)
-    (hunit : LaneA2HasUnitTails.{u} (ξ : ℝ) p)
+    (hunit : PartA2HasUnitTails.{u} (ξ : ℝ) p)
     (ζ : ℝ) (hζ : 0 < ζ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ A a T₀ : ℝ, ∃ K₀ : ℕ, 0 < A ∧ 0 < a ∧ 1 < T₀ ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -55,9 +55,9 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
           ENNReal.ofReal (A * 4 ^ K * Real.exp (-a * (Real.log T) ^ 2)) := by
   obtain ⟨Cneg, cNeg, Cpos, cPos, hCn, hcn, hCp, hcp, hU⟩ := hunit
   obtain ⟨pa, ca, Ca, Cna, cna, Cpa, cpa, hpa, hpaH, hca, hCa, hCna, hcna, hCpa, hcpa,
-    hapr⟩ := laneB_apriori_unit_square_power_tails ξ Q hQ (ζ / 2) (by linarith)
-  obtain ⟨CO, σ2, hCO, hσ2, hObig⟩ := laneB_Obig_gaussian_tail
-  obtain ⟨K₁, hK₁⟩ := laneB3_sqrt_absorb C ζ hC hζ
+    hapr⟩ := partB_apriori_unit_square_power_tails ξ Q hQ (ζ / 2) (by linarith)
+  obtain ⟨CO, σ2, hCO, hσ2, hObig⟩ := partB_Obig_gaussian_tail
+  obtain ⟨K₁, hK₁⟩ := partB3_sqrt_absorb C ζ hC hζ
   have hξ : (0 : ℝ) < ξ := ξ.2
   set C₁ : ℝ := 164 + 6 * (ξ : ℝ) with hC₁def
   have hC₁ : 0 < C₁ := by positivity
@@ -118,7 +118,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
   obtain ⟨Y, -, hY, -, hYc, -⟩ := exists_C1_modification_phi hW
     (a := ((2 : ℝ) ^ K)⁻¹) (b := 1) (by positivity)
     (inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num)))
-  have hpath := laneB3_lower_pathwise hW hξ (k := K) (n := m') hK2 hm' Y
+  have hpath := partB3_lower_pathwise hW hξ (k := K) (n := m') hK2 hm' Y
     (fun x => hY x) hYc
   
   set B : ℝ := Real.exp (C * Real.sqrt (K : ℝ)) with hBdef
@@ -142,7 +142,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
           rw [hgdef, hg'def, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
           congr 1; ring
   
-  set J' := laneB3ShortFamily K with hJ'
+  set J' := partB3ShortFamily K with hJ'
   set E1 : Set Ω := {ω | y / (4 * C₁) ≤ Obig K Y ω} with hE1
   set E2 : Set Ω := {ω | ∃ j ∈ J', T20B.mrectLen (ξ : ℝ)
       (fun z => phiMN W P K (m' + K) z ω) K ((fun j : Circle × ℂ => j.1) j)
@@ -150,7 +150,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
       s⁻¹ * ellN (ξ : ℝ) W P (m' + K - K) (ENNReal.ofReal p) * (2 : ℝ)⁻¹ ^ K} with hE2
   set E3 : Set Ω := {ω | lenObs (ξ : ℝ) (phiMN W P 0 K) (rectAB 1 1) ω <
       s⁻¹ * (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q + ζ / 2) * (K : ℝ))} with hE3
-  have hmain := laneB_measure_le_of_ae_good_imp P
+  have hmain := partB_measure_le_of_ae_good_imp P
     {ω | lenObs (ξ : ℝ) (phiMN W P 0 (m' + K)) (rectAB 1 1) ω <
       T⁻¹ * g * lambdaN (ξ : ℝ) W P m'} ∅ (E1 ∪ E2 ∪ E3) (by
     filter_upwards [hpath] with ω hω hA hbad
@@ -161,7 +161,7 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
     have hO : Obig K Y ω < y / (4 * C₁) := h1
     have hm : Real.exp (-(y / 4)) * ellN (ξ : ℝ) W P m' (ENNReal.ofReal p) *
         (2 : ℝ)⁻¹ ^ K ≤ minShort (ξ : ℝ) W P K (m' + K) J'
-          (laneB3ShortFamily_nonempty K) ω := by
+          (partB3ShortFamily_nonempty K) ω := by
       refine Finset.le_inf' _ _ fun j hj => ?_
       by_contra hlt
       push Not at hlt
@@ -177,8 +177,8 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
             mul_le_mul_of_nonneg_left hBg (Real.exp_pos _).le
         _ = s⁻¹ * g' := by rw [hsinv]
         _ ≤ _ := this
-    have hfin := laneB3_lower_arith (C₁ := C₁) (O := Obig K Y ω) (y := y)
-      (m := minShort (ξ : ℝ) W P K (m' + K) J' (laneB3ShortFamily_nonempty K) ω)
+    have hfin := partB3_lower_arith (C₁ := C₁) (O := Obig K Y ω) (y := y)
+      (m := minShort (ξ : ℝ) W P K (m' + K) J' (partB3ShortFamily_nonempty K) ω)
       (Lk := lenN (ξ : ℝ) W P 1 1 K ω) (Ln := lenN (ξ : ℝ) W P 1 1 (m' + K) ω)
       (ell := ellN (ξ : ℝ) W P m' (ENNReal.ofReal p))
       (lam := lambdaN (ξ : ℝ) W P m') (g := g) (B := B) K hC₁ hO hm hLk hω hsand.1 hB hg0
@@ -200,12 +200,12 @@ theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
     have := mul_le_mul_of_nonneg_right hae (sq_nonneg y)
     linarith
   have hP2 : P E2 ≤ ENNReal.ofReal (36 * Cneg * 4 ^ K * Real.exp (-a * y ^ 2)) := by
-    have h := laneB_fine_short_finite_tail P hW hU K (m' + K) (by omega) J'
+    have h := partB_fine_short_finite_tail P hW hU K (m' + K) (by omega) J'
       (fun j : Circle × ℂ => j.1) (fun j : Circle × ℂ => j.2) s hs3
     refine h.trans ?_
     have hlogs : Real.log s = y / 4 := by rw [hsdef, Real.log_exp]
     rw [hlogs]
-    have hcard := laneB3ShortFamily_card_le K
+    have hcard := partB3ShortFamily_card_le K
     rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
     refine ENNReal.ofReal_le_ofReal ?_
     have hae : a ≤ cNeg / 16 := (min_le_right _ _).trans (min_le_left _ _)

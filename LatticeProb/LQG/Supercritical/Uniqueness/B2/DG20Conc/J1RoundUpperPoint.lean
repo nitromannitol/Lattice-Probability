@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_round_upper_pointwise
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ A CP cP : ℝ,
@@ -57,7 +57,7 @@ theorem j1_round_upper_pointwise
     j1_round_upper_parameter_shift G C hG hC K R hR1 hRK T hT
   have hD0 : 0 < D := by linarith
   have hB0 : 0 < B := Real.exp_pos _
-  have hs : 3 < s := (laneA2_shifted_sq_rate hD1 hstart).1
+  have hs : 3 < s := (partA2_shifted_sq_rate hD1 hstart).1
   have hT0 : 0 < T := (Real.exp_pos _).trans_le hT
   obtain ⟨_, hupper⟩ := j1_quantile_sandwich_of_induction
     P hW ξ hp (by linarith) hH
@@ -95,7 +95,7 @@ theorem j1_round_upper_pointwise
     intro ω hω
     exact (ENNReal.ofReal_le_ofReal hth).trans_lt hω
   have hraw := hcover P W hW K n hKn R hR c s hs
-  have hrate := laneA_shifted_log_rate hD1 hstart
+  have hrate := partA_shifted_log_rate hD1 hstart
   have hreal : (G * R) * (Cp * Real.exp
       (-cp * (Real.log s)^2 / Real.log (Real.log s))) ≤
       (G * Cp) * R * Real.exp

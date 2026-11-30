@@ -25,7 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
-def laneA4RBad {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams) (ξ Qe ζ : ℝ) (P : Measure Ω)
+def partA4RBad {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams) (ξ Qe ζ : ℝ) (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ) : Fin 4 → Set Ω
   | 0 => {ω | (2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ)) *
         (2 : ℝ) ^ (-(1 - ξ * Qe - ζ) * (K : ℝ)) * lambdaN ξ W P (n - K) <
@@ -33,47 +33,47 @@ def laneA4RBad {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams) (ξ Qe ζ : ℝ
   | 1 => {ω | lenObs ξ (psiMN Q W P 0 n) (rectAB 1 1) ω <
       ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ)))⁻¹ *
         (2 : ℝ) ^ (-(1 - ξ * Qe + ζ) * (K : ℝ)) * lambdaN ξ W P (n - K)}
-  | 2 => {ω | ∃ b ∈ laneSourceIdx Q K, ω ∈ j1RoundCutLowerEvent ξ Q W P K n
-      (laneBCoarseIndex Q K) ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b}
-  | 3 => {ω | ∃ b ∈ laneSourceIdx Q K, ω ∈ j1RoundCutUpperEvent ξ Q W P hW K n
-      (laneBCoarseIndex Q K) ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b}
+  | 2 => {ω | ∃ b ∈ partSourceIdx Q K, ω ∈ j1RoundCutLowerEvent ξ Q W P K n
+      (partBCoarseIndex Q K) ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b}
+  | 3 => {ω | ∃ b ∈ partSourceIdx Q K, ω ∈ j1RoundCutUpperEvent ξ Q W P hW K n
+      (partBCoarseIndex Q K) ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b}
 
  
-def laneA4RGood {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams) (ξ Qe ζ : ℝ) (P : Measure Ω)
+def partA4RGood {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams) (ξ Qe ζ : ℝ) (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ) : Set Ω :=
-  (⋃ i : Fin 4, toMeasurable P (laneA4RBad Q ξ Qe ζ P W hW n K i))ᶜ
+  (⋃ i : Fin 4, toMeasurable P (partA4RBad Q ξ Qe ζ P W hW n K i))ᶜ
 
-theorem laneA4RGood_measurableSet {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
+theorem partA4RGood_measurableSet {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
     (ξ Qe ζ : ℝ) (P : Measure Ω) (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ) :
-    MeasurableSet (laneA4RGood Q ξ Qe ζ P W hW n K) :=
+    MeasurableSet (partA4RGood Q ξ Qe ζ P W hW n K) :=
   (MeasurableSet.iUnion fun _ => measurableSet_toMeasurable _ _).compl
 
-theorem laneA4RGood_subset {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
+theorem partA4RGood_subset {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
     (ξ Qe ζ : ℝ) (P : Measure Ω) (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ) :
-    laneA4RGood Q ξ Qe ζ P W hW n K ⊆ laneA4Regular Q ξ Qe ζ P W hW n K := by
+    partA4RGood Q ξ Qe ζ P W hW n K ⊆ partA4Regular Q ξ Qe ζ P W hW n K := by
   intro ω hω
-  simp only [laneA4RGood, mem_compl_iff, mem_iUnion, not_exists] at hω
-  have h : ∀ i : Fin 4, ω ∉ laneA4RBad Q ξ Qe ζ P W hW n K i := fun i hi =>
+  simp only [partA4RGood, mem_compl_iff, mem_iUnion, not_exists] at hω
+  have h : ∀ i : Fin 4, ω ∉ partA4RBad Q ξ Qe ζ P W hW n K i := fun i hi =>
     hω i (subset_toMeasurable _ _ hi)
   refine ⟨not_lt.mp (h 0), not_lt.mp (h 1), fun b hb => ⟨fun h2 => h 2 ⟨b, hb, h2⟩,
     fun h3 => h 3 ⟨b, hb, h3⟩⟩⟩
 
-theorem laneA4RGood_compl_le {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
+theorem partA4RGood_compl_le {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
     (ξ Qe ζ : ℝ) (P : Measure Ω) (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ) :
-    P (laneA4RGood Q ξ Qe ζ P W hW n K)ᶜ ≤ ∑ i : Fin 4, P (laneA4RBad Q ξ Qe ζ P W hW n K i) := by
-  rw [laneA4RGood, compl_compl]
-  calc P (⋃ i : Fin 4, toMeasurable P (laneA4RBad Q ξ Qe ζ P W hW n K i))
-      ≤ ∑ i : Fin 4, P (toMeasurable P (laneA4RBad Q ξ Qe ζ P W hW n K i)) :=
+    P (partA4RGood Q ξ Qe ζ P W hW n K)ᶜ ≤ ∑ i : Fin 4, P (partA4RBad Q ξ Qe ζ P W hW n K i) := by
+  rw [partA4RGood, compl_compl]
+  calc P (⋃ i : Fin 4, toMeasurable P (partA4RBad Q ξ Qe ζ P W hW n K i))
+      ≤ ∑ i : Fin 4, P (toMeasurable P (partA4RBad Q ξ Qe ζ P W hW n K i)) :=
         measure_iUnion_fintype_le _ _
-    _ = ∑ i : Fin 4, P (laneA4RBad Q ξ Qe ζ P W hW n K i) := by
+    _ = ∑ i : Fin 4, P (partA4RBad Q ξ Qe ζ P W hW n K i) := by
         simp only [measure_toMeasurable]
 
  
-theorem laneA4R_weight_le_of_regular {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_weight_le_of_regular {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ Qe ζ : ℝ)
-    (γ : ℕ → ℕ → Ω → ℝ → ℂ) (n K : ℕ) (b : ℤ × ℤ) (hb : b ∈ laneSourceIdx Q K) (ω : Ω)
-    (hE : ω ∈ laneA4Regular Q ξ Qe ζ P W hW n K) :
-    laneA3HitWeight P W hW Q ξ γ n K b ω ≤
+    (γ : ℕ → ℕ → Ω → ℝ → ℂ) (n K : ℕ) (b : ℤ × ℤ) (hb : b ∈ partSourceIdx Q K) (ω : Ω)
+    (hE : ω ∈ partA4Regular Q ξ Qe ζ P W hW n K) :
+    partA3HitWeight P W hW Q ξ γ n K b ω ≤
       ENNReal.ofReal (((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) ^ 2 * (2 : ℝ) ^ ((ζ - ξ * Qe) * K)) *
         ENNReal.ofReal (Real.exp (ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) := by
   obtain ⟨-, h2, h34⟩ := hE
@@ -84,7 +84,7 @@ theorem laneA4R_weight_le_of_regular {Ω : Type*} [MeasurableSpace Ω] {P : Meas
   have hlam : 0 < lam := lambdaN_pos hW (n - K)
   set φ := phiMN W P 0 K (T20.dyCenter K b) ω
   set Lr := lenObs ξ (psiMN Q W P 0 n) (rectAB 1 1) ω
-  set A := laneA3Around P W hW Q ξ n K b ω
+  set A := partA3Around P W hW Q ξ n K b ω
   have hψ := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le n)
   have hLfin : rectLen ξ (fun x => psiMN Q W P 0 n x ω) (rectAB 1 1) ≠ ⊤ :=
     rectLen_ne_top (ξ := ξ) _ (by simp [rectAB]) (by simp [rectAB]) (hψ.cont ω)
@@ -118,10 +118,10 @@ theorem laneA4R_weight_le_of_regular {Ω : Type*} [MeasurableSpace Ω] {P : Meas
     have h1 : (0 : ℝ) < (2 : ℝ) ^ (-(1 - ξ * Qe + ζ) * (K : ℝ)) := by positivity
     simp only [lo]
     field_simp
-  calc laneA3HitWeight P W hW Q ξ γ n K b ω
+  calc partA3HitWeight P W hW Q ξ γ n K b ω
       ≤ A / rectLen ξ (fun z => psiMN Q W P 0 n z ω) (rectAB 1 1) := by
-        unfold laneA3HitWeight
-        by_cases hF : ω ∈ laneCEventualHit γ n K (laneBCoarseIndex Q K) b
+        unfold partA3HitWeight
+        by_cases hF : ω ∈ partCEventualHit γ n K (partBCoarseIndex Q K) b
         · rw [indicator_of_mem hF]
         · rw [indicator_of_notMem hF]; exact bot_le
     _ ≤ ENNReal.ofReal (τ * ((2 : ℝ)⁻¹ ^ K * lam) * Real.exp (ξ * φ)) / ENNReal.ofReal lo := by
@@ -133,7 +133,7 @@ theorem laneA4R_weight_le_of_regular {Ω : Type*} [MeasurableSpace Ω] {P : Meas
           ENNReal.ofReal (Real.exp (ξ * φ)) := ENNReal.ofReal_mul (by positivity)
 
  
-theorem laneA4R_hitProfile_lipschitz {ξ Q β : ℝ} (hξ : 0 < ξ) (hβ : Q ≤ β) :
+theorem partA4R_hitProfile_lipschitz {ξ Q β : ℝ} (hξ : 0 < ξ) (hβ : Q ≤ β) :
     (ξ * min ξ β - (min ξ β) ^ 2 / 2) - (ξ * min ξ Q - (min ξ Q) ^ 2 / 2) ≤
       (ξ + |Q|) * (β - Q) := by
   set y₁ := min ξ Q
@@ -162,7 +162,7 @@ theorem laneA4R_hitProfile_lipschitz {ξ Q β : ℝ} (hξ : 0 < ξ) (hβ : Q ≤
     _ = (ξ + |Q|) * (β - Q) := by ring
 
  
-theorem laneA4R_superexp_rate {c c' ε M : ℝ} (hc : 0 < c) (hc' : 0 < c') (hε0 : 0 < ε)
+theorem partA4R_superexp_rate {c c' ε M : ℝ} (hc : 0 < c) (hc' : 0 < c') (hε0 : 0 < ε)
     (hε : ε < 1 / 100) :
     ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K →
       c * (5 : ℝ) ^ K * Real.exp (-(c' * (Real.log ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ)))) ^ 2 /
@@ -175,9 +175,9 @@ theorem laneA4R_superexp_rate {c c' ε M : ℝ} (hc : 0 < c) (hc' : 0 < c') (hε
   have ha1 : a < 1 := by
     rw [ha, Real.log_lt_iff_lt_exp (by norm_num)]
     have := Real.add_one_lt_exp (by norm_num : (1 : ℝ) ≠ 0); linarith
-  obtain ⟨K₁, hK₁⟩ := laneA3R_eventually_log_le ((|Real.log c| + 2 + |M|) / (c' * a ^ 2))
+  obtain ⟨K₁, hK₁⟩ := partA3R_eventually_log_le ((|Real.log c| + 2 + |M|) / (c' * a ^ 2))
     (1 / 3 - 3 * ε) (by linarith)
-  obtain ⟨K₂, hK₂⟩ := laneA3R_eventually_log_le (3 / a) (2 / 3) (by norm_num)
+  obtain ⟨K₂, hK₂⟩ := partA3R_eventually_log_le (3 / a) (2 / 3) (by norm_num)
   refine ⟨max 2 (max K₁ K₂), fun K hK => ?_⟩
   have hK2 : 2 ≤ K := (le_max_left _ _).trans hK
   have hK1' : K₁ ≤ K := (le_max_left _ _).trans ((le_max_right _ _).trans hK)
@@ -199,7 +199,7 @@ theorem laneA4R_superexp_rate {c c' ε M : ℝ} (hc : 0 < c) (hc' : 0 < c') (hε
     rw [div_le_iff₀ ha0] at hx
     linarith
   have hlogℓ1 : 1 ≤ Real.log ℓ := by
-    have := laneA3R_one_lt_log_three.le
+    have := partA3R_one_lt_log_three.le
     exact this.trans (Real.log_le_log (by norm_num) hℓ3)
   have hlogℓK : Real.log ℓ ≤ L := by
     apply Real.log_le_log (by linarith)
@@ -224,7 +224,7 @@ theorem laneA4R_superexp_rate {c c' ε M : ℝ} (hc : 0 < c) (hc' : 0 < c') (hε
       norm_num
     rw [mul_pow, e1, ← e2]
   have hD : Real.log c + K * Real.log 5 + M * K * a ≤ (|Real.log c| + 2 + |M|) * K := by
-    have h5 := laneA3R_log_five_lt_two
+    have h5 := partA3R_log_five_lt_two
     have h1 : Real.log c ≤ |Real.log c| * K := by
       have := le_abs_self (Real.log c)
       nlinarith [abs_nonneg (Real.log c)]

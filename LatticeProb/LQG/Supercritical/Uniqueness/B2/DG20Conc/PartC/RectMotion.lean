@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF
 
-private theorem laneC_translate_set (x y a b : ℝ) :
+private theorem partC_translate_set (x y a b : ℝ) :
     (fun z : ℂ => z + (⟨x, y⟩ : ℂ)) '' (rectAB a b).toSet =
       (⟨x, y, a, b, true⟩ : MarkedRect).toSet := by
   ext z
@@ -33,7 +33,7 @@ private theorem laneC_translate_set (x y a b : ℝ) :
     rcases hz with ⟨⟨h₁, h₂⟩, ⟨h₃, h₄⟩⟩
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-private theorem laneC_translate_side₁ (x y a b : ℝ) :
+private theorem partC_translate_side₁ (x y a b : ℝ) :
     (fun z : ℂ => z + (⟨x, y⟩ : ℂ)) '' (rectAB a b).side₁ =
       (⟨x, y, a, b, true⟩ : MarkedRect).side₁ := by
   ext z
@@ -52,7 +52,7 @@ private theorem laneC_translate_side₁ (x y a b : ℝ) :
     change z.re - x = 0 ∧ 0 ≤ z.im - y ∧ z.im - y ≤ b
     exact ⟨by linarith, ⟨by linarith, by linarith⟩⟩
 
-private theorem laneC_translate_side₂ (x y a b : ℝ) :
+private theorem partC_translate_side₂ (x y a b : ℝ) :
     (fun z : ℂ => z + (⟨x, y⟩ : ℂ)) '' (rectAB a b).side₂ =
       (⟨x, y, a, b, true⟩ : MarkedRect).side₂ := by
   ext z
@@ -71,7 +71,7 @@ private theorem laneC_translate_side₂ (x y a b : ℝ) :
     change z.re - x = a ∧ 0 ≤ z.im - y ∧ z.im - y ≤ b
     exact ⟨by linarith, ⟨by linarith, by linarith⟩⟩
 
-private theorem laneC_rotate_set (x y a b : ℝ) :
+private theorem partC_rotate_set (x y a b : ℝ) :
     (fun z : ℂ => (circI : ℂ) * z + (⟨x + b, y⟩ : ℂ)) '' (rectAB a b).toSet =
       (⟨x, y, b, a, false⟩ : MarkedRect).toSet := by
   ext z
@@ -85,7 +85,7 @@ private theorem laneC_rotate_set (x y a b : ℝ) :
   constructor <;> intro h <;> rcases h with ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
-private theorem laneC_rotate_side₁ (x y a b : ℝ) :
+private theorem partC_rotate_side₁ (x y a b : ℝ) :
     (fun z : ℂ => (circI : ℂ) * z + (⟨x + b, y⟩ : ℂ)) '' (rectAB a b).side₁ =
       (⟨x, y, b, a, false⟩ : MarkedRect).side₁ := by
   ext z
@@ -100,7 +100,7 @@ private theorem laneC_rotate_side₁ (x y a b : ℝ) :
   constructor <;> intro h <;> refine ⟨?_, ?_⟩ <;>
     (try constructor) <;> linarith [h.1, h.2]
 
-private theorem laneC_rotate_side₂ (x y a b : ℝ) :
+private theorem partC_rotate_side₂ (x y a b : ℝ) :
     (fun z : ℂ => (circI : ℂ) * z + (⟨x + b, y⟩ : ℂ)) '' (rectAB a b).side₂ =
       (⟨x, y, b, a, false⟩ : MarkedRect).side₂ := by
   ext z
@@ -115,7 +115,7 @@ private theorem laneC_rotate_side₂ (x y a b : ℝ) :
   constructor <;> intro h <;> refine ⟨?_, ?_⟩ <;>
     (try constructor) <;> linarith [h.1, h.2]
 
-theorem laneC_rectLen_mrect_horizontal {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_rectLen_mrect_horizontal {ξ : ℝ} {f : ℂ → ℝ}
     (x y a b : ℝ) :
     (rectLen ξ f ⟨x, y, a, b, true⟩).toReal =
       T20B.mrectLen ξ f 0 1 (⟨x, y⟩ : ℂ) a b := by
@@ -124,9 +124,9 @@ theorem laneC_rectLen_mrect_horizontal {ξ : ℝ} {f : ℂ → ℝ}
       (fun z : ℂ => z + (⟨x, y⟩ : ℂ)) := by
     funext z
     simp [T20B.mot]
-  rw [hm, laneC_translate_set, laneC_translate_side₁, laneC_translate_side₂]
+  rw [hm, partC_translate_set, partC_translate_side₁, partC_translate_side₂]
 
-theorem laneC_rectLen_mrect_vertical {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_rectLen_mrect_vertical {ξ : ℝ} {f : ℂ → ℝ}
     (x y a b : ℝ) :
     (rectLen ξ f ⟨x, y, b, a, false⟩).toReal =
       T20B.mrectLen ξ f 0 circI (⟨x + b, y⟩ : ℂ) a b := by
@@ -135,23 +135,23 @@ theorem laneC_rectLen_mrect_vertical {ξ : ℝ} {f : ℂ → ℝ}
       (fun z : ℂ => (circI : ℂ) * z + (⟨x + b, y⟩ : ℂ)) := by
     funext z
     simp [T20B.mot]
-  rw [hm, laneC_rotate_set, laneC_rotate_side₁, laneC_rotate_side₂]
+  rw [hm, partC_rotate_set, partC_rotate_side₁, partC_rotate_side₂]
 
-def laneCTwelveMotionU (j : Fin 12) : Circle :=
-  if (laneCDoublePrimeTwelveRect j).horiz then 1 else circI
+def partCTwelveMotionU (j : Fin 12) : Circle :=
+  if (partCDoublePrimeTwelveRect j).horiz then 1 else circI
 
-def laneCTwelveMotionC (j : Fin 12) : ℂ :=
-  let R := laneCDoublePrimeTwelveRect j
+def partCTwelveMotionC (j : Fin 12) : ℂ :=
+  let R := partCDoublePrimeTwelveRect j
   if R.horiz then ⟨R.x0, R.y0⟩ else ⟨R.x0 + R.w, R.y0⟩
 
-theorem laneC_twelve_rect_mrect (ξ : ℝ) (f : ℂ → ℝ) (j : Fin 12) :
-    (rectLen ξ f (laneCDoublePrimeTwelveRect j)).toReal =
-      T20B.mrectLen ξ f 0 (laneCTwelveMotionU j)
-        (laneCTwelveMotionC j) 3 1 := by
+theorem partC_twelve_rect_mrect (ξ : ℝ) (f : ℂ → ℝ) (j : Fin 12) :
+    (rectLen ξ f (partCDoublePrimeTwelveRect j)).toReal =
+      T20B.mrectLen ξ f 0 (partCTwelveMotionU j)
+        (partCTwelveMotionC j) 3 1 := by
   fin_cases j <;>
-    simp [laneCDoublePrimeTwelveRect, laneCDoublePrimeLongRect,
-      laneCTopConnector, laneCBottomConnector, laneCLeftConnector,
-      laneCRightConnector, laneCTwelveMotionU, laneCTwelveMotionC,
-      laneC_rectLen_mrect_horizontal, laneC_rectLen_mrect_vertical]
+    simp [partCDoublePrimeTwelveRect, partCDoublePrimeLongRect,
+      partCTopConnector, partCBottomConnector, partCLeftConnector,
+      partCRightConnector, partCTwelveMotionU, partCTwelveMotionC,
+      partC_rectLen_mrect_horizontal, partC_rectLen_mrect_vertical]
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

@@ -42,11 +42,11 @@ theorem j1_round_around_image_source {K m : ℕ} (hmK : m ≤ K)
       LQGMetric.DDDF.T20.dyCenter K b) ''
         {z : ℂ | (2 : ℝ)^m < dist z 0 ∧
           dist z 0 < 2 * (2 : ℝ)^m} =
-      LaneCInputs.sourceAround K m b := by
+      PartCInputs.sourceAround K m b := by
   rw [j1_round_around_image _ _ (by positivity)]
   rw [j1_round_radius_eq hmK]
   have heq : (2 : ℝ)⁻¹ ^ K * (2 * 2 ^ m) =
-      2 * LaneCInputs.sourceRadius K m := by
+      2 * PartCInputs.sourceRadius K m := by
     rw [← j1_round_radius_eq hmK]
     ring
   rw [heq]

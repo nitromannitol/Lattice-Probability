@@ -18,7 +18,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 
  
 
-theorem laneA2_coarse_sup_three :
+theorem partA2_coarse_sup_three :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)

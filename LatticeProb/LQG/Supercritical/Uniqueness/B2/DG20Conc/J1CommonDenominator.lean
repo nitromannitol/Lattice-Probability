@@ -34,7 +34,7 @@ theorem j1_small_denominator_bound (ξ : ℝ) (Q : PsiParams)
 
 theorem j1_round_denominator_bound (ξ : ℝ) (Q : PsiParams)
     (K : ℕ) (hK : 2 ≤ K) :
-    (1 + |ξ| * (2 : ℝ)^(laneBCoarseIndex Q K + 1))^2 ≤
+    (1 + |ξ| * (2 : ℝ)^(partBCoarseIndex Q K + 1))^2 ≤
       j1CommonDenominator ξ Q K := by
   have hprev := j1_coarse_denominator_bound ξ Q K hK
   have hKr : (1 : ℝ) ≤ K := by exact_mod_cast (by omega : 1 ≤ K)

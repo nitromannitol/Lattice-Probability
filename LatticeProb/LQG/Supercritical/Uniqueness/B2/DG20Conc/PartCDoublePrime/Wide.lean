@@ -25,7 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
  
-def laneCDoublePrimeWideRect (j : Fin 4) : MarkedRect :=
+def partCDoublePrimeWideRect (j : Fin 4) : MarkedRect :=
   match j.val with
   | 0 => ⟨-2, 2, 5, 1, true⟩
   | 1 => ⟨-2, -2, 5, 1, true⟩
@@ -33,15 +33,15 @@ def laneCDoublePrimeWideRect (j : Fin 4) : MarkedRect :=
   | _ => ⟨2, -2, 1, 5, false⟩
 
  
-theorem laneC_double_prime_wide_rect_subset (j : Fin 4) :
-    (laneCDoublePrimeWideRect j).toSet ⊆ laneCDoublePrimeCross := by
-  have hinner : interior laneCInnerCluster =
+theorem partC_double_prime_wide_rect_subset (j : Fin 4) :
+    (partCDoublePrimeWideRect j).toSet ⊆ partCDoublePrimeCross := by
+  have hinner : interior partCInnerCluster =
       Ioo (-1 : ℝ) 2 ×ℂ Ioo (-1 : ℝ) 2 := by
-    simp [laneCInnerCluster, Complex.interior_reProdIm, interior_Icc]
+    simp [partCInnerCluster, Complex.interior_reProdIm, interior_Icc]
   intro z hz
   fin_cases j <;>
-    simp only [laneCDoublePrimeWideRect, MarkedRect.toSet, laneCDoublePrimeCross,
-      laneCOuterCluster, hinner, Complex.mem_reProdIm, mem_sdiff, mem_Icc,
+    simp only [partCDoublePrimeWideRect, MarkedRect.toSet, partCDoublePrimeCross,
+      partCOuterCluster, hinner, Complex.mem_reProdIm, mem_sdiff, mem_Icc,
       mem_Ioo] at hz ⊢ <;>
     rcases hz with ⟨⟨hxl, hxu⟩, ⟨hyl, hyu⟩⟩
   all_goals
@@ -53,36 +53,36 @@ theorem laneC_double_prime_wide_rect_subset (j : Fin 4) :
 
  
 
-theorem laneC_double_prime_wide_corners
+theorem partC_double_prime_wide_corners
     {top bot left right : ℝ → ℂ}
-    (htop : AdmPath (laneCDoublePrimeWideRect 0).toSet
-      (laneCDoublePrimeWideRect 0).side₁
-      (laneCDoublePrimeWideRect 0).side₂ top)
-    (hbot : AdmPath (laneCDoublePrimeWideRect 1).toSet
-      (laneCDoublePrimeWideRect 1).side₁
-      (laneCDoublePrimeWideRect 1).side₂ bot)
-    (hleft : AdmPath (laneCDoublePrimeWideRect 2).toSet
-      (laneCDoublePrimeWideRect 2).side₁
-      (laneCDoublePrimeWideRect 2).side₂ left)
-    (hright : AdmPath (laneCDoublePrimeWideRect 3).toSet
-      (laneCDoublePrimeWideRect 3).side₁
-      (laneCDoublePrimeWideRect 3).side₂ right) :
+    (htop : AdmPath (partCDoublePrimeWideRect 0).toSet
+      (partCDoublePrimeWideRect 0).side₁
+      (partCDoublePrimeWideRect 0).side₂ top)
+    (hbot : AdmPath (partCDoublePrimeWideRect 1).toSet
+      (partCDoublePrimeWideRect 1).side₁
+      (partCDoublePrimeWideRect 1).side₂ bot)
+    (hleft : AdmPath (partCDoublePrimeWideRect 2).toSet
+      (partCDoublePrimeWideRect 2).side₁
+      (partCDoublePrimeWideRect 2).side₂ left)
+    (hright : AdmPath (partCDoublePrimeWideRect 3).toSet
+      (partCDoublePrimeWideRect 3).side₁
+      (partCDoublePrimeWideRect 3).side₂ right) :
     (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1, top s = left t) ∧
     (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1, top s = right t) ∧
     (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1, bot s = left t) ∧
     (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1, bot s = right t) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · apply hv_meet (H := laneCDoublePrimeWideRect 0)
-      (V := laneCDoublePrimeWideRect 2)
-    all_goals first | assumption | norm_num [laneCDoublePrimeWideRect]
-  · apply hv_meet (H := laneCDoublePrimeWideRect 0)
-      (V := laneCDoublePrimeWideRect 3)
-    all_goals first | assumption | norm_num [laneCDoublePrimeWideRect]
-  · apply hv_meet (H := laneCDoublePrimeWideRect 1)
-      (V := laneCDoublePrimeWideRect 2)
-    all_goals first | assumption | norm_num [laneCDoublePrimeWideRect]
-  · apply hv_meet (H := laneCDoublePrimeWideRect 1)
-      (V := laneCDoublePrimeWideRect 3)
-    all_goals first | assumption | norm_num [laneCDoublePrimeWideRect]
+  · apply hv_meet (H := partCDoublePrimeWideRect 0)
+      (V := partCDoublePrimeWideRect 2)
+    all_goals first | assumption | norm_num [partCDoublePrimeWideRect]
+  · apply hv_meet (H := partCDoublePrimeWideRect 0)
+      (V := partCDoublePrimeWideRect 3)
+    all_goals first | assumption | norm_num [partCDoublePrimeWideRect]
+  · apply hv_meet (H := partCDoublePrimeWideRect 1)
+      (V := partCDoublePrimeWideRect 2)
+    all_goals first | assumption | norm_num [partCDoublePrimeWideRect]
+  · apply hv_meet (H := partCDoublePrimeWideRect 1)
+      (V := partCDoublePrimeWideRect 3)
+    all_goals first | assumption | norm_num [partCDoublePrimeWideRect]
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

@@ -15,26 +15,26 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF
 
-def laneCBottomConnector : MarkedRect := ⟨0, -3, 1, 3, false⟩
-def laneCBottomConnectorMiddle : MarkedRect := ⟨0, -2, 1, 1, false⟩
+def partCBottomConnector : MarkedRect := ⟨0, -3, 1, 3, false⟩
+def partCBottomConnectorMiddle : MarkedRect := ⟨0, -2, 1, 1, false⟩
 
-theorem laneC_bottom_connector_middle {δ : ℝ → ℂ}
-    (hδ : AdmPath laneCBottomConnector.toSet
-      laneCBottomConnector.side₁ laneCBottomConnector.side₂ δ) :
+theorem partC_bottom_connector_middle {δ : ℝ → ℂ}
+    (hδ : AdmPath partCBottomConnector.toSet
+      partCBottomConnector.side₁ partCBottomConnector.side₂ δ) :
     ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧ b ≤ 1 ∧
-      AdmPath laneCBottomConnectorMiddle.toSet
-        laneCBottomConnectorMiddle.side₁ laneCBottomConnectorMiddle.side₂
+      AdmPath partCBottomConnectorMiddle.toSet
+        partCBottomConnectorMiddle.side₁ partCBottomConnectorMiddle.side₂
         (LFPP.subPath δ a b) ∧
-      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ laneCDoublePrimeCross := by
+      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ partCDoublePrimeCross := by
   obtain ⟨z, hz, w, hw, hδp, hδU⟩ := hδ
   have hδ0 : (δ 0).im = -3 := by
     rw [hδp.source]
-    norm_num [laneCBottomConnector, MarkedRect.side₁,
+    norm_num [partCBottomConnector, MarkedRect.side₁,
       Complex.mem_reProdIm] at hz
     exact hz.2
   have hδ1 : (δ 1).im = 0 := by
     rw [hδp.target]
-    norm_num [laneCBottomConnector, MarkedRect.side₂,
+    norm_num [partCBottomConnector, MarkedRect.side₂,
       Complex.mem_reProdIm] at hw
     exact hw.2
   obtain ⟨a, b, ha0, hab, hb1, ha, hb, hmid⟩ :=
@@ -53,67 +53,67 @@ theorem laneC_bottom_connector_middle {δ : ℝ → ℂ}
     intro t ht
     constructor <;> nlinarith [ht.1, ht.2]
   have hδrect : ∀ t ∈ Icc a b,
-      δ t ∈ laneCBottomConnectorMiddle.toSet := by
+      δ t ∈ partCBottomConnectorMiddle.toSet := by
     intro t ht
     have hfull := hδU t (Icc_subset_Icc ha0 hb1 ht)
     have hvertical := hmid t ht
-    norm_num [laneCBottomConnectorMiddle, laneCBottomConnector,
+    norm_num [partCBottomConnectorMiddle, partCBottomConnector,
       MarkedRect.toSet, Complex.mem_reProdIm] at hfull hvertical ⊢
     exact ⟨hfull.1, hvertical⟩
-  have hmiddle : AdmPath laneCBottomConnectorMiddle.toSet
-      laneCBottomConnectorMiddle.side₁ laneCBottomConnectorMiddle.side₂
+  have hmiddle : AdmPath partCBottomConnectorMiddle.toSet
+      partCBottomConnectorMiddle.side₁ partCBottomConnectorMiddle.side₂
       (LFPP.subPath δ a b) := by
     refine ⟨δ a, ?_, δ b, ?_,
       LFPP.isPiecewiseC1Path_subPath hδp ha0 hab' hb1, ?_⟩
     · have h := hδrect a ⟨le_rfl, hab⟩
-      norm_num [laneCBottomConnectorMiddle, MarkedRect.side₁,
+      norm_num [partCBottomConnectorMiddle, MarkedRect.side₁,
         MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨h.1, ha⟩
     · have h := hδrect b ⟨hab, le_rfl⟩
-      norm_num [laneCBottomConnectorMiddle, MarkedRect.side₂,
+      norm_num [partCBottomConnectorMiddle, MarkedRect.side₂,
         MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨h.1, hb⟩
     · intro t ht
       exact hδrect _ (hsub t ht)
   refine ⟨a, b, ha0, hab', hb1, hmiddle, ?_⟩
   rintro x ⟨t, ht, rfl⟩
-  exact (laneC_double_prime_long_rect_subset (2 : Fin 8))
+  exact (partC_double_prime_long_rect_subset (2 : Fin 8))
     (by
       have h := hδrect _ (hsub t ht)
-      norm_num [laneCBottomConnectorMiddle, laneCDoublePrimeLongRect,
+      norm_num [partCBottomConnectorMiddle, partCDoublePrimeLongRect,
         LFPP.subPath, MarkedRect.toSet, Complex.mem_reProdIm] at h ⊢
       exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩, h.2⟩)
 
-theorem laneC_bottom_connector_meets_both
+theorem partC_bottom_connector_meets_both
     {γ₀ γ₁ δ : ℝ → ℂ}
-    (hγ₀ : AdmPath (laneCDoublePrimeLongRect 2).toSet
-      (laneCDoublePrimeLongRect 2).side₁
-      (laneCDoublePrimeLongRect 2).side₂ γ₀)
-    (hγ₁ : AdmPath (laneCDoublePrimeLongRect 3).toSet
-      (laneCDoublePrimeLongRect 3).side₁
-      (laneCDoublePrimeLongRect 3).side₂ γ₁)
-    (hδ : AdmPath laneCBottomConnector.toSet
-      laneCBottomConnector.side₁ laneCBottomConnector.side₂ δ) :
+    (hγ₀ : AdmPath (partCDoublePrimeLongRect 2).toSet
+      (partCDoublePrimeLongRect 2).side₁
+      (partCDoublePrimeLongRect 2).side₂ γ₀)
+    (hγ₁ : AdmPath (partCDoublePrimeLongRect 3).toSet
+      (partCDoublePrimeLongRect 3).side₁
+      (partCDoublePrimeLongRect 3).side₂ γ₁)
+    (hδ : AdmPath partCBottomConnector.toSet
+      partCBottomConnector.side₁ partCBottomConnector.side₂ δ) :
     ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧ b ≤ 1 ∧
-      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ laneCDoublePrimeCross ∧
+      (LFPP.subPath δ a b) '' Icc (0 : ℝ) 1 ⊆ partCDoublePrimeCross ∧
       (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         γ₀ s = LFPP.subPath δ a b t) ∧
       (∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
         γ₁ s = LFPP.subPath δ a b t) := by
   obtain ⟨a, b, ha0, hab, hb1, hmid, hring⟩ :=
-    laneC_bottom_connector_middle hδ
+    partC_bottom_connector_middle hδ
   have hmeet₀ : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
       γ₀ s = LFPP.subPath δ a b t := by
-    apply hv_meet (H := laneCDoublePrimeLongRect 2)
-      (V := laneCBottomConnectorMiddle)
-    all_goals first | assumption | norm_num [laneCDoublePrimeLongRect,
-      laneCBottomConnectorMiddle]
+    apply hv_meet (H := partCDoublePrimeLongRect 2)
+      (V := partCBottomConnectorMiddle)
+    all_goals first | assumption | norm_num [partCDoublePrimeLongRect,
+      partCBottomConnectorMiddle]
   have hmeet₁ : ∃ s ∈ Icc (0 : ℝ) 1, ∃ t ∈ Icc (0 : ℝ) 1,
       γ₁ s = LFPP.subPath δ a b t := by
-    apply hv_meet (H := laneCDoublePrimeLongRect 3)
-      (V := laneCBottomConnectorMiddle)
-    all_goals first | assumption | norm_num [laneCDoublePrimeLongRect,
-      laneCBottomConnectorMiddle]
+    apply hv_meet (H := partCDoublePrimeLongRect 3)
+      (V := partCBottomConnectorMiddle)
+    all_goals first | assumption | norm_num [partCDoublePrimeLongRect,
+      partCBottomConnectorMiddle]
   exact ⟨a, b, ha0, hab, hb1, hring, hmeet₀, hmeet₁⟩
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

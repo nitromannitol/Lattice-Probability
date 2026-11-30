@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneC_triple_holder_at
+theorem partC_triple_holder_at
     {Ω : Type*} [MeasurableSpace Ω] (κ : Measure Ω)
     {f g h : Ω → ℝ≥0∞}
     (hf : AEMeasurable f κ) (hg : AEMeasurable g κ)
@@ -29,8 +29,8 @@ theorem laneC_triple_holder_at
       (∫⁻ x, h x ^ (1 + ζ) ∂κ) ^ (1 / (1 + ζ)) := by
   let r : ℝ := (1 + ζ) / ζ
   have hr : 0 ≤ r := div_nonneg (by linarith) hζ.le
-  have houter := laneC_conditional_holder_at κ (hf.mul hg) hh hζ
-  have hinner := laneC_conditional_holder_at κ
+  have houter := partC_conditional_holder_at κ (hf.mul hg) hh hζ
+  have hinner := partC_conditional_holder_at κ
     (f := fun x => f x ^ r) (g := fun x => g x ^ r)
     (hf.pow_const r) (hg.pow_const r) (show (0 : ℝ) < 1 by norm_num)
   have hfg : (∫⁻ x, (f x * g x) ^ r ∂κ) ≤

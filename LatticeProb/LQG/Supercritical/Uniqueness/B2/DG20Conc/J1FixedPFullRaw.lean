@@ -24,7 +24,7 @@ universe u
 
 theorem j1_fixed_p_small_full_raw_with_fine
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (_hC : 0 ≤ C),
         ∃ CN cN CP cP CgN σN CgP σP : ℝ,
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
@@ -37,7 +37,7 @@ theorem j1_fixed_p_small_full_raw_with_fine
         (i : Bool) (T : ℝ) (_hT : 3 < T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
-            (laneBBlockAnnulus i (T20.dyCenter K b) K)
+            (partBBlockAnnulus i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -49,7 +49,7 @@ theorem j1_fixed_p_small_full_raw_with_fine
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
             (lfppContMetric ξ (fun z => phiMN W P K n z ω)
               ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-              (laneBBlockAround i (T20.dyCenter K b) K)
+              (partBBlockAround i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -67,7 +67,7 @@ theorem j1_fixed_p_small_full_raw_with_fine
           ENNReal.ofReal
             (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
             crossLenIn ξ (fun z => phiMN W P 0 n z ω)
-              (laneBBlockAnnulus i (T20.dyCenter K b) K)
+              (partBBlockAnnulus i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal
@@ -83,7 +83,7 @@ theorem j1_fixed_p_small_full_raw_with_fine
               (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
               (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
                 ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-                (laneBBlockAround i (T20.dyCenter K b) K)
+                (partBBlockAround i (T20.dyCenter K b) K)
                 (j1BlockInner i (T20.dyCenter K b) K)
                 (j1BlockOuter i (T20.dyCenter K b) K)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *

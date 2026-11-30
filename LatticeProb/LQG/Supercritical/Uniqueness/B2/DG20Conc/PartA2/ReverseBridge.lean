@@ -23,7 +23,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneA2_reverse_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_reverse_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
       ∃ D : ℝ, 1 ≤ D ∧
         ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -47,8 +47,8 @@ theorem laneA2_reverse_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
   have hlocal : a * ellN ξ W P (m - 3) (ENNReal.ofReal p) ≤
       ellN ξ W P m (ENNReal.ofReal p) := by
     dsimp [a]
-    rw [laneA_ellN_eq hW hW₀ ξ (m - 3) (ENNReal.ofReal p),
-      laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+    rw [partA_ellN_eq hW hW₀ ξ (m - 3) (ENNReal.ofReal p),
+      partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
     simpa only [P₀, Nat.cast_ofNat, mul_assoc, mul_left_comm, mul_comm]
       using hcanon
   have hnonneg : 0 ≤ ellN ξ W P m (ENNReal.ofReal p) := by

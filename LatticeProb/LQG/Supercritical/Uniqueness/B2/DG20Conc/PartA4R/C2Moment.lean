@@ -23,7 +23,7 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA4R_aemeasurable_finset_sup {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_aemeasurable_finset_sup {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     (I : Finset ι) {U : ι → Ω → ℝ≥0∞} (hU : ∀ b, AEMeasurable (U b) P) :
     AEMeasurable (fun ω => I.sup fun b => U b ω) P := by
   classical
@@ -33,7 +33,7 @@ theorem laneA4R_aemeasurable_finset_sup {Ω ι : Type*} [MeasurableSpace Ω] {P 
       simp only [Finset.sup_insert]
       exact (hU a).sup ih
 
-theorem laneA4R_recip_moment {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_recip_moment {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {L : Ω → ℝ} (hLm : Measurable L) (hL : ∀ ω, 0 < L ω)
     {τ c x₀ : ℝ} (hτ : 0 < τ) (hc : 0 < c) (hx₀ : 0 ≤ x₀) {rate : ℝ → ℝ}
     (htail : ∀ v, x₀ < v → P {ω | L ω < (Real.exp v)⁻¹ * c} ≤ ENNReal.ofReal (rate v))
@@ -41,7 +41,7 @@ theorem laneA4R_recip_moment {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       2 * Real.exp (τ * (v + 1)) * rate v ≤ Real.exp (-(τ * (v + 1)) / 2)) :
     ∫⁻ ω, ENNReal.ofReal (L ω)⁻¹ ^ τ ∂P ≤
       ENNReal.ofReal (c⁻¹ ^ τ * (Real.exp (τ * (x₀ + 1)) + 1)) := by
-  refine laneA4R_rpow_lintegral_le_of_lt_tail
+  refine partA4R_rpow_lintegral_le_of_lt_tail
     (ENNReal.measurable_ofReal.comp hLm.inv).aemeasurable hτ (inv_pos.mpr hc) hx₀
     fun v hv => ?_
   have hsub : {ω | ENNReal.ofReal (c⁻¹ * Real.exp v) < ENNReal.ofReal (L ω)⁻¹} ⊆
@@ -68,7 +68,7 @@ theorem laneA4R_recip_moment {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
               ENNReal.toReal_mono ENNReal.ofReal_ne_top (htail v hv)
     _ ≤ Real.exp (-(τ * (v + 1)) / 2) := hfin
 
-theorem laneA4R_sup_moment {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_sup_moment {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] (I : Finset ι) {U : ι → Ω → ℝ≥0∞}
     (hU : ∀ b, AEMeasurable (U b) P)
     {τ s x₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) (hx₀ : 0 ≤ x₀) {rate : ℝ → ℝ}
@@ -78,7 +78,7 @@ theorem laneA4R_sup_moment {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       2 * Real.exp (τ * (v + 1)) * rate v ≤ Real.exp (-(τ * (v + 1)) / 2)) :
     ∫⁻ ω, (I.sup fun b => U b ω) ^ τ ∂P ≤
       ENNReal.ofReal (s ^ τ * (Real.exp (τ * (x₀ + 1)) + 1)) := by
-  refine laneA4R_rpow_lintegral_le_of_lt_tail (laneA4R_aemeasurable_finset_sup I hU) hτ hs hx₀
+  refine partA4R_rpow_lintegral_le_of_lt_tail (partA4R_aemeasurable_finset_sup I hU) hτ hs hx₀
     fun v hv => ?_
   have hsub : {ω | ENNReal.ofReal (s * Real.exp v) < I.sup fun b => U b ω} ⊆
       {ω | ∃ b ∈ I, ENNReal.ofReal (Real.exp v * s) < U b ω} := by

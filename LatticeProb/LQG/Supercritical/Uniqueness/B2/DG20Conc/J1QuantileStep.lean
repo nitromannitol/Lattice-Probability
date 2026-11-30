@@ -49,7 +49,7 @@ theorem j1_quantile_sandwich_of_induction
         ellN ξ W P m (ENNReal.ofReal p) ≤
       B * lambdaN ξ W P m := by
   let : IsProbabilityMeasure P := hW.isProbabilityMeasure
-  have hlow := laneA2_lambdaN_le_B_ellN P hW ξ hp hpHalf hH
+  have hlow := partA2_lambdaN_le_B_ellN P hW ξ hp hpHalf hH
   have hpq0 : 0 < ENNReal.ofReal p := ENNReal.ofReal_pos.mpr hp
   have hpq : ENNReal.ofReal p ≤ (2⁻¹ : ℝ≥0∞) := by
     have he : ENNReal.ofReal (1 / 2 : ℝ) = (2⁻¹ : ℝ≥0∞) := by

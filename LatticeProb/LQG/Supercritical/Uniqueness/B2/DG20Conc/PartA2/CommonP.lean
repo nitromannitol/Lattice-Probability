@@ -20,7 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
-theorem laneA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos Drev Dfor : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧
       0 < Cpos ∧ 0 < cPos ∧ 1 ≤ Drev ∧ 1 ≤ Dfor ∧
@@ -47,8 +47,8 @@ theorem laneA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
   let P₀ := LQGDimension.ExistAsm.stdP
   obtain ⟨pNeg, hpNeg, hNeg⟩ := dddf_cor17 (P := P₀) hW₀ hξ
   obtain ⟨pPos, hpPos, hPos⟩ := dddf_prop18 (P := P₀) hW₀ hξ
-  obtain ⟨pRev, hpRev, hRev⟩ := laneA2_reverse_three_octave hξ
-  obtain ⟨pFor, hpFor, hFor⟩ := laneA2_forward_three_octave hξ
+  obtain ⟨pRev, hpRev, hRev⟩ := partA2_reverse_three_octave hξ
+  obtain ⟨pFor, hpFor, hFor⟩ := partA2_forward_three_octave hξ
   let p : ℝ := min pNeg (min pPos (min pRev (min pFor (1 / 4))))
   have hp : 0 < p := lt_min hpNeg
     (lt_min hpPos (lt_min hpRev (lt_min hpFor (by norm_num))))
@@ -94,8 +94,8 @@ theorem laneA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
       change lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω < _ at hω
       exact hω.le
     apply (measure_mono hset).trans
-    rw [laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
-    have hprob := laneA_prob_lenObs_eq hW hW₀ ξ m (rectAB 1 3)
+    rw [partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+    have hprob := partA_prob_lenObs_eq hW hW₀ ξ m (rectAB 1 3)
       (S := Set.Iic (T⁻¹ * ellN ξ W₀ P₀ m (ENNReal.ofReal p))) measurableSet_Iic
     change P {ω | lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω ≤ _} =
       P₀ {ω | lenObs ξ (phiMN W₀ P₀ 0 m) (rectAB 1 3) ω ≤ _} at hprob
@@ -123,9 +123,9 @@ theorem laneA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
           ENNReal.ofReal (Cpos * Real.exp
             (-cPos * (Real.log T)^2 / Real.log (Real.log T))) := by
         apply (measure_mono hset).trans
-        rw [laneA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p),
-          laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
-        have hprob := laneA_prob_lenObs_eq hW hW₀ ξ m (rectAB 3 1)
+        rw [partA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p),
+          partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+        have hprob := partA_prob_lenObs_eq hW hW₀ ξ m (rectAB 3 1)
           (S := Set.Ici (T * LambdaN ξ W₀ P₀ m (ENNReal.ofReal p) *
             ellN ξ W₀ P₀ m (ENNReal.ofReal p))) measurableSet_Ici
         change P {ω | T * LambdaN ξ W₀ P₀ m (ENNReal.ofReal p) *
@@ -144,7 +144,7 @@ theorem laneA2_common_p_unit_tails_and_bridges {ξ : ℝ} (hξ : 0 < ξ) :
     · have hTup : T ≤ Real.exp 2 := le_of_not_gt hbig
       have : IsProbabilityMeasure P := hW.isProbabilityMeasure
       have hrate : (Real.log T)^2 / Real.log (Real.log T) ≤ M :=
-        laneA_bounded_log_rate hT hTup
+        partA_bounded_log_rate hT hTup
       have hprod : 0 ≤ cPos *
           (M - (Real.log T)^2 / Real.log (Real.log T)) := by
         exact mul_nonneg hcPos.le (sub_nonneg.mpr hrate)

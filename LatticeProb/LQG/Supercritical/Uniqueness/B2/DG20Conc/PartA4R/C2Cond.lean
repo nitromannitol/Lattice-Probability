@@ -26,7 +26,7 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
+theorem partA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (hm : m ≤ mΩ) (I : Finset ι) {R : Ω → ℝ≥0∞} (hR : Measurable R)
     {E D U : ι → Ω → ℝ≥0∞} (hE : ∀ b, Measurable (E b)) (hU : ∀ b, AEMeasurable (U b) P)
@@ -50,7 +50,7 @@ theorem laneA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
   have hγ0 : 0 < γ := by positivity
   have hγ1 : γ < 1 := by rw [hγ, div_lt_one h1ζ]; linarith
   set M : Ω → ℝ≥0∞ := fun x => I.sup fun b => U b x with hMdef
-  have hMae : AEMeasurable M P := laneA4R_aemeasurable_finset_sup I hU
+  have hMae : AEMeasurable M P := partA4R_aemeasurable_finset_sup I hU
   set M' : Ω → ℝ≥0∞ := hMae.mk M with hM'def
   have hM'm : Measurable M' := hMae.measurable_mk
   have hMM' : M =ᵐ[P] M' := hMae.ae_eq_mk
@@ -77,8 +77,8 @@ theorem laneA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
         fun x => (R x ^ q * M' x ^ q) * E b x ^ q := by
       filter_upwards [hMM'] with x hx
       rw [hx]
-    filter_upwards [laneC_conditional_lintegral_mono_ae P hm hcongr.le, hG b hb] with ω h1 h2
-    have hhol := laneC_triple_holder_at (κ ω) (hR.pow_const q).aemeasurable
+    filter_upwards [partC_conditional_lintegral_mono_ae P hm hcongr.le, hG b hb] with ω h1 h2
+    have hhol := partC_triple_holder_at (κ ω) (hR.pow_const q).aemeasurable
       (hM'm.pow_const q).aemeasurable ((hE b).pow_const q).aemeasurable hζ
     have hEq : ∫⁻ x, (E b x ^ q) ^ (1 + ζ) ∂(κ ω) ≤ G := by
       refine le_trans (le_of_eq ?_) h2
@@ -103,7 +103,7 @@ theorem laneA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
       ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 2)] at this
   have hfA : Measurable fun ω => (A ω ^ α) ^ (2 : ℝ) := (hAm.pow_const _).pow_const _
   have hfB : Measurable fun ω => (B ω ^ α) ^ (2 : ℝ) := (hBm.pow_const _).pow_const _
-  have hCS := ENNReal.lintegral_mul_le_Lp_mul_Lq P laneA3R_two_holder hfA.aemeasurable
+  have hCS := ENNReal.lintegral_mul_le_Lp_mul_Lq P partA3R_two_holder hfA.aemeasurable
     hfB.aemeasurable
   have hpowA : ∀ ω, ((A ω ^ α) ^ (2 : ℝ)) ^ (2 : ℝ) = A ω ^ γ := by
     intro ω
@@ -114,9 +114,9 @@ theorem laneA4R_cond_max_sq_le {Ω ι : Type*} {m : MeasurableSpace Ω}
     rw [← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
     congr 1; rw [hα, hγ]; field_simp
   have hJA : ∫⁻ ω, A ω ^ γ ∂P ≤ (∫⁻ x, (R x ^ q) ^ r ∂P) ^ γ :=
-    laneC_conditional_lintegral_concave_moment P hm ((hR.pow_const q).pow_const r) hγ0 hγ1
+    partC_conditional_lintegral_concave_moment P hm ((hR.pow_const q).pow_const r) hγ0 hγ1
   have hJB : ∫⁻ ω, B ω ^ γ ∂P ≤ (∫⁻ x, (M' x ^ q) ^ r ∂P) ^ γ :=
-    laneC_conditional_lintegral_concave_moment P hm ((hM'm.pow_const q).pow_const r) hγ0 hγ1
+    partC_conditional_lintegral_concave_moment P hm ((hM'm.pow_const q).pow_const r) hγ0 hγ1
   have hRr : ∫⁻ x, (R x ^ q) ^ r ∂P = ∫⁻ x, R x ^ (q * r) ∂P :=
     lintegral_congr fun x => by rw [← ENNReal.rpow_mul]
   have hMr : ∫⁻ x, (M' x ^ q) ^ r ∂P = ∫⁻ x, M x ^ (q * r) ∂P := by

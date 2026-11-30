@@ -24,47 +24,47 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
 open Classical in
-def laneBLongRects (R : ℝ) : Finset (Circle × ℂ) :=
-  (laneBBoundaryBlocks (laneBGridRadius R)).biUnion fun b =>
+def partBLongRects (R : ℝ) : Finset (Circle × ℂ) :=
+  (partBBoundaryBlocks (partBGridRadius R)).biUnion fun b =>
     Finset.univ.image (S6U.siteJ 0 b)
 
-theorem laneB_longRects_card_le {R : ℝ} (hR : 24 ≤ R) :
-    ((laneBLongRects R).card : ℝ) ≤ 44 * R := by
+theorem partB_longRects_card_le {R : ℝ} (hR : 24 ≤ R) :
+    ((partBLongRects R).card : ℝ) ≤ 44 * R := by
   classical
-  have hcard : (laneBLongRects R).card ≤
-      ∑ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+  have hcard : (partBLongRects R).card ≤
+      ∑ b ∈ partBBoundaryBlocks (partBGridRadius R),
         (Finset.univ.image (S6U.siteJ 0 b)).card := Finset.card_biUnion_le
   have hsum :
-      (∑ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+      (∑ b ∈ partBBoundaryBlocks (partBGridRadius R),
         (Finset.univ.image (S6U.siteJ 0 b)).card) ≤
-        4 * (laneBBoundaryBlocks (laneBGridRadius R)).card := by
+        4 * (partBBoundaryBlocks (partBGridRadius R)).card := by
     calc
-      _ ≤ ∑ _b ∈ laneBBoundaryBlocks (laneBGridRadius R), 4 := by
+      _ ≤ ∑ _b ∈ partBBoundaryBlocks (partBGridRadius R), 4 := by
         apply Finset.sum_le_sum
         intro b _
         simpa using (Finset.card_image_le :
           (Finset.univ.image (S6U.siteJ 0 b)).card ≤ (Finset.univ : Finset (Fin 4)).card)
       _ = _ := by simp [mul_comm]
-  have hreal : ((laneBLongRects R).card : ℝ) ≤
-      4 * ((laneBBoundaryBlocks (laneBGridRadius R)).card : ℝ) := by
+  have hreal : ((partBLongRects R).card : ℝ) ≤
+      4 * ((partBBoundaryBlocks (partBGridRadius R)).card : ℝ) := by
     exact_mod_cast hcard.trans hsum
-  have hb := laneB_boundaryBlocks_card_le_linear hR
+  have hb := partB_boundaryBlocks_card_le_linear hR
   nlinarith
 
  
-noncomputable def laneBLongEnumerate (R : ℝ) (k : ℕ) : Circle × ℂ :=
-  if hk : k < (laneBLongRects R).card then
-    ((laneBLongRects R).equivFin.symm ⟨k, hk⟩ : Circle × ℂ)
+noncomputable def partBLongEnumerate (R : ℝ) (k : ℕ) : Circle × ℂ :=
+  if hk : k < (partBLongRects R).card then
+    ((partBLongRects R).equivFin.symm ⟨k, hk⟩ : Circle × ℂ)
   else (1, 0)
 
-theorem laneB_longEnumerate_surj (R : ℝ)
-    {j : Circle × ℂ} (hj : j ∈ laneBLongRects R) :
-    ∃ k ∈ Finset.range (laneBLongRects R).card,
-      laneBLongEnumerate R k = j := by
+theorem partB_longEnumerate_surj (R : ℝ)
+    {j : Circle × ℂ} (hj : j ∈ partBLongRects R) :
+    ∃ k ∈ Finset.range (partBLongRects R).card,
+      partBLongEnumerate R k = j := by
   classical
-  let x : (laneBLongRects R) := ⟨j, hj⟩
-  let k := (laneBLongRects R).equivFin x
+  let x : (partBLongRects R) := ⟨j, hj⟩
+  let k := (partBLongRects R).equivFin x
   refine ⟨k.val, Finset.mem_range.mpr k.isLt, ?_⟩
-  simp [laneBLongEnumerate, k.isLt, k, x]
+  simp [partBLongEnumerate, k.isLt, k, x]
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

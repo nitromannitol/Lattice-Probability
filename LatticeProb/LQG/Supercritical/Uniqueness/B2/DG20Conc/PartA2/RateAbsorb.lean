@@ -15,7 +15,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA2_loglog_rate_le_sq {T : ℝ} (hT : 3 < T) :
+theorem partA2_loglog_rate_le_sq {T : ℝ} (hT : 3 < T) :
     Real.log (Real.log 3) *
         ((Real.log T)^2 / Real.log (Real.log T)) ≤
       (Real.log T)^2 := by
@@ -35,7 +35,7 @@ theorem laneA2_loglog_rate_le_sq {T : ℝ} (hT : 3 < T) :
     _ = (Real.log T)^2 := by field_simp
 
  
-theorem laneA2_two_exp {C₁ C₂ c₁ c₂ r : ℝ}
+theorem partA2_two_exp {C₁ C₂ c₁ c₂ r : ℝ}
     (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hr : 0 ≤ r) :
     ENNReal.ofReal (C₁ * Real.exp (-c₁ * r)) +
       ENNReal.ofReal (C₂ * Real.exp (-c₂ * r)) ≤

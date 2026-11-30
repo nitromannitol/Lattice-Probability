@@ -28,7 +28,7 @@ open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
  
 
 
-theorem laneC_polygon_mem_of_segments
+theorem partC_polygon_mem_of_segments
     {A : Set ℂ} {v : ℕ → ℂ} {N : ℕ} (hv0 : v 0 ∈ A)
     (hseg : ∀ i < N, ∀ u ∈ Icc (0 : ℝ) 1,
       segPath (v i) (v (i + 1)) u ∈ A) :

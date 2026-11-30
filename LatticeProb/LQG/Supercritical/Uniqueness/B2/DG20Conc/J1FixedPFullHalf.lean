@@ -27,7 +27,7 @@ universe u
 theorem j1_fixed_p_small_source_full_tails_half_with_fine
     {ξ : ℝ} (hξ : 0 < ξ) (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
      :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (_hC : 0 ≤ C),
         ∃ CNf cNf CPf cPf CN cN CP cP : ℝ, ∃ K₀ : ℕ,
       0 < CNf ∧ 0 < cNf ∧ 0 < CPf ∧ 0 < cPf ∧
@@ -41,7 +41,7 @@ theorem j1_fixed_p_small_source_full_tails_half_with_fine
         (i : Bool) (T : ℝ) (_hT : 3 < T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
-            (laneBBlockAnnulus i (T20.dyCenter K b) K)
+            (partBBlockAnnulus i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -53,7 +53,7 @@ theorem j1_fixed_p_small_source_full_tails_half_with_fine
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
             (lfppContMetric ξ (fun z => phiMN W P K n z ω)
               ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-              (laneBBlockAround i (T20.dyCenter K b) K)
+              (partBBlockAround i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *

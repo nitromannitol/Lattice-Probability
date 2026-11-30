@@ -23,11 +23,11 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
 
 
-theorem laneB_boundary_site_walk {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_boundary_site_walk {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)
-    (hfamily : ∀ j ∈ laneBLongRects R,
+    (hfamily : ∀ j ∈ partBLongRects R,
       T20B.mrectLen ξ f 0 j.1 j.2 3 1 ≤ bnd)
-    {b : ℤ × ℤ} (hb : b ∈ laneBBoundaryBlocks (laneBGridRadius R))
+    {b : ℤ × ℤ} (hb : b ∈ partBBoundaryBlocks (partBGridRadius R))
     {δ : ℝ≥0∞} (hδ : 0 < δ) :
     ∃ (C : SiteCirc ξ f b (4 * (ENNReal.ofReal bnd + δ)))
       (W : ℝ → ℂ) (a d : ℂ),
@@ -38,12 +38,12 @@ theorem laneB_boundary_site_walk {ξ : ℝ} {f : ℂ → ℝ}
       lfppLen ξ f W ≤ 3 * (4 * (ENNReal.ofReal bnd + δ)) := by
   have hbnd (i : Fin 4) :
       rectLen ξ f (S6U.siteR b i) ≤ ENNReal.ofReal bnd :=
-    laneB_siteR_rectLen_le_of_long_family_bound hf hfamily hb i
+    partB_siteR_rectLen_le_of_long_family_bound hf hfamily hb i
   obtain ⟨C⟩ := siteCirc_of_good
     (ξ := ξ) (g := f) (z := b) hδ (by simp : ENNReal.ofReal bnd ≠ ⊤)
     (hbnd 0) (hbnd 1) (hbnd 2) (hbnd 3)
   obtain ⟨W, a, d, hp, hm, ht, hc⟩ :=
-    laneB_siteCirc_walk C (laneB_siteCirc_sub_open_annulus hR hb)
+    partB_siteCirc_walk C (partB_siteCirc_sub_open_annulus hR hb)
   exact ⟨C, W, a, d, hp, hm, ht, hc⟩
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

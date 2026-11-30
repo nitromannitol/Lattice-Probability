@@ -17,7 +17,7 @@ open LQGMetric
  
 
 
-theorem laneC_separator_has_no_ratio_log
+theorem partC_separator_has_no_ratio_log
     {X : Set ℂ} (hX : IsCompact X) {c v : ℂ} {r : ℝ}
     (hr : 0 < r)
     (hXann : ∀ z ∈ X, r < dist z c ∧ dist z c < 2 * r)

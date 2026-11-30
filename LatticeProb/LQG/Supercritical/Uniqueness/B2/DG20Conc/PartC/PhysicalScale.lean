@@ -16,7 +16,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneC_sigma_le_quarter_source_scale
+theorem partC_sigma_le_quarter_source_scale
     (Q : PsiParams) (hR : Q.r₀ ≤ (1 : ℝ) / 100)
     (hε : Q.ε₀ ≤ (1 : ℝ) / 100)
     {K : ℕ} (hK : 1 ≤ K) {t : ℝ} (ht0 : 0 < t)

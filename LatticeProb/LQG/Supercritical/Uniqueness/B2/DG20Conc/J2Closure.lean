@@ -92,7 +92,7 @@ theorem j2_quantileRatioAllP_of_efronFactors
   have hfacts := j2_psi_ratio_facts hW₀ Qψ (ξ : ℝ) hq0 hq
   refine ⟨C' * Real.exp (Real.sqrt 2 / (p' / 2) * Real.sqrt (max M 0)), ?_⟩
   intro Ω _ P W hW n
-  rw [laneA_LambdaN_eq hW hW₀]
+  rw [partA_LambdaN_eq hW hW₀]
   refine (hcmp' n).trans (mul_le_mul_of_nonneg_left ?_ hC'.le)
   refine Finset.sup'_le _ _ fun k _ => (hfacts k).2.trans (Real.exp_le_exp.mpr ?_)
   exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ((hM k).trans (le_max_left _ _)))

@@ -25,17 +25,17 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 
  
 
-theorem laneB_short_crossLen_le_radial_pathLen
+theorem partB_short_crossLen_le_radial_pathLen
     {R : ℝ} (hR : 24 ≤ R) (ξ : ℝ) (f : ℂ → ℝ)
     {G : ℝ → ℂ} {z w : ℂ}
     (hG : IsPiecewiseC1Path G z w)
     (hz : ‖z‖ = R) (hw : ‖w‖ = 2 * R) :
-    ∃ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+    ∃ b ∈ partBBoundaryBlocks (partBGridRadius R),
       ∃ j ∈ T20D.shortJ 0 b,
         crossLenIn ξ f (T20D.RS 0 j) (T20D.RS₁ 0 j) (T20D.RS₂ 0 j) ≤
           lfppLen ξ f G := by
   obtain ⟨b, hb, u, v, hu, huv, hv, _, j, hj, hadm⟩ :=
-    laneB_short_piece_of_radial_path hR hG hz hw
+    partB_short_piece_of_radial_path hR hG hz hw
   have hcross := crossLenIn_le_lfppLen (ξ := ξ) (f := f) hadm
   have hsub : lfppLen ξ f (subPath (revPath G) u v) ≤ lfppLen ξ f (revPath G) := by
     rw [lfppLen_subPath (revPath G) huv, lfppLen_eq]
@@ -46,9 +46,9 @@ theorem laneB_short_crossLen_le_radial_pathLen
  
 
 
-theorem laneB_short_family_le_annulus_crossLen
+theorem partB_short_family_le_annulus_crossLen
     {R : ℝ} (hR : 24 ≤ R) (ξ : ℝ) (f : ℂ → ℝ) :
-    (⨅ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+    (⨅ b ∈ partBBoundaryBlocks (partBGridRadius R),
        ⨅ j ∈ T20D.shortJ 0 b,
          crossLenIn ξ f (T20D.RS 0 j) (T20D.RS₁ 0 j) (T20D.RS₂ 0 j)) ≤
       crossLenIn ξ f
@@ -60,18 +60,18 @@ theorem laneB_short_family_le_annulus_crossLen
   have hz' : ‖z‖ = R := by simpa [mem_sphere, dist_zero_right] using hz
   have hw' : ‖w‖ = 2 * R := by simpa [mem_sphere, dist_zero_right] using hw
   obtain ⟨b, hb, j, hj, hle⟩ :=
-    laneB_short_crossLen_le_radial_pathLen hR ξ f hpath hz' hw'
+    partB_short_crossLen_le_radial_pathLen hR ξ f hpath hz' hw'
   exact (iInf₂_le b hb).trans ((iInf₂_le j hj).trans hle)
 
-theorem laneB_short_rectangle_of_annulus_small
+theorem partB_short_rectangle_of_annulus_small
     {R : ℝ} (hR : 24 ≤ R) (ξ : ℝ) (f : ℂ → ℝ) (a : ℝ)
     (hsmall : crossLenIn ξ f
       {z : ℂ | dist z 0 ∈ Icc R (2 * R)}
       (sphere (0 : ℂ) R) (sphere (0 : ℂ) (2 * R)) < ENNReal.ofReal a) :
-    ∃ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+    ∃ b ∈ partBBoundaryBlocks (partBGridRadius R),
       ∃ j ∈ T20D.shortJ 0 b,
         T20B.mrectLen ξ f 0 j.1 j.2 1 3 < a := by
-  have h := (laneB_short_family_le_annulus_crossLen hR ξ f).trans_lt hsmall
+  have h := (partB_short_family_le_annulus_crossLen hR ξ f).trans_lt hsmall
   obtain ⟨b, hb'⟩ := iInf_lt_iff.mp h
   obtain ⟨hb, hj'⟩ := iInf_lt_iff.mp hb'
   obtain ⟨j, hj''⟩ := iInf_lt_iff.mp hj'

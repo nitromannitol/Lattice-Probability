@@ -28,11 +28,11 @@ private theorem tail_const_mono {C C' c c' r : ℝ}
     _ ≤ C' * Real.exp (-c' * r) :=
       mul_le_mul_of_nonneg_right hCC (Real.exp_pos _).le
 
-theorem laneA2_repaired_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_repaired_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Aneg Apos Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 1 ≤ Aneg ∧ 1 ≤ Apos ∧
       0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
-      LaneA2HasUnitTails.{u} ξ p ∧
+      PartA2HasUnitTails.{u} ξ p ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ) (B : ℝ) (_hB : 1 ≤ B)
@@ -48,9 +48,9 @@ theorem laneA2_repaired_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
             (-cPos * (Real.log T)^2 / Real.log (Real.log T))) := by
   obtain ⟨p, Aneg, Apos, Cn, cn, Cp, cp,
     hp, hpHalf, hAn, hAp, hCn, hcn, hCp, hcp, hunit, hhigh⟩ :=
-      laneA2_repaired_rectangle_tails_ge3_allT hξ
+      partA2_repaired_rectangle_tails_ge3_allT hξ
   obtain ⟨Ln, ln, Lp, lp, hLn, hln, hLp, hlp, hlow⟩ :=
-    laneA2_low_tails_allT hξ hp hpHalf
+    partA2_low_tails_allT hξ hp hpHalf
   refine ⟨p, Aneg, Apos, Cn + Ln, min cn ln,
     Cp + Lp, min cp lp, hp, hpHalf, hAn, hAp,
     by linarith, lt_min hcn hln, by linarith, lt_min hcp hlp,

@@ -25,7 +25,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.SupTail LQGMetric.WhiteNoise
  
 
 
-theorem laneB_prop3_tail_shift : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
+theorem partB_prop3_tail_shift : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ},
       IsWhiteNoise P W →
     ∀ (n : ℕ) (Y : ℂ → Ω → ℝ),

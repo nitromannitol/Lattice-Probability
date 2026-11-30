@@ -23,9 +23,9 @@ theorem j1_unit_cross_law
     {S : Set ℝ≥0∞} (hS : MeasurableSet S) :
     P {ω | crossLenIn ξ (fun z => phiMN W P K n
       (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c) ω)
-      (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) ∈ S} =
+      (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) ∈ S} =
     P {ω | crossLenIn ξ (fun z => phiMN W P 0 (n - K) z ω)
-      (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) ∈ S} := by
+      (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) ∈ S} := by
   have hφ := isPhiVersion_phiMN hW hKn
   have hφ0 := isPhiVersion_phiMN hW (Nat.zero_le (n - K))
   have hc : Continuous (fun z : ℂ =>
@@ -36,6 +36,6 @@ theorem j1_unit_cross_law
     hφ0.cont hφ0.meas
     ?_ hS
   simpa only [Function.comp_def, Circle.coe_one, one_mul, add_comm] using
-    laneB_fine_field_scale_motion P W hW hKn (1 : Circle) c
+    partB_fine_field_scale_motion P W hW hKn (1 : Circle) c
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

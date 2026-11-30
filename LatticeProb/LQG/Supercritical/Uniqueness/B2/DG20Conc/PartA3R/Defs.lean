@@ -104,7 +104,7 @@ def J1FixedPAt.{v} (Q : PsiParams) (ξ p : ℝ) : Prop :=
         (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ) (_hT : (2 : ℝ)^(Real.sqrt K) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         (∀ i : Bool,
@@ -129,7 +129,7 @@ def J1FixedPAt.{v} (Q : PsiParams) (ξ p : ℝ) : Prop :=
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
         (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         ((∀ i : Bool,
@@ -168,7 +168,7 @@ def J1FixedPAt.{v} (Q : PsiParams) (ξ p : ℝ) : Prop :=
               ((K : ℝ)^(3 * Q.ε₀) * Real.log (Real.log T)))))
 
 theorem j1_fixed_p_at.{v} {ξ : ℝ} (hξ : 0 < ξ) (Q : PsiParams) (hε : Q.ε₀ ≤ 1) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{v} ξ p ∧ J1FixedPAt.{v} Q ξ p :=
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{v} ξ p ∧ J1FixedPAt.{v} Q ξ p :=
   j1_source_fine_full_cutoff_fixed_p.{v} hξ Q hε
 theorem j1FixedPAt_roundCut.{v} (Q : PsiParams) (ξ p : ℝ) :
   J1FixedPAt.{v} Q ξ p →
@@ -179,12 +179,12 @@ theorem j1FixedPAt_roundCut.{v} (Q : PsiParams) (ξ p : ℝ) :
       LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
         Real.exp (C * Real.sqrt (K : ℝ)) →
       ∀ T : ℝ, (2 : ℝ) ^ ((K : ℝ) ^ ((1 / 2 : ℝ) + 3 * Q.ε₀)) < T →
-      P {ω | ∃ b ∈ laneSourceIdx Q K, ω ∈ j1RoundCutLowerEvent ξ Q W P K n
-          (laneBCoarseIndex Q K) T (lambdaN ξ W P (n - K)) b} ≤
+      P {ω | ∃ b ∈ partSourceIdx Q K, ω ∈ j1RoundCutLowerEvent ξ Q W P K n
+          (partBCoarseIndex Q K) T (lambdaN ξ W P (n - K)) b} ≤
         ENNReal.ofReal (C₀ * (5 : ℝ) ^ K * Real.exp
           (-c₀ * (Real.log T) ^ 2 / (K : ℝ) ^ (3 * Q.ε₀))) ∧
-      P {ω | ∃ b ∈ laneSourceIdx Q K, ω ∈ j1RoundCutUpperEvent ξ Q W P hW K n
-          (laneBCoarseIndex Q K) T (lambdaN ξ W P (n - K)) b} ≤
+      P {ω | ∃ b ∈ partSourceIdx Q K, ω ∈ j1RoundCutUpperEvent ξ Q W P hW K n
+          (partBCoarseIndex Q K) T (lambdaN ξ W P (n - K)) b} ≤
         ENNReal.ofReal (C₀ * (5 : ℝ) ^ K * Real.exp
           (-c₀ * (Real.log T) ^ 2 /
             ((K : ℝ) ^ (3 * Q.ε₀) * Real.log (Real.log T)))) := by
@@ -197,7 +197,7 @@ theorem j1FixedPAt_roundCut.{v} (Q : PsiParams) (ξ p : ℝ) :
   exact ⟨h.2.2.1, h.2.2.2⟩
 
  
-@[instance_reducible] def laneFineStar {Ω : Type*} [MeasurableSpace Ω]
+@[instance_reducible] def partFineStar {Ω : Type*} [MeasurableSpace Ω]
     (Q : PsiParams) (W : WNSpace → Ω → ℝ) (P : Measure Ω) (K n : ℕ) :
     MeasurableSpace Ω :=
   MeasurableSpace.comap (fun ω z => psiMN Q W P K n z ω)
@@ -207,11 +207,11 @@ theorem j1FixedPAt_roundCut.{v} (Q : PsiParams) (ξ p : ℝ) :
       (inferInstance : MeasurableSpace (ℂ → ℝ))
 
  
-def laneA3HitWeight {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+def partA3HitWeight {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
     (γ : ℕ → ℕ → Ω → ℝ → ℂ) (n K : ℕ) (b : ℤ × ℤ) (ω : Ω) : ℝ≥0∞ :=
-  (laneCEventualHit γ n K (laneBCoarseIndex Q K) b).indicator
-    (fun x => laneA3Around P W hW Q ξ n K b x /
+  (partCEventualHit γ n K (partBCoarseIndex Q K) b).indicator
+    (fun x => partA3Around P W hW Q ξ n K b x /
       rectLen ξ (fun z => psiMN Q W P 0 n z x) (rectAB 1 1)) ω
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

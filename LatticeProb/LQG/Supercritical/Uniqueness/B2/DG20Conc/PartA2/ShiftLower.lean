@@ -12,7 +12,7 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA2_shifted_sq_rate {D T : ℝ} (hD : 1 ≤ D)
+theorem partA2_shifted_sq_rate {D T : ℝ} (hD : 1 ≤ D)
     (hT : max (3 * D) (D^2) < T) :
     3 < T / D ∧
       (Real.log T)^2 / 4 ≤ (Real.log (T / D))^2 := by

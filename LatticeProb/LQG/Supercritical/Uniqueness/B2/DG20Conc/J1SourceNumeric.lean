@@ -19,15 +19,15 @@ theorem j1_source_numeric_conditions (ξ : ℝ) (Q : PsiParams)
       ∀ K ≥ K₀, ∀ T : ℝ,
         (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T →
           j1SourceRadius Q K ≤ 1 / 4 ∧
-          laneBCoarseIndex Q K + 1 ≤ K ∧
-          R₀ ≤ (2 : ℝ)^(laneBCoarseIndex Q K) ∧
-          (2 : ℝ)^(laneBCoarseIndex Q K) ≤ 2 * (K : ℝ) ∧
+          partBCoarseIndex Q K + 1 ≤ K ∧
+          R₀ ≤ (2 : ℝ)^(partBCoarseIndex Q K) ∧
+          (2 : ℝ)^(partBCoarseIndex Q K) ≤ 2 * (K : ℝ) ∧
           3 < j1CoarseTailParameter ξ 5 T ∧
           3 < j1CoarseTailParameter ξ
-            ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T ∧
+            ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T ∧
           1 ≤ Real.log (Real.log T) ∧
           (1 + |ξ| * 5)^2 ≤ j1CommonDenominator ξ Q K ∧
-          (1 + |ξ| * (2 : ℝ)^(laneBCoarseIndex Q K + 1))^2 ≤
+          (1 + |ξ| * (2 : ℝ)^(partBCoarseIndex Q K + 1))^2 ≤
             j1CommonDenominator ξ Q K := by
   obtain ⟨K₁, hK₁⟩ := j1_source_small_and_round_start ξ Q
   obtain ⟨K₂, hK₂⟩ := j1_source_loglog_ge_one Q

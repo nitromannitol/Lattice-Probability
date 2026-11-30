@@ -37,7 +37,7 @@ theorem j1_induction_parameter_large {A₀ C T : ℝ}
   have hT' : Real.exp ((2 * C + 5) * x) ≤ T :=
     (Real.exp_le_exp.mpr
       (mul_le_mul_of_nonneg_right hcoef (by linarith))).trans hT
-  exact laneA2_max_shift_of_exp (Real.exp_nonneg _) hC hx hDE hT'
+  exact partA2_max_shift_of_exp (Real.exp_nonneg _) hC hx hDE hT'
 
 theorem j1_induction_shifted_rates {A₀ C cN cP CN CP T : ℝ}
     (hA₀ : 0 < A₀) (hC : 0 ≤ C)
@@ -58,8 +58,8 @@ theorem j1_induction_shifted_rates {A₀ C cN cP CN CP T : ℝ}
   have hB : 1 ≤ B := Real.one_le_exp (mul_nonneg hC (Real.sqrt_nonneg _))
   have hbig := j1_induction_parameter_large hA₀ hC K hT
   constructor
-  · exact laneA2_shifted_lower_tail_rate hB hbig hCN hcN
-  · have hshift := laneA_shifted_log_rate hB hbig
+  · exact partA2_shifted_lower_tail_rate hB hbig hCN hcN
+  · have hshift := partA_shifted_log_rate hB hbig
     have hmul := mul_le_mul_of_nonneg_left hshift hcP.le
     have hexp : Real.exp (-cP * (Real.log (T / B))^2 /
         Real.log (Real.log (T / B))) ≤

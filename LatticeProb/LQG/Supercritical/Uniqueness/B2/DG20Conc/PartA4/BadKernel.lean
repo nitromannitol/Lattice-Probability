@@ -22,7 +22,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA4_bad_kernel_max_square_le
+theorem partA4_bad_kernel_max_square_le
     {Ω ι : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
@@ -46,7 +46,7 @@ theorem laneA4_bad_kernel_max_square_le
   let B : Ω → ℝ≥0∞ := fun ω => s.sup' hs
     (fun i => ∫⁻ x, (Eᶜ).indicator (Y i) x ∂(κ ω))
   obtain ⟨hqm, hq1, hqmean⟩ :=
-    laneA4_conditional_bad_probability P hm E hE
+    partA4_conditional_bad_probability P hm E hE
   have hMm : Measurable M := by
     have hf : Measurable (s.sup' hs (fun i ω =>
         ∫⁻ x, Y i x ^ (2 : ℝ) ∂(κ ω))) := by
@@ -59,7 +59,7 @@ theorem laneA4_bad_kernel_max_square_le
       simp only [Finset.sup'_apply, M]
     exact heq ▸ hf
   have hpoint (ω : Ω) : B ω ^ (2 : ℝ) ≤ q ω * M ω := by
-    have hholder := laneA4_bad_max_conditional_holder
+    have hholder := partA4_bad_max_conditional_holder
       (κ ω) s hs E hE Y
       (fun i hi => (hY i hi).aemeasurable)
     have hsq := ENNReal.rpow_le_rpow hholder
@@ -71,7 +71,7 @@ theorem laneA4_bad_kernel_max_square_le
         ← ENNReal.rpow_mul, ← ENNReal.rpow_mul]
       norm_num
     exact hsq.trans_eq hpow
-  exact laneA4_bad_max_L2_of_conditional_moments P q M B
+  exact partA4_bad_max_L2_of_conditional_moments P q M B
     hqm.aemeasurable hMm.aemeasurable hq1 hpoint
     (hqmean.trans_le hbad) hsecond
 

@@ -25,7 +25,7 @@ noncomputable section
 open Set MeasureTheory
 open scoped ENNReal
 
-namespace SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Defs
+namespace SupercriticalLQGUniqueness.B2.DG20Conc.PartB3Defs
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
@@ -57,4 +57,4 @@ def B3FixedPSubaddTails (Qψ : PsiParams) (ξ : Ioi (0 : ℝ)) (Q p : ℝ) : Pro
 
  
 
-end SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Defs
+end SupercriticalLQGUniqueness.B2.DG20Conc.PartB3Defs

@@ -25,7 +25,7 @@ theorem j1_eventually_coarse_radius_ge (Q : PsiParams) (R₀ : ℝ) :
 theorem j1_round_scale_range (Q : PsiParams) (R₀ : ℝ)
     (hε : Q.ε₀ ≤ 1) :
     ∃ K₀ : ℕ, ∀ K ≥ K₀, 64 ≤ K →
-      let m := laneBCoarseIndex Q K
+      let m := partBCoarseIndex Q K
       m + 1 ≤ K ∧ R₀ ≤ (2 : ℝ)^m ∧
         (2 : ℝ)^m ≤ 2 * (K : ℝ) := by
   obtain ⟨K₀, hK₀⟩ := j1_eventually_coarse_radius_ge Q R₀
@@ -33,17 +33,17 @@ theorem j1_round_scale_range (Q : PsiParams) (R₀ : ℝ)
   intro K hK hK64
   dsimp only
   have hK2 : 2 ≤ K := by omega
-  have hm := laneB_coarseIndex_add_one_le Q K hε hK2
-  have hrad := (laneB_coarseIndex_radius Q K hK2).2
+  have hm := partB_coarseIndex_add_one_le Q K hε hK2
+  have hrad := (partB_coarseIndex_radius Q K hK2).2
   have hbound := j1_coarse_radius_lt_four_power Q K hK2
   have hKr : (1 : ℝ) ≤ K := by exact_mod_cast (by omega : 1 ≤ K)
   have hpow : (K : ℝ)^Q.ε₀ ≤ K :=
     Real.rpow_le_self_of_one_le hKr hε
-  have hrad' : R₀ ≤ (2 : ℝ)^(laneBCoarseIndex Q K) := by
+  have hrad' : R₀ ≤ (2 : ℝ)^(partBCoarseIndex Q K) := by
     have hh := (hK₀ K hK).trans hrad
     simpa only [Real.rpow_natCast] using hh
-  have hpow2 : (2 : ℝ)^(laneBCoarseIndex Q K + 1) =
-      2 * (2 : ℝ)^(laneBCoarseIndex Q K) := by
+  have hpow2 : (2 : ℝ)^(partBCoarseIndex Q K + 1) =
+      2 * (2 : ℝ)^(partBCoarseIndex Q K) := by
     rw [pow_succ]
     ring
   rw [hpow2] at hbound

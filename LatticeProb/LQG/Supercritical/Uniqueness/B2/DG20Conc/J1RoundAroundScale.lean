@@ -22,9 +22,9 @@ theorem j1_source_round_around_le
     (ξ : ℝ) (b : ℤ × ℤ) (ω : Ω) :
     (lfppContMetric ξ (fun z => phiMN W P K n z ω)
       ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-      (LaneCInputs.sourceAround K m b)
-      (LaneCInputs.sourceInner K m b)
-      (LaneCInputs.sourceOuter K m b) ≤
+      (PartCInputs.sourceAround K m b)
+      (PartCInputs.sourceInner K m b)
+      (PartCInputs.sourceOuter K m b) ≤
     ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
       (lfppContMetric ξ (fun z => phiMN W P K n
         (((2 : ℝ)⁻¹ ^ K : ℝ) * z + T20.dyCenter K b) ω)
@@ -49,17 +49,17 @@ theorem j1_source_round_around_le
   have hU : (fun z : ℂ => c + (r : ℂ) * z) ''
       {z : ℂ | (2 : ℝ)^m < dist z 0 ∧
         dist z 0 < 2 * (2 : ℝ)^m} =
-      LaneCInputs.sourceAround K m b := by
+      PartCInputs.sourceAround K m b := by
     convert j1_round_around_image_source hmK b using 1;
       simp only [r, c, add_comm]
   have hE : (fun z : ℂ => c + (r : ℂ) * z) ''
       Metric.sphere (0 : ℂ) ((2 : ℝ)^m) =
-      LaneCInputs.sourceInner K m b := by
+      PartCInputs.sourceInner K m b := by
     convert j1_round_inner_image_source hmK b using 1;
       simp only [r, c, add_comm]
   have hF : (fun z : ℂ => c + (r : ℂ) * z) ''
       Metric.sphere (0 : ℂ) (2 * (2 : ℝ)^m) =
-      LaneCInputs.sourceOuter K m b := by
+      PartCInputs.sourceOuter K m b := by
     convert j1_round_outer_image_source hmK b using 1;
       simp only [r, c, add_comm]
   rw [hU, hE, hF] at hh

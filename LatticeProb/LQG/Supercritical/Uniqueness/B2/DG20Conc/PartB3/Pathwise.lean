@@ -31,20 +31,20 @@ open LQGMetric.DDDF.T20C LQGMetric.DDDF.T20D
 open Classical in
  
 
-def laneB3ShortFamily (k : ℕ) : Finset (Circle × ℂ) :=
+def partB3ShortFamily (k : ℕ) : Finset (Circle × ℂ) :=
   (T20.blkIdx k).biUnion (shortJ k)
 
-theorem laneB3ShortFamily_nonempty (k : ℕ) : (laneB3ShortFamily k).Nonempty := by
+theorem partB3ShortFamily_nonempty (k : ℕ) : (partB3ShortFamily k).Nonempty := by
   classical
-  unfold laneB3ShortFamily
+  unfold partB3ShortFamily
   refine Finset.biUnion_nonempty.2 ⟨(0, 0), ?_, ?_⟩
   · simp [T20.blkIdx]
   · simp [shortJ]
 
-theorem laneB3ShortFamily_card_le (k : ℕ) :
-    ((laneB3ShortFamily k).card : ℝ) ≤ 36 * 4 ^ k := by
+theorem partB3ShortFamily_card_le (k : ℕ) :
+    ((partB3ShortFamily k).card : ℝ) ≤ 36 * 4 ^ k := by
   classical
-  unfold laneB3ShortFamily
+  unfold partB3ShortFamily
   calc (((T20.blkIdx k).biUnion (shortJ k)).card : ℝ) ≤
         ∑ b ∈ T20.blkIdx k, ((shortJ k b).card : ℝ) := by
         exact_mod_cast Finset.card_biUnion_le
@@ -58,18 +58,18 @@ theorem laneB3ShortFamily_card_le (k : ℕ) :
 
 
 
-theorem laneB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ)
     {k n : ℕ} (hk : 2 ≤ k) (hn : 1 ≤ n) (Y : ℂ → Ω → ℝ)
     (hY : ∀ x, (fun ω => Y x ω) =ᵐ[P] phi W ((2 : ℝ) ^ k)⁻¹ 1 x)
     (hYc : ∀ ω, ContDiff ℝ 1 fun x => Y x ω) :
     ∀ᵐ ω ∂P, Real.exp (-((164 + 6 * ξ) * Obig k Y ω)) *
-        ((2 : ℝ) ^ k * minShort ξ W P k (n + k) (laneB3ShortFamily k)
-          (laneB3ShortFamily_nonempty k) ω) * lenN ξ W P 1 1 k ω ≤
+        ((2 : ℝ) ^ k * minShort ξ W P k (n + k) (partB3ShortFamily k)
+          (partB3ShortFamily_nonempty k) ω) * lenN ξ W P 1 1 k ω ≤
       (164 + 6 * ξ) * lenN ξ W P 1 1 (n + k) ω := by
   classical
-  set J' : Finset (Circle × ℂ) := laneB3ShortFamily k with hJ'def
-  have hJ' : J'.Nonempty := laneB3ShortFamily_nonempty k
+  set J' : Finset (Circle × ℂ) := partB3ShortFamily k with hJ'def
+  have hJ' : J'.Nonempty := partB3ShortFamily_nonempty k
   have hk2 : 2 ≤ k := hk
   have hkn : k ≤ n + k := by omega
   have hφK := isPhiVersion_phiMN hW (Nat.zero_le k)
@@ -111,7 +111,7 @@ theorem laneB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     have hbI : b ∈ T20.blkIdx k := (Finset.mem_filter.1 hb).1
     refine piece_lower hk2 hγadm hb (by positivity) (fun x _ hxb => ?_) fun j hj =>
       Finset.inf'_le _ (by
-        rw [hJ'def]; unfold laneB3ShortFamily; exact Finset.mem_biUnion.2 ⟨b, hbI, hj⟩)
+        rw [hJ'def]; unfold partB3ShortFamily; exact Finset.mem_biUnion.2 ⟨b, hbI, hj⟩)
     have h3 := abs_le.1 (hosc b hb x hxb)
     have h4 := hadd x
     simp only [E]
@@ -185,7 +185,7 @@ theorem laneB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 
 
-theorem laneB3_upper_pathwise {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partB3_upper_pathwise {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ k : ℕ, 2 ≤ k → ∃ circ : ℤ × ℤ → Finset (Circle × ℂ),
       (∀ b, ((circ b).card : ℝ) ≤ C₁) ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),

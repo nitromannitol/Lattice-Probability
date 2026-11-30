@@ -29,7 +29,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
-private theorem laneB_len_le_of_field_bound
+private theorem partB_len_le_of_field_bound
     (ξ : ℝ) {f g : ℂ → ℝ} (hf : Continuous f) (hg : Continuous g)
     {U : Set ℂ} {P : ℝ → ℂ} {a b M : ℝ}
     (hab : a ≤ b) (hP : ContinuousOn P (Icc a b))
@@ -53,7 +53,7 @@ private theorem laneB_len_le_of_field_bound
 
  
 
-theorem laneB_aroundDist_compare_of_abs_sub_le
+theorem partB_aroundDist_compare_of_abs_sub_le
     (ξ : ℝ) {f g : ℂ → ℝ} (hf : Continuous f) (hg : Continuous g)
     (U E F : Set ℂ) {M : ℝ}
     (hfg : ∀ z ∈ U, |f z - g z| ≤ M) :
@@ -99,13 +99,13 @@ theorem laneB_aroundDist_compare_of_abs_sub_le
     refine iInf_mono fun hPU => ?_
     rw [ENNReal.mul_iInf_of_ne he0 heTop]
     refine iInf_mono fun _hD => ?_
-    exact laneB_len_le_of_field_bound ξ hu hv hab hP hPU hb
+    exact partB_len_le_of_field_bound ξ hu hv hab hP hPU hb
   exact ⟨around_le f g hf hg hbound, around_le g f hg hf hbound'⟩
 
  
 
 
-theorem laneB_aroundDist_compare_cutoff
+theorem partB_aroundDist_compare_cutoff
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (Q : PsiParams) (ξ : ℝ)
     (ω : Ω) (m : ℕ) (U E F : Set ℂ) (hU : U ⊆ T20D.bigBox)
@@ -118,7 +118,7 @@ theorem laneB_aroundDist_compare_cutoff
     let cut := (lfppContMetric ξ (fun x => psiMN Q W P 0 m x ω) hg).aroundDist U E F
     full ≤ e * cut ∧ cut ≤ e * full := by
   dsimp
-  exact laneB_aroundDist_compare_of_abs_sub_le ξ hf hg U E F
+  exact partB_aroundDist_compare_of_abs_sub_le ξ hf hg U E F
     (fun z hz => T20D.abs_sub_le_Xbig Q hfin m (hU hz))
 
  

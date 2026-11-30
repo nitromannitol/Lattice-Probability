@@ -21,7 +21,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
-theorem laneB_dyBlock_diameter_le_two {K : ℕ} {b : ℤ × ℤ}
+theorem partB_dyBlock_diameter_le_two {K : ℕ} {b : ℤ × ℤ}
     {z y : ℂ} (hz : z ∈ T20.dyBlock K b)
     (hy : y ∈ T20.dyBlock K b) :
     dist z y ≤ 2 * (2 : ℝ)⁻¹ ^ K := by

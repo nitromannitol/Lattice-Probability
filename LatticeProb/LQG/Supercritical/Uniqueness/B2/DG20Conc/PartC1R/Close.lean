@@ -22,7 +22,7 @@ open Set Complex QuantumZipper.CA.Topo
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-def laneC1RArcPath (σ : ℝ → ℂ) (l u : ℝ) (hlu : l ≤ u) (hσ : ContinuousOn σ (Icc l u)) :
+def partC1RArcPath (σ : ℝ → ℂ) (l u : ℝ) (hlu : l ≤ u) (hσ : ContinuousOn σ (Icc l u)) :
     Path (σ l) (σ u) where
   toFun t := σ (l + (t : ℝ) * (u - l))
   continuous_toFun := hσ.comp_continuous (by fun_prop) (fun t => by
@@ -32,31 +32,31 @@ def laneC1RArcPath (σ : ℝ → ℂ) (l u : ℝ) (hlu : l ≤ u) (hσ : Continu
   source' := by simp
   target' := by simp
 
-theorem laneC1R_arc_param_mem {l u : ℝ} (hlu : l ≤ u) (t : unitInterval) :
+theorem partC1R_arc_param_mem {l u : ℝ} (hlu : l ≤ u) (t : unitInterval) :
     l + (t : ℝ) * (u - l) ∈ Icc l u := by
   have h0 : 0 ≤ (t : ℝ) := t.2.1
   have h1 : (t : ℝ) ≤ 1 := t.2.2
   constructor <;> nlinarith [mul_nonneg h0 (sub_nonneg.mpr hlu)]
 
-theorem laneC1RArcPath_range {σ : ℝ → ℂ} {l u : ℝ} {hlu : l ≤ u}
-    {hσ : ContinuousOn σ (Icc l u)} {z : ℂ} (hz : z ∈ range (laneC1RArcPath σ l u hlu hσ)) :
+theorem partC1RArcPath_range {σ : ℝ → ℂ} {l u : ℝ} {hlu : l ≤ u}
+    {hσ : ContinuousOn σ (Icc l u)} {z : ℂ} (hz : z ∈ range (partC1RArcPath σ l u hlu hσ)) :
     ∃ s ∈ Icc l u, z = σ s := by
   obtain ⟨t, rfl⟩ := hz
-  exact ⟨_, laneC1R_arc_param_mem hlu t, rfl⟩
+  exact ⟨_, partC1R_arc_param_mem hlu t, rfl⟩
 
  
-theorem laneC1R_closed_jump_deg {σ Λ : ℝ → ℂ} {p : ℂ} {l u : ℝ} (hlu : l ≤ u)
+theorem partC1R_closed_jump_deg {σ Λ : ℝ → ℂ} {p : ℂ} {l u : ℝ} (hlu : l ≤ u)
     (hσ : ContinuousOn σ (Icc l u)) (hΛ : ContinuousOn Λ (Icc l u))
     (hΛexp : ∀ s ∈ Icc l u, Complex.exp (Λ s) = σ s - p)
     (ext : Path (σ u) (σ l)) {B : ℂ → ℂ} {E : Set ℂ} (hB : ContinuousOn B E)
     (hBexp : ∀ z ∈ E, Complex.exp (B z) = z - p) (hextE : ∀ t, ext t ∈ E)
     (hjump : Λ u - Λ l ≠ B (σ u) - B (σ l)) :
-    ∃ h : ∀ t, ((laneC1RArcPath σ l u hlu hσ).trans ext) t ≠ p,
-      laneC1RDeg ((laneC1RArcPath σ l u hlu hσ).trans ext) p h ≠ 0 := by
-  set β := (laneC1RArcPath σ l u hlu hσ).trans ext with hβdef
+    ∃ h : ∀ t, ((partC1RArcPath σ l u hlu hσ).trans ext) t ≠ p,
+      partC1RDeg ((partC1RArcPath σ l u hlu hσ).trans ext) p h ≠ 0 := by
+  set β := (partC1RArcPath σ l u hlu hσ).trans ext with hβdef
   let ΛP : Path (Λ l) (Λ u) :=
     { toFun := fun t => Λ (l + (t : ℝ) * (u - l))
-      continuous_toFun := hΛ.comp_continuous (by fun_prop) (laneC1R_arc_param_mem hlu)
+      continuous_toFun := hΛ.comp_continuous (by fun_prop) (partC1R_arc_param_mem hlu)
       source' := by simp
       target' := by simp }
   have hBext : Continuous fun t => B (ext t) :=
@@ -82,7 +82,7 @@ theorem laneC1R_closed_jump_deg {σ Λ : ℝ → ℂ} {p : ℂ} {l u : ℝ} (hlu
     intro t
     rw [hβdef, Path.trans_apply, Path.trans_apply]
     split_ifs with h
-    · exact hΛexp _ (laneC1R_arc_param_mem hlu _)
+    · exact hΛexp _ (partC1R_arc_param_mem hlu _)
     · show Complex.exp (B (ext _) + C) = ext _ - p
       rw [Complex.exp_add, hexpC, mul_one, hBexp _ (hextE _)]
   have hne : ∀ t, β t ≠ p := by
@@ -92,9 +92,9 @@ theorem laneC1R_closed_jump_deg {σ Λ : ℝ → ℂ} {p : ℂ} {l u : ℝ} (hlu
     exact Complex.exp_ne_zero _ this
   refine ⟨hne, ?_⟩
   intro hdeg
-  have key := loopDeg_eq_of_lift (laneC1RSubLoop β p) (laneC1RSubLoop_ne hne)
+  have key := loopDeg_eq_of_lift (partC1RSubLoop β p) (partC1RSubLoop_ne hne)
     (by simp [β]) (L := ΛP.trans BP) (ΛP.trans BP).continuous hlift
-  unfold laneC1RDeg at hdeg
+  unfold partC1RDeg at hdeg
   rw [hdeg, Path.target, Path.source] at key
   apply hjump
   simp only [Int.cast_zero, zero_mul] at key

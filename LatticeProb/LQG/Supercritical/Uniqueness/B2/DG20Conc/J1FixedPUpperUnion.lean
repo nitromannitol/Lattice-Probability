@@ -19,7 +19,7 @@ universe u
 
 theorem j1_fixed_p_scaled_upper_union
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (hC : 0 ≤ C), ∃ A CN cN CP cP : ℝ,
       0 < A ∧
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
@@ -33,7 +33,7 @@ theorem j1_fixed_p_scaled_upper_union
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
-            (laneBBlockAnnulus i (T20.dyCenter K b) K)
+            (partBBlockAnnulus i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -50,8 +50,8 @@ theorem j1_fixed_p_scaled_upper_union
                   (((2 : ℝ)⁻¹ ^ K : ℝ) * z +
                     j1BlockAffineCenter (T20.dyCenter K b) K)) by
                     fun_prop))).aroundDist
-                (laneCUnitUaround i) (laneCUnitInner i)
-                (laneCUnitOuter i)} ≤
+                (partCUnitUaround i) (partCUnitInner i)
+                (partCUnitOuter i)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
             ENNReal.ofReal (CP * Real.exp
               (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
@@ -66,7 +66,7 @@ theorem j1_fixed_p_scaled_upper_union
   constructor
   · let E : ℤ × ℤ → Set Ω := fun b =>
       {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
-        (laneBBlockAnnulus i (T20.dyCenter K b) K)
+        (partBBlockAnnulus i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -76,7 +76,7 @@ theorem j1_fixed_p_scaled_upper_union
           (CN * Real.exp (-cN * (Real.log T)^2)) := by
       intro b hb
       change P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
-        (laneBBlockAnnulus i (T20.dyCenter K b) K)
+        (partBBlockAnnulus i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -96,8 +96,8 @@ theorem j1_fixed_p_scaled_upper_union
             (((2 : ℝ)⁻¹ ^ K : ℝ) * z +
               j1BlockAffineCenter (T20.dyCenter K b) K)) by
                 fun_prop))).aroundDist
-            (laneCUnitUaround i) (laneCUnitInner i)
-            (laneCUnitOuter i)}
+            (partCUnitUaround i) (partCUnitInner i)
+            (partCUnitOuter i)}
     have hblock : ∀ b ∈ T20B.nearIdx K,
         P (E b) ≤ ENNReal.ofReal (CP * Real.exp
           (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by

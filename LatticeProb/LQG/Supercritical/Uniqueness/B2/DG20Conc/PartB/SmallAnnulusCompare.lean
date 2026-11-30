@@ -26,9 +26,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
 
-def laneBBlockAround (i : Bool) (v : ℂ) (K : ℕ) : Set ℂ :=
+def partBBlockAround (i : Bool) (v : ℂ) (K : ℕ) : Set ℂ :=
   (fun z => v + (2 : ℝ)⁻¹ ^ K • (z - (⟨1 / 2, 1 / 2⟩ : ℂ))) ''
-    laneCUnitUaround i
+    partCUnitUaround i
 
  
 

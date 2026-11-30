@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-theorem laneA2_fine_scale_three
+theorem partA2_fine_scale_three
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     {m : ℕ} (hm : 3 ≤ m) (a b : ℝ) {S : Set ℝ} (hS : MeasurableSet S) :

@@ -21,7 +21,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise Exponent.AnnularRecursion
 variable {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 
  
-theorem laneB_reference_slope (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partB_reference_slope (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ α : ℝ, Tendsto (fun n : ℕ =>
       (Real.logb 2 (lambdaN ξ W P n) + α * (n : ℝ)) / (n : ℝ)) atTop (𝓝 0) := by
   obtain ⟨Cm, hCm, hmom⟩ := moment_package hW hξ

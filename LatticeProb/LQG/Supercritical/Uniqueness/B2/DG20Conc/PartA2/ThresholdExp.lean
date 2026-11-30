@@ -15,7 +15,7 @@ private theorem three_lt_exp_three : (3 : ℝ) < Real.exp 3 := by
   have h := Real.add_one_le_exp (3 : ℝ)
   linarith
 
-theorem laneA2_max_shift_of_exp {D d x T : ℝ}
+theorem partA2_max_shift_of_exp {D d x T : ℝ}
     (hD : 0 ≤ D) (hd : 0 ≤ d) (hx : 1 ≤ x)
     (hDE : D ≤ Real.exp (d * x))
     (hT : Real.exp ((2 * d + 5) * x) ≤ T) :
@@ -40,7 +40,7 @@ theorem laneA2_max_shift_of_exp {D d x T : ℝ}
         Real.exp_lt_exp.mpr (by nlinarith)
   exact (max_lt hleft hright).trans_le hT
 
-theorem laneA2_induction_shift_threshold
+theorem partA2_induction_shift_threshold
     {Aneg Apos G C : ℝ}
     (hAn : 1 ≤ Aneg) (hAp : 1 ≤ Apos) (hG : 1 ≤ G)
     (hC : 0 ≤ C) :
@@ -104,9 +104,9 @@ theorem laneA2_induction_shift_threshold
   have hTU : Real.exp ((2 * (G * Apos) + 5) * x) ≤ T :=
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hCoefU (by linarith))).trans hT
   constructor
-  · exact laneA2_max_shift_of_exp (by positivity)
+  · exact partA2_max_shift_of_exp (by positivity)
       (by nlinarith) hx hDE hTL
-  · exact laneA2_max_shift_of_exp (by positivity)
+  · exact partA2_max_shift_of_exp (by positivity)
       (by positivity) hx hGE hTU
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

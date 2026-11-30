@@ -28,7 +28,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
 
 
-theorem laneC_physical_boundary_resampling_lt_of_continuous_arc
+theorem partC_physical_boundary_resampling_lt_of_continuous_arc
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
@@ -62,14 +62,14 @@ theorem laneC_physical_boundary_resampling_lt_of_continuous_arc
         T20B.blkKn Q W P K n b x z.1 +
           T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal <
         (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal + M + η := by
-  filter_upwards [laneC_physical_boundary_resampling_le_of_arc
+  filter_upwards [partC_physical_boundary_resampling_le_of_arc
       hW Q ξ hKn hσ hr] with z hz b hb α γ hα hring hsq hγ hγfin
     M η hM hη hlen t₀ t₁ ht₀ ht₁ htord hstart hend
   let A : Set ℂ := {x | dist x (T20.dyCenter K b) ∈ Ioo r (2 * r)}
   have hA : IsOpen A := isOpen_Ioo.preimage (by fun_prop)
   have hαA : ∀ t ∈ Icc (0 : ℝ) 1, α t ∈ A := fun t ht => hring t ht
   obtain ⟨ρ, hρ, hρA, hρS, hρcost⟩ :=
-    laneC_exists_polygon_in_open_square_cost_lt
+    partC_exists_polygon_in_open_square_cost_lt
       ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont z.1)
       hα hA hαA hsq hM hη hlen
   have hρfin : lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) ρ ≠ ⊤ :=

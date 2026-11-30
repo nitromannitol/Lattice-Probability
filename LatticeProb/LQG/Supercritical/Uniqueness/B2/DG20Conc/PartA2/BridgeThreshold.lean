@@ -11,7 +11,7 @@ noncomputable section
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneA2_lower_bridge_threshold {D B S T x y : ℝ}
+theorem partA2_lower_bridge_threshold {D B S T x y : ℝ}
     (hD : 0 < D) (hB : 0 < B) (hS : 0 < S) (hSsq : S ^ 2 = T)
     (hxy : x ≤ D ^ 3 * B ^ 4 * y) :
     (8 * D ^ 3 * B ^ 4 * T)⁻¹ * x ≤
@@ -35,7 +35,7 @@ theorem laneA2_lower_bridge_threshold {D B S T x y : ℝ}
 
  
 
-theorem laneA2_upper_bridge_threshold {D S T Λprev Λnow ℓprev ℓnow : ℝ}
+theorem partA2_upper_bridge_threshold {D S T Λprev Λnow ℓprev ℓnow : ℝ}
     (hD : 0 ≤ D) (hS : 0 < S) (hSsq : S ^ 2 = T)
     (hΛ : Λprev ≤ Λnow) (hΛnow : 0 ≤ Λnow)
     (hℓprev : 0 ≤ ℓprev) (hℓnow : 0 ≤ ℓnow)

@@ -24,7 +24,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
-theorem laneA4R_conditional_phi_truncated_upper_of_indep
+theorem partA4R_conditional_phi_truncated_upper_of_indep
     {Ω : Type*} {m₂ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
@@ -51,10 +51,10 @@ theorem laneA4R_conditional_phi_truncated_upper_of_indep
   have hf : StronglyMeasurable[mφ] f :=
     ((hXφ.const_mul ξ).exp.stronglyMeasurable).indicator hEφ
   let : MeasurableSpace Ω := mΩ
-  have hcond := laneC_conditional_lintegral_eq_of_indep P hXm.comap_le hm₂ hf hInd hInt (by
+  have hcond := partC_conditional_lintegral_eq_of_indep P hXm.comap_le hm₂ hf hInd hInt (by
     intro ω
     by_cases hω : ω ∈ E <;> simp [f, hω, Real.exp_nonneg])
-  have hgauss := laneA4_coarse_phi_truncated_upper hW K (T20.dyCenter K b) ξ β
+  have hgauss := partA4_coarse_phi_truncated_upper hW K (T20.dyCenter K b) ξ β
   filter_upwards [hcond] with ω hc
   change (∫⁻ x, ENNReal.ofReal (f x) ∂(condExpKernel P m₂ ω)) ≤ _
   rw [hc]
@@ -68,7 +68,7 @@ theorem laneA4R_conditional_phi_truncated_upper_of_indep
   simpa only [X, E, hv] using hgauss
 
  
-theorem laneA4R_good_conditional_gaussian_le_of_indep
+theorem partA4R_good_conditional_gaussian_le_of_indep
     {Ω : Type*} {m₂ : MeasurableSpace Ω} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
@@ -92,8 +92,8 @@ theorem laneA4R_good_conditional_gaussian_le_of_indep
     ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp (measurable_const.mul hΦm))
   have hmain (ω : Ω) : (∫⁻ x, (F ∩ E).indicator Y x ∂(condExpKernel P m₂ ω)) ≤
       c * (∫⁻ x, H.indicator X x ∂(condExpKernel P m₂ ω)) :=
-    laneA4_good_conditional_integral_le _ F E H X Y c hHm hXm hhit hregular
-  have hgauss := laneA4R_conditional_phi_truncated_upper_of_indep P W hW hm₂ K b ξ β hInd
+    partA4_good_conditional_integral_le _ F E H X Y c hHm hXm hhit hregular
+  have hgauss := partA4R_conditional_phi_truncated_upper_of_indep P W hW hm₂ K b ξ β hInd
   filter_upwards [hgauss] with ω hg
   have hsame : (fun x => H.indicator X x) =
       (fun x => ENNReal.ofReal (H.indicator (fun y => Real.exp (ξ * Φ y)) x)) := by
@@ -106,12 +106,12 @@ theorem laneA4R_good_conditional_gaussian_le_of_indep
   exact (hmain ω).trans (mul_le_mul_of_nonneg_left hgauss' bot_le)
 
  
-theorem laneA4R_indep_point_fineStar.{u}
-    (hInd : LaneFineStarIndepCoarse.{u}) {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
+theorem partA4R_indep_point_fineStar.{u}
+    (hInd : PartFineStarIndepCoarse.{u}) {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     (b : ℤ × ℤ) :
     Indep (MeasurableSpace.comap (phiMN W P 0 K (T20.dyCenter K b))
-      (inferInstance : MeasurableSpace ℝ)) (laneFineStar Q W P K n) P := by
+      (inferInstance : MeasurableSpace ℝ)) (partFineStar Q W P K n) P := by
   apply indep_of_indep_of_le_left (hInd P W hW Q K n hKn)
   refine le_trans ?_ le_sup_left
   exact ((measurable_pi_apply (T20.dyCenter K b)).comp

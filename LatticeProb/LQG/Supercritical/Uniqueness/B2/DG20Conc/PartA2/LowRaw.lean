@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
-theorem laneA2_low_raw {ξ p C A : ℝ} (hW : IsWhiteNoise P W)
+theorem partA2_low_raw {ξ p C A : ℝ} (hW : IsWhiteNoise P W)
     (htail : ∀ (m : ℕ), m ≤ 2 → ∀ (a b : ℝ), 0 ≤ a → 0 ≤ b →
       a ≤ 1 → b ≤ 1 → ∀ (M : ℝ), 0 < M →
       P {ω | M < ⨆ z : (rectAB a b).toSet, |phiMN W P 0 m z ω|} ≤
@@ -42,7 +42,7 @@ theorem laneA2_low_raw {ξ p C A : ℝ} (hW : IsWhiteNoise P W)
   · change P {ω | T20B.mrectLen ξ (fun z => phiMN W P 0 m z ω)
       3 v c 1 3 ∈ Set.Iio ((B^4 * T)⁻¹ *
         ellN ξ W P m (ENNReal.ofReal p))} ≤ _
-    rw [laneA2_mrectLen_law_three hW m v c 1 3 measurableSet_Iio]
+    rw [partA2_mrectLen_law_three hW m v c 1 3 measurableSet_Iio]
     simp only [mul_one]
     have he : (1/8 : ℝ) * 3 = 3/8 := by norm_num
     rw [he]
@@ -54,12 +54,12 @@ theorem laneA2_low_raw {ξ p C A : ℝ} (hW : IsWhiteNoise P W)
     change ¬ M < ⨆ z : (rectAB (1/8) (3/8)).toSet,
       |phiMN W P 0 m z ω| at hnot
     have hnot' := le_of_not_gt hnot
-    have hg := laneA2_short_length_of_sup (ξ := ξ) hW m ω M hnot'
+    have hg := partA2_short_length_of_sup (ξ := ξ) hW m ω M hnot'
     exact (not_lt_of_ge (hneg.trans hg)) hω
   · change P {ω | T20B.mrectLen ξ (fun z => phiMN W P 0 m z ω)
       3 v c 3 1 ∈ Set.Ioi (T * LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p))} ≤ _
-    rw [laneA2_mrectLen_law_three hW m v c 3 1 measurableSet_Ioi]
+    rw [partA2_mrectLen_law_three hW m v c 3 1 measurableSet_Ioi]
     simp only [mul_one]
     have he : (1/8 : ℝ) * 3 = 3/8 := by norm_num
     rw [he]
@@ -70,7 +70,7 @@ theorem laneA2_low_raw {ξ p C A : ℝ} (hW : IsWhiteNoise P W)
     by_contra hnot
     change ¬ M < ⨆ z : (rectAB (3/8) (1/8)).toSet,
       |phiMN W P 0 m z ω| at hnot
-    have hg := laneA2_long_length_of_sup (ξ := ξ) hW m ω M (le_of_not_gt hnot)
+    have hg := partA2_long_length_of_sup (ξ := ξ) hW m ω M (le_of_not_gt hnot)
     exact (not_lt_of_ge (hg.trans hpos)) hω
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

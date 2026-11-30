@@ -17,19 +17,19 @@ set_option relaxedAutoImplicit false
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA4_dg20QuantileRatio_of_inputs (hC2 : LaneC2StarAt.{0})
-    (hInd : LaneFineStarIndepCoarse.{0}) (hEx : LaneA4ExponentExists)
+theorem partA4_dg20QuantileRatio_of_inputs (hC2 : PartC2StarAt.{0})
+    (hInd : PartFineStarIndepCoarse.{0}) (hEx : PartA4ExponentExists)
     (hPos : Iface.DG20ExponentPositive) : Iface.DG20QuantileRatio :=
-  j2_dg20QuantileRatio_of_efronFactors (laneA4_efronFactors_of_inputs hC2 hInd hEx hPos)
+  j2_dg20QuantileRatio_of_efronFactors (partA4_efronFactors_of_inputs hC2 hInd hEx hPos)
 
-theorem laneA4_dg20ExponentRelation_of_inputs (hC2 : LaneC2StarAt.{0})
-    (hInd : LaneFineStarIndepCoarse.{0}) (hEx : LaneA4ExponentExists)
+theorem partA4_dg20ExponentRelation_of_inputs (hC2 : PartC2StarAt.{0})
+    (hInd : PartFineStarIndepCoarse.{0}) (hEx : PartA4ExponentExists)
     (hPos : Iface.DG20ExponentPositive) : Iface.DG20ExponentRelation :=
-  j2_dg20ExponentRelation_of_efronFactors (laneA4_efronFactors_of_inputs hC2 hInd hEx hPos)
+  j2_dg20ExponentRelation_of_efronFactors (partA4_efronFactors_of_inputs hC2 hInd hEx hPos)
 
-theorem laneA4_dg20PercEstimate_of_inputs (hC2 : LaneC2StarAt.{0})
-    (hInd : LaneFineStarIndepCoarse.{0}) (hEx : LaneA4ExponentExists)
+theorem partA4_dg20PercEstimate_of_inputs (hC2 : PartC2StarAt.{0})
+    (hInd : PartFineStarIndepCoarse.{0}) (hEx : PartA4ExponentExists)
     (hPos : Iface.DG20ExponentPositive) : Iface.DG20PercEstimate' :=
-  j3_dg20PercEstimate_of_efronFactors (laneA4_efronFactors_of_inputs hC2 hInd hEx hPos)
+  j3_dg20PercEstimate_of_efronFactors (partA4_efronFactors_of_inputs hC2 hInd hEx hPos)
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

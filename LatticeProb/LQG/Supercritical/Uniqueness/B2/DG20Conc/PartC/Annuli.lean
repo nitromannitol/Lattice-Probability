@@ -25,59 +25,59 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
  
-def laneCUnitBlock : Set ℂ := (rectAB 1 1).toSet
+def partCUnitBlock : Set ℂ := (rectAB 1 1).toSet
 
  
-def laneCUnitNeighborhood : Set ℂ := thickening 1 laneCUnitBlock
+def partCUnitNeighborhood : Set ℂ := thickening 1 partCUnitBlock
 
  
-def laneCPrimeCross : Set ℂ := closure (laneCUnitNeighborhood \ laneCUnitBlock)
+def partCPrimeCross : Set ℂ := closure (partCUnitNeighborhood \ partCUnitBlock)
 
  
-def laneCPrimeAround : Set ℂ := laneCUnitNeighborhood \ laneCUnitBlock
+def partCPrimeAround : Set ℂ := partCUnitNeighborhood \ partCUnitBlock
 
  
-def laneCPrimeInner : Set ℂ := frontier laneCUnitBlock
-def laneCPrimeOuter : Set ℂ := frontier laneCUnitNeighborhood
+def partCPrimeInner : Set ℂ := frontier partCUnitBlock
+def partCPrimeOuter : Set ℂ := frontier partCUnitNeighborhood
 
  
-def laneCInnerCluster : Set ℂ := Icc (-1 : ℝ) 2 ×ℂ Icc (-1 : ℝ) 2
+def partCInnerCluster : Set ℂ := Icc (-1 : ℝ) 2 ×ℂ Icc (-1 : ℝ) 2
 
  
-def laneCOuterCluster : Set ℂ := Icc (-2 : ℝ) 3 ×ℂ Icc (-2 : ℝ) 3
+def partCOuterCluster : Set ℂ := Icc (-2 : ℝ) 3 ×ℂ Icc (-2 : ℝ) 3
 
  
-def laneCDoublePrimeCross : Set ℂ :=
-  laneCOuterCluster \ interior laneCInnerCluster
+def partCDoublePrimeCross : Set ℂ :=
+  partCOuterCluster \ interior partCInnerCluster
 
  
-def laneCDoublePrimeAround : Set ℂ :=
-  interior laneCOuterCluster \ laneCInnerCluster
+def partCDoublePrimeAround : Set ℂ :=
+  interior partCOuterCluster \ partCInnerCluster
 
  
-def laneCDoublePrimeInner : Set ℂ := frontier laneCInnerCluster
-def laneCDoublePrimeOuter : Set ℂ := frontier laneCOuterCluster
+def partCDoublePrimeInner : Set ℂ := frontier partCInnerCluster
+def partCDoublePrimeOuter : Set ℂ := frontier partCOuterCluster
 
  
-def laneCUnitUcross : Bool → Set ℂ
-  | false => laneCPrimeCross
-  | true => laneCDoublePrimeCross
+def partCUnitUcross : Bool → Set ℂ
+  | false => partCPrimeCross
+  | true => partCDoublePrimeCross
 
-def laneCUnitUaround : Bool → Set ℂ
-  | false => laneCPrimeAround
-  | true => laneCDoublePrimeAround
+def partCUnitUaround : Bool → Set ℂ
+  | false => partCPrimeAround
+  | true => partCDoublePrimeAround
 
-def laneCUnitInner : Bool → Set ℂ
-  | false => laneCPrimeInner
-  | true => laneCDoublePrimeInner
+def partCUnitInner : Bool → Set ℂ
+  | false => partCPrimeInner
+  | true => partCDoublePrimeInner
 
-def laneCUnitOuter : Bool → Set ℂ
-  | false => laneCPrimeOuter
-  | true => laneCDoublePrimeOuter
+def partCUnitOuter : Bool → Set ℂ
+  | false => partCPrimeOuter
+  | true => partCDoublePrimeOuter
 
  
-theorem laneC_unit_around_subset_cross (i : Bool) :
-    laneCUnitUaround i ⊆ laneCUnitUcross i := by
+theorem partC_unit_around_subset_cross (i : Bool) :
+    partCUnitUaround i ⊆ partCUnitUcross i := by
   cases i
   · intro x hx
     exact subset_closure hx

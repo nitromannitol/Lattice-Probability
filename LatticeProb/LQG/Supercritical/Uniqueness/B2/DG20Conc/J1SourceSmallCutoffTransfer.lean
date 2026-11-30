@@ -26,7 +26,7 @@ def j1SmallCutLowerEvent {Ω : Type u} [MeasurableSpace Ω] (ξ : ℝ)
   {ω | ENNReal.ofReal
       (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
       crossLenIn ξ (fun z => psiMN Q W P 0 n z ω)
-        (laneBBlockAnnulus i (T20.dyCenter K b) K)
+        (partBBlockAnnulus i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K) <
       ENNReal.ofReal (T⁻¹ * ((2 : ℝ)⁻¹ ^ K * L))}
@@ -40,7 +40,7 @@ def j1SmallCutUpperEvent {Ω : Type u} [MeasurableSpace Ω]
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         (lfppContMetric ξ (fun z => psiMN Q W P 0 n z ω)
           ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-          (laneBBlockAround i (T20.dyCenter K b) K)
+          (partBBlockAround i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K)}
 
@@ -67,14 +67,14 @@ theorem j1_source_small_cutoff_transfer
     fun b ω => ENNReal.ofReal
       (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω))
   have hcar : ∀ b ∈ I,
-      laneBBlockAnnulus i (T20.dyCenter K b) K ⊆ T20D.bigBox ∧
-      laneBBlockAround i (T20.dyCenter K b) K ⊆ T20D.bigBox := by
+      partBBlockAnnulus i (T20.dyCenter K b) K ⊆ T20D.bigBox ∧
+      partBBlockAround i (T20.dyCenter K b) K ⊆ T20D.bigBox := by
     intro b hb
     exact j1_source_small_cutoff_carriers Q K hK hr i b hb
   obtain ⟨hδ, hδeq⟩ := j1_half_cutoff_delta ξ hξ
   have htr := j1_cutoff_indexed_transfer P W hW Q ξ n I
-    (fun b => laneBBlockAnnulus i (T20.dyCenter K b) K)
-    (fun b => laneBBlockAround i (T20.dyCenter K b) K)
+    (fun b => partBBlockAnnulus i (T20.dyCenter K b) K)
+    (fun b => partBBlockAround i (T20.dyCenter K b) K)
     (fun b => j1BlockInner i (T20.dyCenter K b) K)
     (fun b => j1BlockOuter i (T20.dyCenter K b) K)
     (fun b hb => (hcar b hb).1) (fun b hb => (hcar b hb).2)

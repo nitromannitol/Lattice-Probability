@@ -29,7 +29,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
  
 
 
-theorem laneC_hoBlock_subset_center_ball (K : ℕ) (b : ℤ × ℤ) :
+theorem partC_hoBlock_subset_center_ball (K : ℕ) (b : ℤ × ℤ) :
     T20B.hoBlock K b ⊆
       closedBall (T20.dyCenter K b) ((2 : ℝ)⁻¹ ^ K) := by
   intro x hx
@@ -74,7 +74,7 @@ theorem laneC_hoBlock_subset_center_ball (K : ℕ) (b : ℤ × ℤ) :
 
  
 
-theorem laneC_outer_region_subset_farSet
+theorem partC_outer_region_subset_farSet
     {B : Set ℂ} {c : ℂ} {d s r : ℝ}
     (hB : B ⊆ closedBall c d) (hr : d + 2 * s ≤ r) :
     {x : ℂ | r ≤ dist x c} ⊆ T20B.farSet B s := by
@@ -89,7 +89,7 @@ theorem laneC_outer_region_subset_farSet
  
 
 
-theorem laneC_resampled_field_eq_on_outer_region
+theorem partC_resampled_field_eq_on_outer_region
     (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     {s : ℝ}
     (hσ : ∀ t ∈ Icc (((2 : ℝ)⁻¹ ^ n) ^ 2)
@@ -102,9 +102,9 @@ theorem laneC_resampled_field_eq_on_outer_region
       ∀ x : ℂ, r ≤ dist x (c b) →
         psiMN Q W P 0 n x z.1 - T20B.blkKn Q W P K n b x z.1 +
           T20B.blkKn Q W P K n b x z.2 = psiMN Q W P 0 n x z.1 := by
-  filter_upwards [laneC_resampled_field_eq_outside_support hW Q hKn hσ]
+  filter_upwards [partC_resampled_field_eq_outside_support hW Q hKn hσ]
     with z hz b hb x hx
-  exact hz b hb x (laneC_outer_region_subset_farSet (hblock b hb) hr hx)
+  exact hz b hb x (partC_outer_region_subset_farSet (hblock b hb) hr hx)
 
  
 

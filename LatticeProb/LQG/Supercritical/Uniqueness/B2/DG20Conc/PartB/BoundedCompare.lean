@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
 
-theorem laneB_cutoff_factor_le {Ω : Type*} [MeasurableSpace Ω]
+theorem partB_cutoff_factor_le {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) (W : WNSpace → Ω → ℝ) (Q : PsiParams)
     (ξ x : ℝ) (ω : Ω) (hgood : T20C.Xbig Q W P ω ≤ x) :
     ENNReal.ofReal (Real.exp (|ξ| * T20C.Xbig Q W P ω)) ≤

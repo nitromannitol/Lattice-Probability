@@ -30,7 +30,7 @@ open scoped ComplexConjugate
  
 
 
-def laneCConjMetric (D : ContMetric) : ContMetric :=
+def partCConjMetric (D : ContMetric) : ContMetric :=
   ⟨D.1.comp ⟨fun p => (conj p.1, conj p.2),
       (continuous_conj.comp continuous_fst).prodMk
         (continuous_conj.comp continuous_snd)⟩,
@@ -48,13 +48,13 @@ def laneCConjMetric (D : ContMetric) : ContMetric :=
 
  
 
-theorem laneC_conjMetric_len (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) :
-    (laneCConjMetric D).len ρ a b =
+theorem partC_conjMetric_len (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) :
+    (partCConjMetric D).len ρ a b =
       D.len (fun t => conj (ρ t)) a b := by
   unfold ContMetric.len MetricGeometry.curveLength
   symm
   exact MetricGeometry.eVariationOn_comp_eq_of_edist_eq
-    (X := (laneCConjMetric D).Space) (Z := D.Space)
+    (X := (partCConjMetric D).Space) (Z := D.Space)
     (f := fun x => ((starRingEnd ℂ) (x : ℂ) : D.Space)) (P := ρ) (s := Set.Icc a b)
     (by intro x _ y _; rfl)
 

@@ -23,7 +23,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.SupTail LQGMetric.WhiteNoise
  
 
 
-theorem laneB_Obig_gaussian_tail : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
+theorem partB_Obig_gaussian_tail : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ},
       IsWhiteNoise P W →
     ∀ (K : ℕ) (Y : ℂ → Ω → ℝ),
@@ -32,7 +32,7 @@ theorem laneB_Obig_gaussian_tail : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
       ∀ x : ℝ, 0 ≤ x →
     P.real {ω | x ≤ T20C.Obig K Y ω} ≤
       C * 4 ^ K * Real.exp (-x ^ 2 / (2 * σ2)) := by
-  obtain ⟨C, σ2, hC, hσ2, htail⟩ := laneB_prop3_tail_shift
+  obtain ⟨C, σ2, hC, hσ2, htail⟩ := partB_prop3_tail_shift
   refine ⟨25 * C, σ2, by positivity, hσ2, ?_⟩
   intro Ω _ P W hW K Y hY hYc x hx
   have : IsProbabilityMeasure P := hW.isProbabilityMeasure

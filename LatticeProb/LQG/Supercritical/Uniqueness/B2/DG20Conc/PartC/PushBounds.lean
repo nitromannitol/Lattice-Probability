@@ -16,40 +16,40 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric
 
-theorem laneC_outer_cluster_compact : IsCompact laneCOuterCluster := by
+theorem partC_outer_cluster_compact : IsCompact partCOuterCluster := by
   exact isCompact_Icc.reProdIm isCompact_Icc
 
-theorem laneC_inwardPush_fderiv_bound :
+theorem partC_inwardPush_fderiv_bound :
     ∃ M : ℝ, 0 ≤ M ∧
-      ∀ d ∈ Icc (0 : ℝ) (1 / 1000), ∀ z ∈ laneCOuterCluster,
-        ‖fderiv ℝ (laneCInwardPush d) z‖ ≤ M := by
-  let K : Set (ℝ × ℂ) := (Icc (0 : ℝ) (1 / 1000)).prod laneCOuterCluster
-  have hK : IsCompact K := isCompact_Icc.prod laneC_outer_cluster_compact
+      ∀ d ∈ Icc (0 : ℝ) (1 / 1000), ∀ z ∈ partCOuterCluster,
+        ‖fderiv ℝ (partCInwardPush d) z‖ ≤ M := by
+  let K : Set (ℝ × ℂ) := (Icc (0 : ℝ) (1 / 1000)).prod partCOuterCluster
+  have hK : IsCompact K := isCompact_Icc.prod partC_outer_cluster_compact
   have hcont : Continuous (fun p : ℝ × ℂ =>
-      fderiv ℝ (laneCInwardPush p.1) p.2) :=
-    laneC_inwardPush_fderiv_continuous
+      fderiv ℝ (partCInwardPush p.1) p.2) :=
+    partC_inwardPush_fderiv_continuous
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
   refine ⟨max M 0, le_max_right _ _, ?_⟩
   intro d hd z hz
   exact (hM (d, z) ⟨hd, hz⟩).trans (le_max_left _ _)
 
-theorem laneC_inwardPush_weight_bound (ξ : ℝ) (f : ℂ → ℝ)
+theorem partC_inwardPush_weight_bound (ξ : ℝ) (f : ℂ → ℝ)
     (hf : Continuous f) :
     ∃ B : ℝ, 0 ≤ B ∧
-      ∀ d ∈ Icc (0 : ℝ) (1 / 1000), ∀ z ∈ laneCOuterCluster,
-        Real.exp (ξ * f (laneCInwardPush d z)) ≤ B := by
-  let K : Set (ℝ × ℂ) := (Icc (0 : ℝ) (1 / 1000)).prod laneCOuterCluster
-  have hK : IsCompact K := isCompact_Icc.prod laneC_outer_cluster_compact
+      ∀ d ∈ Icc (0 : ℝ) (1 / 1000), ∀ z ∈ partCOuterCluster,
+        Real.exp (ξ * f (partCInwardPush d z)) ≤ B := by
+  let K : Set (ℝ × ℂ) := (Icc (0 : ℝ) (1 / 1000)).prod partCOuterCluster
+  have hK : IsCompact K := isCompact_Icc.prod partC_outer_cluster_compact
   have hcont : Continuous (fun p : ℝ × ℂ =>
-      Real.exp (ξ * f (laneCInwardPush p.1 p.2))) :=
+      Real.exp (ξ * f (partCInwardPush p.1 p.2))) :=
     Real.continuous_exp.comp (continuous_const.mul
-      (hf.comp laneC_inwardPush_joint_contDiff.continuous))
+      (hf.comp partC_inwardPush_joint_contDiff.continuous))
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
   refine ⟨max B 0, le_max_right _ _, ?_⟩
   intro d hd z hz
   exact (le_abs_self _).trans ((hB (d, z) ⟨hd, hz⟩).trans (le_max_left _ _))
 
-theorem laneC_piecewise_ae_differentiable {γ : ℝ → ℂ} {a b : ℂ}
+theorem partC_piecewise_ae_differentiable {γ : ℝ → ℂ} {a b : ℂ}
     (hγ : IsPiecewiseC1Path γ a b) :
     ∀ᵐ t ∂(volume.restrict (Icc (0 : ℝ) 1)), DifferentiableAt ℝ γ t := by
   obtain ⟨k, u, hu, hu0, hu1, hC⟩ := hγ.piecewise

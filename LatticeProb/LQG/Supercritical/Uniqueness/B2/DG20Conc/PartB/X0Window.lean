@@ -112,7 +112,7 @@ private theorem dyadic_window_of_slope
             mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
 
  
-theorem laneB_whiteNoise_median_window
+theorem partB_whiteNoise_median_window
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
@@ -126,7 +126,7 @@ theorem laneB_whiteNoise_median_window
   obtain ⟨W₀, hW₀⟩ := LQGMetric.WhiteNoise.exists_isWhiteNoise
   let P₀ := LQGDimension.ExistAsm.stdP
   let := hW₀.isProbabilityMeasure
-  obtain ⟨α, hα⟩ := laneB_reference_slope (P := P₀) (W := W₀) hW₀ ξ.property
+  obtain ⟨α, hα⟩ := partB_reference_slope (P := P₀) (W := W₀) hW₀ ξ.property
   have hslope := Exponent.SlopeAssembly.slope_of_normalized_error
     (lambdaN (ξ : ℝ) W₀ P₀) α hα
   have hExp : IsLFPPExponent ξ ((1 - α) / (ξ : ℝ)) :=

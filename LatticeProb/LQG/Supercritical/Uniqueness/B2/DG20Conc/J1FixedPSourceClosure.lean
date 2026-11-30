@@ -33,7 +33,7 @@ universe u
 theorem j1_source_fine_full_cutoff_fixed_p
     {ξ : ℝ} (hξ : 0 < ξ) (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
      :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (_hC : 0 ≤ C),
         ∃ C₀ c₀ : ℝ, ∃ K₀ : ℕ, ∃ Cf cf : ℝ, ∃ Kfine : ℕ,
       0 < C₀ ∧ 0 < c₀ ∧ 64 ≤ K₀ ∧
@@ -44,7 +44,7 @@ theorem j1_source_fine_full_cutoff_fixed_p
         (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ) (_hT : (2 : ℝ)^(Real.sqrt K) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         (∀ i : Bool,
@@ -69,7 +69,7 @@ theorem j1_source_fine_full_cutoff_fixed_p
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
         (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         ((∀ i : Bool,

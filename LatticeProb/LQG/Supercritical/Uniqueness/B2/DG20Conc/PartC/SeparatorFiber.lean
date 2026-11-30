@@ -20,7 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
  
 
 
-theorem laneC_exists_fiber_lift_disagreement
+theorem partC_exists_fiber_lift_disagreement
     {ρ : ℝ → ℂ} {a b : ℝ} (hρ : ContinuousOn ρ (Icc a b))
     {g : ℂ → ℂ} {L : ℝ → ℂ}
     (hL : ContinuousOn L (Icc a b))

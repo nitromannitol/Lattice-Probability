@@ -20,12 +20,12 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
-theorem laneA2_cover_tail_of_rect_tails
+theorem partA2_cover_tail_of_rect_tails
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     {ξ a b qlo qhi N : ℝ} {ks kl m : ℕ}
     {Ucross Uaround E F : Set ℂ}
-    (hgeom : LaneCRepairedInputs.RectAnnulusCoverAt
+    (hgeom : PartCRepairedInputs.RectAnnulusCoverAt
       Ucross Uaround E F ks kl N)
     (hlow : ∀ (u : Circle) (c : ℂ),
       P {ω | T20B.mrectLen ξ (fun z => phiMN W P 0 m z ω)

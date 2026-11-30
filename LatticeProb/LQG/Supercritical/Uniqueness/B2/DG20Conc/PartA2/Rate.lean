@@ -13,12 +13,12 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA2_sqrt_shifted_log_rate {S T : ℝ}
+theorem partA2_sqrt_shifted_log_rate {S T : ℝ}
     (hS : 6 < S) (hSsq : S ^ 2 = T)
     (hlog : Real.log S = Real.log T / 2) :
     (Real.log T)^2 / (16 * Real.log (Real.log T)) ≤
       (Real.log (S / 2))^2 / Real.log (Real.log (S / 2)) := by
-  have hbase := laneA_shifted_log_rate (G := 2) (T := S)
+  have hbase := partA_shifted_log_rate (G := 2) (T := S)
     (by norm_num : (1 : ℝ) ≤ 2)
     (by norm_num at hS ⊢; linarith)
   have hT0 : 0 < T := by rw [← hSsq]; positivity

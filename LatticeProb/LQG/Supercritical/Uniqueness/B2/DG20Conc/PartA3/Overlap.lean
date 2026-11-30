@@ -25,7 +25,7 @@ open LQGMetric.DDDF
  
 
 
-theorem laneA3_sum_paid_pieces_le
+theorem partA3_sum_paid_pieces_le
     {ι : Type*} (s : Finset ι) (U : ι → Set ℂ) (γ : ℝ → ℂ)
     (g : ℝ → ℝ≥0∞) (A : ι → ℝ≥0∞) (N : ℕ)
     (hcard : ∀ z : ℂ, (s.filter fun i => z ∈ U i).card ≤ N)

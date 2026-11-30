@@ -125,7 +125,7 @@ theorem j3_connected_meets_siteCirc {ξ : ℝ} {f : ℂ → ℝ} {b : ℤ × ℤ
     ∃ a ∈ K, C.On a := by
   obtain ⟨a, haK, haC⟩ := j3_connected_meets hK (j3_siteCirc_on_closed C) hz hy
     (fun γ hγ h0 h1 => by
-      refine laneB_siteCirc_meets_exit C zero_le_one hγ (by rw [h0]; exact hzb) ?_
+      refine partB_siteCirc_meets_exit C zero_le_one hγ (by rw [h0]; exact hzb) ?_
       rw [h1]
       intro hbox
       rw [Complex.mem_reProdIm] at hbox

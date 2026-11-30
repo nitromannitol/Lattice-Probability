@@ -14,23 +14,23 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
-theorem laneC_prime_chain_cost_le {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_prime_chain_cost_le {ξ : ℝ} {f : ℂ → ℝ}
     (side : Fin 4) (p : Fin 5 → ℝ → ℂ) (d : Fin 4 → ℝ → ℂ)
-    (hp : ∀ i, AdmPath (laneCPrimeLongRect side i).toSet
-      (laneCPrimeLongRect side i).side₁
-      (laneCPrimeLongRect side i).side₂ (p i))
-    (hd : ∀ i, AdmPath (laneCPrimeJoinRect side i).toSet
-      (laneCPrimeJoinRect side i).side₁
-      (laneCPrimeJoinRect side i).side₂ (d i))
+    (hp : ∀ i, AdmPath (partCPrimeLongRect side i).toSet
+      (partCPrimeLongRect side i).side₁
+      (partCPrimeLongRect side i).side₂ (p i))
+    (hd : ∀ i, AdmPath (partCPrimeJoinRect side i).toSet
+      (partCPrimeJoinRect side i).side₁
+      (partCPrimeJoinRect side i).side₂ (d i))
     {B : ENNReal}
     (hpl : ∀ i, lfppLen ξ f (p i) ≤ B)
     (hdl : ∀ i, lfppLen ξ f (d i) ≤ B) :
     ∃ r : ℝ → ℂ,
-      AdmPath (laneCPrimeWideRect side).toSet
-        (laneCPrimeWideRect side).side₁
-        (laneCPrimeWideRect side).side₂ r ∧
+      AdmPath (partCPrimeWideRect side).toSet
+        (partCPrimeWideRect side).side₁
+        (partCPrimeWideRect side).side₂ r ∧
       lfppLen ξ f r ≤ 9 * B := by
-  obtain ⟨r,hr,hlen⟩ := laneC_prime_five_chain (ξ := ξ) (f := f)
+  obtain ⟨r,hr,hlen⟩ := partC_prime_five_chain (ξ := ξ) (f := f)
     side p d hp hd
   refine ⟨r,hr,hlen.trans ?_⟩
   calc
@@ -42,24 +42,24 @@ theorem laneC_prime_chain_cost_le {ξ : ℝ} {f : ℂ → ℝ}
         gcongr <;> first | exact hpl _ | exact hdl _
     _ = 9 * B := by ring
 
-theorem laneC_prime_paths_aroundDist_le {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_prime_paths_aroundDist_le {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f)
     (p : Fin 4 → Fin 5 → ℝ → ℂ) (d : Fin 4 → Fin 4 → ℝ → ℂ)
-    (hp : ∀ side i, AdmPath (laneCPrimeLongRect side i).toSet
-      (laneCPrimeLongRect side i).side₁
-      (laneCPrimeLongRect side i).side₂ (p side i))
-    (hd : ∀ side i, AdmPath (laneCPrimeJoinRect side i).toSet
-      (laneCPrimeJoinRect side i).side₁
-      (laneCPrimeJoinRect side i).side₂ (d side i))
+    (hp : ∀ side i, AdmPath (partCPrimeLongRect side i).toSet
+      (partCPrimeLongRect side i).side₁
+      (partCPrimeLongRect side i).side₂ (p side i))
+    (hd : ∀ side i, AdmPath (partCPrimeJoinRect side i).toSet
+      (partCPrimeJoinRect side i).side₁
+      (partCPrimeJoinRect side i).side₂ (d side i))
     {B : ENNReal}
     (hpl : ∀ side i, lfppLen ξ f (p side i) ≤ B)
     (hdl : ∀ side i, lfppLen ξ f (d side i) ≤ B) :
-    (lfppContMetric ξ f hf).aroundDist laneCPrimeAround
-      laneCPrimeInner laneCPrimeOuter ≤ 36 * B := by
-  choose r hr hlen using fun side => laneC_prime_chain_cost_le
+    (lfppContMetric ξ f hf).aroundDist partCPrimeAround
+      partCPrimeInner partCPrimeOuter ≤ 36 * B := by
+  choose r hr hlen using fun side => partC_prime_chain_cost_le
     (ξ := ξ) (f := f) side (p side) (d side)
       (hp side) (hd side) (hpl side) (hdl side)
-  have hbase := laneC_four_prime_wide_aroundDist_le (ξ := ξ) (f := f) hf
+  have hbase := partC_four_prime_wide_aroundDist_le (ξ := ξ) (f := f) hf
     (hr 0) (hr 1) (hr 2) (hr 3)
   calc
     _ ≤ lfppLen ξ f (r 0) + lfppLen ξ f (r 1) +

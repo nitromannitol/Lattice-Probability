@@ -24,7 +24,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-theorem laneB_large_radius_le_one {K m : ℕ} (hKm : m + 1 ≤ K) :
+theorem partB_large_radius_le_one {K m : ℕ} (hKm : m + 1 ≤ K) :
     2 * (2 : ℝ)⁻¹ ^ (K - m) ≤ 1 := by
   have hpow : (2 : ℝ)⁻¹ ^ (K - m) ≤ (2 : ℝ)⁻¹ ^ 1 :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)

@@ -37,7 +37,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 universe u
 
-theorem laneC1R_physical_resampling_le_around_of_lt
+theorem partC1R_physical_resampling_le_around_of_lt
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
     {K n : ℕ} (hKn : K ≤ n) {s r : ℝ}
@@ -57,7 +57,7 @@ theorem laneC1R_physical_resampling_le_around_of_lt
       (rectLen ξ (fun x => psiMN Q W P 0 n x z.1 -
         T20B.blkKn Q W P K n b x z.1 + T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal ≤
         (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal + M := by
-  filter_upwards [laneC_physical_boundary_resampling_le_of_continuous_arc
+  filter_upwards [partC_physical_boundary_resampling_le_of_continuous_arc
       hW Q ξ hKn hσ hr] with z hz
   intro b hb
   dsimp only
@@ -67,18 +67,18 @@ theorem laneC1R_physical_resampling_le_around_of_lt
   let D := lfppContMetric ξ (fun x => psiMN Q W P 0 n x z.1)
     ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont z.1)
   obtain ⟨a, d, ρ, had, hρcont, hρA, hsep, hρlen⟩ :=
-    laneC_exists_around_witness_of_lt D A (sphere c r) (sphere c (2 * r)) haround
+    partC_exists_around_witness_of_lt D A (sphere c r) (sphere c (2 * r)) haround
   obtain ⟨z₀, hz₀, z₁, hz₁, hpath, hγsq⟩ := hγ
   have h0 : γ 0 ∈ (rectAB 1 1).side₁ := by simpa only [hpath.source] using hz₀
   have h1 : γ 1 ∈ (rectAB 1 1).side₂ := by simpa only [hpath.target] using hz₁
   obtain ⟨α, t₀, t₁, hα, hαann, hαS, hcost, ht₀, ht₁, hle, hstart, hend⟩ :=
-    laneC1R_detour_all (D := D) hsmall
+    partC1R_detour_all (D := D) hsmall
       ⟨had, hρcont, hr0, (fun x hx => hρA ⟨x, hx, rfl⟩), hsep, hpath.continuousOn, hγsq,
         h0, h1, m, hm, hmid⟩
   exact hz b hb α γ hα hαann hαS ⟨z₀, hz₀, z₁, hz₁, hpath, hγsq⟩ hγfin M hM
     (lt_of_le_of_lt hcost hρlen) t₀ t₁ ht₀ ht₁ hle hstart hend
 
-theorem laneC1R_physical_resampling_le_around
+theorem partC1R_physical_resampling_le_around
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
     {K n : ℕ} (hKn : K ≤ n) {s r : ℝ}
@@ -98,7 +98,7 @@ theorem laneC1R_physical_resampling_le_around
         T20B.blkKn Q W P K n b x z.1 + T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal ≤
         (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal +
           (D.aroundDist A (sphere c r) (sphere c (2 * r))).toReal := by
-  filter_upwards [laneC1R_physical_resampling_le_around_of_lt
+  filter_upwards [partC1R_physical_resampling_le_around_of_lt
       hW Q ξ hKn hσ hr hr0 hsmall] with z hz
   intro b hb
   dsimp only
@@ -118,7 +118,7 @@ theorem laneC1R_physical_resampling_le_around
 
  
 
-theorem laneC1R_largeK_resampling_le_source_around
+theorem partC1R_largeK_resampling_le_source_around
     (Q : PsiParams) (hR : Q.r₀ ≤ (1 : ℝ) / 100) (hε : Q.ε₀ ≤ (1 : ℝ) / 100) (ξ : ℝ) :
     ∃ K₀ : ℕ, 8 ≤ K₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω]
       (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -131,26 +131,26 @@ theorem laneC1R_largeK_resampling_le_source_around
         AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁ (rectAB 1 1).side₂ γ →
         lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ ≠ ⊤ →
         ∀ t : ℝ, t ∈ Icc (0 : ℝ) 1 →
-        dist (γ t) (T20.dyCenter K b) < LaneCInputs.sourceRadius K m →
+        dist (γ t) (T20.dyCenter K b) < PartCInputs.sourceRadius K m →
         let D := lfppContMetric ξ (fun x => psiMN Q W P 0 n x z.1)
           ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont z.1)
-        D.aroundDist (LaneCInputs.sourceAround K m b) (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) ≠ ⊤ →
+        D.aroundDist (PartCInputs.sourceAround K m b) (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) ≠ ⊤ →
         (rectLen ξ (fun x => psiMN Q W P 0 n x z.1 -
           T20B.blkKn Q W P K n b x z.1 + T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal ≤
           (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal +
-            (D.aroundDist (LaneCInputs.sourceAround K m b) (LaneCInputs.sourceInner K m b)
-              (LaneCInputs.sourceOuter K m b)).toReal := by
-  obtain ⟨Kσ, hKσ⟩ := laneC_eventual_physical_scale_witness Q hR hε
+            (D.aroundDist (PartCInputs.sourceAround K m b) (PartCInputs.sourceInner K m b)
+              (PartCInputs.sourceOuter K m b)).toReal := by
+  obtain ⟨Kσ, hKσ⟩ := partC_eventual_physical_scale_witness Q hR hε
   refine ⟨max 8 Kσ, le_max_left _ _, ?_⟩
   intro Ω _ P W hW n K m hK hKn hmK hmLo hmHi
   obtain ⟨s, hσ, hr⟩ := hKσ K m n (le_trans (le_max_right _ _) hK) hKn hmK hmHi
-  have hr0 : 0 < LaneCInputs.sourceRadius K m := by
-    unfold LaneCInputs.sourceRadius
+  have hr0 : 0 < PartCInputs.sourceRadius K m := by
+    unfold PartCInputs.sourceRadius
     positivity
-  have hrSmall : 2 * LaneCInputs.sourceRadius K m < 1 / 8 :=
-    laneC_source_outer_radius_lt_eighth ((le_max_left _ _).trans hK) hmK (by linarith) hmLo
-  filter_upwards [laneC1R_physical_resampling_le_around hW Q ξ hKn hσ hr hr0
+  have hrSmall : 2 * PartCInputs.sourceRadius K m < 1 / 8 :=
+    partC_source_outer_radius_lt_eighth ((le_max_left _ _).trans hK) hmK (by linarith) hmLo
+  filter_upwards [partC1R_physical_resampling_le_around hW Q ξ hKn hσ hr hr0
       (by linarith)] with z hz
   intro b hb γ hγ hγfin t ht hmid _D hfinite
   exact hz b hb γ hγ hγfin t ht hmid hfinite

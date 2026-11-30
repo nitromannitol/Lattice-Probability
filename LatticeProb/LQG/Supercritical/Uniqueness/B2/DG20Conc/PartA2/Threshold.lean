@@ -10,7 +10,7 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA2_split_parameter {ξ T : ℝ} (hξ : 0 < ξ) (hT : 36 < T) :
+theorem partA2_split_parameter {ξ T : ℝ} (hξ : 0 < ξ) (hT : 36 < T) :
     ∃ S M : ℝ, 6 < S ∧ 0 < M ∧ S ^ 2 = T ∧
       Real.log S = Real.log T / 2 ∧
       Real.exp (|ξ| * M) = S ∧ Real.exp (-(|ξ| * M)) = S⁻¹ := by

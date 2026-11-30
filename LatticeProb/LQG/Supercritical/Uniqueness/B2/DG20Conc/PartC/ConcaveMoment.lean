@@ -15,7 +15,7 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneC_lintegral_rpow_le_rpow_lintegral
+theorem partC_lintegral_rpow_le_rpow_lintegral
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] {Z : Ω → ℝ≥0∞} (hZ : Measurable Z)
     {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
@@ -42,7 +42,7 @@ theorem laneC_lintegral_rpow_le_rpow_lintegral
 
  
 
-theorem laneC_conditional_lintegral_concave_moment
+theorem partC_conditional_lintegral_concave_moment
     {Ω : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (hm : m ≤ mΩ)
@@ -52,8 +52,8 @@ theorem laneC_conditional_lintegral_concave_moment
       (∫⁻ x, Z x ∂P) ^ a := by
   have hM : Measurable (fun ω => ∫⁻ x, Z x ∂(condExpKernel P m ω)) :=
     (hZ.lintegral_kernel).mono hm le_rfl
-  exact (laneC_lintegral_rpow_le_rpow_lintegral P hM ha ha1).trans
+  exact (partC_lintegral_rpow_le_rpow_lintegral P hM ha ha1).trans
     (le_of_eq (congrArg (fun z : ℝ≥0∞ => z ^ a)
-      (laneC_conditional_lintegral_mean P hm hZ)))
+      (partC_conditional_lintegral_mean P hm hZ)))
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

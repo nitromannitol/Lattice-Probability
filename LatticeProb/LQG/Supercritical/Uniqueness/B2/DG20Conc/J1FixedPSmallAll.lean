@@ -23,7 +23,7 @@ universe u
 
 theorem j1_fixed_p_physical_small_all
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (_hC : 0 ≤ C), ∃ CN cN CP cP : ℝ,
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
@@ -34,7 +34,7 @@ theorem j1_fixed_p_physical_small_all
         (i : Bool) (T : ℝ) (_hT : 3 < T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
-            (laneBBlockAnnulus i (T20.dyCenter K b) K)
+            (partBBlockAnnulus i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -46,7 +46,7 @@ theorem j1_fixed_p_physical_small_all
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
             (lfppContMetric ξ (fun z => phiMN W P K n z ω)
               ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-              (laneBBlockAround i (T20.dyCenter K b) K)
+              (partBBlockAround i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -70,7 +70,7 @@ theorem j1_fixed_p_physical_small_all
   have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   let Es : Set Ω := {ω | ∃ b ∈ T20B.nearIdx K,
     crossLenIn ξ (fun z => phiMN W P K n z ω)
-      (laneBBlockAnnulus i (T20.dyCenter K b) K)
+      (partBBlockAnnulus i (T20.dyCenter K b) K)
       (j1BlockInner i (T20.dyCenter K b) K)
       (j1BlockOuter i (T20.dyCenter K b) K) <
       ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -80,7 +80,7 @@ theorem j1_fixed_p_physical_small_all
       ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (laneBBlockAround i (T20.dyCenter K b) K)
+        (partBBlockAround i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K)}
   have hs : P Es ≤ ENNReal.ofReal ((5 : ℝ)^K) *

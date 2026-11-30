@@ -18,7 +18,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
  
 
 
-theorem laneB_apriori_unit_quantile_window
+theorem partB_apriori_unit_quantile_window
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (p ζ : ℝ) (hp0 : 0 < p) (hp : p < 2⁻¹) (hζ : 0 < ζ) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
@@ -34,13 +34,13 @@ theorem laneB_apriori_unit_quantile_window
           C * (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q - ζ) * (m : ℝ)) := by
   let K : ℝ := Real.sqrt (2 * (ξ : ℝ) ^ 2 * Real.log 2) / p
   obtain ⟨c₀, C₀, hc₀, hC₀, hwin⟩ :=
-    laneB_whiteNoise_median_window ξ Q hQ (ζ / 2) (by linarith)
+    partB_whiteNoise_median_window ξ Q hQ (ζ / 2) (by linarith)
   obtain ⟨A, hA, hAbs⟩ :=
-    laneB_exp_sqrt_le_dyadic_power K (ζ / 2) (by linarith)
+    partB_exp_sqrt_le_dyadic_power K (ζ / 2) (by linarith)
   refine ⟨c₀ / A, A * C₀, div_pos hc₀ hA, mul_pos hA hC₀, ?_⟩
   intro Ω _ P W hW m
   let := hW.isProbabilityMeasure
-  obtain ⟨hql, hqu, hΛ⟩ := laneB_quantile_sandwich hW (ξ : ℝ) p hp0 hp m
+  obtain ⟨hql, hqu, hΛ⟩ := partB_quantile_sandwich hW (ξ : ℝ) p hp0 hp m
   have hql' : Real.exp (-(K * Real.sqrt m)) * lambdaN (ξ : ℝ) W P m ≤
       ellN (ξ : ℝ) W P m (ENNReal.ofReal p) := by
     simpa only [K, neg_mul] using hql

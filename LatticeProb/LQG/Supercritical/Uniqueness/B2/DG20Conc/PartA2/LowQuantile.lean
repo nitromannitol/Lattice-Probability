@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
-theorem laneA2_low_quantile_bounds {ξ p : ℝ} (hp : 0 < p)
+theorem partA2_low_quantile_bounds {ξ p : ℝ} (hp : 0 < p)
     (hpHalf : p < 2⁻¹) :
     ∃ E Q : ℝ, 0 < E ∧ 0 < Q ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -49,8 +49,8 @@ theorem laneA2_low_quantile_bounds {ξ p : ℝ} (hp : 0 < p)
   have hQ : 0 < Q := lt_min (hq 0) (lt_min (hq 1) (hq 2))
   refine ⟨E, Q, hE, hQ, ?_⟩
   intro Ω _ P W hW m hm
-  rw [laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p),
-    laneA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+  rw [partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p),
+    partA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
   interval_cases m
   · exact ⟨le_max_left _ _, min_le_left _ _⟩
   · exact ⟨(le_max_left _ _).trans (le_max_right _ _),

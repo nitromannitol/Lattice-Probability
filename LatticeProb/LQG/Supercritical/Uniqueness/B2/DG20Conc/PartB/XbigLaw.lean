@@ -18,7 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
-private theorem laneB_Xbig_ae_eq_dense
+private theorem partB_Xbig_ae_eq_dense
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
     (Q : PsiParams) (D : Set ((rectAB 5 5).toSet)) [Countable D]
@@ -68,7 +68,7 @@ private theorem laneB_Xbig_ae_eq_dense
  
 
 
-theorem laneB_Xbig_tail_eq
+theorem partB_Xbig_tail_eq
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
     (P : Measure Ω) (P' : Measure Ω')
     (W : WNSpace → Ω → ℝ) (V : WNSpace → Ω' → ℝ)
@@ -111,7 +111,7 @@ theorem laneB_Xbig_tail_eq
         rw [Measure.map_map hF (measurable_pi_iff.mpr hW.measurable)]
         rfl
       _ = (P'.map (fun ω f => V f ω)).map F := by
-        rw [laneB_map_whiteNoise_eq P P' W V hW hV]
+        rw [partB_map_whiteNoise_eq P P' W V hW hV]
       _ = P'.map (fun ω => F (fun f => V f ω)) := by
         rw [Measure.map_map hF (measurable_pi_iff.mpr hV.measurable)]
         rfl
@@ -122,7 +122,7 @@ theorem laneB_Xbig_tail_eq
         XAB (fun n y => phiMN W P 0 n (y + T20C.cBig) ω)
           (fun n y => psiMN Q W P 0 n (y + T20C.cBig) ω) 5 5} =ᵐ[P]
       {ω | ENNReal.ofReal x ≤ F (fun f => W f ω)} := by
-    filter_upwards [laneB_Xbig_ae_eq_dense P W hW Q D hD] with ω hω
+    filter_upwards [partB_Xbig_ae_eq_dense P W hW Q D hD] with ω hω
     simp only [hω]
     rfl
   have hEventV :
@@ -130,7 +130,7 @@ theorem laneB_Xbig_tail_eq
         XAB (fun n y => phiMN V P' 0 n (y + T20C.cBig) ω)
           (fun n y => psiMN Q V P' 0 n (y + T20C.cBig) ω) 5 5} =ᵐ[P']
       {ω | ENNReal.ofReal x ≤ F (fun f => V f ω)} := by
-    filter_upwards [laneB_Xbig_ae_eq_dense P' V hV Q D hD] with ω hω
+    filter_upwards [partB_Xbig_ae_eq_dense P' V hV Q D hD] with ω hω
     simp only [hω]
     rfl
   calc

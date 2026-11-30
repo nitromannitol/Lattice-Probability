@@ -11,8 +11,8 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneC_inwardPush_joint_contDiff :
-    ContDiff ℝ 1 (fun p : ℝ × ℂ => laneCInwardPush p.1 p.2) := by
+theorem partC_inwardPush_joint_contDiff :
+    ContDiff ℝ 1 (fun p : ℝ × ℂ => partCInwardPush p.1 p.2) := by
   let a : ℝ × ℂ → ℝ := fun p =>
     1 / 2 + (1 + p.1 * (5 - ((p.2.re - 1 / 2) ^ 2 +
       (p.2.im - 1 / 2) ^ 2))) * (p.2.re - 1 / 2)
@@ -37,25 +37,25 @@ theorem laneC_inwardPush_joint_contDiff :
   funext p
   exact Complex.mk_eq_add_mul_I (a p) (b p)
 
-theorem laneC_inwardPush_fderiv_eq (d : ℝ) (z : ℂ) :
-    fderiv ℝ (laneCInwardPush d) z =
-      (fderiv ℝ (fun p : ℝ × ℂ => laneCInwardPush p.1 p.2) (d, z)).comp
+theorem partC_inwardPush_fderiv_eq (d : ℝ) (z : ℂ) :
+    fderiv ℝ (partCInwardPush d) z =
+      (fderiv ℝ (fun p : ℝ × ℂ => partCInwardPush p.1 p.2) (d, z)).comp
         (ContinuousLinearMap.inr ℝ ℝ ℂ) := by
-  have h := (laneC_inwardPush_joint_contDiff.differentiable (by norm_num) (d, z)).hasFDerivAt
+  have h := (partC_inwardPush_joint_contDiff.differentiable (by norm_num) (d, z)).hasFDerivAt
   have hc := h.comp z (hasFDerivAt_prodMk_right (𝕜 := ℝ) d z)
   exact hc.fderiv
 
-theorem laneC_inwardPush_fderiv_continuous :
-    Continuous (fun p : ℝ × ℂ => fderiv ℝ (laneCInwardPush p.1) p.2) := by
+theorem partC_inwardPush_fderiv_continuous :
+    Continuous (fun p : ℝ × ℂ => fderiv ℝ (partCInwardPush p.1) p.2) := by
   have hderiv : Continuous (fun p : ℝ × ℂ =>
-      fderiv ℝ (fun q : ℝ × ℂ => laneCInwardPush q.1 q.2) p) :=
-    laneC_inwardPush_joint_contDiff.continuous_fderiv (by norm_num)
+      fderiv ℝ (fun q : ℝ × ℂ => partCInwardPush q.1 q.2) p) :=
+    partC_inwardPush_joint_contDiff.continuous_fderiv (by norm_num)
   have hcomp : Continuous (fun p : ℝ × ℂ =>
       (ContinuousLinearMap.compL ℝ ℂ (ℝ × ℂ) ℂ
-        (fderiv ℝ (fun q : ℝ × ℂ => laneCInwardPush q.1 q.2) p))
+        (fderiv ℝ (fun q : ℝ × ℂ => partCInwardPush q.1 q.2) p))
         (ContinuousLinearMap.inr ℝ ℝ ℂ)) :=
     ((ContinuousLinearMap.compL ℝ ℂ (ℝ × ℂ) ℂ).continuous.comp hderiv).clm_apply
       continuous_const
-  simpa only [ContinuousLinearMap.compL_apply, laneC_inwardPush_fderiv_eq] using hcomp
+  simpa only [ContinuousLinearMap.compL_apply, partC_inwardPush_fderiv_eq] using hcomp
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

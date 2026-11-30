@@ -19,7 +19,7 @@ open LQGMetric
 
  
 
-theorem laneB_rect_crossings_meet {x₀ x₁ y₀ y₁ : ℝ}
+theorem partB_rect_crossings_meet {x₀ x₁ y₀ y₁ : ℝ}
     {P Q : ℝ → ℂ}
     (hPc : ContinuousOn P (Icc (0 : ℝ) 1))
     (hQc : ContinuousOn Q (Icc (0 : ℝ) 1))

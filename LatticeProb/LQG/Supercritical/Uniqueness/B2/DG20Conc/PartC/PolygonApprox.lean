@@ -26,7 +26,7 @@ open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
  
 
 
-theorem laneC_exists_polygon_cost_le_continuous_length
+theorem partC_exists_polygon_cost_le_continuous_length
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {P : ℝ → ℂ} (hP : ContinuousOn P (Icc (0 : ℝ) 1))
     {R δ ρ : ℝ} (hR : 0 ≤ R) (hδ : 0 < δ) (hρ : 0 < ρ)
@@ -39,7 +39,7 @@ theorem laneC_exists_polygon_cost_le_continuous_length
       lfppLen ξ φ (polygonPath (fun i => P (t i)) N) ≤
         ENNReal.ofReal (1 + δ) * (lfppContMetric ξ φ hφ).len P 0 1 := by
   obtain ⟨η, hη, hratio⟩ :=
-    laneC_exists_weight_ratio_radius (ξ := ξ) hφ (by linarith : 0 ≤ R + 1) hδ
+    partC_exists_weight_ratio_radius (ξ := ξ) hφ (by linarith : 0 ≤ R + 1) hδ
   let r : ℝ := min (η / 4) (min 1 ρ)
   have hr : 0 < r := lt_min (by positivity) (lt_min one_pos hρ)
   have hr1 : r ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
@@ -81,7 +81,7 @@ theorem laneC_exists_polygon_cost_le_continuous_length
     have := hτP (t (i + 1)) hti1 (t i) hti hdist
     simpa [dist_eq_norm] using this.le
   obtain ⟨hpoly, hcost⟩ :=
-    laneC_sampled_polygon_cost_le_of_short_chords
+    partC_sampled_polygon_cost_le_of_short_chords
       (ξ := ξ) (P := P) (δ := δ) hφ t N htmono htmem hr hr1 hδ.le
       (fun i hi => htrace (t i) (htmem i hi))
       htstep (fun x hx y hy hxy => hratio x hx y hy (hxy.trans h3rη))

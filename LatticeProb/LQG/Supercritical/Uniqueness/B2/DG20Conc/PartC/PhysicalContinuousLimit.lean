@@ -25,7 +25,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
 
-theorem laneC_physical_boundary_resampling_le_of_continuous_arc
+theorem partC_physical_boundary_resampling_le_of_continuous_arc
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
@@ -59,7 +59,7 @@ theorem laneC_physical_boundary_resampling_le_of_continuous_arc
         T20B.blkKn Q W P K n b x z.1 +
           T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal ≤
         (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal + M := by
-  filter_upwards [laneC_physical_boundary_resampling_lt_of_continuous_arc
+  filter_upwards [partC_physical_boundary_resampling_lt_of_continuous_arc
       hW Q ξ hKn hσ hr] with z hz b hb α γ hα hring hsq hγ hγfin
     M hM hlen t₀ t₁ ht₀ ht₁ htord hstart hend
   apply le_of_forall_pos_lt_add

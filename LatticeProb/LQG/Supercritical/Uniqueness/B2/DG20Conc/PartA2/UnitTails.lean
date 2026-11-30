@@ -17,7 +17,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
 universe u
 
-def LaneA2UnitTails (ξ p Cneg cNeg Cpos cPos : ℝ) : Prop :=
+def PartA2UnitTails (ξ p Cneg cNeg Cpos cPos : ℝ) : Prop :=
   ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
     (m : ℕ) (T : ℝ), 3 < T →
@@ -30,9 +30,9 @@ def LaneA2UnitTails (ξ p Cneg cNeg Cpos cPos : ℝ) : Prop :=
       ENNReal.ofReal (Cpos * Real.exp
         (-cPos * (Real.log T)^2 / Real.log (Real.log T)))
 
-def LaneA2HasUnitTails (ξ p : ℝ) : Prop :=
+def PartA2HasUnitTails (ξ p : ℝ) : Prop :=
   ∃ Cneg cNeg Cpos cPos : ℝ,
     0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
-    LaneA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos
+    PartA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

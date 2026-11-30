@@ -17,7 +17,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneA2_mrectLen_motion
+theorem partA2_mrectLen_motion
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     (m K : ℕ) (u : Circle) (c : ℂ) (a b : ℝ)
@@ -44,7 +44,7 @@ theorem laneA2_mrectLen_motion
 
  
 
-theorem laneA2_mrectLen_canonical (ξ : ℝ) (f : ℂ → ℝ) (a b : ℝ) :
+theorem partA2_mrectLen_canonical (ξ : ℝ) (f : ℂ → ℝ) (a b : ℝ) :
     T20B.mrectLen ξ f 3 1 0 a b =
       (rectLen ξ f (rectAB ((1 / 8) * a) ((1 / 8) * b))).toReal := by
   have hr : (0 : ℝ) < (2 : ℝ)⁻¹ ^ 3 := by positivity
@@ -57,7 +57,7 @@ theorem laneA2_mrectLen_canonical (ξ : ℝ) (f : ℂ → ℝ) (a b : ℝ) :
 
  
 
-theorem laneA2_mrectLen_law_three
+theorem partA2_mrectLen_law_three
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     (m : ℕ) (u : Circle) (c : ℂ) (a b : ℝ)
@@ -65,7 +65,7 @@ theorem laneA2_mrectLen_law_three
     P {ω | T20B.mrectLen ξ (fun z => phiMN W P 0 m z ω) 3 u c a b ∈ S} =
       P {ω | lenObs ξ (phiMN W P 0 m)
         (rectAB ((1 / 8) * a) ((1 / 8) * b)) ω ∈ S} := by
-  rw [laneA2_mrectLen_motion hW m 3 u c a b hS]
-  simp only [laneA2_mrectLen_canonical, lenObs]
+  rw [partA2_mrectLen_motion hW m 3 u c a b hS]
+  simp only [partA2_mrectLen_canonical, lenObs]
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

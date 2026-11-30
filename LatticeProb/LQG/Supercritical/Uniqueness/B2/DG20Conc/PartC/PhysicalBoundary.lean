@@ -23,7 +23,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
-theorem laneC_physical_boundary_resampling_le_of_arc
+theorem partC_physical_boundary_resampling_le_of_arc
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
@@ -56,9 +56,9 @@ theorem laneC_physical_boundary_resampling_le_of_arc
           T20B.blkKn Q W P K n b x z.2) (rectAB 1 1)).toReal ≤
         (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) γ).toReal +
           (lfppLen ξ (fun x => psiMN Q W P 0 n x z.1) ρ).toReal := by
-  filter_upwards [laneC_resampled_field_eq_on_outer_region hW Q hKn hσ
+  filter_upwards [partC_resampled_field_eq_on_outer_region hW Q hKn hσ
       (T20.dyCenter K) ((2 : ℝ)⁻¹ ^ K) r
-      (fun b _ => laneC_hoBlock_subset_center_ball K b) hr]
+      (fun b _ => partC_hoBlock_subset_center_ball K b) hr]
     with z hz b hb ρ γ hring hsq hρ hρfin hγ hγfin
       t₀ t₁ s₀ s₁ ht₀ ht₁ htord hs₀ hs₁ hstart hend
   let Fr : Set ℂ := {x | r ≤ dist x (T20.dyCenter K b)}
@@ -70,7 +70,7 @@ theorem laneC_physical_boundary_resampling_le_of_arc
   have hγ' : AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁
       (rectAB 1 1).side₂ γ := ⟨z₀, hz₀, z₁, hz₁, hpath, hU⟩
   have hsqγ : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ (rectAB 1 1).toSet := hU
-  apply laneC_one_boundary_detour_le (Fr := Fr) hfield hγ' hγfin hρ hρfin
+  apply partC_one_boundary_detour_le (Fr := Fr) hfield hγ' hγfin hρ hρfin
     (fun t ht => ⟨hsq t ht, (hring t ht).1.le⟩)
     ht₀ ht₁ htord hs₀ hs₁
   · rcases hstart with ⟨hmeet, hbefore⟩ | hside

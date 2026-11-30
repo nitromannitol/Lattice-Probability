@@ -20,9 +20,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_fixed_p_small_high_of_C1
-    (hC1 : LaneBInputs.C1UnitBlockGeometry)
+    (hC1 : PartBInputs.C1UnitBlockGeometry)
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (hC : 0 ≤ C), ∃ A₀ CN cN CP cP : ℝ,
       0 < A₀ ∧
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
@@ -34,7 +34,7 @@ theorem j1_fixed_p_small_high_of_C1
         (i : Bool) (c : ℂ) (T : ℝ) (hT : 3 < T),
         (Real.exp (A₀ * (C + 1) * Real.sqrt ((K : ℝ) + 1)) ≤ T →
           P {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω)
-            (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) <
+            (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) <
             ENNReal.ofReal (T⁻¹ * ellN ξ W P m (ENNReal.ofReal p))} ≤
             ENNReal.ofReal (CN * Real.exp (-cN * (Real.log T)^2))) ∧
         P {ω | ENNReal.ofReal (T *
@@ -45,8 +45,8 @@ theorem j1_fixed_p_small_high_of_C1
             ((isPhiVersion_phiMN hW (by omega : K ≤ K + m)).cont ω |>.comp
               (show Continuous (fun z : ℂ =>
                 (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c)) by fun_prop))).aroundDist
-            (laneCUnitUaround i) (laneCUnitInner i)
-            (laneCUnitOuter i)} ≤
+            (partCUnitUaround i) (partCUnitInner i)
+            (partCUnitOuter i)} ≤
           ENNReal.ofReal (CP * Real.exp
             (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
   obtain ⟨p, Aneg, Apos, G, Cneg, cNeg, Cpos, cPos, CU, cU,
@@ -55,7 +55,7 @@ theorem j1_fixed_p_small_high_of_C1
   refine ⟨p, hp, hpHalf, hunit, ?_⟩
   intro C hC
   obtain ⟨A₀, hA₀, hshift⟩ :=
-    laneA2_induction_shift_threshold hAn hAp hG hC
+    partA2_induction_shift_threshold hAn hAp hG hC
   let D : ℝ := G * Apos
   let U : ℝ := max (3 * D) (D^2)
   let M : ℝ := (Real.log U)^2 / Real.log (Real.log 3)
@@ -83,13 +83,13 @@ theorem j1_fixed_p_small_high_of_C1
       have hB4 : 1 ≤ B^4 := one_le_pow₀ hB
       nlinarith
     let sL : ℝ := T / (Aneg * B^4)
-    have hsL : 3 < sL := (laneA2_shifted_sq_rate hDL hTL).1
+    have hsL : 3 < sL := (partA2_shifted_sq_rate hDL hTL).1
     obtain ⟨hlow, _, _⟩ := hparam P W hW m B hB hH sL 4 hsL (by norm_num) i K c
     have hcancel : Aneg * B^4 * sL = T := by
       dsimp [sL]
       field_simp
     rw [hcancel] at hlow
-    have hrate := laneA2_shifted_lower_tail_rate hDL hTL hCn.le hcn
+    have hrate := partA2_shifted_lower_tail_rate hDL hTL hCn.le hcn
     calc
       _ ≤ ENNReal.ofReal G * ENNReal.ofReal
             (Cneg * Real.exp (-cNeg * (Real.log sL)^2)) := hlow
@@ -108,7 +108,7 @@ theorem j1_fixed_p_small_high_of_C1
         exact max_lt (h3.trans_lt ((le_max_left _ _).trans_lt hbig))
           (hsq.trans_lt ((le_max_right _ _).trans_lt hbig))
       let sU : ℝ := T / D
-      have hsU : 3 < sU := (laneA2_shifted_sq_rate hD hTU).1
+      have hsU : 3 < sU := (partA2_shifted_sq_rate hD hTU).1
       obtain ⟨_, _, hupp⟩ := hparam P W hW m B hB hH 4 sU (by norm_num) hsU i K c
       have hcancel : G * (Apos * sU *
           LambdaN ξ W P m (ENNReal.ofReal p) *
@@ -129,7 +129,7 @@ theorem j1_fixed_p_small_high_of_C1
           (Cpos + CU) * Real.exp
             (-cP * (Real.log T)^2 / Real.log (Real.log T)) := by
         rw [harg]
-        exact laneA2_shifted_upper_tail_rate hD hG hTU hTUG
+        exact partA2_shifted_upper_tail_rate hD hG hTU hTUG
           hCp.le hCU.le hcp hcU
       have hcoef : G * ((Cpos + CU) * Real.exp
             (-cP * (Real.log T)^2 / Real.log (Real.log T))) ≤
@@ -160,7 +160,7 @@ theorem j1_fixed_p_small_high_of_C1
             ENNReal.ofReal_le_ofReal hcoef
     · have hTle : T ≤ U := le_of_not_gt hbig
       have hq : (Real.log T)^2 / Real.log (Real.log T) ≤ M :=
-        laneA_bounded_log_rate hT hTle
+        partA_bounded_log_rate hT hTle
       have hexp : 1 ≤ Real.exp (cP * M) * Real.exp
           (-cP * (Real.log T)^2 / Real.log (Real.log T)) := by
         rw [← Real.exp_add, ← Real.exp_zero]

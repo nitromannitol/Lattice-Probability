@@ -22,7 +22,7 @@ open LQGMetric.DDDF
 
  
 
-theorem laneC_crossing_hits_half_dist (S : Set ℂ) {γ : ℝ → ℂ}
+theorem partC_crossing_hits_half_dist (S : Set ℂ) {γ : ℝ → ℂ}
     (hγ : ContinuousOn γ (Icc (0 : ℝ) 1))
     (hstart : Metric.infDist (γ 0) S = 0)
     (hend : 1 ≤ Metric.infDist (γ 1) S) :
@@ -38,44 +38,44 @@ theorem laneC_crossing_hits_half_dist (S : Set ℂ) {γ : ℝ → ℂ}
   exact ⟨t, ht, hval⟩
 
  
-theorem laneC_prime_inner_infDist_zero {z : ℂ} (hz : z ∈ laneCPrimeInner) :
-    Metric.infDist z laneCUnitBlock = 0 := by
-  have hclosed : IsClosed laneCUnitBlock :=
+theorem partC_prime_inner_infDist_zero {z : ℂ} (hz : z ∈ partCPrimeInner) :
+    Metric.infDist z partCUnitBlock = 0 := by
+  have hclosed : IsClosed partCUnitBlock :=
     (rectAB 1 1).isCompact_toSet.isClosed
-  have hmem : z ∈ laneCUnitBlock :=
+  have hmem : z ∈ partCUnitBlock :=
     hclosed.closure_eq ▸ frontier_subset_closure hz
   exact Metric.infDist_zero_of_mem hmem
 
  
 
-theorem laneC_prime_outer_infDist_one {z : ℂ} (hz : z ∈ laneCPrimeOuter) :
-    Metric.infDist z laneCUnitBlock = 1 := by
-  have h := Metric.frontier_thickening_subset laneCUnitBlock hz
+theorem partC_prime_outer_infDist_one {z : ℂ} (hz : z ∈ partCPrimeOuter) :
+    Metric.infDist z partCUnitBlock = 1 := by
+  have h := Metric.frontier_thickening_subset partCUnitBlock hz
   simpa [Metric.infDist] using congrArg ENNReal.toReal h
 
  
 
-theorem laneC_double_prime_inner_infDist_zero {z : ℂ}
-    (hz : z ∈ laneCDoublePrimeInner) :
-    Metric.infDist z laneCInnerCluster = 0 := by
-  have hclosed : IsClosed laneCInnerCluster :=
+theorem partC_double_prime_inner_infDist_zero {z : ℂ}
+    (hz : z ∈ partCDoublePrimeInner) :
+    Metric.infDist z partCInnerCluster = 0 := by
+  have hclosed : IsClosed partCInnerCluster :=
     isClosed_Icc.reProdIm isClosed_Icc
-  have hmem : z ∈ laneCInnerCluster :=
+  have hmem : z ∈ partCInnerCluster :=
     hclosed.closure_eq ▸ frontier_subset_closure hz
   exact Metric.infDist_zero_of_mem hmem
 
  
 
-theorem laneC_double_prime_outer_infDist_ge_one {z : ℂ}
-    (hz : z ∈ laneCDoublePrimeOuter) :
-    1 ≤ Metric.infDist z laneCInnerCluster := by
-  have hne : laneCInnerCluster.Nonempty := by
+theorem partC_double_prime_outer_infDist_ge_one {z : ℂ}
+    (hz : z ∈ partCDoublePrimeOuter) :
+    1 ≤ Metric.infDist z partCInnerCluster := by
+  have hne : partCInnerCluster.Nonempty := by
     refine ⟨0, ?_⟩
-    simp [laneCInnerCluster, Complex.mem_reProdIm]
+    simp [partCInnerCluster, Complex.mem_reProdIm]
   apply (Metric.le_infDist hne).mpr
   intro w hw
   have hw' : -1 ≤ w.re ∧ w.re ≤ 2 ∧ -1 ≤ w.im ∧ w.im ≤ 2 := by
-    simpa [laneCInnerCluster, Complex.mem_reProdIm, mem_Icc, and_assoc] using hw
+    simpa [partCInnerCluster, Complex.mem_reProdIm, mem_Icc, and_assoc] using hw
   have hz' : z.im = -2 ∨ z.im = 3 ∨ z.re = -2 ∨ z.re = 3 := by
     have h : z ∈ frontier (Icc (-2 : ℝ) 3 ×ℂ Icc (-2 : ℝ) 3) := hz
     simp only [Complex.frontier_reProdIm, frontier_Icc (by norm_num : (-2 : ℝ) ≤ 3),
@@ -113,20 +113,20 @@ theorem laneC_double_prime_outer_infDist_ge_one {z : ℂ}
       (dist_eq_norm z w).symm
 
  
-theorem laneC_unit_cross_coord_box (i : Bool) {z : ℂ}
-    (hz : z ∈ laneCUnitUcross i) :
+theorem partC_unit_cross_coord_box (i : Bool) {z : ℂ}
+    (hz : z ∈ partCUnitUcross i) :
     z.re ∈ Icc (-3 : ℝ) 4 ∧ z.im ∈ Icc (-3 : ℝ) 4 := by
   cases i
-  · change z ∈ laneCPrimeCross at hz
+  · change z ∈ partCPrimeCross at hz
     have hclosed : IsClosed (Icc (-3 : ℝ) 4 ×ℂ Icc (-3 : ℝ) 4) :=
       isClosed_Icc.reProdIm isClosed_Icc
-    have hsub : laneCUnitNeighborhood \ laneCUnitBlock ⊆
+    have hsub : partCUnitNeighborhood \ partCUnitBlock ⊆
         Icc (-3 : ℝ) 4 ×ℂ Icc (-3 : ℝ) 4 := by
       intro x hx
       obtain ⟨w, hw, hdist⟩ :=
         Metric.mem_thickening_iff.mp hx.1
       have hw' : 0 ≤ w.re ∧ w.re ≤ 1 ∧ 0 ≤ w.im ∧ w.im ≤ 1 := by
-        simpa [laneCUnitBlock, rectAB, MarkedRect.toSet,
+        simpa [partCUnitBlock, rectAB, MarkedRect.toSet,
           Complex.mem_reProdIm, mem_Icc, and_assoc] using hw
       have hre : |x.re - w.re| ≤ dist x w := by
         simpa [dist_eq_norm, Complex.sub_re] using Complex.abs_re_le_norm (x - w)
@@ -139,9 +139,9 @@ theorem laneC_unit_cross_coord_box (i : Bool) {z : ℂ}
     have hbox : z ∈ Icc (-3 : ℝ) 4 ×ℂ Icc (-3 : ℝ) 4 :=
       closure_minimal hsub hclosed hz
     simpa only [Complex.mem_reProdIm] using hbox
-  · change z ∈ laneCDoublePrimeCross at hz
-    have hbox : z ∈ laneCOuterCluster := hz.1
-    simp only [laneCOuterCluster, Complex.mem_reProdIm, mem_Icc] at hbox
+  · change z ∈ partCDoublePrimeCross at hz
+    have hbox : z ∈ partCOuterCluster := hz.1
+    simp only [partCOuterCluster, Complex.mem_reProdIm, mem_Icc] at hbox
     exact ⟨⟨by linarith [hbox.1.1], by linarith [hbox.1.2]⟩,
       by linarith [hbox.2.1], by linarith [hbox.2.2]⟩
 end SupercriticalLQGUniqueness.B2.DG20Conc

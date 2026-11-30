@@ -21,7 +21,7 @@ universe u
 
 theorem j1_fixed_p_unit_tails_of_induction
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (hC : 0 ≤ C), ∃ A₀ CN cN CP cP : ℝ,
       0 < A₀ ∧
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
@@ -35,7 +35,7 @@ theorem j1_fixed_p_unit_tails_of_induction
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         let B := Real.exp (C * Real.sqrt (K : ℝ))
         P {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω)
-          (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) <
+          (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) <
           ENNReal.ofReal (T⁻¹ * lambdaN ξ W P m)} ≤
           ENNReal.ofReal (CN * Real.exp
             (-cN * (Real.log (T / B))^2)) ∧
@@ -45,13 +45,13 @@ theorem j1_fixed_p_unit_tails_of_induction
             ((isPhiVersion_phiMN hW (by omega : K ≤ K + m)).cont ω |>.comp
               (show Continuous (fun z : ℂ =>
                 (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c)) by fun_prop))).aroundDist
-            (laneCUnitUaround i) (laneCUnitInner i)
-            (laneCUnitOuter i)} ≤
+            (partCUnitUaround i) (partCUnitInner i)
+            (partCUnitOuter i)} ≤
           ENNReal.ofReal (CP * Real.exp
             (-cP * (Real.log (T / B))^2 /
               Real.log (Real.log (T / B)))) := by
   obtain ⟨p, hp, hpHalf, hunit, hfixed⟩ :=
-    j1_fixed_p_small_high_of_C1 laneC_unit_block_geometry hξ
+    j1_fixed_p_small_high_of_C1 partC_unit_block_geometry hξ
   refine ⟨p, hp, hpHalf, hunit, ?_⟩
   intro C hC
   obtain ⟨A₀, CN, cN, CP, cP,
@@ -73,10 +73,10 @@ theorem j1_fixed_p_unit_tails_of_induction
   have hlow' := hlow hsStart
   have hsubL :
       {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω)
-        (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) <
+        (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) <
         ENNReal.ofReal (T⁻¹ * lambdaN ξ W P m)} ⊆
       {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω)
-        (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) <
+        (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) <
         ENNReal.ofReal ((T / B)⁻¹ *
           ellN ξ W P m (ENNReal.ofReal p))} := by
     intro ω hω
@@ -89,8 +89,8 @@ theorem j1_fixed_p_unit_tails_of_induction
           ((isPhiVersion_phiMN hW (by omega : K ≤ K + m)).cont ω |>.comp
             (show Continuous (fun z : ℂ =>
               (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c)) by fun_prop))).aroundDist
-          (laneCUnitUaround i) (laneCUnitInner i)
-          (laneCUnitOuter i)} ⊆
+          (partCUnitUaround i) (partCUnitInner i)
+          (partCUnitOuter i)} ⊆
       {ω | ENNReal.ofReal ((T / B) *
         (LambdaN ξ W P m (ENNReal.ofReal p) *
           ellN ξ W P m (ENNReal.ofReal p))) <
@@ -99,8 +99,8 @@ theorem j1_fixed_p_unit_tails_of_induction
           ((isPhiVersion_phiMN hW (by omega : K ≤ K + m)).cont ω |>.comp
             (show Continuous (fun z : ℂ =>
               (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c)) by fun_prop))).aroundDist
-          (laneCUnitUaround i) (laneCUnitInner i)
-          (laneCUnitOuter i)} := by
+          (partCUnitUaround i) (partCUnitInner i)
+          (partCUnitOuter i)} := by
     intro ω hω
     exact (ENNReal.ofReal_le_ofReal
       (j1_upper_threshold_of_quantile hB hT0 hupper)).trans_lt hω

@@ -26,19 +26,19 @@ theorem j1_nearby_small_full_field_transfer
     (i : Bool) (M : ℝ) (tLow tHigh : ℝ≥0∞) :
     let e := ENNReal.ofReal (Real.exp (|ξ| * M))
     let Bad : Set Ω := {ω | ∃ b ∈ j1NearbyIdx K,
-      ∃ z ∈ laneBBlockAnnulus i (T20.dyCenter K b) K,
+      ∃ z ∈ partBBlockAnnulus i (T20.dyCenter K b) K,
         M < |phiMN W P 0 K z ω -
           phiMN W P 0 K (T20.dyCenter K b) ω|}
     P {ω | ∃ b ∈ j1NearbyIdx K,
       ENNReal.ofReal
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         crossLenIn ξ (fun z => phiMN W P 0 n z ω)
-          (laneBBlockAnnulus i (T20.dyCenter K b) K)
+          (partBBlockAnnulus i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K) < tLow} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K,
         crossLenIn ξ (fun z => phiMN W P K n z ω)
-          (laneBBlockAnnulus i (T20.dyCenter K b) K)
+          (partBBlockAnnulus i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K) < e * tLow} +
         P Bad ∧
@@ -48,23 +48,23 @@ theorem j1_nearby_small_full_field_transfer
           (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
           ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-          (laneBBlockAround i (T20.dyCenter K b) K)
+          (partBBlockAround i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K)} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K,
         tHigh <
         (lfppContMetric ξ (fun z => phiMN W P K n z ω)
           ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-          (laneBBlockAround i (T20.dyCenter K b) K)
+          (partBBlockAround i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K)} +
         P Bad := by
   dsimp only
   let J := j1NearbyIdx K
   let Uc : ℤ × ℤ → Set ℂ :=
-    fun b => laneBBlockAnnulus i (T20.dyCenter K b) K
+    fun b => partBBlockAnnulus i (T20.dyCenter K b) K
   let Ua : ℤ × ℤ → Set ℂ :=
-    fun b => laneBBlockAround i (T20.dyCenter K b) K
+    fun b => partBBlockAround i (T20.dyCenter K b) K
   let E : ℤ × ℤ → Set ℂ :=
     fun b => j1BlockInner i (T20.dyCenter K b) K
   let F : ℤ × ℤ → Set ℂ :=
@@ -74,7 +74,7 @@ theorem j1_nearby_small_full_field_transfer
     M < |phiMN W P 0 K z ω -
       phiMN W P 0 K (T20.dyCenter K b) ω|}
   have hsub (b : ℤ × ℤ) : Ua b ⊆ Uc b :=
-    image_mono (laneC_unit_around_subset_cross i)
+    image_mono (partC_unit_around_subset_cross i)
   have hcomp : ∀ᵐ ω ∂P, ω ∉ Bad → ∀ b ∈ J,
       crossLenIn ξ (fun z => phiMN W P K n z ω) (Uc b) (E b) (F b) ≤
         e * (ENNReal.ofReal

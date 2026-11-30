@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneC_four_side_winding (c : ℂ) (top left bot right : ℝ → ℂ)
+theorem partC_four_side_winding (c : ℂ) (top left bot right : ℝ → ℂ)
     (htc : ContinuousOn top (Icc (0 : ℝ) 1))
     (hlc : ContinuousOn left (Icc (0 : ℝ) 1))
     (hbc : ContinuousOn bot (Icc (0 : ℝ) 1))
@@ -58,24 +58,24 @@ theorem laneC_four_side_winding (c : ℂ) (top left bot right : ℝ → ℂ)
   let rlog : ℝ → ℂ := fun t => Complex.log (right t - c) + (2 * Real.pi : ℂ) * Complex.I
   let Λ := Strong.glue4 tlog llog blog rlog
   have htlog : ContinuousOn tlog (Icc (0 : ℝ) 1) :=
-    laneC_continuousOn_log_upper (htc.sub continuousOn_const) htu
+    partC_continuousOn_log_upper (htc.sub continuousOn_const) htu
   have hllog : ContinuousOn llog (Icc (0 : ℝ) 1) := by
     apply ContinuousOn.add _ continuousOn_const
-    exact laneC_continuousOn_log_right ((hlc.sub continuousOn_const).neg)
+    exact partC_continuousOn_log_right ((hlc.sub continuousOn_const).neg)
       (fun t ht => by have h := hll t ht; simpa using (neg_pos.mpr h))
   have hblog : ContinuousOn blog (Icc (0 : ℝ) 1) := by
     apply ContinuousOn.add _ continuousOn_const
-    exact laneC_continuousOn_log_upper ((hbc.sub continuousOn_const).neg)
+    exact partC_continuousOn_log_upper ((hbc.sub continuousOn_const).neg)
       (fun t ht => by have h := hbd t ht; simpa using (neg_pos.mpr h))
   have hrlog : ContinuousOn rlog (Icc (0 : ℝ) 1) := by
     apply ContinuousOn.add _ continuousOn_const
-    exact laneC_continuousOn_log_right (hrc.sub continuousOn_const) hrr
+    exact partC_continuousOn_log_right (hrc.sub continuousOn_const) hrr
   have hm01 : tlog 1 = llog 0 := by
-    have h := laneC_log_neg_add_pi_of_im_pos (htu 1 (by norm_num))
+    have h := partC_log_neg_add_pi_of_im_pos (htu 1 (by norm_num))
     simpa only [tlog, llog, h01] using h.symm
   have hm12 : llog 1 = blog 0 := by simp [llog, blog, h12]
   have hm23 : blog 1 = rlog 0 := by
-    have h := laneC_log_neg_add_pi_of_im_neg (hbd 1 (by norm_num))
+    have h := partC_log_neg_add_pi_of_im_neg (hbd 1 (by norm_num))
     simpa only [blog, rlog, h23] using h
   have hΛc : ContinuousOn Λ (Icc (0 : ℝ) 4) :=
     Strong.continuousOn_glue4 tlog llog blog rlog htlog hllog hblog hrlog hm01 hm12 hm23

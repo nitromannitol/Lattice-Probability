@@ -16,7 +16,7 @@ open LQGMetric
  
 
 
-theorem laneC_normalized_separator_ratio_loop
+theorem partC_normalized_separator_ratio_loop
     (D : ContMetric)
     {ρ : ℝ → ℂ} (hρ : ContinuousOn ρ (Icc (0 : ℝ) 1))
     {c v : ℂ} {r : ℝ} (hr : 0 < r)
@@ -33,7 +33,7 @@ theorem laneC_normalized_separator_ratio_loop
         (∀ u, G u = (σ u - c) / (σ u - v)) ∧
         QuantumZipper.CA.Topo.loopDeg G hG ≠ 0 := by
   obtain ⟨L, hL, hExp, s, hs, t, ht, heq, hne⟩ :=
-    laneC_normalized_separator_lifted_return hρ hr hρann hv hsep
+    partC_normalized_separator_lifted_return hρ hr hρann hv hsep
   let σ := SupercriticalLQGUniqueness.B2.Strong.seg ρ s t
   have hσ : ContinuousOn σ (Icc (0 : ℝ) 1) :=
     SupercriticalLQGUniqueness.B2.Strong.continuousOn_seg hρ hs ht

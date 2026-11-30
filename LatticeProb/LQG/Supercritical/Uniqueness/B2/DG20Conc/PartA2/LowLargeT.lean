@@ -31,7 +31,7 @@ private theorem low_rate_eq {ξ A M S T : ℝ}
   field_simp [hξ0, hA0, hlog40]
   nlinarith [congrArg (fun x : ℝ => x ^ 2) hξM]
 
-theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
+theorem partA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
     (hp : 0 < p) (hpHalf : p < 2⁻¹) :
     ∃ H C c : ℝ, 36 ≤ H ∧ 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -47,8 +47,8 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
           ENNReal.ofReal (C * Real.exp
             (-(c * Real.log (Real.log 3)) *
               (Real.log T)^2 / Real.log (Real.log T))) := by
-  obtain ⟨E, Q, hE, hQ, hquant⟩ := laneA2_low_quantile_bounds hp hpHalf
-  obtain ⟨C, A, hC, hA, hsup⟩ := laneA2_low_sup_all
+  obtain ⟨E, Q, hE, hQ, hquant⟩ := partA2_low_quantile_bounds hp hpHalf
+  obtain ⟨C, A, hC, hA, hsup⟩ := partA2_low_sup_all
   let H : ℝ := max 36 (max ((8 * E)^2) ((Q⁻¹)^2))
   let c : ℝ := 1 / (4 * ξ^2 * A^2 * Real.log 4)
   have hc : 0 < c := by dsimp [c]; positivity
@@ -58,7 +58,7 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
   have : IsProbabilityMeasure P := hW.isProbabilityMeasure
   have h36 : 36 < T := hH.trans_lt hT
   obtain ⟨S, M, hS6, hM, hSsq, hlogS, heUp, heLow⟩ :=
-    laneA2_split_parameter hξ h36
+    partA2_split_parameter hξ h36
   have hS : 0 < S := by linarith
   have hS8 : 8 * E ≤ S := by
     have hh : (8 * E)^2 < S^2 := by
@@ -79,14 +79,14 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
     linarith
   have hell0 : 0 ≤ ellN ξ W P m (ENNReal.ofReal p) :=
     (T20B.ellN_pos hW hpq0 hpq1 m).le
-  obtain ⟨hneg, hpos⟩ := laneA2_low_threshold hE hQ hB hS hSsq
+  obtain ⟨hneg, hpos⟩ := partA2_low_threshold hE hQ hB hS hSsq
     hS8 hSQ hell0 hellE hQle
   have hneg' : (B^4 * T)⁻¹ * ellN ξ W P m (ENNReal.ofReal p) ≤
       (1/8) * Real.exp (-(|ξ| * M)) := by simpa only [heLow] using hneg
   have hpos' : (3/8) * Real.exp (|ξ| * M) ≤
       T * LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p) := by simpa only [heUp] using hpos
-  obtain ⟨hlow, hupp⟩ := laneA2_low_raw hW
+  obtain ⟨hlow, hupp⟩ := partA2_low_raw hW
     (hsup P W hW) m hm B T M hM hneg' hpos' v z
   have hr : (M / A)^2 / Real.log 4 = c * (Real.log T)^2 :=
     low_rate_eq hξ hA heUp hlogS
@@ -95,7 +95,7 @@ theorem laneA2_low_tails_largeT {ξ p : ℝ} (hξ : 0 < ξ)
     ring
   constructor
   · simpa only [hrneg] using hlow
-  · have hrate := laneA2_loglog_rate_le_sq (by linarith : 3 < T)
+  · have hrate := partA2_loglog_rate_le_sq (by linarith : 3 < T)
     have hreal : C * Real.exp (-c * (Real.log T)^2) ≤
         C * Real.exp (-(c * Real.log (Real.log 3)) *
           (Real.log T)^2 / Real.log (Real.log T)) := by

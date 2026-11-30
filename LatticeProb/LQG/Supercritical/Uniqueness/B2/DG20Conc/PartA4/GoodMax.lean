@@ -26,7 +26,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA4_good_conditional_integral_le
+theorem partA4_good_conditional_integral_le
     {Ω : Type*} [MeasurableSpace Ω]
     (κ : Measure Ω) (F E H : Set Ω)
     (X Y : Ω → ℝ≥0∞) (c : ℝ≥0∞)

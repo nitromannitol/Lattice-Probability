@@ -17,7 +17,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.S6 LQGMetric.WhiteNoise
 
-theorem laneA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
       ∃ D : ℝ, 1 ≤ D ∧
         ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -27,7 +27,7 @@ theorem laneA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
           lambdaN ξ W P (j + 1) ≤ D * B * lambdaN ξ W P j := by
   obtain ⟨W₀, hW₀⟩ := exists_isWhiteNoise
   let P₀ := LQGDimension.ExistAsm.stdP
-  obtain ⟨p₀, hp₀, hloc⟩ := laneA2_local_eq698 hW₀ hξ
+  obtain ⟨p₀, hp₀, hloc⟩ := partA2_local_eq698 hW₀ hξ
   refine ⟨p₀, hp₀, ?_⟩
   intro p hp hp₀
   obtain ⟨K₀, hK₀⟩ := hloc p hp hp₀
@@ -35,7 +35,7 @@ theorem laneA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
   refine ⟨D, le_max_left _ _, ?_⟩
   intro Ω _ P W hW B hB j hΛ
   have hΛ₀ : LambdaN ξ W₀ P₀ j (ENNReal.ofReal p) ≤ B := by
-    rwa [← laneA_LambdaN_eq hW hW₀ ξ j (ENNReal.ofReal p)]
+    rwa [← partA_LambdaN_eq hW hW₀ ξ j (ENNReal.ofReal p)]
   have hstep := (hK₀ B hB j hΛ₀ 1 zero_le_one le_rfl).2
   have eid : lambdaDelta ξ W₀ P₀ ((2 : ℝ) ^ (-((j : ℝ) + 1))) =
       lambdaN ξ W₀ P₀ (j + 1) := by
@@ -56,7 +56,7 @@ theorem laneA2_forward_step {ξ : ℝ} (hξ : 0 < ξ) :
 
  
 
-theorem laneA2_forward_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_forward_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p₀ : ℝ, 0 < p₀ ∧ ∀ p : ℝ, 0 < p → p ≤ p₀ →
       ∃ D : ℝ, 1 ≤ D ∧
         ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -65,13 +65,13 @@ theorem laneA2_forward_three_octave {ξ : ℝ} (hξ : 0 < ξ) :
           LambdaN ξ W P m (ENNReal.ofReal p) ≤ B →
           ellN ξ W P m (ENNReal.ofReal p) ≤
             D^3 * B^4 * ellN ξ W P (m - 3) (ENNReal.ofReal p) := by
-  obtain ⟨pStep, hpStep, hstep⟩ := laneA2_forward_step hξ
+  obtain ⟨pStep, hpStep, hstep⟩ := partA2_forward_step hξ
   refine ⟨min pStep (1 / 4), lt_min hpStep (by norm_num), ?_⟩
   intro p hp hp₀
   obtain ⟨D, hD, hDstep⟩ := hstep p hp (hp₀.trans (min_le_left _ _))
   refine ⟨D, hD, ?_⟩
   intro Ω _ P W hW B hB m hm hΛ
-  exact laneA2_three_octave_of_local_eq698 P hW ξ hp
+  exact partA2_three_octave_of_local_eq698 P hW ξ hp
     (by have := hp₀.trans (min_le_right _ _); linarith)
     hB hD hm hΛ (fun j hj hjΛ => hDstep P W hW B hB j hjΛ)
 

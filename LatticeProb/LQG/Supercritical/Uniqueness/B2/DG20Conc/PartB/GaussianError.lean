@@ -27,7 +27,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
  
 
 
-theorem laneB_Xbig_gaussian_tail
+theorem partB_Xbig_gaussian_tail
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (Q : PsiParams) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ x : ℝ, 0 < x →

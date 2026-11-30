@@ -27,7 +27,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 universe u
 
  
-theorem laneB3_rate_cmp_gauss {a c₁ y D : ℝ} (hc : c₁ ≤ 9 / 16 * a) (hc0 : 0 ≤ c₁)
+theorem partB3_rate_cmp_gauss {a c₁ y D : ℝ} (hc : c₁ ≤ 9 / 16 * a) (hc0 : 0 ≤ c₁)
     (hD : 1 ≤ D) : Real.exp (-a * (3 * y / 4) ^ 2) ≤ Real.exp (-(c₁ * y ^ 2 / D)) := by
   refine Real.exp_le_exp.mpr ?_
   have h1 : c₁ * y ^ 2 / D ≤ c₁ * y ^ 2 := div_le_self (by positivity) hD
@@ -36,7 +36,7 @@ theorem laneB3_rate_cmp_gauss {a c₁ y D : ℝ} (hc : c₁ ≤ 9 / 16 * a) (hc0
   linarith
 
  
-theorem laneB3_rate_cmp_loglog {a c₁ y Kε : ℝ} (hc : c₁ ≤ 9 / 16 * a) (hc0 : 0 ≤ c₁)
+theorem partB3_rate_cmp_loglog {a c₁ y Kε : ℝ} (hc : c₁ ≤ 9 / 16 * a) (hc0 : 0 ≤ c₁)
     (hKε : 1 ≤ Kε) (hy : 9 ≤ y) :
     Real.exp (-a * (3 * y / 4) ^ 2 / Real.log (3 * y / 4)) ≤
       Real.exp (-(c₁ * y ^ 2 / (Kε * Real.log y))) := by
@@ -57,7 +57,7 @@ theorem laneB3_rate_cmp_loglog {a c₁ y Kε : ℝ} (hc : c₁ ≤ 9 / 16 * a) (
   linarith
 
  
-theorem laneB3_rate_cmp_xbig {cX c₁ y D ξ : ℝ} (hξ : 0 < ξ) (hc : c₁ ≤ cX / (16 * ξ ^ 2))
+theorem partB3_rate_cmp_xbig {cX c₁ y D ξ : ℝ} (hξ : 0 < ξ) (hc : c₁ ≤ cX / (16 * ξ ^ 2))
     (hc0 : 0 ≤ c₁) (hD : 1 ≤ D) :
     Real.exp (-(cX * (y / (4 * ξ)) ^ 2)) ≤ Real.exp (-(c₁ * y ^ 2 / D)) := by
   refine Real.exp_le_exp.mpr ?_
@@ -68,7 +68,7 @@ theorem laneB3_rate_cmp_xbig {cX c₁ y D ξ : ℝ} (hξ : 0 < ξ) (hc : c₁ �
 
  
 
-theorem laneB3_lower_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hψ0 : 0 ≤ ψ)
+theorem partB3_lower_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hψ0 : 0 ≤ ψ)
     (h1 : φ ≤ Real.exp (|ξ| * X) * ψ) (hbad : X < x) (hA : ψ < T⁻¹ * g * l)
     (hex : Real.exp (|ξ| * x) = Real.exp (y / 4)) (hTT' : T = Real.exp (y / 4) * T') :
     φ < T'⁻¹ * g * l := by
@@ -87,7 +87,7 @@ theorem laneB3_lower_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hψ0 : 0 ≤ ψ)
   linarith
 
  
-theorem laneB3_upper_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hφ0 : 0 ≤ φ)
+theorem partB3_upper_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hφ0 : 0 ≤ φ)
     (h1 : ψ ≤ Real.exp (|ξ| * X) * φ) (hbad : X < x) (hA : T * g * l < ψ)
     (hex : Real.exp (|ξ| * x) = Real.exp (y / 4))
     (hTsplit : ∀ z : ℝ, T * z = Real.exp (y / 4) * (T' * z)) :
@@ -108,14 +108,14 @@ theorem laneB3_upper_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hφ0 : 0 ≤ φ)
 
 
 
-theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (Qψ : PsiParams) {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)
-    (hunit : LaneA2HasUnitTails.{u} (ξ : ℝ) p) :
-    LaneB3Defs.B3FixedPSubaddTails.{u} Qψ ξ Q p := by
+    (hunit : PartA2HasUnitTails.{u} (ξ : ℝ) p) :
+    PartB3Defs.B3FixedPSubaddTails.{u} Qψ ξ Q p := by
   intro ζ C hζ hC
   obtain ⟨A, a, T₀, K₁, hA, ha, hT₀, hφ⟩ :=
-    laneB3_phi_tails_ge ξ Q hQ hp hpHalf hunit ζ hζ C hC.le
-  obtain ⟨CX, cX, hCX, hcX, hX⟩ := laneB_Xbig_real_gaussian_tail_uniform Qψ
+    partB3_phi_tails_ge ξ Q hQ hp hpHalf hunit ζ hζ C hC.le
+  obtain ⟨CX, cX, hCX, hcX, hX⟩ := partB_Xbig_real_gaussian_tail_uniform Qψ
   have hξ : (0 : ℝ) < ξ := ξ.2
   have hT₀pos : 0 < T₀ := lt_of_lt_of_le (Real.exp_pos 9) hT₀
   have hlT₀ : 9 ≤ Real.log T₀ := by rw [Real.le_log_iff_exp_le hT₀pos]; exact hT₀
@@ -177,14 +177,14 @@ theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
   have hXbad : P {ω | x ≤ T20C.Xbig Qψ W P ω} ≤
       ENNReal.ofReal (CX * (5 : ℝ) ^ K * Real.exp (-R)) := by
     refine (hX P W hW x hx0).trans (ENNReal.ofReal_le_ofReal ?_)
-    have he := laneB3_rate_cmp_xbig (y := y) hξ hcX' hc₁0.le hD
+    have he := partB3_rate_cmp_xbig (y := y) hξ hcX' hc₁0.le hD
     have h1 : CX * Real.exp (-(cX * x ^ 2)) ≤ CX * Real.exp (-R) :=
       mul_le_mul_of_nonneg_left he hCX.le
     have h2 : CX * Real.exp (-R) ≤ CX * 5 ^ K * Real.exp (-R) := by
       have := mul_le_mul_of_nonneg_left h15 hCX.le
       nlinarith [Real.exp_pos (-R)]
     linarith
-  have hcmp := laneB3_ae_lenObs_compare hW Qψ (ξ : ℝ)
+  have hcmp := partB3_ae_lenObs_compare hW Qψ (ξ : ℝ)
   have hTsplit : ∀ z : ℝ, T * z = Real.exp (y / 4) * (T' * z) := by
     intro z; rw [hTT']; ring
   obtain ⟨hφL, hφU⟩ := hφ P W hW K n hKK₁ hKn hH T' hT₀T'
@@ -192,7 +192,7 @@ theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
   refine ⟨?_, ?_⟩
   · 
     generalize hg : (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q + ζ) * (K : ℝ)) = g at hφL ⊢
-    have hmain := laneB_measure_le_of_ae_good_imp P
+    have hmain := partB_measure_le_of_ae_good_imp P
       {ω | lenObs (ξ : ℝ) (psiMN Qψ W P 0 n) (rectAB 1 1) ω <
         T⁻¹ * g * lambdaN (ξ : ℝ) W P (n - K)}
       {ω | lenObs (ξ : ℝ) (phiMN W P 0 n) (rectAB 1 1) ω <
@@ -200,18 +200,18 @@ theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
       {ω | x ≤ T20C.Xbig Qψ W P ω} (by
         filter_upwards [hcmp] with ω hω hA hbad
         simp only [not_le] at hA hbad ⊢
-        exact laneB3_lower_tail_pt ENNReal.toReal_nonneg (hω n).2 hbad hA hex hTT')
+        exact partB3_lower_tail_pt ENNReal.toReal_nonneg (hω n).2 hbad hA hex hTT')
     refine hmain.trans ((add_le_add hφL hXbad).trans ?_)
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
-    have he := laneB3_rate_cmp_gauss (y := y) hcA hc₁0.le hD
+    have he := partB3_rate_cmp_gauss (y := y) hcA hc₁0.le hD
     have h1 : A * 4 ^ K * Real.exp (-a * (3 * y / 4) ^ 2) ≤ A * 5 ^ K * Real.exp (-R) := by
       gcongr
     refine le_trans (add_le_add h1 le_rfl) (le_of_eq ?_)
     ring
   · 
     generalize hg : (2 : ℝ) ^ (-(1 - (ξ : ℝ) * Q - ζ) * (K : ℝ)) = g at hφU ⊢
-    have hmain := laneB_measure_le_of_ae_good_imp P
+    have hmain := partB_measure_le_of_ae_good_imp P
       {ω | T * g * lambdaN (ξ : ℝ) W P (n - K) <
         lenObs (ξ : ℝ) (psiMN Qψ W P 0 n) (rectAB 1 1) ω}
       {ω | T' * g * lambdaN (ξ : ℝ) W P (n - K) <
@@ -219,11 +219,11 @@ theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLF
       {ω | x ≤ T20C.Xbig Qψ W P ω} (by
         filter_upwards [hcmp] with ω hω hA hbad
         simp only [not_le] at hA hbad ⊢
-        exact laneB3_upper_tail_pt ENNReal.toReal_nonneg (hω n).1 hbad hA hex hTsplit)
+        exact partB3_upper_tail_pt ENNReal.toReal_nonneg (hω n).1 hbad hA hex hTsplit)
     refine hmain.trans ((add_le_add hφU hXbad).trans ?_)
     rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
-    have he := laneB3_rate_cmp_loglog (y := y) hcA hc₁0.le hKε hy9
+    have he := partB3_rate_cmp_loglog (y := y) hcA hc₁0.le hKε hy9
     have h1 : A * 4 ^ K * Real.exp (-a * (3 * y / 4) ^ 2 / Real.log (3 * y / 4)) ≤
         A * 5 ^ K * Real.exp (-R) := by
       gcongr

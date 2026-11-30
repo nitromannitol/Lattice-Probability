@@ -12,7 +12,7 @@ noncomputable section
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric
 
-theorem laneC_affineMetric_len (D : ContMetric) (r : ℝ) (hr : r ≠ 0)
+theorem partC_affineMetric_len (D : ContMetric) (r : ℝ) (hr : r ≠ 0)
     (z : ℂ) (ρ : ℝ → ℂ) (a b : ℝ) :
     (D.affine r hr z).len ρ a b =
       D.len (fun t => (r : ℂ) * ρ t + z) a b := by

@@ -1,7 +1,7 @@
 # Module path migration
 
-Lattice-Probability moved modules between folders. Declaration names and namespaces did not change; only
-module paths did. A dependent that bumps its pin rewrites its imports, from its own checkout, with
+Lattice-Probability moved modules between folders. Declaration names and namespaces did not change, except for the
+renamed namespaces and name components listed under Declaration changes; otherwise only module paths did. A dependent that bumps its pin rewrites its imports, from its own checkout, with
 `python3 .lake/packages/lattice-probability/tools/move_modules.py dependent .lake/packages/lattice-probability/MIGRATION.md`
 (or by hand from the list below). Each line is `old module -> new module`, sorted by the old module.
 
@@ -9522,6 +9522,10 @@ Five declarations have new names. Replace every use of the old name.
 - `LatticeProb.lintegral_exp_neg_le` is now `LatticeProb.lintegral_exp_neg_le_tsum_Iic` (the bound by the half-line masses; `LatticeProb.lintegral_exp_neg_le` of `LatticeProb.Prob.MomentInequalities.LaplaceNegMoment` is unchanged) in module `LatticeProb.Prob.MomentInequalities.LaplaceTransform`.
 - `ReflectedGMS.MarkedBallEnergyConvergence.MarkedBallEnergyConvergence` is now `ReflectedGMS.MarkedBallEnergyConvergence.IsMarkedBallEnergyConvergence` in module `LatticeProb.Walk.ReflectedGMS.Corrector.MarkedBallEnergyConvergence`.
 
+### Renamed namespaces and name components
+
+In the folder `LatticeProb/LQG/Supercritical/Uniqueness/B2/DG20Conc`, every namespace and declaration name component `Lane` or `lane` became `Part` or `part` (for example `LaneAInputs` is now `PartAInputs`, `laneA2_bound` is now `partA2_bound`); the rest of each name is unchanged. The five namespaces, all under `SupercriticalLQGUniqueness.B2.DG20Conc`, are `LaneAInputs` -> `PartAInputs`, `LaneBInputs` -> `PartBInputs`, `LaneB3Defs` -> `PartB3Defs`, `LaneCInputs` -> `PartCInputs` and `LaneCRepairedInputs` -> `PartCRepairedInputs`. The same replacement applies to the uses of these names in `LatticeProb.LQG.Estimates.WeakLQGMetricExponentDG20`.
+
 ### Named instances
 
 These 55 instances had no name in the source, so Lean generated one from their type; they now have the explicit names below, and the generated names no longer exist. 50 of them are local instances, visible only inside their module. Instances are listed by module.
@@ -10994,15 +10998,15 @@ The names of these hypotheses were unused and now start with an underscore. A ca
   - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_small_source_cutoff_raw_tails_of_full`: `hC` -> `_hC`
 - `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceFineSameP`
   - `SupercriticalLQGUniqueness.B2.DG20Conc.j1_source_fine_four_tails_of_same_p`: `hξ` -> `_hξ`
-- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterOrder`
-  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneB_perimeterBlock_adj`: `hm` -> `_hm`
-- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RAllArc`
-  - `SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDetourHyp`: `D` -> `_D`
-- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RExt`
-  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_rim_good`: `hs1` -> `_hs1`
-  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_spoke_good`: `hs1` -> `_hs1`
-- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RResampling`
-  - `SupercriticalLQGUniqueness.B2.DG20Conc.laneC1R_le_of_frequently`: `hY` -> `_hY`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartB.PerimeterOrder`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.partB_perimeterBlock_adj`: `hm` -> `_hm`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC1R.AllArc`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.PartC1RDetourHyp`: `D` -> `_D`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC1R.Ext`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.partC1R_rim_good`: `hs1` -> `_hs1`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.partC1R_spoke_good`: `hs1` -> `_hs1`
+- `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC1R.Resampling`
+  - `SupercriticalLQGUniqueness.B2.DG20Conc.partC1R_le_of_frequently`: `hY` -> `_hY`
 - `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatAnnulusFieldLower`
   - `SupercriticalLQGUniqueness.B2.DG20Pt.dg20_annulus_crossing_lower_of_field_bound`: `hab` -> `_hab`
 - `LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatDyadicPairGeometry`

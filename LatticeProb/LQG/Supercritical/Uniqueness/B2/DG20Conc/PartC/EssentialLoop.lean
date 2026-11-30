@@ -15,7 +15,7 @@ open LQGMetric
  
 
 
-theorem laneC_exists_paid_essential_loop
+theorem partC_exists_paid_essential_loop
     (D : ContMetric)
     {ρ : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
     (hρ : ContinuousOn ρ (Icc a b))
@@ -33,7 +33,7 @@ theorem laneC_exists_paid_essential_loop
         (∀ u, L u = τ u - c) ∧
         QuantumZipper.CA.Topo.loopDeg L hL ≠ 0 := by
   obtain ⟨s, hs, t, ht, hclosed, hlen, G, hG, hGdef, hGdeg⟩ :=
-    laneC_separator_ratio_loop D hab hρ hr hρann hv hsep
+    partC_separator_ratio_loop D hab hρ hr hρann hv hsep
   let σ := SupercriticalLQGUniqueness.B2.Strong.seg ρ a b
   let τ := SupercriticalLQGUniqueness.B2.Strong.seg σ s t
   have ha : a ∈ Icc a b := left_mem_Icc.mpr hab
@@ -57,7 +57,7 @@ theorem laneC_exists_paid_essential_loop
     have : τ u = c := sub_eq_zero.mp heq
     rw [this, dist_self] at h
     linarith
-  have hdegEq := laneC_ratio_degree_eq_center_degree hτ hclosed hr hτann hv hG hGdef
+  have hdegEq := partC_ratio_degree_eq_center_degree hτ hclosed hr hτann hv hG hGdef
   have hLdeg : QuantumZipper.CA.Topo.loopDeg L hL ≠ 0 := by
     intro hzero
     apply hGdeg

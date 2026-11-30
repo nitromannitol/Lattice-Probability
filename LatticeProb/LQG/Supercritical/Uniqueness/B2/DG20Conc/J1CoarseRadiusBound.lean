@@ -14,9 +14,9 @@ open LQGMetric.WhiteNoise
 
 theorem j1_coarse_radius_lt_four_power (Q : PsiParams) (K : ℕ)
     (hK : 2 ≤ K) :
-    (2 : ℝ)^(laneBCoarseIndex Q K + 1) < 4 * (K : ℝ)^Q.ε₀ := by
-  have hlo := (laneB_coarseIndex_radius Q K hK).1
-  let m := laneBCoarseIndex Q K
+    (2 : ℝ)^(partBCoarseIndex Q K + 1) < 4 * (K : ℝ)^Q.ε₀ := by
+  have hlo := (partB_coarseIndex_radius Q K hK).1
+  let m := partBCoarseIndex Q K
   have he : (2 : ℝ)^((m : ℝ) - 1) = (2 : ℝ)^m / 2 := by
     rw [Real.rpow_sub (by norm_num), Real.rpow_natCast]
     norm_num

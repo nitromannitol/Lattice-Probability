@@ -27,11 +27,11 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
-theorem laneA4R_supportedIn_mono {A A' : Set (ℝ × ℂ)} (h : A ⊆ A') {f : WNSpace}
+theorem partA4R_supportedIn_mono {A A' : Set (ℝ × ℂ)} (h : A ⊆ A') {f : WNSpace}
     (hf : SupportedIn A f) : SupportedIn A' f :=
   ae_restrict_of_ae_restrict_of_subset (compl_subset_compl.mpr h) hf
 
-theorem laneA4R_blockKernelL2_univ (Q : PsiParams) {a : ℝ} (ha : 0 < a) (b : ℝ) (x : ℂ) :
+theorem partA4R_blockKernelL2_univ (Q : PsiParams) {a : ℝ} (ha : 0 < a) (b : ℝ) (x : ℂ) :
     Q.blockKernelL2 a b univ x = Q.psiKernelL2 a b x := by
   refine Lp.ext ?_
   filter_upwards [Q.coeFn_blockKernelL2 a b ha MeasurableSet.univ x,
@@ -40,7 +40,7 @@ theorem laneA4R_blockKernelL2_univ (Q : PsiParams) {a : ℝ} (ha : 0 < a) (b : �
   simp [PsiParams.blockKernel]
 
  
-theorem laneFineStar_indep_coarse_proved.{u} : LaneFineStarIndepCoarse.{u} := by
+theorem partFineStar_indep_coarse_proved.{u} : PartFineStarIndepCoarse.{u} := by
   intro Ω _ P W hW Q K n hKn
   have := hW.isProbabilityMeasure
   set a : ℝ := (2 : ℝ)⁻¹ ^ n with ha_def
@@ -68,7 +68,7 @@ theorem laneFineStar_indep_coarse_proved.{u} : LaneFineStarIndepCoarse.{u} := by
     | (none, x) => Real.sqrt Real.pi * F ⟨Q.blockKernelL2 a b univ x,
         Q.supportedIn_blockKernelL2 ha b MeasurableSet.univ x⟩
     | (some β, x) => Real.sqrt Real.pi * F ⟨Q.blockKernelL2 a b (T20B.hoBlock K β) x,
-        laneA4R_supportedIn_mono (prod_mono subset_rfl (subset_univ _))
+        partA4R_supportedIn_mono (prod_mono subset_rfl (subset_univ _))
           (Q.supportedIn_blockKernelL2 ha b (T20B.measurableSet_hoBlock K β) x)⟩
   have hG : Measurable G := by
     refine measurable_pi_iff.mpr fun t => ?_
@@ -118,7 +118,7 @@ theorem laneFineStar_indep_coarse_proved.{u} : LaneFineStarIndepCoarse.{u} := by
     rintro ⟨_ | β, x⟩
     · filter_upwards [hKn'.ae_eq x] with ω h
       show psiMN Q W P K n x ω = Real.sqrt Real.pi * W (Q.blockKernelL2 a b univ x) ω
-      rw [h, laneA4R_blockKernelL2_univ Q ha b x]
+      rw [h, partA4R_blockKernelL2_univ Q ha b x]
       rfl
     · exact (hB β).2.2 x
   have hmod := indepFun_modification hXm hX'm hZm hZ'm h1 h2 hind

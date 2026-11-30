@@ -25,7 +25,7 @@ private theorem pos_of_mul_pos_or_nonneg {a b : ℝ} (ha : 0 < a) (h : 0 ≤ a *
 
  
 
-theorem laneB3_sqrt_absorb (C ζ : ℝ) (hC : 0 ≤ C) (hζ : 0 < ζ) :
+theorem partB3_sqrt_absorb (C ζ : ℝ) (hC : 0 ≤ C) (hζ : 0 < ζ) :
     ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K →
       Real.exp (C * Real.sqrt (K : ℝ)) ≤ (2 : ℝ) ^ ((ζ / 2) * (K : ℝ)) := by
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
@@ -58,7 +58,7 @@ theorem laneB3_sqrt_absorb (C ζ : ℝ) (hC : 0 ≤ C) (hζ : 0 < ζ) :
     _ = Real.log 2 * (ζ / 2 * K) := by ring
 
  
-theorem laneB3_lower_arith {C₁ O y m Lk Ln ell lam g B : ℝ} (K : ℕ)
+theorem partB3_lower_arith {C₁ O y m Lk Ln ell lam g B : ℝ} (K : ℕ)
     (hC₁ : 0 < C₁) (hO : O < y / (4 * C₁))
     (hm : Real.exp (-(y / 4)) * ell * (2 : ℝ)⁻¹ ^ K ≤ m)
     (hLk : Real.exp (-(y / 4)) * (B * g) ≤ Lk)
@@ -115,7 +115,7 @@ theorem laneB3_lower_arith {C₁ O y m Lk Ln ell lam g B : ℝ} (K : ℕ)
     _ ≤ Ln := mul_le_of_le_one_left hLn0 hinv
 
  
-theorem laneB3_upper_arith {C₁ O y SV Lk Ln M LamEll lam g g' B : ℝ} (K : ℕ)
+theorem partB3_upper_arith {C₁ O y SV Lk Ln M LamEll lam g g' B : ℝ} (K : ℕ)
     (hC₁ : 0 < C₁) (hO : O < y / (4 * C₁))
     (hpath : Ln ≤ SV * (C₁ * M))
     (hSV : SV ≤ C₁ * (2 : ℝ) ^ K * Real.exp (C₁ * O) * Lk)

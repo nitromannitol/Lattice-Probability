@@ -20,7 +20,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 universe u
 
 theorem j1_source_round_cross_pointwise
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ CN cN : ℝ, 24 ≤ R₀ ∧ 0 < CN ∧ 0 < cN ∧
@@ -35,15 +35,15 @@ theorem j1_source_round_cross_pointwise
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
           (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) <
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) <
           ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
             ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))} ≤
           ENNReal.ofReal (CN * (2 : ℝ)^m *
             Real.exp (-cN * (Real.log T)^2)) := by
   obtain ⟨R₀, G, Cneg, cNeg, Cpos, cPos,
     hR₀, hG, hCn, hcn, hCp, hcp, hlarge⟩ :=
-      laneA2_large_same_p hunit
+      partA2_large_same_p hunit
   refine ⟨R₀, G * Cneg, cNeg / 4, hR₀,
     by positivity, by positivity, ?_⟩
   intro Ω _ P W hW K n m hKn hmK hR hH b T hT
@@ -60,21 +60,21 @@ theorem j1_source_round_cross_pointwise
   have hsubset :
       {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
         (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) <
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
           ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))} ⊆
       {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
         (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) <
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
           ENNReal.ofReal ((T / B)⁻¹ *
             ellN ξ W P (n - K) (ENNReal.ofReal p))} := by
     intro ω hω
     change crossLenIn ξ (fun z => phiMN W P K n z ω)
-      (j1SourceCross K m b) (LaneCInputs.sourceInner K m b)
-      (LaneCInputs.sourceOuter K m b) <
+      (j1SourceCross K m b) (PartCInputs.sourceInner K m b)
+      (PartCInputs.sourceOuter K m b) <
       ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
         ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K)) at hω
     exact hω.trans_le (mul_le_mul_of_nonneg_left
@@ -84,8 +84,8 @@ theorem j1_source_round_cross_pointwise
   have hscaled :
       P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
         (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) <
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
           ENNReal.ofReal ((T / B)⁻¹ *
             ellN ξ W P (n - K) (ENNReal.ofReal p))} ≤

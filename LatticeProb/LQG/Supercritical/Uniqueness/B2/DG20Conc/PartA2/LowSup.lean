@@ -16,7 +16,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 
-theorem laneA2_low_sup :
+theorem partA2_low_sup :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
@@ -89,7 +89,7 @@ theorem laneA2_low_sup :
   exact hreal.trans (by simpa only [Nat.cast_ofNat, mul_div_assoc] using hbound)
 
  
-theorem laneA2_low_sup_all :
+theorem partA2_low_sup_all :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
@@ -98,7 +98,7 @@ theorem laneA2_low_sup_all :
         (_ha1 : a ≤ 1) (_hb1 : b ≤ 1) (M : ℝ) (_hM : 0 < M),
         P {ω | M < ⨆ z : (rectAB a b).toSet, |phiMN W P 0 m z ω|} ≤
           ENNReal.ofReal (C * Real.exp (-(M / A)^2 / Real.log 4)) := by
-  obtain ⟨C, A, hC, hA, ht⟩ := laneA2_low_sup
+  obtain ⟨C, A, hC, hA, ht⟩ := partA2_low_sup
   refine ⟨C, A, hC, hA, ?_⟩
   intro Ω _ P W hW m hm2 a b ha hb ha1 hb1 M hM
   by_cases hm : m = 0

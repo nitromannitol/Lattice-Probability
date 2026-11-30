@@ -24,14 +24,14 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA4_truncated_exp_pointwise {ξ t a x : ℝ}
+theorem partA4_truncated_exp_pointwise {ξ t a x : ℝ}
     (ht : t ≤ ξ) (ha : x ≤ a) :
     Real.exp (ξ * x) ≤ Real.exp ((ξ - t) * a) * Real.exp (t * x) := by
   rw [← Real.exp_add]
   exact Real.exp_le_exp.mpr (by nlinarith [mul_nonneg (sub_nonneg.mpr ht) (sub_nonneg.mpr ha)])
 
  
-theorem laneA4_tilt_exponent (ξ β : ℝ) :
+theorem partA4_tilt_exponent (ξ β : ℝ) :
     let t := min ξ β
     (ξ - t) * β + t ^ 2 / 2 =
       ξ * (min ξ β) - (min ξ β) ^ 2 / 2 := by
@@ -45,7 +45,7 @@ theorem laneA4_tilt_exponent (ξ β : ℝ) :
  
 
 
-theorem laneA4_truncated_gaussian_upper
+theorem partA4_truncated_gaussian_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {v : NNReal}
     (hX : HasLaw X (gaussianReal 0 v) P) (hXm : Measurable X)
@@ -71,7 +71,7 @@ theorem laneA4_truncated_gaussian_upper
     intro ω hω
     rw [← ENNReal.ofReal_mul (Real.exp_nonneg _)]
     exact ENNReal.ofReal_le_ofReal
-      (laneA4_truncated_exp_pointwise ht hω)
+      (partA4_truncated_exp_pointwise ht hω)
   have hE : MeasurableSet {ω | X ω ≤ β * (v : ℝ)} :=
     measurableSet_le hXm measurable_const
   calc
@@ -103,7 +103,7 @@ theorem laneA4_truncated_gaussian_upper
       rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
       congr 1
       dsimp [t]
-      rw [← laneA4_tilt_exponent ξ β]
+      rw [← partA4_tilt_exponent ξ β]
       ring
 
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
@@ -111,7 +111,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
  
 
 
-theorem laneA4_coarse_phi_truncated_upper
+theorem partA4_coarse_phi_truncated_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     (K : ℕ) (x : ℂ) (ξ β : ℝ) :
@@ -124,6 +124,6 @@ theorem laneA4_coarse_phi_truncated_upper
           ((K : ℝ) * Real.log 2))) := by
   obtain ⟨v, hv, hLaw⟩ := hasLaw_phiMN hW K x
   have hMeas := (isPhiVersion_phiMN hW (Nat.zero_le K)).meas x
-  simpa only [hv] using laneA4_truncated_gaussian_upper hLaw hMeas ξ β
+  simpa only [hv] using partA4_truncated_gaussian_upper hLaw hMeas ξ β
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

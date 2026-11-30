@@ -19,7 +19,7 @@ noncomputable section
 open Set Metric
 open scoped ENNReal
 
-namespace SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRepairedInputs
+namespace SupercriticalLQGUniqueness.B2.DG20Conc.PartCRepairedInputs
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 
@@ -50,4 +50,4 @@ def UnitBlockGeometry (Ucross Uaround E F : Bool → Set ℂ) : Prop :=
     RectAnnulusCoverAt (Ucross i) (Uaround i) (E i) (F i)
       3 (if i then 0 else 3) G
 
-end SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRepairedInputs
+end SupercriticalLQGUniqueness.B2.DG20Conc.PartCRepairedInputs

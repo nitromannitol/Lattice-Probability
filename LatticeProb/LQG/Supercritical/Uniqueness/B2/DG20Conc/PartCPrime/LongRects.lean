@@ -17,7 +17,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
  
-def laneCPrimeLongRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
+def partCPrimeLongRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
   let t : ℝ := -3 / 16 + (i.val : ℝ) / 4
   match side.val with
   | 0 => ⟨t, 17 / 16, 3 / 8, 1 / 8, true⟩
@@ -26,7 +26,7 @@ def laneCPrimeLongRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
   | _ => ⟨17 / 16, t, 1 / 8, 3 / 8, false⟩
 
  
-def laneCPrimeJoinRect (side : Fin 4) (i : Fin 4) : MarkedRect :=
+def partCPrimeJoinRect (side : Fin 4) (i : Fin 4) : MarkedRect :=
   let t : ℝ := -3 / 16 + ((i.val : ℝ) + 1) / 4
   match side.val with
   | 0 => ⟨t, 1, 1 / 8, 3 / 8, false⟩

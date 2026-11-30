@@ -16,7 +16,7 @@ open LQGMetric
 
  
 
-def laneBPerimeterBlock (m : ℤ) (k : ℕ) : ℤ × ℤ :=
+def partBPerimeterBlock (m : ℤ) (k : ℕ) : ℤ × ℤ :=
   let n := 2 * m + 1
   let q := (k : ℤ)
   if q ≤ n then (-m - 1 + q, -m - 1)
@@ -26,30 +26,30 @@ def laneBPerimeterBlock (m : ℤ) (k : ℕ) : ℤ × ℤ :=
 
  
 
-theorem laneB_perimeterBlock_mem {m : ℤ} (hm : 0 ≤ m) {k : ℕ}
+theorem partB_perimeterBlock_mem {m : ℤ} (hm : 0 ≤ m) {k : ℕ}
     (hk : (k : ℤ) ≤ 4 * (2 * m + 1)) :
-    laneBPerimeterBlock m k ∈ laneBBoundaryBlocks m := by
-  rw [laneB_mem_boundaryBlocks_iff]
-  unfold laneBPerimeterBlock
+    partBPerimeterBlock m k ∈ partBBoundaryBlocks m := by
+  rw [partB_mem_boundaryBlocks_iff]
+  unfold partBPerimeterBlock
   dsimp
   split_ifs <;> simp only [true_or, or_true, and_true] <;> omega
 
  
 
-theorem laneB_perimeterBlock_adj {m : ℤ} (_hm : 0 ≤ m) {k : ℕ}
+theorem partB_perimeterBlock_adj {m : ℤ} (_hm : 0 ≤ m) {k : ℕ}
     (hk : (k : ℤ) < 4 * (2 * m + 1)) :
-    PercAdj4 (laneBPerimeterBlock m k) (laneBPerimeterBlock m (k + 1)) := by
-  unfold PercAdj4 laneBPerimeterBlock
+    PercAdj4 (partBPerimeterBlock m k) (partBPerimeterBlock m (k + 1)) := by
+  unfold PercAdj4 partBPerimeterBlock
   dsimp
   split_ifs <;> simp only [
     true_and] <;> omega
 
  
 
-theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
-    {b : ℤ × ℤ} (hb : b ∈ laneBBoundaryBlocks m) :
-    ∃ k : ℕ, (k : ℤ) ≤ 4 * (2 * m + 1) ∧ laneBPerimeterBlock m k = b := by
-  obtain ⟨hxl, hxu, hyl, hyu, hside⟩ := laneB_mem_boundaryBlocks_iff.mp hb
+theorem partB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
+    {b : ℤ × ℤ} (hb : b ∈ partBBoundaryBlocks m) :
+    ∃ k : ℕ, (k : ℤ) ≤ 4 * (2 * m + 1) ∧ partBPerimeterBlock m k = b := by
+  obtain ⟨hxl, hxu, hyl, hyu, hside⟩ := partB_mem_boundaryBlocks_iff.mp hb
   rcases hside with hr | hl | ht | hb
   · let q : ℤ := (2 * m + 1) + (b.2 + m + 1)
     have hq : 0 ≤ q := by dsimp [q]; omega
@@ -58,7 +58,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
       dsimp [q]
       omega
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
-      simp only [laneBPerimeterBlock, hcast]
+      simp only [partBPerimeterBlock, hcast]
       dsimp [q]
       split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := 3 * (2 * m + 1) + (m - b.2)
@@ -68,7 +68,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
       dsimp [q]
       omega
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
-      simp only [laneBPerimeterBlock, hcast]
+      simp only [partBPerimeterBlock, hcast]
       dsimp [q]
       split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := 2 * (2 * m + 1) + (m - b.1)
@@ -78,7 +78,7 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
       dsimp [q]
       omega
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
-      simp only [laneBPerimeterBlock, hcast]
+      simp only [partBPerimeterBlock, hcast]
       dsimp [q]
       split_ifs <;> apply Prod.ext <;> simp only <;> omega
   · let q : ℤ := b.1 + m + 1
@@ -88,14 +88,14 @@ theorem laneB_perimeterBlock_surj {m : ℤ} (hm : 0 ≤ m)
       dsimp [q]
       omega
     · have hcast : ((q.toNat : ℕ) : ℤ) = q := Int.toNat_of_nonneg hq
-      simp only [laneBPerimeterBlock, hcast]
+      simp only [partBPerimeterBlock, hcast]
       dsimp [q]
       split_ifs <;> apply Prod.ext <;> simp only <;> omega
 
  
-theorem laneB_perimeter_order_length_le {R : ℝ} (hR : 24 ≤ R) :
-    (((4 * (2 * laneBGridRadius R + 1) + 1 : ℤ) : ℝ)) ≤ 11 * R := by
-  have h := (laneB_grid_radius_bounds hR).2
+theorem partB_perimeter_order_length_le {R : ℝ} (hR : 24 ≤ R) :
+    (((4 * (2 * partBGridRadius R + 1) + 1 : ℤ) : ℝ)) ≤ 11 * R := by
+  have h := (partB_grid_radius_bounds hR).2
   push_cast
   linarith
 

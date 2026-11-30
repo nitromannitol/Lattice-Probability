@@ -66,6 +66,6 @@ theorem j1_compact_cross_scale_law
     hφ0.cont hφ0.meas
     ?_ measurableSet_Iio
   simpa only [Function.comp_def, Circle.coe_one, one_mul, add_comm] using
-    laneB_fine_field_scale_motion P W hW hKn (1 : Circle) c
+    partB_fine_field_scale_motion P W hW hKn (1 : Circle) c
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

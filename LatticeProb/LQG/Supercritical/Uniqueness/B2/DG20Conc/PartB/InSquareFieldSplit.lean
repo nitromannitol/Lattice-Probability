@@ -20,7 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
-theorem laneB_unit_square_subset_bigBox :
+theorem partB_unit_square_subset_bigBox :
     (rectAB 1 1).toSet ⊆ T20D.bigBox := by
   intro x hx
   simp only [MarkedRect.toSet, rectAB, Complex.mem_reProdIm, mem_Icc,

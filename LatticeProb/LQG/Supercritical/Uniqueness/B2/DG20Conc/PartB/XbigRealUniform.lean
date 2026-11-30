@@ -20,14 +20,14 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
 
 
-theorem laneB_Xbig_real_gaussian_tail_uniform (Q : PsiParams) :
+theorem partB_Xbig_real_gaussian_tail_uniform (Q : PsiParams) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ), IsWhiteNoise P W →
       ∀ x : ℝ, 0 < x →
       P {ω | x ≤ T20C.Xbig Q W P ω} ≤
         ENNReal.ofReal (C * Real.exp (-(c * x ^ 2))) := by
-  obtain ⟨C, c, hC, hc, ht⟩ := laneB_Xbig_gaussian_tail_uniform Q
+  obtain ⟨C, c, hC, hc, ht⟩ := partB_Xbig_gaussian_tail_uniform Q
   refine ⟨C, c, hC, hc, ?_⟩
   intro Ω _ P W hW x hx
   have hsub : {ω | x ≤ T20C.Xbig Q W P ω} ⊆

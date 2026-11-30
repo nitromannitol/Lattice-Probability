@@ -22,7 +22,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_round_upper_cover
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p) :
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p) :
     ∃ R₀ G Cpos cPos : ℝ,
       24 ≤ R₀ ∧ 1 ≤ G ∧ 0 < Cpos ∧ 0 < cPos ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
@@ -44,7 +44,7 @@ theorem j1_round_upper_cover
               (-cPos * (Real.log s)^2 / Real.log (Real.log s))) := by
   obtain ⟨Cn, cn, Cp, cp, hCn, hcn, hCp, hcp, ht⟩ := hunit
   obtain ⟨R₀, G, hR₀, hG, hgeom⟩ :=
-    laneB_repairedLargeAnnulusGeometry
+    partB_repairedLargeAnnulusGeometry
   refine ⟨R₀, G, Cp, cp, hR₀, hG, hCp, hcp, ?_⟩
   intro Ω _ P W hW K n hKn R hR c s hs
   let Y : ℂ → Ω → ℝ := fun z ω => phiMN W P K n
@@ -67,6 +67,6 @@ theorem j1_round_upper_cover
   dsimp only [Y]
   rw [j1_mrectLen_field_law P W hW hKn ξ 0 u d c 3 1 measurableSet_Ioi]
   simpa only [Set.mem_Ioi] using
-    laneA2_unit_long_tail P hW ht (n - K) s hs u d
+    partA2_unit_long_tail P hW ht (n - K) s hs u d
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

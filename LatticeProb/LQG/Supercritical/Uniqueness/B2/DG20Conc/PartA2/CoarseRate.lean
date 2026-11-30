@@ -10,7 +10,7 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA2_coarse_rate_eq {ξ A M S T : ℝ}
+theorem partA2_coarse_rate_eq {ξ A M S T : ℝ}
     (hξ : 0 < ξ) (hA : 0 < A)
     (he : Real.exp (|ξ| * M) = S)
     (hlog : Real.log S = Real.log T / 2) :

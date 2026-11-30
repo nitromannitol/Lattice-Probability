@@ -19,11 +19,11 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
 universe u
 
-theorem laneA2_unit_long_tail
+theorem partA2_unit_long_tail
     {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     {ξ p Cneg cNeg Cpos cPos : ℝ}
-    (hunit : LaneA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos)
+    (hunit : PartA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos)
     (m : ℕ) (T : ℝ) (hT : 3 < T) (u : Circle) (c : ℂ) :
     P {ω | T * LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p) <

@@ -14,7 +14,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA4_exponent_cancel (ξ Q : ℝ) :
+theorem partA4_exponent_cancel (ξ Q : ℝ) :
     -(ξ * Q) + (ξ * min ξ Q - (min ξ Q) ^ 2 / 2) =
       -hitExponent ξ Q := by
   by_cases h : ξ ≤ Q

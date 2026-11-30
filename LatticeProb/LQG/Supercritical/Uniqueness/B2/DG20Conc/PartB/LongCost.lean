@@ -25,16 +25,16 @@ open LQGMetric.DDDF
 
  
 
-theorem laneB_siteJ_mem_longRects {R : ℝ} {b : ℤ × ℤ}
-    (hb : b ∈ laneBBoundaryBlocks (laneBGridRadius R)) (i : Fin 4) :
-    S6U.siteJ 0 b i ∈ laneBLongRects R := by
+theorem partB_siteJ_mem_longRects {R : ℝ} {b : ℤ × ℤ}
+    (hb : b ∈ partBBoundaryBlocks (partBGridRadius R)) (i : Fin 4) :
+    S6U.siteJ 0 b i ∈ partBLongRects R := by
   classical
   exact Finset.mem_biUnion.mpr ⟨b, hb, Finset.mem_image.mpr
     ⟨i, Finset.mem_univ _, rfl⟩⟩
 
  
 
-theorem laneB_siteR_rectLen_eq_mrectLen {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteR_rectLen_eq_mrectLen {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) (b : ℤ × ℤ) (i : Fin 4) :
     rectLen ξ f (S6U.siteR b i) =
       ENNReal.ofReal (T20B.mrectLen ξ f 0
@@ -43,15 +43,15 @@ theorem laneB_siteR_rectLen_eq_mrectLen {ξ : ℝ} {f : ℂ → ℝ}
 
  
 
-theorem laneB_siteR_rectLen_le_of_long_family_bound {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteR_rectLen_le_of_long_family_bound {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ}
-    (hfamily : ∀ j ∈ laneBLongRects R,
+    (hfamily : ∀ j ∈ partBLongRects R,
       T20B.mrectLen ξ f 0 j.1 j.2 3 1 ≤ bnd)
-    {b : ℤ × ℤ} (hb : b ∈ laneBBoundaryBlocks (laneBGridRadius R))
+    {b : ℤ × ℤ} (hb : b ∈ partBBoundaryBlocks (partBGridRadius R))
     (i : Fin 4) :
     rectLen ξ f (S6U.siteR b i) ≤ ENNReal.ofReal bnd := by
-  rw [laneB_siteR_rectLen_eq_mrectLen hf]
+  rw [partB_siteR_rectLen_eq_mrectLen hf]
   exact ENNReal.ofReal_le_ofReal
-    (hfamily _ (laneB_siteJ_mem_longRects hb i))
+    (hfamily _ (partB_siteJ_mem_longRects hb i))
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

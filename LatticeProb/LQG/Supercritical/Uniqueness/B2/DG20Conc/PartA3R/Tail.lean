@@ -28,14 +28,14 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneA3R_two_holder : (2 : ℝ).HolderConjugate 2 :=
+theorem partA3R_two_holder : (2 : ℝ).HolderConjugate 2 :=
   Real.holderConjugate_iff.mpr ⟨by norm_num, by norm_num⟩
 
  
-theorem laneA3R_lintegral_sq_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
+theorem partA3R_lintegral_sq_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     (∫⁻ a, f a ∂μ) ^ (2 : ℝ) ≤ ∫⁻ a, f a ^ (2 : ℝ) ∂μ := by
-  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq μ laneA3R_two_holder hf
+  have h := ENNReal.lintegral_mul_le_Lp_mul_Lq μ partA3R_two_holder hf
     (aemeasurable_const (b := (1 : ℝ≥0∞)))
   simp only [Pi.mul_apply, mul_one, ENNReal.one_rpow, lintegral_const, measure_univ,
     ENNReal.one_rpow] at h
@@ -47,7 +47,7 @@ theorem laneA3R_lintegral_sq_le {α : Type*} [MeasurableSpace α] {μ : Measure 
         norm_num
 
  
-theorem laneA3R_cond_sq_le {Ω : Type*} {m : MeasurableSpace Ω}
+theorem partA3R_cond_sq_le {Ω : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (hm : m ≤ mΩ)
     {Z : Ω → ℝ≥0∞} (hZ : Measurable Z) :
@@ -55,12 +55,12 @@ theorem laneA3R_cond_sq_le {Ω : Type*} {m : MeasurableSpace Ω}
       ∫⁻ x, Z x ^ (2 : ℝ) ∂P := by
   calc ∫⁻ ω, (∫⁻ x, Z x ∂(condExpKernel P m ω)) ^ (2 : ℝ) ∂P
       ≤ ∫⁻ ω, ∫⁻ x, Z x ^ (2 : ℝ) ∂(condExpKernel P m ω) ∂P :=
-        lintegral_mono fun ω => laneA3R_lintegral_sq_le hZ.aemeasurable
+        lintegral_mono fun ω => partA3R_lintegral_sq_le hZ.aemeasurable
     _ = ∫⁻ x, Z x ^ (2 : ℝ) ∂P :=
-        laneC_conditional_lintegral_mean P hm (hZ.pow_const _)
+        partC_conditional_lintegral_mean P hm (hZ.pow_const _)
 
  
-theorem laneA3R_sq_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA3R_sq_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {Z : Ω → ℝ≥0∞} (hZ : Measurable Z) {A x₀ : ℝ} (hA : 0 < A)
     (hx₀ : 0 ≤ x₀)
     (htail : ∀ t, x₀ < t →

@@ -33,7 +33,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
  
 
-theorem laneC_blocks_vanish_outside_support
+theorem partC_blocks_vanish_outside_support
     (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     {s : ℝ}
     (hσ : ∀ t ∈ Icc (((2 : ℝ)⁻¹ ^ n) ^ 2)
@@ -58,7 +58,7 @@ theorem laneC_blocks_vanish_outside_support
 
  
 
-theorem laneC_resampled_field_eq_outside_support
+theorem partC_resampled_field_eq_outside_support
     (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     {s : ℝ}
     (hσ : ∀ t ∈ Icc (((2 : ℝ)⁻¹ ^ n) ^ 2)
@@ -67,7 +67,7 @@ theorem laneC_resampled_field_eq_outside_support
       ∀ x ∈ T20B.farSet (T20B.hoBlock K b) s,
         psiMN Q W P 0 n x z.1 - T20B.blkKn Q W P K n b x z.1 +
           T20B.blkKn Q W P K n b x z.2 = psiMN Q W P 0 n x z.1 := by
-  filter_upwards [laneC_blocks_vanish_outside_support hW Q hKn hσ]
+  filter_upwards [partC_blocks_vanish_outside_support hW Q hKn hσ]
     with z hz b hb x hx
   obtain ⟨h₁, h₂⟩ := hz b hb x hx
   rw [h₁, h₂]

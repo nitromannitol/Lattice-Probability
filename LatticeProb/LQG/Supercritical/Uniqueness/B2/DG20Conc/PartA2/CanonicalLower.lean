@@ -19,7 +19,7 @@ universe u
 
  
 
-theorem laneA2_canonical_lower_of_unit_tail {ξ p Cneg cNeg : ℝ}
+theorem partA2_canonical_lower_of_unit_tail {ξ p Cneg cNeg : ℝ}
     (htail : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
       (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
       (m : ℕ) (T : ℝ), 3 < T →
@@ -36,10 +36,10 @@ theorem laneA2_canonical_lower_of_unit_tail {ξ p Cneg cNeg : ℝ}
             ((1 / 8) * T⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p))} ≤
           ENNReal.ofReal (C * Real.exp (-((M / A)^2 * 3 / Real.log 4))) +
           ENNReal.ofReal (Cneg * Real.exp (-cNeg * (Real.log T)^2)) := by
-  obtain ⟨C, A, hC, hA, hcoarse⟩ := laneA2_coarse_sup_three
+  obtain ⟨C, A, hC, hA, hcoarse⟩ := partA2_coarse_sup_three
   refine ⟨C, A, hC, hA, ?_⟩
   intro Ω _ P W hW m hm M hM T hT
-  have hsplit := laneA2_dyadic_lower_split (ξ := ξ) hW hm
+  have hsplit := partA2_dyadic_lower_split (ξ := ξ) hW hm
     (a := 1 / 8) (b := 3 / 8) (by norm_num) (by norm_num) M
     ((1 / 8) * T⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p))
   have hc := hcoarse P W hW (1 / 8) (3 / 8)
@@ -47,7 +47,7 @@ theorem laneA2_canonical_lower_of_unit_tail {ξ p Cneg cNeg : ℝ}
   have hfine : P {ω | lenObs ξ (phiMN W P 3 m) (rectAB (1 / 8) (3 / 8)) ω <
       (1 / 8) * T⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p)} ≤
       ENNReal.ofReal (Cneg * Real.exp (-cNeg * (Real.log T)^2)) := by
-    have hscale := laneA2_fine_scale_three (ξ := ξ) hW hm 1 3
+    have hscale := partA2_fine_scale_three (ξ := ξ) hW hm 1 3
       (S := Set.Iio ((1 / 8) * T⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p)))
       measurableSet_Iio
     simp only [mul_one] at hscale

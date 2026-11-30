@@ -36,7 +36,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 attribute [local instance] Classical.propDecidable
 
  
-theorem laneA3R_crossing_piece {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc (0 : ℝ) 1)) {c : ℂ}
+theorem partA3R_crossing_piece {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc (0 : ℝ) 1)) {c : ℂ}
     {r : ℝ} (hr : 0 < r) (hfar : 2 * r ≤ dist (γ 0) c ∨ 2 * r ≤ dist (γ 1) c) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (hvis : dist (γ t) c < r) :
     ∃ a e : ℝ, 0 ≤ a ∧ a ≤ e ∧ e ≤ 1 ∧ (∀ u ∈ Icc a e, dist (γ u) c ∈ Icc r (2 * r)) ∧
@@ -146,7 +146,7 @@ theorem laneA3R_crossing_piece {γ : ℝ → ℂ} (hγ : ContinuousOn γ (Icc (0
     · rw [mem_sphere]; exact hge2
 
  
-theorem laneA3R_card_int_window (x : ℝ) (R : ℕ) :
+theorem partA3R_card_int_window (x : ℝ) (R : ℕ) :
     (Finset.Icc ⌈x - R⌉ ⌊x + R⌋).card ≤ 2 * R + 1 := by
   rw [Int.card_Icc]
   have h1 : (⌊x + R⌋ : ℝ) ≤ x + R := Int.floor_le _
@@ -155,7 +155,7 @@ theorem laneA3R_card_int_window (x : ℝ) (R : ℕ) :
   have h4 : ⌊x + R⌋ - ⌈x - R⌉ ≤ 2 * (R : ℤ) := by exact_mod_cast h3
   omega
 
-theorem laneA3R_coord_window {y b K : ℝ} (hK : 0 < K) {R : ℝ}
+theorem partA3R_coord_window {y b K : ℝ} (hK : 0 < K) {R : ℝ}
     (h : |y - (b + 1 / 2) / K| ≤ R / K) : b ∈ Icc (y * K - 1 / 2 - R) (y * K - 1 / 2 + R) := by
   rw [abs_le] at h
   obtain ⟨h1, h2⟩ := h
@@ -173,12 +173,12 @@ theorem laneA3R_coord_window {y b K : ℝ} (hK : 0 < K) {R : ℝ}
     linarith
 
  
-theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)) (q : ℂ) :
+theorem partA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)) (q : ℂ) :
     (s.filter fun b => q ∈ j1SourceCross K m b).card ≤ (4 * 2 ^ m + 1) ^ 2 := by
   set R : ℕ := 2 * 2 ^ m with hR
   have hK : (0 : ℝ) < 2 ^ K := by positivity
-  have hrad : 2 * LaneCInputs.sourceRadius K m = (R : ℝ) / 2 ^ K := by
-    unfold LaneCInputs.sourceRadius
+  have hrad : 2 * PartCInputs.sourceRadius K m = (R : ℝ) / 2 ^ K := by
+    unfold PartCInputs.sourceRadius
     rw [hR]
     push_cast
     have h2 : (2 : ℝ) ^ K = 2 ^ (K - m) * 2 ^ m := by
@@ -191,7 +191,7 @@ theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)
       Finset.Icc ⌈x₁ - R⌉ ⌊x₁ + R⌋ ×ˢ Finset.Icc ⌈x₂ - R⌉ ⌊x₂ + R⌋ := by
     intro b hb
     rw [Finset.mem_filter] at hb
-    have hd : dist q (T20.dyCenter K b) ≤ 2 * LaneCInputs.sourceRadius K m := hb.2.2
+    have hd : dist q (T20.dyCenter K b) ≤ 2 * PartCInputs.sourceRadius K m := hb.2.2
     rw [hrad] at hd
     have hre : |q.re - (T20.dyCenter K b).re| ≤ (R : ℝ) / 2 ^ K :=
       (Complex.abs_re_le_norm (q - T20.dyCenter K b)).trans (by rw [← dist_eq_norm]; exact hd)
@@ -203,8 +203,8 @@ theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)
       simp [T20.dyCenter, div_eq_mul_inv, inv_pow]
     rw [hcre] at hre
     rw [hcim] at him
-    have w1 := laneA3R_coord_window hK hre
-    have w2 := laneA3R_coord_window hK him
+    have w1 := partA3R_coord_window hK hre
+    have w2 := partA3R_coord_window hK him
     rw [Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc]
     refine ⟨⟨Int.ceil_le.mpr w1.1, Int.le_floor.mpr w1.2⟩, ⟨Int.ceil_le.mpr w2.1, Int.le_floor.mpr w2.2⟩⟩
   calc (s.filter fun b => q ∈ j1SourceCross K m b).card
@@ -213,30 +213,30 @@ theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)
     _ = (Finset.Icc ⌈x₁ - R⌉ ⌊x₁ + R⌋).card * (Finset.Icc ⌈x₂ - R⌉ ⌊x₂ + R⌋).card :=
         Finset.card_product _ _
     _ ≤ (2 * R + 1) * (2 * R + 1) :=
-        Nat.mul_le_mul (laneA3R_card_int_window x₁ R) (laneA3R_card_int_window x₂ R)
+        Nat.mul_le_mul (partA3R_card_int_window x₁ R) (partA3R_card_int_window x₂ R)
     _ = (4 * 2 ^ m + 1) ^ 2 := by rw [hR]; ring
 
  
 
 
-theorem laneA3R_hit_payment {γ : ℝ → ℂ}
+theorem partA3R_hit_payment {γ : ℝ → ℂ}
     (hγ : AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁ (rectAB 1 1).side₂ γ)
-    (ξ : ℝ) (f : ℂ → ℝ) {K m : ℕ} (hr4 : 4 * LaneCInputs.sourceRadius K m < 1)
+    (ξ : ℝ) (f : ℂ → ℝ) {K m : ℕ} (hr4 : 4 * PartCInputs.sourceRadius K m < 1)
     (s : Finset (ℤ × ℤ)) (N : ℕ)
     (hcard : ∀ q : ℂ, (s.filter fun b => q ∈ j1SourceCross K m b).card ≤ N)
-    (hhit : ∀ b ∈ s, ∃ t ∈ Icc (0 : ℝ) 1, γ t ∈ laneCHitBall K m b) :
-    ∑ b ∈ s, crossLenIn ξ f (j1SourceCross K m b) (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) ≤ (N : ℝ≥0∞) * lfppLen ξ f γ := by
+    (hhit : ∀ b ∈ s, ∃ t ∈ Icc (0 : ℝ) 1, γ t ∈ partCHitBall K m b) :
+    ∑ b ∈ s, crossLenIn ξ f (j1SourceCross K m b) (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) ≤ (N : ℝ≥0∞) * lfppLen ξ f γ := by
   obtain ⟨z₀, hz₀, z₁, hz₁, hpath, -⟩ := hγ
   have h0 : γ 0 ∈ (rectAB 1 1).side₁ := by simpa only [hpath.source] using hz₀
   have h1 : γ 1 ∈ (rectAB 1 1).side₂ := by simpa only [hpath.target] using hz₁
-  have hr0 : 0 < LaneCInputs.sourceRadius K m := by
-    unfold LaneCInputs.sourceRadius; positivity
-  apply laneA3_across_mass_of_crossing_pieces s _ _ _ γ hpath ξ f N hcard
+  have hr0 : 0 < PartCInputs.sourceRadius K m := by
+    unfold PartCInputs.sourceRadius; positivity
+  apply partA3_across_mass_of_crossing_pieces s _ _ _ γ hpath ξ f N hcard
   intro b hb
   obtain ⟨t, ht, htb⟩ := hhit b hb
-  have hfar : 2 * LaneCInputs.sourceRadius K m ≤ dist (γ 0) (T20.dyCenter K b) ∨
-      2 * LaneCInputs.sourceRadius K m ≤ dist (γ 1) (T20.dyCenter K b) := by
+  have hfar : 2 * PartCInputs.sourceRadius K m ≤ dist (γ 0) (T20.dyCenter K b) ∨
+      2 * PartCInputs.sourceRadius K m ≤ dist (γ 1) (T20.dyCenter K b) := by
     by_contra hcon
     push Not at hcon
     have hre : (γ 1).re - (γ 0).re = 1 := by
@@ -248,29 +248,29 @@ theorem laneA3R_hit_payment {γ : ℝ → ℂ}
     have := dist_triangle_right (γ 1) (γ 0) (T20.dyCenter K b)
     linarith
   obtain ⟨a, e, ha0, hae, he1, hrange, hends⟩ :=
-    laneA3R_crossing_piece hpath.continuousOn hr0 hfar ht (mem_ball.mp htb)
+    partA3R_crossing_piece hpath.continuousOn hr0 hfar ht (mem_ball.mp htb)
   exact ⟨a, e, ha0, hae, he1, fun u hu => hrange u hu, hends⟩
 
  
 
-theorem laneA3R_eventual_hit_mass {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+theorem partA3R_eventual_hit_mass {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (Q : PsiParams) (ξ : ℝ) (n K m : ℕ)
-    (hr4 : 4 * LaneCInputs.sourceRadius K m < 1)
+    (hr4 : 4 * PartCInputs.sourceRadius K m < 1)
     (γ : ℕ → ℕ → Ω → ℝ → ℂ)
     (hγ : ∀ j : ℕ, T20.IsNearGeodSel ξ Q W P (((j : ℝ) + 1)⁻¹) (γ j))
     (s : Finset (ℤ × ℤ)) (N : ℕ)
     (hcard : ∀ q : ℂ, (s.filter fun b => q ∈ j1SourceCross K m b).card ≤ N) (ω : Ω) :
-    ∑ b ∈ s, (laneCEventualHit γ n K m b).indicator
+    ∑ b ∈ s, (partCEventualHit γ n K m b).indicator
         (fun x => crossLenIn ξ (fun z => psiMN Q W P 0 n z x) (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b) (LaneCInputs.sourceOuter K m b)) ω ≤
+          (PartCInputs.sourceInner K m b) (PartCInputs.sourceOuter K m b)) ω ≤
       (N : ℝ≥0∞) * rectLen ξ (fun x => psiMN Q W P 0 n x ω) (rectAB 1 1) := by
   set L : ℝ≥0∞ := rectLen ξ (fun x => psiMN Q W P 0 n x ω) (rectAB 1 1) with hLdef
   set A : ℤ × ℤ → ℝ≥0∞ := fun b => crossLenIn ξ (fun z => psiMN Q W P 0 n z ω)
-    (j1SourceCross K m b) (LaneCInputs.sourceInner K m b) (LaneCInputs.sourceOuter K m b)
-  have hind : ∀ b, (laneCEventualHit γ n K m b).indicator
+    (j1SourceCross K m b) (PartCInputs.sourceInner K m b) (PartCInputs.sourceOuter K m b)
+  have hind : ∀ b, (partCEventualHit γ n K m b).indicator
       (fun x => crossLenIn ξ (fun z => psiMN Q W P 0 n z x) (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b) (LaneCInputs.sourceOuter K m b)) ω =
-      if ω ∈ laneCEventualHit γ n K m b then A b else 0 := fun b => by
+        (PartCInputs.sourceInner K m b) (PartCInputs.sourceOuter K m b)) ω =
+      if ω ∈ partCEventualHit γ n K m b then A b else 0 := fun b => by
     rw [Set.indicator_apply]
   simp only [hind]
   by_cases hcase : N ≠ 0 ∧ L = ⊤
@@ -296,13 +296,13 @@ theorem laneA3R_eventual_hit_mass {Ω : Type*} [MeasurableSpace Ω] (P : Measure
         (Or.inr (by simp : (1 : ℝ≥0∞) ≠ ⊤)) hfac
         (Or.inl (by simp : (1 : ℝ≥0∞) ≠ 0)) using 1; simp
     exact ENNReal.Tendsto.mul hfirst (Or.inr hLtop) tendsto_const_nhds (Or.inr (by simp))
-  apply laneA3_eventual_visit_mass_of_near_cost s (fun j b => ω ∈ laneCHits γ j n K m b) A
-    (fun b => ω ∈ laneCEventualHit γ n K m b) (fun b _ h => h) _ _ ?_ hcost
+  apply partA3_eventual_visit_mass_of_near_cost s (fun j b => ω ∈ partCHits γ j n K m b) A
+    (fun b => ω ∈ partCEventualHit γ n K m b) (fun b _ h => h) _ _ ?_ hcost
   intro j
   rw [← Finset.sum_filter]
-  calc ∑ b ∈ s.filter (fun b => ω ∈ laneCHits γ j n K m b), A b
+  calc ∑ b ∈ s.filter (fun b => ω ∈ partCHits γ j n K m b), A b
       ≤ (N : ℝ≥0∞) * lfppLen ξ (fun x => psiMN Q W P 0 n x ω) (γ j n ω) := by
-        apply laneA3R_hit_payment ((hγ j).adm n ω) ξ _ hr4 _ N
+        apply partA3R_hit_payment ((hγ j).adm n ω) ξ _ hr4 _ N
         · intro q
           exact (Finset.card_le_card (Finset.filter_subset_filter _ (Finset.filter_subset _ s))).trans
             (hcard q)

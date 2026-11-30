@@ -29,7 +29,7 @@ variable {Ω β γ : Type*} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
   [mβ : MeasurableSpace β] [mγ : MeasurableSpace γ]
 
  
-theorem laneA3R_kernel_rect (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β} {Y : Ω → γ}
+theorem partA3R_kernel_rect (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β} {Y : Ω → γ}
     (hX : Measurable X) (hY : Measurable Y) (hXY : IndepFun X Y P)
     {A : Set β} {B : Set γ} (hA : MeasurableSet A) (hB : MeasurableSet B) :
     ∀ᵐ ω ∂P, condExpKernel P (mβ.comap X) ω (X ⁻¹' A ∩ Y ⁻¹' B) =
@@ -74,7 +74,7 @@ theorem laneA3R_kernel_rect (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω �
     simp [Set.indicator, this, ha]
 
  
-theorem laneA3R_kernel_freeze_set (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β}
+theorem partA3R_kernel_freeze_set (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β}
     {Y : Ω → γ} (hX : Measurable X) (hY : Measurable Y) (hXY : IndepFun X Y P) :
     ∀ C : Set (β × γ), MeasurableSet C →
       ∀ᵐ ω ∂P, condExpKernel P (mβ.comap X) ω ((fun x => (X x, Y x)) ⁻¹' C) =
@@ -86,7 +86,7 @@ theorem laneA3R_kernel_freeze_set (P : Measure Ω) [IsProbabilityMeasure P] {X :
   refine MeasurableSpace.induction_on_inter generateFrom_prod.symm isPiSystem_prod ?_ ?_ ?_ ?_
   · exact Eventually.of_forall fun ω => by simp
   · rintro t ⟨A, hA, B, hB, rfl⟩
-    filter_upwards [laneA3R_kernel_rect P hX hY hXY hA hB] with ω hω
+    filter_upwards [partA3R_kernel_rect P hX hY hXY hA hB] with ω hω
     have e1 : (fun x => (X x, Y x)) ⁻¹' (A ×ˢ B) = X ⁻¹' A ∩ Y ⁻¹' B := by
       ext x; simp
     rw [e1, hω]
@@ -110,7 +110,7 @@ theorem laneA3R_kernel_freeze_set (P : Measure Ω) [IsProbabilityMeasure P] {X :
     exact tsum_congr hω
 
  
-theorem laneA3R_kernel_freeze (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β}
+theorem partA3R_kernel_freeze (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω → β}
     {Y : Ω → γ} (hX : Measurable X) (hY : Measurable Y) (hXY : IndepFun X Y P)
     {φ : β × γ → ℝ≥0∞} (hφ : Measurable φ) :
     ∀ᵐ ω ∂P, ∫⁻ x, φ (X x, Y x) ∂(condExpKernel P (mβ.comap X) ω) =
@@ -120,7 +120,7 @@ theorem laneA3R_kernel_freeze (P : Measure Ω) [IsProbabilityMeasure P] {X : Ω 
       ∫⁻ x, φ (X x, Y x) ∂(condExpKernel P (mβ.comap X) ω) =
         ∫⁻ y, φ (X ω, y) ∂(P.map Y)) ?_ ?_ ?_ hφ
   · intro c s hs
-    filter_upwards [laneA3R_kernel_freeze_set P hX hY hXY s hs] with ω hω
+    filter_upwards [partA3R_kernel_freeze_set P hX hY hXY s hs] with ω hω
     have e1 : (fun x => s.indicator (fun _ => c) (X x, Y x)) =
         ((fun x => (X x, Y x)) ⁻¹' s).indicator (fun _ => c) := by
       funext x; rfl

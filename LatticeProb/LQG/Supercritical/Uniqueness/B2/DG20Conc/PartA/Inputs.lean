@@ -26,7 +26,7 @@ noncomputable section
 open Set Metric
 open scoped ENNReal
 
-namespace SupercriticalLQGUniqueness.B2.DG20Conc.LaneAInputs
+namespace SupercriticalLQGUniqueness.B2.DG20Conc.PartAInputs
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 
@@ -62,4 +62,4 @@ def UnitBlockGeometry {ι : Type*}
   ∃ G : ℝ, 1 ≤ G ∧ ∀ i : ι,
     RectAnnulusCover (Ucross i) (Uaround i) (E i) (F i) G
 
-end SupercriticalLQGUniqueness.B2.DG20Conc.LaneAInputs
+end SupercriticalLQGUniqueness.B2.DG20Conc.PartAInputs

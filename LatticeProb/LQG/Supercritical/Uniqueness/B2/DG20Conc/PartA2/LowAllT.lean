@@ -29,7 +29,7 @@ private theorem bounded_event {Ω : Type*} [MeasurableSpace Ω]
     _ = ENNReal.ofReal (1 : ℝ) := by norm_num
     _ ≤ _ := ENNReal.ofReal_le_ofReal he
 
-theorem laneA2_low_tails_allT {ξ p : ℝ} (hξ : 0 < ξ)
+theorem partA2_low_tails_allT {ξ p : ℝ} (hξ : 0 < ξ)
     (hp : 0 < p) (hpHalf : p < 2⁻¹) :
     ∃ Cneg cNeg Cpos cPos : ℝ,
       0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
@@ -45,7 +45,7 @@ theorem laneA2_low_tails_allT {ξ p : ℝ} (hξ : 0 < ξ)
             T20B.mrectLen ξ (fun x => phiMN W P 0 m x ω) 3 v z 3 1} ≤
           ENNReal.ofReal (Cpos * Real.exp
             (-cPos * (Real.log T)^2 / Real.log (Real.log T))) := by
-  obtain ⟨H, C, c, hH, hC, hc, ht⟩ := laneA2_low_tails_largeT hξ hp hpHalf
+  obtain ⟨H, C, c, hH, hC, hc, ht⟩ := partA2_low_tails_largeT hξ hp hpHalf
   let Mn : ℝ := (Real.log H)^2
   let Mp : ℝ := (Real.log H)^2 / Real.log (Real.log 3)
   let cp : ℝ := c * Real.log (Real.log 3)
@@ -76,7 +76,7 @@ theorem laneA2_low_tails_allT {ξ p : ℝ} (hξ : 0 < ξ)
       Real.log_le_log (by linarith) hTle
     have hnrate : (Real.log T)^2 ≤ Mn := by dsimp [Mn]; nlinarith
     have hprate : (Real.log T)^2 / Real.log (Real.log T) ≤ Mp :=
-      laneA_bounded_log_rate hT hTle
+      partA_bounded_log_rate hT hTle
     constructor
     · apply (bounded_event P _ hc hnrate).trans
       apply ENNReal.ofReal_le_ofReal

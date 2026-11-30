@@ -16,7 +16,7 @@ open Set QuantumZipper.CA.Topo
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneC_loopDeg_sub_eq_of_path_avoids (L : C(unitInterval, ℂ))
+theorem partC_loopDeg_sub_eq_of_path_avoids (L : C(unitInterval, ℂ))
     (hclosed : L 0 = L 1) {a b : ℂ} (γ : Path a b)
     (havoid : ∀ t s, L t ≠ γ s) :
     loopDeg ⟨fun t => L t - a, L.continuous.sub continuous_const⟩
@@ -36,35 +36,35 @@ theorem laneC_loopDeg_sub_eq_of_path_avoids (L : C(unitInterval, ℂ))
 
  
 
-theorem laneC_inner_cluster_convex : Convex ℝ laneCInnerCluster := by
+theorem partC_inner_cluster_convex : Convex ℝ partCInnerCluster := by
   rw [← convexHull_eq_self]
-  simp only [laneCInnerCluster, Complex.convexHull_reProdIm]
+  simp only [partCInnerCluster, Complex.convexHull_reProdIm]
   simp only [(convex_Icc (-1 : ℝ) 2).convexHull_eq]
 
  
-theorem laneC_loopDeg_inner_eq (L : C(unitInterval, ℂ))
-    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ laneCDoublePrimeAround)
-    {x : ℂ} (hx : x ∈ laneCInnerCluster) :
-    loopDeg ⟨fun t => L t - laneCSquareCenter, L.continuous.sub continuous_const⟩
+theorem partC_loopDeg_inner_eq (L : C(unitInterval, ℂ))
+    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ partCDoublePrimeAround)
+    {x : ℂ} (hx : x ∈ partCInnerCluster) :
+    loopDeg ⟨fun t => L t - partCSquareCenter, L.continuous.sub continuous_const⟩
       (fun t => sub_ne_zero.mpr (fun heq => (hopen t).2 (heq ▸ by
-        norm_num [laneCSquareCenter, laneCInnerCluster, Complex.mem_reProdIm]))) =
+        norm_num [partCSquareCenter, partCInnerCluster, Complex.mem_reProdIm]))) =
     loopDeg ⟨fun t => L t - x, L.continuous.sub continuous_const⟩
       (fun t => sub_ne_zero.mpr (fun heq => (hopen t).2 (heq ▸ hx))) := by
-  have hcenter : laneCSquareCenter ∈ laneCInnerCluster := by
-    norm_num [laneCSquareCenter, laneCInnerCluster, Complex.mem_reProdIm]
-  let γ : Path laneCSquareCenter x := Path.segment laneCSquareCenter x
-  have hγ : ∀ s, γ s ∈ laneCInnerCluster := by
+  have hcenter : partCSquareCenter ∈ partCInnerCluster := by
+    norm_num [partCSquareCenter, partCInnerCluster, Complex.mem_reProdIm]
+  let γ : Path partCSquareCenter x := Path.segment partCSquareCenter x
+  have hγ : ∀ s, γ s ∈ partCInnerCluster := by
     intro s
-    apply (laneC_inner_cluster_convex.segment_subset hcenter hx)
+    apply (partC_inner_cluster_convex.segment_subset hcenter hx)
     rw [← Path.range_segment]
     exact ⟨s, rfl⟩
   have havoid : ∀ t s, L t ≠ γ s := by
     intro t s heq
     exact (hopen t).2 (heq ▸ hγ s)
-  exact laneC_loopDeg_sub_eq_of_path_avoids L hclosed γ havoid
+  exact partC_loopDeg_sub_eq_of_path_avoids L hclosed γ havoid
 
  
-theorem laneC_loopDeg_zero_of_halfspace (ℓ : ℂ →L[ℝ] ℝ) (v : ℂ)
+theorem partC_loopDeg_zero_of_halfspace (ℓ : ℂ →L[ℝ] ℝ) (v : ℂ)
     (hv : ℓ v < 0) (P : C(unitInterval, ℂ))
     (hc : P 0 = P 1) (hneg : ∀ t, ℓ (P t) < 0) :
     loopDeg P (fun t => by
@@ -117,31 +117,31 @@ theorem laneC_loopDeg_zero_of_halfspace (ℓ : ℂ →L[ℝ] ℝ) (v : ℂ)
 
  
 
-theorem laneC_loopDeg_outer_eq_zero (L : C(unitInterval, ℂ))
-    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ laneCDoublePrimeAround)
-    {y : ℂ} (hy : y ∈ laneCDoublePrimeOuter) :
+theorem partC_loopDeg_outer_eq_zero (L : C(unitInterval, ℂ))
+    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ partCDoublePrimeAround)
+    {y : ℂ} (hy : y ∈ partCDoublePrimeOuter) :
     loopDeg ⟨fun t => L t - y, L.continuous.sub continuous_const⟩
       (fun t => sub_ne_zero.mpr (fun heq => (by
-        have hy' : y ∉ interior laneCOuterCluster := by
-          change y ∈ frontier laneCOuterCluster at hy
+        have hy' : y ∉ interior partCOuterCluster := by
+          change y ∈ frontier partCOuterCluster at hy
           rw [frontier_eq_inter_compl_interior] at hy
           exact hy.1
         exact hy' (heq ▸ (hopen t).1)))) = 0 := by
-  have hyout : y ∉ interior laneCOuterCluster := by
-    change y ∈ frontier laneCOuterCluster at hy
+  have hyout : y ∉ interior partCOuterCluster := by
+    change y ∈ frontier partCOuterCluster at hy
     rw [frontier_eq_inter_compl_interior] at hy
     exact hy.1
   have hcoords (t : unitInterval) :
       -2 < (L t).re ∧ (L t).re < 3 ∧ -2 < (L t).im ∧ (L t).im < 3 := by
     have ht := (hopen t).1
-    simp only [laneCOuterCluster, Complex.interior_reProdIm,
+    simp only [partCOuterCluster, Complex.interior_reProdIm,
       interior_Icc, Complex.mem_reProdIm, mem_Ioo] at ht
     exact ⟨ht.1.1, ht.1.2, ht.2.1, ht.2.2⟩
   have hcases : y.re ≤ -2 ∨ 3 ≤ y.re ∨ y.im ≤ -2 ∨ 3 ≤ y.im := by
     by_contra h
     push Not at h
     apply hyout
-    simp only [laneCOuterCluster, Complex.interior_reProdIm,
+    simp only [partCOuterCluster, Complex.interior_reProdIm,
       interior_Icc, Complex.mem_reProdIm, mem_Ioo]
     exact ⟨⟨h.1, h.2.1⟩, h.2.2⟩
   let P : C(unitInterval, ℂ) :=
@@ -153,52 +153,52 @@ theorem laneC_loopDeg_outer_eq_zero (L : C(unitInterval, ℂ))
       change -((L t).re - y.re) < 0
       linarith [(hcoords t).1]
     simpa only [P] using
-      laneC_loopDeg_zero_of_halfspace (-Complex.reCLM) (1 : ℂ)
+      partC_loopDeg_zero_of_halfspace (-Complex.reCLM) (1 : ℂ)
         (by norm_num) P hcP hneg
   · have hneg : ∀ t, Complex.reCLM (P t) < 0 := by
       intro t
       change (L t).re - y.re < 0
       linarith [(hcoords t).2.1]
     simpa only [P] using
-      laneC_loopDeg_zero_of_halfspace Complex.reCLM (-1 : ℂ)
+      partC_loopDeg_zero_of_halfspace Complex.reCLM (-1 : ℂ)
         (by norm_num) P hcP hneg
   · have hneg : ∀ t, (-Complex.imCLM) (P t) < 0 := by
       intro t
       change -((L t).im - y.im) < 0
       linarith [(hcoords t).2.2.1]
     simpa only [P] using
-      laneC_loopDeg_zero_of_halfspace (-Complex.imCLM) Complex.I
+      partC_loopDeg_zero_of_halfspace (-Complex.imCLM) Complex.I
         (by norm_num) P hcP hneg
   · have hneg : ∀ t, Complex.imCLM (P t) < 0 := by
       intro t
       change (L t).im - y.im < 0
       linarith [(hcoords t).2.2.2]
     simpa only [P] using
-      laneC_loopDeg_zero_of_halfspace Complex.imCLM (-Complex.I)
+      partC_loopDeg_zero_of_halfspace Complex.imCLM (-Complex.I)
         (by norm_num) P hcP hneg
 
  
 
-theorem laneC_open_loop_disconnects (L : C(unitInterval, ℂ))
-    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ laneCDoublePrimeAround)
+theorem partC_open_loop_disconnects (L : C(unitInterval, ℂ))
+    (hclosed : L 0 = L 1) (hopen : ∀ t, L t ∈ partCDoublePrimeAround)
     (hdeg : loopDeg
-      ⟨fun t => L t - laneCSquareCenter, L.continuous.sub continuous_const⟩
+      ⟨fun t => L t - partCSquareCenter, L.continuous.sub continuous_const⟩
       (fun t => sub_ne_zero.mpr (fun heq => (hopen t).2 (heq ▸ by
-        norm_num [laneCSquareCenter, laneCInnerCluster, Complex.mem_reProdIm]))) ≠ 0) :
-    LQGMetric.Disconnects (range L) laneCDoublePrimeInner laneCDoublePrimeOuter := by
+        norm_num [partCSquareCenter, partCInnerCluster, Complex.mem_reProdIm]))) ≠ 0) :
+    LQGMetric.Disconnects (range L) partCDoublePrimeInner partCDoublePrimeOuter := by
   intro x y γ hx hy
-  have hinnerClosed : IsClosed laneCInnerCluster :=
+  have hinnerClosed : IsClosed partCInnerCluster :=
     isClosed_Icc.reProdIm isClosed_Icc
-  have hx' : x ∈ laneCInnerCluster :=
+  have hx' : x ∈ partCInnerCluster :=
     hinnerClosed.closure_eq ▸ frontier_subset_closure hx
   by_contra hempty
   have havoid : ∀ t s, L t ≠ γ s := by
     intro t s heq
     apply hempty
     exact ⟨γ s, ⟨s, rfl⟩, ⟨t, heq⟩⟩
-  have hinner := laneC_loopDeg_inner_eq L hclosed hopen hx'
-  have hpath := laneC_loopDeg_sub_eq_of_path_avoids L hclosed γ havoid
-  have houter := laneC_loopDeg_outer_eq_zero L hclosed hopen hy
+  have hinner := partC_loopDeg_inner_eq L hclosed hopen hx'
+  have hpath := partC_loopDeg_sub_eq_of_path_avoids L hclosed γ havoid
+  have houter := partC_loopDeg_outer_eq_zero L hclosed hopen hy
   exact hdeg (hinner.trans (hpath.trans houter))
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

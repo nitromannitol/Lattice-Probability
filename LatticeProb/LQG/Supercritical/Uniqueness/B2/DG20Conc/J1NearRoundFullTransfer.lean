@@ -32,13 +32,13 @@ theorem j1_nearby_round_full_field_transfer
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         crossLenIn ξ (fun z => phiMN W P 0 n z ω)
           (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) < tLow} ≤
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) < tLow} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K,
         crossLenIn ξ (fun z => phiMN W P K n z ω)
           (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) < e * tLow} +
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) < e * tLow} +
         P Bad ∧
     P {ω | ∃ b ∈ j1NearbyIdx K,
       e * tHigh <
@@ -46,33 +46,33 @@ theorem j1_nearby_round_full_field_transfer
           (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
           ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-          (LaneCInputs.sourceAround K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b)} ≤
+          (PartCInputs.sourceAround K m b)
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b)} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K,
         tHigh <
         (lfppContMetric ξ (fun z => phiMN W P K n z ω)
           ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-          (LaneCInputs.sourceAround K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b)} +
+          (PartCInputs.sourceAround K m b)
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b)} +
         P Bad := by
   dsimp only
   let J := j1NearbyIdx K
   let Uc : ℤ × ℤ → Set ℂ := fun b => j1SourceCross K m b
-  let Ua : ℤ × ℤ → Set ℂ := fun b => LaneCInputs.sourceAround K m b
-  let E : ℤ × ℤ → Set ℂ := fun b => LaneCInputs.sourceInner K m b
-  let F : ℤ × ℤ → Set ℂ := fun b => LaneCInputs.sourceOuter K m b
+  let Ua : ℤ × ℤ → Set ℂ := fun b => PartCInputs.sourceAround K m b
+  let E : ℤ × ℤ → Set ℂ := fun b => PartCInputs.sourceInner K m b
+  let F : ℤ × ℤ → Set ℂ := fun b => PartCInputs.sourceOuter K m b
   let e := ENNReal.ofReal (Real.exp (|ξ| * M))
   let Bad : Set Ω := {ω | ∃ b ∈ J, ∃ z ∈ Uc b,
     M < |phiMN W P 0 K z ω -
       phiMN W P 0 K (T20.dyCenter K b) ω|}
   have hsub (b : ℤ × ℤ) : Ua b ⊆ Uc b := by
     intro z hz
-    change LaneCInputs.sourceRadius K m <
+    change PartCInputs.sourceRadius K m <
       dist z (T20.dyCenter K b) ∧
       dist z (T20.dyCenter K b) <
-        2 * LaneCInputs.sourceRadius K m at hz
+        2 * PartCInputs.sourceRadius K m at hz
     exact ⟨hz.1.le, hz.2.le⟩
   have hcomp : ∀ᵐ ω ∂P, ω ∉ Bad → ∀ b ∈ J,
       crossLenIn ξ (fun z => phiMN W P K n z ω) (Uc b) (E b) (F b) ≤

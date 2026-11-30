@@ -23,7 +23,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
-def laneA_upperConstant (G C c : ℝ) : ℝ :=
+def partA_upperConstant (G C c : ℝ) : ℝ :=
   G * C + Real.exp ((c / 4) *
     ((Real.log (max (3 * G) (G^2)))^2 / Real.log (Real.log 3)))
 
@@ -31,13 +31,13 @@ def laneA_upperConstant (G C c : ℝ) : ℝ :=
 
 
 
-theorem laneA_source_tails_of_cover
+theorem partA_source_tails_of_cover
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     {ξ p Cneg cNeg Cpos cPos : ℝ}
     {Ucross Uaround E F : Set ℂ} {R G : ℝ}
     (hR : 1 ≤ R) (hG : 1 ≤ G)
-    (hgeom : LaneAInputs.RectAnnulusCover Ucross Uaround E F (G * R))
+    (hgeom : PartAInputs.RectAnnulusCover Ucross Uaround E F (G * R))
     (hCpos : 0 < Cpos) (hcpos : 0 < cPos)
     (hlow : ∀ (m : ℕ) (T : ℝ), 3 < T →
       P {ω | lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω <
@@ -59,11 +59,11 @@ theorem laneA_source_tails_of_cover
         ellN ξ W P m (ENNReal.ofReal p))) <
       (lfppContMetric ξ (fun z => phiMN W P 0 m z ω)
         ((isPhiVersion_phiMN hW (Nat.zero_le m)).cont ω)).aroundDist Uaround E F} ≤
-      ENNReal.ofReal (laneA_upperConstant G Cpos cPos * R *
+      ENNReal.ofReal (partA_upperConstant G Cpos cPos * R *
         Real.exp (-(cPos / 4) * (Real.log T)^2 /
           Real.log (Real.log T))) := by
   have : IsProbabilityMeasure P := hW.isProbabilityMeasure
-  have hraw := laneA_annulus_tails_of_cover hW hgeom hlow hupp m T hT
+  have hraw := partA_annulus_tails_of_cover hW hgeom hlow hupp m T hT
   constructor
   · calc
       P {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω) Ucross E F <
@@ -87,9 +87,9 @@ theorem laneA_source_tails_of_cover
               Real.log (Real.log s))) := by
       intro s hs
       simpa only [A, L, mul_assoc] using
-        (laneA_annulus_tails_of_cover hW hgeom hlow hupp m s hs).2
-    have h := laneA_rescale_upper_tail P A L R G Cpos cPos hR hG hCpos hcpos
+        (partA_annulus_tails_of_cover hW hgeom hlow hupp m s hs).2
+    have h := partA_rescale_upper_tail P A L R G Cpos cPos hR hG hCpos hcpos
       hrawUpper T hT
-    simpa only [A, L, laneA_upperConstant] using h
+    simpa only [A, L, partA_upperConstant] using h
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

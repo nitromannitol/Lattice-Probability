@@ -18,7 +18,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneA2_dyadic_lower_split
+theorem partA2_dyadic_lower_split
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     {k n : ℕ} (hkn : k ≤ n) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)

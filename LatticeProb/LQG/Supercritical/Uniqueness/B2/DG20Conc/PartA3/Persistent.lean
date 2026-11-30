@@ -27,7 +27,7 @@ open LQGMetric.DDDF
 
  
 
-theorem laneA3_finite_persistent_visits
+theorem partA3_finite_persistent_visits
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)
     (h : ∀ i ∈ s, ∃ N : ℕ, ∀ j, N ≤ j → visit j i) :
     ∃ N : ℕ, ∀ j, N ≤ j → ∀ i ∈ s, visit j i := by

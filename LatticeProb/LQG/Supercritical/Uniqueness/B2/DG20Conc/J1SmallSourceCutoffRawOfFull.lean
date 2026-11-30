@@ -62,7 +62,7 @@ theorem j1_small_source_cutoff_raw_tails_of_full
             (-cP * (Real.log T')^2 /
               ((K : ℝ)^(3 * Q.ε₀) * Real.log (Real.log T')))) + g := by
   obtain ⟨Cg, cg, hCg, hcg, hbad⟩ :=
-    laneB_Xbig_real_gaussian_tail_uniform Q
+    partB_Xbig_real_gaussian_tail_uniform Q
   refine ⟨Cg, cg, hCg, hcg, ?_⟩
   intro Ω _ P W hW K n hK hKn hH i T hT
   dsimp only
@@ -82,7 +82,7 @@ theorem j1_small_source_cutoff_raw_tails_of_full
     P W hW Q ξ hξ K n (by omega) hr i T
     (lambdaN ξ W P (n - K)) hT1
   have hg := hbad P W hW ((1 / (2 * ξ) : ℝ) * Real.log T)
-    (laneB_cutoff_log_pos _ _ (j1_half_cutoff_delta ξ hξ).1 hT1)
+    (partB_cutoff_log_pos _ _ (j1_half_cutoff_delta ξ hξ).1 hT1)
   exact ⟨htl.trans (add_le_add hl hg),
     htu.trans (add_le_add hu hg)⟩
 

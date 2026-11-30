@@ -24,7 +24,7 @@ open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
  
 
-theorem laneC_exists_weight_ratio_radius
+theorem partC_exists_weight_ratio_radius
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {R δ : ℝ} (hR : 0 ≤ R) (hδ : 0 < δ) :
     ∃ η > 0, ∀ x ∈ closedBall (0 : ℂ) R,
@@ -48,7 +48,7 @@ theorem laneC_exists_weight_ratio_radius
  
 
 
-theorem laneC_sampled_polygon_cost_le_of_short_chords
+theorem partC_sampled_polygon_cost_le_of_short_chords
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {P : ℝ → ℂ} {a b : ℝ} (t : ℕ → ℝ) (N : ℕ)
     (ht : Monotone t)
@@ -64,7 +64,7 @@ theorem laneC_sampled_polygon_cost_le_of_short_chords
       (polygonPath (fun i => P (t i)) N) (P (t 0)) (P (t N)) ∧
     lfppLen ξ φ (polygonPath (fun i => P (t i)) N) ≤
       ENNReal.ofReal (1 + δ) * (lfppContMetric ξ φ hφ).len P a b := by
-  refine laneC_sampled_polygon_cost_le (ξ := ξ) (P := P) (δ := δ) hφ t N ht htmem ?_
+  refine partC_sampled_polygon_cost_le (ξ := ξ) (P := P) (δ := δ) hφ t N ht htmem ?_
   intro i hi
   let z := P (t i)
   let w := P (t (i + 1))
@@ -75,7 +75,7 @@ theorem laneC_sampled_polygon_cost_le_of_short_chords
     have htri := dist_triangle x z 0
     have hzR : dist z 0 ≤ R := by simpa [dist_comm] using hz
     linarith
-  apply laneC_chord_cost_le_of_weight_ratio hφ hr hδ (hstep i hi)
+  apply partC_chord_cost_le_of_weight_ratio hφ hr hδ (hstep i hi)
   intro x hx y hy
   apply hrel x (hball hx) y (hball hy)
   have hxy := dist_triangle x z y

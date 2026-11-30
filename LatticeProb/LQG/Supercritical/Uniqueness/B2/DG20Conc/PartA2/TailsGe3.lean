@@ -20,11 +20,11 @@ universe u
  
 
 
-theorem laneA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Aneg Apos Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 1 ≤ Aneg ∧ 1 ≤ Apos ∧
       0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
-      LaneA2HasUnitTails.{u} ξ p ∧
+      PartA2HasUnitTails.{u} ξ p ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ) (_hm : 3 ≤ m) (B : ℝ) (_hB : 1 ≤ B)
@@ -40,7 +40,7 @@ theorem laneA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
             (-cPos * (Real.log T)^2 / Real.log (Real.log T))) := by
   obtain ⟨p, Cn, cn, Cp, cp, Dr, Df, CL, AL, CU, AU,
     hp, hpHalf, hCn, hcn, hCp, hcp, hDr, hDf, hCL, hAL, hCU, hAU, hunit, hraw⟩ :=
-      laneA2_repaired_raw_tails_ge3 hξ
+      partA2_repaired_raw_tails_ge3 hξ
   let cgL : ℝ := 3 / (4 * ξ^2 * AL^2 * Real.log 4)
   let cgU : ℝ := 3 / (4 * ξ^2 * AU^2 * Real.log 4)
   have hlog4 : 0 < Real.log (4 : ℝ) := Real.log_pos (by norm_num)
@@ -64,9 +64,9 @@ theorem laneA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
       hraw P W hW m hm B hB hΛ T hT v c
     refine ⟨?_, ?_⟩
     · exact hlow.trans
-        (laneA2_lower_tail_absorb hξ hAL hCL.le hCn.le heUp hlogS)
+        (partA2_lower_tail_absorb hξ hAL hCL.le hCn.le heUp hlogS)
     · have h := hup.trans
-        (laneA2_upper_tail_absorb hξ hAU hCU.le hCp.le hcp.le
+        (partA2_upper_tail_absorb hξ hAU hCU.le hCp.le hcp.le
           hS hSsq heUp hlogS)
       simpa only [cgU, mul_div_assoc] using h
 

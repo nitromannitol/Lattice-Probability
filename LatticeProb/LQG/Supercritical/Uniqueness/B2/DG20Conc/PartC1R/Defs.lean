@@ -30,42 +30,42 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
-def laneSourceIdx (Q : PsiParams) (K : ℕ) : Finset (ℤ × ℤ) :=
+def partSourceIdx (Q : PsiParams) (K : ℕ) : Finset (ℤ × ℤ) :=
   j1SourceIdx K (j1SourceRadius Q K)
 
  
-def laneCHitBall (K m : ℕ) (b : ℤ × ℤ) : Set ℂ :=
-  ball (T20.dyCenter K b) (LaneCInputs.sourceRadius K m)
+def partCHitBall (K m : ℕ) (b : ℤ × ℤ) : Set ℂ :=
+  ball (T20.dyCenter K b) (PartCInputs.sourceRadius K m)
 
  
-def laneCHits {Ω : Type*} (γ : ℕ → ℕ → Ω → ℝ → ℂ) (j n K m : ℕ)
+def partCHits {Ω : Type*} (γ : ℕ → ℕ → Ω → ℝ → ℂ) (j n K m : ℕ)
     (b : ℤ × ℤ) : Set Ω :=
-  {ω | ∃ t ∈ Icc (0 : ℝ) 1, γ j n ω t ∈ laneCHitBall K m b}
+  {ω | ∃ t ∈ Icc (0 : ℝ) 1, γ j n ω t ∈ partCHitBall K m b}
 
  
 
-def laneCEventualHit {Ω : Type*} (γ : ℕ → ℕ → Ω → ℝ → ℂ) (n K m : ℕ)
+def partCEventualHit {Ω : Type*} (γ : ℕ → ℕ → Ω → ℝ → ℂ) (n K m : ℕ)
     (b : ℤ × ℤ) : Set Ω :=
-  {ω | ∃ N : ℕ, ∀ j : ℕ, N ≤ j → ω ∈ laneCHits γ j n K m b}
+  {ω | ∃ N : ℕ, ∀ j : ℕ, N ≤ j → ω ∈ partCHits γ j n K m b}
 
  
-def laneA3Around {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+def partA3Around {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
     (n K : ℕ) (b : ℤ × ℤ) (ω : Ω) : ℝ≥0∞ :=
   (lfppContMetric ξ (fun z => psiMN Q W P 0 n z ω)
     ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-    (LaneCInputs.sourceAround K (laneBCoarseIndex Q K) b)
-    (LaneCInputs.sourceInner K (laneBCoarseIndex Q K) b)
-    (LaneCInputs.sourceOuter K (laneBCoarseIndex Q K) b)
+    (PartCInputs.sourceAround K (partBCoarseIndex Q K) b)
+    (PartCInputs.sourceInner K (partBCoarseIndex Q K) b)
+    (PartCInputs.sourceOuter K (partBCoarseIndex Q K) b)
 
  
-def laneA3Across {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+def partA3Across {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (Q : PsiParams) (ξ : ℝ)
     (n K : ℕ) (b : ℤ × ℤ) (ω : Ω) : ℝ≥0∞ :=
   crossLenIn ξ (fun z => psiMN Q W P 0 n z ω)
-    (j1SourceCross K (laneBCoarseIndex Q K) b)
-    (LaneCInputs.sourceInner K (laneBCoarseIndex Q K) b)
-    (LaneCInputs.sourceOuter K (laneBCoarseIndex Q K) b)
+    (j1SourceCross K (partBCoarseIndex Q K) b)
+    (PartCInputs.sourceInner K (partBCoarseIndex Q K) b)
+    (PartCInputs.sourceOuter K (partBCoarseIndex Q K) b)
 
  
 
@@ -82,7 +82,7 @@ def C1EventualHitResampling.{u} (Q : PsiParams) : Prop :=
           T20B.blkKn Q W P K n b x z.1 + T20B.blkKn Q W P K n b x z.2)
           (rectAB 1 1) ≤
         rectLen ξ (fun x => psiMN Q W P 0 n x z.1) (rectAB 1 1) +
-        (laneCEventualHit γ n K (laneBCoarseIndex Q K) b).indicator
-          (laneA3Around P W hW Q ξ n K b) z.1
+        (partCEventualHit γ n K (partBCoarseIndex Q K) b).indicator
+          (partA3Around P W hW Q ξ n K b) z.1
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

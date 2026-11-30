@@ -28,7 +28,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.LFPP
 
-theorem laneC_measurable_lfppD
+theorem partC_measurable_lfppD
     {Ω : Type*} [MeasurableSpace Ω] (Y : ℂ → Ω → ℝ)
     (hYc : ∀ ω, Continuous fun z => Y z ω)
     (hYm : ∀ z, Measurable (Y z)) (ξ : ℝ) (z w : ℂ) :
@@ -53,7 +53,7 @@ theorem laneC_measurable_lfppD
     (S := Set.univ) (hYc ω) convex_univ (subset_univ _)
     (fun x _ ρ hρ => gaussRat_dense x hρ) (mem_univ _) (mem_univ _)
 
-theorem laneC_measurable_lfppContMetric
+theorem partC_measurable_lfppContMetric
     {Ω : Type*} [MeasurableSpace Ω] (Y : ℂ → Ω → ℝ)
     (hYc : ∀ ω, Continuous fun z => Y z ω)
     (hYm : ∀ z, Measurable (Y z)) (ξ : ℝ) :
@@ -63,6 +63,6 @@ theorem laneC_measurable_lfppContMetric
   intro p
   change Measurable fun ω => (lfppD ξ (fun z => Y z ω) p.1 p.2).toReal
   exact ENNReal.measurable_toReal.comp
-    (laneC_measurable_lfppD Y hYc hYm ξ p.1 p.2)
+    (partC_measurable_lfppD Y hYc hYm ξ p.1 p.2)
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

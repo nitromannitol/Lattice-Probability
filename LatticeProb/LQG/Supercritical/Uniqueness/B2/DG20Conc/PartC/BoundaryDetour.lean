@@ -25,7 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.T20E LQGMetric.LFPP
 
-theorem laneC_one_boundary_detour_le {ξ : ℝ} {f g : ℂ → ℝ} {Fr : Set ℂ}
+theorem partC_one_boundary_detour_le {ξ : ℝ} {f g : ℂ → ℝ} {Fr : Set ℂ}
     (hfg : ∀ x ∈ Fr, g x = f x)
     {γ ρ : ℝ → ℂ}
     (hγ : AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁

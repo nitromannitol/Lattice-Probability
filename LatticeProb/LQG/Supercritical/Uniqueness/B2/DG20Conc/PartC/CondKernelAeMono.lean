@@ -19,7 +19,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneC_conditional_lintegral_mono_ae
+theorem partC_conditional_lintegral_mono_ae
     {Ω : Type*} {m : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]

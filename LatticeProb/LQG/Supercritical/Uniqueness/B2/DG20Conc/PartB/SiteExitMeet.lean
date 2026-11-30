@@ -20,7 +20,7 @@ open LQGMetric LQGMetric.DDDF
  
 
 
-theorem laneB_siteCirc_meets_top_strip {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteCirc_meets_top_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {u v : ℝ} (huv : u ≤ v)
     (hγ : ContinuousOn γ (Icc u v))
@@ -73,14 +73,14 @@ theorem laneB_siteCirc_meets_top_strip {ξ : ℝ} {f : ℂ → ℝ}
     left
     simpa only [Q, Strong.seg_zero, Strong.seg_one, y₀, y₁] using And.intro hu hv
   obtain ⟨s, hs, t, ht, he⟩ :=
-    laneB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
+    partB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
   let r := u + t * (v - u)
   have hr : r ∈ Icc u v := Strong.seg_param_mem h_u h_v ht
   refine ⟨r, hr, Or.inr (Or.inl ⟨s, hs, ?_⟩)⟩
   simpa only [Q, Strong.seg, r] using he
 
  
-theorem laneB_siteCirc_meets_bottom_strip {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteCirc_meets_bottom_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {u v : ℝ} (huv : u ≤ v)
     (hγ : ContinuousOn γ (Icc u v))
@@ -133,14 +133,14 @@ theorem laneB_siteCirc_meets_bottom_strip {ξ : ℝ} {f : ℂ → ℝ}
     right
     simpa only [Q, Strong.seg_zero, Strong.seg_one, y₀, y₁] using And.intro hu hv
   obtain ⟨s, hs, t, ht, he⟩ :=
-    laneB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
+    partB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
   let r := u + t * (v - u)
   have hr : r ∈ Icc u v := Strong.seg_param_mem h_u h_v ht
   refine ⟨r, hr, Or.inl ⟨s, hs, ?_⟩⟩
   simpa only [Q, Strong.seg, r] using he
 
  
-theorem laneB_siteCirc_meets_right_strip {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteCirc_meets_right_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {u v : ℝ} (huv : u ≤ v)
     (hγ : ContinuousOn γ (Icc u v))
@@ -192,14 +192,14 @@ theorem laneB_siteCirc_meets_right_strip {ξ : ℝ} {f : ℂ → ℝ}
     left
     simpa only [P, Strong.seg_zero, Strong.seg_one, x₀, x₁] using And.intro hu hv
   obtain ⟨s, hs, t, ht, he⟩ :=
-    laneB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
+    partB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
   let r := u + s * (v - u)
   have hr : r ∈ Icc u v := Strong.seg_param_mem h_u h_v hs
   refine ⟨r, hr, Or.inr (Or.inr (Or.inr ⟨t, ht, ?_⟩))⟩
   simpa only [P, Strong.seg, r] using he.symm
 
  
-theorem laneB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {u v : ℝ} (huv : u ≤ v)
     (hγ : ContinuousOn γ (Icc u v))
@@ -251,7 +251,7 @@ theorem laneB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
     right
     simpa only [P, Strong.seg_zero, Strong.seg_one, x₀, x₁] using And.intro hu hv
   obtain ⟨s, hs, t, ht, he⟩ :=
-    laneB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
+    partB_rect_crossings_meet hPc hQc hPm hQm hPends hQends
   let r := u + s * (v - u)
   have hr : r ∈ Icc u v := Strong.seg_param_mem h_u h_v hs
   refine ⟨r, hr, Or.inr (Or.inr (Or.inl ⟨t, ht, ?_⟩))⟩
@@ -260,7 +260,7 @@ theorem laneB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
  
 
 
-theorem laneB_siteCirc_meets_exit {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_siteCirc_meets_exit {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {a d : ℝ} (had : a ≤ d)
     (hγ : ContinuousOn γ (Icc a d))
@@ -295,22 +295,22 @@ theorem laneB_siteCirc_meets_exit {ξ : ℝ} {f : ℂ → ℝ}
     have h := hbox r hr
     simpa [T20D.hatBox, x₀, x₃, y₀, y₃] using h
   rcases hcase with hT | hB | hR | hL
-  · obtain ⟨r, hr, hmeet⟩ := laneB_siteCirc_meets_top_strip C huv.le hγ' hbox'
+  · obtain ⟨r, hr, hmeet⟩ := partB_siteCirc_meets_top_strip C huv.le hγ' hbox'
         (by intro s hs; have := hT.2.2 s hs; simpa only [y₂] using this)
         (by simpa only [y₂] using hT.1)
         (by simpa only [y₃] using hT.2.1)
     exact ⟨r, hsub hr, hmeet⟩
-  · obtain ⟨r, hr, hmeet⟩ := laneB_siteCirc_meets_bottom_strip C huv.le hγ' hbox'
+  · obtain ⟨r, hr, hmeet⟩ := partB_siteCirc_meets_bottom_strip C huv.le hγ' hbox'
         (by intro s hs; have := hB.2.2 s hs; simpa only [y₁] using this)
         (by simpa only [y₁] using hB.1)
         (by simpa only [y₀] using hB.2.1)
     exact ⟨r, hsub hr, hmeet⟩
-  · obtain ⟨r, hr, hmeet⟩ := laneB_siteCirc_meets_right_strip C huv.le hγ' hbox'
+  · obtain ⟨r, hr, hmeet⟩ := partB_siteCirc_meets_right_strip C huv.le hγ' hbox'
         (by intro s hs; have := hR.2.2 s hs; simpa only [x₂] using this)
         (by simpa only [x₂] using hR.1)
         (by simpa only [x₃] using hR.2.1)
     exact ⟨r, hsub hr, hmeet⟩
-  · obtain ⟨r, hr, hmeet⟩ := laneB_siteCirc_meets_left_strip C huv.le hγ' hbox'
+  · obtain ⟨r, hr, hmeet⟩ := partB_siteCirc_meets_left_strip C huv.le hγ' hbox'
         (by intro s hs; have := hL.2.2 s hs; simpa only [x₁] using this)
         (by simpa only [x₁] using hL.1)
         (by simpa only [x₀] using hL.2.1)

@@ -15,12 +15,12 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 theorem j1_round_radius_eq {K m : ℕ} (hmK : m ≤ K) :
     (2 : ℝ)⁻¹ ^ K * (2 : ℝ) ^ m =
-      LaneCInputs.sourceRadius K m := by
+      PartCInputs.sourceRadius K m := by
   have hpow : (2 : ℝ)⁻¹ ^ K =
       (2 : ℝ)⁻¹ ^ (K - m) * (2 : ℝ)⁻¹ ^ m := by
     rw [← pow_add, Nat.sub_add_cancel hmK]
   rw [hpow]
-  simp only [LaneCInputs.sourceRadius]
+  simp only [PartCInputs.sourceRadius]
   have hc : (2 : ℝ)⁻¹ ^ m * 2 ^ m = 1 := by
     rw [← mul_pow]
     norm_num
@@ -75,8 +75,8 @@ theorem j1_round_sphere_image (r R : ℝ) (hr : 0 < r) (c : ℂ) :
 
 def j1SourceCross (K m : ℕ) (b : ℤ × ℤ) : Set ℂ :=
   {z | dist z (LQGMetric.DDDF.T20.dyCenter K b) ∈
-    Icc (LaneCInputs.sourceRadius K m)
-      (2 * LaneCInputs.sourceRadius K m)}
+    Icc (PartCInputs.sourceRadius K m)
+      (2 * PartCInputs.sourceRadius K m)}
 
 theorem j1_round_cross_image_source {K m : ℕ} (hmK : m ≤ K)
     (b : ℤ × ℤ) :
@@ -86,7 +86,7 @@ theorem j1_round_cross_image_source {K m : ℕ} (hmK : m ≤ K)
   rw [j1_round_cross_image _ _ (by positivity)]
   rw [j1_round_radius_eq hmK]
   have heq : (2 : ℝ)⁻¹ ^ K * (2 * 2 ^ m) =
-      2 * LaneCInputs.sourceRadius K m := by
+      2 * PartCInputs.sourceRadius K m := by
     rw [← j1_round_radius_eq hmK]
     ring
   rw [heq]
@@ -96,7 +96,7 @@ theorem j1_round_inner_image_source {K m : ℕ} (hmK : m ≤ K)
     (b : ℤ × ℤ) :
     (fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z +
       LQGMetric.DDDF.T20.dyCenter K b) '' sphere (0 : ℂ) ((2 : ℝ)^m) =
-      LaneCInputs.sourceInner K m b := by
+      PartCInputs.sourceInner K m b := by
   rw [j1_round_sphere_image _ _ (by positivity), j1_round_radius_eq hmK]
   rfl
 
@@ -104,10 +104,10 @@ theorem j1_round_outer_image_source {K m : ℕ} (hmK : m ≤ K)
     (b : ℤ × ℤ) :
     (fun z : ℂ => (((2 : ℝ)⁻¹ ^ K : ℝ) : ℂ) * z +
       LQGMetric.DDDF.T20.dyCenter K b) '' sphere (0 : ℂ) (2 * (2 : ℝ)^m) =
-      LaneCInputs.sourceOuter K m b := by
+      PartCInputs.sourceOuter K m b := by
   rw [j1_round_sphere_image _ _ (by positivity)]
   have heq : (2 : ℝ)⁻¹ ^ K * (2 * 2 ^ m) =
-      2 * LaneCInputs.sourceRadius K m := by
+      2 * PartCInputs.sourceRadius K m := by
     rw [← j1_round_radius_eq hmK]
     ring
   rw [heq]

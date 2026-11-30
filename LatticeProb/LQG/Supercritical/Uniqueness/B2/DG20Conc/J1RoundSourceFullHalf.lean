@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_round_source_full_tails_half
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
     (C : ℝ) (hC : 0 ≤ C) :
@@ -32,7 +32,7 @@ theorem j1_round_source_full_tails_half
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
         (_hT : (2 : ℝ)^(((1 / 2 : ℝ) * (K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀))) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         P {ω | ∃ b ∈ I, ω ∈ j1RoundFullLowerEvent ξ W P K n m T L b} ≤
@@ -62,38 +62,38 @@ theorem j1_round_source_full_tails_half
     have hp : 0 < (2 : ℝ)^(((1 / 2 : ℝ) * (K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀))) :=
       Real.rpow_pos_of_pos (by norm_num) _
     exact hp.trans hT
-  obtain ⟨hl, hu⟩ := hraw P W hW K n (laneBCoarseIndex Q K)
+  obtain ⟨hl, hu⟩ := hraw P W hW K n (partBCoarseIndex Q K)
     hK64 hKn hmK hR hRK hH T hTpos hs
   have hl' : P {ω | ∃ b ∈ j1SourceIdx K (j1SourceRadius Q K),
-      ω ∈ j1RoundFullLowerEvent ξ W P K n (laneBCoarseIndex Q K) T
+      ω ∈ j1RoundFullLowerEvent ξ W P K n (partBCoarseIndex Q K) T
         (lambdaN ξ W P (n - K)) b} ≤
       ENNReal.ofReal ((5 : ℝ)^K) *
         ENNReal.ofReal (Cn * Real.exp (-cn *
           (Real.log (j1CoarseTailParameter ξ
-            ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T))^2)) +
+            ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T))^2)) +
       ENNReal.ofReal (Cgn * 4^K * Real.exp
         (-(Real.log (j1CoarseTailParameter ξ
-          ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T))^2 / (2 * σn))) := by
+          ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T))^2 / (2 * σn))) := by
     have hmono := j1_source_union_le_nearby_union P K
       (j1SourceRadius Q K)
-      (j1RoundFullLowerEvent ξ W P K n (laneBCoarseIndex Q K) T
+      (j1RoundFullLowerEvent ξ W P K n (partBCoarseIndex Q K) T
         (lambdaN ξ W P (n - K)))
     exact hmono.trans (by simpa only [j1RoundFullLowerEvent, Set.mem_ofPred_eq] using hl)
   have hu' : P {ω | ∃ b ∈ j1SourceIdx K (j1SourceRadius Q K),
-      ω ∈ j1RoundFullUpperEvent ξ W P hW K n (laneBCoarseIndex Q K) T
+      ω ∈ j1RoundFullUpperEvent ξ W P hW K n (partBCoarseIndex Q K) T
         (lambdaN ξ W P (n - K)) b} ≤
       ENNReal.ofReal ((5 : ℝ)^K) *
         ENNReal.ofReal (Cp * Real.exp
           (-cp * (Real.log (j1CoarseTailParameter ξ
-            ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T))^2 /
+            ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T))^2 /
             Real.log (Real.log (j1CoarseTailParameter ξ
-              ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T)))) +
+              ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T)))) +
       ENNReal.ofReal (Cgp * 4^K * Real.exp
         (-(Real.log (j1CoarseTailParameter ξ
-          ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T))^2 / (2 * σp))) := by
+          ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T))^2 / (2 * σp))) := by
     have hmono := j1_source_union_le_nearby_union P K
       (j1SourceRadius Q K)
-      (j1RoundFullUpperEvent ξ W P hW K n (laneBCoarseIndex Q K) T
+      (j1RoundFullUpperEvent ξ W P hW K n (partBCoarseIndex Q K) T
         (lambdaN ξ W P (n - K)))
     exact hmono.trans (by simpa only [j1RoundFullUpperEvent, Set.mem_ofPred_eq] using hu)
   exact ⟨hl'.trans (hlowRate K hK2 _ T (by positivity) hTpos hDround),

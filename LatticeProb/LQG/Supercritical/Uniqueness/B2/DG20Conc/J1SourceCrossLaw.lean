@@ -22,7 +22,7 @@ theorem j1_source_round_cross_scale_law
     (b : ℤ × ℤ) (t : ℝ≥0∞) :
     P {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
       (j1SourceCross K m b)
-      (LaneCInputs.sourceInner K m b) (LaneCInputs.sourceOuter K m b) <
+      (PartCInputs.sourceInner K m b) (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) * t} =
     P {ω | crossLenIn ξ (fun z => phiMN W P 0 (n - K) z ω)
       (j1RoundCross ((2 : ℝ)^m))

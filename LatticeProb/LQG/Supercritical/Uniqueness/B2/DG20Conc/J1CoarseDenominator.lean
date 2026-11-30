@@ -14,10 +14,10 @@ open LQGMetric.WhiteNoise
 
 theorem j1_coarse_denominator_bound (ξ : ℝ) (Q : PsiParams)
     (K : ℕ) (hK : 2 ≤ K) :
-    (1 + |ξ| * (2 : ℝ)^(laneBCoarseIndex Q K + 1))^2 ≤
+    (1 + |ξ| * (2 : ℝ)^(partBCoarseIndex Q K + 1))^2 ≤
       (1 + 4 * |ξ|)^2 * (K : ℝ)^(3 * Q.ε₀) := by
   let x := (K : ℝ)^Q.ε₀
-  let B := (2 : ℝ)^(laneBCoarseIndex Q K + 1)
+  let B := (2 : ℝ)^(partBCoarseIndex Q K + 1)
   let A := 1 + 4 * |ξ|
   have hKr : (1 : ℝ) ≤ K := by exact_mod_cast (by omega : 1 ≤ K)
   have hx : 1 ≤ x := Real.one_le_rpow hKr Q.ε₀_pos.le

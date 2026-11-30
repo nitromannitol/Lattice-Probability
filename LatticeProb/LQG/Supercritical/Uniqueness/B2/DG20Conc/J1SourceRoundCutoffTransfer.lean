@@ -25,8 +25,8 @@ def j1RoundCutLowerEvent {Ω : Type u} [MeasurableSpace Ω] (ξ : ℝ)
       (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
       crossLenIn ξ (fun z => psiMN Q W P 0 n z ω)
         (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) <
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) <
       ENNReal.ofReal (T⁻¹ * ((2 : ℝ)⁻¹ ^ K * L))}
 
 def j1RoundCutUpperEvent {Ω : Type u} [MeasurableSpace Ω]
@@ -38,9 +38,9 @@ def j1RoundCutUpperEvent {Ω : Type u} [MeasurableSpace Ω]
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         (lfppContMetric ξ (fun z => psiMN Q W P 0 n z ω)
           ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-          (LaneCInputs.sourceAround K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b)}
+          (PartCInputs.sourceAround K m b)
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b)}
 
 theorem j1_source_round_cutoff_transfer
     {Ω : Type u} [MeasurableSpace Ω]
@@ -67,15 +67,15 @@ theorem j1_source_round_cutoff_transfer
       (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω))
   have hcar : ∀ b ∈ I,
       j1SourceCross K m b ⊆ T20D.bigBox ∧
-      LaneCInputs.sourceAround K m b ⊆ T20D.bigBox := by
+      PartCInputs.sourceAround K m b ⊆ T20D.bigBox := by
     intro b hb
     exact j1_source_round_cutoff_carriers Q K m hm hr b hb
   obtain ⟨hδ, hδeq⟩ := j1_half_cutoff_delta ξ hξ
   have htr := j1_cutoff_indexed_transfer P W hW Q ξ n I
     (fun b => j1SourceCross K m b)
-    (fun b => LaneCInputs.sourceAround K m b)
-    (fun b => LaneCInputs.sourceInner K m b)
-    (fun b => LaneCInputs.sourceOuter K m b)
+    (fun b => PartCInputs.sourceAround K m b)
+    (fun b => PartCInputs.sourceInner K m b)
+    (fun b => PartCInputs.sourceOuter K m b)
     (fun b hb => (hcar b hb).1) (fun b hb => (hcar b hb).2)
     w (1 / (2 * ξ)) T hδ hT
     (ENNReal.ofReal (T⁻¹ * d))

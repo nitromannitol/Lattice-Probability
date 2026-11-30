@@ -13,7 +13,7 @@ noncomputable section
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneC_log_neg_add_pi_of_im_pos {z : ℂ} (hz : 0 < z.im) :
+theorem partC_log_neg_add_pi_of_im_pos {z : ℂ} (hz : 0 < z.im) :
     Complex.log (-z) + (Real.pi : ℂ) * Complex.I = Complex.log z := by
   apply Complex.ext
   · simp only [Complex.add_re, Complex.log_re, norm_neg,
@@ -26,7 +26,7 @@ theorem laneC_log_neg_add_pi_of_im_pos {z : ℂ} (hz : 0 < z.im) :
     ring
 
  
-theorem laneC_log_neg_add_pi_of_im_neg {z : ℂ} (hz : z.im < 0) :
+theorem partC_log_neg_add_pi_of_im_neg {z : ℂ} (hz : z.im < 0) :
     Complex.log (-z) + (Real.pi : ℂ) * Complex.I =
       Complex.log z + (2 * Real.pi : ℂ) * Complex.I := by
   apply Complex.ext
@@ -35,14 +35,14 @@ theorem laneC_log_neg_add_pi_of_im_neg {z : ℂ} (hz : z.im < 0) :
     ring
 
  
-theorem laneC_continuousOn_log_upper {g : ℝ → ℂ} {S : Set ℝ}
+theorem partC_continuousOn_log_upper {g : ℝ → ℂ} {S : Set ℝ}
     (hg : ContinuousOn g S) (him : ∀ t ∈ S, 0 < (g t).im) :
     ContinuousOn (fun t => Complex.log (g t)) S := by
   exact hg.clog (fun t ht => Complex.mem_slitPlane_iff.mpr
     (Or.inr (ne_of_gt (him t ht))))
 
  
-theorem laneC_continuousOn_log_right {g : ℝ → ℂ} {S : Set ℝ}
+theorem partC_continuousOn_log_right {g : ℝ → ℂ} {S : Set ℝ}
     (hg : ContinuousOn g S) (hre : ∀ t ∈ S, 0 < (g t).re) :
     ContinuousOn (fun t => Complex.log (g t)) S := by
   exact hg.clog (fun t ht => Complex.mem_slitPlane_iff.mpr

@@ -19,7 +19,7 @@ universe u
 
  
 
-theorem laneA2_canonical_upper_of_unit_tail {ξ p Cpos cPos : ℝ}
+theorem partA2_canonical_upper_of_unit_tail {ξ p Cpos cPos : ℝ}
     (hp : 0 < p) (hpHalf : p ≤ 1 / 2)
     (htail : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
       (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
@@ -41,7 +41,7 @@ theorem laneA2_canonical_upper_of_unit_tail {ξ p Cpos cPos : ℝ}
           ENNReal.ofReal (C * Real.exp (-((M / A)^2 * 3 / Real.log 4))) +
           ENNReal.ofReal (Cpos * Real.exp
             (-cPos * (Real.log (T / 2))^2 / Real.log (Real.log (T / 2)))) := by
-  obtain ⟨C, A, hC, hA, hcoarse⟩ := laneA2_coarse_sup_three
+  obtain ⟨C, A, hC, hA, hcoarse⟩ := partA2_coarse_sup_three
   refine ⟨C, A, hC, hA, ?_⟩
   intro Ω _ P W hW m hm M hM T hT
   have hsplit := dddf_p18_step2_split (ξ := ξ) hW hm

@@ -13,64 +13,64 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
-def laneCPrimeFamilyU (j : Fin 36) : Circle :=
+def partCPrimeFamilyU (j : Fin 36) : Circle :=
   let side : Fin 4 := ⟨j.val / 9, by omega⟩
-  if j.val % 9 < 5 then laneCPrimeLongMotionU side
-  else laneCPrimeJoinMotionU side
+  if j.val % 9 < 5 then partCPrimeLongMotionU side
+  else partCPrimeJoinMotionU side
 
-def laneCPrimeFamilyC (j : Fin 36) : ℂ :=
+def partCPrimeFamilyC (j : Fin 36) : ℂ :=
   let side : Fin 4 := ⟨j.val / 9, by omega⟩
   if h : j.val % 9 < 5 then
-    laneCPrimeLongMotionC side ⟨j.val % 9, h⟩
-  else laneCPrimeJoinMotionC side ⟨j.val % 9 - 5, by omega⟩
+    partCPrimeLongMotionC side ⟨j.val % 9, h⟩
+  else partCPrimeJoinMotionC side ⟨j.val % 9 - 5, by omega⟩
 
-def laneCPrimeLongIndex (side : Fin 4) (i : Fin 5) : Fin 36 :=
+def partCPrimeLongIndex (side : Fin 4) (i : Fin 5) : Fin 36 :=
   ⟨9 * side.val + i.val, by omega⟩
 
-def laneCPrimeJoinIndex (side : Fin 4) (i : Fin 4) : Fin 36 :=
+def partCPrimeJoinIndex (side : Fin 4) (i : Fin 4) : Fin 36 :=
   ⟨9 * side.val + 5 + i.val, by omega⟩
 
-theorem laneC_prime_family_long (side : Fin 4) (i : Fin 5) :
-    laneCPrimeFamilyU (laneCPrimeLongIndex side i) =
-        laneCPrimeLongMotionU side ∧
-    laneCPrimeFamilyC (laneCPrimeLongIndex side i) =
-        laneCPrimeLongMotionC side i := by
+theorem partC_prime_family_long (side : Fin 4) (i : Fin 5) :
+    partCPrimeFamilyU (partCPrimeLongIndex side i) =
+        partCPrimeLongMotionU side ∧
+    partCPrimeFamilyC (partCPrimeLongIndex side i) =
+        partCPrimeLongMotionC side i := by
   have hdiv : (9 * side.val + i.val) / 9 = side.val := by omega
   have hmod : (9 * side.val + i.val) % 9 = i.val := by omega
   constructor <;>
-    simp [laneCPrimeFamilyU, laneCPrimeFamilyC, laneCPrimeLongIndex,
+    simp [partCPrimeFamilyU, partCPrimeFamilyC, partCPrimeLongIndex,
       hdiv, hmod, i.isLt]
 
-theorem laneC_prime_family_join (side : Fin 4) (i : Fin 4) :
-    laneCPrimeFamilyU (laneCPrimeJoinIndex side i) =
-        laneCPrimeJoinMotionU side ∧
-    laneCPrimeFamilyC (laneCPrimeJoinIndex side i) =
-        laneCPrimeJoinMotionC side i := by
+theorem partC_prime_family_join (side : Fin 4) (i : Fin 4) :
+    partCPrimeFamilyU (partCPrimeJoinIndex side i) =
+        partCPrimeJoinMotionU side ∧
+    partCPrimeFamilyC (partCPrimeJoinIndex side i) =
+        partCPrimeJoinMotionC side i := by
   have hdiv : (9 * side.val + 5 + i.val) / 9 = side.val := by omega
   have hmod : (9 * side.val + 5 + i.val) % 9 = 5 + i.val := by omega
   have hnot : ¬ 5 + i.val < 5 := by omega
   constructor <;>
-    simp [laneCPrimeFamilyU, laneCPrimeFamilyC, laneCPrimeJoinIndex,
+    simp [partCPrimeFamilyU, partCPrimeFamilyC, partCPrimeJoinIndex,
       hdiv, hmod, hnot]
 
-theorem laneC_prime_long_family_imp {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_prime_long_family_imp {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {N b : ℝ} (hN : 36 ≤ N)
     (hlarge : ENNReal.ofReal (N * b) <
-      (lfppContMetric ξ f hf).aroundDist laneCPrimeAround
-        laneCPrimeInner laneCPrimeOuter) :
+      (lfppContMetric ξ f hf).aroundDist partCPrimeAround
+        partCPrimeInner partCPrimeOuter) :
     ∃ j : Fin 36,
-      b < T20B.mrectLen ξ f 3 (laneCPrimeFamilyU j)
-        (laneCPrimeFamilyC j) 3 1 := by
-  rcases laneC_prime_long_imp hf hN hlarge with h | h
+      b < T20B.mrectLen ξ f 3 (partCPrimeFamilyU j)
+        (partCPrimeFamilyC j) 3 1 := by
+  rcases partC_prime_long_imp hf hN hlarge with h | h
   · obtain ⟨side,i,hi⟩ := h
-    refine ⟨laneCPrimeLongIndex side i, ?_⟩
-    rw [(laneC_prime_family_long side i).1,
-      (laneC_prime_family_long side i).2, ← laneC_prime_long_mrect ξ f side i]
+    refine ⟨partCPrimeLongIndex side i, ?_⟩
+    rw [(partC_prime_family_long side i).1,
+      (partC_prime_family_long side i).2, ← partC_prime_long_mrect ξ f side i]
     exact hi
   · obtain ⟨side,i,hi⟩ := h
-    refine ⟨laneCPrimeJoinIndex side i, ?_⟩
-    rw [(laneC_prime_family_join side i).1,
-      (laneC_prime_family_join side i).2, ← laneC_prime_join_mrect ξ f side i]
+    refine ⟨partCPrimeJoinIndex side i, ?_⟩
+    rw [(partC_prime_family_join side i).1,
+      (partC_prime_family_join side i).2, ← partC_prime_join_mrect ξ f side i]
     exact hi
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

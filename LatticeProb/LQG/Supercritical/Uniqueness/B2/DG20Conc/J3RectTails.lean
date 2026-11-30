@@ -93,13 +93,13 @@ theorem j3_mrectLen_tails (hJ2 : J2Defs.QuantileRatioAllP) (ξ : Set.Ioi (0 : �
   intro Ω _ P W hW n u c' s hs
   have hlam : lambdaN (ξ : ℝ) W P n = lambdaN (ξ : ℝ) W₀ P₀ n := by
     unfold lambdaN lenN lenMN
-    rw [laneA_law_lenObs_eq hW hW₀ (ξ : ℝ) n (rectAB 1 1)]
+    rw [partA_law_lenObs_eq hW hW₀ (ξ : ℝ) n (rectAB 1 1)]
   have hs0 : 0 < s := by linarith
   have hls : 0 < Real.log s := Real.log_pos (by linarith)
   constructor
   · set t : ℝ := Real.exp s * lambdaN (ξ : ℝ) W P n with ht
     have e1 := j3_prob_mrectLen_eq hW (ξ : ℝ) K n u c' a b (measurableSet_Ici : MeasurableSet (Ici t))
-    have e2 := laneA_prob_lenObs_eq hW hW₀ (ξ : ℝ) n
+    have e2 := partA_prob_lenObs_eq hW hW₀ (ξ : ℝ) n
       (rectAB ((2 : ℝ)⁻¹ ^ K * a) ((2 : ℝ)⁻¹ ^ K * b)) (measurableSet_Ici : MeasurableSet (Ici t))
     change P {ω | T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P 0 n x ω) K u c' a b ∈ Ici t} ≤ _
     rw [e1, e2, ht, hlam]
@@ -114,7 +114,7 @@ theorem j3_mrectLen_tails (hJ2 : J2Defs.QuantileRatioAllP) (ξ : Set.Ioi (0 : �
     linarith
   · set t : ℝ := Real.exp (-s) * lambdaN (ξ : ℝ) W P n with ht
     have e1 := j3_prob_mrectLen_eq hW (ξ : ℝ) K n u c' a b (measurableSet_Iic : MeasurableSet (Iic t))
-    have e2 := laneA_prob_lenObs_eq hW hW₀ (ξ : ℝ) n
+    have e2 := partA_prob_lenObs_eq hW hW₀ (ξ : ℝ) n
       (rectAB ((2 : ℝ)⁻¹ ^ K * a) ((2 : ℝ)⁻¹ ^ K * b)) (measurableSet_Iic : MeasurableSet (Iic t))
     change P {ω | T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P 0 n x ω) K u c' a b ∈ Iic t} ≤ _
     rw [e1, e2, ht, hlam]

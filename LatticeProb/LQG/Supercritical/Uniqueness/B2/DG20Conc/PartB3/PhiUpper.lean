@@ -29,7 +29,7 @@ universe u
 
  
 
-theorem laneB3_double_sum_le {ι κ : Type*} (I : Finset ι) (circ : ι → Finset κ)
+theorem partB3_double_sum_le {ι κ : Type*} (I : Finset ι) (circ : ι → Finset κ)
     (V : ι → ℝ) (f : κ → ℝ) {C₁ M : ℝ} (hV : ∀ b ∈ I, 0 ≤ V b)
     (hf : ∀ b ∈ I, ∀ j ∈ circ b, f j ≤ M) (hcard : ∀ b, ((circ b).card : ℝ) ≤ C₁)
     (hM : 0 ≤ M) :
@@ -43,9 +43,9 @@ theorem laneB3_double_sum_le {ι κ : Type*} (I : Finset ι) (circ : ι → Fins
  
 
 
-theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)
-    (hunit : LaneA2HasUnitTails.{u} (ξ : ℝ) p)
+    (hunit : PartA2HasUnitTails.{u} (ξ : ℝ) p)
     (ζ : ℝ) (hζ : 0 < ζ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ A a T₀ : ℝ, ∃ K₀ : ℕ, 0 < A ∧ 0 < a ∧ Real.exp 9 ≤ T₀ ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -61,11 +61,11 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
   classical
   obtain ⟨Cneg, cNeg, Cpos, cPos, hCn, hcn, hCp, hcp, hU⟩ := hunit
   obtain ⟨pa, ca, Ca, Cna, cna, Cpa, cpa, hpa, hpaH, hca, hCa, hCna, hcna, hCpa, hcpa,
-    hapr⟩ := laneB_apriori_unit_square_power_tails ξ Q hQ (ζ / 2) (by linarith)
-  obtain ⟨CO, σ2, hCO, hσ2, hObig⟩ := laneB_Obig_gaussian_tail
-  obtain ⟨K₁, hK₁⟩ := laneB3_sqrt_absorb C ζ hC hζ
+    hapr⟩ := partB_apriori_unit_square_power_tails ξ Q hQ (ζ / 2) (by linarith)
+  obtain ⟨CO, σ2, hCO, hσ2, hObig⟩ := partB_Obig_gaussian_tail
+  obtain ⟨K₁, hK₁⟩ := partB3_sqrt_absorb C ζ hC hζ
   have hξ : (0 : ℝ) < ξ := ξ.2
-  obtain ⟨C₁, hC₁, hup⟩ := laneB3_upper_pathwise hξ
+  obtain ⟨C₁, hC₁, hup⟩ := partB3_upper_pathwise hξ
   set y₀ : ℝ := 4 * (Real.log 3 + |Real.log ca| + |Real.log Ca| + |Real.log (C₁ ^ 2)|) +
     8 * |Real.log Ca| + 9 with hy₀
   set a : ℝ := min (1 / (32 * C₁ ^ 2 * σ2)) (min (cPos / 16) (cpa / 64)) with hadef
@@ -172,7 +172,7 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
     have hΛ0 : 0 ≤ LambdaN (ξ : ℝ) W P m' (ENNReal.ofReal p) :=
       le_trans (div_nonneg (hlam0.trans_le hbar).le hell.le) hrat
     exact mul_nonneg (mul_nonneg (mul_nonneg hs0.le hΛ0) hell.le) (by positivity)
-  have hmain := laneB_measure_le_of_ae_good_imp P
+  have hmain := partB_measure_le_of_ae_good_imp P
     {ω | T * g * lambdaN (ξ : ℝ) W P m' <
       lenObs (ξ : ℝ) (phiMN W P 0 (m' + K)) (rectAB 1 1) ω} ∅ (E1 ∪ E2 ∪ E3) (by
     filter_upwards [hpath] with ω hω hA hbad
@@ -189,14 +189,14 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
       refine ⟨j, by rw [hJJ]; exact Finset.mem_biUnion.2 ⟨b, hb, hj⟩, ?_⟩
       simp only [Nat.add_sub_cancel]
       exact hlt
-    have hds := laneB3_double_sum_le (T20.blkIdx K) circ (fun b => V b ω)
+    have hds := partB3_double_sum_le (T20.blkIdx K) circ (fun b => V b ω)
       (fun j : Circle × ℂ =>
         T20B.mrectLen (ξ : ℝ) (fun x => phiMN W P K (m' + K) x ω) K j.1 j.2 3 1)
       (fun b hb => hV0 b hb ω) hfj hcard hM0
     have hSV0 : 0 ≤ ∑ b ∈ T20.blkIdx K, V b ω :=
       Finset.sum_nonneg fun b hb => hV0 b hb ω
     have hLk0 : 0 ≤ lenN (ξ : ℝ) W P 1 1 K ω := ENNReal.toReal_nonneg
-    have hfin := laneB3_upper_arith (C₁ := C₁) (O := Obig K Y ω) (y := y)
+    have hfin := partB3_upper_arith (C₁ := C₁) (O := Obig K Y ω) (y := y)
       (SV := ∑ b ∈ T20.blkIdx K, V b ω) (Lk := lenN (ξ : ℝ) W P 1 1 K ω)
       (Ln := lenN (ξ : ℝ) W P 1 1 (m' + K) ω) (M := M)
       (LamEll := LambdaN (ξ : ℝ) W P m' (ENNReal.ofReal p) *
@@ -231,7 +231,7 @@ theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExp
     linarith
   have hP2 : P E2 ≤ ENNReal.ofReal (9 * C₁ * Cpos * 4 ^ K *
       Real.exp (-a * y ^ 2 / Real.log y)) := by
-    have h := laneB_fine_long_finite_tail P hW hU K (m' + K) (by omega) JJ
+    have h := partB_fine_long_finite_tail P hW hU K (m' + K) (by omega) JJ
       (fun j : Circle × ℂ => j.1) (fun j : Circle × ℂ => j.2) s hs3
     refine h.trans ?_
     have hlogs : Real.log s = y / 4 := by rw [hsdef, Real.log_exp]

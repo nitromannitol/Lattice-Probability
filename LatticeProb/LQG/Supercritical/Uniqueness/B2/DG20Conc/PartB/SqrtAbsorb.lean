@@ -12,7 +12,7 @@ noncomputable section
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneB_exp_sqrt_le_dyadic_power (K δ : ℝ) (hδ : 0 < δ) :
+theorem partB_exp_sqrt_le_dyadic_power (K δ : ℝ) (hδ : 0 < δ) :
     ∃ A : ℝ, 0 < A ∧ ∀ m : ℕ,
       Real.exp (K * Real.sqrt (m : ℝ)) ≤
         A * (2 : ℝ) ^ (δ * (m : ℝ)) := by

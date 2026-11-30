@@ -26,7 +26,7 @@ theorem j1_source_fine_four_tails_of_same_p
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (hCNs : 0 < CNs) (hcNs : 0 < cNs)
     (hCPs : 0 < CPs) (hcPs : 0 < cPs)
-    (hunit : LaneA2HasUnitTails.{u} ξ p)
+    (hunit : PartA2HasUnitTails.{u} ξ p)
     (hsmall : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
         (K n : ℕ) (_hK : 64 ≤ K) (hKn : K ≤ n)
@@ -35,7 +35,7 @@ theorem j1_source_fine_four_tails_of_same_p
         (i : Bool) (T : ℝ) (_hT : 3 < T),
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
-            (laneBBlockAnnulus i (T20.dyCenter K b) K)
+            (partBBlockAnnulus i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
@@ -47,7 +47,7 @@ theorem j1_source_fine_four_tails_of_same_p
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
             (lfppContMetric ξ (fun z => phiMN W P K n z ω)
               ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-              (laneBBlockAround i (T20.dyCenter K b) K)
+              (partBBlockAround i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -61,7 +61,7 @@ theorem j1_source_fine_four_tails_of_same_p
         (_hH : LambdaN ξ W P (n - K) (ENNReal.ofReal p) ≤
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ) (_hT : (2 : ℝ)^(Real.sqrt K) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         (∀ i : Bool,
@@ -98,9 +98,9 @@ theorem j1_source_fine_four_tails_of_same_p
   have hT3 : 3 < T := j1_fine_start_gt_three hK64 hT
   have hll : 0 < Real.log (Real.log T) := j1_fine_loglog_pos hT3
   obtain ⟨hmK, hR, hRK⟩ := hrange K hKr hK64
-  have hR' : R₀ ≤ (2 : ℝ)^(laneBCoarseIndex Q K) := hR
+  have hR' : R₀ ≤ (2 : ℝ)^(partBCoarseIndex Q K) := hR
   have hsmall' i := hsmall P W hW K n hK64 hKn hH i T hT3
-  obtain ⟨hrl, hru⟩ := hround P W hW K n (laneBCoarseIndex Q K)
+  obtain ⟨hrl, hru⟩ := hround P W hW K n (partBCoarseIndex Q K)
     hK64 hKn (by omega) hR' hRK hH T hT3
   have hCNsC : CNs ≤ C₀ := by dsimp [C₀]; linarith
   have hCPsC : CPs ≤ C₀ := by dsimp [C₀]; linarith
@@ -135,7 +135,7 @@ theorem j1_source_fine_four_tails_of_same_p
           CPs cPs C₀ c₀ hll hCPs.le hCPsC hcPsC)⟩
   · have hr := (j1_source_union_le_near_union P K
       (j1SourceRadius Q K)
-      (j1RoundFineLowerEvent ξ W P K n (laneBCoarseIndex Q K) T
+      (j1RoundFineLowerEvent ξ W P K n (partBCoarseIndex Q K) T
         (lambdaN ξ W P (n - K)))).trans
       (by simpa only [j1RoundFineLowerEvent, Set.mem_ofPred_eq]
         using hrl)
@@ -146,7 +146,7 @@ theorem j1_source_fine_four_tails_of_same_p
             (by norm_num) hCNr.le hCNrC hcNrC))
   · have hr := (j1_source_union_le_near_union P K
       (j1SourceRadius Q K)
-      (j1RoundFineUpperEvent ξ W P hW K n (laneBCoarseIndex Q K)
+      (j1RoundFineUpperEvent ξ W P hW K n (partBCoarseIndex Q K)
         hKn T (lambdaN ξ W P (n - K)))).trans
       (by simpa only [j1RoundFineUpperEvent, Set.mem_ofPred_eq]
         using hru)

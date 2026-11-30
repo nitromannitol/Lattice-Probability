@@ -29,7 +29,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 universe u
 
  
-theorem laneC1R_le_of_frequently {X Y Z : ℝ} (_hY : 0 ≤ Y)
+theorem partC1R_le_of_frequently {X Y Z : ℝ} (_hY : 0 ≤ Y)
     (h : ∀ N : ℕ, ∃ j ≥ N, X ≤ (1 + ((j : ℝ) + 1)⁻¹) * Y + Z) : X ≤ Y + Z := by
   apply le_of_forall_pos_lt_add
   intro ε hε
@@ -45,25 +45,25 @@ theorem laneC1R_le_of_frequently {X Y Z : ℝ} (_hY : 0 ≤ Y)
   nlinarith
 
  
-theorem laneC_eventual_hit_resampling.{v} :
+theorem partC_eventual_hit_resampling.{v} :
     ∀ (Q : PsiParams), Q.r₀ ≤ 1 / 100 → Q.ε₀ ≤ 1 / 100 →
       C1EventualHitResampling.{v} Q := by
   intro Q hR hε ξ
-  obtain ⟨K₁, hK₁8, hK₁⟩ := laneC1R_largeK_resampling_le_source_around.{v} Q hR hε ξ
-  obtain ⟨Kσ, hKσ⟩ := laneC_eventual_physical_scale_witness Q hR hε
+  obtain ⟨K₁, hK₁8, hK₁⟩ := partC1R_largeK_resampling_le_source_around.{v} Q hR hε ξ
+  obtain ⟨Kσ, hKσ⟩ := partC_eventual_physical_scale_witness Q hR hε
   refine ⟨max K₁ Kσ, ?_⟩
   intro Ω _ P W hW n K hK hKn γ hγ
   have hK1 : K₁ ≤ K := (le_max_left _ _).trans hK
   have hK2 : 2 ≤ K := by omega
-  set m := laneBCoarseIndex Q K with hmdef
-  obtain ⟨hmLo, hmHi'⟩ := laneB_coarseIndex_radius Q K hK2
+  set m := partBCoarseIndex Q K with hmdef
+  obtain ⟨hmLo, hmHi'⟩ := partB_coarseIndex_radius Q K hK2
   have hmHi : (K : ℝ) ^ Q.ε₀ ≤ (2 : ℝ) ^ m := by
     simpa only [Real.rpow_natCast] using hmHi'
-  have hmK : m + 1 ≤ K := laneB_coarseIndex_add_one_le Q K (hε.trans (by norm_num)) hK2
+  have hmK : m + 1 ≤ K := partB_coarseIndex_add_one_le Q K (hε.trans (by norm_num)) hK2
   obtain ⟨s, hσ, hr⟩ := hKσ K m n ((le_max_right _ _).trans hK) hKn hmK hmHi
-  have hfield := laneC_resampled_field_eq_on_outer_region hW Q hKn hσ
-    (fun b => T20.dyCenter K b) ((2 : ℝ)⁻¹ ^ K) (LaneCInputs.sourceRadius K m)
-    (fun b _ => laneC_hoBlock_subset_center_ball K b) hr
+  have hfield := partC_resampled_field_eq_on_outer_region hW Q hKn hσ
+    (fun b => T20.dyCenter K b) ((2 : ℝ)⁻¹ ^ K) (PartCInputs.sourceRadius K m)
+    (fun b _ => partC_hoBlock_subset_center_ball K b) hr
   filter_upwards [hK₁ P W hW n K m hK1 hKn hmK hmLo hmHi, hfield] with z hdet hfz
   intro b hb
   have hψ := isPsiVersion_psiMN (Q := Q) hW (Nat.zero_le n)
@@ -86,12 +86,12 @@ theorem laneC_eventual_hit_resampling.{v} :
       ((hγ j).near n z.1)
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at h
   
-  have hnohit : ∀ j : ℕ, z.1 ∉ laneCHits γ j n K m b →
+  have hnohit : ∀ j : ℕ, z.1 ∉ partCHits γ j n K m b →
       (rectLen ξ g (rectAB 1 1)).toReal ≤
         (1 + ((j : ℝ) + 1)⁻¹) * (rectLen ξ f (rectAB 1 1)).toReal + 0 := by
     intro j hj
     have hfar : ∀ t ∈ Icc (0 : ℝ) 1,
-        LaneCInputs.sourceRadius K m ≤ dist (γ j n z.1 t) (T20.dyCenter K b) := by
+        PartCInputs.sourceRadius K m ≤ dist (γ j n z.1 t) (T20.dyCenter K b) := by
       intro t ht
       by_contra hlt
       push Not at hlt
@@ -103,20 +103,20 @@ theorem laneC_eventual_hit_resampling.{v} :
             T20B.lfppLen_congr_path fun t ht => hfz b hb _ (hfar t ht)
     rw [add_zero]
     exact (ENNReal.toReal_mono (hlfin j) hle).trans (hnear j)
-  by_cases hF : z.1 ∈ laneCEventualHit γ n K m b
+  by_cases hF : z.1 ∈ partCEventualHit γ n K m b
   · rw [indicator_of_mem hF]
-    by_cases hA : laneA3Around P W hW Q ξ n K b z.1 = ⊤
+    by_cases hA : partA3Around P W hW Q ξ n K b z.1 = ⊤
     · rw [hA, add_top]
       exact le_top
     obtain ⟨N₀, hN₀⟩ := hF
     have hhit : ∀ j : ℕ, N₀ ≤ j → (rectLen ξ g (rectAB 1 1)).toReal ≤
         (1 + ((j : ℝ) + 1)⁻¹) * (rectLen ξ f (rectAB 1 1)).toReal +
-          (laneA3Around P W hW Q ξ n K b z.1).toReal := by
+          (partA3Around P W hW Q ξ n K b z.1).toReal := by
       intro j hj
       obtain ⟨t, ht, htball⟩ := hN₀ j hj
       have h := hdet b hb (γ j n z.1) ((hγ j).adm n z.1) (hlfin j) t ht (mem_ball.mp htball) hA
       exact h.trans (add_le_add (hnear j) le_rfl)
-    have hreal := laneC1R_le_of_frequently ENNReal.toReal_nonneg
+    have hreal := partC1R_le_of_frequently ENNReal.toReal_nonneg
       (fun N => ⟨max N N₀, le_max_left _ _, hhit _ (le_max_right _ _)⟩)
     rw [← ENNReal.toReal_add hffin hA] at hreal
     exact (ENNReal.toReal_le_toReal hgfin (ENNReal.add_ne_top.mpr ⟨hffin, hA⟩)).mp hreal
@@ -130,7 +130,7 @@ theorem laneC_eventual_hit_resampling.{v} :
       refine ⟨N, fun j hj => ?_⟩
       by_contra hj'
       exact (hcon j hj).not_ge (hnohit j hj')
-    have hreal := laneC1R_le_of_frequently ENNReal.toReal_nonneg hfreq
+    have hreal := partC1R_le_of_frequently ENNReal.toReal_nonneg hfreq
     rw [add_zero] at hreal
     exact (ENNReal.toReal_le_toReal hgfin hffin).mp hreal
 

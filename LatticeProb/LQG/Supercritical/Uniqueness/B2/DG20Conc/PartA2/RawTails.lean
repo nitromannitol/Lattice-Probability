@@ -22,12 +22,12 @@ universe u
  
 
 
-theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos Drev Dfor CL AL CU AU : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧
       0 < Cpos ∧ 0 < cPos ∧ 1 ≤ Drev ∧ 1 ≤ Dfor ∧
       0 < CL ∧ 0 < AL ∧ 0 < CU ∧ 0 < AU ∧
-      LaneA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos ∧
+      PartA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ) (_hm : 3 ≤ m) (B : ℝ) (_hB : 1 ≤ B)
@@ -51,7 +51,7 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
                 Real.log (Real.log (S / 2)))) := by
   obtain ⟨p, Cneg, cNeg, Cpos, cPos, Drev, Dfor,
     hp, hpHalf, hCneg, hcNeg, hCpos, hcPos, hDrev, hDfor, hcommon⟩ :=
-      laneA2_common_p_unit_tails_and_bridges hξ
+      partA2_common_p_unit_tails_and_bridges hξ
   have htailNeg : ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
       (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
       (m : ℕ) (T : ℝ), 3 < T →
@@ -71,11 +71,11 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     intro Ω _ P W hW m T hT
     exact (hcommon P W hW).2.1 m T hT
   obtain ⟨CL, AL, hCL, hAL, hlow⟩ :=
-    laneA2_canonical_lower_of_unit_tail (ξ := ξ) (p := p) htailNeg
+    partA2_canonical_lower_of_unit_tail (ξ := ξ) (p := p) htailNeg
   obtain ⟨CU, AU, hCU, hAU, hup⟩ :=
-    laneA2_canonical_upper_of_unit_tail (ξ := ξ) (p := p)
+    partA2_canonical_upper_of_unit_tail (ξ := ξ) (p := p)
       hp (by norm_num at hpHalf ⊢; exact hpHalf.le) htailPos
-  have hunit : LaneA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos := by
+  have hunit : PartA2UnitTails.{u} ξ p Cneg cNeg Cpos cPos := by
     intro Ω _ P W hW m T hT
     exact ⟨htailNeg P W hW m T hT, htailPos P W hW m T hT⟩
   refine ⟨p, Cneg, cNeg, Cpos, cPos, Drev, Dfor, CL, AL, CU, AU,
@@ -83,7 +83,7 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     hCL, hAL, hCU, hAU, hunit, ?_⟩
   intro Ω _ P W hW m hm B hB hΛ T hT v c
   obtain ⟨S, M, hS, hM, hSsq, hlogS, heUp, heLow⟩ :=
-    laneA2_split_parameter hξ hT
+    partA2_split_parameter hξ hT
   refine ⟨S, M, hS, hM, hSsq, hlogS, heUp, heLow, ?_, ?_⟩
   · have hfor := (hcommon P W hW).2.2.2 m hm B hB hΛ
     have hth : (8 * Dfor ^ 3 * B ^ 4 * T)⁻¹ *
@@ -91,9 +91,9 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
         Real.exp (-(|ξ| * M)) *
           ((1 / 8) * S⁻¹ * ellN ξ W P (m - 3) (ENNReal.ofReal p)) := by
       rw [heLow]
-      exact laneA2_lower_bridge_threshold (by linarith : 0 < Dfor)
+      exact partA2_lower_bridge_threshold (by linarith : 0 < Dfor)
         (by linarith : 0 < B) (by linarith : 0 < S) hSsq hfor
-    have hlaw := laneA2_mrectLen_law_three (ξ := ξ) hW m v c 1 3
+    have hlaw := partA2_mrectLen_law_three (ξ := ξ) hW m v c 1 3
       (S := Set.Iio ((8 * Dfor ^ 3 * B ^ 4 * T)⁻¹ *
         ellN ξ W P m (ENNReal.ofReal p))) measurableSet_Iio
     simp only [mul_one] at hlaw
@@ -109,7 +109,7 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     have hrev := (hcommon P W hW).2.2.1 m hm
     have hΛmono : LambdaN ξ W P (m - 3) (ENNReal.ofReal p) ≤
         LambdaN ξ W P m (ENNReal.ofReal p) :=
-      laneA2_LambdaN_mono P W ξ (ENNReal.ofReal p) (Nat.sub_le m 3)
+      partA2_LambdaN_mono P W ξ (ENNReal.ofReal p) (Nat.sub_le m 3)
     have hpq0 : 0 < ENNReal.ofReal p := ENNReal.ofReal_pos.mpr hp
     have hpq : ENNReal.ofReal p ≤ (2⁻¹ : ℝ≥0∞) := by
       have e : ENNReal.ofReal (1 / 2 : ℝ) = (2⁻¹ : ℝ≥0∞) := by
@@ -132,10 +132,10 @@ theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
         Drev * T * LambdaN ξ W P m (ENNReal.ofReal p) *
           ellN ξ W P m (ENNReal.ofReal p) := by
       rw [heUp]
-      exact laneA2_upper_bridge_threshold (by linarith : 0 ≤ Drev)
+      exact partA2_upper_bridge_threshold (by linarith : 0 ≤ Drev)
         (by linarith : 0 < S)
         hSsq hΛmono hΛnow hℓprev hℓnow hrev
-    have hlaw := laneA2_mrectLen_law_three (ξ := ξ) hW m v c 3 1
+    have hlaw := partA2_mrectLen_law_three (ξ := ξ) hW m v c 3 1
       (S := Set.Ioi (Drev * T * LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p))) measurableSet_Ioi
     simp only [mul_one] at hlaw

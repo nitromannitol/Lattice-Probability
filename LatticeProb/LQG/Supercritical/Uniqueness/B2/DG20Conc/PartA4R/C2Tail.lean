@@ -25,7 +25,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneA4R_rate_pow {C₀ c₀ ε τ : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c₀) (hε0 : 0 < ε)
+theorem partA4R_rate_pow {C₀ c₀ ε τ : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 < c₀) (hε0 : 0 < ε)
     (hε : ε < 1 / 100) (hτ : 0 < τ) :
     ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K → ∀ v : ℝ, (K : ℝ) ^ (2 / 3 : ℝ) < v →
       (2 : ℝ) ^ ((K : ℝ) ^ ((1 / 2 : ℝ) + 3 * ε)) < Real.exp v ∧
@@ -39,7 +39,7 @@ theorem laneA4R_rate_pow {C₀ c₀ ε τ : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 <
   set C₁ : ℝ := 2 * Real.exp (3 * τ / 2) * max C₀ 1 with hC₁def
   have hm1 : 1 ≤ max C₀ 1 := le_max_right _ _
   have hC₁ : 0 < C₁ := by positivity
-  obtain ⟨K₀, hK₀1, hK₀⟩ := laneA3R_tail_rate hC₁ (div_pos hc₀ hρ0) hε0 hε
+  obtain ⟨K₀, hK₀1, hK₀⟩ := partA3R_tail_rate hC₁ (div_pos hc₀ hρ0) hε0 hε
   refine ⟨K₀, hK₀1, fun K hK v hv => ?_⟩
   have hK1 : (1 : ℝ) ≤ K := by exact_mod_cast le_trans hK₀1 hK
   have hx1 : 1 ≤ (K : ℝ) ^ (2 / 3 : ℝ) := Real.one_le_rpow hK1 (by norm_num)
@@ -118,7 +118,7 @@ theorem laneA4R_rate_pow {C₀ c₀ ε τ : ℝ} (hC₀ : 0 < C₀) (hc₀ : 0 <
   linarith [hρmul, hexp, i1, i2, i3, hlogC₁, hlogC₀]
 
  
-theorem laneA4R_rpow_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_rpow_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {Z : Ω → ℝ≥0∞} (hZ : AEMeasurable Z P) {τ A x₀ : ℝ}
     (hτ : 0 < τ) (hA : 0 < A) (hx₀ : 0 ≤ x₀)
     (htail : ∀ u, x₀ < u →
@@ -132,7 +132,7 @@ theorem laneA4R_rpow_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P :
   set Y : Ω → ℝ≥0∞ := fun ω => Z' ω ^ (τ / 2) with hY
   have hYm : Measurable Y := hZ'm.pow_const _
   have hA' : 0 < A ^ (τ / 2) := Real.rpow_pos_of_pos hA _
-  have hsq := laneA3R_sq_lintegral_le_of_tail (P := P) hYm hA' (by positivity : 0 ≤ τ * x₀ / 2)
+  have hsq := partA3R_sq_lintegral_le_of_tail (P := P) hYm hA' (by positivity : 0 ≤ τ * x₀ / 2)
     (fun t ht => by
       set u := 2 * t / τ with hu
       have hut : τ * u = 2 * t := by rw [hu]; field_simp
@@ -172,14 +172,14 @@ theorem laneA4R_rpow_lintegral_le_of_tail {Ω : Type*} [MeasurableSpace Ω] {P :
         · ring
 
  
-theorem laneA4R_rpow_lintegral_le_of_lt_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA4R_rpow_lintegral_le_of_lt_tail {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {Z : Ω → ℝ≥0∞} (hZ : AEMeasurable Z P) {τ A x₀ : ℝ}
     (hτ : 0 < τ) (hA : 0 < A) (hx₀ : 0 ≤ x₀)
     (htail : ∀ v, x₀ < v →
       2 * Real.exp (τ * (v + 1)) * (P {ω | ENNReal.ofReal (A * Real.exp v) < Z ω}).toReal ≤
         Real.exp (-(τ * (v + 1)) / 2)) :
     ∫⁻ ω, Z ω ^ τ ∂P ≤ ENNReal.ofReal (A ^ τ * (Real.exp (τ * (x₀ + 1)) + 1)) := by
-  refine laneA4R_rpow_lintegral_le_of_tail hZ hτ hA (by linarith) fun u hu => ?_
+  refine partA4R_rpow_lintegral_le_of_tail hZ hτ hA (by linarith) fun u hu => ?_
   have hv : x₀ < u - 1 := by linarith
   have hsub : {ω | ENNReal.ofReal (A * Real.exp u) ≤ Z ω} ⊆
       {ω | ENNReal.ofReal (A * Real.exp (u - 1)) < Z ω} := by

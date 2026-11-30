@@ -24,7 +24,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -40,7 +40,7 @@ theorem laneB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
             ENNReal.ofReal (Cpos * Real.exp
               (-cPos * (Real.log T)^2 / Real.log (Real.log T)))) := by
   obtain ⟨p, Cneg, cNeg, Cpos, cPos, hp, hpHalf, hCn, hcn, hCp, hcp,
-    htails⟩ := laneA_unit_rectangle_tails hξ
+    htails⟩ := partA_unit_rectangle_tails hξ
   refine ⟨p, Cneg, cNeg, Cpos, cPos, hp, hpHalf, hCn, hcn, hCp, hcp, ?_⟩
   intro Ω _ P W hW
   obtain ⟨hneg, hpos⟩ := htails P W hW
@@ -74,7 +74,7 @@ theorem laneB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
 
 
 
-theorem laneB_apriori_unit_square_power_tails
+theorem partB_apriori_unit_square_power_tails
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (ζ : ℝ) (hζ : 0 < ζ) :
     ∃ p c C Cneg cNeg Cpos cPos : ℝ,
@@ -91,9 +91,9 @@ theorem laneB_apriori_unit_square_power_tails
             ENNReal.ofReal (Cpos * Real.exp
               (-cPos * (Real.log (T / C))^2 / Real.log (Real.log (T / C)))) := by
   obtain ⟨p, Cneg, cNeg, Cpos, cPos, hp, hpHalf, hCn, hcn, hCp, hcp,
-    htails⟩ := laneB_unit_square_tails ξ.property
+    htails⟩ := partB_unit_square_tails ξ.property
   obtain ⟨c, C, hc, hC, hwindow⟩ :=
-    laneB_apriori_unit_quantile_window ξ Q hQ p ζ hp hpHalf hζ
+    partB_apriori_unit_quantile_window ξ Q hQ p ζ hp hpHalf hζ
   refine ⟨p, c, C, Cneg, cNeg, Cpos, cPos, hp, hpHalf, hc, hC,
     hCn, hcn, hCp, hcp, ?_⟩
   intro Ω _ P W hW m T hTlo hThi

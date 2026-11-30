@@ -22,19 +22,19 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-theorem laneA4_efronFactors_proved :
+theorem partA4_efronFactors_proved :
     ∀ ξ : Ioi (0 : ℝ), ∃ Qψ : PsiParams, PsiSmall Qψ ∧ ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧
       J2Inputs.EfronFactors ξ Qψ p :=
-  laneA4_efronFactors_of_laneC laneC2StarAt_proved.{0} laneFineStar_indep_coarse_proved.{0}
+  partA4_efronFactors_of_partC partC2StarAt_proved.{0} partFineStar_indep_coarse_proved.{0}
 
-theorem laneA4_dg20QuantileRatio_proved : Iface.DG20QuantileRatio :=
-  laneA4_dg20QuantileRatio_of_laneC laneC2StarAt_proved.{0} laneFineStar_indep_coarse_proved.{0}
+theorem partA4_dg20QuantileRatio_proved : Iface.DG20QuantileRatio :=
+  partA4_dg20QuantileRatio_of_partC partC2StarAt_proved.{0} partFineStar_indep_coarse_proved.{0}
 
-theorem laneA4_dg20ExponentRelation_proved : Iface.DG20ExponentRelation :=
-  laneA4_dg20ExponentRelation_of_laneC laneC2StarAt_proved.{0}
-    laneFineStar_indep_coarse_proved.{0}
+theorem partA4_dg20ExponentRelation_proved : Iface.DG20ExponentRelation :=
+  partA4_dg20ExponentRelation_of_partC partC2StarAt_proved.{0}
+    partFineStar_indep_coarse_proved.{0}
 
-theorem laneA4_dg20PercEstimate_proved : Iface.DG20PercEstimate' :=
-  laneA4_dg20PercEstimate_of_laneC laneC2StarAt_proved.{0} laneFineStar_indep_coarse_proved.{0}
+theorem partA4_dg20PercEstimate_proved : Iface.DG20PercEstimate' :=
+  partA4_dg20PercEstimate_of_partC partC2StarAt_proved.{0} partFineStar_indep_coarse_proved.{0}
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

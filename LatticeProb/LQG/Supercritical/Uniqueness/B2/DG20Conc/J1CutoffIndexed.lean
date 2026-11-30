@@ -73,11 +73,11 @@ theorem j1_cutoff_indexed_transfer
         (Real.exp (|ξ| * T20C.Xbig Q W P ω)) ≤ e := by
       calc
         _ ≤ ENNReal.ofReal (Real.exp (|ξ| * (δ * Real.log T))) :=
-          laneB_cutoff_factor_le P W Q ξ (δ * Real.log T) ω hgood
-        _ = e := laneB_cutoff_factor_log_eq ξ δ T (by linarith)
-    have hcross := (laneB_crossLen_compare_cutoff P W Q ξ ω n
+          partB_cutoff_factor_le P W Q ξ (δ * Real.log T) ω hgood
+        _ = e := partB_cutoff_factor_log_eq ξ δ T (by linarith)
+    have hcross := (partB_crossLen_compare_cutoff P W Q ξ ω n
       (Ucross i) (E i) (F i) (hUcross i hi) hf).1
-    have haround := (laneB_aroundDist_compare_cutoff P W Q ξ ω n
+    have haround := (partB_aroundDist_compare_cutoff P W Q ξ ω n
       (Uaround i) (E i) (F i) (hUaround i hi)
       ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)
       ((isPsiVersion_psiMN hW (Nat.zero_le n)).cont ω) hf).2

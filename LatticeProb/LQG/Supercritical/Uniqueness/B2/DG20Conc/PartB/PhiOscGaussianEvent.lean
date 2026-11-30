@@ -24,7 +24,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
  
 
 
-theorem laneB_phiMN_coarse_oscillation_gaussian_bad_event :
+theorem partB_phiMN_coarse_oscillation_gaussian_bad_event :
     ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
       {W : WNSpace → Ω → ℝ}, IsWhiteNoise P W →
@@ -36,7 +36,7 @@ theorem laneB_phiMN_coarse_oscillation_gaussian_bad_event :
       P.real {ω | ∃ i, ∃ z ∈ A i,
         B * x < |phiMN W P 0 K z ω - phiMN W P 0 K (v i) ω|} ≤
         C * 4 ^ K * Real.exp (-x ^ 2 / (2 * σ2)) := by
-  obtain ⟨C, σ2, hC, hσ2, htail⟩ := laneB_coarse_oscillation_gaussian_bad_event
+  obtain ⟨C, σ2, hC, hσ2, htail⟩ := partB_coarse_oscillation_gaussian_bad_event
   refine ⟨C, σ2, hC, hσ2, ?_⟩
   intro Ω _ P W hW K ι A v B x hB hx hA hv hrad
   have : IsProbabilityMeasure P := hW.isProbabilityMeasure

@@ -30,7 +30,7 @@ universe u
 
  
 
-theorem laneB3_rectLen_toReal_le_exp {ξ M : ℝ} {f g : ℂ → ℝ} (hg : Continuous g)
+theorem partB3_rectLen_toReal_le_exp {ξ M : ℝ} {f g : ℂ → ℝ} (hg : Continuous g)
     (h : ∀ x ∈ (rectAB 1 1).toSet, |f x - g x| ≤ M) :
     (rectLen ξ f (rectAB 1 1)).toReal ≤
       Real.exp (|ξ| * M) * (rectLen ξ g (rectAB 1 1)).toReal := by
@@ -46,7 +46,7 @@ theorem laneB3_rectLen_toReal_le_exp {ξ M : ℝ} {f g : ℂ → ℝ} (hg : Cont
 
  
 
-theorem laneB3_ae_lenObs_compare {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partB3_ae_lenObs_compare {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (Qψ : PsiParams) (ξ : ℝ) :
     ∀ᵐ ω ∂P, ∀ n : ℕ,
       lenObs ξ (psiMN Qψ W P 0 n) (rectAB 1 1) ω ≤
@@ -58,17 +58,17 @@ theorem laneB3_ae_lenObs_compare {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
   have hψ := isPsiVersion_psiMN (Q := Qψ) hW (Nat.zero_le n)
   have hab : ∀ x ∈ (rectAB 1 1).toSet,
       |phiMN W P 0 n x ω - psiMN Qψ W P 0 n x ω| ≤ T20C.Xbig Qψ W P ω := fun x hx =>
-    T20D.abs_sub_le_Xbig Qψ hfin n (laneB_unit_square_subset_bigBox hx)
+    T20D.abs_sub_le_Xbig Qψ hfin n (partB_unit_square_subset_bigBox hx)
   refine ⟨?_, ?_⟩
-  · exact laneB3_rectLen_toReal_le_exp (hφ.cont ω) fun x hx => by
+  · exact partB3_rectLen_toReal_le_exp (hφ.cont ω) fun x hx => by
       rw [abs_sub_comm]; exact hab x hx
-  · exact laneB3_rectLen_toReal_le_exp (hψ.cont ω) hab
+  · exact partB3_rectLen_toReal_le_exp (hψ.cont ω) hab
 
  
 
-theorem laneB3_phi_tails_ge (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
+theorem partB3_phi_tails_ge (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)
-    (hunit : LaneA2HasUnitTails.{u} (ξ : ℝ) p)
+    (hunit : PartA2HasUnitTails.{u} (ξ : ℝ) p)
     (ζ : ℝ) (hζ : 0 < ζ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ A a T₀ : ℝ, ∃ K₀ : ℕ, 0 < A ∧ 0 < a ∧ Real.exp 9 ≤ T₀ ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) (W : WNSpace → Ω → ℝ),
@@ -86,11 +86,11 @@ theorem laneB3_phi_tails_ge (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExpon
           ENNReal.ofReal (A * 4 ^ K *
             Real.exp (-a * (Real.log T) ^ 2 / Real.log (Real.log T))) := by
   obtain ⟨A1, a1, T1, K1, hA1, ha1, hT1, hlow⟩ :=
-    laneB3_phi_lower_tail ξ Q hQ hp hpHalf hunit ζ hζ C hC
+    partB3_phi_lower_tail ξ Q hQ hp hpHalf hunit ζ hζ C hC
   obtain ⟨A2, a2, T2, K2, hA2, ha2, hT2, hup⟩ :=
-    laneB3_phi_upper_tail ξ Q hQ hp hpHalf hunit ζ hζ C hC
-  obtain ⟨A3, a3, T3, hA3, ha3, hT3, hlow0⟩ := laneB3_phi_lower_tail_base ξ Q hQ ζ hζ
-  obtain ⟨A4, a4, T4, hA4, ha4, hT4, hup0⟩ := laneB3_phi_upper_tail_base ξ Q hQ ζ hζ
+    partB3_phi_upper_tail ξ Q hQ hp hpHalf hunit ζ hζ C hC
+  obtain ⟨A3, a3, T3, hA3, ha3, hT3, hlow0⟩ := partB3_phi_lower_tail_base ξ Q hQ ζ hζ
+  obtain ⟨A4, a4, T4, hA4, ha4, hT4, hup0⟩ := partB3_phi_upper_tail_base ξ Q hQ ζ hζ
   refine ⟨A1 + A2 + A3 + A4, min (min a1 a2) (min a3 a4), max (max T1 T2) (max T3 T4),
     max K1 K2, by positivity, by positivity,
     hT2.trans ((le_max_right _ _).trans (le_max_left _ _)), ?_⟩

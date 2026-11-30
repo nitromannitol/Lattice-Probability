@@ -26,7 +26,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
-theorem laneA3R_logLen_add_sub_le {ξ : ℝ} {f s : ℂ → ℝ} (hf : Continuous f)
+theorem partA3R_logLen_add_sub_le {ξ : ℝ} {f s : ℂ → ℝ} (hf : Continuous f)
     (hs : Continuous s) {M : ℝ} (hM : ∀ x ∈ (rectAB 1 1).toSet, |s x| ≤ M) :
     |L23.logLen ξ (fun x => f x + s x) - L23.logLen ξ f| ≤ |ξ| * M := by
   have hfs : Continuous fun x => f x + s x := hf.add hs
@@ -55,7 +55,7 @@ theorem laneA3R_logLen_add_sub_le {ξ : ℝ} {f s : ℂ → ℝ} (hf : Continuou
   rw [abs_le]
   constructor <;> linarith
 
-theorem laneA3R_integrable_logLen_add {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+theorem partA3R_integrable_logLen_add {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ) (K : ℕ)
     {s : ℂ → ℝ} (hs : Continuous s) :
     Integrable (fun ω' => L23.logLen ξ (fun x => psiMN Q W P 0 K x ω' + s x)) P := by
@@ -74,7 +74,7 @@ theorem laneA3R_integrable_logLen_add {Ω : Type*} [MeasurableSpace Ω] {P : Mea
       (fun x => (hψ.meas x).add_const _)
   refine Integrable.mono' (hint0.norm.add (integrable_const (|ξ| * M)))
     hmeas.aestronglyMeasurable (Eventually.of_forall fun ω' => ?_)
-  have h := laneA3R_logLen_add_sub_le (ξ := ξ) (hψ.cont ω') hs hM'
+  have h := partA3R_logLen_add_sub_le (ξ := ξ) (hψ.cont ω') hs hM'
   have e : L24.logLenPsi ξ Q W P K ω' = L23.logLen ξ (fun x => psiMN Q W P 0 K x ω') := rfl
   rw [Real.norm_eq_abs]
   simp only [Pi.add_apply, Real.norm_eq_abs, e]
@@ -83,7 +83,7 @@ theorem laneA3R_integrable_logLen_add {Ω : Type*} [MeasurableSpace Ω] {P : Mea
   linarith
 
  
-theorem laneA3R_fLen_option_eq {ξ : ℝ} {K : ℕ} {y s : ℂ → ℝ} (hy : Continuous y)
+theorem partA3R_fLen_option_eq {ξ : ℝ} {K : ℕ} {y s : ℂ → ℝ} (hy : Continuous y)
     (hs : Continuous s) (v : T20B.nearIdx K → T20B.dyD → ℝ)
     (hv : ∀ c : T20B.dyD, ∑ b, v b c = s c) :
     T20B.fLen ξ (fun o : Option (T20B.nearIdx K) => o.elim (T20B.restrD y) v) =
@@ -95,7 +95,7 @@ theorem laneA3R_fLen_option_eq {ξ : ℝ} {K : ℕ} {y s : ℂ → ℝ} (hy : Co
   rw [hv c]
   rfl
 
-theorem laneA3R_ofReal_integral_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
+theorem partA3R_ofReal_integral_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {f : α → ℝ} (hf : Integrable f μ) :
     ENNReal.ofReal (∫ x, f x ∂μ) ≤ ∫⁻ x, ENNReal.ofReal (f x) ∂μ := by
   have hmax : Integrable (fun x => max (f x) 0) μ := hf.pos_part

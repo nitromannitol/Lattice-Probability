@@ -21,7 +21,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
  
 
 
-theorem laneC_sublinear_power_le
+theorem partC_sublinear_power_le
     {a C ζ : ℝ} (ha : a < 1) (hζ : 0 < ζ) :
     ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → C * (K : ℝ) ^ a ≤ ζ * K := by
   have hlim : Tendsto (fun K : ℕ => C * (K : ℝ) ^ (a - 1)) atTop (𝓝 0) := by

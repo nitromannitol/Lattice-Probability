@@ -22,15 +22,15 @@ open Real
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-def laneA4RSlack (ξ Q ζ : ℝ) : ℝ := ζ / (4 * (1 + (ξ + |Q|) / ξ))
+def partA4RSlack (ξ Q ζ : ℝ) : ℝ := ζ / (4 * (1 + (ξ + |Q|) / ξ))
 
-theorem laneA4RSlack_pos {ξ Q ζ : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) : 0 < laneA4RSlack ξ Q ζ := by
-  unfold laneA4RSlack; positivity
+theorem partA4RSlack_pos {ξ Q ζ : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) : 0 < partA4RSlack ξ Q ζ := by
+  unfold partA4RSlack; positivity
 
  
-theorem laneA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
+theorem partA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
     ∃ K₀ : ℕ, 1 ≤ K₀ ∧ ∀ K : ℕ, K₀ ≤ K →
-      let ζ₁ := laneA4RSlack ξ Q ζ
+      let ζ₁ := partA4RSlack ξ Q ζ
       let β := Q + (ζ₁ + 2 * (K : ℝ) ^ (-(1 / 3 : ℝ))) / ξ
       let α := hitExponent ξ Q
       let g := ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) ^ 2 * (2 : ℝ) ^ ((ζ₁ - ξ * Q) * K) *
@@ -39,7 +39,7 @@ theorem laneA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
       2 * g ^ 2 + 4 * (2 : ℝ) ^ (-(M * K) / 2) * (2 : ℝ) ^ (E * K) ≤
         (2 : ℝ) ^ (-(2 * (α - ζ)) * K) := by
   set Λ := 2 + 2 * ((ξ + |Q|) / ξ) with hΛ
-  obtain ⟨K₁, hK₁⟩ := laneC_sublinear_power_le (a := 2 / 3) (C := 2 * Λ) (ζ := ζ)
+  obtain ⟨K₁, hK₁⟩ := partC_sublinear_power_le (a := 2 / 3) (C := 2 * Λ) (ζ := ζ)
     (by norm_num) hζ
   obtain ⟨K₂, hK₂⟩ := exists_nat_gt (4 / ζ)
   refine ⟨max 1 (max K₁ K₂), le_max_left _ _, ?_⟩
@@ -56,17 +56,17 @@ theorem laneA4R_final_rate {ξ Q ζ E : ℝ} (hξ : 0 < ξ) (hζ : 0 < ζ) :
     rw [show (K : ℝ) ^ (-(1 / 3 : ℝ)) * K = (K : ℝ) ^ (-(1 / 3 : ℝ) + 1) by
       rw [Real.rpow_add hK0, Real.rpow_one]]
     norm_num [x₀]
-  have hζ₁ : 0 < ζ₁ := laneA4RSlack_pos hξ hζ
+  have hζ₁ : 0 < ζ₁ := partA4RSlack_pos hξ hζ
   have hζ₁eq : ζ₁ * (1 + (ξ + |Q|) / ξ) = ζ / 4 := by
-    simp only [ζ₁, laneA4RSlack]; field_simp
+    simp only [ζ₁, partA4RSlack]; field_simp
   
   set f : ℝ → ℝ := fun x => ξ * min ξ x - (min ξ x) ^ 2 / 2
   have hβQ : Q ≤ β := by
     simp only [β]
     have : 0 ≤ (ζ₁ + 2 * (K : ℝ) ^ (-(1 / 3 : ℝ))) / ξ := by positivity
     linarith
-  have hlip := laneA4R_hitProfile_lipschitz hξ hβQ
-  have hcancel := laneA4_exponent_cancel ξ Q
+  have hlip := partA4R_hitProfile_lipschitz hξ hβQ
+  have hcancel := partA4_exponent_cancel ξ Q
   have hfβ : f β ≤ ξ * Q - α + (ξ + |Q|) * ((ζ₁ + 2 * (K : ℝ) ^ (-(1 / 3 : ℝ))) / ξ) := by
     have e : β - Q = (ζ₁ + 2 * (K : ℝ) ^ (-(1 / 3 : ℝ))) / ξ := by simp only [β]; ring
     simp only [f]

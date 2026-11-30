@@ -37,6 +37,6 @@ theorem j1_mrectLen_field_law
     (fun ω => (hφ.cont ω).comp hc) (fun z => hφ.meas _)
     hφ0.cont hφ0.meas ?_ (ENNReal.measurable_toReal hS)
   simpa only [Function.comp_def, Circle.coe_one, one_mul, add_comm] using
-    laneB_fine_field_scale_motion P W hW hKn (1 : Circle) c
+    partB_fine_field_scale_motion P W hW hKn (1 : Circle) c
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

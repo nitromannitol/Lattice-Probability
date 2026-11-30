@@ -29,7 +29,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
  
 
-theorem laneA_short_family_tail (hW : IsWhiteNoise P W)
+theorem partA_short_family_tail (hW : IsWhiteNoise P W)
     (hlow : ∀ (m : ℕ) (T : ℝ), 3 < T →
       P {ω | lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω <
         T⁻¹ * ellN ξ W P m (ENNReal.ofReal p)} ≤
@@ -57,7 +57,7 @@ theorem laneA_short_family_tail (hW : IsWhiteNoise P W)
 
  
 
-theorem laneA_long_family_tail (hW : IsWhiteNoise P W)
+theorem partA_long_family_tail (hW : IsWhiteNoise P W)
     (hupp : ∀ (m : ℕ) (T : ℝ), 3 < T →
       P {ω | T * LambdaN ξ W P m (ENNReal.ofReal p) *
         ellN ξ W P m (ENNReal.ofReal p) <

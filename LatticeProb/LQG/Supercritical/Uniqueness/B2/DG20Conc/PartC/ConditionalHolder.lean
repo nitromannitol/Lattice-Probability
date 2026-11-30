@@ -19,7 +19,7 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-theorem laneC_holder_conjugate (ζ : ℝ) (hζ : 0 < ζ) :
+theorem partC_holder_conjugate (ζ : ℝ) (hζ : 0 < ζ) :
     ((1 + ζ) / ζ).HolderConjugate (1 + ζ) := by
   apply Real.holderConjugate_iff.mpr
   constructor
@@ -32,7 +32,7 @@ theorem laneC_holder_conjugate (ζ : ℝ) (hζ : 0 < ζ) :
  
 
 
-theorem laneC_conditional_holder_at
+theorem partC_conditional_holder_at
     {Ω : Type*} [MeasurableSpace Ω] (κ : Measure Ω)
     {f g : Ω → ℝ≥0∞} (hf : AEMeasurable f κ) (hg : AEMeasurable g κ)
     {ζ : ℝ} (hζ : 0 < ζ) :
@@ -40,7 +40,7 @@ theorem laneC_conditional_holder_at
       (∫⁻ ω, f ω ^ ((1 + ζ) / ζ) ∂κ) ^ (ζ / (1 + ζ)) *
         (∫⁻ ω, g ω ^ (1 + ζ) ∂κ) ^ (1 / (1 + ζ)) := by
   have h := ENNReal.lintegral_mul_le_Lp_mul_Lq κ
-    (laneC_holder_conjugate ζ hζ) hf hg
+    (partC_holder_conjugate ζ hζ) hf hg
   have hq : 0 < 1 + ζ := by linarith
   have heq : 1 / ((1 + ζ) / ζ) = ζ / (1 + ζ) := by
     field_simp

@@ -79,7 +79,7 @@ theorem j1_upper_range_extension
       have h1' := mul_le_mul_of_nonneg_right
         (min_le_right cP (d * Real.log (Real.log 3))) hq
       have h2 := mul_le_mul_of_nonneg_left
-        (laneA2_loglog_rate_le_sq hT) hd.le
+        (partA2_loglog_rate_le_sq hT) hd.le
       calc
         _ ≤ (d * Real.log (Real.log 3)) *
             ((Real.log T)^2 / Real.log (Real.log T)) := h1'

@@ -27,14 +27,14 @@ open Set Metric
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneC1R_safe_hits {S L R : Set ℂ}
+theorem partC1R_safe_hits {S L R : Set ℂ}
     {α γ : ℝ → ℂ} {a₁ a₂ : ℝ} (ha : a₁ ≤ a₂) (hα : ContinuousOn α (Icc a₁ a₂))
     {c : ℂ} {r : ℝ} (hαA : ∀ v ∈ Icc a₁ a₂, r < dist (α v) c)
     (β : C(unitInterval, ℂ)) (hβ : β 0 = β 1)
     (hβS : ∀ t, β t ∈ S → ∃ v ∈ Icc a₁ a₂, β t = α v)
-    (hin : ∀ q ∈ S, dist q c < r → ∃ h : ∀ t, β t ≠ q, laneC1RDeg β q h ≠ 0)
-    (hR : ∀ q ∈ R, ∃ h : ∀ t, β t ≠ q, laneC1RDeg β q h = 0)
-    (hL : ∀ q ∈ L, ∀ h : ∀ t, β t ≠ q, laneC1RDeg β q h ≠ 0 → α a₁ ∈ L ∨ α a₂ ∈ L)
+    (hin : ∀ q ∈ S, dist q c < r → ∃ h : ∀ t, β t ≠ q, partC1RDeg β q h ≠ 0)
+    (hR : ∀ q ∈ R, ∃ h : ∀ t, β t ≠ q, partC1RDeg β q h = 0)
+    (hL : ∀ q ∈ L, ∀ h : ∀ t, β t ≠ q, partC1RDeg β q h ≠ 0 → α a₁ ∈ L ∨ α a₂ ∈ L)
     (hγ : ContinuousOn γ (Icc (0 : ℝ) 1)) (hγS : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ S)
     (hγ0 : γ 0 ∈ L) (hγ1 : γ 1 ∈ R)
     {m : ℝ} (hm : m ∈ Icc (0 : ℝ) 1) (hvisit : dist (γ m) c < r) :
@@ -69,19 +69,19 @@ theorem laneC1R_safe_hits {S L R : Set ℂ}
     push Not at hcon
     have hnot : ∀ t ∈ Icc s 1, t ∉ T := fun t ht htT => (hcon t htT).not_ge ht.1
     have hav := havoid s 1 hs.1 le_rfl hnot
-    have hpath := laneC1R_deg_eq_of_realPath hβ hs.2 (hγ.mono (Icc_subset_Icc hs.1 le_rfl)) hav
+    have hpath := partC1R_deg_eq_of_realPath hβ hs.2 (hγ.mono (Icc_subset_Icc hs.1 le_rfl)) hav
     obtain ⟨hsq, hdeg⟩ := hin (γ s) (hγS s hs) hds
     obtain ⟨h1, hdeg1⟩ := hR (γ 1) hγ1
     exact hdeg (hpath.trans hdeg1)
   
-  have hprefix : (∀ h : ∀ t, β t ≠ γ 0, laneC1RDeg β (γ 0) h = 0) →
+  have hprefix : (∀ h : ∀ t, β t ≠ γ 0, partC1RDeg β (γ 0) h = 0) →
       ∀ s ∈ Icc (0 : ℝ) 1, dist (γ s) c < r → ∃ t ∈ T, t ≤ s := by
     intro hout s hs hds
     by_contra hcon
     push Not at hcon
     have hnot : ∀ t ∈ Icc 0 s, t ∉ T := fun t ht htT => (hcon t htT).not_ge ht.2
     have hav := havoid 0 s le_rfl hs.2 hnot
-    have hpath := laneC1R_deg_eq_of_realPath hβ hs.1 (hγ.mono (Icc_subset_Icc le_rfl hs.2)) hav
+    have hpath := partC1R_deg_eq_of_realPath hβ hs.1 (hγ.mono (Icc_subset_Icc le_rfl hs.2)) hav
     obtain ⟨hsq, hdeg⟩ := hin (γ s) (hγS s hs) hds
     exact hdeg (hpath.symm.trans (hout _))
   obtain ⟨tm, htmT, -⟩ := hsuffix m hm hvisit
@@ -108,7 +108,7 @@ theorem laneC1R_safe_hits {S L R : Set ℂ}
         Or.inr ⟨rfl, h⟩, Or.inl hend⟩
     · exact ⟨a₂, ⟨ha, le_rfl⟩, v₁, hv₁, 0, t₁, ⟨le_rfl, zero_le_one⟩, hTsub ht₁T, ht₁0,
         Or.inr ⟨rfl, h⟩, Or.inl hend⟩
-  · have hout : ∀ h : ∀ t, β t ≠ γ 0, laneC1RDeg β (γ 0) h = 0 := by
+  · have hout : ∀ h : ∀ t, β t ≠ γ 0, partC1RDeg β (γ 0) h = 0 := by
       intro h
       by_contra hne
       exact hLend (hL (γ 0) hγ0 h hne)

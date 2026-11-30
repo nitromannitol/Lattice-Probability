@@ -26,14 +26,14 @@ theorem j1_indexed_tail_transfer_of_ae_compare
     P {ω | ∃ i ∈ J, e * tHigh < fullAround i ω} ≤
       P {ω | ∃ i ∈ J, tHigh < fineAround i ω} + P Bad := by
   constructor
-  · apply laneB_measure_le_of_ae_good_imp P _ _ Bad
+  · apply partB_measure_le_of_ae_good_imp P _ _ Bad
     filter_upwards [hcmp] with ω hω
     rintro ⟨i, hi, hbad⟩ hnBad
     refine ⟨i, hi, ?_⟩
     exact (hω hnBad i hi).1.trans_lt
       (by simpa only [mul_comm] using
         ENNReal.mul_lt_mul_left he0 heTop hbad)
-  · apply laneB_measure_le_of_ae_good_imp P _ _ Bad
+  · apply partB_measure_le_of_ae_good_imp P _ _ Bad
     filter_upwards [hcmp] with ω hω
     rintro ⟨i, hi, hbad⟩ hnBad
     refine ⟨i, hi, ?_⟩

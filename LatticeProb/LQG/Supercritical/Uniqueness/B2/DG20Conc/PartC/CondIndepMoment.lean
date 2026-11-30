@@ -18,7 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
  
 
 
-theorem laneC_conditional_lintegral_eq_of_indep
+theorem partC_conditional_lintegral_eq_of_indep
     {Ω : Type*} {m₁ m₂ : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
@@ -51,7 +51,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
 
 
-theorem laneC_conditional_coarse_phi_exp_moment_of_indep
+theorem partC_conditional_coarse_phi_exp_moment_of_indep
     {Ω : Type*} {m₂ : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P]
@@ -78,9 +78,9 @@ theorem laneC_conditional_coarse_phi_exp_moment_of_indep
   have hXφ : @Measurable Ω ℝ mφ _ X := comap_measurable X
   have hf : StronglyMeasurable[mφ] (fun ω => Real.exp (a * X ω)) :=
     (hXφ.const_mul a).exp.stronglyMeasurable
-  have hcond := laneC_conditional_lintegral_eq_of_indep (mΩ := mΩ) P hmφ hm₂ hf
+  have hcond := partC_conditional_lintegral_eq_of_indep (mΩ := mΩ) P hmφ hm₂ hf
     hInd hInt (fun _ => (Real.exp_pos _).le)
   filter_upwards [hcond] with ω hω
-  exact hω.le.trans (@laneC_coarse_phi_exp_moment Ω mΩ P W hW K b a)
+  exact hω.le.trans (@partC_coarse_phi_exp_moment Ω mΩ P W hW K b a)
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

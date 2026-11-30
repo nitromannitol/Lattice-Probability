@@ -14,7 +14,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 
-theorem laneA2_short_length_of_sup
+theorem partA2_short_length_of_sup
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     (m : ℕ) (ω : Ω) (M : ℝ)
@@ -33,7 +33,7 @@ theorem laneA2_short_length_of_sup
     (by norm_num [rectAB]) (by norm_num [rectAB]) hb
   simpa [rectAB, MarkedRect.crossWidth, mul_comm] using h
 
-theorem laneA2_long_length_of_sup
+theorem partA2_long_length_of_sup
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} {ξ : ℝ} (hW : IsWhiteNoise P W)
     (m : ℕ) (ω : Ω) (M : ℝ)

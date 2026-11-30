@@ -91,7 +91,7 @@ theorem j1_source_small_and_round_start (ξ : ℝ) (Q : PsiParams) :
         (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T →
           3 < j1CoarseTailParameter ξ 5 T ∧
           3 < j1CoarseTailParameter ξ
-            ((2 : ℝ)^(laneBCoarseIndex Q K + 1)) T := by
+            ((2 : ℝ)^(partBCoarseIndex Q K + 1)) T := by
   obtain ⟨K₀, hK₀⟩ := j1_eventually_source_parameter_gt_three ξ Q
   refine ⟨K₀, ?_⟩
   intro K hK hK2 T hT

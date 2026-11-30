@@ -29,8 +29,8 @@ theorem j1_round_full_lower_raw_of_fine_tail (ξ : ℝ) :
       (P {ω | ∃ b ∈ T20B.nearIdx K,
         crossLenIn ξ (fun z => phiMN W P K n z ω)
           (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) <
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) <
           ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
             ENNReal.ofReal
               ((j1CoarseTailParameter ξ ((2 : ℝ) ^ (m + 1)) T)⁻¹ * L)} ≤ A) →
@@ -39,8 +39,8 @@ theorem j1_round_full_lower_raw_of_fine_tail (ξ : ℝ) :
           (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
           crossLenIn ξ (fun z => phiMN W P 0 n z ω)
             (j1SourceCross K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b) <
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b) <
           ENNReal.ofReal
             (T⁻¹ * ((2 : ℝ)⁻¹ ^ K * L))} ≤
         A + ENNReal.ofReal
@@ -67,8 +67,8 @@ theorem j1_round_full_lower_raw_of_fine_tail (ξ : ℝ) :
   let E : ℤ × ℤ → Set Ω := fun b =>
     {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
       (j1SourceCross K m b)
-      (LaneCInputs.sourceInner K m b)
-      (LaneCInputs.sourceOuter K m b) <
+      (PartCInputs.sourceInner K m b)
+      (PartCInputs.sourceOuter K m b) <
       ENNReal.ofReal r * ENNReal.ofReal (s⁻¹ * L)}
   have hFineNear : P {ω | ∃ b ∈ j1NearbyIdx K, ω ∈ E b} ≤ A :=
     (j1_nearby_union_le_near_union P K E).trans hFine
@@ -92,8 +92,8 @@ theorem j1_round_full_lower_raw_of_fine_tail (ξ : ℝ) :
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         crossLenIn ξ (fun z => phiMN W P 0 n z ω)
           (j1SourceCross K m b)
-          (LaneCInputs.sourceInner K m b)
-          (LaneCInputs.sourceOuter K m b) <
+          (PartCInputs.sourceInner K m b)
+          (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal (T⁻¹ * (r * L))} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K, ω ∈ E b} + P Bad := htr
     _ ≤ A + ENNReal.ofReal

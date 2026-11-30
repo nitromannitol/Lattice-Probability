@@ -48,7 +48,7 @@ theorem j1_phiMN_nearby_oscillation_bad_event :
         B * x < |phiMN W P 0 K z ω - phiMN W P 0 K (v i) ω|} ≤
         C * 4 ^ K * Real.exp (-x ^ 2 / (2 * σ2)) := by
   obtain ⟨C, σ2, hC, hσ2, htail⟩ :=
-    laneB_phiMN_coarse_oscillation_gaussian_bad_event
+    partB_phiMN_coarse_oscillation_gaussian_bad_event
   refine ⟨C, σ2, hC, hσ2, ?_⟩
   intro Ω _ P W hW K ι A v r B x hr hB hx hrB hv hA
   apply htail hW K A v B x hB hx

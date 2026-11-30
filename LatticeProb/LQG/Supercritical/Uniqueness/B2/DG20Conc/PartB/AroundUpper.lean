@@ -18,7 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
-private theorem laneB_le_mul_of_forall_pos_add {A b : ℝ≥0∞} (n : ℕ)
+private theorem partB_le_mul_of_forall_pos_add {A b : ℝ≥0∞} (n : ℕ)
     (hn : 0 < n)
     (h : ∀ δ : ℝ≥0∞, 0 < δ → A ≤ (n : ℝ≥0∞) * (b + δ)) :
     A ≤ (n : ℝ≥0∞) * b := by
@@ -36,16 +36,16 @@ private theorem laneB_le_mul_of_forall_pos_add {A b : ℝ≥0∞} (n : ℕ)
  
 
 
-theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
+theorem partB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)
-    (hfamily : ∀ j ∈ laneBLongRects R,
+    (hfamily : ∀ j ∈ partBLongRects R,
       T20B.mrectLen ξ f 0 j.1 j.2 3 1 ≤ bnd) :
     (lfppContMetric ξ f hf).aroundDist
       {z : ℂ | R < dist z 0 ∧ dist z 0 < 2 * R}
       (sphere 0 R) (sphere 0 (2 * R)) ≤
-      (((4 * (2 * laneBGridRadius R + 1)).toNat + 1 : ℕ) : ℝ≥0∞) *
+      (((4 * (2 * partBGridRadius R + 1)).toNat + 1 : ℕ) : ℝ≥0∞) *
         (3 * (3 * (4 * ENNReal.ofReal bnd))) := by
-  let n : ℕ := (4 * (2 * laneBGridRadius R + 1)).toNat + 1
+  let n : ℕ := (4 * (2 * partBGridRadius R + 1)).toNat + 1
   have hn : 0 < n := by dsimp [n]; omega
   have happrox (δ : ℝ≥0∞) (hδ : 0 < δ) :
       (lfppContMetric ξ f hf).aroundDist
@@ -53,7 +53,7 @@ theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
           (sphere 0 R) (sphere 0 (2 * R)) ≤
         (n : ℝ≥0∞) * (3 * (3 * (4 * (ENNReal.ofReal bnd + δ)))) := by
     obtain ⟨V, a, d, hp, hm, hsep, hlen⟩ :=
-      laneB_perimeter_separating_walk hf hR hfamily hδ
+      partB_perimeter_separating_walk hf hR hfamily hδ
     have hsub : V '' Icc (0 : ℝ) 1 ⊆
         {z : ℂ | R < dist z 0 ∧ dist z 0 < 2 * R} := by
       rintro z ⟨t, ht, rfl⟩
@@ -82,7 +82,7 @@ theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
       _ = ((36 * n : ℕ) : ℝ≥0∞) * (ENNReal.ofReal bnd + δ) := by
         push_cast
         ring
-  have h := laneB_le_mul_of_forall_pos_add (36 * n) (by positivity) hmul
+  have h := partB_le_mul_of_forall_pos_add (36 * n) (by positivity) hmul
   convert h using 1; simp only [n]; push_cast; ring
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

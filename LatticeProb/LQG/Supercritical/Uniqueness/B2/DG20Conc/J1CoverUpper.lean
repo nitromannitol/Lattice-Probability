@@ -19,7 +19,7 @@ theorem j1_cover_upper_of_rect_tails
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (Y : ℂ → Ω → ℝ) (hYc : ∀ ω, Continuous (fun z => Y z ω))
     {ξ b q N : ℝ} {ks kl : ℕ} {Ucross Uaround E F : Set ℂ}
-    (hgeom : LaneCRepairedInputs.RectAnnulusCoverAt
+    (hgeom : PartCRepairedInputs.RectAnnulusCoverAt
       Ucross Uaround E F ks kl N)
     (htail : ∀ (u : Circle) (c : ℂ),
       P {ω | b < T20B.mrectLen ξ (fun z => Y z ω) kl u c 3 1} ≤

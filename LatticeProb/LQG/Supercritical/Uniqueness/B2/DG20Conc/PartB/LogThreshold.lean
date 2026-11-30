@@ -20,7 +20,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
  
 
 
-theorem laneB_cutoff_factor_log_eq (ξ δ T : ℝ) (hT : 0 < T) :
+theorem partB_cutoff_factor_log_eq (ξ δ T : ℝ) (hT : 0 < T) :
     ENNReal.ofReal (Real.exp (|ξ| * (δ * Real.log T))) =
       ENNReal.ofReal (T ^ (δ * |ξ|)) := by
   congr 1
@@ -30,7 +30,7 @@ theorem laneB_cutoff_factor_log_eq (ξ δ T : ℝ) (hT : 0 < T) :
 
  
 
-theorem laneB_cutoff_log_pos (δ T : ℝ) (hδ : 0 < δ) (hT : 1 < T) :
+theorem partB_cutoff_log_pos (δ T : ℝ) (hδ : 0 < δ) (hT : 1 < T) :
     0 < δ * Real.log T :=
   mul_pos hδ (Real.log_pos hT)
 

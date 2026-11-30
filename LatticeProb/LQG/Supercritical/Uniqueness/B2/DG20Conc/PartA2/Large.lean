@@ -25,9 +25,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
 
-theorem laneA2_cover0_to_old {Ucross Uaround E F : Set ℂ} {N : ℝ}
-    (h : LaneCRepairedInputs.RectAnnulusCoverAt Ucross Uaround E F 0 0 N) :
-    LaneAInputs.RectAnnulusCover Ucross Uaround E F N := h
+theorem partA2_cover0_to_old {Ucross Uaround E F : Set ℂ} {N : ℝ}
+    (h : PartCRepairedInputs.RectAnnulusCoverAt Ucross Uaround E F 0 0 N) :
+    PartAInputs.RectAnnulusCover Ucross Uaround E F N := h
 
  
 

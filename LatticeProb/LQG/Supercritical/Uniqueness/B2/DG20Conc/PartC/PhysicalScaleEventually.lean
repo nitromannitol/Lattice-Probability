@@ -15,7 +15,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-theorem laneC_eventually_two_le_K_pow {ε : ℝ} (hε : 0 < ε) :
+theorem partC_eventually_two_le_K_pow {ε : ℝ} (hε : 0 < ε) :
     ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → 2 ≤ (K : ℝ) ^ ε := by
   have hlim : Tendsto (fun K : ℕ => (K : ℝ) ^ ε) atTop atTop :=
     (tendsto_rpow_atTop hε).comp tendsto_natCast_atTop_atTop

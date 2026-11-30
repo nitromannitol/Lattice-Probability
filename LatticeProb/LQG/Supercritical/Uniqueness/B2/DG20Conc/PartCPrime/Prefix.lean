@@ -15,7 +15,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF
 
-def laneCPrimePrefixRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
+def partCPrimePrefixRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
   let w : ℝ := (i.val : ℝ) / 4 + 3 / 8
   match side.val with
   | 0 => ⟨-3 / 16, 17 / 16, w, 1 / 8, true⟩
@@ -23,7 +23,7 @@ def laneCPrimePrefixRect (side : Fin 4) (i : Fin 5) : MarkedRect :=
   | 2 => ⟨-3 / 16, -3 / 16, 1 / 8, w, false⟩
   | _ => ⟨17 / 16, -3 / 16, 1 / 8, w, false⟩
 
-def laneCPrimeJoinMidRect (side : Fin 4) (i : Fin 4) : MarkedRect :=
+def partCPrimeJoinMidRect (side : Fin 4) (i : Fin 4) : MarkedRect :=
   let t : ℝ := -3 / 16 + ((i.val : ℝ) + 1) / 4
   match side.val with
   | 0 => ⟨t, 17 / 16, 1 / 8, 1 / 8, false⟩
@@ -31,41 +31,41 @@ def laneCPrimeJoinMidRect (side : Fin 4) (i : Fin 4) : MarkedRect :=
   | 2 => ⟨-3 / 16, t, 1 / 8, 1 / 8, true⟩
   | _ => ⟨17 / 16, t, 1 / 8, 1 / 8, true⟩
 
-def laneCPrimeFin4AsFin5 (i : Fin 4) : Fin 5 := ⟨i.val, by omega⟩
+def partCPrimeFin4AsFin5 (i : Fin 4) : Fin 5 := ⟨i.val, by omega⟩
 
-theorem laneC_prime_prefix_zero (side : Fin 4) :
-    laneCPrimePrefixRect side 0 = laneCPrimeLongRect side 0 := by
+theorem partC_prime_prefix_zero (side : Fin 4) :
+    partCPrimePrefixRect side 0 = partCPrimeLongRect side 0 := by
   fin_cases side <;>
-    norm_num [laneCPrimePrefixRect, laneCPrimeLongRect]
+    norm_num [partCPrimePrefixRect, partCPrimeLongRect]
 
-theorem laneC_prime_prefix_four (side : Fin 4) :
-    laneCPrimePrefixRect side 4 = laneCPrimeWideRect side := by
+theorem partC_prime_prefix_four (side : Fin 4) :
+    partCPrimePrefixRect side 4 = partCPrimeWideRect side := by
   fin_cases side <;>
-    norm_num [laneCPrimePrefixRect, laneCPrimeWideRect]
+    norm_num [partCPrimePrefixRect, partCPrimeWideRect]
 
-theorem laneC_prime_prefix_subset_next (side : Fin 4) (i : Fin 4) :
-    (laneCPrimePrefixRect side (laneCPrimeFin4AsFin5 i)).toSet ⊆
-      (laneCPrimePrefixRect side i.succ).toSet := by
+theorem partC_prime_prefix_subset_next (side : Fin 4) (i : Fin 4) :
+    (partCPrimePrefixRect side (partCPrimeFin4AsFin5 i)).toSet ⊆
+      (partCPrimePrefixRect side i.succ).toSet := by
   fin_cases side <;> fin_cases i <;> intro z hz <;>
-    norm_num [laneCPrimeFin4AsFin5, laneCPrimePrefixRect, MarkedRect.toSet,
+    norm_num [partCPrimeFin4AsFin5, partCPrimePrefixRect, MarkedRect.toSet,
       Complex.mem_reProdIm] at hz ⊢ <;>
     rcases hz with ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩,⟨by linarith, by linarith⟩⟩
 
-theorem laneC_prime_long_next_subset (side : Fin 4) (i : Fin 4) :
-    (laneCPrimeLongRect side i.succ).toSet ⊆
-      (laneCPrimePrefixRect side i.succ).toSet := by
+theorem partC_prime_long_next_subset (side : Fin 4) (i : Fin 4) :
+    (partCPrimeLongRect side i.succ).toSet ⊆
+      (partCPrimePrefixRect side i.succ).toSet := by
   fin_cases side <;> fin_cases i <;> intro z hz <;>
-    norm_num [laneCPrimePrefixRect, laneCPrimeLongRect,
+    norm_num [partCPrimePrefixRect, partCPrimeLongRect,
       MarkedRect.toSet, Complex.mem_reProdIm] at hz ⊢ <;>
     rcases hz with ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩,⟨by linarith, by linarith⟩⟩
 
-theorem laneC_prime_join_mid_subset_next (side : Fin 4) (i : Fin 4) :
-    (laneCPrimeJoinMidRect side i).toSet ⊆
-      (laneCPrimePrefixRect side i.succ).toSet := by
+theorem partC_prime_join_mid_subset_next (side : Fin 4) (i : Fin 4) :
+    (partCPrimeJoinMidRect side i).toSet ⊆
+      (partCPrimePrefixRect side i.succ).toSet := by
   fin_cases side <;> fin_cases i <;> intro z hz <;>
-    norm_num [laneCPrimePrefixRect, laneCPrimeJoinMidRect,
+    norm_num [partCPrimePrefixRect, partCPrimeJoinMidRect,
       MarkedRect.toSet, Complex.mem_reProdIm] at hz ⊢ <;>
     rcases hz with ⟨⟨h₁,h₂⟩,⟨h₃,h₄⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩,⟨by linarith, by linarith⟩⟩

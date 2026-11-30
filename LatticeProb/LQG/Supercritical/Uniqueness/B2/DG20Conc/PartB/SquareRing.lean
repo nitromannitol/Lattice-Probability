@@ -21,15 +21,15 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-def laneBBufferedSquareRing (R : ℝ) : Set ℂ :=
+def partBBufferedSquareRing (R : ℝ) : Set ℂ :=
   {z | ((17 / 16 : ℝ) * R ≤ |z.re| ∨ (17 / 16 : ℝ) * R ≤ |z.im|) ∧
     |z.re| ≤ (5 / 4 : ℝ) * R ∧ |z.im| ≤ (5 / 4 : ℝ) * R}
 
  
 
-theorem laneB_bufferedSquareRing_subset_open_annulus
+theorem partB_bufferedSquareRing_subset_open_annulus
     {R : ℝ} (hR : 0 < R) :
-    laneBBufferedSquareRing R ⊆
+    partBBufferedSquareRing R ⊆
       {z : ℂ | R < dist z 0 ∧ dist z 0 < 2 * R} := by
   intro z hz
   rcases hz with ⟨hinner, hre, him⟩

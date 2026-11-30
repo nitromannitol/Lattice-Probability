@@ -23,7 +23,7 @@ open Set Complex Metric
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-theorem laneC1R_eq_of_int_mul_two_pi_I {x y : ℂ}
+theorem partC1R_eq_of_int_mul_two_pi_I {x y : ℂ}
     (hx : ∃ n : ℤ, x = n * (2 * Real.pi * I)) (hy : ∃ n : ℤ, y = n * (2 * Real.pi * I))
     (hxy : dist x y < 1) : x = y := by
   obtain ⟨n, rfl⟩ := hx
@@ -53,7 +53,7 @@ theorem laneC1R_eq_of_int_mul_two_pi_I {x y : ℂ}
   nlinarith [abs_nonneg ((n : ℝ) - n')]
 
  
-theorem laneC1R_exists_jump_gap {σ Λ : ℝ → ℂ} {B : ℂ → ℂ} {p : ℂ} {E : Set ℂ}
+theorem partC1R_exists_jump_gap {σ Λ : ℝ → ℂ} {B : ℂ → ℂ} {p : ℂ} {E : Set ℂ}
     (hE : IsClosed E) (hσ : ContinuousOn σ (Icc (0 : ℝ) 1))
     (hΛ : ContinuousOn Λ (Icc (0 : ℝ) 1))
     (hΛexp : ∀ u ∈ Icc (0 : ℝ) 1, Complex.exp (Λ u) = σ u - p)
@@ -94,7 +94,7 @@ theorem laneC1R_exists_jump_gap {σ Λ : ℝ → ℂ} {B : ℂ → ℂ} {p : ℂ
   obtain ⟨δ, hδ, hloc⟩ : ∃ δ > 0, ∀ u ∈ F, dist u l < δ → f u = f l := by
     obtain ⟨δ, hδ, h⟩ := Metric.continuousWithinAt_iff.mp (hf l hlG.1) 1 one_pos
     exact ⟨δ, hδ, fun u hu hd =>
-      laneC1R_eq_of_int_mul_two_pi_I (hfint u hu) (hfint l hlG.1) (h hu hd)⟩
+      partC1R_eq_of_int_mul_two_pi_I (hfint u hu) (hfint l hlG.1) (h hu hd)⟩
   have hl1 : l + δ ≤ 1 := by
     by_contra hcon
     push Not at hcon

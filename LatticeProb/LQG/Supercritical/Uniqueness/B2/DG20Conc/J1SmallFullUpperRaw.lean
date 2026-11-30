@@ -28,7 +28,7 @@ theorem j1_small_full_upper_raw_of_fine_tail (ξ : ℝ) :
           ENNReal.ofReal (j1CoarseTailParameter ξ 5 T * L) <
           (lfppContMetric ξ (fun z => phiMN W P K n z ω)
             ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-            (laneBBlockAround i (T20.dyCenter K b) K)
+            (partBBlockAround i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K)} ≤ A) →
       P {ω | ∃ b ∈ j1NearbyIdx K,
@@ -37,7 +37,7 @@ theorem j1_small_full_upper_raw_of_fine_tail (ξ : ℝ) :
             (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
             (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
               ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-              (laneBBlockAround i (T20.dyCenter K b) K)
+              (partBBlockAround i (T20.dyCenter K b) K)
               (j1BlockInner i (T20.dyCenter K b) K)
               (j1BlockOuter i (T20.dyCenter K b) K)} ≤
         A + ENNReal.ofReal
@@ -51,11 +51,11 @@ theorem j1_small_full_upper_raw_of_fine_tail (ξ : ℝ) :
   let s := j1CoarseTailParameter ξ 5 T
   let r : ℝ := (2 : ℝ)⁻¹ ^ K
   let Bad : Set Ω := {ω | ∃ b ∈ j1NearbyIdx K,
-    ∃ z ∈ laneBBlockAnnulus i (T20.dyCenter K b) K,
+    ∃ z ∈ partBBlockAnnulus i (T20.dyCenter K b) K,
       5 * Real.log s < |phiMN W P 0 K z ω -
         phiMN W P 0 K (T20.dyCenter K b) ω|}
   let BadAll : Set Ω := {ω | ∃ j : Bool, ∃ b ∈ j1NearbyIdx K,
-    ∃ z ∈ laneBBlockAnnulus j (T20.dyCenter K b) K,
+    ∃ z ∈ partBBlockAnnulus j (T20.dyCenter K b) K,
       5 * Real.log s < |phiMN W P 0 K z ω -
         phiMN W P 0 K (T20.dyCenter K b) ω|}
   have hBad : P Bad ≤ ENNReal.ofReal
@@ -72,7 +72,7 @@ theorem j1_small_full_upper_raw_of_fine_tail (ξ : ℝ) :
     {ω | ENNReal.ofReal (s * (r * L)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (laneBBlockAround i (T20.dyCenter K b) K)
+        (partBBlockAround i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K)}
   have hFineTh : ENNReal.ofReal (s * (r * L)) =
@@ -105,7 +105,7 @@ theorem j1_small_full_upper_raw_of_fine_tail (ξ : ℝ) :
           (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
           (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
             ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-            (laneBBlockAround i (T20.dyCenter K b) K)
+            (partBBlockAround i (T20.dyCenter K b) K)
             (j1BlockInner i (T20.dyCenter K b) K)
             (j1BlockOuter i (T20.dyCenter K b) K)} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K, ω ∈ E b} + P Bad := htr

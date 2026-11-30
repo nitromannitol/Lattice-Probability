@@ -24,7 +24,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneB_fine_field_scale
+theorem partB_fine_field_scale
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
     {K n : ℕ} (hKn : K ≤ n) :
@@ -54,7 +54,7 @@ theorem laneB_fine_field_scale
 
  
 
-theorem laneB_fine_field_scale_motion
+theorem partB_fine_field_scale_motion
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)
     {K n : ℕ} (hKn : K ≤ n) (u : Circle) (c : ℂ) :
@@ -73,6 +73,6 @@ theorem laneB_fine_field_scale_motion
   have hm := map_phiMN_motion hW hKn u c
   have hm' := congrArg (Measure.map F) hm
   rw [Measure.map_map hF hleft, Measure.map_map hF hright] at hm'
-  exact hm'.trans (laneB_fine_field_scale P W hW hKn)
+  exact hm'.trans (partB_fine_field_scale P W hW hKn)
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

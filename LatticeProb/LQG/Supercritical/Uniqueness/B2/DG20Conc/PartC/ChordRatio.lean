@@ -23,7 +23,7 @@ open LQGMetric LQGMetric.LFPP
 
  
 
-theorem laneC_chord_cost_le_of_weight_ratio
+theorem partC_chord_cost_le_of_weight_ratio
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {z w : ℂ} {r δ : ℝ} (hr : 0 < r) (hδ : 0 ≤ δ)
     (hzw : ‖w - z‖ ≤ r)
@@ -36,7 +36,7 @@ theorem laneC_chord_cost_le_of_weight_ratio
   obtain ⟨y, hy, hmin⟩ := (isCompact_closedBall z r).exists_isMinOn
     ⟨z, mem_closedBall_self hr.le⟩ hE.continuousOn
   have hm : 0 < E y := Real.exp_pos _
-  apply laneC_chord_cost_le_mul_distance hr hm hδ hzw
+  apply partC_chord_cost_le_mul_distance hr hm hδ hzw
   · exact hmin
   · intro x hx
     exact hrel x (closedBall_subset_closedBall hzw hx) y hy

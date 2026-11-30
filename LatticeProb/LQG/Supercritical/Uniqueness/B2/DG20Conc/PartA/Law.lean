@@ -28,7 +28,7 @@ variable {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₂]
 
  
 
-theorem laneA_law_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
+theorem partA_law_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ)
     (R : MarkedRect) :
     P.map (lenObs ξ (phiMN W P 0 m) R) =
@@ -46,26 +46,26 @@ theorem laneA_law_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ 
   exact h
 
  
-theorem laneA_ellN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
+theorem partA_ellN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ)
     (p : ℝ≥0∞) : ellN ξ W P m p = ellN ξ V P₂ m p := by
   unfold ellN ellQ
-  rw [laneA_law_lenObs_eq hW hV ξ m (rectAB 1 1)]
+  rw [partA_law_lenObs_eq hW hV ξ m (rectAB 1 1)]
 
  
-theorem laneA_ellBarN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
+theorem partA_ellBarN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ)
     (p : ℝ≥0∞) : ellBarN ξ W P m p = ellBarN ξ V P₂ m p := by
   unfold ellBarN ellBarQ
-  exact laneA_ellN_eq hW hV ξ m (1 - p)
+  exact partA_ellN_eq hW hV ξ m (1 - p)
 
  
-theorem laneA_LambdaN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
+theorem partA_LambdaN_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ)
     (p : ℝ≥0∞) : LambdaN ξ W P m p = LambdaN ξ V P₂ m p := by
   unfold LambdaN
   congr 1
   funext k
-  rw [laneA_ellBarN_eq hW hV ξ k p, laneA_ellN_eq hW hV ξ k p]
+  rw [partA_ellBarN_eq hW hV ξ k p, partA_ellN_eq hW hV ξ k p]
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

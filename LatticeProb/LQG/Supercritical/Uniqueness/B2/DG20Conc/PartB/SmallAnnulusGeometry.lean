@@ -24,12 +24,12 @@ open LQGMetric.DDDF
 
  
 
-theorem laneB_unit_small_annuli_subset_outer_cluster (i : Bool) :
-    laneCUnitUcross i ⊆ laneCOuterCluster := by
+theorem partB_unit_small_annuli_subset_outer_cluster (i : Bool) :
+    partCUnitUcross i ⊆ partCOuterCluster := by
   cases i
   · intro z hz
-    have hz' : z ∈ cthickening 1 laneCUnitBlock :=
-      (closure_thickening_subset_cthickening 1 laneCUnitBlock)
+    have hz' : z ∈ cthickening 1 partCUnitBlock :=
+      (closure_thickening_subset_cthickening 1 partCUnitBlock)
         ((closure_mono sdiff_subset) hz)
     have hc := (rectAB 1 1).isCompact_toSet
     change z ∈ cthickening 1 (rectAB 1 1).toSet at hz'
@@ -43,7 +43,7 @@ theorem laneB_unit_small_annuli_subset_outer_cluster (i : Bool) :
     have him := (Complex.abs_im_le_norm (z - s)).trans hzs
     rw [Complex.sub_re, abs_le] at hre
     rw [Complex.sub_im, abs_le] at him
-    simp only [laneCOuterCluster, Complex.mem_reProdIm, mem_Icc]
+    simp only [partCOuterCluster, Complex.mem_reProdIm, mem_Icc]
     exact ⟨⟨by linarith [hre.1, hs.1.1], by linarith [hre.2, hs.1.2]⟩,
       by linarith [him.1, hs.2.1], by linarith [him.2, hs.2.2]⟩
   · intro z hz
@@ -51,11 +51,11 @@ theorem laneB_unit_small_annuli_subset_outer_cluster (i : Bool) :
 
  
 
-theorem laneB_unit_small_annuli_radius (i : Bool)
-    {z : ℂ} (hz : z ∈ laneCUnitUcross i) :
+theorem partB_unit_small_annuli_radius (i : Bool)
+    {z : ℂ} (hz : z ∈ partCUnitUcross i) :
     ‖z - (⟨1 / 2, 1 / 2⟩ : ℂ)‖ ≤ 5 := by
-  have h := laneB_unit_small_annuli_subset_outer_cluster i hz
-  simp only [laneCOuterCluster, Complex.mem_reProdIm, mem_Icc] at h
+  have h := partB_unit_small_annuli_subset_outer_cluster i hz
+  simp only [partCOuterCluster, Complex.mem_reProdIm, mem_Icc] at h
   have hr : |(z - (⟨1 / 2, 1 / 2⟩ : ℂ)).re| ≤ 5 / 2 := by
     rw [Complex.sub_re, abs_le]
     change -(5 / 2 : ℝ) ≤ z.re - 1 / 2 ∧ z.re - 1 / 2 ≤ 5 / 2

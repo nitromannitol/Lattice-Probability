@@ -13,7 +13,7 @@ open Set
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric
 
-theorem laneC_disconnects_image_of_involution
+theorem partC_disconnects_image_of_involution
     {f : ℂ → ℂ} (hf : Continuous f) (hff : ∀ z, f (f z) = z)
     {X E F : Set ℂ} (h : LQGMetric.Disconnects X E F) :
     LQGMetric.Disconnects (f '' X) (f '' E) (f '' F) := by

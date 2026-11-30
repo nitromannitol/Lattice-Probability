@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 universe u
 
 theorem j1_source_round_cross_union
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ CN cN : ℝ, 24 ≤ R₀ ∧ 0 < CN ∧ 0 < cN ∧
@@ -36,8 +36,8 @@ theorem j1_source_round_cross_union
         P {ω | ∃ b ∈ T20B.nearIdx K,
           crossLenIn ξ (fun z => phiMN W P K n z ω)
             (j1SourceCross K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b) <
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b) <
             ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
               ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -49,8 +49,8 @@ theorem j1_source_round_cross_union
   let E : ℤ × ℤ → Set Ω := fun b =>
     {ω | crossLenIn ξ (fun z => phiMN W P K n z ω)
       (j1SourceCross K m b)
-      (LaneCInputs.sourceInner K m b)
-      (LaneCInputs.sourceOuter K m b) <
+      (PartCInputs.sourceInner K m b)
+      (PartCInputs.sourceOuter K m b) <
       ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
         ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))}
   have hblock : ∀ b ∈ T20B.nearIdx K,
@@ -80,8 +80,8 @@ theorem j1_source_round_cross_union
     P {ω | ∃ b ∈ T20B.nearIdx K,
       crossLenIn ξ (fun z => phiMN W P K n z ω)
         (j1SourceCross K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b) <
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b) <
         ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
           ENNReal.ofReal (T⁻¹ * lambdaN ξ W P (n - K))} =
         P {ω | ∃ b ∈ T20B.nearIdx K, ω ∈ E b} := by rfl

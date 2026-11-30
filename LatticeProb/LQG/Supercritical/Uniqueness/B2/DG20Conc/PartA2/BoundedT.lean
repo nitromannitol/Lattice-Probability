@@ -32,11 +32,11 @@ private theorem bounded_probability {Ω : Type*} [MeasurableSpace Ω]
     _ ≤ _ := ENNReal.ofReal_le_ofReal he
 
  
-theorem laneA2_repaired_rectangle_tails_ge3_allT {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA2_repaired_rectangle_tails_ge3_allT {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Aneg Apos Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 1 ≤ Aneg ∧ 1 ≤ Apos ∧
       0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
-      LaneA2HasUnitTails.{u} ξ p ∧
+      PartA2HasUnitTails.{u} ξ p ∧
       ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
         (W : WNSpace → Ω → ℝ) (_hW : IsWhiteNoise P W)
         (m : ℕ) (_hm : 3 ≤ m) (B : ℝ) (_hB : 1 ≤ B)
@@ -52,7 +52,7 @@ theorem laneA2_repaired_rectangle_tails_ge3_allT {ξ : ℝ} (hξ : 0 < ξ) :
             (-cPos * (Real.log T)^2 / Real.log (Real.log T))) := by
   obtain ⟨p, Aneg, Apos, Cneg, cNeg, Cpos, cPos,
     hp, hpHalf, hAn, hAp, hCn, hcn, hCp, hcp, hunit, ht⟩ :=
-      laneA2_repaired_rectangle_tails_ge3 hξ
+      partA2_repaired_rectangle_tails_ge3 hξ
   let Mn : ℝ := (Real.log 36)^2
   let Mp : ℝ := (Real.log 36)^2 / Real.log (Real.log 3)
   refine ⟨p, Aneg, Apos, Cneg + Real.exp (cNeg * Mn), cNeg,
@@ -75,7 +75,7 @@ theorem laneA2_repaired_rectangle_tails_ge3_allT {ξ : ℝ} (hξ : 0 < ξ) :
       Real.log_le_log (by linarith) hTle
     have hnrate : (Real.log T)^2 ≤ Mn := by dsimp [Mn]; nlinarith
     have hprate : (Real.log T)^2 / Real.log (Real.log T) ≤ Mp :=
-      laneA_bounded_log_rate hT hTle
+      partA_bounded_log_rate hT hTle
     constructor
     · apply (bounded_probability P _ hcn hnrate).trans
       apply ENNReal.ofReal_le_ofReal

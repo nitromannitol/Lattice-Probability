@@ -21,7 +21,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 
-private theorem laneB_open_box_subset_hatBox (b : ℤ × ℤ) :
+private theorem partB_open_box_subset_hatBox (b : ℤ × ℤ) :
     (Ioo ((b.1 : ℝ) - 1) ((b.1 : ℝ) + 2) ×ℂ
       Ioo ((b.2 : ℝ) - 1) ((b.2 : ℝ) + 2)) ⊆ T20D.hatBox 0 b := by
   intro x hx
@@ -32,11 +32,11 @@ private theorem laneB_open_box_subset_hatBox (b : ℤ × ℤ) :
  
 
 
-theorem laneB_short_piece_of_radial_path
+theorem partB_short_piece_of_radial_path
     {R : ℝ} (hR : 24 ≤ R) {G : ℝ → ℂ} {z w : ℂ}
     (hG : IsPiecewiseC1Path G z w)
     (hz : ‖z‖ = R) (hw : ‖w‖ = 2 * R) :
-    ∃ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+    ∃ b ∈ partBBoundaryBlocks (partBGridRadius R),
       ∃ u v : ℝ, 0 ≤ u ∧ u < v ∧ v ≤ 1 ∧
         (∀ r ∈ Icc u v, revPath G r ∈ T20D.hatBox 0 b) ∧
         ∃ j ∈ T20D.shortJ 0 b,
@@ -45,7 +45,7 @@ theorem laneB_short_piece_of_radial_path
   have hstart : ‖G 0‖ = R := by rw [hG.source]; exact hz
   have hend : ‖G 1‖ = 2 * R := by rw [hG.target]; exact hw
   obtain ⟨t, ht, b, hb, hvisit⟩ :=
-    laneB_annulus_crossing_visits_boundaryFamily hR hG.continuousOn hstart hend
+    partB_annulus_crossing_visits_boundaryFamily hR hG.continuousOn hstart hend
   have hrev : IsPiecewiseC1Path (revPath G) w z :=
     isPiecewiseC1Path_revPath hG
   have ht' : 1 - t ∈ Icc (0 : ℝ) 1 := ⟨by linarith [ht.2], by linarith [ht.1]⟩
@@ -56,8 +56,8 @@ theorem laneB_short_piece_of_radial_path
       Ioo (((b.2 : ℝ) - 1) * (2 : ℝ)⁻¹ ^ 0) (((b.2 : ℝ) + 2) * (2 : ℝ)⁻¹ ^ 0) := by
     simp only [pow_zero, mul_one]
     intro hmem
-    have hbox := laneB_open_box_subset_hatBox b hmem
-    have hne := laneB_inner_sphere_outside_boundary_hatBox hR hb hz
+    have hbox := partB_open_box_subset_hatBox b hmem
+    have hne := partB_inner_sphere_outside_boundary_hatBox hR hb hz
     apply hne
     simpa [revPath, hG.source] using hbox
   obtain ⟨u, v, hu, huv, hv, hbox, j, hj, hadm⟩ :=

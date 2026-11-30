@@ -17,7 +17,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
 theorem j1_round_outer_radius_eq {K m : ℕ} (hmK : m ≤ K) :
-    2 * LaneCInputs.sourceRadius K m =
+    2 * PartCInputs.sourceRadius K m =
       (2 : ℝ) ^ (m + 1) * (2 : ℝ)⁻¹ ^ K := by
   rw [← j1_round_radius_eq hmK, pow_succ]
   ring
@@ -42,21 +42,21 @@ theorem j1_nearby_round_oscillation_bad_event :
     fun b => j1SourceCross K m b.1
   let v : {b // b ∈ j1NearbyIdx K} → ℂ :=
     fun b => T20.dyCenter K b.1
-  have hr : 2 * LaneCInputs.sourceRadius K m ≤ 1 := by
-    simpa only [LaneCInputs.sourceRadius] using
-      (laneB_large_radius_le_one hmK)
-  have hrad : 2 * LaneCInputs.sourceRadius K m ≤
+  have hr : 2 * PartCInputs.sourceRadius K m ≤ 1 := by
+    simpa only [PartCInputs.sourceRadius] using
+      (partB_large_radius_le_one hmK)
+  have hrad : 2 * PartCInputs.sourceRadius K m ≤
       (2 : ℝ) ^ (m + 1) * (2 : ℝ)⁻¹ ^ K :=
     (j1_round_outer_radius_eq (by omega : m ≤ K)).le
   have h := htail hW K A v
-    (2 * LaneCInputs.sourceRadius K m) ((2 : ℝ) ^ (m + 1)) x
+    (2 * PartCInputs.sourceRadius K m) ((2 : ℝ) ^ (m + 1)) x
     hr (by positivity) hx hrad
     (fun b => j1_nearbyIdx_center b.2)
     (by
       intro b z hz
       change dist z (T20.dyCenter K b.1) ∈
-        Icc (LaneCInputs.sourceRadius K m)
-          (2 * LaneCInputs.sourceRadius K m) at hz
+        Icc (PartCInputs.sourceRadius K m)
+          (2 * PartCInputs.sourceRadius K m) at hz
       exact mem_closedBall.mpr hz.2)
   have hevent :
       {ω | ∃ b ∈ j1NearbyIdx K,

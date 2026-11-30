@@ -29,7 +29,7 @@ variable {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₂]
   {P : Measure Ω} {P₂ : Measure Ω₂}
 
  
-theorem laneA_prob_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
+theorem partA_prob_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂ → ℝ}
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ)
     (R : MarkedRect) {S : Set ℝ} (hS : MeasurableSet S) :
     P {ω | lenObs ξ (phiMN W P 0 m) R ω ∈ S} =
@@ -40,13 +40,13 @@ theorem laneA_prob_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂
     P₂ (lenObs ξ (phiMN V P₂ 0 m) R ⁻¹' S)
   rw [← Measure.map_apply (measurable_lenObs hφW.cont hφW.meas R) hS,
     ← Measure.map_apply (measurable_lenObs hφV.cont hφV.meas R) hS,
-    laneA_law_lenObs_eq hW hV ξ m R]
+    partA_law_lenObs_eq hW hV ξ m R]
 
  
 
 
 
-theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -93,8 +93,8 @@ theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
       change lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω < _ at hω
       exact hω.le
     apply (measure_mono hset).trans
-    rw [laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
-    have hprob := laneA_prob_lenObs_eq hW hW₀ ξ m (rectAB 1 3)
+    rw [partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+    have hprob := partA_prob_lenObs_eq hW hW₀ ξ m (rectAB 1 3)
       (S := Set.Iic (T⁻¹ * ellN ξ W₀ P₀ m (ENNReal.ofReal p))) measurableSet_Iic
     change P {ω | lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω ≤ _} =
       P₀ {ω | lenObs ξ (phiMN W₀ P₀ 0 m) (rectAB 1 3) ω ≤ _} at hprob
@@ -117,9 +117,9 @@ theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
       change _ < lenObs ξ (phiMN W P 0 m) (rectAB 3 1) ω at hω
       exact hω.le
     apply (measure_mono hset).trans
-    rw [laneA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p),
-      laneA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
-    have hprob := laneA_prob_lenObs_eq hW hW₀ ξ m (rectAB 3 1)
+    rw [partA_LambdaN_eq hW hW₀ ξ m (ENNReal.ofReal p),
+      partA_ellN_eq hW hW₀ ξ m (ENNReal.ofReal p)]
+    have hprob := partA_prob_lenObs_eq hW hW₀ ξ m (rectAB 3 1)
       (S := Set.Ici (T * LambdaN ξ W₀ P₀ m (ENNReal.ofReal p) *
         ellN ξ W₀ P₀ m (ENNReal.ofReal p))) measurableSet_Ici
     change P {ω | T * LambdaN ξ W₀ P₀ m (ENNReal.ofReal p) *
@@ -133,7 +133,7 @@ theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
 
  
 
-private theorem laneA_log_ratio_bound {T : ℝ} (hT : 3 < T)
+private theorem partA_log_ratio_bound {T : ℝ} (hT : 3 < T)
     (hTup : T ≤ Real.exp 2) :
     (Real.log T)^2 / Real.log (Real.log T) ≤
       4 / Real.log (Real.log 3) := by
@@ -155,7 +155,7 @@ private theorem laneA_log_ratio_bound {T : ℝ} (hT : 3 < T)
 
  
 
-theorem laneA_unit_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
+theorem partA_unit_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧ 0 < Cpos ∧ 0 < cPos ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -171,7 +171,7 @@ theorem laneA_unit_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
             ENNReal.ofReal (Cpos * Real.exp
               (-cPos * (Real.log T)^2 / Real.log (Real.log T)))) := by
   obtain ⟨p, Cneg, cNeg, Cpos, cPos, hp, hpHalf, hCneg, hcNeg,
-    hCpos, hcPos, htail⟩ := laneA_unit_rectangle_tails_largeT hξ
+    hCpos, hcPos, htail⟩ := partA_unit_rectangle_tails_largeT hξ
   have hlog3 : 1 < Real.log 3 := by
     have h := Real.log_three_gt_d9
     linarith
@@ -196,7 +196,7 @@ theorem laneA_unit_rectangle_tails {ξ : ℝ} (hξ : 0 < ξ) :
         (le_add_of_nonneg_right (Real.exp_pos _).le) he
     · have hTup : T ≤ Real.exp 2 := le_of_not_gt hbig
       have : IsProbabilityMeasure P := hW.isProbabilityMeasure
-      have hq := laneA_log_ratio_bound hT hTup
+      have hq := partA_log_ratio_bound hT hTup
       have hq' : (Real.log T)^2 / Real.log (Real.log T) ≤ M := hq
       have hprod : 0 ≤ cPos * (M -
           (Real.log T)^2 / Real.log (Real.log T)) := by

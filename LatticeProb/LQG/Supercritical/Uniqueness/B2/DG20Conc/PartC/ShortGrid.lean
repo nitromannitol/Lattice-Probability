@@ -22,23 +22,23 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF
 
-def laneCShortBlocks : Finset (ℤ × ℤ) :=
+def partCShortBlocks : Finset (ℤ × ℤ) :=
   Finset.Icc (-24 : ℤ) 32 ×ˢ Finset.Icc (-24 : ℤ) 32
 
 open Classical in
-def laneCShortRects : Finset (Circle × ℂ) :=
-  laneCShortBlocks.biUnion (T20D.shortJ 3)
+def partCShortRects : Finset (Circle × ℂ) :=
+  partCShortBlocks.biUnion (T20D.shortJ 3)
 
 open Classical in
-theorem laneCShortRects_eq :
-    laneCShortRects = laneCShortBlocks.biUnion (T20D.shortJ 3) := rfl
+theorem partCShortRects_eq :
+    partCShortRects = partCShortBlocks.biUnion (T20D.shortJ 3) := rfl
 
  
 
-theorem laneC_short_grid_covers {z : ℂ}
+theorem partC_short_grid_covers {z : ℂ}
     (hre : z.re ∈ Icc (-3 : ℝ) 4)
     (him : z.im ∈ Icc (-3 : ℝ) 4) :
-    ∃ b ∈ laneCShortBlocks, z ∈ T20.dyBlock 3 b := by
+    ∃ b ∈ partCShortBlocks, z ∈ T20.dyBlock 3 b := by
   let b : ℤ × ℤ := (⌊8 * z.re⌋, ⌊8 * z.im⌋)
   have hxlo : (-24 : ℤ) ≤ b.1 := by
     dsimp [b]
@@ -61,30 +61,30 @@ theorem laneC_short_grid_covers {z : ℂ}
     push_cast
     linarith [him.2]
   refine ⟨b, ?_, ?_⟩
-  · simp only [laneCShortBlocks, Finset.mem_product, Finset.mem_Icc]
+  · simp only [partCShortBlocks, Finset.mem_product, Finset.mem_Icc]
     exact ⟨⟨hxlo, hxhi⟩, hylo, hyhi⟩
   · simp only [T20.dyBlock, pow_succ, pow_zero, Complex.mem_reProdIm, mem_Icc]
     constructor <;> constructor <;> dsimp [b] <;>
       nlinarith [Int.floor_le (8 * z.re), Int.lt_floor_add_one (8 * z.re),
         Int.floor_le (8 * z.im), Int.lt_floor_add_one (8 * z.im)]
 
-theorem laneC_shortRects_card_le : (laneCShortRects.card : ℝ) ≤ 12996 := by
+theorem partC_shortRects_card_le : (partCShortRects.card : ℝ) ≤ 12996 := by
   classical
-  have hcard : laneCShortRects.card ≤
-      ∑ b ∈ laneCShortBlocks, (T20D.shortJ 3 b).card := Finset.card_biUnion_le
-  have hsum : (∑ b ∈ laneCShortBlocks, (T20D.shortJ 3 b).card) ≤
-      4 * laneCShortBlocks.card := by
+  have hcard : partCShortRects.card ≤
+      ∑ b ∈ partCShortBlocks, (T20D.shortJ 3 b).card := Finset.card_biUnion_le
+  have hsum : (∑ b ∈ partCShortBlocks, (T20D.shortJ 3 b).card) ≤
+      4 * partCShortBlocks.card := by
     calc
-      _ ≤ ∑ _b ∈ laneCShortBlocks, 4 :=
+      _ ≤ ∑ _b ∈ partCShortBlocks, 4 :=
         Finset.sum_le_sum (fun b _ => T20D.card_shortJ_le 3 b)
       _ = _ := by simp [mul_comm]
-  have hblocks : laneCShortBlocks.card = 3249 := by
-    simp [laneCShortBlocks, Int.card_Icc]
-  exact_mod_cast (by omega : laneCShortRects.card ≤ 12996)
+  have hblocks : partCShortBlocks.card = 3249 := by
+    simp [partCShortBlocks, Int.card_Icc]
+  exact_mod_cast (by omega : partCShortRects.card ≤ 12996)
 
  
 
-theorem laneC_short_hatBox_dist_lt_half {b : ℤ × ℤ} {x y : ℂ}
+theorem partC_short_hatBox_dist_lt_half {b : ℤ × ℤ} {x y : ℂ}
     (hx : x ∈ T20.dyBlock 3 b) (hy : y ∈ T20D.hatBox 3 b) :
     dist x y < (1 / 2 : ℝ) := by
   have hs : (2 : ℝ)⁻¹ ^ (3 : ℕ) = 1 / 8 := by norm_num
@@ -119,6 +119,6 @@ theorem laneC_short_hatBox_dist_lt_half {b : ℤ × ℤ} {x y : ℂ}
     _ = ‖y - x‖ := norm_sub_rev x y
     _ < 1 / 2 := hlt
 
-attribute [irreducible] laneCShortBlocks laneCShortRects
+attribute [irreducible] partCShortBlocks partCShortRects
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

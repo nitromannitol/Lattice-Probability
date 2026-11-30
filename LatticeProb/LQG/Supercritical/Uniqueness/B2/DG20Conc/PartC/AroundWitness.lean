@@ -22,7 +22,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric
 
-theorem laneC_exists_around_witness_of_lt
+theorem partC_exists_around_witness_of_lt
     (D : ContMetric) (A E F : Set ℂ) {M : ℝ≥0∞}
     (hM : D.aroundDist A E F < M) :
     ∃ a b : ℝ, ∃ P : ℝ → ℂ,

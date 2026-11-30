@@ -21,7 +21,7 @@ theorem j1_block_around_le
     {K n : ℕ} (hKn : K ≤ n) (ξ : ℝ) (i : Bool) (v : ℂ) (ω : Ω) :
     (lfppContMetric ξ (fun z => phiMN W P K n z ω)
       ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-      (laneBBlockAround i v K) (j1BlockInner i v K)
+      (partBBlockAround i v K) (j1BlockInner i v K)
       (j1BlockOuter i v K) ≤
     ENNReal.ofReal ((2 : ℝ)⁻¹ ^ K) *
       (lfppContMetric ξ (fun z => phiMN W P K n
@@ -30,8 +30,8 @@ theorem j1_block_around_le
           (show Continuous (fun z : ℂ =>
             (((2 : ℝ)⁻¹ ^ K : ℝ) * z + j1BlockAffineCenter v K)) by
               fun_prop))).aroundDist
-          (laneCUnitUaround i) (laneCUnitInner i)
-          (laneCUnitOuter i) := by
+          (partCUnitUaround i) (partCUnitInner i)
+          (partCUnitOuter i) := by
   let r : ℝ := (2 : ℝ)⁻¹ ^ K
   let c := j1BlockAffineCenter v K
   have hr : 0 < r := by dsimp [r]; positivity
@@ -43,9 +43,9 @@ theorem j1_block_around_le
   have hh := j1_aroundDist_image_affine_le ξ
     (fun z => phiMN W P K n z ω)
     ((isPhiVersion_phiMN hW hKn).cont ω)
-    (laneCUnitUaround i) (laneCUnitInner i) (laneCUnitOuter i)
+    (partCUnitUaround i) (partCUnitInner i) (partCUnitOuter i)
     hr c
-  simp only [laneBBlockAround, j1BlockInner, j1BlockOuter, ← hF]
+  simp only [partBBlockAround, j1BlockInner, j1BlockOuter, ← hF]
   simpa only [r, c, add_comm] using hh
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

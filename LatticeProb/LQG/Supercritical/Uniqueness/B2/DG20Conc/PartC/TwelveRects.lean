@@ -14,45 +14,45 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric LQGMetric.DDDF
 
-def laneCDoublePrimeTwelveRect (j : Fin 12) : MarkedRect :=
-  if h : j.val < 8 then laneCDoublePrimeLongRect ⟨j.val, h⟩ else
+def partCDoublePrimeTwelveRect (j : Fin 12) : MarkedRect :=
+  if h : j.val < 8 then partCDoublePrimeLongRect ⟨j.val, h⟩ else
     match j.val with
-    | 8 => laneCTopConnector
-    | 9 => laneCBottomConnector
-    | 10 => laneCLeftConnector
-    | _ => laneCRightConnector
+    | 8 => partCTopConnector
+    | 9 => partCBottomConnector
+    | 10 => partCLeftConnector
+    | _ => partCRightConnector
 
-theorem laneC_twelve_rect_nonneg (j : Fin 12) :
-    0 ≤ (laneCDoublePrimeTwelveRect j).w ∧
-      0 ≤ (laneCDoublePrimeTwelveRect j).h := by
+theorem partC_twelve_rect_nonneg (j : Fin 12) :
+    0 ≤ (partCDoublePrimeTwelveRect j).w ∧
+      0 ≤ (partCDoublePrimeTwelveRect j).h := by
   fin_cases j <;>
-    norm_num [laneCDoublePrimeTwelveRect, laneCDoublePrimeLongRect,
-      laneCTopConnector, laneCBottomConnector,
-      laneCLeftConnector, laneCRightConnector]
+    norm_num [partCDoublePrimeTwelveRect, partCDoublePrimeLongRect,
+      partCTopConnector, partCBottomConnector,
+      partCLeftConnector, partCRightConnector]
 
-theorem laneC_twelve_rect_len_ne_top {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_twelve_rect_len_ne_top {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) (j : Fin 12) :
-    rectLen ξ f (laneCDoublePrimeTwelveRect j) ≠ ⊤ :=
-  rectLen_ne_top _ (laneC_twelve_rect_nonneg j).1
-    (laneC_twelve_rect_nonneg j).2 hf
+    rectLen ξ f (partCDoublePrimeTwelveRect j) ≠ ⊤ :=
+  rectLen_ne_top _ (partC_twelve_rect_nonneg j).1
+    (partC_twelve_rect_nonneg j).2 hf
 
-theorem laneC_twelve_rect_near_paths {ξ : ℝ} {f : ℂ → ℝ}
+theorem partC_twelve_rect_near_paths {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : Fin 12 → ℝ → ℂ,
       ∀ j : Fin 12,
-        AdmPath (laneCDoublePrimeTwelveRect j).toSet
-          (laneCDoublePrimeTwelveRect j).side₁
-          (laneCDoublePrimeTwelveRect j).side₂ (p j) ∧
+        AdmPath (partCDoublePrimeTwelveRect j).toSet
+          (partCDoublePrimeTwelveRect j).side₁
+          (partCDoublePrimeTwelveRect j).side₂ (p j) ∧
         lfppLen ξ f (p j) ≤
-          rectLen ξ f (laneCDoublePrimeTwelveRect j) + ENNReal.ofReal ε := by
+          rectLen ξ f (partCDoublePrimeTwelveRect j) + ENNReal.ofReal ε := by
   have hnear : ∀ j : Fin 12, ∃ p : ℝ → ℂ,
-      AdmPath (laneCDoublePrimeTwelveRect j).toSet
-        (laneCDoublePrimeTwelveRect j).side₁
-        (laneCDoublePrimeTwelveRect j).side₂ p ∧
+      AdmPath (partCDoublePrimeTwelveRect j).toSet
+        (partCDoublePrimeTwelveRect j).side₁
+        (partCDoublePrimeTwelveRect j).side₂ p ∧
       lfppLen ξ f p ≤
-        rectLen ξ f (laneCDoublePrimeTwelveRect j) + ENNReal.ofReal ε := by
+        rectLen ξ f (partCDoublePrimeTwelveRect j) + ENNReal.ofReal ε := by
     intro j
-    exact S6D.exists_near (laneC_twelve_rect_len_ne_top hf j) hε
+    exact S6D.exists_near (partC_twelve_rect_len_ne_top hf j) hε
   choose p hp using hnear
   exact ⟨p, hp⟩
 

@@ -28,7 +28,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
-theorem laneB_crossLen_compare_cutoff
+theorem partB_crossLen_compare_cutoff
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (Q : PsiParams) (ξ : ℝ)
     (ω : Ω) (m : ℕ) (U A B : Set ℂ)

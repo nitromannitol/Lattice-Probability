@@ -20,7 +20,7 @@ open LQGMetric LQGMetric.LFPP
  
 
 
-theorem laneB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
+theorem partB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
     {W : ℕ → ℝ → ℂ} {U : Set ℂ} {c : ℝ≥0∞}
     (hpiece : ∀ k ≤ N, ∃ a b : ℂ, IsPiecewiseC1Path (W k) a b)
     (hmap : ∀ k ≤ N, MapsTo (W k) (Icc (0 : ℝ) 1) U)
@@ -54,16 +54,16 @@ theorem laneB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
       obtain ⟨r, hr, her⟩ := htV n le_rfl ⟨s, hs, rfl⟩
       have hme : V r = W (n + 1) t := her.trans he
       obtain ⟨a', b', hpW⟩ := hpiece (n + 1) le_rfl
-      let V' := laneBMeetDetour V (W (n + 1)) r t
+      let V' := partBMeetDetour V (W (n + 1)) r t
       have hpV' : IsPiecewiseC1Path V' a b := by
-        exact laneB_meetDetour_piecewise hpV hpW hr ht hme
+        exact partB_meetDetour_piecewise hpV hpW hr ht hme
       have hmV' : MapsTo V' (Icc (0 : ℝ) 1) U :=
-        laneB_meetDetour_mapsTo hr ht hme hmV (hmap (n + 1) le_rfl)
+        partB_meetDetour_mapsTo hr ht hme hmV (hmap (n + 1) le_rfl)
       have htOld : V '' Icc (0 : ℝ) 1 ⊆ V' '' Icc (0 : ℝ) 1 :=
-        laneB_meetDetour_contains_base hr hme
+        partB_meetDetour_contains_base hr hme
       have htNew : W (n + 1) '' Icc (0 : ℝ) 1 ⊆
           V' '' Icc (0 : ℝ) 1 :=
-        laneB_meetDetour_contains_crossing hme
+        partB_meetDetour_contains_crossing hme
       refine ⟨V', a, b, hpV', hmV', ?_, ?_⟩
       · intro k hk
         rcases lt_or_eq_of_le hk with hlt | heq
@@ -72,7 +72,7 @@ theorem laneB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
           exact htNew
       · have hstep : lfppLen ξ f V' ≤
             lfppLen ξ f V + 3 * lfppLen ξ f (W (n + 1)) :=
-          laneB_meetDetour_len_le_add hr ht hme
+          partB_meetDetour_len_le_add hr ht hme
         calc
           lfppLen ξ f V' ≤ lfppLen ξ f V +
               3 * lfppLen ξ f (W (n + 1)) := hstep

@@ -22,7 +22,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA3_log_resampling_le
+theorem partA3_log_resampling_le
     {L Lcopy A : ℝ} (hL : 0 < L) (hLcopy : 0 < Lcopy)
     (hcopy : Lcopy ≤ L + A) :
     Real.log Lcopy - Real.log L ≤ A / L := by

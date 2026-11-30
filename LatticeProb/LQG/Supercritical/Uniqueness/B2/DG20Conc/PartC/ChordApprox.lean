@@ -27,7 +27,7 @@ open LQGMetric LQGMetric.LFPP
 
 open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
-theorem laneC_chord_cost_le_mul_distance
+theorem partC_chord_cost_le_mul_distance
     {ξ : ℝ} {φ : ℂ → ℝ} {z w : ℂ} {r m B δ : ℝ}
     (hr : 0 < r) (hm : 0 < m) (hδ : 0 ≤ δ)
     (hzw : ‖w - z‖ ≤ r)
@@ -60,7 +60,7 @@ theorem laneC_chord_cost_le_mul_distance
  
 
 
-theorem laneC_sampled_polygon_cost_le
+theorem partC_sampled_polygon_cost_le
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {P : ℝ → ℂ} {a b : ℝ} (t : ℕ → ℝ) (N : ℕ)
     (ht : Monotone t)

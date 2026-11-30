@@ -35,12 +35,12 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-private theorem laneA4_two_holder : (2 : ℝ).HolderConjugate 2 := by
+private theorem partA4_two_holder : (2 : ℝ).HolderConjugate 2 := by
   exact Real.holderConjugate_iff.mpr ⟨by norm_num, by norm_num⟩
 
  
 
-theorem laneA4_bad_max_conditional_holder
+theorem partA4_bad_max_conditional_holder
     {Ω ι : Type*} [MeasurableSpace Ω]
     (κ : Measure Ω) (s : Finset ι) (hs : s.Nonempty)
     (E : Set Ω) (hE : MeasurableSet E)
@@ -56,7 +56,7 @@ theorem laneA4_bad_max_conditional_holder
   have hInd : AEMeasurable ((Eᶜ).indicator (fun _ : Ω => (1 : ℝ≥0∞))) κ :=
     Measurable.aemeasurable ((measurable_const.indicator hE.compl))
   have hCS := ENNReal.lintegral_mul_le_Lp_mul_Lq κ
-    laneA4_two_holder hInd (hY i hi)
+    partA4_two_holder hInd (hY i hi)
   have hpoint :
       (fun x => (Eᶜ).indicator (fun _ : Ω => (1 : ℝ≥0∞)) x * Y i x) =
         (Eᶜ).indicator (Y i) := by
@@ -82,7 +82,7 @@ theorem laneA4_bad_max_conditional_holder
  
 
 
-theorem laneA4_bad_max_L2_of_conditional_moments
+theorem partA4_bad_max_L2_of_conditional_moments
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (q M B : Ω → ℝ≥0∞)
     (hq : AEMeasurable q P) (hM : AEMeasurable M P)
@@ -101,7 +101,7 @@ theorem laneA4_bad_max_L2_of_conditional_moments
   have hq2 : (∫⁻ ω, q ω ^ (2 : ℝ) ∂P) ≤ δ :=
     (lintegral_mono hqSq).trans hprob
   have hholder := ENNReal.lintegral_mul_le_Lp_mul_Lq P
-    laneA4_two_holder hq hM
+    partA4_two_holder hq hM
   calc
     (∫⁻ ω, B ω ^ (2 : ℝ) ∂P) ≤
         ∫⁻ ω, q ω * M ω ∂P := lintegral_mono hpoint

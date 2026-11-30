@@ -26,7 +26,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
  
-def laneCDoublePrimeLongRect (j : Fin 8) : MarkedRect :=
+def partCDoublePrimeLongRect (j : Fin 8) : MarkedRect :=
   match j.val with
   | 0 => ⟨-2, 2, 3, 1, true⟩
   | 1 => ⟨0, 2, 3, 1, true⟩
@@ -38,15 +38,15 @@ def laneCDoublePrimeLongRect (j : Fin 8) : MarkedRect :=
   | _ => ⟨2, 0, 1, 3, false⟩
 
  
-theorem laneC_double_prime_long_rect_subset (j : Fin 8) :
-    (laneCDoublePrimeLongRect j).toSet ⊆ laneCDoublePrimeCross := by
-  have hinner : interior laneCInnerCluster =
+theorem partC_double_prime_long_rect_subset (j : Fin 8) :
+    (partCDoublePrimeLongRect j).toSet ⊆ partCDoublePrimeCross := by
+  have hinner : interior partCInnerCluster =
       Ioo (-1 : ℝ) 2 ×ℂ Ioo (-1 : ℝ) 2 := by
-    simp [laneCInnerCluster, Complex.interior_reProdIm, interior_Icc]
+    simp [partCInnerCluster, Complex.interior_reProdIm, interior_Icc]
   intro z hz
   fin_cases j <;>
-    simp only [laneCDoublePrimeLongRect, MarkedRect.toSet, laneCDoublePrimeCross,
-      laneCOuterCluster, hinner, Complex.mem_reProdIm, mem_sdiff, mem_Icc,
+    simp only [partCDoublePrimeLongRect, MarkedRect.toSet, partCDoublePrimeCross,
+      partCOuterCluster, hinner, Complex.mem_reProdIm, mem_sdiff, mem_Icc,
       mem_Ioo] at hz ⊢ <;>
     rcases hz with ⟨⟨hxl, hxu⟩, ⟨hyl, hyu⟩⟩
   all_goals

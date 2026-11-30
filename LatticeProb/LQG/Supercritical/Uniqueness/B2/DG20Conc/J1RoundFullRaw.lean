@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_same_p_round_full_raw
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ CN cN CP cP CgN σN CgP σP : ℝ,
@@ -40,8 +40,8 @@ theorem j1_same_p_round_full_raw
             (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
             crossLenIn ξ (fun z => phiMN W P 0 n z ω)
               (j1SourceCross K m b)
-              (LaneCInputs.sourceInner K m b)
-              (LaneCInputs.sourceOuter K m b) <
+              (PartCInputs.sourceInner K m b)
+              (PartCInputs.sourceOuter K m b) <
             ENNReal.ofReal
               (T⁻¹ * ((2 : ℝ)⁻¹ ^ K * lambdaN ξ W P (n-K)))} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
@@ -55,9 +55,9 @@ theorem j1_same_p_round_full_raw
               (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
               (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
                 ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-                (LaneCInputs.sourceAround K m b)
-                (LaneCInputs.sourceInner K m b)
-                (LaneCInputs.sourceOuter K m b)} ≤
+                (PartCInputs.sourceAround K m b)
+                (PartCInputs.sourceInner K m b)
+                (PartCInputs.sourceOuter K m b)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
             ENNReal.ofReal (CP * Real.exp
               (-cP * (Real.log s)^2 / Real.log (Real.log s))) +

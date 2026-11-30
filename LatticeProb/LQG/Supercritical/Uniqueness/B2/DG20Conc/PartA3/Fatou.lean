@@ -26,7 +26,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
  
 
 
-theorem laneA3_fatou_eventual_visit_sum
+theorem partA3_fatou_eventual_visit_sum
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)
     (A : ι → ℝ≥0∞)
     (persistent : ι → Prop)
@@ -45,7 +45,7 @@ theorem laneA3_fatou_eventual_visit_sum
         intro i hi
         exact hpersistent i (Finset.mem_filter.mp hi).1
           (Finset.mem_filter.mp hi).2
-      obtain ⟨N, hN⟩ := laneA3_finite_persistent_visits t visit ht
+      obtain ⟨N, hN⟩ := partA3_finite_persistent_visits t visit ht
       refine ⟨N, ?_⟩
       intro j hj i hi hpi
       exact hN j hj i (Finset.mem_filter.mpr ⟨hi, hpi⟩)
@@ -64,7 +64,7 @@ theorem laneA3_fatou_eventual_visit_sum
 
 
 
-theorem laneA3_eventual_visit_mass_of_near_cost
+theorem partA3_eventual_visit_mass_of_near_cost
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)
     (A : ι → ℝ≥0∞) (persistent : ι → Prop)
     (hpersistent : ∀ i ∈ s, persistent i →
@@ -75,7 +75,7 @@ theorem laneA3_eventual_visit_mass_of_near_cost
     (∑ i ∈ s, if persistent i then A i else 0) ≤ limit := by
   calc
     _ ≤ liminf (fun j : ℕ => ∑ i ∈ s, if visit j i then A i else 0)
-        atTop := laneA3_fatou_eventual_visit_sum s visit A persistent hpersistent
+        atTop := partA3_fatou_eventual_visit_sum s visit A persistent hpersistent
     _ ≤ liminf cost atTop :=
       liminf_le_liminf (Filter.Eventually.of_forall hpay)
     _ = limit := hcost.liminf_eq

@@ -96,59 +96,59 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
 attribute [local instance] Classical.propDecidable
 
-theorem laneSourceIdx_subset_nearIdx (Q : PsiParams) (K : ℕ) :
-    laneSourceIdx Q K ⊆ T20B.nearIdx K := by
+theorem partSourceIdx_subset_nearIdx (Q : PsiParams) (K : ℕ) :
+    partSourceIdx Q K ⊆ T20B.nearIdx K := by
   intro b hb
   classical
-  unfold laneSourceIdx j1SourceIdx at hb
+  unfold partSourceIdx j1SourceIdx at hb
   exact j1_nearbyIdx_mem_nearIdx (Finset.mem_filter.mp hb).1
 
-theorem laneC1R_four_source_radius_lt_one (Q : PsiParams) (hε : Q.ε₀ ≤ 1) {K : ℕ}
-    (hK : 8 ≤ K) : 4 * LaneCInputs.sourceRadius K (laneBCoarseIndex Q K) < 1 ∧
-      laneBCoarseIndex Q K ≤ K := by
+theorem partC1R_four_source_radius_lt_one (Q : PsiParams) (hε : Q.ε₀ ≤ 1) {K : ℕ}
+    (hK : 8 ≤ K) : 4 * PartCInputs.sourceRadius K (partBCoarseIndex Q K) < 1 ∧
+      partBCoarseIndex Q K ≤ K := by
   have hK2 : 2 ≤ K := by omega
-  have hmK := laneB_coarseIndex_add_one_le Q K hε hK2
-  have h8 := laneC_source_outer_radius_lt_eighth hK hmK hε
-    (laneB_coarseIndex_radius Q K hK2).1
+  have hmK := partB_coarseIndex_add_one_le Q K hε hK2
+  have h8 := partC_source_outer_radius_lt_eighth hK hmK hε
+    (partB_coarseIndex_radius Q K hK2).1
   exact ⟨by linarith, by omega⟩
 
  
-theorem laneA3_across_sum_le.{u} :
+theorem partA3_across_sum_le.{u} :
   ∀ (Q : PsiParams), Q.ε₀ ≤ 1 → ∀ (ξ : ℝ) {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (W : WNSpace → Ω → ℝ) (n K : ℕ), 8 ≤ K →
     ∀ γ : ℕ → ℕ → Ω → ℝ → ℂ,
       (∀ j : ℕ, T20.IsNearGeodSel ξ Q W P (((j : ℝ) + 1)⁻¹) (γ j)) →
     ∀ ω : Ω,
       ∑ b ∈ T20B.nearIdx K,
-          (laneCEventualHit γ n K (laneBCoarseIndex Q K) b).indicator
-            (laneA3Across P W Q ξ n K b) ω ≤
-        (((4 * 2 ^ laneBCoarseIndex Q K + 1) ^ 2 : ℕ) : ℝ≥0∞) *
+          (partCEventualHit γ n K (partBCoarseIndex Q K) b).indicator
+            (partA3Across P W Q ξ n K b) ω ≤
+        (((4 * 2 ^ partBCoarseIndex Q K + 1) ^ 2 : ℕ) : ℝ≥0∞) *
           rectLen ξ (fun x => psiMN Q W P 0 n x ω) (rectAB 1 1) := by
   intro Q hε ξ Ω _ P W n K hK γ hγ ω
-  obtain ⟨hr4, hmK⟩ := laneC1R_four_source_radius_lt_one Q hε hK
-  exact laneA3R_eventual_hit_mass P W Q ξ n K _ hr4 γ hγ (T20B.nearIdx K) _
-    (fun q => laneA3R_overlap_card hmK _ q) ω
+  obtain ⟨hr4, hmK⟩ := partC1R_four_source_radius_lt_one Q hε hK
+  exact partA3R_eventual_hit_mass P W Q ξ n K _ hr4 γ hγ (T20B.nearIdx K) _
+    (fun q => partA3R_overlap_card hmK _ q) ω
 
  
-theorem laneA4_eventualHit_across_le.{u} :
+theorem partA4_eventualHit_across_le.{u} :
   ∀ (Q : PsiParams), Q.ε₀ ≤ 1 → ∀ (ξ : ℝ) {Ω : Type u} [MeasurableSpace Ω]
     (P : Measure Ω) (W : WNSpace → Ω → ℝ) (n K : ℕ), 8 ≤ K →
     ∀ γ : ℕ → ℕ → Ω → ℝ → ℂ,
       (∀ j : ℕ, T20.IsNearGeodSel ξ Q W P (((j : ℝ) + 1)⁻¹) (γ j)) →
     ∀ b ∈ T20B.nearIdx K,
-      ∀ ω ∈ laneCEventualHit γ n K (laneBCoarseIndex Q K) b,
-        laneA3Across P W Q ξ n K b ω ≤
+      ∀ ω ∈ partCEventualHit γ n K (partBCoarseIndex Q K) b,
+        partA3Across P W Q ξ n K b ω ≤
           rectLen ξ (fun x => psiMN Q W P 0 n x ω) (rectAB 1 1) := by
   intro Q hε ξ Ω _ P W n K hK γ hγ b _ ω hω
-  obtain ⟨hr4, -⟩ := laneC1R_four_source_radius_lt_one Q hε hK
-  have h := laneA3R_eventual_hit_mass P W Q ξ n K _ hr4 γ hγ {b} 1
+  obtain ⟨hr4, -⟩ := partC1R_four_source_radius_lt_one Q hε hK
+  have h := partA3R_eventual_hit_mass P W Q ξ n K _ hr4 γ hγ {b} 1
     (fun q => (Finset.card_filter_le _ _).trans (by simp)) ω
   rw [Finset.sum_singleton, Set.indicator_of_mem hω, Nat.cast_one, one_mul] at h
   exact h
 
  
 
-def laneA4Regular {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
+def partA4Regular {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
     (ξ Qe ζ : ℝ) (P : Measure Ω) (W : WNSpace → Ω → ℝ)
     (hW : IsWhiteNoise P W) (n K : ℕ) : Set Ω :=
   {ω | lenObs ξ (psiMN Q W P 0 n) (rectAB 1 1) ω ≤
@@ -157,29 +157,29 @@ def laneA4Regular {Ω : Type*} [MeasurableSpace Ω] (Q : PsiParams)
       ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ)))⁻¹ *
           (2 : ℝ) ^ (-(1 - ξ * Qe + ζ) * (K : ℝ)) * lambdaN ξ W P (n - K) ≤
         lenObs ξ (psiMN Q W P 0 n) (rectAB 1 1) ω ∧
-      ∀ b ∈ laneSourceIdx Q K,
-        ω ∉ j1RoundCutLowerEvent ξ Q W P K n (laneBCoarseIndex Q K)
+      ∀ b ∈ partSourceIdx Q K,
+        ω ∉ j1RoundCutLowerEvent ξ Q W P K n (partBCoarseIndex Q K)
           ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b ∧
-        ω ∉ j1RoundCutUpperEvent ξ Q W P hW K n (laneBCoarseIndex Q K)
+        ω ∉ j1RoundCutUpperEvent ξ Q W P hW K n (partBCoarseIndex Q K)
           ((2 : ℝ) ^ ((K : ℝ) ^ (2 / 3 : ℝ))) (lambdaN ξ W P (n - K)) b}
 
  
 
-theorem laneA4_hit_truncation_source.{u} :
+theorem partA4_hit_truncation_source.{u} :
   ∀ (Q : PsiParams), Q.ε₀ ≤ 1 → ∀ (ξ Qe ζ : ℝ), 0 < ξ →
     ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W) (n K : ℕ), 8 ≤ K → K ≤ n →
     ∀ γ : ℕ → ℕ → Ω → ℝ → ℂ,
       (∀ j : ℕ, T20.IsNearGeodSel ξ Q W P (((j : ℝ) + 1)⁻¹) (γ j)) →
-    ∀ b ∈ laneSourceIdx Q K,
-      laneCEventualHit γ n K (laneBCoarseIndex Q K) b ∩
-          laneA4Regular Q ξ Qe ζ P W hW n K ⊆
+    ∀ b ∈ partSourceIdx Q K,
+      partCEventualHit γ n K (partBCoarseIndex Q K) b ∩
+          partA4Regular Q ξ Qe ζ P W hW n K ⊆
         {ω | phiMN W P 0 K (T20.dyCenter K b) ω ≤
           (Qe + (ζ + 2 * (K : ℝ) ^ (-(1 / 3 : ℝ))) / ξ) *
             ((K : ℝ) * Real.log 2)} := by
   intro Q hε ξ Qe ζ hξ Ω _ P W hW n K hK hKn γ hγ b hb ω ⟨hF, h1, h2, h34⟩
-  have hbn := laneSourceIdx_subset_nearIdx Q K hb
-  have hacross := laneA4_eventualHit_across_le Q hε ξ P W n K hK γ hγ b hbn ω hF
+  have hbn := partSourceIdx_subset_nearIdx Q K hb
+  have hacross := partA4_eventualHit_across_le Q hε ξ P W n K hK γ hγ b hbn ω hF
   have hlow := (h34 b hb).1
   set φ := phiMN W P 0 K (T20.dyCenter K b) ω
   set lam := lambdaN ξ W P (n - K)
@@ -207,7 +207,7 @@ theorem laneA4_hit_truncation_source.{u} :
   
   have hlowr : ((2 : ℝ) ^ κ)⁻¹ * ((2 : ℝ)⁻¹ ^ K * lam) ≤ Real.exp (-ξ * φ) * Lr := by
     have hnot : ¬ (ENNReal.ofReal (Real.exp (-ξ * φ)) *
-        laneA3Across P W Q ξ n K b ω < ENNReal.ofReal (((2 : ℝ) ^ κ)⁻¹ *
+        partA3Across P W Q ξ n K b ω < ENNReal.ofReal (((2 : ℝ) ^ κ)⁻¹ *
           ((2 : ℝ)⁻¹ ^ K * lam))) := hlow
     push Not at hnot
     have h3 : ENNReal.ofReal (((2 : ℝ) ^ κ)⁻¹ * ((2 : ℝ)⁻¹ ^ K * lam)) ≤

@@ -27,7 +27,7 @@ open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
  
 
 
-theorem laneC_exists_polygon_in_open_square_cost_le
+theorem partC_exists_polygon_in_open_square_cost_le
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {P : ℝ → ℂ} (hP : ContinuousOn P (Icc (0 : ℝ) 1))
     {A : Set ℂ} (hA : IsOpen A)
@@ -51,11 +51,11 @@ theorem laneC_exists_polygon_in_open_square_cost_le
     have h0 := hKR (show P 0 ∈ K from ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)
     exact (dist_nonneg : 0 ≤ dist (P 0) (0 : ℂ)).trans h0
   obtain ⟨N, t, ht0, ht1, htmono, htmem, hstep, hpoly, hcost⟩ :=
-    laneC_exists_polygon_cost_le_continuous_length
+    partC_exists_polygon_cost_le_continuous_length
       (ξ := ξ) hφ hP hR hδ hd (fun u hu => hKR ⟨u, hu, rfl⟩)
   let γ := polygonPath (fun i => P (t i)) N
   refine ⟨γ, hpoly, ?_, ?_, hcost⟩
-  · apply laneC_polygon_mem_of_segments
+  · apply partC_polygon_mem_of_segments
     · simpa only [ht0] using hPA 0 ⟨le_rfl, zero_le_one⟩
     · intro i hi u hu
       have hcenter : P (t i) ∈ K := ⟨t i, htmem i hi.le, rfl⟩
@@ -70,7 +70,7 @@ theorem laneC_exists_polygon_in_open_square_cost_le
  
 
 
-theorem laneC_exists_polygon_in_open_square_cost_lt
+theorem partC_exists_polygon_in_open_square_cost_lt
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
     {P : ℝ → ℂ} (hP : ContinuousOn P (Icc (0 : ℝ) 1))
     {A : Set ℂ} (hA : IsOpen A)
@@ -86,7 +86,7 @@ theorem laneC_exists_polygon_in_open_square_cost_lt
   let δ := η / (M + 1)
   have hδ : 0 < δ := div_pos hη (by linarith)
   obtain ⟨γ, hγ, hγA, hγS, hcost⟩ :=
-    laneC_exists_polygon_in_open_square_cost_le (ξ := ξ) hφ hP hA hPA hPS hδ
+    partC_exists_polygon_in_open_square_cost_le (ξ := ξ) hφ hP hA hPA hPS hδ
   refine ⟨γ, hγ, hγA, hγS, ?_⟩
   have hmul : (1 + δ) * M < M + η := by
     dsimp [δ]

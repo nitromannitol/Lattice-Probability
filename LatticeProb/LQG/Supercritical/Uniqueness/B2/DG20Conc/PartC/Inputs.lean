@@ -28,7 +28,7 @@ noncomputable section
 open Set MeasureTheory Metric
 open scoped ENNReal
 
-namespace SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInputs
+namespace SupercriticalLQGUniqueness.B2.DG20Conc.PartCInputs
 
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
@@ -47,4 +47,4 @@ def sourceOuter (K m : ℕ) (b : ℤ × ℤ) : Set ℂ :=
   sphere (T20.dyCenter K b) (2 * sourceRadius K m)
 
  
-end SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInputs
+end SupercriticalLQGUniqueness.B2.DG20Conc.PartCInputs

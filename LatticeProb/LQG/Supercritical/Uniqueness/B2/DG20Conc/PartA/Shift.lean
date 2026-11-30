@@ -23,7 +23,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
-theorem laneA_shifted_log_rate {G T : ℝ} (hG : 1 ≤ G)
+theorem partA_shifted_log_rate {G T : ℝ} (hG : 1 ≤ G)
     (hT : max (3 * G) (G^2) < T) :
     (Real.log T)^2 / (4 * Real.log (Real.log T)) ≤
       (Real.log (T / G))^2 / Real.log (Real.log (T / G)) := by
@@ -73,7 +73,7 @@ theorem laneA_shifted_log_rate {G T : ℝ} (hG : 1 ≤ G)
 
  
 
-theorem laneA_bounded_log_rate {T B : ℝ} (hT : 3 < T) (hB : T ≤ B) :
+theorem partA_bounded_log_rate {T B : ℝ} (hT : 3 < T) (hB : T ≤ B) :
     (Real.log T)^2 / Real.log (Real.log T) ≤
       (Real.log B)^2 / Real.log (Real.log 3) := by
   have hlog3 : 1 < Real.log 3 := by
@@ -95,7 +95,7 @@ theorem laneA_bounded_log_rate {T B : ℝ} (hT : 3 < T) (hB : T ≤ B) :
 
  
 
-theorem laneA_rescale_upper_tail {Ω : Type*} [MeasurableSpace Ω]
+theorem partA_rescale_upper_tail {Ω : Type*} [MeasurableSpace Ω]
     (P : Measure Ω) [IsProbabilityMeasure P] (A : Ω → ℝ≥0∞)
     (L R G C c : ℝ) (hR : 1 ≤ R) (hG : 1 ≤ G) (hC : 0 < C) (hc : 0 < c)
     (hraw : ∀ s : ℝ, 3 < s →
@@ -125,7 +125,7 @@ theorem laneA_rescale_upper_tail {Ω : Type*} [MeasurableSpace Ω]
       field_simp
     have h := hraw (T / G) hS
     rw [hth] at h
-    have hrate := laneA_shifted_log_rate hG hbig
+    have hrate := partA_shifted_log_rate hG hbig
     have he : Real.exp (-c * (Real.log (T / G))^2 /
         Real.log (Real.log (T / G))) ≤
         Real.exp (-(c / 4) * (Real.log T)^2 /
@@ -167,7 +167,7 @@ theorem laneA_rescale_upper_tail {Ω : Type*} [MeasurableSpace Ω]
           ENNReal.ofReal_le_ofReal hreal
   · have hTle : T ≤ B := le_of_not_gt hbig
     have hq : (Real.log T)^2 / Real.log (Real.log T) ≤ M :=
-      laneA_bounded_log_rate hT hTle
+      partA_bounded_log_rate hT hTle
     have hprod : 0 ≤ (c / 4) * (M -
         (Real.log T)^2 / Real.log (Real.log T)) := by
       exact mul_nonneg (by positivity) (sub_nonneg.mpr hq)

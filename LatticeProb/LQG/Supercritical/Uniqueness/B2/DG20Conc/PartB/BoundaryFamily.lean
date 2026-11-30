@@ -19,15 +19,15 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
 open LQGMetric.DDDF
 
-def laneBBoundaryBlocks (m : ℤ) : Finset (ℤ × ℤ) :=
+def partBBoundaryBlocks (m : ℤ) : Finset (ℤ × ℤ) :=
   let I := Finset.Icc (-m - 1) m
   ({m} ×ˢ I) ∪ ({-m - 1} ×ˢ I) ∪ (I ×ˢ {m}) ∪ (I ×ˢ {-m - 1})
 
-theorem laneB_mem_boundaryBlocks_iff {m : ℤ} {b : ℤ × ℤ} :
-    b ∈ laneBBoundaryBlocks m ↔
+theorem partB_mem_boundaryBlocks_iff {m : ℤ} {b : ℤ × ℤ} :
+    b ∈ partBBoundaryBlocks m ↔
       -m - 1 ≤ b.1 ∧ b.1 ≤ m ∧ -m - 1 ≤ b.2 ∧ b.2 ≤ m ∧
         (b.1 = m ∨ b.1 = -m - 1 ∨ b.2 = m ∨ b.2 = -m - 1) := by
-  simp only [laneBBoundaryBlocks, Finset.mem_union, Finset.mem_product,
+  simp only [partBBoundaryBlocks, Finset.mem_union, Finset.mem_product,
     Finset.mem_singleton, Finset.mem_Icc]
   constructor
   · rintro (((h1 | h2) | h3) | h4)
@@ -47,8 +47,8 @@ theorem laneB_mem_boundaryBlocks_iff {m : ℤ} {b : ℤ × ℤ} :
     · exact Or.inr ⟨⟨h1, h2⟩, h⟩
 
  
-theorem laneB_boundaryBlocks_card_le {m : ℤ} (hm : 0 ≤ m) :
-    ((laneBBoundaryBlocks m).card : ℝ) ≤ 8 * (m : ℝ) + 8 := by
+theorem partB_boundaryBlocks_card_le {m : ℤ} (hm : 0 ≤ m) :
+    ((partBBoundaryBlocks m).card : ℝ) ≤ 8 * (m : ℝ) + 8 := by
   let I := Finset.Icc (-m - 1) m
   let A := ({m} : Finset ℤ) ×ˢ I
   let B := ({-m - 1} : Finset ℤ) ×ˢ I
@@ -58,7 +58,7 @@ theorem laneB_boundaryBlocks_card_le {m : ℤ} (hm : 0 ≤ m) :
   have hB : B.card = I.card := by simp [B]
   have hC : C.card = I.card := by simp [C]
   have hD : D.card = I.card := by simp [D]
-  have hcard : (laneBBoundaryBlocks m).card ≤ 4 * I.card := by
+  have hcard : (partBBoundaryBlocks m).card ≤ 4 * I.card := by
     have h1 := Finset.card_union_le A B
     have h2 := Finset.card_union_le (A ∪ B) C
     have h3 := Finset.card_union_le (A ∪ B ∪ C) D
@@ -73,50 +73,50 @@ theorem laneB_boundaryBlocks_card_le {m : ℤ} (hm : 0 ≤ m) :
     have eInt : (((2 * m + 2).toNat : ℕ) : ℤ) = 2 * m + 2 :=
       Int.toNat_of_nonneg (by omega)
     exact_mod_cast eInt
-  have hreal : ((laneBBoundaryBlocks m).card : ℝ) ≤ 4 * (I.card : ℝ) := by
+  have hreal : ((partBBoundaryBlocks m).card : ℝ) ≤ 4 * (I.card : ℝ) := by
     exact_mod_cast hcard
   nlinarith [hI]
 
-theorem laneB_boundaryBlocks_card_le_linear {R : ℝ} (hR : 24 ≤ R) :
-    ((laneBBoundaryBlocks (laneBGridRadius R)).card : ℝ) ≤ 11 * R := by
-  have hm : 0 ≤ laneBGridRadius R := by
-    have h := (laneB_grid_radius_bounds hR).1
-    have : (0 : ℝ) ≤ (laneBGridRadius R : ℝ) := by linarith
+theorem partB_boundaryBlocks_card_le_linear {R : ℝ} (hR : 24 ≤ R) :
+    ((partBBoundaryBlocks (partBGridRadius R)).card : ℝ) ≤ 11 * R := by
+  have hm : 0 ≤ partBGridRadius R := by
+    have h := (partB_grid_radius_bounds hR).1
+    have : (0 : ℝ) ≤ (partBGridRadius R : ℝ) := by linarith
     exact_mod_cast this
-  have hc := laneB_boundaryBlocks_card_le hm
-  have hb := (laneB_grid_radius_bounds hR).2
+  have hc := partB_boundaryBlocks_card_le hm
+  have hb := (partB_grid_radius_bounds hR).2
   linarith
 
  
-theorem laneB_annulus_crossing_visits_boundaryFamily
+theorem partB_annulus_crossing_visits_boundaryFamily
     {R : ℝ} (hR : 24 ≤ R) {γ : ℝ → ℂ}
     (hγ : ContinuousOn γ (Set.Icc 0 1))
     (hstart : ‖γ 0‖ = R) (hend : ‖γ 1‖ = 2 * R) :
-    ∃ t ∈ Set.Icc (0 : ℝ) 1, ∃ b ∈ laneBBoundaryBlocks (laneBGridRadius R),
+    ∃ t ∈ Set.Icc (0 : ℝ) 1, ∃ b ∈ partBBoundaryBlocks (partBGridRadius R),
       γ t ∈ T20.dyBlock 0 b := by
   obtain ⟨t, ht, b, hb, hb1, hb2, hb3, hb4, hside⟩ :=
-    laneB_annulus_crossing_visits_boundary_block hR hγ hstart hend
-  exact ⟨t, ht, b, laneB_mem_boundaryBlocks_iff.mpr
+    partB_annulus_crossing_visits_boundary_block hR hγ hstart hend
+  exact ⟨t, ht, b, partB_mem_boundaryBlocks_iff.mpr
     ⟨hb1, hb2, hb3, hb4, hside⟩, hb⟩
 
  
 
-theorem laneB_boundary_hatBox_subset_open_annulus
+theorem partB_boundary_hatBox_subset_open_annulus
     {R : ℝ} (hR : 24 ≤ R) {b : ℤ × ℤ}
-    (hb : b ∈ laneBBoundaryBlocks (laneBGridRadius R)) :
+    (hb : b ∈ partBBoundaryBlocks (partBGridRadius R)) :
     T20D.hatBox 0 b ⊆
       {z : ℂ | R < dist z 0 ∧ dist z 0 < 2 * R} := by
-  let m := laneBGridRadius R
-  have houter := (laneB_grid_radius_bounds hR).2
-  have hinner := laneB_grid_buffer_inner hR
+  let m := partBGridRadius R
+  have houter := (partB_grid_radius_bounds hR).2
+  have hinner := partB_grid_buffer_inner hR
   obtain ⟨hb1l, hb1u, hb2l, hb2u, hside⟩ :=
-    laneB_mem_boundaryBlocks_iff.mp hb
+    partB_mem_boundaryBlocks_iff.mp hb
   have hb1l' : -(m : ℝ) - 1 ≤ (b.1 : ℝ) := by exact_mod_cast hb1l
   have hb1u' : (b.1 : ℝ) ≤ m := by exact_mod_cast hb1u
   have hb2l' : -(m : ℝ) - 1 ≤ (b.2 : ℝ) := by exact_mod_cast hb2l
   have hb2u' : (b.2 : ℝ) ≤ m := by exact_mod_cast hb2u
   intro z hz
-  apply laneB_bufferedSquareRing_subset_open_annulus (by linarith : 0 < R)
+  apply partB_bufferedSquareRing_subset_open_annulus (by linarith : 0 < R)
   obtain ⟨h1, h2, h3, h4⟩ := T20D.mem_hatBox hz
   have hcoord1 : |z.re| ≤ (5 / 4 : ℝ) * R := by
     apply abs_le.mpr
@@ -141,16 +141,16 @@ theorem laneB_boundary_hatBox_subset_open_annulus
 
  
 
-theorem laneB_inner_sphere_outside_boundary_hatBox
+theorem partB_inner_sphere_outside_boundary_hatBox
     {R : ℝ} (hR : 24 ≤ R) {b : ℤ × ℤ}
-    (hb : b ∈ laneBBoundaryBlocks (laneBGridRadius R))
+    (hb : b ∈ partBBoundaryBlocks (partBGridRadius R))
     {z : ℂ} (hz : ‖z‖ = R) : z ∉ T20D.hatBox 0 b := by
   intro hzbox
-  let m := laneBGridRadius R
-  have hm := (laneB_grid_radius_bounds hR).1
+  let m := partBGridRadius R
+  have hm := (partB_grid_radius_bounds hR).1
   have hzr : |z.re| ≤ R := (Complex.abs_re_le_norm z).trans_eq hz
   have hzi : |z.im| ≤ R := (Complex.abs_im_le_norm z).trans_eq hz
-  obtain ⟨_, _, _, _, hside⟩ := laneB_mem_boundaryBlocks_iff.mp hb
+  obtain ⟨_, _, _, _, hside⟩ := partB_mem_boundaryBlocks_iff.mp hb
   obtain ⟨h1, h2, h3, h4⟩ := T20D.mem_hatBox hzbox
   rcases hside with h | h | h | h
   · have h' : (b.1 : ℝ) = m := by exact_mod_cast h

@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_source_round_upper_union
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ A CP cP : ℝ,
@@ -38,9 +38,9 @@ theorem j1_source_round_upper_union
             ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
           (lfppContMetric ξ (fun z => phiMN W P K n z ω)
             ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-            (LaneCInputs.sourceAround K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b)} ≤
+            (PartCInputs.sourceAround K m b)
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b)} ≤
           ENNReal.ofReal ((5 : ℝ)^K) *
             ENNReal.ofReal (CP * Real.exp
               (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
@@ -53,9 +53,9 @@ theorem j1_source_round_upper_union
       ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (LaneCInputs.sourceAround K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b)}
+        (PartCInputs.sourceAround K m b)
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b)}
   have hblock : ∀ b ∈ T20B.nearIdx K,
       P (E b) ≤ ENNReal.ofReal (CP * (2 : ℝ)^m *
         Real.exp (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
@@ -86,9 +86,9 @@ theorem j1_source_round_upper_union
         ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (LaneCInputs.sourceAround K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b)} =
+        (PartCInputs.sourceAround K m b)
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b)} =
         P {ω | ∃ b ∈ T20B.nearIdx K, ω ∈ E b} := by rfl
     _ ≤ ((T20B.nearIdx K).card : ℝ≥0∞) *
       ENNReal.ofReal (CP * (2 : ℝ)^m *

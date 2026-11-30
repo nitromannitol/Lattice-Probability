@@ -11,13 +11,13 @@ import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.PartC.RepairedInputs
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-namespace SupercriticalLQGUniqueness.B2.DG20Conc.LaneBInputs
+namespace SupercriticalLQGUniqueness.B2.DG20Conc.PartBInputs
 
  
 
 
 def C1UnitBlockGeometry : Prop :=
-  LaneCRepairedInputs.UnitBlockGeometry
-    laneCUnitUcross laneCUnitUaround laneCUnitInner laneCUnitOuter
+  PartCRepairedInputs.UnitBlockGeometry
+    partCUnitUcross partCUnitUaround partCUnitInner partCUnitOuter
 
-end SupercriticalLQGUniqueness.B2.DG20Conc.LaneBInputs
+end SupercriticalLQGUniqueness.B2.DG20Conc.PartBInputs

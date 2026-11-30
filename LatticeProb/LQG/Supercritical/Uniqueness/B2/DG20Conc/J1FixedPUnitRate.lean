@@ -20,7 +20,7 @@ universe u
 
 theorem j1_fixed_p_unit_source_rates
     {ξ : ℝ} (hξ : 0 < ξ) :
-    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ LaneA2HasUnitTails.{u} ξ p ∧
+    ∃ p : ℝ, 0 < p ∧ p < 2⁻¹ ∧ PartA2HasUnitTails.{u} ξ p ∧
       ∀ (C : ℝ) (hC : 0 ≤ C), ∃ A₀ CN cN CP cP : ℝ,
       0 < A₀ ∧
       0 < CN ∧ 0 < cN ∧ 0 < CP ∧ 0 < cP ∧
@@ -33,7 +33,7 @@ theorem j1_fixed_p_unit_source_rates
         (hT : Real.exp ((A₀ + 5) * (C + 1) *
           Real.sqrt ((K : ℝ) + 1)) ≤ T),
         P {ω | crossLenIn ξ (fun z => phiMN W P 0 m z ω)
-          (laneCUnitUcross i) (laneCUnitInner i) (laneCUnitOuter i) <
+          (partCUnitUcross i) (partCUnitInner i) (partCUnitOuter i) <
           ENNReal.ofReal (T⁻¹ * lambdaN ξ W P m)} ≤
           ENNReal.ofReal (CN * Real.exp
             (-cN * (Real.log T)^2)) ∧
@@ -43,8 +43,8 @@ theorem j1_fixed_p_unit_source_rates
             ((isPhiVersion_phiMN hW (by omega : K ≤ K + m)).cont ω |>.comp
               (show Continuous (fun z : ℂ =>
                 (((2 : ℝ)⁻¹ ^ K : ℝ) * z + c)) by fun_prop))).aroundDist
-            (laneCUnitUaround i) (laneCUnitInner i)
-            (laneCUnitOuter i)} ≤
+            (partCUnitUaround i) (partCUnitInner i)
+            (partCUnitOuter i)} ≤
           ENNReal.ofReal (CP * Real.exp
             (-cP * (Real.log T)^2 /
               Real.log (Real.log T))) := by

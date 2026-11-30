@@ -19,7 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 universe u
 
 theorem j1_source_round_upper_pointwise
-    {ξ p : ℝ} (hunit : LaneA2HasUnitTails.{u} ξ p)
+    {ξ p : ℝ} (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (C : ℝ) (hC : 0 ≤ C) :
     ∃ R₀ A CP cP : ℝ,
@@ -37,9 +37,9 @@ theorem j1_source_round_upper_pointwise
           ENNReal.ofReal (T * lambdaN ξ W P (n - K)) <
           (lfppContMetric ξ (fun z => phiMN W P K n z ω)
             ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-            (LaneCInputs.sourceAround K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b)} ≤
+            (PartCInputs.sourceAround K m b)
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b)} ≤
           ENNReal.ofReal (CP * (2 : ℝ)^m * Real.exp
             (-cP * (Real.log T)^2 / Real.log (Real.log T))) := by
   obtain ⟨R₀, A, CP, cP, hR₀, hA, hCP, hcP, ht⟩ :=

@@ -30,9 +30,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 
 
-theorem laneA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
+theorem partA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
     {Ucross Uaround E F : Set ℂ} {N : ℝ}
-    (hgeom : LaneAInputs.RectAnnulusCover Ucross Uaround E F N)
+    (hgeom : PartAInputs.RectAnnulusCover Ucross Uaround E F N)
     (hlow : ∀ (m : ℕ) (T : ℝ), 3 < T →
       P {ω | lenObs ξ (phiMN W P 0 m) (rectAB 1 3) ω <
         T⁻¹ * ellN ξ W P m (ENNReal.ofReal p)} ≤
@@ -81,7 +81,7 @@ theorem laneA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
             T⁻¹ * ellN ξ W P m (ENNReal.ofReal p)} := measure_mono hsubset
       _ ≤ (Js.card : ℝ≥0∞) * ENNReal.ofReal
         (Cneg * Real.exp (-cNeg * (Real.log T)^2)) :=
-          laneA_short_family_tail hW hlow m Js us cs T hT
+          partA_short_family_tail hW hlow m Js us cs T hT
       _ ≤ ENNReal.ofReal N * ENNReal.ofReal
         (Cneg * Real.exp (-cNeg * (Real.log T)^2)) :=
           mul_le_mul_of_nonneg_right hcountS (zero_le : (0 : ℝ≥0∞) ≤ _)
@@ -114,7 +114,7 @@ theorem laneA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
       _ ≤ (Jl.card : ℝ≥0∞) * ENNReal.ofReal
         (Cpos * Real.exp (-cPos * (Real.log T)^2 /
           Real.log (Real.log T))) :=
-          laneA_long_family_tail hW hupp m Jl ul cl T hT
+          partA_long_family_tail hW hupp m Jl ul cl T hT
       _ ≤ ENNReal.ofReal N * ENNReal.ofReal
         (Cpos * Real.exp (-cPos * (Real.log T)^2 /
           Real.log (Real.log T))) :=

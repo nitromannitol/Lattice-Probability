@@ -29,18 +29,18 @@ theorem j1_round_full_upper_raw_of_fine_tail (ξ : ℝ) :
             (j1CoarseTailParameter ξ ((2 : ℝ) ^ (m + 1)) T * L) <
           (lfppContMetric ξ (fun z => phiMN W P K n z ω)
             ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-            (LaneCInputs.sourceAround K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b)} ≤ A) →
+            (PartCInputs.sourceAround K m b)
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b)} ≤ A) →
       P {ω | ∃ b ∈ j1NearbyIdx K,
         ENNReal.ofReal (T * ((2 : ℝ)⁻¹ ^ K * L)) <
           ENNReal.ofReal
             (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
             (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
               ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-              (LaneCInputs.sourceAround K m b)
-              (LaneCInputs.sourceInner K m b)
-              (LaneCInputs.sourceOuter K m b)} ≤
+              (PartCInputs.sourceAround K m b)
+              (PartCInputs.sourceInner K m b)
+              (PartCInputs.sourceOuter K m b)} ≤
         A + ENNReal.ofReal
           (C * 4 ^ K * Real.exp (-(Real.log
             (j1CoarseTailParameter ξ ((2 : ℝ) ^ (m + 1)) T))^2 /
@@ -66,9 +66,9 @@ theorem j1_round_full_upper_raw_of_fine_tail (ξ : ℝ) :
     {ω | ENNReal.ofReal (s * (r * L)) <
       (lfppContMetric ξ (fun z => phiMN W P K n z ω)
         ((isPhiVersion_phiMN hW hKn).cont ω)).aroundDist
-        (LaneCInputs.sourceAround K m b)
-        (LaneCInputs.sourceInner K m b)
-        (LaneCInputs.sourceOuter K m b)}
+        (PartCInputs.sourceAround K m b)
+        (PartCInputs.sourceInner K m b)
+        (PartCInputs.sourceOuter K m b)}
   have hFineTh : ENNReal.ofReal (s * (r * L)) =
       ENNReal.ofReal r * ENNReal.ofReal (s * L) := by
     rw [← ENNReal.ofReal_mul (by dsimp [r]; positivity)]
@@ -99,9 +99,9 @@ theorem j1_round_full_upper_raw_of_fine_tail (ξ : ℝ) :
           (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
           (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
             ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-            (LaneCInputs.sourceAround K m b)
-            (LaneCInputs.sourceInner K m b)
-            (LaneCInputs.sourceOuter K m b)} ≤
+            (PartCInputs.sourceAround K m b)
+            (PartCInputs.sourceInner K m b)
+            (PartCInputs.sourceOuter K m b)} ≤
       P {ω | ∃ b ∈ j1NearbyIdx K, ω ∈ E b} + P Bad := htr
     _ ≤ A + ENNReal.ofReal
         (C * 4 ^ K * Real.exp (-(Real.log s)^2 / (2 * σ))) :=

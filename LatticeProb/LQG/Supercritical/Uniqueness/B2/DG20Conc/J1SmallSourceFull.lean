@@ -29,7 +29,7 @@ def j1SmallFullLowerEvent {Ω : Type u} [MeasurableSpace Ω] (ξ : ℝ)
   {ω | ENNReal.ofReal
       (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
       crossLenIn ξ (fun z => phiMN W P 0 n z ω)
-        (laneBBlockAnnulus i (T20.dyCenter K b) K)
+        (partBBlockAnnulus i (T20.dyCenter K b) K)
         (j1BlockInner i (T20.dyCenter K b) K)
         (j1BlockOuter i (T20.dyCenter K b) K) <
       ENNReal.ofReal (T⁻¹ * ((2 : ℝ)⁻¹ ^ K * L))}
@@ -43,7 +43,7 @@ def j1SmallFullUpperEvent {Ω : Type u} [MeasurableSpace Ω]
         (Real.exp (-ξ * phiMN W P 0 K (T20.dyCenter K b) ω)) *
         (lfppContMetric ξ (fun z => phiMN W P 0 n z ω)
           ((isPhiVersion_phiMN hW (Nat.zero_le n)).cont ω)).aroundDist
-          (laneBBlockAround i (T20.dyCenter K b) K)
+          (partBBlockAround i (T20.dyCenter K b) K)
           (j1BlockInner i (T20.dyCenter K b) K)
           (j1BlockOuter i (T20.dyCenter K b) K)}
 

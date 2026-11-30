@@ -23,7 +23,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.S6 LQGMetric.WhiteNoise
  
 
 
-theorem laneA2_local_eq698
+theorem partA2_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)
     {ξ : ℝ} (hξ : 0 < ξ) :

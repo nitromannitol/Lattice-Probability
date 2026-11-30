@@ -25,7 +25,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
  
 
 
-theorem laneA3_across_mass_of_crossing_pieces
+theorem partA3_across_mass_of_crossing_pieces
     {ι : Type*} (s : Finset ι)
     (U E F : ι → Set ℂ) (γ : ℝ → ℂ) {z w : ℂ}
     (hγ : IsPiecewiseC1Path γ z w) (ξ : ℝ) (f : ℂ → ℝ)
@@ -53,7 +53,7 @@ theorem laneA3_across_mass_of_crossing_pieces
       · exact crossLenIn_le_setLIntegral_Ioo_rev hγ ha hac hc hU h.1 h.2
     exact hcross.trans (lintegral_mono_set
       (fun r hr => ⟨hr.1.le, hr.2.le⟩))
-  have hsum := laneA3_sum_paid_pieces_le s U γ (lenDens ξ f γ)
+  have hsum := partA3_sum_paid_pieces_le s U γ (lenDens ξ f γ)
     (fun i => crossLenIn ξ f (U i) (E i) (F i)) N hcard hpaid
   rwa [← lfppLen_eq] at hsum
 

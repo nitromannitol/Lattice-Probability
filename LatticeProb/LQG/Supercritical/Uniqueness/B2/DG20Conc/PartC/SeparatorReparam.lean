@@ -15,7 +15,7 @@ open LQGMetric
 
  
 
-theorem laneC_seg_image_Icc
+theorem partC_seg_image_Icc
     {ρ : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b) :
     (SupercriticalLQGUniqueness.B2.Strong.seg ρ a b) '' Icc (0 : ℝ) 1 =
       ρ '' Icc a b := by
@@ -39,7 +39,7 @@ theorem laneC_seg_image_Icc
 
  
 
-theorem laneC_separator_ratio_loop
+theorem partC_separator_ratio_loop
     (D : ContMetric)
     {ρ : ℝ → ℂ} {a b : ℝ} (hab : a ≤ b)
     (hρ : ContinuousOn ρ (Icc a b))
@@ -67,10 +67,10 @@ theorem laneC_separator_ratio_loop
     exact hρann _ (SupercriticalLQGUniqueness.B2.Strong.seg_param_mem ha hb hu)
   have hσsep : LQGMetric.Disconnects (σ '' Icc (0 : ℝ) 1)
       (sphere c r) (sphere c (2 * r)) := by
-    rw [laneC_seg_image_Icc hab]
+    rw [partC_seg_image_Icc hab]
     exact hsep
   obtain ⟨s, hs, t, ht, heq, hlen, G, hG, hGdef, hdeg⟩ :=
-    laneC_normalized_separator_ratio_loop D hσ hr hσann hv hσsep
+    partC_normalized_separator_ratio_loop D hσ hr hσann hv hσsep
   refine ⟨s, hs, t, ht, ?_, ?_, G, hG, hGdef, hdeg⟩
   · simpa only [SupercriticalLQGUniqueness.B2.Strong.seg_zero,
       SupercriticalLQGUniqueness.B2.Strong.seg_one] using heq

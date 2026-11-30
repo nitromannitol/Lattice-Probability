@@ -41,7 +41,7 @@ theorem b4_lambdaN_eq {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace �
     (hW : IsWhiteNoise P W) (hV : IsWhiteNoise P₂ V) (ξ : ℝ) (m : ℕ) :
     lambdaN ξ W P m = lambdaN ξ V P₂ m := by
   unfold lambdaN lenN lenMN
-  rw [laneA_law_lenObs_eq hW hV ξ m (rectAB 1 1)]
+  rw [partA_law_lenObs_eq hW hV ξ m (rectAB 1 1)]
 
  
 
@@ -128,8 +128,8 @@ theorem b4_exponentRelation_of_quantileRatioAllP (hJ2 : J2Defs.QuantileRatioAllP
     obtain ⟨B, hB⟩ := hJ2 ξ p hp (by linarith)
     exact ⟨B, hB P₀ W₀ hW₀⟩
   obtain ⟨C76, h76⟩ := b4_eq5_76_of_tight hW₀ hξ hΛ
-  obtain ⟨c, C', hc, hC', hwin⟩ := laneB_whiteNoise_median_window ξ Q hQ (ζ / 2) (by linarith)
-  obtain ⟨A, hA, habs⟩ := laneB_exp_sqrt_le_dyadic_power |C76| (ζ / 2) (by linarith)
+  obtain ⟨c, C', hc, hC', hwin⟩ := partB_whiteNoise_median_window ξ Q hQ (ζ / 2) (by linarith)
+  obtain ⟨A, hA, habs⟩ := partB_exp_sqrt_le_dyadic_power |C76| (ζ / 2) (by linarith)
   refine ⟨1 + A / c + A * C' + C' / c, by positivity, ?_⟩
   intro Ω _ P _ W hW n k hkn
   have hD0 : 0 < 1 + A / c + A * C' + C' / c := by positivity

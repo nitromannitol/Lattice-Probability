@@ -21,7 +21,7 @@ universe u
 
 theorem j1_round_source_cutoff_tails
     {ξ p : ℝ} (hξ : 0 < ξ)
-    (hunit : LaneA2HasUnitTails.{u} ξ p)
+    (hunit : PartA2HasUnitTails.{u} ξ p)
     (hp : 0 < p) (hpHalf : p < 2⁻¹)
     (Q : PsiParams) (hε : Q.ε₀ ≤ 1)
     (C : ℝ) (hC : 0 ≤ C) :
@@ -34,7 +34,7 @@ theorem j1_round_source_cutoff_tails
           Real.exp (C * Real.sqrt (K : ℝ)))
         (T : ℝ)
         (_hT : (2 : ℝ)^((K : ℝ)^((1 / 2 : ℝ) + 3 * Q.ε₀)) < T),
-        let m := laneBCoarseIndex Q K
+        let m := partBCoarseIndex Q K
         let I := j1SourceIdx K (j1SourceRadius Q K)
         let L := lambdaN ξ W P (n - K)
         P {ω | ∃ b ∈ I, ω ∈ j1RoundCutLowerEvent ξ Q W P K n m T L b} ≤
