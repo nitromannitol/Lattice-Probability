@@ -1,6 +1,7 @@
 import LatticeProb.Meta.LyonsAxioms
 import LatticeProb.Meta.AllMinorsAxioms
 import LatticeProb
+import LatticeProb.Analysis.DissipativeSkewVariational
 import LatticeProb.Meta.CopiedGraphAxioms
 import LatticeProb.Meta.DiskAlternationAxioms
 import LatticeProb.Meta.PairingMinorAxioms
@@ -480,6 +481,7 @@ library.
 /-! ### Dissipative-skew generators and their resolvents -/
 
 #print axioms LatticeProb.Analysis.DissipativeSkewPair.variational_bound
+#print axioms LatticeProb.Analysis.DissipativeSkewPair.resolventQuadratic_eq_sInf
 #print axioms LatticeProb.Analysis.integral_inner_operatorSemigroup_eq_resolvent
 
 /-! ### The Nash inequality on `ℤ²`, and the rate-two Poisson clock -/

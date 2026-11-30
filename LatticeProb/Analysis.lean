@@ -101,6 +101,7 @@ import LatticeProb.Analysis.CutoffEnergyScales.IntegratedCutoffEnergy
 import LatticeProb.Analysis.CutoffEnergyScales.JumpKernelScaleUpper
 import LatticeProb.Analysis.CutoffEnergyScales.QuenchedCutoffEnergy
 import LatticeProb.Analysis.DissipativeSkewOperator
+import LatticeProb.Analysis.DissipativeSkewVariational
 import LatticeProb.Analysis.DyadicMeshGeometry
 import LatticeProb.Analysis.Elementary.ContSums
 import LatticeProb.Analysis.Elementary.Fubini
