@@ -26,6 +26,50 @@ noncomputable def cutoffValueCoefficient (a : Fin d → Fin d → E (d := d) →
     (b : Fin d → E (d := d) → ℝ) (χ : E (d := d) → ℝ) : E (d := d) → ℝ :=
   (∑ i, ∑ j, a i j * secondPartial i j χ) + ∑ i, b i * partialDeriv i χ
 
+/-- The size of the cutoff commutator is linear in the bounds on its jets. -/
+theorem c0HolderNorm_cutoffCoefficients_le {σ : ℝ} {S : Set (E (d := d))}
+    (a : Fin d → Fin d → E (d := d) → ℝ) (b : Fin d → E (d := d) → ℝ) (χ : E (d := d) → ℝ)
+    {A M : ℝ≥0∞} (ha : ∀ i j, c0HolderNorm σ S (a i j) ≤ A)
+    (hb : ∀ i, c0HolderNorm σ S (b i) ≤ A)
+    (hχ₁ : ∀ i, c0HolderNorm σ S (partialDeriv i χ) ≤ M)
+    (hχ₂ : ∀ i j, c0HolderNorm σ S (secondPartial i j χ) ≤ M) :
+    (∀ i, c0HolderNorm σ S (cutoffDriftCoefficient a χ i) ≤ (2 * d) * A * M) ∧
+      c0HolderNorm σ S (cutoffValueCoefficient a b χ) ≤ (d * d + d) * A * M := by
+  constructor
+  · intro j
+    unfold cutoffDriftCoefficient
+    calc
+      _ ≤ ∑ _i : Fin d, (A + A) * M := by
+        refine (c0HolderNorm_finsetSum_le Finset.univ _).trans (Finset.sum_le_sum fun i _ => ?_)
+        exact (c0HolderNorm_mul_le _ _).trans (mul_le_mul'
+          ((c0HolderNorm_add_le _ _).trans (add_le_add (ha i j) (ha j i))) (hχ₁ i))
+      _ = _ := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+  · unfold cutoffValueCoefficient
+    calc
+      _ ≤ (∑ _i : Fin d, ∑ _j : Fin d, A * M) + ∑ _i : Fin d, A * M := by
+        refine (c0HolderNorm_add_le _ _).trans (add_le_add ?_ ?_)
+        · refine (c0HolderNorm_finsetSum_le Finset.univ _).trans (Finset.sum_le_sum fun i _ => ?_)
+          refine (c0HolderNorm_finsetSum_le Finset.univ _).trans (Finset.sum_le_sum fun j _ => ?_)
+          exact (c0HolderNorm_mul_le _ _).trans (mul_le_mul' (ha i j) (hχ₂ i j))
+        · refine (c0HolderNorm_finsetSum_le Finset.univ _).trans (Finset.sum_le_sum fun i _ => ?_)
+          exact (c0HolderNorm_mul_le _ _).trans (mul_le_mul' (hb i) (hχ₁ i))
+      _ = _ := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+
+/-- Away from the support of a cutoff, all its commutator coefficients vanish. -/
+theorem cutoffCoefficients_eq_zero_of_notMem_tsupport
+    (a : Fin d → Fin d → E (d := d) → ℝ) (b : Fin d → E (d := d) → ℝ)
+    {χ : E (d := d) → ℝ} {x : E (d := d)} (hx : x ∉ tsupport χ) :
+    (∀ j, cutoffDriftCoefficient a χ j x = 0) ∧ cutoffValueCoefficient a b χ x = 0 := by
+  have h₁ (i : Fin d) : partialDeriv i χ x = 0 :=
+    partialDeriv_eq_zero_of_notMem i hx
+  have h₂ : iteratedFDeriv ℝ 2 χ x = 0 :=
+    image_eq_zero_of_notMem_tsupport fun h => hx (tsupport_iteratedFDeriv_subset 2 h)
+  simp [cutoffDriftCoefficient, cutoffValueCoefficient, secondPartial, h₁, h₂, Finset.sum_apply]
+
 /-- A common finite Hölder bound for the coefficients of the cutoff commutator. -/
 theorem exists_c0HolderNorm_cutoffCoefficients_le {σ : ℝ} (hσ : 0 < σ) (hσ' : σ < 1)
     {S : Set (E (d := d))} (a : Fin d → Fin d → E (d := d) → ℝ)
