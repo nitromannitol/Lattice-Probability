@@ -929,3 +929,7 @@ library.
 #print axioms LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds
 #print axioms LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds
 #print axioms LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
+
+/-! ### Chordal SLE boundary hitting -/
+
+#print axioms QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds

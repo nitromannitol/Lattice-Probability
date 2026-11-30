@@ -188,6 +188,7 @@ status:
     CarneVaropoulos (Lyons-Peres, Theorem 13.4), GreenNorms (Bou-Rabee and
     Panagiotis, Section 3.1) and BallGreenBounds (the *Proved.lean files of
     LatticeProb/Walk/, LatticeProb/Sandpile/ and LatticeProb/Graph/),
+    the chordal SLE boundary hitting estimate (Lawler-Werness, Proposition 2.6),
     the Rellich-Kondrachov embedding in negative Sobolev order
     (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), the whole-plane Liouville graph
     dimension between 0 and 1 (Ding-Gwynne, Theorem 1.4), and six Gilbarg-Trudinger
@@ -777,6 +778,11 @@ alignment:
       module: "LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT"
       status: "proved"
       note: "Comparator challenge LatticeProbAudit/BinomialLocalCLT/."
+    - source: "Lawler-Werness, arXiv:1011.3551v4, Proposition 2.6"
+      lean: "QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds"
+      module: "LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBoundaryHitProved"
+      status: "proved"
+      note: "The boundary estimate for open disks about nonzero real points."
     - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorems 4.3.1 (d >= 3) and 4.4.4 (d = 2): the Green function and potential kernel asymptotics"
       lean: "LatticeProb.External.potentialKernelAsymptotics_holds"
       module: "LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptoticsProved"

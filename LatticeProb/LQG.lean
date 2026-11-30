@@ -4196,6 +4196,7 @@ import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingLogPolar
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingMain
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingODE
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingWirt
+import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBoundaryHitProved
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWExc2Poisson
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWFarDefs
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWFarSideCross
