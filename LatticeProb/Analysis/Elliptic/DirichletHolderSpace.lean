@@ -19,7 +19,7 @@ open scoped ENNReal Topology
 
 set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 512
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 variable {d : ℕ}
 private abbrev E := Fin d → ℝ
