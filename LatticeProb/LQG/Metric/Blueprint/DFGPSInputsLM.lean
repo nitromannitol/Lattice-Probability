@@ -28,7 +28,7 @@ LM Def 1.2 = `IsLocalMetric`.
 Readings (proposed DEVIATIONS entries BP-DF-5…7, see the P2-BP-DF report):
 * LM Cor 1.8 and Lemma 2.3 are stated for `U = ℂ` (decision D21; DFGPS uses only this case), the
   conditionally i.i.d. pair `(D, D̃)` given `h` is the canonical copy `condCopyMeasure` on
-  `Ω × ContMetric` (`Prob/MarkovAndConditionalLaws/CondCopies.lean`, the law of `(h, D, D̃)` is determined by that of
+  `Ω × ContMetric` (`Prob/ConditionalIndependence/CondCopies.lean`, the law of `(h, D, D̃)` is determined by that of
   `(h, D)`), and "`D` is a.s. determined by `h`" is `AEDeterminedBy D h P`.
 * LM Def 1.5 with `n = 1` is `IsXiAdditive2 ξ P h D D` (for one metric the joint σ-algebras of
   `IsJointlyLocalFam` coincide with the single ones).

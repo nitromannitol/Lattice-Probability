@@ -13,7 +13,7 @@ independent samples from the conditional law … To prove the lemma it suffices 
 `D = D'`" (here: the values `F(D) = F(D')` of one functional).
 
 * `t17v_aeDet_comp`: copy criterion for a functional `f ∘ Y` (from `aeDeterminedBy_of_condIndepEv_of_ae_eq`
-  and the conditional independence of the copy, Prob/MarkovAndConditionalLaws/CondCopies.lean).
+  and the conditional independence of the copy, Prob/ConditionalIndependence/CondCopies.lean).
 * `t17v_ae_eq_of_le_of_map_eq`: `U ≤ V` a.s. and `law U = law V` give `U = V` a.s. (through the
   bounded strictly increasing `arctan`); this replaces LM's "Symmetrically" (l. 984) since the two
   samples have the same law. Own elementary argument.

@@ -17,7 +17,7 @@ import LatticeProb.Prob.ConditionalIndependence.CondIndepDetermined
 `AEDeterminedBy Y X P` says that `Y` is almost surely a measurable function of `X` under `P`: there
 is a measurable `F` with `Y = F ∘ X` `P`-almost surely.
 
-The σ-algebra notion `AEDeterminedSigma` from `LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepDetermined` gives this
+The σ-algebra notion `AEDeterminedSigma` from `LatticeProb.Prob.ConditionalIndependence.CondIndepDetermined` gives this
 random-variable notion when the target `β` is standard Borel: if `σ(Y)` is almost surely determined
 by `σ(X)`, then `Y` is almost surely a measurable function of `X`.
 

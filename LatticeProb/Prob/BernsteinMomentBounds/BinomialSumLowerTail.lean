@@ -14,7 +14,7 @@ inequality for the binomial law gives
   `P[Σ_{i<K} τ i < a (q - δ) K] ≤ exp(-2 δ² K)`
 
 (`measureReal_sum_lt_le_of_condExp_ge`). This is the binomial concentration step of the iterated-conditioning
-argument of `LatticeProb.Prob.MarkovAndConditionalLaws.BinomialDomination`, specialised to the selection events `G k = Ω` and the
+argument of `LatticeProb.Prob.BernsteinMomentBounds.BinomialDomination`, specialised to the selection events `G k = Ω` and the
 success events `A k = {a ≤ τ k}`.
 
 When the `τ i` are independent, the hypothesis holds for the filtration of the strict past

@@ -9,7 +9,7 @@ given `P` is described by a probability kernel `κ` evaluated at an `X`-measurab
 `∫_a 1_{Φ ∈ β} = ∫_a κ(ξ, β)`.  Then `σ(Φ)` and `P` are conditionally independent given `X`
 (`LatticeProb.condIndepEv_of_kernel_markov`).  This is the form in which the Markov property at a
 stopping time (the future given the stopped past depends only on the state at the stopping time)
-enters the conditional independence criteria of `Prob/MarkovAndConditionalLaws/CondIndepEvChain.lean`.
+enters the conditional independence criteria of `Prob/ConditionalIndependence/CondIndepEvChain.lean`.
 -/
 
 set_option autoImplicit false
