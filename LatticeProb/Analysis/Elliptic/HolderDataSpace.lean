@@ -24,9 +24,7 @@ abbrev HolderPairs (S : Set (Fin d → ℝ)) := {p : S × S // p.1 ≠ p.2}
 abbrev HolderDataProduct (S : Set (Fin d → ℝ)) :=
   BoundedContinuousFunction S ℝ × BoundedContinuousFunction (HolderPairs S) ℝ
 
-/-- The closed subspace in which the second field is the actual difference
-quotient of the first. The product norm is the maximum of the two norms. -/
-noncomputable def holderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
+private noncomputable def closedHolderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
     ClosedSubmodule ℝ (HolderDataProduct S) where
   carrier := {f | ∀ p : HolderPairs S,
     f.2 p * radius ((p.1.1 : Fin d → ℝ) - (p.1.2 : Fin d → ℝ)) ^ σ =
@@ -53,6 +51,11 @@ noncomputable def holderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
       (BoundedContinuousFunction.evalCLM ℝ z).continuous.comp continuous_fst
     exact isClosed_eq (hquot.mul continuous_const) ((hf p.1.1).sub (hf p.1.2))
 
+/-- Compatible scalar Hölder data with the maximum of the two field norms. -/
+noncomputable abbrev holderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
+    Submodule ℝ (HolderDataProduct S) :=
+  (closedHolderDataSubmodule σ S).toSubmodule
+
 /-- Values alone determine a compatible scalar Hölder representative. -/
 theorem holderData_ext {σ : ℝ} {S : Set (Fin d → ℝ)}
     {F G : holderDataSubmodule σ S} (h : ∀ x : S, F.1.1 x = G.1.1 x) : F = G := by
@@ -72,7 +75,7 @@ theorem holderData_ext {σ : ℝ} {S : Set (Fin d → ℝ)}
 /-- The scalar Hölder data space is complete for its product norm. -/
 theorem completeSpace_holderData (σ : ℝ) (S : Set (Fin d → ℝ)) :
     CompleteSpace (holderDataSubmodule σ S) :=
-  (holderDataSubmodule σ S).isClosed.completeSpace_coe
+  (closedHolderDataSubmodule σ S).isClosed.completeSpace_coe
 
 /-- The scalar Hölder norm is controlled by the norm of its representative. -/
 theorem c0HolderNorm_le_of_holderData {σ : ℝ} {S : Set (Fin d → ℝ)}
