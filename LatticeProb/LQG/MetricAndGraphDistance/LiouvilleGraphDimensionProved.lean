@@ -1,3 +1,4 @@
+import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentCircleProfile
 import LatticeProb.LQG.MetricAndGraphDistance.LiouvilleGraphDimensionBridge
 
 /-!
@@ -11,17 +12,9 @@ open MeasureTheory Filter Topology
 
 namespace LatticeProb.LQG
 
-/-- The whole-plane graph-dimension statement follows from the radius-scale
-exponent between `0` and `1`. -/
-theorem wholePlaneLQGGraphDimension_of_lgdRatio
-    (h : ∀ (γ : ℝ), 0 < γ → γ < 2 →
-      ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-        (hC : Ω → (ℂ → ℝ) → ℝ) (hcirc : Ω → ℝ → ℂ → ℝ) (μ : Ω → Measure ℂ),
-        LatticeProb.Gauss.IsWholePlaneGFF P hC hcirc → IsLQGMeasureOfField P γ 0 hcirc μ →
-        ∀ᵐ ω ∂P, Tendsto (fun δ : ℝ =>
-          Real.log (LQGMetric.lgdDZZ (μ ω) δ 0 1).toNat / Real.log δ⁻¹)
-            (𝓝[>] 0) (𝓝 (LQGMetric.chiDZZ γ))) :
-    WholePlaneLQGGraphDimension := by
+/-- Ding–Gwynne, arXiv:1807.01072v3, Theorem 1.4 and (1.8), for the
+dyadic mass-scale graph distance between `0` and `1`. -/
+theorem wholePlaneLQGGraphDimension_holds : WholePlaneLQGGraphDimension := by
   intro γ hγ hγ2
   have hex := exists_isLGDExponent hγ hγ2
   have hχ : 0 < LQGMetric.chiDZZ γ := by
@@ -31,7 +24,7 @@ theorem wholePlaneLQGGraphDimension_of_lgdRatio
   refine ⟨LQGMetric.dGamma γ, ?_, ?_⟩
   · exact div_pos (by norm_num) hχ
   · intro Ω _ P _ hC hcirc μ hG hμ
-    filter_upwards [h γ hγ hγ2 Ω P hC hcirc μ hG hμ] with ω hω
+    filter_upwards [ae_tendsto_lgdRatio_zero_one hG hγ hγ2 hμ] with ω hω
     exact isLiouvilleGraphDimension_of_lgdRatio hχ hω
 
 end LatticeProb.LQG

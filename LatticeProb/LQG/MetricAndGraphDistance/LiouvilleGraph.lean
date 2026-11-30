@@ -18,7 +18,7 @@ the whole-plane field layer of `LatticeProb/Gauss/GFF.lean` (namespace `LatticeP
 * `LatticeProb.LQG.IsWholePlaneLQGDimension γ d`: `d > 0`, and for every whole-plane GFF realization with its γ-LQG
   measure `μ` (`α₀ = 0`), almost surely `IsLiouvilleGraphDimension (μ ω) 0 1 d`.
 * `LatticeProb.LQG.WholePlaneLQGGraphDimension`: the literature input of Ding and Gwynne (arXiv:1807.01072), Theorem 1.4, equation (1.8),
-  stated as a Prop only.
+  proved by `LatticeProb.LQG.wholePlaneLQGGraphDimension_holds`.
 
 Provenance. Adapted from the Lean formalization accompanying [Harmonic balls in Liouville quantum gravity,
 arXiv:2208.11795]: the definitions `IsLiouvilleGraphCover`, `liouvilleGraphDistance`, `liouvilleGraphExponent`,
@@ -71,14 +71,14 @@ def IsWholePlaneLQGDimension (γ dimension : ℝ) : Prop :=
     LatticeProb.Gauss.IsWholePlaneGFF P hC hcirc → IsLQGMeasureOfField P γ 0 hcirc μ →
     ∀ᵐ ω ∂P, IsLiouvilleGraphDimension (μ ω) 0 1 dimension
 
-/-- **LQG graph-distance exponent (literature input, stated as a Prop).** Ding and Gwynne, *The fractal dimension of
+/-- **LQG graph-distance exponent.** Ding and Gwynne, *The fractal dimension of
 Liouville quantum gravity: universality, monotonicity, and bounds*, arXiv:1807.01072v3, Theorem 1.4, p. 6, equation
 (1.8), together with the positivity of the dimension in Theorem 1.1, p. 4 (due to Ding-Zeitouni-Zhang, arXiv:1807.00422). For every `γ ∈ (0, 2)` some dimension
 satisfies `IsWholePlaneLQGDimension γ`. The statement restricts the full limit to dyadic mass scales and fixes the
 points `0` and `1`; the same deterministic dimension serves every realization of the normalized field.
 
-This is a literature input, not a theorem: it is an assumption wherever it is used, and not a theorem of this
-development. -/
+The proof is `LatticeProb.LQG.wholePlaneLQGGraphDimension_holds` in
+`LatticeProb.LQG.MetricAndGraphDistance.LiouvilleGraphDimensionProved`. -/
 def WholePlaneLQGGraphDimension : Prop :=
   ∀ γ : ℝ, 0 < γ → γ < 2 → ∃ dimension, IsWholePlaneLQGDimension γ dimension
 

@@ -3782,6 +3782,7 @@ import LatticeProb.LQG.MetricAndGraphDistance.DistExpXiGamma
 import LatticeProb.LQG.MetricAndGraphDistance.LGDDensityExponent
 import LatticeProb.LQG.MetricAndGraphDistance.LGDDensitySandwich
 import LatticeProb.LQG.MetricAndGraphDistance.LGDDensitySandwichAE
+import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentCircleProfile
 import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentExists
 import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentLQGLimit
 import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentSimilarity
@@ -3797,6 +3798,8 @@ import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
 import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricVersionTransfer
 import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricXiPos
 import LatticeProb.LQG.MetricAndGraphDistance.LiouvilleGraph
+import LatticeProb.LQG.MetricAndGraphDistance.LiouvilleGraphDimensionBridge
+import LatticeProb.LQG.MetricAndGraphDistance.LiouvilleGraphDimensionProved
 import LatticeProb.LQG.PeanosphereAndShiftedGrids.BrownianShiftedCellEmbedding
 import LatticeProb.LQG.PeanosphereAndShiftedGrids.BrownianShiftedGridSideStrict
 import LatticeProb.LQG.PeanosphereAndShiftedGrids.ContourWindowInfiniteContact
