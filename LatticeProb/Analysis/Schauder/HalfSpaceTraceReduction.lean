@@ -18,25 +18,6 @@ open scoped ENNReal
 
 variable {d : ℕ}
 
-private theorem c0HolderNorm_laplacian_le {σ : ℝ} (S : Set (E d)) (u : E d → ℝ) :
-    c0HolderNorm σ S (laplacian u) ≤ c2HolderNorm σ S u := by
-  have heq : laplacian u = ∑ i, secondPartial i i u := by
-    funext x
-    simp only [laplacian, Finset.sum_apply]
-  rw [heq]
-  refine (c0HolderNorm_finsetSum_le Finset.univ _).trans ?_
-  calc
-    (∑ i, c0HolderNorm σ S (secondPartial i i u)) ≤
-      ∑ i, ∑ j, c0HolderNorm σ S (secondPartial i j u) := by
-        apply Finset.sum_le_sum
-        intro i _
-        exact Finset.single_le_sum (f := fun j => c0HolderNorm σ S (secondPartial i j u))
-          (fun _ _ => zero_le) (Finset.mem_univ i)
-    _ ≤ c2HolderNorm σ S u := by
-      simp only [c0HolderNorm, Finset.sum_add_distrib, c2HolderNorm]
-      rw [add_assoc (supNorm S u + ∑ i, supNorm S (partialDeriv i u))]
-      exact le_add_self
-
 private theorem continuous_laplacian {u : E d → ℝ} (hu : ContDiff ℝ 2 u) :
     Continuous (laplacian u) := by
   unfold laplacian secondPartial

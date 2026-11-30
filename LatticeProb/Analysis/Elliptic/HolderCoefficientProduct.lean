@@ -23,6 +23,22 @@ theorem c0HolderNorm_add_le (f g : (Fin d → ℝ) → ℝ) :
   unfold c0HolderNorm
   exact (add_le_add (supNorm_add_le S f g) (holderSeminorm_add_le σ S f g)).trans_eq (by ac_rfl)
 
+/-- The norm of a constant is at most its absolute value. -/
+theorem c0HolderNorm_const_le (a : ℝ) :
+    c0HolderNorm σ S (fun _ => a) ≤ ENNReal.ofReal |a| := by
+  rw [c0HolderNorm, holderSeminorm_const, add_zero]
+  exact iSup₂_le fun _ _ => le_rfl
+
+/-- The norm of a difference is bounded by the sum of the two norms. -/
+theorem c0HolderNorm_sub_le (f g : (Fin d → ℝ) → ℝ) :
+    c0HolderNorm σ S (f - g) ≤ c0HolderNorm σ S f + c0HolderNorm σ S g := by
+  have heq : f - g = f + (-1 : ℝ) • g := by
+    ext x
+    simp [sub_eq_add_neg]
+  rw [heq]
+  simpa only [c0HolderNorm_smul, abs_neg, abs_one, ENNReal.ofReal_one, one_mul] using
+    (c0HolderNorm_add_le (σ := σ) (S := S) f ((-1 : ℝ) • g))
+
 /-- The scalar Hölder norm of a finite sum is at most the sum of the component norms. -/
 theorem c0HolderNorm_finsetSum_le {ι : Type*} (t : Finset ι) (f : ι → (Fin d → ℝ) → ℝ) :
     c0HolderNorm σ S (∑ i ∈ t, f i) ≤ ∑ i ∈ t, c0HolderNorm σ S (f i) := by
@@ -63,6 +79,27 @@ theorem c0HolderNorm_sum_mul_secondPartial_le
         ((∑ i, ∑ j, supNorm S (secondPartial i j u)) +
           ∑ i, ∑ j, holderSeminorm σ S (secondPartial i j u)) := le_add_self
     _ = _ := by ac_rfl
+
+/-- The scalar Hölder norm of the coordinate Laplacian is controlled by the
+full second-order Hölder norm. -/
+theorem c0HolderNorm_laplacian_le {σ : ℝ} (S : Set (Fin d → ℝ)) (u : (Fin d → ℝ) → ℝ) :
+    c0HolderNorm σ S (laplacian u) ≤ c2HolderNorm σ S u := by
+  have heq : laplacian u = ∑ i, secondPartial i i u := by
+    funext x
+    simp only [laplacian, Finset.sum_apply]
+  rw [heq]
+  refine (c0HolderNorm_finsetSum_le Finset.univ _).trans ?_
+  calc
+    (∑ i, c0HolderNorm σ S (secondPartial i i u)) ≤
+      ∑ i, ∑ j, c0HolderNorm σ S (secondPartial i j u) := by
+        apply Finset.sum_le_sum
+        intro i _
+        exact Finset.single_le_sum (f := fun j => c0HolderNorm σ S (secondPartial i j u))
+          (fun _ _ => zero_le) (Finset.mem_univ i)
+    _ ≤ c2HolderNorm σ S u := by
+      simp only [c0HolderNorm, Finset.sum_add_distrib, c2HolderNorm]
+      rw [add_assoc (supNorm S u + ∑ i, supNorm S (partialDeriv i u))]
+      exact le_add_self
 
 /-- Absorption of a strictly smaller multiple of a finite extended norm. -/
 theorem le_of_le_add_ofReal_mul_self {X Y : ℝ≥0∞} (hX : X < ⊤)
