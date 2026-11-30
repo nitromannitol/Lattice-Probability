@@ -14,7 +14,7 @@ open Set
 
 set_option synthInstance.maxSize 512
 set_option synthInstance.maxHeartbeats 150000
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 variable {d : ℕ}
 
