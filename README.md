@@ -9,7 +9,7 @@ ergodic theory, percolation, Brownian motion, plane topology, Liouville quantum 
 It is the shared base of the Lean formalizations of Ahmed Bou-Rabee's papers: a result that several of them
 need is proved here once, and each formalization imports it.
 
-The library has 10154 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
+The library has 10182 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
 Every cited proposition listed under [Cited results](#cited-results) is proved in the library.
 
 ## What the library contains
@@ -19,7 +19,7 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 | Folder | What it holds | Modules |
 | --- | --- | ---: |
 | `Prob` | Brownian paths and exit times, couplings, the Skorokhod construction, the Bernstein, Freedman and Efron–Stein inequalities, the Kingman and Birkhoff-type ergodic theorems, the Hewitt–Savage zero-one law, the Berry–Esseen theorem, determinantal processes | 1767 |
-| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5380 |
+| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5408 |
 | `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
 | `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
 | `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 674 |
@@ -38,7 +38,7 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 
 Each folder has an umbrella module that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`.
 The root module `LatticeProb` imports every umbrella except `LatticeProb.Meta`. The 17 umbrellas and `LatticeProb.V435`
-make up the other 18 of the 10154 modules.
+make up the other 18 of the 10182 modules.
 
 [`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems and prints their axioms.
 The `alignment` section of [`formalization.yaml`](formalization.yaml) matches the theorems that formalize a cited
@@ -111,7 +111,6 @@ can also carry it as a named hypothesis. The six Gilbarg–Trudinger proposition
 | `FeyLevinePeresRadius` | Fey–Levine–Peres, Theorem 1.1, [arXiv:0901.3805v2](https://arxiv.org/abs/0901.3805v2) | `LatticeProb.External.feyLevinePeresRadius_holds` |
 | `LevinePeresShellBound` | Levine–Peres, Theorem 4.1, [arXiv:0704.0688](https://arxiv.org/abs/0704.0688) | `LatticeProb.External.levinePeresShellBound_holds` |
 | `FeyMeesterRedigLeastAction` | Fey–Meester–Redig, Theorem 2.8 | `LatticeProb.External.feyMeesterRedigLeastAction_holds` |
-| `BdryHitStmt` | Lawler–Werness, Proposition 2.6, [arXiv:1011.3551v4](https://arxiv.org/abs/1011.3551v4) | `QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds` |
 | `PotentialKernelAsymptotics` | Lawler–Limic, Theorems 4.3.1 and 4.4.4 | `LatticeProb.External.potentialKernelAsymptotics_holds` |
 | `CarneVaropoulos` | Lyons–Peres, Theorem 13.4 | `LatticeProb.External.carneVaropoulos_holds` |
 | `GreenNorms` | Bou-Rabee–Panagiotis, Section 3.1 | `LatticeProb.External.greenNorms_holds` |
@@ -120,6 +119,7 @@ can also carry it as a named hypothesis. The six Gilbarg–Trudinger proposition
 | `GilbargTrudingerSchauderEstimate` | Gilbarg–Trudinger, Theorem 6.6, pp. 98–99, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds` |
 | `GilbargTrudingerBoundaryRegularity` | Gilbarg–Trudinger, Theorem 6.19, p. 111, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds` |
 | `WholePlaneLQGGraphDimension` | Ding–Gwynne, Theorem 1.4 and (1.8), [arXiv:1807.01072v3](https://arxiv.org/abs/1807.01072v3) | `LatticeProb.LQG.wholePlaneLQGGraphDimension_holds` |
+| `BdryHitStmt` | Lawler–Werness, Proposition 2.6, [arXiv:1011.3551v4](https://arxiv.org/abs/1011.3551v4) | `QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds` |
 | `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
 | `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
@@ -192,7 +192,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 10154 modules, in the 17 folders above
+LatticeProb/             the library, about 1.6 million lines of Lean in 10182 modules, in the 17 folders above
 LatticeProbAudit/        the Mathlib-only comparator pairs
 MIGRATION.md             the old and new path of every renamed module
 formalization.yaml       the record of the tooling, the sources and the cited results
