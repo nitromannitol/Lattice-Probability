@@ -1,4 +1,5 @@
 import LatticeProb.Analysis.Elliptic.HolderCompositionConvex
+import Mathlib.Analysis.Normed.Group.Submodule
 import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
@@ -55,6 +56,11 @@ private noncomputable def closedHolderDataSubmodule (σ : ℝ) (S : Set (Fin d �
 noncomputable abbrev holderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
     Submodule ℝ (HolderDataProduct S) :=
   (closedHolderDataSubmodule σ S).toSubmodule
+
+noncomputable instance (σ : ℝ) (S : Set (Fin d → ℝ)) :
+    NormedAddCommGroup (holderDataSubmodule σ S) :=
+  @Submodule.normedAddCommGroup ℝ (HolderDataProduct S) inferInstance inferInstance
+    inferInstance (holderDataSubmodule σ S)
 
 instance (σ : ℝ) (S : Set (Fin d → ℝ)) :
     IsTopologicalAddGroup (holderDataSubmodule σ S) :=
