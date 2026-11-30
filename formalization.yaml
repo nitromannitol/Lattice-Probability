@@ -153,7 +153,7 @@ status:
   scope: >-
     A Lean 4 / Mathlib library of discrete probability and lattice potential
     theory, built with Lean v4.35.0-rc2 and Mathlib revision
-    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10007 modules under LatticeProb/.  Twenty-six
+    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10151 modules under LatticeProb/.  Twenty-six
     formalization repositories pin it; the public ones are
     Centrally-Excited-Random-Walk, critical-long-range-conductance,
     Divisible-Sandpile-Percolation, Divisible-Sandpile-RWRS, Dynamic-Dimensional-Reduction,
@@ -177,8 +177,8 @@ status:
     Gaussian multiplicative chaos, quantum cones, mated-CRT maps, the LQG metric and
     the quantum zipper).  Nineteen results from the literature are stated
     as propositions: thirteen next to their proofs, and the six Gilbarg-Trudinger
-    statements in LatticeProb/External/.  Seventeen are proved with no hypothesis:
-    the Gaussian logarithmic Sobolev inequality and its Herbst bound
+    statements in LatticeProb/External/.  The proofs cover the Gaussian logarithmic
+    Sobolev inequality and its Herbst bound
     (LatticeProb.gaussianLogSobolev_holds, LatticeProb.gaussianHerbstBound_all),
     polygonal unicoherence and Janiszewski's theorem for polygonal sets
     (LatticeProb.polygonalUnicoherence, LatticeProb.polygonalJaniszewski), the
@@ -190,10 +190,8 @@ status:
     Panagiotis, Section 3.1) and BallGreenBounds (the *Proved.lean files of
     LatticeProb/Walk/, LatticeProb/Sandpile/ and LatticeProb/Graph/),
     the Rellich-Kondrachov embedding in negative Sobolev order
-    (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and four Gilbarg-Trudinger
-    statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  Two Gilbarg-Trudinger
-    propositions (GilbargTrudingerBoundaryRegularity and GilbargTrudingerSchauderEstimate)
-    are stated, are not proved and are used by no theorem.  No theorem of the library rests on an unproved cited result.  The principal
+    (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), and six Gilbarg-Trudinger
+    statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  The principal
     theorems are named, and their axioms printed, by
     LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by topic.  Five
     of them are additionally restated over a Mathlib-only vocabulary and
@@ -207,6 +205,20 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   main_results:
+    - declaration: "LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds"
+      file: "LatticeProb/Analysis/Elliptic/GilbargTrudingerSchauderEstimateProved.lean"
+      kind: "theorem"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
+    - declaration: "LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds"
+      file: "LatticeProb/Analysis/Elliptic/GilbargTrudingerBoundaryRegularityProved.lean"
+      kind: "theorem"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: ""
+      literature_dependencies: []
     - declaration: "LatticeProb.ae_tendsto_div"
       file: "LatticeProb/Prob/ErgodicTheorems/Kingman.lean"
       sorry_count: 0
@@ -860,11 +872,16 @@ alignment:
       module: "LatticeProb.Analysis.Elliptic.ZeroBoundaryApproximationProved"
       status: "proved"
       note: "Proves LatticeProb.External.GilbargTrudingerZeroBoundaryApproximation."
-    - source: "Gilbarg-Trudinger, Theorems 6.19 and 6.6: boundary regularity and the Schauder estimate"
-      lean: "LatticeProb.External.GilbargTrudingerBoundaryRegularity, LatticeProb.External.GilbargTrudingerSchauderEstimate"
-      module: "LatticeProb.External"
-      status: "cataloged"
-      note: "Stated as propositions, not proved, and used by no theorem; no theorem takes them as a hypothesis."
+    - source: "Gilbarg-Trudinger, Theorem 6.6, pp. 98-99: global Schauder estimate with constant coefficients and zero boundary data"
+      lean: "LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds"
+      module: "LatticeProb.Analysis.Elliptic.GilbargTrudingerSchauderEstimateProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerSchauderEstimate."
+    - source: "Gilbarg-Trudinger, Theorem 6.19, p. 111: boundary regularity with constant coefficients and zero boundary data"
+      lean: "LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds"
+      module: "LatticeProb.Analysis.Elliptic.GilbargTrudingerBoundaryRegularityProved"
+      status: "proved"
+      note: "Proves LatticeProb.External.GilbargTrudingerBoundaryRegularity."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, Lake, and leanprover/comparator.  Modules are

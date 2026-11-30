@@ -145,6 +145,8 @@ import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
 import LatticeProb.Prob.BrownianPathLaws.BrownianHessianTaylor
 import LatticeProb.Sandpile.FeyDenBoerRedigCubicalClusterProved
 import LatticeProb.Analysis.Elliptic.SupEstimateProved
+import LatticeProb.Analysis.Elliptic.GilbargTrudingerBoundaryRegularityProved
+import LatticeProb.Analysis.Elliptic.GilbargTrudingerSchauderEstimateProved
 import LatticeProb.Analysis.Elliptic.HolderExtensionProved
 import LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved
 import LatticeProb.Analysis.Elliptic.ZeroBoundaryApproximationProved
@@ -917,6 +919,8 @@ library.
 #print axioms LatticeProb.External.levinePeresShellBound_holds
 #print axioms LatticeProb.External.potentialKernelAsymptotics_holds
 #print axioms LatticeProb.External.gilbargTrudingerSupEstimate_holds
+#print axioms LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds
+#print axioms LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds
 #print axioms LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds
 #print axioms LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds
 #print axioms LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds
