@@ -61,7 +61,8 @@ theorem holderSeminorm_le_of_abs_and_radius_lipschitz {S : Set (E d)} {f : E d �
     change |f x - f y| ≤ (2 / r ^ σ * A + r ^ (1 - σ) * B) * q ^ σ
     nlinarith
 
-private theorem abs_sub_le_radius_of_coordinate_bound {S : Set (E d)} {f : E d → ℝ}
+/-- Bounds on the coordinate partial derivatives control increments on a convex set. -/
+theorem abs_sub_le_radius_of_coordinate_bound {S : Set (E d)} {f : E d → ℝ}
     (hS : IsOpen S) (hSc : Convex ℝ S) (hf : ContDiffOn ℝ 1 f S)
     {B : ℝ} (hB : 0 ≤ B) (hpart : ∀ i x, x ∈ S → |partialDeriv i f x| ≤ B)
     {x y : E d} (hx : x ∈ S) (hy : y ∈ S) :
