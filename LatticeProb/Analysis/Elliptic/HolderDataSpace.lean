@@ -56,6 +56,11 @@ noncomputable abbrev holderDataSubmodule (σ : ℝ) (S : Set (Fin d → ℝ)) :
     Submodule ℝ (HolderDataProduct S) :=
   (closedHolderDataSubmodule σ S).toSubmodule
 
+instance (σ : ℝ) (S : Set (Fin d → ℝ)) :
+    IsTopologicalAddGroup (holderDataSubmodule σ S) :=
+  @Submodule.isTopologicalAddGroup ℝ (HolderDataProduct S) inferInstance inferInstance
+    inferInstance inferInstance inferInstance (holderDataSubmodule σ S)
+
 /-- Values alone determine a compatible scalar Hölder representative. -/
 theorem holderData_ext {σ : ℝ} {S : Set (Fin d → ℝ)}
     {F G : holderDataSubmodule σ S} (h : ∀ x : S, F.1.1 x = G.1.1 x) : F = G := by
