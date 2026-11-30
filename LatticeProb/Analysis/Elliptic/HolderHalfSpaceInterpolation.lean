@@ -29,16 +29,13 @@ theorem add_smul_single_mem_halfSpace (n i : Fin d) {x : E d} (hx : x ∈ halfSp
   · simp only [mul_zero, add_zero]
     exact hx
 
-/-- A coordinate derivative takes the value of a forward difference quotient at an interior
-point of the segment. -/
-theorem exists_partialDeriv_eq_forward_slope (n i : Fin d) {f : E d → ℝ}
-    (hf : ContDiffOn ℝ 1 f (halfSpace n)) {x : E d} (hx : x ∈ halfSpace n)
-    {h : ℝ} (hh : 0 < h) :
+/-- A coordinate derivative attains a difference quotient when the segment stays in an open set. -/
+theorem exists_partialDeriv_eq_forward_slope_of_mem_segment {S : Set (E d)}
+    (hopen : IsOpen S) (i : Fin d) {f : E d → ℝ} (hf : ContDiffOn ℝ 1 f S)
+    {x : E d} {h : ℝ} (hh : 0 < h)
+    (hmem : ∀ t ∈ Icc (0 : ℝ) h, x + t • Pi.single i (1 : ℝ) ∈ S) :
     ∃ s ∈ Ioo 0 h, partialDeriv i f (x + s • Pi.single i (1 : ℝ)) =
       (f (x + h • Pi.single i (1 : ℝ)) - f x) / h := by
-  have hopen : IsOpen (halfSpace n) := isOpen_lt continuous_const (continuous_apply n)
-  have hmem : ∀ t ∈ Icc (0 : ℝ) h, x + t • Pi.single i (1 : ℝ) ∈ halfSpace n :=
-    fun _ ht => add_smul_single_mem_halfSpace n i hx ht.1
   have hc : ContinuousOn (fun t : ℝ => f (x + t • Pi.single i (1 : ℝ))) (Icc 0 h) :=
     hf.continuousOn.comp (by fun_prop) hmem
   have hd : ∀ t ∈ Ioo (0 : ℝ) h, HasDerivAt
@@ -53,6 +50,17 @@ theorem exists_partialDeriv_eq_forward_slope (n i : Fin d) {f : E d → ℝ}
   obtain ⟨s, hs, he⟩ := exists_hasDerivAt_eq_slope _ _ hh hc hd
   refine ⟨s, hs, ?_⟩
   simpa only [sub_zero, zero_smul, add_zero] using he
+
+/-- A coordinate derivative takes the value of a forward difference quotient at an interior
+point of the segment. -/
+theorem exists_partialDeriv_eq_forward_slope (n i : Fin d) {f : E d → ℝ}
+    (hf : ContDiffOn ℝ 1 f (halfSpace n)) {x : E d} (hx : x ∈ halfSpace n)
+    {h : ℝ} (hh : 0 < h) :
+    ∃ s ∈ Ioo 0 h, partialDeriv i f (x + s • Pi.single i (1 : ℝ)) =
+      (f (x + h • Pi.single i (1 : ℝ)) - f x) / h := by
+  exact exists_partialDeriv_eq_forward_slope_of_mem_segment
+    (isOpen_lt continuous_const (continuous_apply n)) i hf hh
+    (fun _ ht => add_smul_single_mem_halfSpace n i hx ht.1)
 
 private theorem radius_add_le (a b : E d) : radius (a + b) ≤ radius a + radius b := by
   simp only [radius_norm]

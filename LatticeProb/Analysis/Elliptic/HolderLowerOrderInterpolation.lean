@@ -77,19 +77,21 @@ private theorem abs_sub_le_radius_of_coordinate_bound {S : Set (E d)} {f : E d �
   exact hdist.trans (mul_le_mul_of_nonneg_left (pi_norm_le_radius _) (by positivity))
 
 
-/-- The value and first partial Hölder norms on a half-space admit small-parameter interpolation
-against the full second-order Hölder norm. -/
-theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
-    {σ ε : ℝ} (hσ : 0 < σ) (hσ' : σ < 1) (hε : 0 < ε) :
+/-- A first-derivative bound at a chosen scale gives lower-order Hölder interpolation
+on an open convex set. -/
+theorem exists_c0HolderNorm_lower_order_le_of_convex {S : Set (E d)}
+    (hopen : IsOpen S) (hconv : Convex ℝ S) {D : ℝ} (hD : 0 ≤ D)
+    {σ ε : ℝ} (hσ : 0 < σ) (hσ' : σ < 1) (hε : 0 < ε)
+    (hbound : ∀ {h : ℝ}, 0 < h → h ≤ 1 / 2 → ∀ {u : E d → ℝ},
+      ContDiffOn ℝ 2 u S → c2HolderNorm σ S u < ⊤ → ∀ i {x}, x ∈ S →
+      |partialDeriv i u x| ≤ 2 * (supNorm S u).toReal / h +
+        D * h * (c2HolderNorm σ S u).toReal) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E d → ℝ},
-      ContDiffOn ℝ 2 u (halfSpace n) →
-      c2HolderNorm σ (halfSpace n) u < ⊤ →
-      c0HolderNorm σ (halfSpace n) u ≤
-        ENNReal.ofReal C * supNorm (halfSpace n) u +
-          ENNReal.ofReal ε * c2HolderNorm σ (halfSpace n) u ∧
-      ∀ i, c0HolderNorm σ (halfSpace n) (partialDeriv i u) ≤
-        ENNReal.ofReal C * supNorm (halfSpace n) u +
-          ENNReal.ofReal ε * c2HolderNorm σ (halfSpace n) u := by
+      ContDiffOn ℝ 2 u S → c2HolderNorm σ S u < ⊤ →
+      c0HolderNorm σ S u ≤
+        ENNReal.ofReal C * supNorm S u + ENNReal.ofReal ε * c2HolderNorm σ S u ∧
+      ∀ i, c0HolderNorm σ S (partialDeriv i u) ≤
+        ENNReal.ofReal C * supNorm S u + ENNReal.ofReal ε * c2HolderNorm σ S u := by
   let δ : ℝ := ε / (4 * ((d : ℝ) + 1))
   have hδ : 0 < δ := by dsimp [δ]; positivity
   let r : ℝ := δ ^ ((1 - σ)⁻¹)
@@ -100,8 +102,9 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
     exact Real.rpow_inv_rpow hδ.le (by linarith)
   let K : ℝ := 1 + 2 / r ^ σ
   have hK : 0 < K := by dsimp [K]; positivity
-  let h : ℝ := ε / (4 * K)
-  have hh : 0 < h := by dsimp [h]; positivity
+  let h : ℝ := min (1 / 2) (ε / (4 * K * (D + 1)))
+  have hh : 0 < h := lt_min (by norm_num) (by positivity)
+  have hh₁ : h ≤ 1 / 2 := min_le_left _ _
   let C : ℝ := K * (1 + 2 / h)
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hKle : K ≤ C := by
@@ -111,9 +114,15 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
   have hKC : K * (2 / h) ≤ C := by
     dsimp [C]
     nlinarith
-  have hKh : K * h = ε / 4 := by
-    dsimp [h]
-    field_simp
+  have hKDh : K * h * D ≤ ε / 4 := by
+    have hm : h ≤ ε / (4 * K * (D + 1)) := min_le_right _ _
+    calc
+      _ ≤ K * (ε / (4 * K * (D + 1))) * D :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hm hK.le) hD
+      _ = ε / 4 * (D / (D + 1)) := by field_simp
+      _ ≤ _ := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left
+          ((div_le_one (by positivity : 0 < D + 1)).mpr (by linarith)) (by positivity : 0 ≤ ε / 4)
   have hδbound : (d : ℝ) * δ ≤ ε / 4 := by
     dsimp [δ]
     rw [← mul_div_assoc]
@@ -123,46 +132,39 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
   have hsmall : (d : ℝ) * r ^ (1 - σ) ≤ ε / 4 := by
     rw [hrpow]
     exact hδbound
-  have htotal : K * h + (d : ℝ) * r ^ (1 - σ) ≤ ε := by
-    rw [hKh]
-    linarith
+  have htotal : K * h * D + (d : ℝ) * r ^ (1 - σ) ≤ ε := by
+    linarith [hKDh, hsmall]
   refine ⟨C, hC, ?_⟩
   intro u hu hn
-  have hopen : IsOpen (halfSpace n) := isOpen_lt continuous_const (continuous_apply n)
-  have hconv : Convex ℝ (halfSpace n) := by
-    change Convex ℝ ((LinearMap.proj n : E d →ₗ[ℝ] ℝ) ⁻¹' Set.Ioi 0)
-    exact (convex_Ioi (0 : ℝ)).linear_preimage (LinearMap.proj n : E d →ₗ[ℝ] ℝ)
-  have hUn : supNorm (halfSpace n) u < ⊤ := lt_of_le_of_lt supNorm_le_c2HolderNorm hn
-  let U : ℝ := (supNorm (halfSpace n) u).toReal
-  let N : ℝ := (c2HolderNorm σ (halfSpace n) u).toReal
+  have hUn : supNorm S u < ⊤ := lt_of_le_of_lt supNorm_le_c2HolderNorm hn
+  let U : ℝ := (supNorm S u).toReal
+  let N : ℝ := (c2HolderNorm σ S u).toReal
   have hU : 0 ≤ U := ENNReal.toReal_nonneg
   have hN : 0 ≤ N := ENNReal.toReal_nonneg
   have hL : 0 ≤ (d : ℝ) * N := by positivity
-  have hu0 : ∀ x ∈ halfSpace n, |u x| ≤ U := fun _ hx => abs_le_supNorm_toReal hUn hx
-  have hpart : ∀ i x, x ∈ halfSpace n → |partialDeriv i u x| ≤ N := fun i _ hx =>
+  have hu0 : ∀ x ∈ S, |u x| ≤ U := fun _ hx => abs_le_supNorm_toReal hUn hx
+  have hpart : ∀ i x, x ∈ S → |partialDeriv i u x| ≤ N := fun i _ hx =>
     abs_partialDeriv_le_c2HolderNorm_toReal hn i hx
-  have hsecond : ∀ i j x, x ∈ halfSpace n → |secondPartial i j u x| ≤ N := fun i j _ hx =>
-    abs_secondPartial_le_c2HolderNorm_toReal hn i j hx
-  have hulip : ∀ x ∈ halfSpace n, ∀ y ∈ halfSpace n,
+  have hulip : ∀ x ∈ S, ∀ y ∈ S,
       |u x - u y| ≤ ((d : ℝ) * N) * radius (x - y) := fun _ hx _ hy =>
     abs_sub_le_radius_of_coordinate_bound hopen hconv (hu.of_le (by norm_num)) hN hpart hx hy
-  have hplip (i : Fin d) : ∀ x ∈ halfSpace n, ∀ y ∈ halfSpace n,
+  have hplip (i : Fin d) : ∀ x ∈ S, ∀ y ∈ S,
       |partialDeriv i u x - partialDeriv i u y| ≤ ((d : ℝ) * N) * radius (x - y) := by
     intro x hx y hy
     exact (abs_sub_partialDeriv_le_of_convex hopen hconv hu hn i hx hy).trans
       (mul_le_mul_of_nonneg_left (pi_norm_le_radius _) hL)
-  let P : ℝ := 2 * U / h + h * N
+  let P : ℝ := 2 * U / h + D * h * N
   have hP : 0 ≤ P := by dsimp [P]; positivity
-  have hpbound (i : Fin d) : ∀ x ∈ halfSpace n, |partialDeriv i u x| ≤ P := by
+  have hpbound (i : Fin d) : ∀ x ∈ S, |partialDeriv i u x| ≤ P := by
     intro x hx
-    exact abs_partialDeriv_le_of_halfSpace_bounds n i hh hu hu0 (hsecond i i) hx
-  have huSup : supNorm (halfSpace n) u ≤ ENNReal.ofReal U := supNorm_le_of_abs_bound hu0
-  have huHold : holderSeminorm σ (halfSpace n) u ≤
+    exact hbound hh hh₁ hu hn i hx
+  have huSup : supNorm S u ≤ ENNReal.ofReal U := supNorm_le_of_abs_bound hu0
+  have huHold : holderSeminorm σ S u ≤
       ENNReal.ofReal (2 / r ^ σ * U + r ^ (1 - σ) * ((d : ℝ) * N)) :=
     holderSeminorm_le_of_abs_and_radius_lipschitz hσ hσ' hr hU hL hu0 hulip
-  have huNorm : c0HolderNorm σ (halfSpace n) u ≤
+  have huNorm : c0HolderNorm σ S u ≤
       ENNReal.ofReal (K * U + ((d : ℝ) * r ^ (1 - σ)) * N) := by
-    calc c0HolderNorm σ (halfSpace n) u
+    calc c0HolderNorm σ S u
         ≤ ENNReal.ofReal U + ENNReal.ofReal
           (2 / r ^ σ * U + r ^ (1 - σ) * ((d : ℝ) * N)) := add_le_add huSup huHold
       _ = ENNReal.ofReal (U + (2 / r ^ σ * U + r ^ (1 - σ) * ((d : ℝ) * N))) :=
@@ -171,14 +173,14 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
         congr 1
         dsimp [K]
         ring
-  have hpNorm (i : Fin d) : c0HolderNorm σ (halfSpace n) (partialDeriv i u) ≤
+  have hpNorm (i : Fin d) : c0HolderNorm σ S (partialDeriv i u) ≤
       ENNReal.ofReal (K * P + ((d : ℝ) * r ^ (1 - σ)) * N) := by
-    have hpSup : supNorm (halfSpace n) (partialDeriv i u) ≤ ENNReal.ofReal P :=
+    have hpSup : supNorm S (partialDeriv i u) ≤ ENNReal.ofReal P :=
       supNorm_le_of_abs_bound (hpbound i)
-    have hpHold : holderSeminorm σ (halfSpace n) (partialDeriv i u) ≤
+    have hpHold : holderSeminorm σ S (partialDeriv i u) ≤
         ENNReal.ofReal (2 / r ^ σ * P + r ^ (1 - σ) * ((d : ℝ) * N)) :=
       holderSeminorm_le_of_abs_and_radius_lipschitz hσ hσ' hr hP hL (hpbound i) (hplip i)
-    calc c0HolderNorm σ (halfSpace n) (partialDeriv i u)
+    calc c0HolderNorm σ S (partialDeriv i u)
         ≤ ENNReal.ofReal P + ENNReal.ofReal
           (2 / r ^ σ * P + r ^ (1 - σ) * ((d : ℝ) * N)) := add_le_add hpSup hpHold
       _ = ENNReal.ofReal (P + (2 / r ^ σ * P + r ^ (1 - σ) * ((d : ℝ) * N))) :=
@@ -192,14 +194,14 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
     exact mul_le_mul_of_nonneg_right (by linarith [hsmall]) hN
   have hpReal : K * P + ((d : ℝ) * r ^ (1 - σ)) * N ≤ C * U + ε * N := by
     calc K * P + ((d : ℝ) * r ^ (1 - σ)) * N =
-        (K * (2 / h)) * U + (K * h + (d : ℝ) * r ^ (1 - σ)) * N := by
+        (K * (2 / h)) * U + (K * h * D + (d : ℝ) * r ^ (1 - σ)) * N := by
           dsimp [P]
           ring
       _ ≤ C * U + ε * N := add_le_add (mul_le_mul_of_nonneg_right hKC hU)
         (mul_le_mul_of_nonneg_right htotal hN)
   have hconvert : ENNReal.ofReal (C * U + ε * N) =
-      ENNReal.ofReal C * supNorm (halfSpace n) u +
-        ENNReal.ofReal ε * c2HolderNorm σ (halfSpace n) u := by
+      ENNReal.ofReal C * supNorm S u +
+        ENNReal.ofReal ε * c2HolderNorm σ S u := by
     rw [ENNReal.ofReal_add (mul_nonneg hC hU) (mul_nonneg hε.le hN),
       ENNReal.ofReal_mul hC, ENNReal.ofReal_mul hε.le]
     dsimp [U, N]
@@ -208,6 +210,30 @@ theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
   · exact (huNorm.trans (ENNReal.ofReal_le_ofReal huReal)).trans_eq hconvert
   · intro i
     exact ((hpNorm i).trans (ENNReal.ofReal_le_ofReal hpReal)).trans_eq hconvert
+
+/-- The value and first partial Hölder norms on a half-space admit small-parameter interpolation
+against the full second-order Hölder norm. -/
+theorem exists_c0HolderNorm_lower_order_le_of_halfSpace (n : Fin d)
+    {σ ε : ℝ} (hσ : 0 < σ) (hσ' : σ < 1) (hε : 0 < ε) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : E d → ℝ},
+      ContDiffOn ℝ 2 u (halfSpace n) →
+      c2HolderNorm σ (halfSpace n) u < ⊤ →
+      c0HolderNorm σ (halfSpace n) u ≤
+        ENNReal.ofReal C * supNorm (halfSpace n) u +
+          ENNReal.ofReal ε * c2HolderNorm σ (halfSpace n) u ∧
+      ∀ i, c0HolderNorm σ (halfSpace n) (partialDeriv i u) ≤
+        ENNReal.ofReal C * supNorm (halfSpace n) u +
+          ENNReal.ofReal ε * c2HolderNorm σ (halfSpace n) u := by
+  have hopen : IsOpen (halfSpace n) := isOpen_lt continuous_const (continuous_apply n)
+  have hconv : Convex ℝ (halfSpace n) := by
+    change Convex ℝ ((LinearMap.proj n : E d →ₗ[ℝ] ℝ) ⁻¹' Set.Ioi 0)
+    exact (convex_Ioi (0 : ℝ)).linear_preimage (LinearMap.proj n : E d →ₗ[ℝ] ℝ)
+  apply exists_c0HolderNorm_lower_order_le_of_convex hopen hconv (D := 1) zero_le_one hσ hσ' hε
+  intro h hh _ u hu hn i x hx
+  rw [one_mul]
+  exact abs_partialDeriv_le_of_halfSpace_bounds n i hh hu
+    (fun _ hy => abs_le_supNorm_toReal (supNorm_le_c2HolderNorm.trans_lt hn) hy)
+    (fun _ hy => abs_secondPartial_le_c2HolderNorm_toReal hn i i hy) hx
 
 
 end
