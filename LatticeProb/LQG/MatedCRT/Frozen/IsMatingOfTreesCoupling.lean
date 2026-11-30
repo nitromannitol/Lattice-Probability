@@ -134,7 +134,8 @@ structure IsMatingOfTreesCoupling (γ : ℝ) {Ω : Type} [MeasurableSpace Ω] (P
   /- (M) DMS Theorem 1.9 (DMS; Theorem 8.1, DMS) for `κ' ≤ 8`, GHMS Theorem 1.1
   (GHMS; DMS Remark 1.10, DMS) for `κ' > 8`; for every `κ' > 4` a two-sided planar Brownian motion
   (DMS Lemma 8.2, DMS) with equal variances (DMS); after the positive normalization of the variance
-  . The cited DMS proof leaves the case `κ' = 8` unresolved. -/
+  . DMS Lemma 8.7 (p. 142) treats `κ' = 8` (`κ = 2`), and the proof of DMS Theorem 8.1
+  (p. 142) uses it there; DMS Question 11.4 (p. 174) concerns `κ' > 8`. -/
   boundaryLawBM : IsCorrelatedBM2 γ (P.map bm)
   /- (M) `bm` is the normalized boundary-length pair of `(h, η)` (DMS; [20]), a measurable
   functional `BL` of `(h, η)`; and, for each `b > 0`, the boundary-length pair of `(h_b, η^b)` is

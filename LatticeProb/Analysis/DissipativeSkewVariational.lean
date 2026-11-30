@@ -14,9 +14,9 @@ namespace LatticeProb.Analysis.DissipativeSkewPair
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 /-- **The bounded-operator infimum formula** (Komorowski–Landim–Olla,
-*Fluctuations in Markov Processes*, Theorem 4.1). The quadratic form of
-`(lambda I - (S + A))⁻¹` at `V` is the least value of the sum of the energy
-of `g` and the dual energy of `V - A g`. -/
+*Fluctuations in Markov Processes*, Theorem 4.1, p. 138; condition (4.2), p. 137).
+The quadratic form of `(lambda I - (S + A))⁻¹` at `V` is the least value of the sum
+of the energy of `g` and the dual energy of `V - A g`. -/
 theorem resolventQuadratic_eq_sInf (P : DissipativeSkewPair E) {lambda : ℝ}
     (hlambda : 0 < lambda) (V : E) :
     P.resolventQuadratic hlambda V =
