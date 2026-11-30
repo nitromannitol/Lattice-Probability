@@ -159,7 +159,78 @@ def opEvt (κ : ℝ) (B : ℝ≥0 → Ω → ℝ) (c : ℝ) (z : ℂ) (r : ℝ) 
     ∧ c < (opProc κ B c z (opTau κ B c z (Real.log r) T ω) ω).1.im
     ∧ Real.sqrt δ ≤ Real.sin (Complex.arg (opProc κ B c z (opTau κ B c z (Real.log r) T ω) ω).1)}
 
-set_option maxHeartbeats 2000000 in
+
+/-- Pointwise bound for the barrier at the radial level `L₁ = min L₀ (ℓ + 4/κ)`:
+`barF ≤ C₁ φ_M` with `C₁ = e^{2K} C_W (1/√m)^β e^{(1−κ/8) L₁}`. -/
+theorem opw_pt_aux {κ K δ ℓ L₀ L₁ CW : ℝ} (hκ : 0 < κ) (hκ8 : κ < 8) (hK0 : 0 ≤ K)
+    (hCW : ∀ ξ ≥ 0, barW (8 / κ - 1) ξ ≤ CW * ξ ^ (8 / κ - 1)) (hCW0 : 0 ≤ CW)
+    (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hL₀ℓ : Real.log 2 ≤ L₀ - ℓ)
+    (hL₁ : L₁ = min L₀ (ℓ + 4 / κ)) {x : ℂ × ℝ} (hxim : 0 < x.1.im) (hx2 : x.2 = L₁) :
+    barF κ K δ ℓ x
+      ≤ Real.exp (2 * K) * CW * (1 / Real.sqrt (min (κ / 4 * Real.log 2) 1)) ^ (8 / κ - 1)
+        * Real.exp ((1 - κ / 8) * L₁) * phiMF κ x := by
+  have hp : 0 < 8 / κ - 1 := by rw [sub_pos, lt_div_iff₀ hκ]; linarith
+  set p := 8 / κ - 1 with hpdef
+  set m := min (κ / 4 * Real.log 2) 1 with hm
+  have hm0 : 0 < m := lt_min (mul_pos (by positivity) (Real.log_pos one_lt_two)) one_pos
+  set σ₁ := δ + κ / 4 * (x.2 - ℓ) with hσ₁
+  have hmL : m ≤ κ / 4 * (L₁ - ℓ) := by
+    rcases min_choice L₀ (ℓ + 4 / κ) with h | h
+    · rw [hL₁, h]
+      exact (min_le_left _ _).trans
+        (mul_le_mul_of_nonneg_left hL₀ℓ (by positivity))
+    · rw [hL₁, h, show ℓ + 4 / κ - ℓ = 4 / κ by ring,
+        show κ / 4 * (4 / κ) = 1 by field_simp]
+      exact min_le_right _ _
+  have hL1u : κ / 4 * (L₁ - ℓ) ≤ 1 := by
+    have : L₁ - ℓ ≤ 4 / κ := by linarith [min_le_right L₀ (ℓ + 4 / κ)]
+    calc κ / 4 * (L₁ - ℓ) ≤ κ / 4 * (4 / κ) := mul_le_mul_of_nonneg_left this (by positivity)
+      _ = 1 := by field_simp
+  have hσm : m ≤ σ₁ := by rw [hσ₁, hx2]; linarith
+  have hσ2 : σ₁ ≤ 2 := by rw [hσ₁, hx2]; linarith
+  set S := Real.sin (Complex.arg x.1) with hSdef
+  have hS : 0 < S := sin_arg_pos hxim
+  have hsq : 0 < Real.sqrt σ₁ := Real.sqrt_pos.2 (hm0.trans_le hσm)
+  have hξ : 0 ≤ S / Real.sqrt σ₁ := div_nonneg hS.le hsq.le
+  have hW1 : barW p (S / Real.sqrt σ₁) ≤ CW * (S / Real.sqrt σ₁) ^ p := hCW _ hξ
+  have hW2 : (S / Real.sqrt σ₁) ^ p ≤ (S / Real.sqrt m) ^ p :=
+    Real.rpow_le_rpow hξ (div_le_div_of_nonneg_left hS.le (Real.sqrt_pos.2 hm0)
+      (Real.sqrt_le_sqrt hσm)) hp.le
+  have hW3 : (S / Real.sqrt m) ^ p = S ^ p * (1 / Real.sqrt m) ^ p := by
+    rw [div_eq_mul_one_div, Real.mul_rpow hS.le (by positivity)]
+  have hSp : S ^ p = Real.exp ((1 - κ / 8) * L₁) * phiMF κ x := by
+    rw [← hx2]; exact sin_rpow_eq_phiMF κ x
+  have he : Real.exp (K * σ₁) ≤ Real.exp (2 * K) :=
+    Real.exp_le_exp.2 (by nlinarith)
+  calc barF κ K δ ℓ x = Real.exp (K * σ₁) * barW p (S / Real.sqrt σ₁) := rfl
+    _ ≤ Real.exp (2 * K) * (CW * (S / Real.sqrt m) ^ p) :=
+        mul_le_mul he (hW1.trans (mul_le_mul_of_nonneg_left hW2 hCW0))
+          (barW_mem_Icc hp hξ).1 (Real.exp_pos _).le
+    _ = _ := by rw [hW3, hSp]; ring
+
+/-- At the radial level `ℓ` with `sin arg Z ≥ √δ`, the barrier dominates `barW_β(1)`. -/
+theorem opw_term_aux {κ K δ ℓ : ℝ} (hκ : 0 < κ) (hκ8 : κ < 8) (hK0 : 0 ≤ K) (hδ : 0 < δ)
+    {x : ℂ × ℝ} (hLeq : x.2 = ℓ) (hS : Real.sqrt δ ≤ Real.sin (Complex.arg x.1)) :
+    barW (8 / κ - 1) 1 ≤ barF κ K δ ℓ x := by
+  have hp : 0 < 8 / κ - 1 := by rw [sub_pos, lt_div_iff₀ hκ]; linarith
+  have hσ : δ + κ / 4 * (x.2 - ℓ) = δ := by rw [hLeq]; ring
+  show barW (8 / κ - 1) 1 ≤ Real.exp (K * (δ + κ / 4 * (x.2 - ℓ)))
+    * barW (8 / κ - 1) (Real.sin (Complex.arg x.1) / Real.sqrt (δ + κ / 4 * (x.2 - ℓ)))
+  rw [hσ]
+  have hξ1 : 1 ≤ Real.sin (Complex.arg x.1) / Real.sqrt δ := by
+    rw [le_div_iff₀ (Real.sqrt_pos.2 hδ), one_mul]; exact hS
+  have hW := barW_mono hp zero_le_one hξ1
+  have he : 1 ≤ Real.exp (K * δ) := Real.one_le_exp (mul_nonneg hK0 hδ.le)
+  calc barW (8 / κ - 1) 1 = 1 * barW (8 / κ - 1) 1 := (one_mul _).symm
+    _ ≤ _ := mul_le_mul he hW (barW_mem_Icc hp zero_le_one).1 (by positivity)
+
+/-- A function continuous on a set, composed with a measurable map into that set, is measurable. -/
+theorem opw_meas_aux {α β γ : Type*} [MeasurableSpace α] [TopologicalSpace β]
+    [MeasurableSpace β] [OpensMeasurableSpace β] [TopologicalSpace γ] [MeasurableSpace γ]
+    [BorelSpace γ] {f : β → γ} {s : Set β} (hf : ContinuousOn f s) {g : α → β}
+    (hg : Measurable g) (hgs : ∀ a, g a ∈ s) : Measurable fun a => f (g a) :=
+  hf.domRestrict.measurable.comp (hg.subtype_mk (h := hgs))
+
 /-- **S1-3P core (tamed state, fixed horizon slack `δ`).** See the module docstring. -/
 theorem opw_core (hB : IsPreBrownianReal B P) (hBc : ∀ ω, Continuous (B · ω))
     (hBm : ∀ t, Measurable (B t)) (hB0 : ∀ ω, B 0 ω = 0) {κ : ℝ} (hκ : 0 < κ) (hκ8 : κ < 8)
@@ -318,43 +389,8 @@ theorem opw_core (hB : IsPreBrownianReal B P) (hBc : ∀ ω, Continuous (B · ω
     have hxim : 0 < (U (ρ ω) ω).1.im := hc.trans_le hx.1
     simp only [hY]
     split_ifs with hL
-    · have hLeq : (U (ρ ω) ω).2 = L₁ := le_antisymm hL hx.2.1
-      set x := U (ρ ω) ω with hx_def
-      set σ₁ := δ + κ / 4 * (x.2 - ℓ) with hσ₁
-      have hmL : m ≤ κ / 4 * (L₁ - ℓ) := by
-        rcases min_choice L₀ (ℓ + 4 / κ) with h | h
-        · rw [hL₁, h]
-          exact (min_le_left _ _).trans
-            (mul_le_mul_of_nonneg_left hL₀ℓ (by positivity))
-        · rw [hL₁, h, show ℓ + 4 / κ - ℓ = 4 / κ by ring,
-            show κ / 4 * (4 / κ) = 1 by field_simp]
-          exact min_le_right _ _
-      have hL1u : κ / 4 * (L₁ - ℓ) ≤ 1 := by
-        have : L₁ - ℓ ≤ 4 / κ := by linarith [min_le_right L₀ (ℓ + 4 / κ)]
-        calc κ / 4 * (L₁ - ℓ) ≤ κ / 4 * (4 / κ) := mul_le_mul_of_nonneg_left this (by positivity)
-          _ = 1 := by field_simp
-      have hσm : m ≤ σ₁ := by rw [hσ₁, hLeq]; linarith
-      have hσ2 : σ₁ ≤ 2 := by rw [hσ₁, hLeq]; linarith
-      set S := Real.sin (Complex.arg x.1) with hSdef
-      have hS : 0 < S := sin_arg_pos hxim
-      have hsq : 0 < Real.sqrt σ₁ := Real.sqrt_pos.2 (hm0.trans_le hσm)
-      have hξ : 0 ≤ S / Real.sqrt σ₁ := div_nonneg hS.le hsq.le
-      have hW1 : barW p (S / Real.sqrt σ₁) ≤ CW * (S / Real.sqrt σ₁) ^ p := hCW _ hξ
-      have hW2 : (S / Real.sqrt σ₁) ^ p ≤ (S / Real.sqrt m) ^ p :=
-        Real.rpow_le_rpow hξ (div_le_div_of_nonneg_left hS.le (Real.sqrt_pos.2 hm0)
-          (Real.sqrt_le_sqrt hσm)) hp.le
-      have hW3 : (S / Real.sqrt m) ^ p = S ^ p * (1 / Real.sqrt m) ^ p := by
-        rw [div_eq_mul_one_div, Real.mul_rpow hS.le (by positivity)]
-      have hSp : S ^ p = Real.exp ((1 - κ / 8) * L₁) * phiMF κ x := by
-        rw [← hLeq]; exact sin_rpow_eq_phiMF κ x
-      have he : Real.exp (K * σ₁) ≤ Real.exp (2 * K) :=
-        Real.exp_le_exp.2 (by nlinarith)
-      calc 1 * barF κ K δ ℓ x = Real.exp (K * σ₁) * barW p (S / Real.sqrt σ₁) := by
-            rw [one_mul]; rfl
-        _ ≤ Real.exp (2 * K) * (CW * (S / Real.sqrt m) ^ p) :=
-            mul_le_mul he (hW1.trans (mul_le_mul_of_nonneg_left hW2 hCW0))
-              (barW_mem_Icc hp hξ).1 (Real.exp_pos _).le
-        _ = C₁ * phiMF κ x := by rw [hW3, hSp, hC₁def]; ring
+    · rw [one_mul]
+      exact opw_pt_aux hκ hκ8 hK0 hCW hCW0 hδ hδ1 hL₀ℓ hL₁ hxim (le_antisymm hL hx.2.1)
     · rw [zero_mul]; exact mul_nonneg hC₁ (phiMF_nonneg hxim)
   -- the terminal step at `τ`
   set A := opEvt κ B c z r T δ with hA
@@ -392,26 +428,16 @@ theorem opw_core (hB : IsPreBrownianReal B P) (hBc : ∀ ω, Continuous (B · ω
         · exact ite_eq_left (show (U (ρ ω) ω).2 ≤ L₁ from hL')
       have hLeq : (U (τ ω) ω).2 = ℓ := le_antisymm hL hx.2.1
       rw [hYone, one_mul]
-      have hσ : δ + κ / 4 * ((U (τ ω) ω).2 - ℓ) = δ := by rw [hLeq]; ring
-      show barW p 1 ≤ Real.exp (K * (δ + κ / 4 * ((U (τ ω) ω).2 - ℓ)))
-        * barW p (Real.sin (Complex.arg (U (τ ω) ω).1)
-          / Real.sqrt (δ + κ / 4 * ((U (τ ω) ω).2 - ℓ)))
-      rw [hσ]
-      have hξ1 : 1 ≤ Real.sin (Complex.arg (U (τ ω) ω).1) / Real.sqrt δ := by
-        rw [le_div_iff₀ (Real.sqrt_pos.2 hδ), one_mul]; exact hS
-      have hW := barW_mono hp zero_le_one hξ1
-      have he : 1 ≤ Real.exp (K * δ) := Real.one_le_exp (mul_nonneg hK0 hδ.le)
-      calc barW p 1 = 1 * barW p 1 := (one_mul _).symm
-        _ ≤ _ := mul_le_mul he hW (barW_mem_Icc hp zero_le_one).1 (by positivity)
+      exact opw_term_aux hκ hκ8 hK0 hδ hLeq hS
     · rw [indicator_of_notMem hωA]
       exact mul_nonneg (hY0 ω) (barF_nonneg_le hκ hκ8 hxim).1
   -- integrability
   have hbarc : ContinuousOn (barF κ K δ ℓ) O := (contDiffOn_barF hκ hκ8).continuousOn
   have hphic : ContinuousOn (phiMF κ) {x : ℂ × ℝ | 0 < x.1.im} := (contDiffOn_phiMF κ).continuousOn
   have hmbτ : Measurable fun ω => barF κ K δ ℓ (U (τ ω) ω) :=
-    (hbarc.mono hKO).domRestrict.measurable.comp (hmτ.subtype_mk (h := hKτ))
+    opw_meas_aux (f := barF κ K δ ℓ) (hbarc.mono hKO) hmτ hKτ
   have hmbρ : Measurable fun ω => barF κ K δ ℓ (U (ρ ω) ω) :=
-    (hbarc.mono hKO).domRestrict.measurable.comp (hmρ.subtype_mk (h := hKρ))
+    opw_meas_aux (f := barF κ K δ ℓ) (hbarc.mono hKO) hmρ hKρ
   have hmpρ : Measurable fun ω => phiMF κ (U (ρ ω) ω) :=
     (hphic.mono (fun _ hx => hc.trans_le hx.1)).domRestrict.measurable.comp
       (hmρ.subtype_mk (h := hKρ))
