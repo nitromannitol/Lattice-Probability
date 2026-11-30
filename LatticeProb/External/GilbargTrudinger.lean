@@ -6,10 +6,13 @@ import LatticeProb.Analysis.Elliptic.Dirichlet
 These propositions describe cited inputs as explicit hypotheses. The supremum estimate is proved
 in `LatticeProb.Analysis.Elliptic.SupEstimateProved` (`gilbargTrudingerSupEstimate_holds`) and the
 Hölder extension in `LatticeProb.Analysis.Elliptic.HolderExtensionProved`
-(`LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds`); the boundary
-regularity and the Schauder estimate are stated only. The operator in the book's
-sign convention is `a₀ Δ − μ`, with right side `−f` and zero boundary data. Norms of
-derivatives are taken on the open domain, independently of values outside its closure.
+(`LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds`).
+The boundary regularity and Schauder estimate are proved in
+`LatticeProb.Analysis.Elliptic.GilbargTrudingerBoundaryRegularityProved` and
+`LatticeProb.Analysis.Elliptic.GilbargTrudingerSchauderEstimateProved`, respectively.
+The operator in the book's sign convention is `a₀ Δ − μ`, with right side `−f` and zero
+boundary data. Norms of derivatives are taken on the open domain, independently of values
+outside its closure.
 -/
 
 namespace LatticeProb.External
@@ -20,7 +23,8 @@ open scoped ENNReal
 /-- Gilbarg–Trudinger, *Elliptic Partial Differential Equations of Second Order*, Classics
 in Mathematics (Springer, 2001; reprint of the 1998 edition), Theorem 6.19, printed p. 111,
 with `k = 0`, zero boundary data, and operator `a₀ Δ − μ`; the theorem needs no sign on `c`.
-The conclusion records the finite coordinate `C^{2,σ}` norm on the open domain. -/
+The conclusion records the finite coordinate `C^{2,σ}` norm on the open domain.
+Proof given by `LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds`. -/
 def GilbargTrudingerBoundaryRegularity : Prop :=
   ∀ (d : ℕ), 2 ≤ d → ∀ (σ : ℝ), 0 < σ → σ < 1 →
     ∀ (U : Set (Fin d → ℝ)), IsC2HolderDomain σ U →
@@ -34,7 +38,8 @@ in Mathematics (Springer, 2001; reprint of the 1998 edition), Theorem 6.6, print
 for zero boundary data and constant operator `a₀ Δ − μ`, with `λ = Λ⁻¹` and the book's
 `C(n, α, λ, Λ, Ω)` read as `C` depending on `d`, `σ`, `U`, `Λ` only: uniform in the
 coefficients `a₀`, `μ`, the datum and the solution. Finite `C^{2,σ}` regularity is an a priori
-hypothesis, supplied separately by Theorem 6.19. -/
+hypothesis, supplied separately by Theorem 6.19.
+Proof given by `LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds`. -/
 def GilbargTrudingerSchauderEstimate : Prop :=
   ∀ (d : ℕ), 2 ≤ d → ∀ (σ : ℝ), 0 < σ → σ < 1 →
     ∀ (U : Set (Fin d → ℝ)), IsC2HolderDomain σ U →

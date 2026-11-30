@@ -9,11 +9,8 @@ ergodic theory, percolation, Brownian motion, plane topology, Liouville quantum 
 It is the shared base of the Lean formalizations of Ahmed Bou-Rabee's papers: a result that several of them
 need is proved here once, and each formalization imports it.
 
-The library has 10007 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
-Two results of the literature are stated without proof, in [`LatticeProb/External/`](LatticeProb/External/):
-the Schauder estimate (Gilbarg–Trudinger, Theorem 6.6, `GilbargTrudingerSchauderEstimate`) and boundary regularity
-(Theorem 6.19, `GilbargTrudingerBoundaryRegularity`). No theorem of the library uses them
-(see [What is assumed](#what-is-assumed)).
+The library has 10151 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
+The library proves all nineteen cited propositions.
 
 ## What the library contains
 
@@ -25,7 +22,7 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 | `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5377 |
 | `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
 | `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
-| `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 530 |
+| `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 674 |
 | `Percolation` | Bernoulli and critical percolation: the Harris–FKG and BK inequalities, Russo's formula, Kesten's theorem, sharpness of the phase transition | 190 |
 | `Graph` | graphs and the one-step average of the walk on them, the Nash inequality, the Carne–Varopoulos bound, spanning trees and the all-minors matrix-tree theorem, cycle popping, loop erasure | 99 |
 | `Lattice` | the geometry of `ℤᵈ`: Euclidean radius and sums over lattice points, and the separation lemma for simple closed curves in `ℤ²` | 75 |
@@ -37,11 +34,11 @@ Each top folder of `LatticeProb/` holds one topic. The module counts are those o
 | `Parking` | the particle-hole and particle-driven processes (parking) | 22 |
 | `Combinatorics` | finite sets, orders and equivalence relations, and loop erasure | 10 |
 | `Meta` | the axiom reports | 8 |
-| `External` | the six Gilbarg–Trudinger statements; two are stated without proof | 2 |
+| `External` | six propositions from Gilbarg–Trudinger | 2 |
 
 Each folder has an umbrella module that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`.
 The root module `LatticeProb` imports every umbrella except `LatticeProb.Meta`. The 17 umbrellas and `LatticeProb.V435`
-make up the other 18 of the 10007 modules.
+make up the other 18 of the 10151 modules.
 
 [`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems and prints their axioms.
 The `alignment` section of [`formalization.yaml`](formalization.yaml) matches the theorems that formalize a cited
@@ -102,7 +99,7 @@ Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of th
 
 The library states nineteen results of the literature as propositions, so that a formalization that cites one
 can carry it as a hypothesis. Thirteen are stated next to their proofs. Six are the Gilbarg–Trudinger
-propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are proved in the library with no hypothesis:
+propositions in [`LatticeProb/External/`](LatticeProb/External/). The table lists all nineteen proofs.
 
 | Proposition | Source | Proof |
 | --- | --- | --- |
@@ -119,6 +116,8 @@ propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are 
 | `GreenNorms` | Bou-Rabee–Panagiotis, Section 3.1 | `LatticeProb.External.greenNorms_holds` |
 | `BallGreenBounds` | the ball-killed Green estimates in dimension four | `LatticeProb.External.ballGreenBounds_holds` |
 | `RellichKondrachovNegSobolev` | the Rellich–Kondrachov embedding in negative Sobolev order | `LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds` |
+| `GilbargTrudingerSchauderEstimate` | Gilbarg–Trudinger, Theorem 6.6, pp. 98–99, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds` |
+| `GilbargTrudingerBoundaryRegularity` | Gilbarg–Trudinger, Theorem 6.19, p. 111, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds` |
 | `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
 | `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
@@ -127,18 +126,6 @@ propositions in [`LatticeProb/External/`](LatticeProb/External/). Seventeen are 
 Some theorems state a proved proposition as a hypothesis. For example,
 `LatticeProb.gaussian_lipschitz_concentration` takes `GaussianHerbstBound n`, and
 `LatticeProb.gaussian_lipschitz_concentration_unconditional` does not.
-
-## What is assumed
-
-Two propositions are stated without proof. No theorem of the library uses them.
-[`critical-long-range-conductance`](https://github.com/nitromannitol/critical-long-range-conductance) takes them as hypotheses.
-
-- **Boundary regularity.** A classical solution of the Dirichlet problem for `a₀Δ − μ` with zero boundary values
-  on a `C^{2,σ}` domain has a finite `C^{2,σ}` norm. Source: Gilbarg–Trudinger, Theorem 6.19.
-  Lean: `LatticeProb.External.GilbargTrudingerBoundaryRegularity`.
-- **Schauder estimate.** That `C^{2,σ}` norm is bounded by a constant times the sum of the sup norm of the solution
-  and the Hölder norm of the datum, uniformly in the coefficients. Source: Gilbarg–Trudinger, Theorem 6.6.
-  Lean: `LatticeProb.External.GilbargTrudingerSchauderEstimate`.
 
 ## Checking the proofs
 
@@ -203,7 +190,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 10007 modules, in the 17 folders above
+LatticeProb/             the library, about 1.6 million lines of Lean in 10151 modules, in the 17 folders above
 LatticeProbAudit/        the Mathlib-only comparator pairs
 MIGRATION.md             the old and new path of every renamed module
 formalization.yaml       the record of the tooling, the sources and the cited results
