@@ -1,6 +1,3 @@
-/- The inverse-map identity is adapted from Leonardo Bonanno's lean-formalizations
-   (https://github.com/leobon12/lean-formalizations), module
-   QuantumZipper.Proofs.RS.GenerationBasic at commit fdb5cad. -/
 import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWConformalRadius
 import LatticeProb.LQG.QuantumZipper.Proofs.RS.HullBasics
 
@@ -21,21 +18,6 @@ namespace QuantumZipper.Thm18Asm.LWFar
 
 open QuantumZipper.RS
 
-private theorem inverse_mem_fwdDomain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
-    {t : ℝ} (ht : 0 ≤ t) {w : ℂ} (hw : w ∈ H) :
-    fwdMapInv W t w ∈ H \ fwdHull W t := by
-  refine ⟨fwdMapInv_mem_H hW hW0 ht hw, ?_⟩
-  rw [UnzipInvariance.fwdMapInv_eq_revMap_timeRev W hW hW0 ht hw]
-  set V : ℝ → ℝ := fun r => W (t - r) - W t with hVdef
-  have hV : Continuous V := by fun_prop
-  have hV0 : V 0 = 0 := by simp [hVdef]
-  have hVV : (fun r => V (t - r) - V t) = W := by
-    funext r
-    simp only [hVdef, sub_sub_cancel, sub_self, hW0]
-    ring
-  have h1 := (UnzipInvariance.fwdMap_revMap_timeRev_of_nonneg V hV hV0 ht hw).1
-  rwa [hVV] at h1
-
 /-- A later radial trace limit is in the closure of every earlier Loewner domain. -/
 theorem trace_mem_closure_fwdDomain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
@@ -43,7 +25,7 @@ theorem trace_mem_closure_fwdDomain {W : ℝ → ℝ} (hW : Continuous W) (hW0 :
       (𝓝 (trace W t))) : trace W t ∈ closure (H \ fwdHull W s) := by
   apply mem_closure_of_tendsto hlim
   filter_upwards [self_mem_nhdsWithin] with y hy
-  have hp := inverse_mem_fwdDomain hW hW0 (hs.trans hst) (mul_I_mem_H hy)
+  have hp := fwdMapInv_mem_domain hW hW0 (hs.trans hst) (mul_I_mem_H hy)
   exact ⟨hp.1, fun h => hp.2 (fwdHull_mono.1 hst h)⟩
 
 /-- A trace-free ball meeting a generated Loewner component lies in that component. -/

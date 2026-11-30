@@ -23,7 +23,8 @@ namespace QuantumZipper.Thm18Asm.LWFar
 
 open QuantumZipper.RS QuantumZipper.FwdClock
 
-private theorem fwdMapInv_mem_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
+/-- The inverse forward map sends the upper half-plane into the Loewner domain. -/
+theorem fwdMapInv_mem_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
     {t : ℝ} (ht : 0 ≤ t) {w : ℂ} (hw : w ∈ H) :
     fwdMapInv W t w ∈ H \ fwdHull W t := by
   refine ⟨fwdMapInv_mem_H hW hW0 ht hw, ?_⟩
@@ -39,14 +40,16 @@ private theorem fwdMapInv_mem_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 
   rw [hVV] at h1
   exact h1
 
-private theorem fwdMapInv_fwdMap_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
+/-- The inverse forward map is a left inverse on the Loewner domain. -/
+theorem fwdMapInv_fwdMap_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
     {t : ℝ} (ht : 0 ≤ t) {z : ℂ} (hz : z ∈ H \ fwdHull W t) :
     fwdMapInv W t (fwdMap W t z) = z := by
   have hfz : fwdMap W t z ∈ H := FwdHolo.mapsTo_fwdMap hW ht hz
   exact FwdHolo.injOn_fwdMap hW ht (fwdMapInv_mem_domain hW hW0 ht hfz) hz
     (fwdMap_fwdMapInv hW hW0 ht hfz)
 
-private theorem image_fwdMapInv_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
+/-- The image of the upper half-plane under the inverse map is the Loewner domain. -/
+theorem image_fwdMapInv_domain {W : ℝ → ℝ} (hW : Continuous W) (hW0 : W 0 = 0)
     {t : ℝ} (ht : 0 ≤ t) : fwdMapInv W t '' H = H \ fwdHull W t := by
   ext z
   constructor
