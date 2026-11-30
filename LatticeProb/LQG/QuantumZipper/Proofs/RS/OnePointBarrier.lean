@@ -1,10 +1,7 @@
-/- Adapted from Leonardo Bonanno’s lean-formalizations
-   (https://github.com/leobon12/lean-formalizations), QuantumZipper/Proofs/RS/OnePointBarrier.lean
-   at commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82. -/
 /-
-Copyright (c) 2026 Leonardo. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Leonardo (with Claude Code)
+Adapted from Leonardo Bonanno’s formalizations:
+https://github.com/leobon12/lean-formalizations
+Source: QuantumZipper/Proofs/RS/OnePointBarrier.lean at commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82.
 -/
 import LatticeProb.LQG.QuantumZipper.Proofs.RS.OnePointState
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
