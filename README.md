@@ -5,64 +5,36 @@
 
 A Lean 4 library of probability on lattices and graphs, built on [Mathlib](https://github.com/leanprover-community/mathlib4).
 It covers random walks, electrical networks, percolation, sandpiles, the Gaussian free field, and Liouville quantum gravity.
-It supplies shared proofs to the Lean formalizations of Ahmed Bou-Rabee's papers.
 The library builds with Lean `v4.35.0-rc2`, contains no `sorry`, and uses only Lean's standard axioms.
 
 ## What the library contains
 
-Each top folder of `LatticeProb/` holds one topic. The module counts are those of the folder, without its umbrella module.
+The folders below are in [`LatticeProb/`](LatticeProb/). Each has a module that imports the whole topic.
 
-| Folder | What it holds | Modules |
-| --- | --- | ---: |
-| `Prob` | Brownian paths and exit times, couplings, the Skorokhod construction, the Bernstein, Freedman and Efron–Stein inequalities, the Kingman and Birkhoff-type ergodic theorems, the Hewitt–Savage zero-one law, the Berry–Esseen theorem, determinantal processes | 2063 |
-| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper | 5408 |
-| `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle | 1102 |
-| `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length | 556 |
-| `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials | 674 |
-| `Percolation` | Bernoulli and critical percolation: the Harris–FKG and BK inequalities, Russo's formula, Kesten's theorem, sharpness of the phase transition | 190 |
-| `Graph` | graphs and the one-step average of the walk on them, the Nash inequality, the Carne–Varopoulos bound, spanning trees and the all-minors matrix-tree theorem, cycle popping, loop erasure | 99 |
-| `Lattice` | the geometry of `ℤᵈ`: Euclidean radius and sums over lattice points, and the separation lemma for simple closed curves in `ℤ²` | 75 |
-| `MeasureTheory` | measurable representatives and almost-everywhere lemmas | 73 |
-| `Gauss` | the whole-plane Gaussian free field, circle averages, Cameron–Martin shifts | 64 |
-| `Network` | electrical networks: energy, the Dirichlet principle, Rayleigh monotonicity, Thomson's bound, the Nash-Williams bound, the killed Green function, killed heat kernels, the discrete Gaussian free field | 60 |
-| `Sandpile` | the classical integer sandpile under parallel toppling, the least action principle, wave decompositions, radius bounds | 28 |
-| `LinearAlgebra` | determinants and minors | 26 |
-| `Parking` | the particle-hole and particle-driven processes (parking) | 22 |
-| `Combinatorics` | finite sets, orders and equivalence relations, and loop erasure | 10 |
-| `Meta` | the axiom reports | 8 |
-| `External` | six propositions from Gilbarg–Trudinger | 2 |
-
-Each folder has an umbrella module that imports all of its modules, such as `LatticeProb.Walk` for `LatticeProb/Walk/`.
-The root module `LatticeProb` imports every umbrella except `LatticeProb.Meta`. The 17 umbrellas and `LatticeProb.V435`
-make up the other 18 of the 10478 modules.
+| Folder | What it holds |
+| --- | --- |
+| `Prob` | Brownian paths and exit times, couplings, the Skorokhod construction, the Bernstein, Freedman and Efron–Stein inequalities, the Kingman and Birkhoff-type ergodic theorems, the Hewitt–Savage zero-one law, the Berry–Esseen theorem, determinantal processes |
+| `LQG` | Liouville quantum gravity: the whole-plane Gaussian free field, Gaussian multiplicative chaos, quantum cones, mated-CRT maps, harmonic balls, the LQG metric, the quantum zipper |
+| `Walk` | simple random walk on `ℤᵈ`: Gaussian heat kernel bounds, Green functions, the planar potential kernel; the reflected walk in random cell environments and its invariance principle |
+| `Topology` | plane topology: the Schoenflies parametrization of Jordan domains, polygonal sets, unicoherence, Janiszewski's theorem, Cannon's planar topology, curve spaces and curve length |
+| `Analysis` | analysis and partial differential equations: elliptic estimates (Gilbarg–Trudinger), Schauder estimates, Sobolev norms, polynomials |
+| `Percolation` | Bernoulli and critical percolation: the Harris–FKG and BK inequalities, Russo's formula, Kesten's theorem, sharpness of the phase transition |
+| `Graph` | graphs and the one-step average of the walk on them, the Nash inequality, the Carne–Varopoulos bound, spanning trees and the all-minors matrix-tree theorem, cycle popping, loop erasure |
+| `Lattice` | the geometry of `ℤᵈ`: Euclidean radius and sums over lattice points, and the separation lemma for simple closed curves in `ℤ²` |
+| `MeasureTheory` | measurable representatives and almost-everywhere lemmas |
+| `Gauss` | the whole-plane Gaussian free field, circle averages, Cameron–Martin shifts |
+| `Network` | electrical networks: energy, the Dirichlet principle, Rayleigh monotonicity, Thomson's bound, the Nash-Williams bound, the killed Green function, killed heat kernels, the discrete Gaussian free field |
+| `Sandpile` | the classical integer sandpile under parallel toppling, the least action principle, wave decompositions, radius bounds |
+| `LinearAlgebra` | determinants and minors |
+| `Parking` | the particle-hole and particle-driven processes (parking) |
+| `Combinatorics` | finite sets, orders and equivalence relations, and loop erasure |
+| `Meta` | the axiom reports |
+| `External` | six propositions from Gilbarg–Trudinger |
 
 [`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems and prints their axioms.
 [The formalization record](formalization.yaml) links Lean declarations to their mathematical sources.
 
-## Which formalizations use it
-
-Twenty-six formalization repositories require the library, each at a pinned commit. The public ones are
-[`Centrally-Excited-Random-Walk`](https://github.com/nitromannitol/Centrally-Excited-Random-Walk),
-[`critical-long-range-conductance`](https://github.com/nitromannitol/critical-long-range-conductance),
-[`Divisible-Sandpile-Percolation`](https://github.com/nitromannitol/Divisible-Sandpile-Percolation),
-[`Divisible-Sandpile-RWRS`](https://github.com/nitromannitol/Divisible-Sandpile-RWRS),
-[`Dynamic-Dimensional-Reduction`](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction),
-[`einstein-relation-lean`](https://github.com/nitromannitol/einstein-relation-lean),
-[`Exploding-Sandpiles`](https://github.com/nitromannitol/Exploding-Sandpiles),
-[`finite-avalanche`](https://github.com/nitromannitol/finite-avalanche),
-[`Harmonic-Balls-LQG`](https://github.com/nitromannitol/Harmonic-Balls-LQG),
-[`IDLA-Cylinder-GFF`](https://github.com/nitromannitol/IDLA-Cylinder-GFF),
-[`IDLA-Mated-CRT`](https://github.com/nitromannitol/IDLA-Mated-CRT),
-[`Manhattan-Transience`](https://github.com/nitromannitol/Manhattan-Transience),
-[`ORRW-Lower-Bound`](https://github.com/nitromannitol/ORRW-Lower-Bound),
-[`Parking-Sharpness`](https://github.com/nitromannitol/Parking-Sharpness),
-[`Percolation-Cluster-Homogenization`](https://github.com/nitromannitol/Percolation-Cluster-Homogenization),
-[`Percolation-Rigidity`](https://github.com/nitromannitol/Percolation-Rigidity),
-[`Random-Abelian-Sandpile`](https://github.com/nitromannitol/Random-Abelian-Sandpile),
-[`rotor-23`](https://github.com/nitromannitol/rotor-23) and
-[`Unique-Continuation-Planar`](https://github.com/nitromannitol/Unique-Continuation-Planar).
-
-## How to depend on it
+## Using the library
 
 Require the library at a fixed commit in your `lakefile.lean`, and use the same Mathlib pin
 (`065356127b1dc0016f66b7283ce0ce2c4055aa55`):
@@ -72,23 +44,13 @@ require «lattice-probability» from git
   "https://github.com/nitromannitol/Lattice-Probability.git" @ "<commit>"
 ```
 
-Import the modules you need; each can be imported alone, or import an umbrella such as `LatticeProb.LQG`.
-The comparator modules of `LatticeProbAudit/` are not a default target, so a dependent repository does not build them.
+For example, to use the simple random walk and its Green function, add the following import.
 
-When you move your pin to a newer commit, module paths may have changed. [`MIGRATION.md`](MIGRATION.md) lists every
-renamed module as `old module -> new module`. The module moves it lists did not change declaration names or namespaces.
-Its section "Declaration changes" lists the declarations whose names, arguments or statements changed. After the bump,
-run this in your own checkout to rewrite your `import` lines from the module list:
-
-```bash
-python3 .lake/packages/lattice-probability/tools/move_modules.py dependent \
-  .lake/packages/lattice-probability/MIGRATION.md
+```lean
+import LatticeProb.Walk
 ```
 
-The library is built with Lean `v4.35.0-rc2`. The commits that the formalizations pin, on the earlier
-Lean `v4.32.0` line or on the branch `idla/phase2`, are ancestors of `main`, with one exception.
-Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of the tag
-`percolation-rigidity-2026-11-03`, which the tag keeps reachable.
+If you are updating an existing dependency, see [MIGRATION.md](MIGRATION.md) for renamed modules and changed declarations.
 
 ## Checking the proofs
 
