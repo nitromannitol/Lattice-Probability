@@ -73,6 +73,19 @@ Poisson-potential proofs. LatticeProb/Graph/CopiedGraph/EXTRACTION.json records
 the original file hashes and declaration adaptations. No dependency on that
 repository is included.
 
+The files under LatticeProb/Prob/CubeKilledStopping/ are adapted from
+https://github.com/nitromannitol/Divisible-Sandpile-Percolation,
+commit 061ca74e, Copyright 2026 Ahmed Bou-Rabee, under the Apache License,
+Version 2.0 (see LICENSE). They are the proof of the stability of cube-killed
+optimal-stopping values (Coquet and Toldo, Theorem 3 and Corollary 4). The header
+of each file names its source file and that commit. The changes made are: the
+namespace Sandpile became LatticeProb.CubeKilledStopping and the path and namespace
+components External and Frozen were dropped, imports follow the new module paths,
+unused imports of the source were removed and a few were added, and the marker
+lines of the source's statement registry were removed. The statements and proofs
+are unchanged. Exact source and file hashes are recorded in
+LatticeProb/PORT-PROVENANCE.json.
+
 Files not named in this notice are original to this repository unless their header names another source.
 
 LatticeProb/Graph/CopiedGraph/RootedForestCounting.lean adapts the finite
