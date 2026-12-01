@@ -37,8 +37,7 @@ The root module `LatticeProb` imports every umbrella except `LatticeProb.Meta`. 
 make up the other 18 of the 10478 modules.
 
 [`LatticeProb/Meta/AxiomsAudit.lean`](LatticeProb/Meta/AxiomsAudit.lean) names the principal theorems and prints their axioms.
-The `alignment` section of [`formalization.yaml`](formalization.yaml) matches the theorems that formalize a cited
-result with their sources. Each principal theorem cites its source in its docstring.
+[The formalization record](formalization.yaml) links Lean declarations to their mathematical sources.
 
 ## Which formalizations use it
 
@@ -90,35 +89,6 @@ The library is built with Lean `v4.35.0-rc2`. The commits that the formalization
 Lean `v4.32.0` line or on the branch `idla/phase2`, are ancestors of `main`, with one exception.
 Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of the tag
 `percolation-rigidity-2026-11-03`, which the tag keeps reachable.
-
-## Selected theorems
-
-The table gives the literature source and the Lean proof for selected results available in the library.
-
-| Proposition | Source | Proof |
-| --- | --- | --- |
-| `GaussianLogSobolev` | Gross, 1975; Bakry–Émery, 1985 | `LatticeProb.gaussianLogSobolev_holds` |
-| `GaussianHerbstBound` | Herbst, 1975; Gross, 1975 | `LatticeProb.gaussianHerbstBound_all` |
-| `PolygonalUnicoherence` | Newman, *Elements of the Topology of Plane Sets of Points*, Chapter VI | `LatticeProb.polygonalUnicoherence` |
-| `PolygonalJaniszewski` | Newman, Chapter V, Theorem 9.3 | `LatticeProb.polygonalJaniszewski` |
-| `FeyDenBoerRedigCubicalCluster` | Fey–den Boer–Redig, Theorem 4.1, [arXiv:math/0702450v2](https://arxiv.org/abs/math/0702450v2) | `LatticeProb.External.feyDenBoerRedigCubicalCluster_holds` |
-| `FeyLevinePeresRadius` | Fey–Levine–Peres, Theorem 1.1, [arXiv:0901.3805v2](https://arxiv.org/abs/0901.3805v2) | `LatticeProb.External.feyLevinePeresRadius_holds` |
-| `LevinePeresShellBound` | Levine–Peres, Theorem 4.1, [arXiv:0704.0688](https://arxiv.org/abs/0704.0688) | `LatticeProb.External.levinePeresShellBound_holds` |
-| `FeyMeesterRedigLeastAction` | Fey–Meester–Redig, Theorem 2.8 | `LatticeProb.External.feyMeesterRedigLeastAction_holds` |
-| `PotentialKernelAsymptotics` | Lawler–Limic, Theorems 4.3.1 and 4.4.4 | `LatticeProb.External.potentialKernelAsymptotics_holds` |
-| `CarneVaropoulos` | Lyons–Peres, Theorem 13.4 | `LatticeProb.External.carneVaropoulos_holds` |
-| `GreenNorms` | Bou-Rabee–Panagiotis, Section 3.1 | `LatticeProb.External.greenNorms_holds` |
-| `BallGreenBounds` | the ball-killed Green estimates in dimension four | `LatticeProb.External.ballGreenBounds_holds` |
-| `RellichKondrachovNegSobolev` | the Rellich–Kondrachov embedding in negative Sobolev order | `LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds` |
-| `GilbargTrudingerSchauderEstimate` | Gilbarg–Trudinger, Theorem 6.6, pp. 98–99, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerSchauderEstimate_holds` |
-| `GilbargTrudingerBoundaryRegularity` | Gilbarg–Trudinger, Theorem 6.19, p. 111, constant coefficients and zero boundary data | `LatticeProb.Elliptic.gilbargTrudingerBoundaryRegularity_holds` |
-| `WholePlaneLQGGraphDimension` | Ding–Gwynne, Theorem 1.4 and (1.8), [arXiv:1807.01072v3](https://arxiv.org/abs/1807.01072v3) | `LatticeProb.LQG.wholePlaneLQGGraphDimension_holds` |
-| `BdryHitStmt` | Lawler–Werness, Proposition 2.6, [arXiv:1011.3551v4](https://arxiv.org/abs/1011.3551v4) | `QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds` |
-| `CubeStoppingStability` | Coquet–Toldo, *Convergence of values in optimal stopping and convergence of optimal stopping times*, EJP 12 (2007), Theorem 3 and Corollary 4, with both problems killed on a cube | `LatticeProb.CubeStopping.cubeStoppingStability_holds` |
-| `GilbargTrudingerSupEstimate` | Gilbarg–Trudinger, Theorem 3.7 | `LatticeProb.External.gilbargTrudingerSupEstimate_holds` |
-| `GilbargTrudingerHolderExtension` | Gilbarg–Trudinger, Lemma 6.37 | `LatticeProb.Elliptic.HolderExtension.gilbargTrudingerHolderExtension_holds` |
-| `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
-| `GilbargTrudingerZeroBoundaryApproximation` | Gilbarg–Trudinger, Section 7.5 | `LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds` |
 
 ## Checking the proofs
 
@@ -182,7 +152,7 @@ LatticeProb.lean         the root module
 LatticeProb/             the library, about 1.6 million lines of Lean in 10478 modules, in the 17 folders above
 LatticeProbAudit/        the Mathlib-only comparator pairs
 MIGRATION.md             the old and new path of every renamed module
-formalization.yaml       the record of the tooling, the sources and the cited results
+formalization.yaml       the theorem index, source references and proof tools
 CONTRIBUTING.md          notes for contributors
 tools/                   the checkers described under Checking the proofs and Building, and the
                          scripts that move modules (see MIGRATION.md)
