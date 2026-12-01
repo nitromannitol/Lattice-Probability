@@ -3,14 +3,10 @@
 [![CI](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/build.yml/badge.svg)](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml/badge.svg)](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml)
 
-A Lean 4 library of lattice probability, built on [mathlib](https://github.com/leanprover-community/mathlib4).
-It covers random walks on `ℤᵈ` and on graphs, electrical networks, the Gaussian free field, sandpiles,
-ergodic theory, percolation, Brownian motion, plane topology, Liouville quantum gravity and mated-CRT maps.
-It is the shared base of the Lean formalizations of Ahmed Bou-Rabee's papers: a result that several of them
-need is proved here once, and each formalization imports it.
-
-The library has 10478 modules and builds with Lean `v4.35.0-rc2`. It has no `sorry` and adds no axiom.
-Every cited proposition listed under [Cited results](#cited-results) is proved in the library.
+A Lean 4 library of probability on lattices and graphs, built on [Mathlib](https://github.com/leanprover-community/mathlib4).
+It covers random walks, electrical networks, percolation, sandpiles, the Gaussian free field, and Liouville quantum gravity.
+It supplies shared proofs to the Lean formalizations of Ahmed Bou-Rabee's papers.
+The library builds with Lean `v4.35.0-rc2`, contains no `sorry`, and uses only Lean's standard axioms.
 
 ## What the library contains
 
@@ -95,11 +91,9 @@ Lean `v4.32.0` line or on the branch `idla/phase2`, are ancestors of `main`, wit
 Percolation-Cluster-Homogenization and Percolation-Rigidity pin the commit of the tag
 `percolation-rigidity-2026-11-03`, which the tag keeps reachable.
 
-## Cited results
+## Selected theorems
 
-The propositions listed below have proofs in the library. A formalization that cites one
-can also carry it as a named hypothesis. The six Gilbarg–Trudinger propositions are in
-[`LatticeProb/External/`](LatticeProb/External/).
+The table gives the literature source and the Lean proof for selected results available in the library.
 
 | Proposition | Source | Proof |
 | --- | --- | --- |
@@ -126,10 +120,6 @@ can also carry it as a named hypothesis. The six Gilbarg–Trudinger proposition
 | `GilbargTrudingerWeakHomogeneousUniqueness` | Gilbarg–Trudinger, Corollary 8.2 | `LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds` |
 | `GilbargTrudingerZeroBoundaryApproximation` | Gilbarg–Trudinger, Section 7.5 | `LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds` |
 
-Some theorems state a proved proposition as a hypothesis. For example,
-`LatticeProb.gaussian_lipschitz_concentration` takes `GaussianHerbstBound n`, and
-`LatticeProb.gaussian_lipschitz_concentration_unconditional` does not.
-
 ## Checking the proofs
 
 - **No `sorry`.** The library has none. Each of the five comparator challenges under
@@ -143,19 +133,15 @@ Some theorems state a proved proposition as a hypothesis. For example,
 - **Independent check of the statements.** Five principal theorems are restated in
   [`LatticeProbAudit/`](LatticeProbAudit/) using mathlib alone: Kingman's subadditive ergodic
   theorem, the discrete Gaussian free field, the binomial local central limit theorem, the
-  one-dimensional Berry–Esseen theorem and the normal comparison inequality. None of them rests on
-  a cited result. [leanprover/comparator](https://github.com/leanprover/comparator) checks each
-  solution against its challenge with the Lean kernel and the independent nanoda kernel; see
-  [`LatticeProbAudit/README.md`](LatticeProbAudit/README.md). The recorded runs in
-  [`LatticeProbAudit/COMPARATOR_RUNS.md`](LatticeProbAudit/COMPARATOR_RUNS.md) cover three of the
-  five pairs.
+  one-dimensional Berry–Esseen theorem and the normal comparison inequality. Each has a
+  proof in the library. [leanprover/comparator](https://github.com/leanprover/comparator) checks
+  each solution against its challenge with Lean and the independent nanoda kernel.
+  [Comparator guide](LatticeProbAudit/README.md) · [Checks on `main`](https://github.com/nitromannitol/Lattice-Probability/actions/workflows/comparator.yml?query=branch%3Amain)
 - **Continuous integration.** **CI** runs on every push to `main` and on every pull request to it, and can
   be started by hand. It builds the library and runs `python3 tools/verify.py`: the tests of the tools, the
   workflow and hygiene checks, the warning check and the axiom check. **Comparator audit** runs after each
   successful CI run on `main`, and can be started by hand. It runs the same checks and the five comparator
   pairs. The workflow **Cache seed**, started by hand, builds the library in steps to refill the CI cache.
-
-No check can confirm that a docstring states its cited source faithfully; that needs a reader.
 
 ## Building
 
