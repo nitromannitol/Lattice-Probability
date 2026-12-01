@@ -876,6 +876,7 @@ import LatticeProb.Prob.CubeKilledStopping.GreenBoundsHigh
 import LatticeProb.Prob.CubeKilledStopping.HeatKernelBounds
 import LatticeProb.Prob.CubeKilledStopping.HeatKernelBoundsProved
 import LatticeProb.Prob.CubeKilledStopping.Law
+import LatticeProb.Prob.CubeKilledStopping.LibraryStatement
 import LatticeProb.Prob.CubeKilledStopping.LocalCLT
 import LatticeProb.Prob.CubeKilledStopping.MaxDisplacementProved
 import LatticeProb.Prob.CubeKilledStopping.MeanLocalization

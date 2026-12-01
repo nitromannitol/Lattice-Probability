@@ -933,3 +933,7 @@ library.
 /-! ### Chordal SLE boundary hitting -/
 
 #print axioms QuantumZipper.Thm18Asm.LWFar.bdryHitStmt_holds
+
+/-! ### Cube-killed optimal-stopping stability -/
+
+#print axioms LatticeProb.CubeStopping.cubeStoppingStability_holds

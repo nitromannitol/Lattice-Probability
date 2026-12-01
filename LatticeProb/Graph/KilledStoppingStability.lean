@@ -37,18 +37,23 @@ for the stopped walk, applied with both problems killed on exiting a cube.
 
 ## The exact remaining gap
 
+`CubeStoppingStability` is proved by `LatticeProb.CubeStopping.cubeStoppingStability_holds` in
+`LatticeProb/Prob/CubeKilledStopping/LibraryStatement.lean`, from the proof ported from
+Divisible-Sandpile-Percolation.  That proof is not in this file; the rest of this section says
+what this file does not contain.
+
 The sub-lemma of item 2 is proved, and the continuum side is now well posed: in the
 `CubeStoppingStability` context the `cubeDiscount` payoff set is nonempty and bounded above
 (`cubePayoffs_nonempty`, `bddAbove_cubePayoffs`, `integrable_stopped_payoff_of_bounded`,
 `cubeDiscount_genuine_of_continuous`, `isLUB_cubePayoffs_of_continuous`), so its `sSup` is
-genuine.  What the *whole* `CubeStoppingStability` still needs is the other half of
+genuine.  What the *whole* `CubeStoppingStability` needs, beyond this file, is the other half of
 Coquet-Toldo, and this file deliberately stops there.
 
 - **The invariance principle for the killed stopped walk.**  From
   `LatticeProb.Graph.Zd.localizedStopping'` the killed discrete problem is the value of the
-  killed walk; what is missing is the convergence of its *law* under the parabolic rescaling
+  killed walk; what this file does not contain is the convergence of its *law* under the parabolic rescaling
   `X_k ↦ X_k / R`, killed on the box, to `IsBrownianSpace` on `EuclideanSpace ℝ (Fin d)` killed on
-  the cube.  The library has the walk side (`Graph/ZdKilled.lean`, `Graph/Killed.lean`), the
+  the cube.  Before the ported proof, the library had the walk side (`Graph/ZdKilled.lean`, `Graph/Killed.lean`), the
   Brownian side (`Prob/BrownianExitEstimates/BrownianExit.lean`, `Prob/KolmogorovChentsovContinuity/BrownianContAll.lean`), and the finite-dimensional
   invariance principle (`Prob/Scaling/`, `Prob/ErgodicTheorems/Invariance.lean`), but not the killed-process
   invariance principle.
@@ -403,7 +408,10 @@ compact set `K` of starting points.  The two halves of the cited input are the i
 principle for the killed stopped walk and the stability of the values, the latter being
 `abs_killedRewardValue_sub_le` on the discrete side.
 
-This is the target; it is not proved here.  See the module docstring for the exact gap. -/
+It is proved by `LatticeProb.CubeStopping.cubeStoppingStability_holds` in
+`LatticeProb/Prob/CubeKilledStopping/LibraryStatement.lean`, from the proof ported from
+Divisible-Sandpile-Percolation; it is not proved in this file.  See the module docstring for
+what this file does not contain. -/
 def CubeStoppingStability : Prop :=
   ∀ (d : ℕ) (_hd : 1 ≤ d)
     (ΩB : Type) [MeasurableSpace ΩB] (PB : Measure ΩB) [IsProbabilityMeasure PB]
