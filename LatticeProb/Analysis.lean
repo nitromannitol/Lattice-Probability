@@ -137,6 +137,7 @@ import LatticeProb.Analysis.Elliptic.DirichletChartCutoff
 import LatticeProb.Analysis.Elliptic.DirichletHolderLimit
 import LatticeProb.Analysis.Elliptic.DirichletHolderSpace
 import LatticeProb.Analysis.Elliptic.DirichletLaplacianAPriori
+import LatticeProb.Analysis.Elliptic.DirichletLaplacianAPrioriUnconditional
 import LatticeProb.Analysis.Elliptic.DirichletLaplacianMap
 import LatticeProb.Analysis.Elliptic.DirichletPerturbationMap
 import LatticeProb.Analysis.Elliptic.Domain
@@ -559,6 +560,7 @@ import LatticeProb.Analysis.Schauder.PsiBound
 import LatticeProb.Analysis.Schauder.RadialPowerDerivatives
 import LatticeProb.Analysis.Schauder.RoundedBoundaryChart
 import LatticeProb.Analysis.Schauder.RoundedBoundaryRegularity
+import LatticeProb.Analysis.Schauder.RoundedBoundaryRegularityUnconditional
 import LatticeProb.Analysis.Schauder.RoundedChartGeometry
 import LatticeProb.Analysis.Schauder.RoundedCoordinateMaps
 import LatticeProb.Analysis.Schauder.RoundedPrincipalFactor
@@ -575,9 +577,13 @@ import LatticeProb.Analysis.Schauder.Split
 import LatticeProb.Analysis.Schauder.Statement
 import LatticeProb.Analysis.Schauder.UnitBallBoundaryLimit
 import LatticeProb.Analysis.Schauder.UnitBallBoundaryRegularity
+import LatticeProb.Analysis.Schauder.UnitBallBoundaryRegularityUnconditional
 import LatticeProb.Analysis.Schauder.UnitBallDirichletInverse
+import LatticeProb.Analysis.Schauder.UnitBallDirichletInverseUnconditional
 import LatticeProb.Analysis.Schauder.UnitBallDirichletPerturbation
+import LatticeProb.Analysis.Schauder.UnitBallDirichletPerturbationUnconditional
 import LatticeProb.Analysis.Schauder.UnitBallPerturbedEstimate
+import LatticeProb.Analysis.Schauder.UnitBallPerturbedEstimateUnconditional
 import LatticeProb.Analysis.Schauder.UnitBallSmoothBoundaryDirichlet
 import LatticeProb.Analysis.Schauder.UnitCube
 import LatticeProb.Analysis.Schauder.WholeSpaceLaplacianEstimate
