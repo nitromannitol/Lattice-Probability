@@ -879,6 +879,7 @@ import LatticeProb.Prob.CubeKilledStopping.HeatKernelBoundsProved
 import LatticeProb.Prob.CubeKilledStopping.Law
 import LatticeProb.Prob.CubeKilledStopping.LibraryStatement
 import LatticeProb.Prob.CubeKilledStopping.LocalCLT
+import LatticeProb.Prob.CubeKilledStopping.LocalCLTProved
 import LatticeProb.Prob.CubeKilledStopping.MaxDisplacementProved
 import LatticeProb.Prob.CubeKilledStopping.MeanLocalization
 import LatticeProb.Prob.CubeKilledStopping.SobolevTightness
@@ -1107,6 +1108,7 @@ import LatticeProb.Prob.CubeKilledStopping.Support.ContBMSpace
 import LatticeProb.Prob.CubeKilledStopping.Support.ContCell
 import LatticeProb.Prob.CubeKilledStopping.Support.ContLcltPoint
 import LatticeProb.Prob.CubeKilledStopping.Support.ContLcltStep
+import LatticeProb.Prob.CubeKilledStopping.Support.ContLcltUnconditional
 import LatticeProb.Prob.CubeKilledStopping.Support.ContMeshIntegral
 import LatticeProb.Prob.CubeKilledStopping.Support.ContMeshParity
 import LatticeProb.Prob.CubeKilledStopping.Support.ContMeshPoint
