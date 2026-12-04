@@ -216,6 +216,7 @@ import LatticeProb.Analysis.Elliptic.VariableCoefficientComparison
 import LatticeProb.Analysis.Elliptic.WeakCutoff
 import LatticeProb.Analysis.Elliptic.WeakDirichlet
 import LatticeProb.Analysis.Elliptic.WeakDirichletAlgebra
+import LatticeProb.Analysis.Elliptic.WeakDirichletAlgebraUnconditional
 import LatticeProb.Analysis.Elliptic.WeakHomogeneousEnergy
 import LatticeProb.Analysis.Elliptic.WeakHomogeneousUniquenessProved
 import LatticeProb.Analysis.Elliptic.WholeSpaceHolderInterpolation

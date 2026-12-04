@@ -179,6 +179,7 @@ import LatticeProb.Percolation.ProductDomination.Countable
 import LatticeProb.Percolation.ProductDomination.Cylinder
 import LatticeProb.Percolation.ProductDomination.Defs
 import LatticeProb.Percolation.ProductDomination.DependencyGraph
+import LatticeProb.Percolation.ProductDomination.DependencyGraphUnconditional
 import LatticeProb.Percolation.ProductDomination.Domination
 import LatticeProb.Percolation.ProductDomination.DominationCouple
 import LatticeProb.Percolation.ProductDomination.DominationFinite
