@@ -111,7 +111,7 @@ The revisions of the comparator, `lean4export`, `landrun` and `nanoda` are pinne
 
 ```text
 LatticeProb.lean         the root module
-LatticeProb/             the library, about 1.6 million lines of Lean in 10478 modules, in the 17 folders above
+LatticeProb/             the library, about 1.6 million lines of Lean in 10504 modules, in the 17 folders above
 LatticeProbAudit/        the Mathlib-only comparator pairs
 MIGRATION.md             the old and new path of every renamed module
 formalization.yaml       the theorem index, source references and proof tools

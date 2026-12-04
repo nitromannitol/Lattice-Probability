@@ -61,7 +61,7 @@ A few practical notes for working with a development of this size:
    it says, and the docstring names the junk value it guards against.
 5. **Index it.**  Add the module to the umbrella module of its top folder
    (`LatticeProb/<Top>.lean`, which `LatticeProb.lean` imports); a principal theorem
-   also goes into the "Contents" subsection of "What is proved" in `README.md`
+   also goes into `main_results` in `formalization.yaml`
    and into `LatticeProb/Meta/AxiomsAudit.lean`.
 6. **Adapted code.**  A file adapted from another repository names its source in
    a header comment and is credited in README.md; a file adapted under a license

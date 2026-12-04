@@ -153,7 +153,7 @@ status:
   scope: >-
     A Lean 4 / Mathlib library of discrete probability and lattice potential
     theory, built with Lean v4.35.0-rc2 and Mathlib revision
-    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10478 modules under LatticeProb/.  Twenty-six
+    065356127b1dc0016f66b7283ce0ce2c4055aa55, 10504 modules under LatticeProb/.  Twenty-six
     formalization repositories pin it; the public ones are
     Centrally-Excited-Random-Walk, critical-long-range-conductance,
     Divisible-Sandpile-Percolation, Divisible-Sandpile-RWRS, Dynamic-Dimensional-Reduction,

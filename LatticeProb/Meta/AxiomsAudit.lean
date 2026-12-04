@@ -156,7 +156,7 @@ import LatticeProb.Analysis.Sobolev.RellichConvolvedCompact
 # Axioms audit
 
 Building this module prints the axiom dependencies of the principal theorems of
-the library, the ones listed under "Contents" in `README.md`.  Each must report
+the library, the ones listed under `main_results` in `formalization.yaml`.  Each must report
 exactly the three standard foundational axioms of Mathlib: `propext`,
 `Classical.choice`, `Quot.sound`.
 
