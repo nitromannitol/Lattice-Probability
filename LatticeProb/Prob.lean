@@ -874,6 +874,7 @@ import LatticeProb.Prob.CubeKilledStopping.CubeStoppingStability
 import LatticeProb.Prob.CubeKilledStopping.CubeStoppingStabilityProved
 import LatticeProb.Prob.CubeKilledStopping.DifferenceRepresentation
 import LatticeProb.Prob.CubeKilledStopping.GreenBoundsHigh
+import LatticeProb.Prob.CubeKilledStopping.GreenBoundsHighProved
 import LatticeProb.Prob.CubeKilledStopping.HeatKernelBounds
 import LatticeProb.Prob.CubeKilledStopping.HeatKernelBoundsProved
 import LatticeProb.Prob.CubeKilledStopping.Law
@@ -1129,6 +1130,7 @@ import LatticeProb.Prob.CubeKilledStopping.Support.ExplScalingId
 import LatticeProb.Prob.CubeKilledStopping.Support.ExplStability
 import LatticeProb.Prob.CubeKilledStopping.Support.FiniteCoord
 import LatticeProb.Prob.CubeKilledStopping.Support.GreenHigh
+import LatticeProb.Prob.CubeKilledStopping.Support.GreenHighUnconditional
 import LatticeProb.Prob.CubeKilledStopping.Support.HeatKernelGradient
 import LatticeProb.Prob.CubeKilledStopping.Support.HeatPotentialDefs
 import LatticeProb.Prob.CubeKilledStopping.Support.Iterate
@@ -1155,6 +1157,7 @@ import LatticeProb.Prob.CubeKilledStopping.Support.TightFloorComparison
 import LatticeProb.Prob.CubeKilledStopping.Support.TightNegSobolev
 import LatticeProb.Prob.CubeKilledStopping.Support.TightSmallPower
 import LatticeProb.Prob.CubeKilledStopping.Support.TightWeightedMembrane
+import LatticeProb.Prob.CubeKilledStopping.Support.TightWeightedMembraneUnconditional
 import LatticeProb.Prob.CubeKilledStopping.Support.Translation
 import LatticeProb.Prob.CubeKilledStopping.Support.Walk
 import LatticeProb.Prob.CubeKilledStopping.VarianceScale
