@@ -869,6 +869,7 @@ import LatticeProb.Prob.CubeKilledStopping.Continuum.Membrane
 import LatticeProb.Prob.CubeKilledStopping.Continuum.Sobolev
 import LatticeProb.Prob.CubeKilledStopping.Continuum.Stopping
 import LatticeProb.Prob.CubeKilledStopping.ContinuumBesovTightness
+import LatticeProb.Prob.CubeKilledStopping.ContinuumBesovTightnessProved
 import LatticeProb.Prob.CubeKilledStopping.CubeStoppingStability
 import LatticeProb.Prob.CubeKilledStopping.CubeStoppingStabilityProved
 import LatticeProb.Prob.CubeKilledStopping.DifferenceRepresentation
@@ -881,6 +882,7 @@ import LatticeProb.Prob.CubeKilledStopping.LocalCLT
 import LatticeProb.Prob.CubeKilledStopping.MaxDisplacementProved
 import LatticeProb.Prob.CubeKilledStopping.MeanLocalization
 import LatticeProb.Prob.CubeKilledStopping.SobolevTightness
+import LatticeProb.Prob.CubeKilledStopping.SobolevTightnessUnconditional
 import LatticeProb.Prob.CubeKilledStopping.Statements.GaussianUpperProved
 import LatticeProb.Prob.CubeKilledStopping.Stopping.AEBrownianCubeExit
 import LatticeProb.Prob.CubeKilledStopping.Stopping.AECubeClockConstraint
