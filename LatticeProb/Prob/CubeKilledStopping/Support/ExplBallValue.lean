@@ -21,13 +21,18 @@ The gap is nonnegative whenever the full attainable set is bounded above, since
 the ball set is a nonempty subset of it: `τ = 0` never leaves the ball, because
 no element of `ℝ≥0` is negative.
 
-What the lemma itself needs beyond this is NOT available in this repository: the
-Brownian exit-time tail `P(τ_{u,A} < T) ≤ C e^{-cA²/T}` (the continuum analogue
-of `eq:rw-max-displacement`, which is here as `maxDisplacement`), and
-the strong Markov property at `τ_{u,A}` that turns the gap into
-`E[1_{τ_A<T} 𝒰_Z(T-τ_A, B_{τ_A})]` and hence into the supremum over the points
-at distance `A` from `K` on the right-hand side of the lemma.  `IsBrownian`
-carries no filtration, and `Support/StrongMarkov.lean` is the lattice walk only.
+What the lemma itself needs beyond this is not in this module.  The Brownian
+exit-time tail `P(τ_{u,A} < T) ≤ C e^{-cA²/T}` (the continuum analogue of
+`eq:rw-max-displacement`, which is here as `maxDisplacement`) is
+`exists_ball_exit_tail` and its closed-ball forms, in
+`LatticeProb/Prob/CubeKilledStopping/Support/ExplBallExit.lean`.  The strong Markov
+step at `τ_{u,A}`, which turns the gap into `E[1_{τ_A<T} 𝒰_Z(T-τ_A, B_{τ_A})]` and
+hence into the supremum over the points at distance `A` from `K` on the
+right-hand side of the lemma, is the field `step` of the hypothesis
+`BallLocalizationInput` of `ball_localization_of_input`, in
+`LatticeProb/Prob/CubeKilledStopping/Support/ExplBallLocal.lean`.  `IsBrownian`
+carries no filtration, and `LatticeProb/Prob/CubeKilledStopping/Support/StrongMarkov.lean`
+concerns the lattice walk only.
 -/
 
 open MeasureTheory ProbabilityTheory

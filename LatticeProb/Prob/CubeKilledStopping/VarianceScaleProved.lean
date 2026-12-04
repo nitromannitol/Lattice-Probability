@@ -10,7 +10,7 @@ import LatticeProb.Walk.GreenAndPotential.Correlation
 
 The finite-time variance scale is proved here.
 
-`Sandpile/External/VarianceScale.lean` states the random-walk estimates of
+`LatticeProb/Prob/CubeKilledStopping/VarianceScale.lean` states the random-walk estimates of
 `ssec:green-estimates` as a `Prop`, the form in which a cited result is stated.
 The shared library proves all three clauses for the simple
 random walk, so the `Prop` is discharged here.  The `Prop` and its name are left

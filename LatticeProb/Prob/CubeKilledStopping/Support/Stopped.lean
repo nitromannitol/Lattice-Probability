@@ -14,7 +14,8 @@ The optimal-stopping identity behind `lem:difference-representation` and
 Write `M_n := ∑_{j<n} ζ(X_j) + V_{t-n}(X_n)`. The membrane recursion `V_{m+1} = ζ + P V_m` gives
 `M_{n+1} - M_n = V_{t-n-1}(X_{n+1}) - P V_{t-n-1}(X_n)`, whose integral against an event
 determined by the first `n` positions vanishes by the one-step Markov property of
-`Sandpile/Support/StrongMarkov.lean`. Since `τ` is bounded by `t`, `M_τ - M_0` is a finite sum of
+`LatticeProb/Prob/CubeKilledStopping/Support/StrongMarkov.lean`. Since `τ` is bounded by `t`,
+`M_τ - M_0` is a finite sum of
 such increments (`integral_stopped_membrane`). No shift, and so no strong Markov property, is
 needed.
 

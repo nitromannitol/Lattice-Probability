@@ -5,7 +5,8 @@ import LatticeProb.Prob.CubeKilledStopping.Walk
 /-!
 # Nonnegativity and finite propagation speed of the lattice heat kernel
 
-The lattice heat kernel of `Sandpile/Walk.lean` is nonnegative and has finite propagation speed:
+The lattice heat kernel of `LatticeProb/Prob/CubeKilledStopping/Walk.lean` is nonnegative and has
+finite propagation speed:
 `p_k(x, y) = 0` once the box distance from `x` to `y` exceeds `k`. Finite propagation speed is
 what makes `g_t(x, ·)` finitely supported, and that in turn is what keeps every `tsum` against a
 Green kernel in the frozen statements away from its junk value.

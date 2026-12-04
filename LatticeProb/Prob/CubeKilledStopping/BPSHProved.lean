@@ -7,8 +7,8 @@ import LatticeProb.Graph.ZdRepresentation
 
 The optimal-stopping representation is proved here.
 
-`Sandpile/External/BPSH.lean` states it as a `Prop`, the form in which a cited result is
-stated, and the statements whose paper proofs use it take that `Prop` as an
+`LatticeProb/Prob/CubeKilledStopping/BPSH.lean` states it as a `Prop`, the form in
+which a cited result is stated, and the statements whose paper proofs use it take that `Prop` as an
 explicit hypothesis.  The shared library proves the
 divisible sandpile's random-walk representation on a general graph, and its
 specialization to `ℤ^d` is exactly that `Prop`, so it is discharged here.  The

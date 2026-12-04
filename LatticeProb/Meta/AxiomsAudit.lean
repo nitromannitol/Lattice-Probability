@@ -160,10 +160,13 @@ the library, the ones listed under "Contents" in `README.md`.  Each must report
 exactly the three standard foundational axioms of Mathlib: `propext`,
 `Classical.choice`, `Quot.sound`.
 
-The results the library cites without proof are not axioms here: each is a
-`Prop` in `LatticeProb/External/` taken as an explicit hypothesis of the
+The results the library cites are not axioms here: each is stated as a `Prop`
+(those of Gilbarg–Trudinger in `LatticeProb/External/`, the others in the
+folders of the modules that use them) and taken as an explicit hypothesis of the
 theorems that use it (`LatticeProb.gaussian_lipschitz_concentration` takes
 `GaussianHerbstBound n`), so it appears in the statement, not in this list.
+The proofs of those of `LatticeProb/External/`, and of several others, are
+listed under "Cited statements with their proofs" below.
 
 This file is not imported by the library root; the report runs when it is built,
 as part of `lake build` or explicitly with `lake build LatticeProb.Meta.AxiomsAudit`.
@@ -908,7 +911,7 @@ library.
 
 #print axioms LatticeProb.LQG.wholePlaneLQGGraphDimension_holds
 
-/-! ### The cited statements of `LatticeProb/External/` with their proofs -/
+/-! ### Cited statements with their proofs -/
 
 #print axioms LatticeProb.gaussianLogSobolev_holds
 #print axioms LatticeProb.gaussianHerbstBound_all

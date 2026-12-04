@@ -17,11 +17,12 @@ rather than on its law:
 
 A field is a function `X : Space 2 → Ω → ℝ` on a probability space, with
 measurable coordinates and almost surely continuous sample paths, exactly as the
-frozen crossing statements of `Sandpile/Frozen/` carry it.  Its crossing
+frozen crossing statements of Divisible-Sandpile-Percolation (its folder
+`Sandpile/Frozen/`, not ported to this library) carry it.  Its crossing
 probabilities are the outer measures of subsets of `Ω`, which is what makes them
-non-trivial: `Sandpile/Support/CrossVacuity.lean` records that the same
-quantities computed for a law on the space of ALL planar functions are the
-number one, whatever the law.
+non-trivial: in that repository, `Sandpile/Support/CrossVacuity.lean` records that
+the same quantities computed for a law on the space of ALL planar functions are
+the number one, whatever the law.
 
 Two predicates.
 
@@ -42,7 +43,8 @@ coordinate, the two functions correlate nonnegatively.  It is stated on
 finitely many points, not on increasing subsets of `Ω`, because that is what
 the cited theorem gives; it extends by monotone limits to increasing events
 depending on countably many evaluations, which is the class the chain events
-`LatticeProb.CubeKilledStopping.Support.crossApprox` of `Sandpile/Support/CrossUnion.lean` belong to.
+`crossApprox` of Divisible-Sandpile-Percolation (`Sandpile/Support/CrossUnion.lean`, not
+ported to this library) belong to.
 The integrals are of bounded measurable functions on a probability space, hence
 of integrable functions, so no junk value can arise.
 -/

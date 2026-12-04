@@ -15,8 +15,9 @@ Concentration of the odometer at the fluctuation scale.
 odometer as a coordinate-Lipschitz function of the scenery with the Green kernel
 as its Lipschitz constants, and applies the square-function bound to it.  The
 passage from the i.i.d. law of the field to the finite product the square
-function bound is stated for is `Sandpile/Support/FiniteCoord.lean`; here that
-passage is carried out.
+function bound is stated for is
+`LatticeProb/Prob/CubeKilledStopping/Support/FiniteCoord.lean`; here that passage is
+carried out.
 
 The moment constant is `C = C(p, L(ζ(0)))` in the paper, with no dimension.  The
 `_uniform` statements bind the constant before the dimension `k`, so that they

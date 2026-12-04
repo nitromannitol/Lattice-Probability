@@ -5,7 +5,7 @@ import LatticeProb.Prob.CubeKilledStopping.Support.Membrane
 /-!
 # The one-step Markov property of the walk
 
-Towards the Markov property of the walk of `Sandpile/Walk.lean`.
+Towards the Markov property of the walk of `LatticeProb/Prob/CubeKilledStopping/Walk.lean`.
 
 The optimal-stopping statements of `sandpile.tex` (`thm:RW`,
 `lem:difference-representation`, `lem:localization-killing`) all rest on one

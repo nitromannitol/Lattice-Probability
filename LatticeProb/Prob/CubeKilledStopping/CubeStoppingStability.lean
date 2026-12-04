@@ -15,7 +15,7 @@ killed stopped walk, in the form `rem:dlt4-killed-scaling` cites it.
 The remark reads (`sandpile.tex:1929-1931`): "The same proof applies, without
 change, to the values killed on exiting the lattice box `Q(⌊Ru⌋,R)`."  The step
 of that proof which is not a theorem of the paper is the one quoted in
-`Sandpile/External/ContStoppingStability.lean`, at `sandpile.tex:1900-1907`:
+`LatticeProb/Prob/CubeKilledStopping/ContStoppingStability.lean`, at `sandpile.tex:1900-1907`:
 
   "This is the standard stability of optimal-stopping values under uniform
    convergence of bounded rewards and the invariance principle for the stopped

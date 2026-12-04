@@ -8,7 +8,7 @@ import LatticeProb.Walk.MaxDisp
 
 The maximal-displacement estimate is proved here.
 
-`Sandpile/External/HeatKernelBounds.lean` states three displays of
+`LatticeProb/Prob/CubeKilledStopping/HeatKernelBounds.lean` states three displays of
 `ssec:green-estimates` as a single `Prop`, and the statements whose paper proofs
 cite any of them take that `Prop` as an explicit hypothesis.  The third display,
 `eq:rw-max-displacement`, is a theorem of the shared library, so the clause

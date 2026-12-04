@@ -42,7 +42,7 @@ vary with `n`: bounded continuous gains `γ^n` converging uniformly to `γ`.  Th
 paper applies them to the rescaled simple random walks and Brownian motion, with
 the two displayed bounded rewards.  The statement below is the conclusion the
 paper draws, for walks and a Brownian family that live on different spaces, in
-dimension `d`; `CORRESPONDENCE.md` records how its proof departs from the source.
+dimension `d`.
 
 It is proved in this repository as `LatticeProb.CubeKilledStopping.continuumStoppingStability_holds`.
 
