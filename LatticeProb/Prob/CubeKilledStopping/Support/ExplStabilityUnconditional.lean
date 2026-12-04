@@ -5,7 +5,7 @@ import LatticeProb.Prob.CubeKilledStopping.ContStoppingStabilityProved
 /-!
 # The stability gap, unconditionally
 
-The three lemmas of `LatticeProb.CubeKilledStopping.Support.ExplStability` that take the cited
+The three lemmas of `LatticeProb.Prob.CubeKilledStopping.Support.ExplStability` that take the cited
 input `LatticeProb.CubeKilledStopping.ContinuumStoppingStability` as a hypothesis, with that
 hypothesis discharged by `LatticeProb.CubeKilledStopping.continuumStoppingStability_holds`.  The
 statements are otherwise those of `stability_uniform_of_finite`, `stability_gap_of_near_finite`

@@ -932,6 +932,10 @@ library.
 #print axioms LatticeProb.External.gilbargTrudingerWeakHomogeneousUniqueness_holds
 #print axioms LatticeProb.External.gilbargTrudingerZeroBoundaryApproximation_holds
 #print axioms LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds
+#print axioms LatticeProb.CubeKilledStopping.continuumBesovTightness_holds
+#print axioms LatticeProb.CubeKilledStopping.localCLT
+#print axioms LatticeProb.CubeKilledStopping.greenBoundsHigh
+#print axioms LatticeProb.CubeKilledStopping.continuumStoppingStability_holds
 
 /-! ### Chordal SLE boundary hitting -/
 
@@ -940,3 +944,22 @@ library.
 /-! ### Cube-killed optimal-stopping stability -/
 
 #print axioms LatticeProb.CubeStopping.cubeStoppingStability_holds
+
+/-! ### The cube-killed stopping modules without their cited hypotheses -/
+
+#print axioms LatticeProb.CubeKilledStopping.sobolev_tightness_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.tendsto_scaled_time_sum_of_localCLT_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.tendsto_scaled_time_sum_meshSite_unconditional
+#print axioms LatticeProb.CubeKilledStopping.summable_heatKernel_high_unconditional
+#print axioms LatticeProb.CubeKilledStopping.greenTime_le_green_unconditional
+#print axioms LatticeProb.CubeKilledStopping.exists_green_pointwise_unconditional
+#print axioms LatticeProb.CubeKilledStopping.summable_green_rpow_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.greenTime_le_green_shift_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.exists_weighted_membrane_covariance_decay_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.weighted_membrane_tight_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.exists_dgt4_odometer_covariance_decay_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.dgt4_odometer_tight_unconditional
+#print axioms LatticeProb.CubeKilledStopping.Support.dgt4_odometer_tight'_unconditional
+#print axioms LatticeProb.CubeKilledStopping.stability_uniform_of_finite_unconditional
+#print axioms LatticeProb.CubeKilledStopping.stability_gap_of_near_finite_unconditional
+#print axioms LatticeProb.CubeKilledStopping.stability_gap_of_close_unconditional

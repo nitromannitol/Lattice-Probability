@@ -192,7 +192,11 @@ status:
     the Rellich-Kondrachov embedding in negative Sobolev order
     (LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds), the whole-plane Liouville graph
     dimension between 0 and 1 (Ding-Gwynne, Theorem 1.4), the stability of cube-killed
-    optimal-stopping values (Coquet-Toldo, Theorem 3 and Corollary 4), and six Gilbarg-Trudinger
+    optimal-stopping values and of optimal-stopping values on all of R^d (Coquet-Toldo, Theorem 3
+    and Corollary 4), the tightness criterion of Furlan and Mourrat (Theorem 2.30), the local
+    central limit theorem in parity form (Lawler-Limic, Theorem 2.1.3) and the Green-function
+    bounds in dimension five and above cited by the cube-killed stopping modules
+    (LatticeProb/Prob/CubeKilledStopping/*Proved.lean), and six Gilbarg-Trudinger
     statements (LatticeProb/Analysis/Elliptic/*Proved.lean).  The principal
     theorems are named, and their axioms printed, by
     LatticeProb/Meta/AxiomsAudit.lean; README.md describes them by topic.  Five
@@ -869,6 +873,26 @@ alignment:
       module: "LatticeProb.Prob.CubeKilledStopping.LibraryStatement"
       status: "proved"
       note: "Proves LatticeProb.CubeStopping.CubeStoppingStability from the proof ported from Divisible-Sandpile-Percolation."
+    - source: "Coquet-Toldo, Electronic Journal of Probability 12 (2007), Theorem 3 and Corollary 4: stability of optimal-stopping values on all of R^d"
+      lean: "LatticeProb.CubeKilledStopping.continuumStoppingStability_holds"
+      module: "LatticeProb.Prob.CubeKilledStopping.ContStoppingStabilityProved"
+      status: "proved"
+      note: "Proves LatticeProb.CubeKilledStopping.ContinuumStoppingStability for a realization space in every universe, reducing it to the cube-killed proof by localization in a large cube and parabolic scaling; the three stability bounds of LatticeProb.Prob.CubeKilledStopping.Support.ExplStabilityUnconditional use no cited input."
+    - source: "Furlan-Mourrat, Annales de l'Institut Henri Poincare Probabilites et Statistiques 53 (2017), Theorem 2.30: the tightness criterion for random fields at p = q = 2, in negative Sobolev order"
+      lean: "LatticeProb.CubeKilledStopping.continuumBesovTightness_holds"
+      module: "LatticeProb.Prob.CubeKilledStopping.ContinuumBesovTightnessProved"
+      status: "proved"
+      note: "Proves LatticeProb.CubeKilledStopping.ContinuumBesovTightness; it is LatticeProb.Sobolev.continuumBesovTightness_holds, whose statement has the same body. LatticeProb.CubeKilledStopping.sobolev_tightness_unconditional uses no cited input."
+    - source: "Lawler-Limic, Random Walk: A Modern Introduction, Theorem 2.1.3, Eq. (2.8): the local central limit theorem in parity form at the diffusive scale"
+      lean: "LatticeProb.CubeKilledStopping.localCLT"
+      module: "LatticeProb.Prob.CubeKilledStopping.LocalCLTProved"
+      status: "proved"
+      note: "Proves LatticeProb.CubeKilledStopping.LocalCLT from the parity form LatticeProb.LocalCLT.exists_abs_srwHeat_sub_le; the two forms of LatticeProb.Prob.CubeKilledStopping.Support.ContLcltUnconditional use no cited input."
+    - source: "Lawler-Limic, Random Walk: A Modern Introduction, Propositions 2.4.1, 2.4.4 and 2.4.6 and Theorem 4.3.1; Lawler, Intersections of Random Walks, proof of Theorem 3.3.2 and Proposition 3.2.1: the Green-function and intersection bounds in dimension five and above"
+      lean: "LatticeProb.CubeKilledStopping.greenBoundsHigh"
+      module: "LatticeProb.Prob.CubeKilledStopping.GreenBoundsHighProved"
+      status: "proved"
+      note: "Proves LatticeProb.CubeKilledStopping.GreenBoundsHigh from the d >= 5 Green-function bounds of LatticeProb.Walk.GreenAndPotential.GreenPointwise; the forms of LatticeProb.Prob.CubeKilledStopping.Support.GreenHighUnconditional and LatticeProb.Prob.CubeKilledStopping.Support.TightWeightedMembraneUnconditional use no cited input."
     - source: "Gilbarg-Trudinger, Theorem 3.7: the supremum estimate for the constant coefficient Dirichlet problem"
       lean: "LatticeProb.External.gilbargTrudingerSupEstimate_holds"
       module: "LatticeProb.Analysis.Elliptic.SupEstimateProved"

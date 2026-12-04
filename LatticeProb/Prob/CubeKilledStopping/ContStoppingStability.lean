@@ -45,6 +45,16 @@ paper draws, for walks and a Brownian family that live on different spaces, in
 dimension `d`.
 
 It is proved in this repository as `LatticeProb.CubeKilledStopping.continuumStoppingStability_holds`.
+The proof departs from the source: it does not follow Coquet and Toldo's argument, but reduces the
+problem on all of `ℝ^d` to the proof of the cube-killed form
+`LatticeProb.CubeKilledStopping.CubeStoppingStability`, which is ported from
+Divisible-Sandpile-Percolation.  The upper bound for the lattice values is a theorem of the ported
+modules (`LatticeProb.CubeKilledStopping.Stopping.eventually_grid_value_le_brownian_of_tendsto_horizon`).
+For the lower bound the motion is localized in a large cube, at a small cost in the value, and
+parabolic scaling turns that cube into the unit cube, so that the cube-killed lower bound applies
+at a larger lattice scale
+(`LatticeProb.CubeKilledStopping.Stopping.eventually_brownian_le_grid_value_of_tendsto_horizon`).
+The convergence is then uniform in the horizon and the start by compactness.
 
 Modelling.  The conclusion is the paper's, stated with the supremum over
 `(T,x)\in[T_-,T_+]\times K` written in `\varepsilon`-`R_0` form, exactly as
