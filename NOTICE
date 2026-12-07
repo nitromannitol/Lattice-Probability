@@ -125,15 +125,14 @@ Apache-2.0 license; this notice does not create an additional license grant.
 Generic finite stacks, loop erasure and local plane topology
 
 The twelve finite-stack, loop-erasure and independent-cell modules listed in
-LatticeProb/WILSON-PLANE-PROVENANCE.json are extracted from Scott Armstrong's
-finite-avalanches formalization. The original loop-erasure attribution is
+LatticeProb/WILSON-PLANE-PROVENANCE.json are extracted from Ahmed Bou-Rabee's
+finite-avalanche formalization (https://github.com/nitromannitol/finite-avalanche),
+which has the same author as this library. The loop-erasure attribution is
 retained in its source header. The six local-plane topology modules have the
 same source project. Exact source-byte hashes and independent source-port review
 commitments are recorded in that file; no source commit is asserted to contain
-previously uncommitted mathematical files. Copying and adaptation were
-explicitly authorized by the source author. The source checkout supplied no
-separate LICENSE; this notice asserts no additional historical license grant.
-The destination library's existing LICENSE is unchanged. No new third-party
+previously uncommitted mathematical files. The destination library's existing
+LICENSE is unchanged. No new third-party
 source payload or package dependency is introduced.
 
 Modules of the folders LatticeProb/LQG/Metric/, LatticeProb/LQG/MatedCRT/, LatticeProb/LQG/QuantumZipper/, LatticeProb/LQG/Dimension/, LatticeProb/LQG/HigherDim/, LatticeProb/LQG/Supercritical/, LatticeProb/Walk/ReflectedGMS/, LatticeProb/Walk/Reflected/, LatticeProb/Prob/BrownianBalls/, LatticeProb/Network/MeshOnly/ and LatticeProb/Gauss/GaussianLQG.lean (branch lean-v4.35; until the reorganization recorded in MIGRATION.md these formed LatticeProb/Bonanno/, and their module paths were prefixed by LatticeProb.Bonanno): copied from Leonardo Bonanno's lean-formalizations,

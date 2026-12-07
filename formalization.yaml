@@ -117,15 +117,15 @@ sources:
     note: "LatticeProb/Topology/PolygonalChainsAndDisks/PolygonalChain.lean, PolygonalParityGeometry.lean and PolygonalParity.lean adapt its code"
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
-  - title: "finite-avalanches formalization (loop erasure and local plane topology)"
+  - title: "finite-avalanche formalization (loop erasure and local plane topology)"
     authors:
-      - "Scott Armstrong"
+      - "Ahmed Bou-Rabee"
     id: "see LatticeProb/WILSON-PLANE-PROVENANCE.json"
     type: "software"
     relationship: "adapts"
-    note: "the finite-stack, loop-erasure, independent-cell and local-plane topology modules listed in LatticeProb/WILSON-PLANE-PROVENANCE.json; copying was authorized by the source author"
+    note: "the finite-stack, loop-erasure, independent-cell and local-plane topology modules listed in LatticeProb/WILSON-PLANE-PROVENANCE.json"
     license: ""
-    author_endorsement: "copying and adaptation authorized by the source author"
+    author_endorsement: "n/a"     # the same author
 
 automation:
   methods:
@@ -930,6 +930,5 @@ acknowledgements: >-
   (https://github.com/leobon12/lean-formalizations), from the Lean library of
   OpenAI's math repository, from the percolation library of
   anthropics/formal-math, from rotor-23, Parking-Sharpness, finite-avalanche
-  and subdiffusive-process, from R. Kirov's jordan_pick, from Alvaro Begue's
-  schoenflies-lean and from Scott Armstrong's finite-avalanches formalization
-  (see NOTICE and README.md).
+  and subdiffusive-process, from R. Kirov's jordan_pick and from Alvaro Begue's
+  schoenflies-lean (see NOTICE and README.md).

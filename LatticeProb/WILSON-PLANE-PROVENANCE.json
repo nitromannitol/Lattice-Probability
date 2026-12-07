@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "scope": "Generic finite stacks, arrow-preserving loop erasure, probability factorization and local plane topology",
-  "source_author": "Scott Armstrong",
-  "source_project": "finite-avalanches formalization",
+  "source_author": "Ahmed Bou-Rabee",
+  "source_project": "finite-avalanche formalization (https://github.com/nitromannitol/finite-avalanche)",
   "source_revision_policy": "exact file hashes identify previously uncommitted source; no invented containing source commit",
-  "copy_authorization": "explicit source-author authorization; no additional historical license grant asserted",
+  "copy_authorization": "same author as the destination library",
   "destination_license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
   "prior_reviews": [
     {
@@ -52,9 +52,9 @@
     {
       "path": "LatticeProb/Combinatorics/LoopErasure/Basic.lean",
       "original_source_sha256": "3976e7b4d59241f4b3a7bc4d4b852a485bc0090e1154a51e273043e2d440a4e7",
-      "sha256": "3976e7b4d59241f4b3a7bc4d4b852a485bc0090e1154a51e273043e2d440a4e7",
+      "sha256": "51b89dd387d40c263b4e73597146b220b06f6f6613aa2ea9f0877087e1b4aca2",
       "symbol_import_and_executable_token_map": "identity",
-      "comment_only_changed": false
+      "comment_only_changed": true
     },
     {
       "path": "LatticeProb/Combinatorics/LoopErasure/Composition.lean",

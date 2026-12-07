@@ -1,5 +1,5 @@
 /-
-Chronological loop erasure adapted from Scott Armstrong’s finite-avalanches formalization.
+Chronological loop erasure adapted from Ahmed Bou-Rabee’s finite-avalanche formalization.
 The namespace is changed for reuse; the recursive algorithm retains each original arrow.
 Later edits: deprecated lemma names are replaced.
 -/

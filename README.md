@@ -289,10 +289,9 @@ motion, are adapted from Leonardo Bonanno's `lean-formalizations`; they are list
 </details>
 
 [`NOTICE`](NOTICE) also records the modules adapted from Ahmed Bou-Rabee's
-[`finite-avalanche`](https://github.com/nitromannitol/finite-avalanche), from Álvaro Begué's
-[`schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean) and from Scott Armstrong's
-finite-avalanches formalization, with their sources. One module adapts a proof of Mathlib, whose
-copyright attribution it keeps.
+[`finite-avalanche`](https://github.com/nitromannitol/finite-avalanche) and from Álvaro Begué's
+[`schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean), with their sources. One module
+adapts a proof of Mathlib, whose copyright attribution it keeps.
 
 The comparator audit in
 [`LatticeProbAudit/`](LatticeProbAudit/) is set up for
