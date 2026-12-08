@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyLip at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
+
+@[expose] public section
 
 /-!
 # Lipschitz bounds and fourth moments for the heat-kernel truncations (P2-FHEAT, part 2b)

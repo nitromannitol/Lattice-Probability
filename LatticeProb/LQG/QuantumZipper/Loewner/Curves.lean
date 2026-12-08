@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Loewner.Curves at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Topology.Path
-import Mathlib.Topology.Bornology.Basic
-import Mathlib.Topology.Defs.Filter
-import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Defs
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Bornology.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+
+@[expose] public section
 
 /-!
 # Simple curves, chords, and their complementary components

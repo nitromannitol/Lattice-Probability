@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iPiece2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iPiece
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iPiece
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoC
+
+@[expose] public section
 
 /-!
 # CONF l. 1302 / GM l. 2189: events of `σ^ε_{t,𝕣}` are piecewise local for `𝓑^•_{τ c_T}`

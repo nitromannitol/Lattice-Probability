@@ -1,4 +1,8 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+
+@[expose] public section
 
 /-!
 # Covering a closed square through the origin by squares cornered at the origin

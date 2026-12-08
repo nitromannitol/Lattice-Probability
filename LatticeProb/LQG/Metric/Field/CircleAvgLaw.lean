@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CircleAvgLaw at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 /-!
 # Uniqueness of the law of the normalized whole-plane GFF

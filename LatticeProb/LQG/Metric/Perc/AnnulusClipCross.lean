@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.AnnulusClipCross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.AnnulusClipPeierls
+module
+
+public import LatticeProb.LQG.Metric.Perc.AnnulusClipPeierls
+
+@[expose] public section
 
 /-!
 # Peierls bound for the four clipped long-way crossings of a square annulus

@@ -1,4 +1,8 @@
-import LatticeProb.Walk.HarmonicDifference.Barrier
+module
+
+public import LatticeProb.Walk.HarmonicDifference.Barrier
+
+@[expose] public section
 
 /-!
 # Midpoint drift for the coupled walk

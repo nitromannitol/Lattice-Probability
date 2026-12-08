@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BernsteinMomentBounds.FreedmanEventwise
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinLayerCake
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinCrossTerm
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.FreedmanEventwise
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinLayerCake
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinCrossTerm
+
+@[expose] public section
 
 /-!
 # Bounded-difference moment estimates

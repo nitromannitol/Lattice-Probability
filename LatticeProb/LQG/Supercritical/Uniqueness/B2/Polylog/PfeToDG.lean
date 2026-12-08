@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.PfeToDG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.NormalizerTransfer
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.NormalizerTransfer
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -20,9 +19,6 @@ open SupercriticalLQGUniqueness.B2.Iface
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
-
-
-
 
 theorem isWeakLQGMetric_of_pfe_of_normalizer_comparable
     (ξ : Ioi (0 : ℝ)) (Q : ℝ) (D : DistC → LSCMetric)

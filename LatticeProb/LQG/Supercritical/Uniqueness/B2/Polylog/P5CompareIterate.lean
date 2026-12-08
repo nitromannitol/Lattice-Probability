@@ -1,31 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P5CompareIterate at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P5Iterate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Prob
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Local
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Compact
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusTight
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P5Iterate
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Prob
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Local
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Compact
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusTight
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -89,7 +74,6 @@ lemma geoRad_eq_five_plRadPt (ζ : ℝ) (ε : Ioi (0 : ℝ)) (i : ℕ) :
   ring
 
  
-
 
 theorem compare_iterate_site_of_heatAnnulusTight (hT : PLHeatAnnulusTight)
     (ξ : Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
@@ -157,7 +141,6 @@ theorem compare_iterate_site_of_heatAnnulusTight (hT : PLHeatAnnulusTight)
   refine le_trans (measure_mono ?_) hmain
   intro ω hω i hi hωi
   exact hω (plRadPt ζ e i) (by rw [hRtS]; exact Finset.mem_image_of_mem _ hi) hωi
-
 
  
 

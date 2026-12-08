@@ -7,8 +7,12 @@ functional of a REWARD FIELD restricted to a compact spatial-time box) into a Li
 functional of a point of `C(rewardBox T A, ℝ)`, which is exactly what the extended continuous
 mapping theorem needs.
 -/
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
 
 noncomputable section
 

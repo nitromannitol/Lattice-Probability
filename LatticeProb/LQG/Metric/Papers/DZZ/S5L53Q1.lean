@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Q1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G4
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, node 2 in rational-ball form (P2-DZZ53Q, packet P-131D of D131)

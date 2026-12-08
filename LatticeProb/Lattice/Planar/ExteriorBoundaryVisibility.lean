@@ -1,5 +1,9 @@
-import LatticeProb.Lattice.Planar.ExteriorBoundaryCochain
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Clusters
+module
+
+public import LatticeProb.Lattice.Planar.ExteriorBoundaryCochain
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Clusters
+
+@[expose] public section
 
 /-!
 # Visibility from infinity

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T12P6B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P5A
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6A
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFInvariance
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P5A
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6A
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+
+@[expose] public section
 
 /-!
 # DFGPS Thm 1.2, P-4 item 1: Axioms I and III for a GFF plus a continuous function

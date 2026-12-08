@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovWeyl2Fam at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeyl2Rad
-import LatticeProb.LQG.Metric.Field.CircleAvgIntegral
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeyl2Rad
+public import LatticeProb.LQG.Metric.Field.CircleAvgIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

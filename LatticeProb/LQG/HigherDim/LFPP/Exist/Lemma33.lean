@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Lemma33 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.GoodEvent
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.GoodEvent
+
+@[expose] public section
 
 /-!
 # DGZ Lemma 3.3: near-subadditivity of the quantiles `λ_n` (packet P-X8, target T1)

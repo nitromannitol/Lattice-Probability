@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.G3SchemeCI at commit 31e7483; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3Core
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3Core
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+@[expose] public section
 
 /-!
 # G3 scheme: conditional independence from a Markov decomposition

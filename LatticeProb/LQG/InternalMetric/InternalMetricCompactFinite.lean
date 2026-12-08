@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-! # Finite internal diameters of compact connected sets inside open sets
 

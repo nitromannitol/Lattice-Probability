@@ -2,7 +2,11 @@
    source module LQGMetric.Papers.DG.AppA3SFub at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable).
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.ExistSFub2
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistSFub2
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini against a compactly supported finite measure (task P2-DG3D)

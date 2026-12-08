@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCConditionalHolder at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Integral.MeanInequalities
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -30,7 +29,6 @@ theorem laneC_holder_conjugate (ζ : ℝ) (hζ : 0 < ζ) :
     ring
 
  
-
 
 theorem laneC_conditional_holder_at
     {Ω : Type*} [MeasurableSpace Ω] (κ : Measure Ω)

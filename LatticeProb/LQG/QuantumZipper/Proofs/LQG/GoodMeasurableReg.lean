@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.GoodMeasurableReg at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import Mathlib.Probability.Kernel.MeasurableIntegral
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import Mathlib.Probability.Kernel.MeasurableIntegral
+
+@[expose] public section
 
 /-!
 # M4-R5(a), part 1: regularity is a measurable property of field samples

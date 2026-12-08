@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterSeparator at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
  
 
@@ -18,8 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
-
 
 theorem laneB_perimeter_separating_walk {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)

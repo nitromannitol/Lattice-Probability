@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.Existence.HeatFeature at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 /-!
 # Heat-kernel features for the Green's functions on `ℍ`

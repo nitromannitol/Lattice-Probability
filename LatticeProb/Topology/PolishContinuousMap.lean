@@ -3,9 +3,13 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/PolishContinuousMap.lean.
 -/
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.MetricSpace.Polish
+module
+
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.MetricSpace.Polish
+
+@[expose] public section
 
 /-!
 # `C(X, Y)` is Polish

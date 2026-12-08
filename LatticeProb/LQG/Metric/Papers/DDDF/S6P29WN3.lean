@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29WN3 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN2
-import LatticeProb.LQG.Metric.Field.GreenSquare2
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN2
+public import LatticeProb.LQG.Metric.Field.GreenSquare2
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 29: the zero-boundary GFF on the square from a white noise (R2, part 3)

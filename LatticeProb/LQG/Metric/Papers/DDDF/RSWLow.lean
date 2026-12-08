@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.RSWLow at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWMaps
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWMaps
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 14 (= Prop 7), Step 1: comparison of small quantiles

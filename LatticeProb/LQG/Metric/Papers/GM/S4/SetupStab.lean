@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.SetupStab at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
-import LatticeProb.LQG.Metric.Metric.Geodesic
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+
+@[expose] public section
 
 /-!
 # GM §4.1: the candidate pairs `𝒵_k`, the events `Stab_{k,r}(z)`, GM.S4.2 and the pathwise part

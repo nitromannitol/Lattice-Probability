@@ -1,29 +1,24 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.LocalEvents.LocalEventToolkit at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
-import LatticeProb.LQG.Metric.Meas.LocalEvent
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46Meas
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
+public import LatticeProb.LQG.Metric.Meas.LocalEvent
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46Meas
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

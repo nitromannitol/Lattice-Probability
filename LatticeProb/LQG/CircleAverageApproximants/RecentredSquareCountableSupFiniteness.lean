@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMaximalMoment
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMaximalMoment
+
+@[expose] public section
 
 /-! # Countable-center maximal finiteness of recentred square approximations -/
 

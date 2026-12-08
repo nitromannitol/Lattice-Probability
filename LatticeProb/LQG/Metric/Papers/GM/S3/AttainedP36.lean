@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.AttainedP36 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36Conf
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedCount
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36Conf
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedCount
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
+
+@[expose] public section
 
 /-!
 # GM Proposition 3.6 (task P2-M2F2, WP-M2f, row 8 of `blueprint/M2.md`)

@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.Gauss.CircleAverageCovariance
-import LatticeProb.Gauss.GFFCovSymm
-import LatticeProb.Gauss.GFFCovPSD7
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFAffineInvariance
+public import LatticeProb.Gauss.CircleAverageCovariance
+public import LatticeProb.Gauss.GFFCovSymm
+public import LatticeProb.Gauss.GFFCovPSD7
+
+@[expose] public section
 
 /-!
 # The increment variance bound for circle averages, and existence of the whole-plane GFF

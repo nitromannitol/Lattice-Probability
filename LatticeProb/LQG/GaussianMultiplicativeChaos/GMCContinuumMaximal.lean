@@ -1,12 +1,16 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilatedGrid
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginContinuum
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCMaximalMoment
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
-import LatticeProb.Gauss.CircleAverageModulusUniform
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilatedGrid
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginContinuum
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCMaximalMoment
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
+public import LatticeProb.Gauss.CircleAverageModulusUniform
+
+@[expose] public section
 
 /-!
 # Continuum maximal masses of the dilated recentred fields

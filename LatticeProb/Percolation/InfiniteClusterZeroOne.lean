@@ -32,9 +32,13 @@ The arguments are those given for `ℤ^3` in OpenAI's math repository
 Apache License 2.0; copied in `LatticeProb.Percolation.CriticalZ3.Basic`), written here
 for a general graph and a general law with independent coordinates.
 -/
-import Mathlib
-import LatticeProb.Lattice.Site
-import LatticeProb.Percolation.CriticalZ3.Basic
+module
+
+public import Mathlib
+public import LatticeProb.Lattice.Site
+public import LatticeProb.Percolation.CriticalZ3.Basic
+
+@[expose] public section
 
 namespace LatticeProb
 

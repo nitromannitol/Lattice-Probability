@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.AnnulusClip at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+module
+
+public import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+
+@[expose] public section
 
 /-!
 # Square annuli clipped to a rectangle: rectangles, crossings, Peierls bound, exits

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate6Reg at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6FkU
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L47S
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4RegWG
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6FkU
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L47S
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4RegWG
+
+@[expose] public section
 
 /-!
 # `T4_2PairOne` at a fixed scale on the regularity event (P2-M2K6)

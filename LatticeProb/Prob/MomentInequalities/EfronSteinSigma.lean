@@ -4,12 +4,16 @@ https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/EfronStein.lean.
 -/
 
-import Mathlib.Probability.CondVar
-import Mathlib.Probability.Distributions.Uniform
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Moments.Variance
-import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEv
+module
+
+public import Mathlib.Probability.CondVar
+public import Mathlib.Probability.Distributions.Uniform
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Moments.Variance
+public import LatticeProb.Prob.MarkovAndConditionalLaws.CondIndepEv
+
+@[expose] public section
 
 /-!
 # The Efron–Stein inequality for independent σ-algebras

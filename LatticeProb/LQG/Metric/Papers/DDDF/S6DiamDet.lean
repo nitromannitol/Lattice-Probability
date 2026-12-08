@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DiamDet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamGeo
-import LatticeProb.LQG.Metric.LFPP.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamGeo
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+
+@[expose] public section
 
 /-!
 # DDDF Prop 27, Step 1: the chaining inequality `eq:Chaining` (task P2-DDDF6d)

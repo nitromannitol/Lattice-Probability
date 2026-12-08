@@ -19,9 +19,13 @@ property `LatticeProb.markov_stopping` is all that is needed; the value `t + 1`
 off the event `{τ_z ≤ t}` is what keeps it a stopping time, where `ENat.toNat`
 of the untruncated time would not be.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Range
-import LatticeProb.Walk.SimpleRandomWalkKernels.MarkovAE
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Range
+public import LatticeProb.Walk.SimpleRandomWalkKernels.MarkovAE
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+
+@[expose] public section
 
 noncomputable section
 

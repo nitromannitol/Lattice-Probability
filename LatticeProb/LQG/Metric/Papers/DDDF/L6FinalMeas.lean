@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6FinalMeas at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
-import Mathlib.MeasureTheory.Measure.AEMeasurable
-import Mathlib.Topology.Bases
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+public import Mathlib.Topology.Bases
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # Measurable continuous versions

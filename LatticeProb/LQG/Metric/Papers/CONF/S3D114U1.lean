@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114U1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39J5a
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114T1
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3Norm
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39J5a
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114T1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3Norm
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6 Step 1 (i): local events are a.s. events of `σ(𝓑^•_{σ^ε}, h|) mod constants`

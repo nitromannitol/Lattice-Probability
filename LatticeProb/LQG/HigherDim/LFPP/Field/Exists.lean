@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.Exists at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.Version
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Version
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 /-!
 # Non-vacuity: admissible kernels and white-noise fields exist (packet P-F1, target T2)

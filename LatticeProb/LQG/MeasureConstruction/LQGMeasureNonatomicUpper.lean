@@ -1,8 +1,12 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
-import LatticeProb.LQG.MassMoments.LQGMassFatou
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitMeasure
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceProved
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
+public import LatticeProb.LQG.MassMoments.LQGMassFatou
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitMeasure
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceProved
+
+@[expose] public section
 
 /-!
 # Non-atomicity of the LQG measure from the upper tail of ball masses

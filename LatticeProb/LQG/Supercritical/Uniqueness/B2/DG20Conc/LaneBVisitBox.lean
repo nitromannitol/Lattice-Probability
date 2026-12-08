@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBVisitBox at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBGridRadius
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBGridRadius
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -91,7 +89,6 @@ theorem laneB_boundary_visit_box {m : ℤ} (hm : 0 ≤ m) {z : ℂ}
       · constructor <;> push_cast <;> linarith
 
  
-
 
 theorem laneB_annulus_crossing_visits_boundary_block
     {R : ℝ} (hR : 24 ≤ R) {γ : ℝ → ℂ}

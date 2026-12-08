@@ -5,7 +5,11 @@ The smart-path entries, definiteness and derivatives are imported from
 NormalComparisonPath. The arbitrary-dimensional covariance-entry bound and
 its consequence along the smart path are retained here.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+
+@[expose] public section
 
 open scoped MatrixOrder
 open Matrix

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.IterateWitness at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.IterateT42
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.IterateT42
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+
+@[expose] public section
 
 /-!
 # GM Theorem 4.2: the set `𝒵^𝔈_k` and the witness it produces

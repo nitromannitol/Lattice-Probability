@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_8ProofF at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofMeas
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofTight
-import LatticeProb.LQG.Metric.LFPP.WeylBounds
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofMeas
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofTight
+public import LatticeProb.LQG.Metric.LFPP.WeylBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.ConeRadialPath at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
-import LatticeProb.LQG.MatedCRT.CellScaling.Radial
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.WedgeFieldMol
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.ReplacedArea
+public import LatticeProb.LQG.MatedCRT.CellScaling.Radial
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.WedgeFieldMol
+
+@[expose] public section
 
 /-!
 # Paths of the cone's radial process: continuity, growth, local integrability

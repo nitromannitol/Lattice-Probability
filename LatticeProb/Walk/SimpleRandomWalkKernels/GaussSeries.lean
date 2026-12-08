@@ -5,9 +5,13 @@ Summing a heat-kernel gradient bound `r^{-(d+1)/2}` against its Gaussian factor
 Gaussian factor is discarded on the far side and expanded through a single
 term of the exponential series on the near side.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Series
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBDist at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DGo.ZBSFub
-import LatticeProb.LQG.Metric.Field.MarkovVer
-import LatticeProb.LQG.Metric.Field.MarkovAsmB
-import LatticeProb.LQG.Metric.Field.ExistDist
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBSFub
+public import LatticeProb.LQG.Metric.Field.MarkovVer
+public import LatticeProb.LQG.Metric.Field.MarkovAsmB
+public import LatticeProb.LQG.Metric.Field.ExistDist
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
+
+@[expose] public section
 
 /-!
 # The white-noise zero-boundary GFF on a square as a random distribution (task P2-DGZB)

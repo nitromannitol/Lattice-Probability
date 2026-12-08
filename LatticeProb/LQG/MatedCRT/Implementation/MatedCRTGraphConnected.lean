@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Implementation.MatedCRTGraphConnected at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.Adj
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.Adj
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
+
+@[expose] public section
 
 /-!
 # Provider of the frozen theorem `matedCRT_graph_connected`

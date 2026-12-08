@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut2L514a at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2L514
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2L514
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.14: no long crossing of `𝔸_{r/4,4r}(0) ∖ (B_{ζr}(U) ∪ 𝒲)`

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.Measurability at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import Mathlib.MeasureTheory.Measure.GiryMonad
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+
+@[expose] public section
 
 /-!
 # M4-R5 (measurability): the LQG measures are measurable functions of good samples

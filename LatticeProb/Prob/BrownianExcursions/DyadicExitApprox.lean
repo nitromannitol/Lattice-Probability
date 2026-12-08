@@ -12,12 +12,16 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/DyadicExitApprox.lean and BouRabeeGwynne/BrownianStoppingApprox.lean.
 -/
 
-import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
-import Mathlib.Probability.Process.Stopping
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
+public import Mathlib.Probability.Process.Stopping
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Dyadic approximation of stopping times with values in `WithTop ℝ≥0`

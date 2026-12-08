@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.DFGPSScaling at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Statement.LQGMetric
+module
+
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+
+@[expose] public section
 
 /-!
 # Blueprint: DFGPS Theorem 1.5 (optimal scaling of the constants 𝔠_r)

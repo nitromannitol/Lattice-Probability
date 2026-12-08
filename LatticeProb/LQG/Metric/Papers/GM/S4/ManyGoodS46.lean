@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.ManyGoodS46 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGood
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGood
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2
+
+@[expose] public section
 
 /-!
 # GM.S4.6: the geodesic `P` enters a ball `B_{λ₂r}(z)` with `(z,r) ∈ 𝒵_k` and `E_r(z)`

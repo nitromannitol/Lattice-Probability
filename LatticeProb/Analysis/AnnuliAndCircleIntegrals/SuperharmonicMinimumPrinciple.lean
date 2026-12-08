@@ -1,15 +1,19 @@
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Bornology.Basic
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Bornology.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
 
 /-!
 # Super-mean-value inequality and minimum principles in the plane

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChainsAt
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChainsAt
+
+@[expose] public section
 
 /-!
 # Fine chains through a dense subset

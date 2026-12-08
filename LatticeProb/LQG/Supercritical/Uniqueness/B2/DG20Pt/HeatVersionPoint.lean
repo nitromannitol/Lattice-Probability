@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatVersionPoint at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiCrossingComparison
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.HeatVersion
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsHeatSmoothing
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiCrossingComparison
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.HeatVersion
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsHeatSmoothing
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

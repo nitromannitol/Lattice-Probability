@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1FixedPSmallAll at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockAroundScale
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1FixedPPhysicalSmall
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CrossRange
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1UpperRange
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockAroundScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1FixedPPhysicalSmall
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CrossRange
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1UpperRange
+
+@[expose] public section
 
  
 

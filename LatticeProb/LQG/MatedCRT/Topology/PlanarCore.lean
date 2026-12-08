@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Topology.PlanarCore at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Topology.Connected.LocallyPathConnected
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+
+@[expose] public section
 
 set_option autoImplicit false
 

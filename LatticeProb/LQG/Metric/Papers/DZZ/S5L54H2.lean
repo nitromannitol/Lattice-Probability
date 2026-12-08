@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54H2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54H1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54H1
+
+@[expose] public section
 
 /-!
 # D117 P-54C (4): the contradiction of DZZ L5.4 in the reflection configuration (P2-DZZ54C)

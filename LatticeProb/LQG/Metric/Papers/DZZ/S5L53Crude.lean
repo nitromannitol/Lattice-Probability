@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Crude at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Reg
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Reg
+
+@[expose] public section
 
 /-!
 # DZZ (eq-very-crude) for the tilde distance: deterministic covering step (P2-DZZ53)

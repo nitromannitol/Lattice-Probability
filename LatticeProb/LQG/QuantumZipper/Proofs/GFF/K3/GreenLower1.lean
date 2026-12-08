@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.GreenLower1 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 /-!
 # GFF-K3, node H4 (part 1): radial mollifiers and circle mixtures

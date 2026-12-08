@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
-import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
+public import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
+
+@[expose] public section
 
 /-!
 # Finitely valued stopping times factor through the path

@@ -12,7 +12,11 @@ and `LatticeProb.Graph.closureN` at `G = LatticeProb.lattice d`, so once this
 module is available `RandomSandpile` can drop its own copies and import these
 instead.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Basic
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+
+@[expose] public section
 
 namespace LatticeProb.Graph
 

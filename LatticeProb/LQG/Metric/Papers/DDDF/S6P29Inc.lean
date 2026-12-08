@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29Inc at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareL1
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareL1
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 /-!
 # DDDF Prop 29, first-term increments: one-dimensional `L¹` shift bounds (task P2-DDDFP29c)

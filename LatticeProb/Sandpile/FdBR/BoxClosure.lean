@@ -1,4 +1,8 @@
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 /-!
 # Two-neighbour closed connected sets are boxes

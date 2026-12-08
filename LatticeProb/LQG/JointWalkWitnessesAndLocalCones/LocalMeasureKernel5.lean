@@ -1,4 +1,8 @@
-import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel4
+module
+
+public import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel4
+
+@[expose] public section
 
 /-!
 # Local decoder: the two statements and the rooted clause 2

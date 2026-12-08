@@ -1,29 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5Geometry at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Independence
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CenteredExtraction
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5ScaleSeparation
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointRadiusGap
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Independence
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CenteredExtraction
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5ScaleSeparation
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointRadiusGap
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -105,8 +93,6 @@ theorem latticeSupRadius_sub (a b : ℤ × ℤ) :
   latticeSupRadius_eq_latticeRadius (a - b)
 
  
-
-
 
 theorem scale_crossing {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk4 : k + 4 ≤ n)
     (p : ℕ → DGFFSite n) (N : ℕ)

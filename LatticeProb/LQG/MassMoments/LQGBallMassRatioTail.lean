@@ -1,8 +1,12 @@
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
-import LatticeProb.LQG.MassMoments.LQGMassFatou
-import LatticeProb.LQG.MassMoments.LQGNegMomentMain
+module
+
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
+public import LatticeProb.LQG.MassMoments.LQGMassFatou
+public import LatticeProb.LQG.MassMoments.LQGNegMomentMain
+
+@[expose] public section
 
 /-!
 # The tail of the ratio of two concentric LQG ball masses

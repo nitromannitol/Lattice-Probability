@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut3Entry at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Visit
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3L511
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Visit
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3L511
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.11: the entry step and the assembly (decision D83, packets P2, P3)

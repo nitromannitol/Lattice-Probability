@@ -1,5 +1,9 @@
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Main
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Main
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_5
+
+@[expose] public section
 
 /-! # No good scale among many: iterating events that are local on annuli
 

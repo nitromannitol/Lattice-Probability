@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Mixtures of whole-plane GFFs over the dyadic scales

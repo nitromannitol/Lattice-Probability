@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117E2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117E1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117E1
+
+@[expose] public section
 
 /-!
 # D117, packet P-DIH, part 4: `DZZDihedralLaw` (exact invariance in law under the symmetries of `𝕍`)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Zipper.Maps at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Zipper.Welding
-import LatticeProb.LQG.QuantumZipper.Loewner.Forward
-import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+module
+
+public import LatticeProb.LQG.QuantumZipper.Zipper.Welding
+public import LatticeProb.LQG.QuantumZipper.Loewner.Forward
+public import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+
+@[expose] public section
 
 /-!
 # The capacity zipper and length unzipping

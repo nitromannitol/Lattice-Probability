@@ -1,12 +1,15 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinBoundedMoment
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFirstCrossing
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinBoundedMoment
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFirstCrossing
+
+@[expose] public section
 
 /-!
 # Bounded martingale moments
 
 A moment estimate for bounded martingale differences.
 -/
-
 
 open MeasureTheory
 namespace LatticeProb

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.BallMoment at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.BallIndep
-import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
-import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
-import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.BallIndep
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
+public import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+
+@[expose] public section
 
 /-!
 # Moments of the LQG mass of small balls at the origin

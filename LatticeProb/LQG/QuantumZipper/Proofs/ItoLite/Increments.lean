@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.ItoLite.Increments at commit fdb5cad; only the module paths of local imports are changed, unused section instance arguments are omitted and the attribute instance_reducible is added to class-valued definitions. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.Topology.Instances.NNReal.Lemmas
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+@[expose] public section
 
 /-!
 # ITO-LITE IL-1 / IL-2: Brownian increments and path functionals

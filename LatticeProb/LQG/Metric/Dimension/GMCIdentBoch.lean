@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentBoch at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentKer
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentKer
+
+@[expose] public section
 
 /-!
 # The kernel of a measure is the Bochner average of the point kernels (P2-GMCID, D67)

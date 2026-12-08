@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm12Top at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Half
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Half
+
+@[expose] public section
 
 /-!
 # Tightness of the square metrics from a uniform sup bound (task P2-DDDF6e, O9, `δ ∈ [1/2,1)`)

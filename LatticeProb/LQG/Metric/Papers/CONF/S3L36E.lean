@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L36E at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36D
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36D
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, property A for the event `G^ε_x`

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P10Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Core
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Core
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 10 (`Prop:RSWconf`, arXiv:1904.08021, `tightness.tex` l. 725–736)

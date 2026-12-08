@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCCircle at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Dimension
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH2
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH2
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 /-!
 # Circle averages of the zero-boundary GFF on the unit square: variance and exponential moment

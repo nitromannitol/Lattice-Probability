@@ -1,18 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P7SupBound at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare2D
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare2D
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

@@ -6,10 +6,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Data.Finset.Sym
-import LatticeProb.Percolation.FormalMath.Literature.Crossings
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+public import Mathlib.Data.Finset.Sym
+public import LatticeProb.Percolation.FormalMath.Literature.Crossings
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Planar duality for rectangle crossings of `ℤ²`: discharge of `lrCrossing_xor_dualTBCrossing`

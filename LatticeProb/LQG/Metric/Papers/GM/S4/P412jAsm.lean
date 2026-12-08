@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412jAsm at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iGood
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412b440
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412jEDet
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412jComp
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iGood
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412b440
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412jEDet
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412jComp
+
+@[expose] public section
 
 /-!
 # P-assembly of GM Proposition 4.12 (D98 §4 item 5): open inputs and numerics

@@ -5,10 +5,14 @@ Copyright (c) 2026 The quantum-zipper authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: quantum-zipper (CA-H4U, EXT-CA node H4)
 -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixon
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep1
-import Mathlib.Analysis.Calculus.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixon
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep1
+public import Mathlib.Analysis.Calculus.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 /-!
 # Holomorphic logarithms on domains whose complementary components are unbounded (EXT-CA node H4)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepAsm
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg2
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepArc2
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepAsm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepArc2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1 (`prop-line-path`)

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordMeanLimit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimitAux1
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimitAux4
-import LatticeProb.LQG.Dimension.LFPP.Lemma33
-import LatticeProb.LQG.Dimension.LFPP.CircCovDominated
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanTransfer
-import LatticeProb.LQG.Dimension.LFPP.ExpectedSupLimit
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimitAux1
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimitAux4
+public import LatticeProb.LQG.Dimension.LFPP.Lemma33
+public import LatticeProb.LQG.Dimension.LFPP.CircCovDominated
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanTransfer
+public import LatticeProb.LQG.Dimension.LFPP.ExpectedSupLimit
+
+@[expose] public section
 
 /-!
 # Node `M46` (`Draft.RecordMeanLimit`, the limiting mean bound (4.6))

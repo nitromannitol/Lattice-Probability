@@ -9,7 +9,11 @@ converts the tail event `{a < |f|}` to `{a² ≤ f²}`; the whole argument uses 
 Moved from Parking-Sharpness.
 Later edits: deprecated lemma names are replaced.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 

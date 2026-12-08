@@ -10,8 +10,12 @@ proof is `Measure.eq_infinitePi` against cylinders: the preimage of the cylinder
 `{η | ∀ i ∈ s, η i ∈ t i}` under the coordinatewise map is the cylinder
 `{η | ∀ i ∈ s, η i ∈ f ⁻¹' t i}`.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+
+@[expose] public section
 
 noncomputable section
 

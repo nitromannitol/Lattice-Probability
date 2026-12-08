@@ -41,7 +41,11 @@ expansion in the correlations) is not attempted.
 
 No `External/*` file is touched.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal MatrixOrder

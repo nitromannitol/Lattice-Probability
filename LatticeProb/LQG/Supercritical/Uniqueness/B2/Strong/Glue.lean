@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Strong.Glue at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.Interval.Set.UnorderedInterval
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.Interval.Set.UnorderedInterval
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

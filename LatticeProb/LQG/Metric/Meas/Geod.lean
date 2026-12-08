@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Meas.Geod at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.UM
-import LatticeProb.LQG.Metric.Field.StandardBorelMetric
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
-import Mathlib.Topology.UnitInterval
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.LQG.Metric.Meas.UM
+public import LatticeProb.LQG.Metric.Field.StandardBorelMetric
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

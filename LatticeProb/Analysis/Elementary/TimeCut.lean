@@ -17,7 +17,11 @@ double time integrals it produces increase to the double time integral of
 `lowerCut`, shortens the interval by `3/n` as well, which is what makes its support
 fit strictly inside the lattice time range for every large scale.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Filter Topology
 

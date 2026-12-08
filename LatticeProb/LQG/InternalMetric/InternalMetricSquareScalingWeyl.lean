@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+
+@[expose] public section
 
 /-!
 # Internal diameter of a small square for a Weyl-scaled γ-LQG metric

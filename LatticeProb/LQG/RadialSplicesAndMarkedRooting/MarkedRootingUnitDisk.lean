@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingLimit
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Convergence
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingLimit
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Convergence
+
+@[expose] public section
 
 /-!
 # The marked rooting identity in the unit disk

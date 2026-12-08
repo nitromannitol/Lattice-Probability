@@ -2,13 +2,17 @@
    source module QuantumZipper.Proofs.GFF.CircleFubini at commit 31e7483; only the module paths of local imports are changed.
    v4.35 port: use MemLp.aestronglyMeasurable in place of conjunction projections.
    v4.35 port: silence unused-section-variable and unused-variable linters. -/
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.Probability.Kernel.Composition.MeasureComp
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.Probability.Kernel.Composition.MeasureComp
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

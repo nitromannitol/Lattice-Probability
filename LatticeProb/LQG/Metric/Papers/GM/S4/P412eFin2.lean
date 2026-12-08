@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eFin2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eFin
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
-import LatticeProb.LQG.Metric.Papers.GM.S4.Regularity
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eFin
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Regularity
+
+@[expose] public section
 
 /-!
 # `hfin` on `ℰ_𝕣` (DEC-86 (3)): avoid-geodesics have finite length

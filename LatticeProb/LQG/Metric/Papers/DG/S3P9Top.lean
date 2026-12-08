@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P9Top at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L13V
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
-import LatticeProb.LQG.Metric.Topo.SectorRect
-import Mathlib.Topology.Subpath
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L13V
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
+public import LatticeProb.LQG.Metric.Topo.SectorRect
+public import Mathlib.Topology.Subpath
+
+@[expose] public section
 
 /-!
 # DG Proposition 3.9: crossing paths and their ball counts (P2-DG105j)

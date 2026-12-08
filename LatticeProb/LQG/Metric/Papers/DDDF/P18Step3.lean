@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Step3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Comb
-import LatticeProb.LQG.Metric.Papers.DDDF.C17
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Comb
+public import LatticeProb.LQG.Metric.Papers.DDDF.C17
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 18, Step 3: the a priori bound (task P2-DDDF16c)

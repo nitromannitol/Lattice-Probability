@@ -19,7 +19,11 @@ supplies the two ingredients:
 * **`exists_perm_zero_one`** — any ordered pair of distinct coordinates `i ≠ j` of
   `Fin (m + 2)` is the image of `(0, 1)` under some permutation, built from two transpositions.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

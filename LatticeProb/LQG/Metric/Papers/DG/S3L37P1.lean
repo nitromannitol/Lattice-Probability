@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L37P1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4b
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4c
-import LatticeProb.LQG.Metric.Papers.DG.S3L4
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4b
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4c
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.7 from DGo Prop. 3.3 and DG Lemma 3.4, given the white-noise ZB GFF (task P2-HEAT3)

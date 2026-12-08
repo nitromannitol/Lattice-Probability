@@ -1,7 +1,11 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredCircleLaw
-import LatticeProb.LQG.CircleAverageApproximants.CircleIncrementTripleIndependence
-import LatticeProb.LQG.MatedCRT.GMCFacts.NegMoment
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredCircleLaw
+public import LatticeProb.LQG.CircleAverageApproximants.CircleIncrementTripleIndependence
+public import LatticeProb.LQG.MatedCRT.GMCFacts.NegMoment
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6
+
+@[expose] public section
 
 /-! # Two-radius hypotheses for recentred circle averages -/
 

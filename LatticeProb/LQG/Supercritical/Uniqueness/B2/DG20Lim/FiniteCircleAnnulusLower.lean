@@ -3,18 +3,21 @@
    Changed for Lean v4.35: `convert hscale using 1` already closes the left-hand goal, so the `rfl` bullet after it is removed (one proof line).
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Lim.FiniteAnnulusCover
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.Disconnects
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.LiminfLimsup
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Lim.FiniteLFPP
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Lim.FiniteAnnulusCover
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.Disconnects
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Lim.FiniteLFPP
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

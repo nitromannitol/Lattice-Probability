@@ -1,17 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PsiSource at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PsiTails
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PsiTails
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -105,8 +100,6 @@ theorem laneB3_upper_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hφ0 : 0 ≤ φ)
   exact lt_of_mul_lt_mul_left h3 (Real.exp_pos _).le
 
  
-
-
 
 theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (Qψ : PsiParams) {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

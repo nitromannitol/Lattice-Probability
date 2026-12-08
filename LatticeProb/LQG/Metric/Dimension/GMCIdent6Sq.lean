@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent6Sq at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent6Grid
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Cov
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent6Grid
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Cov
+
+@[expose] public section
 
 /-!
 # Uniform moments of the band integral over a square (P2-GMCID6)

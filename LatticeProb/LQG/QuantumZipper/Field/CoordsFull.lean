@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Field.CoordsFull at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Field.Factorization
-import LatticeProb.LQG.QuantumZipper.Field.Law
-import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Field.Factorization
+public import LatticeProb.LQG.QuantumZipper.Field.Law
+public import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+
+@[expose] public section
 
 /-!
 # Full circle coordinates of a field sample (STATEMENT_SPEC A16)

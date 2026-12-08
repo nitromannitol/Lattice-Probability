@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid
+
+@[expose] public section
 
 /-!
 # Single-ball LQG mass tails from dyadic radii

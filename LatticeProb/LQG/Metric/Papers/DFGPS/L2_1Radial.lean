@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_1Radial at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeyl3
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.CircleAvgGauss
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeyl3
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.CircleAvgGauss
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

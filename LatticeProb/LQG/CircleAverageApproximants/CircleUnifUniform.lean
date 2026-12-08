@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+
+@[expose] public section
 
 /-!
 # Uniform convergence of circle averages against the uniform circle measure

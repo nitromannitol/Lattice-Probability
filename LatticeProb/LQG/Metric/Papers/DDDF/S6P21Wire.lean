@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P21Wire at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Wire
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsDec
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Wire
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsDec
+
+@[expose] public section
 
 /-!
 # Theorem 20 inputs from DDDF Prop 21 (task P2-DDDF6c)

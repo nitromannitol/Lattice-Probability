@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.ProductDomination.Defs
+module
+
+public import LatticeProb.Percolation.ProductDomination.Defs
+
+@[expose] public section
 
 /-!
 # The general domination statement from the bounded-degree form

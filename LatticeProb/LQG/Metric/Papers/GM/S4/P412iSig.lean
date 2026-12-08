@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iSig at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iStop
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iStop
+
+@[expose] public section
 
 /-!
 # CONF l. 1302: `σ^ε_{τ,𝕣}` is determined by the data visible inside `𝓑^•_T` (deterministic part)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HarmLocD at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+
+@[expose] public section
 
 /-!
 # Locality of the harmonic part for the mod-constant `IsHarmPart` (D110 P2): `GM.P412jHarmLoc`

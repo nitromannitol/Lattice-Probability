@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.SeparatedIncrementCovariance
-import LatticeProb.Gauss.UncorrelatedIndependence
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.SeparatedIncrementCovariance
+public import LatticeProb.Gauss.UncorrelatedIndependence
+
+@[expose] public section
 
 /-! # Joint independence of circle-average increments -/
 

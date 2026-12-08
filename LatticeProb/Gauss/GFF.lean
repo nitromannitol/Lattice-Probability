@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Whole-plane Gaussian free field on `ℂ`: observables, covariance kernel, circle averages and pairings

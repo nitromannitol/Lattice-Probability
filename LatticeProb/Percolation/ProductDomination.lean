@@ -1,15 +1,19 @@
-import LatticeProb.Percolation.ProductDomination.Basic
-import LatticeProb.Percolation.ProductDomination.Defs
-import LatticeProb.Percolation.ProductDomination.DependencyGraph
-import LatticeProb.Percolation.ProductDomination.LocalLemma
-import LatticeProb.Percolation.ProductDomination.Thin
-import LatticeProb.Percolation.ProductDomination.Domination
-import LatticeProb.Percolation.ProductDomination.DominationCouple
-import LatticeProb.Percolation.ProductDomination.DominationFinite
-import LatticeProb.Percolation.ProductDomination.Cylinder
-import LatticeProb.Percolation.ProductDomination.UpHull
-import LatticeProb.Percolation.ProductDomination.General
-import LatticeProb.Percolation.ProductDomination.Countable
+module
+
+public import LatticeProb.Percolation.ProductDomination.Basic
+public import LatticeProb.Percolation.ProductDomination.Defs
+public import LatticeProb.Percolation.ProductDomination.DependencyGraph
+public import LatticeProb.Percolation.ProductDomination.LocalLemma
+public import LatticeProb.Percolation.ProductDomination.Thin
+public import LatticeProb.Percolation.ProductDomination.Domination
+public import LatticeProb.Percolation.ProductDomination.DominationCouple
+public import LatticeProb.Percolation.ProductDomination.DominationFinite
+public import LatticeProb.Percolation.ProductDomination.Cylinder
+public import LatticeProb.Percolation.ProductDomination.UpHull
+public import LatticeProb.Percolation.ProductDomination.General
+public import LatticeProb.Percolation.ProductDomination.Countable
+
+@[expose] public section
 
 /-!
 # Domination by product measures of Liggett, Schonmann and Stacey

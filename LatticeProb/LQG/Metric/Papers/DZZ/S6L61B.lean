@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61A
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61A
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 6.1, lower half: the union-bound reduction to segments (P2-DZZ61L)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMS4b.Window at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMS4b.Packing
+module
+
+public import LatticeProb.LQG.MatedCRT.GMS4b.Packing
+
+@[expose] public section
 
 /-!
 # The local segment `η([τ_z − ε, τ_z + ε])`: hitting times and the two diameter bounds of (4.18)

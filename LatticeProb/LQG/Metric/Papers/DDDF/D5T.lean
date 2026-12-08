@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.D5T at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+
+@[expose] public section
 
 /-!
 # DDDF Condition (T) (blueprint node DDDF.D5.T)

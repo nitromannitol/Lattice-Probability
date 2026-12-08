@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Geom at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, and `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Exp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Exp
+
+@[expose] public section
 
 /-!
 # Geometry of DZZ's boxes `𝕍̄`, `𝕍_{u,λ}`, `𝕍̃_{u,v}` (P2-DZZ56)

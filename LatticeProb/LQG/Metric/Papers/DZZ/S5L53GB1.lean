@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53GB1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: glue G-J1, G-J2 of DEC-131-IF (P2-DZZ53GB)

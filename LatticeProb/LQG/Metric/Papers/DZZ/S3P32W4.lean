@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W3
+
+@[expose] public section
 
 /-!
 # D97, packet P-3: `L32BallCover` at the internal measure from (eq-Euclidean-Ball-covering)

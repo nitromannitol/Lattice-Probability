@@ -1,33 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P4Event at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Costs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedProb
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.FieldTranslations
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Limits
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Costs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedProb
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.FieldTranslations
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Limits
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -182,7 +166,6 @@ theorem measurableSet_plEventLoc (ξ : ℝ) {D : DistC → LSCMetric} (hD : Meas
  
 
  
-
 
 theorem ae_addConst_eq_mul_of_pfe {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsGFFPlusCont h P) {ξ : Set.Ioi (0 : ℝ)}

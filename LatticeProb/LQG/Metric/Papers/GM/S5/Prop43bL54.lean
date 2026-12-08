@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43bL54 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bInv
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43Out
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bInv
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43Out
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.4 (`lem-E-frkE-compare`) in the form of condition (4) of `GeoIterateHyp`

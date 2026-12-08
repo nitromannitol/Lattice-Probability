@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iCond at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iConf
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fUnion
-import LatticeProb.LQG.Metric.Blueprint.CONFResults
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iConf
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fUnion
+public import LatticeProb.LQG.Metric.Blueprint.CONFResults
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 4: the conditional bound (4.40′) for the filtration `ℱ k` of D98 §2

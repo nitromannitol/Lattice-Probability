@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentNeg3Fam at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
-import LatticeProb.LQG.Metric.Dimension.GMCSqTRL
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2All
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+public import LatticeProb.LQG.Metric.Dimension.GMCSqTRL
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2All
+
+@[expose] public section
 
 /-!
 # Negative moments on a small square: the comparison family (P2-NEGMOM2, steps 1–2)

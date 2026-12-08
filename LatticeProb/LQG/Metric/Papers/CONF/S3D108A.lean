@@ -2,8 +2,12 @@
    source module LQGMetric.Papers.CONF.S3D108A at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed: docstring wording of the module and of a section heading. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L33M
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L33M
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+
+@[expose] public section
 
 /-!
 # D108: the true statement forms of CONF Lemmas 3.3 and 3.6 (modulo additive constants)

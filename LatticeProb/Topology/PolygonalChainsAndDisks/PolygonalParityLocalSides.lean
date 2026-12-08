@@ -7,10 +7,12 @@ avoids the other edges and has constant crossing parity. The proved ray flip
 places their parities on opposite values. Consequently any preconnected set
 joining points in the two halfballs intersects the original closed edge chain.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParitySeparation
-import Mathlib.Analysis.Convex.PathConnected
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParitySeparation
+public import Mathlib.Analysis.Convex.PathConnected
 
+@[expose] public section
 
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity

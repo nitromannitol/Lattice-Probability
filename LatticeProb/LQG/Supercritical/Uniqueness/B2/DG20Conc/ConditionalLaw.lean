@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.BlockReconstruction
-import Mathlib.Probability.Kernel.CondDistrib
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.BlockReconstruction
+public import Mathlib.Probability.Kernel.CondDistrib
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,8 +19,6 @@ open MeasureTheory ProbabilityTheory
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
-
 
 theorem condDistrib_eq_const_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
@@ -37,7 +33,6 @@ theorem condDistrib_eq_const_of_indepFun
   exact hXY.map_prod_eq_prod_map_map hX hY
 
  
-
 
 theorem condExp_eq_integral_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [mβ : MeasurableSpace β]
@@ -58,7 +53,6 @@ theorem condExp_eq_integral_of_indepFun
   simpa only [hd] using ha
 
  
-
 
 theorem condVar_le_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [mβ : MeasurableSpace β]

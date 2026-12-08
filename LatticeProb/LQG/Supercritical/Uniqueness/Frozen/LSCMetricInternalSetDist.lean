@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.LSCMetricInternalSetDist at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ScaleTranslateDist
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ScaleTranslateDist
+
+@[expose] public section
 
 /-! Batch-2 frozen anchor (author-approved 2026-10-24, ruling A24). One declaration: `LSCMetric.internalSetDist`. -/
 
@@ -14,7 +18,6 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
   IsGFFPlusBddCont IsPiecewiseC1Path lfppLen)
 
 namespace SupercriticalLQGUniqueness
-
 
 namespace LSCMetric
 

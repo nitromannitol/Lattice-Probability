@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.InternalLimit at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 /-!
 # Locally equal metrics have equal internal metrics (DFGPS Lemma 2.11, deterministic core)

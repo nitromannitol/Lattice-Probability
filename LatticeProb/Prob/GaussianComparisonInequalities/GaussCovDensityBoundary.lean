@@ -19,12 +19,16 @@ density at variance `v` and correlation `t * S (σ 0) (σ 1) / v`.
   `covDensity_two_cov` (`LatticeProb/Prob/GaussianComparisonInequalities/GaussCovDensityTwo.lean`) identifies it with
   `bivariateGaussDensity v (c / v)`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityMarginal
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityTwo
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthant
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonBoundary
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityMarginal
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityTwo
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthant
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonBoundary
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

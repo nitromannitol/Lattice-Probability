@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingMeasurable
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingMeasurable
+
+@[expose] public section
 
 /-!
 # The marked rooting identity for measurable sets of marks

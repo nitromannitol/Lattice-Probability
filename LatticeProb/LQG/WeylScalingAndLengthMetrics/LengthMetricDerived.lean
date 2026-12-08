@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+
+@[expose] public section
 
 /-!
 # Length-metric statements
@@ -97,7 +101,6 @@ theorem HasUnitSpeedOn.lipschitzOnWith_Icc {E : Type*} [PseudoMetricSpace E]
     rw [edist_comm] at hv
     exact hdist ▸ hv
 
-
 private structure ConcatLengthPoint where
   val : ℂ
 
@@ -147,7 +150,6 @@ theorem IsEuclideanLengthMetric.curveLength_translate
       rw [eVariationOn.comp_eq_of_monotoneOn q _ hmono, himage]
     _ = curveLength D p (a - c) (b - c) := (hcurve _ _ _).symm
 
-
 /-- Translating a subinterval to start at zero preserves length
 parametrization. -/
 theorem IsEuclideanLengthMetric.isLengthParametrized_subcurve
@@ -170,7 +172,6 @@ theorem IsEuclideanLengthMetric.isLengthParametrized_subcurve
     rw [h]
     congr 1
     ring
-
 
 private structure ReverseLengthPoint where
   val : ℂ
@@ -226,7 +227,6 @@ theorem IsEuclideanLengthMetric.isLengthParametrized_reverse
     rw [hD.curveLength_reverse, hp.2.2 (T - t) (T - s) (by linarith) (by linarith) (by linarith)]
     congr 1
     ring
-
 
 private structure ArcLengthPoint where
   val : ℂ
@@ -317,7 +317,6 @@ theorem IsEuclideanLengthMetric.exists_lengthParametrized_with_tracking
     have heq := edist_eq_zero.mp h
     have hv := congrArg ArcLengthPoint.val heq
     simpa only [q, r, hcurve] using hv
-
 
 private structure ReparamLengthPoint where
   val : ℂ
@@ -419,7 +418,6 @@ theorem IsEuclideanLengthMetric.cumulative_curveLength_properties
     rw [← heq hx, ← heq hy]
     exact hmono hx hy hxy
   · rw [← image_congr heq, himage, ← hcurve]
-
 
 /-- A `D`-arclength parametrized curve `q` on `[0, L]` with weight `ξ f ≤ B` along it: the sub-arc `r ↦ q (a + r)` is a
 competitor in `weylScaling`, so `weylScaling D ξ f (q a) (q b) ≤ e^B (b - a)` for `0 ≤ a ≤ b ≤ L`. -/
@@ -538,8 +536,6 @@ theorem pathLength_le_of_weylScaling {D E : ℂ → ℂ → ℝ} (hD : IsEuclide
         curveLength_le_of_partition_bound (fun N u hu hI => hsum N u hu hI)
     _ = ENNReal.ofReal (Real.exp B) * curveLength D P.extend 0 1 := by
         rw [ENNReal.ofReal_toReal hfin]
-
-
 
 section WeylLocalEdges
 open Metric

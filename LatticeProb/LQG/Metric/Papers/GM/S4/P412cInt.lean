@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412cInt at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+
+@[expose] public section
 
 /-!
 # The interior of a filled metric ball is connected (input `hint` of `theta_bounded`)

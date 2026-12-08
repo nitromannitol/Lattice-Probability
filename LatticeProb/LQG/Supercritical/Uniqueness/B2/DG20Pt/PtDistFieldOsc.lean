@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistFieldOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistGradientEvent
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistGradientEvent
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +18,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem pt_dist_field_osc_tail (V : Set ℂ)
     (hV : Bornology.IsBounded V) (hconv : Convex ℝ V) (R : ℝ) (hR : 0 < R) :

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L214FinalReach at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L214Pull
-import LatticeProb.LQG.Metric.Papers.CONF.L214Beurling
-import LatticeProb.LQG.Metric.Complex.HarmonicComp
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FieldLawlerSubExcGeo
-import Mathlib.Analysis.Complex.OpenMapping
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L214Pull
+public import LatticeProb.LQG.Metric.Papers.CONF.L214Beurling
+public import LatticeProb.LQG.Metric.Complex.HarmonicComp
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FieldLawlerSubExcGeo
+public import Mathlib.Analysis.Complex.OpenMapping
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

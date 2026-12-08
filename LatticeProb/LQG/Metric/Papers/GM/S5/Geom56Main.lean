@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom56Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56Cond3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56Cond3
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.6, deterministic node: condition 3 discharged (task P2-M2L56)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_8FinCross at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinQ
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
-import LatticeProb.LQG.Metric.LFPP.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinQ
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

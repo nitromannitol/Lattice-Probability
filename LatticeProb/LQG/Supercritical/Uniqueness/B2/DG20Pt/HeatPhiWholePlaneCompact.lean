@@ -1,14 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiWholePlaneCompact at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatWholePlaneZBVersion
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiZeroBoundaryReal
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiGlueBound
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiPathComparison
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffPos
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatWholePlaneZBVersion
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiZeroBoundaryReal
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiGlueBound
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiPathComparison
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffPos
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -21,10 +24,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.P29WN
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
-
 
 theorem dg20_whole_plane_heat_phi_compact_sup_tight_and_paths
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

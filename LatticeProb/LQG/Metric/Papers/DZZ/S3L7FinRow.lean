@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7FinRow at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Mono
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Mono
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7, (eq-B-good-Phi): the deterministic part (P2-DZZ3G)

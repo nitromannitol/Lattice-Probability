@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.WeylLower at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.Length
-import LatticeProb.LQG.Metric.Metric.WeylCont
+module
+
+public import LatticeProb.LQG.Metric.LFPP.Length
+public import LatticeProb.LQG.Metric.Metric.WeylCont
+
+@[expose] public section
 
 /-!
 # LFPP Weyl identity, first half: `e^{ξψ}·D^φ ≤ D^{φ+ψ}`

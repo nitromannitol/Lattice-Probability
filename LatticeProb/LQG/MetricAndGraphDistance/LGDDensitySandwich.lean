@@ -1,5 +1,9 @@
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB1
-import LatticeProb.LQG.Metric.Dimension.LGDScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB1
+public import LatticeProb.LQG.Metric.Dimension.LGDScale
+
+@[expose] public section
 
 /-!
 # Liouville graph distance of a measure compared with a reference measure on balls

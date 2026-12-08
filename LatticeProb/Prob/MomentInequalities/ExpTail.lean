@@ -5,8 +5,12 @@ the endpoints `±1` and at `0`, uniformly as the rescaling parameter grows.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.Probability.Distributions.Exponential
-import Mathlib.Analysis.Convex.Integral
+module
+
+public import Mathlib.Probability.Distributions.Exponential
+public import Mathlib.Analysis.Convex.Integral
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder

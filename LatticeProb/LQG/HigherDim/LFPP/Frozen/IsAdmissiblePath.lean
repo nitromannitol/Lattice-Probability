@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.IsAdmissiblePath at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Cube
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.E1
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Order.Fin.Basic
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Cube
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.E1
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Order.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Frozen definition: `IsAdmissiblePath`

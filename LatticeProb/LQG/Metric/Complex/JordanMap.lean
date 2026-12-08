@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Complex.JordanMap at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep3
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.HoloLog
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdrySurj
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdry
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep3
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.HoloLog
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdrySurj
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdry
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+
+@[expose] public section
 
 /-!
 # The conformal map onto a domain with Jordan-type boundary, extended to the closed disc
@@ -106,7 +110,6 @@ theorem jm_cayley_real (x : ℝ) : cayley x ∈ sphere (0 : ℂ) 1 ∧ cayley x 
   rw [mem_sphere_zero_iff_norm]
   have h0 := norm_nonneg (cayley x)
   nlinarith
-
 
 /-- **J2 (generic).** Carathéodory's theorem for a bounded simply connected (`HasHoloSqrt`)
 domain `U ∋ 0` whose frontier is ULC and has no cut points: the normalized conformal map

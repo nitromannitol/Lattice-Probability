@@ -25,8 +25,12 @@ interior point of an edge (`exists_closing_edge_separation`) forbids.
 * `not_mem_closure_inter_closure_of_transverse`: a point off a continuum through the endpoints of `γ` is not a
   common frontier point of open connected sets containing `q` and `p` respectively.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityComplex
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityComplex
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+
+@[expose] public section
 
 open Set Filter Topology ComplexConjugate
 

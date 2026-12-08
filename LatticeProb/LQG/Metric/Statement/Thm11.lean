@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.Thm11 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LFPP
-import LatticeProb.LQG.Metric.Statement.Metric
-import LatticeProb.LQG.Metric.Statement.Dimension
+module
+
+public import LatticeProb.LQG.Metric.Statement.LFPP
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import LatticeProb.LQG.Metric.Statement.Dimension
+
+@[expose] public section
 
 /-!
 # Target 1: Theorem 1.1 of Gwynne–Miller (convergence of LFPP)

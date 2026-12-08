@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.DiscretePDE at commit fdb5cad; only the module paths of local imports are changed; simpa is replaced by simp. -/
-import Mathlib.Tactic.Ring
-import LatticeProb.Prob.BrownianBalls.LocalRegion
-import LatticeProb.Prob.BrownianBalls.FacetMeasure
+module
+
+public import Mathlib.Tactic.Ring
+public import LatticeProb.Prob.BrownianBalls.LocalRegion
+public import LatticeProb.Prob.BrownianBalls.FacetMeasure
+
+@[expose] public section
 
 open scoped BigOperators ENNReal
 

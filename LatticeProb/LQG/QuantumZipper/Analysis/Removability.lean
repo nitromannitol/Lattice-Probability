@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Analysis.Removability at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Bornology.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Bornology.Basic
+
+@[expose] public section
 
 /-!
 # Conformal removability and Hölder domains

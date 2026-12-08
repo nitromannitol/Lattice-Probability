@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.LocJoint at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.LocEquiv
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.LocEquiv
+
+@[expose] public section
 
 /-!
 # LM Lemma 1.4 (`lem-jointly-local`), `n = 2` (task P2-LMLOC)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistRect at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.ExistKernelL2
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistKernelL2
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+
+@[expose] public section
 
 /-!
 # Signed rectangle indicators and the increments of the antiderivative kernels (P2-EXIST, part 4)

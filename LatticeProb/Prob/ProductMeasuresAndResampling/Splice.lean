@@ -12,9 +12,13 @@ of the functional on the coordinates in `S`, which is what the countable
 Efron-Stein inequality needs, and it is written here without naming a
 sigma-algebra.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum
-import LatticeProb.Prob.MomentInequalities.EfronStein
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum
+public import LatticeProb.Prob.MomentInequalities.EfronStein
+
+@[expose] public section
 
 noncomputable section
 

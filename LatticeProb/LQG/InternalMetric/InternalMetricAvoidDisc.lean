@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-!
 # Rerouting paths around a small disc

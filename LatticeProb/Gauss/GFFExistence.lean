@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification
-import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovExtension
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovExtension
+
+@[expose] public section
 
 /-!
 # Existence of the whole-plane GFF: named ingredients and the elementary moment bound

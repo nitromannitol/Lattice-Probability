@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7E2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8CondBd
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Field.StandardBorelMetric
-import LatticeProb.LQG.Metric.Prob.CondLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8CondBd
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Field.StandardBorelMetric
+public import LatticeProb.LQG.Metric.Prob.CondLaw
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-ES (DEC-107 §5): conditional laws and the bound (5.11)

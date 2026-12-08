@@ -1,5 +1,9 @@
-import LatticeProb.Walk.GraphClocks.ConstantStepInterpolation
-import LatticeProb.Walk.GraphClocks.BoundaryUnionHit
+module
+
+public import LatticeProb.Walk.GraphClocks.ConstantStepInterpolation
+public import LatticeProb.Walk.GraphClocks.BoundaryUnionHit
+
+@[expose] public section
 
 /-! # Constant-step paths before a graph exit -/
 

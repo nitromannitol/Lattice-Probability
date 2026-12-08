@@ -24,7 +24,11 @@ finite-dimensional distributions directly: a finite set of reads has a maximal
 element for the dependency, no other read of the set depends on it, and that is
 exactly what is needed to factor its coordinate out of the event.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+
+@[expose] public section
 
 noncomputable section
 

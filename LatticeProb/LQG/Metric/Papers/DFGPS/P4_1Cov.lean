@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1Cov at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1GaussMain
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Gaussian.SupTailBorell
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1GaussMain
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Gaussian.SupTailBorell
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

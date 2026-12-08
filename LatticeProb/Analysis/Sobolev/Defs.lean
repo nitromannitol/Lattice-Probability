@@ -16,7 +16,11 @@ The objects are:
   ‖φ‖_{H^s(D)} ≤ 1}`, again in `ℝ≥0∞`, for a functional `F` on test functions.
 - `IsDomain D` records that `D` is a bounded nonempty open set.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform

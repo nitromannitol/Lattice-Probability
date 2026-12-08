@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.Gauss.CircleAverageApprox2
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.Gauss.CircleAverageApprox2
+
+@[expose] public section
 
 /-! # Affine invariance of the whole-plane GFF: LP form
 

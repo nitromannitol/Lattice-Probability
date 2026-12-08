@@ -1,7 +1,11 @@
-import LatticeProb.LQG.MassMoments.LQGBallMassRatioTail
-import LatticeProb.LQG.MassMoments.LQGBallMassRatioScaling
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+module
+
+public import LatticeProb.LQG.MassMoments.LQGBallMassRatioTail
+public import LatticeProb.LQG.MassMoments.LQGBallMassRatioScaling
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+
+@[expose] public section
 
 /-!
 # A uniform lower bound for the ratio of concentric LQG ball masses

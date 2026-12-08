@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.PaleyZygmundLaplace
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.PaleyZygmundLaplace
+
+@[expose] public section
 
 /-!
 # Laplace transform bound from a mean and a higher moment

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm14.FromThm13 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Statements.Thm14
-import LatticeProb.LQG.QuantumZipper.Blueprint.External2
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.DoubledHull
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm14
+public import LatticeProb.LQG.QuantumZipper.Blueprint.External2
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.DoubledHull
+
+@[expose] public section
 
 /-!
 # Lemmas for Theorem 1.4(a) (blueprint node C1, part (a))

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Top3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Top2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Top2
+
+@[expose] public section
 
 /-!
 # D117 P-GLUE (3): the ring of four crossings is path-connected; gluing of the legs

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Assembly.AStarProved at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Assembly.AStar
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
-import LatticeProb.LQG.Dimension.Section2.ZCovPSD
-import LatticeProb.LQG.Dimension.Section2.Finite
-import LatticeProb.LQG.Dimension.Section2.Subadditive
-import LatticeProb.LQG.Dimension.Section2.LowerBound
+module
+
+public import LatticeProb.LQG.Dimension.Assembly.AStar
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
+public import LatticeProb.LQG.Dimension.Section2.ZCovPSD
+public import LatticeProb.LQG.Dimension.Section2.Finite
+public import LatticeProb.LQG.Dimension.Section2.Subadditive
+public import LatticeProb.LQG.Dimension.Section2.LowerBound
+
+@[expose] public section
 
 /-!
 # The first assertion of Theorem 1.1, unconditionally

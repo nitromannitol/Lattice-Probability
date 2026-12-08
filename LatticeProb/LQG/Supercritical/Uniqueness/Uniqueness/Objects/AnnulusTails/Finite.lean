@@ -2,33 +2,20 @@
    source module SupercriticalLQGUniqueness.Uniqueness.Objects.AnnulusTails.Finite at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.AnnulusTails.Good
-import LatticeProb.LQG.Metric.Field.CircleAvgProc
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_4Tail
-import Mathlib.Probability.Moments.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.AnnulusTails.Good
+public import LatticeProb.LQG.Metric.Field.CircleAvgProc
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_4Tail
+public import Mathlib.Probability.Moments.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -62,6 +49,5 @@ theorem acr_le_curve_of_endpoint_order (D : LSCMetric) {P : ℝ → ℂ} {s t c 
   exact hcost.trans (LQGMetric.MetricGeometry.curveLength_mono _ hss' ht't)
 
  
-
 
 end SupercriticalLQGUniqueness.Uniqueness.Objects.AnnulusTails

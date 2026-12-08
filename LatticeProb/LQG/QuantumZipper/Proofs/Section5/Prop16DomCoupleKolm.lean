@@ -2,10 +2,14 @@
    source module QuantumZipper.Proofs.Section5.Prop16DomCoupleKolm at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.MeasureTheory.Integral.Prod
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.MeasureTheory.Integral.Prod
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+
+@[expose] public section
 
 /-!
 # Proposition 1.6, node DOM-COUPLE (part 5): continuous versions for globally Lipschitz curves

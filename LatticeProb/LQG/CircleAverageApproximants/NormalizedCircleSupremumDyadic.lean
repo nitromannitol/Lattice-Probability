@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.CircleSupremumDyadic
-import LatticeProb.LQG.MatedCRT.GMCUpper.CircleCover
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.CircleSupremumDyadic
+public import LatticeProb.LQG.MatedCRT.GMCUpper.CircleCover
+
+@[expose] public section
 
 /-! # Dyadic circle-average bounds for normalized whole-plane fields -/
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.LGDBasic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Dimension
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Instances.Rat
+module
+
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Instances.Rat
+
+@[expose] public section
 
 /-!
 # Basic facts on DZZ's Liouville graph distance `lgdDZZ` (task P2-GMC, WP-24)

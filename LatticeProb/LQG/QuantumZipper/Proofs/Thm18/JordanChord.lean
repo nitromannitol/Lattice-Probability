@@ -2,14 +2,18 @@
    source module QuantumZipper.Proofs.Thm18.JordanChord at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Topology.Path
-import Mathlib.Topology.Bornology.Basic
-import Mathlib.Topology.Defs.Filter
-import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Bornology.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+public import Mathlib.Analysis.Complex.Convex
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

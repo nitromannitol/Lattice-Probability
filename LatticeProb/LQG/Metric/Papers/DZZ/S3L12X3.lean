@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12X3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: the fine ring from a coarse ring (D93/D99, packet P-6a, refinement step)

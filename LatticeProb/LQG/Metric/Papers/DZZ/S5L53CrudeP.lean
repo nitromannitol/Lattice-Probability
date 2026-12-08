@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53CrudeP at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Crude
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Crude
+
+@[expose] public section
 
 /-!
 # DZZ (eq-very-crude) for the tilde distance: `E log D̃_δ(u,v) ≤ A + B log δ⁻¹` (P2-DZZ53)

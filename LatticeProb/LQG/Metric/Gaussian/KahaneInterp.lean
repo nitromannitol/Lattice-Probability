@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.KahaneInterp at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.KahaneBound
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.KahaneBound
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality in Gram form

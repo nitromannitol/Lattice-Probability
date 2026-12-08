@@ -1,5 +1,9 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCInternal
-import LatticeProb.LQG.Metric.Metric.InternalC
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCInternal
+public import LatticeProb.LQG.Metric.Metric.InternalC
+
+@[expose] public section
 
 /-!
 # Finite internal distances for continuous length metrics

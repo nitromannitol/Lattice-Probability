@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGNegSplit
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGNegSplit
+
+@[expose] public section
 
 /-!
 # Covariances of circle averages on two rescaled sub-squares

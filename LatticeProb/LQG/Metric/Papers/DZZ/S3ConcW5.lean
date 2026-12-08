@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW5 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
+
+@[expose] public section
 
 /-!
 # Walled concentration of `D'`: `DZZConcApproxOn` at a dyadic wall from the Lipschitz data
@@ -46,7 +50,6 @@ theorem lipDataOn_tail : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableS
   intro Ω _ P _ γ W S δ A B σ ℓ τ ε hσ hτ hD hY V hV hε4 hℓ M hM
   obtain ⟨T, X, hX, h0, hvar, 𝒜, F, hYF, hε, hlip, n, t, hnet⟩ := hD
   exact hC P X hX h0 σ hσ hvar _ hY V hV 𝒜 F hYF ε hε ℓ τ hτ hlip 1 n t hnet hε4 hℓ M hM
-
 
 /-- `dzzConcApprox1_of` (S3ConcD) with `DZZCrudeMomentsEv` (copied proof). -/
 theorem dzzConcApprox1_ofEvIn {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}

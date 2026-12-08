@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53G2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G1
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G1
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, node 2: a.e.-measurable `μIn`, and openness for `μIn` from a proxy

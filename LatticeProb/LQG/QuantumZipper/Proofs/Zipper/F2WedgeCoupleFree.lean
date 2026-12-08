@@ -3,29 +3,33 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (WedgeTK). -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.MetricSpace.Thickening
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Topology.MetricSpace.Thickening
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+
+@[expose] public section
 
 /-!
 # WEDGE-COUPLE (1): a free field from a lateral part and an independent radial part
@@ -60,8 +64,6 @@ open scoped ENNReal NNReal Topology
 
 namespace QuantumZipper
 namespace F2
-
-
 
 /-! ## 1. The kernel identity -/
 

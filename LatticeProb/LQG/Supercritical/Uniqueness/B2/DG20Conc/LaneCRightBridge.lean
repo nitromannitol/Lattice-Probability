@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRightBridge at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCBridgeGeneric
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRightConnector
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeWide
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCBridgeGeneric
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRightConnector
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeWide
+
+@[expose] public section
 
  
 

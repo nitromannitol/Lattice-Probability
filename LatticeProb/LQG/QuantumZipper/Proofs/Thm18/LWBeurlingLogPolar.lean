@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.LWBeurlingLogPolar at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingDefs
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingDefs
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Complex.RealDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

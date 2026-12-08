@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13Cov at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Main
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Good
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XBridge
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Main
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Good
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XBridge
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: the white-noise disjointness from cell sizes near the boxes (P2-DZZ313)

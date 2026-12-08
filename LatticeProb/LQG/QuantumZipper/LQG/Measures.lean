@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.LQG.Measures at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # Liouville quantum gravity measures

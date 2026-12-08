@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Topology.Basic
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Basic
+
+@[expose] public section
 
 /-!
 # Gluing two polygonal rays into a bi-infinite polygonal chain

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistShiftAnnulusTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCompactAnnulusTail
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCompactAnnulusTail
+
+@[expose] public section
 
  
 

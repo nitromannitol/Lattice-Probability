@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer2B at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2S
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2S
+
+@[expose] public section
 
 /-!
 # The germ step: cutoffs and Dirichlet-pairing identities (task P2-MKD2)

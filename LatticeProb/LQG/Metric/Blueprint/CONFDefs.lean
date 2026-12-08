@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.CONFDefs at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+
+@[expose] public section
 
 /-!
 # Blueprint-side definitions for the CONF results used by GM §§2, 4

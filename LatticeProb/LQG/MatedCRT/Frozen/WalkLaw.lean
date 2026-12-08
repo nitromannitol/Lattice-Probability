@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.WalkLaw at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
-import LatticeProb.LQG.MatedCRT.Frozen.State
-import LatticeProb.LQG.MatedCRT.Frozen.StateMeasurableSpace
-import LatticeProb.LQG.MatedCRT.Frozen.WalkKernel
-import LatticeProb.LQG.MatedCRT.Frozen.WalkKernelIsMarkov
-import LatticeProb.LQG.MatedCRT.Frozen.ChainLaw
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
+public import LatticeProb.LQG.MatedCRT.Frozen.State
+public import LatticeProb.LQG.MatedCRT.Frozen.StateMeasurableSpace
+public import LatticeProb.LQG.MatedCRT.Frozen.WalkKernel
+public import LatticeProb.LQG.MatedCRT.Frozen.WalkKernelIsMarkov
+public import LatticeProb.LQG.MatedCRT.Frozen.ChainLaw
+
+@[expose] public section
 
 /-!
 # Frozen definition: `LFMultigraph.walkLaw`

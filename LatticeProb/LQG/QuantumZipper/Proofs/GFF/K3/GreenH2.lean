@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.GreenH2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower4Trunc
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower4Trunc
+
+@[expose] public section
 
 /-!
 # GFF-K3, nodes H6 and H7: `dualNormSq H (zeroSpace H) = kernelCov greenH` on `IsAdmissibleH`

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Lemma51Aux6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux4
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
-import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux4
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+public import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+
+@[expose] public section
 
 /-!
 # Lemma 5.1, auxiliary file 6: the Taylor linearization of `C_f(μ)`

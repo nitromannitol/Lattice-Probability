@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.Reversal at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.FromThm13
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.FromThm13
+
+@[expose] public section
 
 /-!
 # W2: Lebesgue duality (fixed-time reversal of Brownian motion with drift)

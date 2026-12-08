@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4Iter at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.4 / MQ Prop 4.3: the counting step (iteration over scales)

@@ -1,6 +1,10 @@
-import LatticeProb.Prob.ErgodicTheorems.Kingman
-import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Prob.ErgodicTheorems.Kingman
+public import LatticeProb.Prob.ErgodicTheorems.AkcogluKrengel
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedSimpArgs false

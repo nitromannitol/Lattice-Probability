@@ -1,8 +1,12 @@
 /- The plaquette argument adapts Leonardo Bonanno's lean-formalizations,
    HigherDimLFPP.Perc.ExtBoundary, commit fdb5cad17d11550228cf8dbaf6216e69fc3d2d82,
    https://github.com/leobon12/lean-formalizations. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.ExtBoundary
-import LatticeProb.Lattice.Planar.ExteriorBoundary
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.ExtBoundary
+public import LatticeProb.Lattice.Planar.ExteriorBoundary
+
+@[expose] public section
 
 /-!
 # Cochains for exterior boundaries

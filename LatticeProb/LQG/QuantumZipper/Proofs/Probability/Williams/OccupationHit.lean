@@ -2,8 +2,12 @@
    source module QuantumZipper.Proofs.Probability.Williams.OccupationHit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Occupation
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.MarkovHit
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Occupation
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.MarkovHit
+
+@[expose] public section
 
 set_option autoImplicit true
 

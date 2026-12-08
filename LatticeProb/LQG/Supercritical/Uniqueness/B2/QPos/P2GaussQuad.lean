@@ -1,16 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P2GaussQuad at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GaussLinAlg
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GaussLinAlg
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

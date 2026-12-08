@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B9 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L8
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32X
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32X
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.8 for the walled (tilde) distances, with the comparison only on the wall's box

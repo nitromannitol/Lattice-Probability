@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussDensity
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussDensity
+
+@[expose] public section
 
 /-!
 # The marginal density of Brownian motion on `ℝ ^ d`

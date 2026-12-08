@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P22A2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P22A1
-import LatticeProb.LQG.Metric.Papers.DG.S3P9
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P22A1
+public import LatticeProb.LQG.Metric.Papers.DG.S3P9
+
+@[expose] public section
 
 /-!
 # DG Proposition 3.22 assembly, part 2: the good event at `𝕍`-scale (P2-DG105j)

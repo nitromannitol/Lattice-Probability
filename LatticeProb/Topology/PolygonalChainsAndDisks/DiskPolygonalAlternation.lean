@@ -7,9 +7,11 @@ intervals at opposite parities. Constancy along an avoiding second disk path
 then contradicts its alternating original endpoints. The wraparound interval
 is retained using the literal period `2π`.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRadialCrosscut
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRadialCrosscut
 
+@[expose] public section
 
 open Set
 namespace LatticeProb.Topology.PolygonalParity

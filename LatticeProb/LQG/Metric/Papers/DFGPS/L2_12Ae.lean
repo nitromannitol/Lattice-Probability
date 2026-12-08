@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_12Ae at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Loc
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Loc
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 2.12: a.s. properties of the coupled limit `D_h`

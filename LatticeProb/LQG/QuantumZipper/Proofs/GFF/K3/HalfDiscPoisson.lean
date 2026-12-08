@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.HalfDiscPoisson at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
-import Mathlib.Analysis.Complex.Harmonic.Poisson
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Probability.Kernel.WithDensity
-import Mathlib.Probability.Kernel.Composition.MapComap
+module
+
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Probability.Kernel.WithDensity
+public import Mathlib.Probability.Kernel.Composition.MapComap
+
+@[expose] public section
 
 /-!
 # Half-disc Poisson measure for the free (Neumann) problem (blueprint GFF-K3, node L1)

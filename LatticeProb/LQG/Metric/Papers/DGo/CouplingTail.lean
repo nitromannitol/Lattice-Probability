@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.CouplingTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+
+@[expose] public section
 
 /-!
 # Ding–Goswami Prop 3.3: from the variance bounds (3.9)–(3.10) to the tail (task P2-DGO, WP-105)

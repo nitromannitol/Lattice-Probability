@@ -1,20 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Implementation.ExistsUnique_isLFPPNormalizer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPNormalizer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Normalizer.Median
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPNormalizer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Normalizer.Median
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -28,7 +21,6 @@ namespace SupercriticalLQGUniqueness.Implementation
 open SupercriticalLQGUniqueness.B2.Normalizer
 
  
-
 
 theorem existsUnique_isLFPPNormalizer_impl :
     ∀ ξ ε : Set.Ioi (0 : ℝ), ∃! a : Set.Ioi (0 : ℝ), IsLFPPNormalizer ξ ε a := by

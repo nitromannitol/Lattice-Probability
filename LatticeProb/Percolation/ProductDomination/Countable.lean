@@ -1,9 +1,13 @@
-import LatticeProb.Percolation.ProductDomination.Cylinder
-import LatticeProb.Percolation.ProductDomination.DependencyGraph
-import LatticeProb.Percolation.ProductDomination.DominationCouple
-import LatticeProb.Percolation.ProductDomination.DominationFinite
-import LatticeProb.Percolation.ProductDomination.General
-import LatticeProb.Percolation.ProductDomination.UpHull
+module
+
+public import LatticeProb.Percolation.ProductDomination.Cylinder
+public import LatticeProb.Percolation.ProductDomination.DependencyGraph
+public import LatticeProb.Percolation.ProductDomination.DominationCouple
+public import LatticeProb.Percolation.ProductDomination.DominationFinite
+public import LatticeProb.Percolation.ProductDomination.General
+public import LatticeProb.Percolation.ProductDomination.UpHull
+
+@[expose] public section
 
 /-!
 # Domination by product measures: from finitely many coordinates to all events

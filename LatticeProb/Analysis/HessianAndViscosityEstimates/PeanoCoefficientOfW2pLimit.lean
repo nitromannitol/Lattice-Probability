@@ -1,6 +1,10 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianExpansion
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfW2pLimit
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianExpansion
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfW2pLimit
+
+@[expose] public section
 
 /-! # Peano coefficients of `W^{2,p}` limits
 

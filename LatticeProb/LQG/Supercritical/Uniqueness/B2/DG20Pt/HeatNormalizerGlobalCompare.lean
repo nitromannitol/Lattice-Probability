@@ -1,12 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatNormalizerGlobalCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLambdaRealPair
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatMedianCompare
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatNormalizerAwayZero
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRpowInterval
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLambdaRealPair
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatMedianCompare
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatNormalizerAwayZero
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRpowInterval
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

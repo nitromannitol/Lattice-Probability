@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.L510C5 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C4
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C4
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.10, condition (6) (task P2-M2M6)

@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CircleAverageRadialBrownian
-import LatticeProb.Gauss.GaussianBorelCantelli
+module
+
+public import LatticeProb.Gauss.CircleAverageRadialBrownian
+public import LatticeProb.Gauss.GaussianBorelCantelli
+
+@[expose] public section
 
 /-!
 # One-point tail bound for circle averages of the whole-plane Gaussian free field

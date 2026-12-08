@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovIndep at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are renamed and unused section instance arguments are omitted. -/
-import Mathlib.Probability.Independence.Basic
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Independence passes to almost sure limits (task P2-MARKOV, part 3)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112M1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
-import LatticeProb.LQG.Metric.Field.MarkovExt
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+public import LatticeProb.LQG.Metric.Field.MarkovExt
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovZB at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Field.MarkovGauss
-import LatticeProb.LQG.Metric.Field.Green
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
-import Mathlib.Analysis.Normed.Operator.Extend
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGauss
+public import LatticeProb.LQG.Metric.Field.Green
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
+public import Mathlib.Analysis.Normed.Operator.Extend
+
+@[expose] public section
 
 /-!
 # The zero-boundary part of a whole-plane GFF on an open set `U` (task P2-MARKOV, part 2)

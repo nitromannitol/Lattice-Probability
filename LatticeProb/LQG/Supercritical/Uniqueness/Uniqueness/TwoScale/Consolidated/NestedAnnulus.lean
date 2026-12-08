@@ -1,17 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.TwoScale.Consolidated.NestedAnnulus at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
 
-
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -96,7 +92,6 @@ theorem aroundDist_le_of_nested (D : LSCMetric) (A A' : EuclideanAnnulus)
   exact iInf_le_of_le P <| iInf_le_of_le a <| iInf_le_of_le b <| iInf_le_of_le hP <|
     iInf_le_of_le (fun t ht => toSet_subset_of_nested A A' hρ hσ (hA t ht)) <|
     iInf_le_of_le (disconnects_of_nested _ A A' hρ hσ hsep) le_rfl
-
 
  
 def radialPath (c s : ℂ) (R : ℝ) (t : ℝ) : ℂ :=
@@ -274,7 +269,5 @@ theorem admissible_of_close (D : LSCMetric) (A : EuclideanAnnulus) {P : ℝ → 
         radialPath_one_mem_sphere c s₁ hs₁ne ρ hρpos.le⟩
     · exact ⟨radialPath c s₂ σ 1, Or.inr ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩,
         radialPath_one_mem_sphere c s₂ hs₂ne σ hσpos.le⟩
-
-
 
 end SupercriticalLQGUniqueness.Uniqueness.TwoScale.Consolidated

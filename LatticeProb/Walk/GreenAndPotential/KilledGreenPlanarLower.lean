@@ -1,9 +1,13 @@
-import LatticeProb.Walk.GreenAndPotential.PotentialKernel
-import LatticeProb.Walk.Harnack.Basics
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.GreenAndPotential.Ball
-import LatticeProb.Network.MaximumPrinciple
-import LatticeProb.Network.KilledGreen
+module
+
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+public import LatticeProb.Walk.Harnack.Basics
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.GreenAndPotential.Ball
+public import LatticeProb.Network.MaximumPrinciple
+public import LatticeProb.Network.KilledGreen
+
+@[expose] public section
 
 /-!
 # Logarithmic lower bound for the killed Green function of the planar box

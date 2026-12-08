@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.PolygonWinding at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonWindingBasic
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonWindingBasic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+public import Mathlib.Topology.Connected.TotallyDisconnected
+
+@[expose] public section
 
 /-!
 # Winding numbers of closed polygons: vanishing at infinity and local constancy (EXT-CA node H2, part 2)

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-! # Scaling of the γ-LQG metric about a point
 

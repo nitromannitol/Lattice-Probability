@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.ExistsUnique_isLFPPExponent at commit fdb5cad; only the module paths of local imports are changed. -/
 -- FROZEN_ANCHOR_PREFIX_BEGIN
-import LatticeProb.LQG.Supercritical.Uniqueness.Implementation.ExistsUnique_isLFPPExponent
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Implementation.ExistsUnique_isLFPPExponent
+
+@[expose] public section
 
 /-! Scratch freeze split of SLURoots.lean:27. -/
 set_option autoImplicit false

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Walls1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
+
+@[expose] public section
 
 /-!
 # The endpoints `u, v` lie in `𝕍̃_{u,v}^ξ` for `2ξ ≤ |u − v|` (P-317K-ADAPT)

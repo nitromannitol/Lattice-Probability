@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L13R at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L14
-import LatticeProb.LQG.Metric.Papers.DG.S3L2
-import Mathlib.Analysis.Complex.ReImTopology
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L14
+public import LatticeProb.LQG.Metric.Papers.DG.S3L2
+public import Mathlib.Analysis.Complex.ReImTopology
+
+@[expose] public section
 
 /-!
 # DG Lemmas 3.13, 3.14 for the dyadic `2^{-m+1} × 2^{-m}` rectangles (P2-DG105i)

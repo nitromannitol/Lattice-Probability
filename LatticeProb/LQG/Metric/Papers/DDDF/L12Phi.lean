@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L12Phi at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L12Strip
-import LatticeProb.LQG.Metric.Papers.DDDF.L12Mob
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L12Strip
+public import LatticeProb.LQG.Metric.Papers.DDDF.L12Mob
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

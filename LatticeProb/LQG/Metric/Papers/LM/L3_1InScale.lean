@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1InScale at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InRep
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InRep
+
+@[expose] public section
 
 /-!
 # LM (3.8) at one scale (MQ Lemma 4.1 + Remark 4.2 form)

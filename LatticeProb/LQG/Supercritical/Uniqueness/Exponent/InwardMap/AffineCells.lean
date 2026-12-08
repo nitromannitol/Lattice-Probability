@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.AffineCells at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.MappedSegment
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.MappedSegment
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -238,6 +237,5 @@ theorem inwardMap_affine_between_cuts (a : ℝ) (p q : ℚ × ℚ)
   · simpa [ratComplex] using hc.1
   · simpa [ratComplex] using hc.2
   · exact hu
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

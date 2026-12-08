@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Environment.Geometry at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.PaperObjects
-import LatticeProb.Walk.Reflected.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import LatticeProb.Prob.BrownianBalls.PaperObjects
+public import LatticeProb.Walk.Reflected.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+
+@[expose] public section
 
 set_option autoImplicit false
 open MeasureTheory Set

@@ -1,7 +1,11 @@
-import LatticeProb.Sandpile.FLP.GreenComparison
-import LatticeProb.Sandpile.FLP.BoxBounds
-import LatticeProb.Sandpile.FLP.LowStabilize
-import LatticeProb.Sandpile.LevinePeresShell
+module
+
+public import LatticeProb.Sandpile.FLP.GreenComparison
+public import LatticeProb.Sandpile.FLP.BoxBounds
+public import LatticeProb.Sandpile.FLP.LowStabilize
+public import LatticeProb.Sandpile.LevinePeresShell
+
+@[expose] public section
 
 /-!
 # The shell bound of Levine and Peres

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L4Max at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L4
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.5: the maximum of `ĥ_δ` (task P2-DG3A, WP-118)

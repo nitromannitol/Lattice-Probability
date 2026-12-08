@@ -1,14 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPolygonApprox at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUniformChord
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUniformChord
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -24,7 +22,6 @@ open LQGMetric LQGMetric.LFPP
 open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
  
-
 
 theorem laneC_exists_polygon_cost_le_continuous_length
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

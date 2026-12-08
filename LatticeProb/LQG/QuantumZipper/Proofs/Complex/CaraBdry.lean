@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.CaraBdry at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExt
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsReflection
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExt
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsReflection
+
+@[expose] public section
 
 /-!
 # EXT-CA C4 and the separation core of C5: boundary values of a conformal map of `H`

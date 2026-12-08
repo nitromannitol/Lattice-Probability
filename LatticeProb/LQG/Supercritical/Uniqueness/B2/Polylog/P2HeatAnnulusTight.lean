@@ -1,25 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P2HeatAnnulusTight at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatDet
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.AcrossFiniteLowerTail
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatDet
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.AcrossFiniteLowerTail
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -182,7 +170,6 @@ theorem heat_around_upper_tail_of_section4 (hS4 : Iface.DG20Section4) (ξ : Ioi 
     exact absurd (lt_of_lt_of_le hω (hup.trans hle)) (lt_irrefl _)
 
  
-
 
 theorem plHeatAnnulusTight_of_inputs (hPerc : Iface.DG20PercEstimate')
     (hS4 : Iface.DG20Section4) : PLHeatAnnulusTight := by

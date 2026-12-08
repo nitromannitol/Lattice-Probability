@@ -2,120 +2,124 @@
    source module QuantumZipper.Proofs.Zipper.WedgeLawRef at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsets
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Basic.Real.Pointwise
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.Prod
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Probability.Kernel.Basic
-import Mathlib.Logic.Equiv.List
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.Probability.Moments.Variance
-import Mathlib.MeasureTheory.Constructions.Cylinders
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasND
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
-import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeCanonical4
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LogSingularity
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaOffsets
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsModulus
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.LinearAlgebra.Complex.Determinant
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Topology.Defs.Filter
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Complex.RealDeriv
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.Probability.Kernel.Disintegration.StandardBorel
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
-import Mathlib.Analysis.Complex.Harmonic.Poisson
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Probability.Kernel.WithDensity
-import Mathlib.Probability.Kernel.Composition.MapComap
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaLogSing
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Probability.Kernel.MeasurableIntegral
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
-import Mathlib.Topology.TietzeExtension
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import Mathlib.Probability.Kernel.MeasurableLIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.MeasuredSets
-import Mathlib.MeasureTheory.SetAlgebra
-import LatticeProb.LQG.QuantumZipper.Proofs.Section5.Prop16MeasArea
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
-import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedLocal
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsets
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Basic.Real.Pointwise
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Prod
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Probability.Kernel.Basic
+public import Mathlib.Logic.Equiv.List
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Moments.ComplexMGF
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.MeasureTheory.Constructions.Cylinders
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasND
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
+public import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeCanonical4
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LogSingularity
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaOffsets
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsModulus
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+public import Mathlib.MeasureTheory.Group.LIntegral
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Complex.RealDeriv
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Probability.Kernel.WithDensity
+public import Mathlib.Probability.Kernel.Composition.MapComap
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaLogSing
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Probability.Kernel.MeasurableIntegral
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import Mathlib.Probability.Kernel.MeasurableLIntegral
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.MeasuredSets
+public import Mathlib.MeasureTheory.SetAlgebra
+public import LatticeProb.LQG.QuantumZipper.Proofs.Section5.Prop16MeasArea
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
+public import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedLocal
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov
+
+@[expose] public section
 
 /-!
 # WEDGE-LAW (1): the reference law of a quantum wedge does not depend on the witness

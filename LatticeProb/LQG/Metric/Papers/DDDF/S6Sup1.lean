@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Sup1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+
+@[expose] public section
 
 /-!
 # The sup bound `hsup` of `S6Thm.s6_thm12_tight_sq` (task P2-DDDF6f, O9 leaf, D-DDDF-13)

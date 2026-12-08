@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Environment.Code at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.ReflectedGMS.Environment.AELineConnectivity
-import Mathlib.Topology.MetricSpace.Closeds
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Logic.Equiv.Option
+module
+
+public import LatticeProb.Walk.ReflectedGMS.Environment.AELineConnectivity
+public import Mathlib.Topology.MetricSpace.Closeds
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Logic.Equiv.Option
+
+@[expose] public section
 
 /-! Canonically labelled countable compact environment codes.
 The valid subtype has only its trace sigma algebra. In particular, this file

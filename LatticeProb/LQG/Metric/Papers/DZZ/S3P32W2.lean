@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
-import LatticeProb.LQG.Metric.Dimension.LGDBasic
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
+public import LatticeProb.LQG.Metric.Dimension.LGDBasic
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+
+@[expose] public section
 
 /-!
 # D97, packet P-2: balls of small mass meeting a compact set stay in a larger set

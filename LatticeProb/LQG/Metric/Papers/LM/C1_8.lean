@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8Copy
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8Copy
+
+@[expose] public section
 
 /-!
 # LM Corollary 1.8 (`cor-bilip-msrble`) from LM Theorems 1.6, 1.7 and Lemma 1.4 (task P2-LMC18)

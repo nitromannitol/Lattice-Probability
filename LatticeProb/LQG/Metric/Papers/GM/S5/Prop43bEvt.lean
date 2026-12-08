@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43bEvt at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bCond4
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
-import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bCond4
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
+public import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
+
+@[expose] public section
 
 /-!
 # The events of Prop 4.3 at centre `z`: conditions (2) for `E`, invariance, conclusion

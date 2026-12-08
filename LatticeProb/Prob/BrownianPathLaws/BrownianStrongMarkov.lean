@@ -39,11 +39,15 @@ at each time is measurable, and every path is continuous.  The first is needed
 for the natural filtration to exist at all, the second for the restarted path at
 a random time to be measurable and for the approximation to converge.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.IndepPi
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathLaw
-import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IndepPi
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathLaw
+public import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology
@@ -396,7 +400,6 @@ theorem IsBrownianSpace.hasStrongMarkovRestart {d : ℕ} {x : EuclideanSpace ℝ
       Measure.map_apply hmshift0 hΓ, smul_eq_mul] at hfin
     rw [Set.inter_comm]
     exact hfin
-
 
 /-- The restart identity read off the strong Markov property, for the natural filtration. -/
 theorem IsBrownianSpace.restart {d : ℕ}

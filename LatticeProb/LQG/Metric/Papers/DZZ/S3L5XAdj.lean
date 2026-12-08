@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5XAdj at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XRing
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XRing
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: neighbouring cells contain adjacent grid squares (P2-DEC84, D84)

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm11.ForwardClock at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardFlow
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardFlow
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # Blueprint FD-1, FD-2, FD-3: clock identities, swallowing, two-point kernel

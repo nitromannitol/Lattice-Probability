@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent6Grid at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Mom
-import LatticeProb.LQG.Metric.Dimension.GMCIdent6Cov
-import LatticeProb.LQG.Metric.Dimension.GMCIdent6Kah
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Fin
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Mom
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent6Cov
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent6Kah
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Fin
+
+@[expose] public section
 
 /-!
 # Moments of the band approximation of `M̃_{γ,δ}` on a square, via Riemann sums (P2-GMCID6)

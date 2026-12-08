@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.FieldTailSplit at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldDecomposition
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandTailLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldDecomposition
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandTailLaw
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,8 +19,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
 
 theorem measure_full_crossing_lt_split
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -73,7 +72,6 @@ theorem measure_full_crossing_lt_split
       rw [measure_band_crossing_open_lt P W hW ξ U A B hkn a]
 
  
-
 
 theorem measure_full_crossing_gt_split
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

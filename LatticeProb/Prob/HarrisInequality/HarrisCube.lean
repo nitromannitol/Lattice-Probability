@@ -8,7 +8,11 @@ separately because they are how the inequality is cited: an i.i.d. field of
 open and closed sites is a product measure on `ι → Bool`, and an i.i.d. field of
 real weights is a product measure on `ι → ℝ`.
 -/
-import LatticeProb.Prob.HarrisInequality.HarrisVariants
+module
+
+public import LatticeProb.Prob.HarrisInequality.HarrisVariants
+
+@[expose] public section
 
 open MeasureTheory Measure
 

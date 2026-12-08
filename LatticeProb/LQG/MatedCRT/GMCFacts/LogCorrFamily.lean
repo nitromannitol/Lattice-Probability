@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.LogCorrFamily at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Sq
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Sq
+
+@[expose] public section
 
 /-!
 # The recentred circle averages form a log-correlated family, uniformly in the centre and scale

@@ -1,26 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Selector at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.DetRecursion
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Law
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.DetRecursion
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Law
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -274,7 +261,5 @@ theorem charged_bounds (m : ℕ) (hm : 8 ≤ m) (hξ : 0 ≤ ξ) (f : C(ℂ, ℝ
       _ ≤ 20 * ENNReal.ofReal (Real.exp (54 * ξ * (((2 : ℝ) ^ m)⁻¹ * G))) * F.cost ξ f := hdet.2
       _ ≤ 20 * ENNReal.ofReal (Real.exp (54 * ξ * (((2 : ℝ) ^ m)⁻¹ * G))) *
           (polyCostC ξ f + δ) := by gcongr; exact hspec.2.le
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

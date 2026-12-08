@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGNegRec
-import LatticeProb.LQG.MassMoments.LQGCircleMoments
-import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLaw
-import LatticeProb.Gauss.TruncatedExpMoment
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGNegRec
+public import LatticeProb.LQG.MassMoments.LQGCircleMoments
+public import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLaw
+public import LatticeProb.Gauss.TruncatedExpMoment
+
+@[expose] public section
 
 /-!
 # The lognormal weights of the two dyadic sub-squares

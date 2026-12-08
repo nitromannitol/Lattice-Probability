@@ -4,12 +4,16 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianPredictableMoments.lean, BouRabeeGwynne/BrownianPredictableTaylor.lean.
 -/
 
-import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
-import LatticeProb.Prob.BrownianPathLaws.BrownianHessianTaylor
-import LatticeProb.Prob.BrownianPathLaws.BrownianIncrementMoments
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Independence.Integration
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
+public import LatticeProb.Prob.BrownianPathLaws.BrownianHessianTaylor
+public import LatticeProb.Prob.BrownianPathLaws.BrownianIncrementMoments
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Independence.Integration
+
+@[expose] public section
 
 /-!
 # Predictable Brownian increments and the predictable Taylor bound

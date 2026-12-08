@@ -8,16 +8,19 @@ the differentiation of `s ↦ ∫ e^{s S} f` within `Set.Ici 0` are generic
 analysis, with no parking content, and every model that differentiates an
 exponential moment will want them.
 -/
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 noncomputable section
 
 namespace LatticeProb
 
 open MeasureTheory Filter Topology Set
-
 
 /-- **The increment of the exponential.**  `|e^a - e^b| ≤ |a - b| e^{a ∨ b}`. -/
 theorem abs_exp_sub_exp_le (a b : ℝ) :
@@ -87,9 +90,7 @@ theorem abs_exp_sub_exp_bound {θ s₁ lam s : ℝ} (h1 : s₁ < θ) (hlam0 : 0 
       exact mul_le_of_le_one_right (mul_nonneg habs (abs_nonneg x)) hexp
     nlinarith [hbase, hstep, habs, hpos, abs_nonneg x]
 
-
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 

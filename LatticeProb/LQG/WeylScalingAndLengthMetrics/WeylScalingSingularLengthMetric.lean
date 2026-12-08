@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter2
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter2
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+
+@[expose] public section
 
 /-!
 # The Weyl scaling by a weight with a point singularity is a Euclidean length metric

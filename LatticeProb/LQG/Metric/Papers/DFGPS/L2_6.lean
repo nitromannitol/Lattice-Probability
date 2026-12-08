@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Path
-import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.LFPP.WeylField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Path
+public import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.LFPP.WeylField
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 2.6 (`lem-lfpp-scale`): the LFPP scaling identity

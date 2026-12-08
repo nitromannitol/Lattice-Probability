@@ -1,7 +1,11 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricUpperTailPoly
-import LatticeProb.LQG.InternalMetric.HalfCrossingsOfSetDistance
-import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.Topology.CornerSquareShells
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricUpperTailPoly
+public import LatticeProb.LQG.InternalMetric.HalfCrossingsOfSetDistance
+public import LatticeProb.Gauss.GFFAffineInvariance
+public import LatticeProb.Topology.CornerSquareShells
+
+@[expose] public section
 
 /-!
 # Exponential tail of the internal distance of two sets at unit scale

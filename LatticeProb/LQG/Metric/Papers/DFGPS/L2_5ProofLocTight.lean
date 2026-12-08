@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_5ProofLocTight at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
-import Mathlib.MeasureTheory.Measure.Tight
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.Topology.Sequences
+module
+
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+public import Mathlib.MeasureTheory.Measure.Tight
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

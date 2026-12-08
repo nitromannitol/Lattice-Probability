@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12S2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: the initial sequence `𝒞_0` (P2-DZZ316)

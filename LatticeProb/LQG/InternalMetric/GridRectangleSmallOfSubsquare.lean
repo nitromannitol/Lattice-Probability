@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.ClosedDyadicGridRectangleSmall
+module
+
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicGridRectangleSmall
+
+@[expose] public section
 
 /-!
 # From small closed dyadic subsquares to small grid rectangles

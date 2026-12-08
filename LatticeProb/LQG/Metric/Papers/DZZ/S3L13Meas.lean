@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13Meas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: `σ(𝒱_δ)` is a sub-σ-algebra (P2-DZZ312)

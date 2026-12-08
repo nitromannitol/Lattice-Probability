@@ -7,7 +7,11 @@ multi-parameter moment and modulus arguments of the programme need,
 offered by the divisible-sandpile repository and lifted here so that
 every paper can use them.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

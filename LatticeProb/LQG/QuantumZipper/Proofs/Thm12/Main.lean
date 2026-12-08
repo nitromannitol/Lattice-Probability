@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm12.Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.Semigroup
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.Semigroup
+
+@[expose] public section
 
 /-!
 # Theorem 1.2

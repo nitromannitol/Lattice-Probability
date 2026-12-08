@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W9 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W8
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: one of the two segments has at most one parent (D93, packet P-8)

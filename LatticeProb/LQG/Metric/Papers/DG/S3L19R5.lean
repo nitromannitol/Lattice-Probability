@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19R5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19R4
-import LatticeProb.LQG.Metric.Papers.DG.S3L19Sc
-import LatticeProb.LQG.Metric.Papers.DG.S3L11R2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19R4
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19Sc
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11R2
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 at `μ = μ_ĥ`: the geometry of the annulus grid (P2-DG105r)

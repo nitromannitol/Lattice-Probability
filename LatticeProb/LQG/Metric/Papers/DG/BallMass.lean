@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.BallMass at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.ChiBound
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
-import LatticeProb.LQG.QuantumZipper.Proofs.Section5.Prop16MeasArea
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.ChiBound
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+public import LatticeProb.LQG.QuantumZipper.Proofs.Section5.Prop16MeasArea
+
+@[expose] public section
 
 /-!
 # The ball-mass tail bound `BallMassTail` and its corollaries

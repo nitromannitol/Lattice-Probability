@@ -1,20 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.AnnulusIteration.Bridge at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P1
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Papers.MQ.Lem41
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58Indep
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P1
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Papers.MQ.Lem41
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58Indep
 
-
+@[expose] public section
 
  
 set_option autoImplicit false
@@ -41,7 +42,6 @@ theorem normalized_old_of_new {Ω : Type*} [MeasurableSpace Ω]
   refine ⟨hh.1, ?_⟩
   filter_upwards [hh.2] with ω hω
   exact circleAvg_eq_of_isCircleAverage (h ω) ⟨1, by norm_num⟩ 0 0 hω
-
 
 theorem ae_isCircleAverage_circleAvg {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {h : Ω → DistC} (hh : IsWholePlaneGFF h P)
@@ -77,7 +77,6 @@ theorem translateDist_eq_affineComp_one (g : DistC) (z : ℂ) :
   rw [LQGMetric.GFFInv.affineComp_apply, ht]
   norm_num
 
-
 theorem circleAvg_translateDist (g : DistC) (r : ℝ) (z w : ℂ) :
     LQGMetric.circleAvg (translateDist z g) r w = LQGMetric.circleAvg g r (w + z) := by
   rw [translateDist_eq_affineComp_one]
@@ -98,7 +97,6 @@ theorem translated_normalized {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     simp only [zero_add]
   rw [hEq]
   exact normalized_new_of_old (LQGMetric.GM.isNormalized_shift hh z)
-
 
 theorem ae_centered_translate {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     {h : Ω → DistC} (hh : IsWholePlaneGFF h P) (z : ℂ)
@@ -122,7 +120,6 @@ theorem ae_centered_translate {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   conv_rhs => rw [translateDist_eq_affineComp_one]
   exact (LQGMetric.GM.affineComp_addConst one_pos z (h ω)
     (-LQGMetric.circleAvg (h ω) r z)).symm
-
 
 theorem annulus_iteration_ae_open (s₁ s₂ : ℝ) (hs₁ : 0 < s₁)
     (hs₁₂ : s₁ < s₂) (hs₂ : s₂ < 1) (a : ℝ) (ha : 0 < a)
@@ -155,7 +152,6 @@ theorem annulus_iteration_ae_open (s₁ s₂ : ℝ) (hs₁ : 0 < s₁)
   rw [LQGMetric.LM.prob_countOcc_congr hEF b K]
   exact hmain P h (normalized_old_of_new hh) r F hF hpF K
 
-
 theorem aeEventIn_translated_centered {Ω : Type} [MeasurableSpace Ω]
     {P : Measure Ω} {h : Ω → DistC} (hh : IsWholePlaneGFF h P)
     (z : ℂ) {r : ℝ} (hr : 0 < r)
@@ -184,7 +180,6 @@ theorem aeEventIn_translated_centered {Ω : Type} [MeasurableSpace Ω]
   apply LQGMetric.GM.aeEventIn_of_ae_eq (P := P) _ W hE1
   filter_upwards [ae_centered_translate hh z hr] with ω hω
   simpa only [translateDist_eq_affineComp_one] using hω.symm
-
 
 theorem annulus_iteration_ae_translated_open (s₁ s₂ : ℝ) (hs₁ : 0 < s₁)
     (hs₁₂ : s₁ < s₂) (hs₂ : s₂ < 1) (a : ℝ) (ha : 0 < a)
@@ -221,7 +216,5 @@ theorem annulus_iteration_ae_translated_open (s₁ s₂ : ℝ) (hs₁ : 0 < s₁
     (LQGMetric.Blueprint.annulus z (s₁ * r k) (s₂ * r k))
     (LQGMetric.Blueprint.annulus 0 (s₁ * r k) (s₂ * r k)) hVW (E k) (hE k)
 
-
 end SupercriticalLQGUniqueness.Uniqueness.Toolkit.AnnulusIteration
-
 

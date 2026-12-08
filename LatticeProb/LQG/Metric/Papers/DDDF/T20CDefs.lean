@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20CDefs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CMom
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep4
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BRatio
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CMom
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep4
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRatio
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: the pathwise bound for visited blocks (task P2-DDDFT20c)

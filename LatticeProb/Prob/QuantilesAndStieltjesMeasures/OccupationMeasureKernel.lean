@@ -1,6 +1,10 @@
-import Mathlib.Probability.Kernel.MeasurableLIntegral
-import Mathlib.MeasureTheory.Measure.Stieltjes
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+module
+
+public import Mathlib.Probability.Kernel.MeasurableLIntegral
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+
+@[expose] public section
 
 /-!
 # Measurability of occupation measures against random Stieltjes measures

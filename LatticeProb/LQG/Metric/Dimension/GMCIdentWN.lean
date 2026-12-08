@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentWN at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoise
-import Mathlib.Probability.ConditionalExpectation
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+public import Mathlib.Probability.ConditionalExpectation
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+@[expose] public section
 
 /-!
 # Conditional exponential moments of the white noise given its large-time part (P2-GMCID, D67)

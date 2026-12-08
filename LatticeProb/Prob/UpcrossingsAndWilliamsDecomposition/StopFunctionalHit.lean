@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StopFunctional
-import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossMeasurable
+module
+
+public import Mathlib
+public import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.StopFunctional
+public import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossMeasurable
+
+@[expose] public section
 
 /-!
 # First hits are stopping functionals

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistFTC at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.ExistDist
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistDist
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-!
 # Integration by parts against rectangle indicators (task P2-EXIST)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32Z3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z2
+
+@[expose] public section
 
 /-!
 # `Φ^W_{B',δ,r} ≤ λ` from the masses of DZZ's corner balls (D102 P-4bW, step (a))

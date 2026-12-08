@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.LocEquiv at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and `@[instance_reducible]` is added to the definitions of measurable-space instances.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.LM.LocCI
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.LocCI
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
+
+@[expose] public section
 
 /-!
 # LM Lemma 2.3 (`lem-local-equiv`): the three forms of locality (task P2-LMLOC)

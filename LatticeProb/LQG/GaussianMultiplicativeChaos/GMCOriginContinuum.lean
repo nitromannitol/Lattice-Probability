@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitSingular
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitSingular
+
+@[expose] public section
 
 /-!
 # Mass near the origin along every ratio of the dyadic scales

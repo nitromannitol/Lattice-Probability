@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.Defs at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Logic.Relation
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Logic.Relation
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-!
 # Site percolation on `ℤ^d`: definitions and statements

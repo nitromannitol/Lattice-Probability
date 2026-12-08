@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.KolmN at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
+
+@[expose] public section
 
 /-!
 # Kolmogorov–Čentsov continuity in any finite number of parameters

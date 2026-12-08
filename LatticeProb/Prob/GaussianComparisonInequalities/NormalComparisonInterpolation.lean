@@ -20,12 +20,16 @@ with constant diagonal `v > 0` and nonnegative entries.  Write
 
 * `orthant_path_interpolation`: both statements above.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPath
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPairs
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPartial2Bounds
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityBoundary
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantIcc
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPath
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPairs
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPartial2Bounds
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityBoundary
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantIcc
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

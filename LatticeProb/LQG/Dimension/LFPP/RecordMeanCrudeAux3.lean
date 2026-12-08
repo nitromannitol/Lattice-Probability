@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordMeanCrudeAux3 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrudeAux2
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrudeAux2
+
+@[expose] public section
 
 /-!
 # Node `M45`, auxiliary file 3: parametrizations of the local families

@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+
+@[expose] public section
 
 /-!
 # Three literature inputs used as hypotheses

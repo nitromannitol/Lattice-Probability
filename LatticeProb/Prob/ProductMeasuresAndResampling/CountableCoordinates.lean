@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Pairing
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+@[expose] public section
 
 /-!
 # Events of a generated sigma-algebra depend on countably many coordinates

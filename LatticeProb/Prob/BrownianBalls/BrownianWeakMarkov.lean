@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.BrownianWeakMarkov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
-import LatticeProb.Prob.BrownianBalls.IndependentCoordinatePairs
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.Prob.BrownianBalls.StoppedCurveLaws
+public import LatticeProb.Prob.BrownianBalls.IndependentCoordinatePairs
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 /-!
 # Euclidean Brownian future independent of the entire past

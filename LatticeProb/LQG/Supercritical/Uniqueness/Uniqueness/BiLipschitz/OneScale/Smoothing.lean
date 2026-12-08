@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale.Smoothing at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.OneScale.CanonicalH
-import LatticeProb.LQG.Metric.Papers.DG.L2_2D
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.OneScale.CanonicalH
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2D
 
-
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -120,6 +121,5 @@ theorem gaussian_smoothing_event
     have hzero : gaussianSmooth U S (q ω) = 0 :=
       measure_eq_zero_iff_ae_notMem.mpr hnot
     simp [he, hzero]
-
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale

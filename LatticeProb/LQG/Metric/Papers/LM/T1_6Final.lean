@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_6Final at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P5
-import LatticeProb.LQG.Metric.Field.GermSplitA
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P5
+public import LatticeProb.LQG.Metric.Field.GermSplitA
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.6, unconditional (task P2-GERM)

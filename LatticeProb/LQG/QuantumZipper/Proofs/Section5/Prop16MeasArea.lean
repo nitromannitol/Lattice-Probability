@@ -2,15 +2,19 @@
    source module QuantumZipper.Proofs.Section5.Prop16MeasArea at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Probability.Kernel.Basic
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Logic.Equiv.List
-import LatticeProb.LQG.QuantumZipper.LQG.Local
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Probability.Kernel.Basic
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Logic.Equiv.List
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+
+@[expose] public section
 
 /-!
 # Proposition 1.6, node D4-MEAS (part 3): measurability of local area pairings on random domains

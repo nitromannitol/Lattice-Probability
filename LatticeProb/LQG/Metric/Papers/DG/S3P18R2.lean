@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18R1
-import LatticeProb.LQG.Metric.Papers.DG.L2_2D
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18R1
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2D
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+
+@[expose] public section
 
 /-!
 # DG:1776: circle averages of `h = 𝔥 + h^U` at small radius (task P2-DG105q)

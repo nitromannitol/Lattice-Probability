@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W11 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W10
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W10
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: from a ring of fine boxes to the cell ring (D93/D99, packet P-6b)

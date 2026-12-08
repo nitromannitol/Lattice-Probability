@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.BasicsAutomorphisms at commit 31e7483; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 /-!
 # Automorphisms of the disk and of the half-plane (EXT-CA node A6)

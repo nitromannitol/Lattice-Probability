@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.TilingNetwork at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.DiscretePDE
-import LatticeProb.Prob.BrownianBalls.FiniteDirichlet
+module
+
+public import LatticeProb.Prob.BrownianBalls.DiscretePDE
+public import LatticeProb.Prob.BrownianBalls.FiniteDirichlet
+
+@[expose] public section
 
 open scoped BigOperators Classical
 

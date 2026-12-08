@@ -4,11 +4,15 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianQuadraticMoments.lean.
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Prob.BrownianPathLaws.BrownianMomentsCore
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Moments.Covariance
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMomentsCore
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Moments.Covariance
+
+@[expose] public section
 
 /-!
 # Second and fourth moments of standard Brownian increments

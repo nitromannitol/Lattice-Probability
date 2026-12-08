@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.BoxSideGeom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.SafeBoxLower
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.SafeBoxLower
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section

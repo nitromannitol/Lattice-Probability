@@ -9,7 +9,11 @@ factor first, the other rounding the product) need to be compared uniformly in t
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.Scaling.FloorGap

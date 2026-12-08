@@ -1,27 +1,31 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.Order.Compact
+module
 
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.SuperharmonicMinimumPrinciple
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Order.Compact
+
+public import LatticeProb.Analysis.AnnuliAndCircleIntegrals.SuperharmonicMinimumPrinciple
+
+@[expose] public section
 
 /-!
 # The distributional Laplacian of a function on the plane
@@ -354,7 +358,6 @@ theorem tendsto_integral_mul_stepBump {B : ℝ → ℝ} {U0 : Set ℝ} (hU0 : Is
   rw [h4] at h3
   linarith
 
-
 theorem smoothStep_anti {x y : ℝ} {δ : ℝ} (hδ : 0 < δ) (hxy : x ≤ y) (t : ℝ) :
     smoothStep y δ t ≤ smoothStep x δ t := by
   unfold smoothStep
@@ -604,7 +607,6 @@ theorem sqMeanB_bump_le {f : ℂ → ℝ} {c : ℂ} {ρ : ℝ} (hρ : 0 ≤ ρ) 
   have haI : ∫ q in Ioi (0 : ℝ), sqMeanB f c q * stepBump a δ q = ∫ q in (a - δ)..(a + δ), sqMeanB f c q * stepBump a δ q :=
     setIntegral_Ioi_eq_intervalIntegral (by linarith) (by linarith) (fun q hq => hFb a (by linarith) q hq)
   linarith
-
 
 /-- Monotonicity of the circle means along squared radii, from the radial inequality. -/
 theorem sqMeanB_anti_of {f : ℂ → ℝ} {c : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (hf : ContinuousOn f (closedBall c ρ))

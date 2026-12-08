@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L217R at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3J
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20BilipMain
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
-import LatticeProb.LQG.Metric.Papers.LM.LocNest
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3J
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20BilipMain
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
+public import LatticeProb.LQG.Metric.Papers.LM.LocNest
+
+@[expose] public section
 
 /-!
 # DFGPS Lemmas 2.17, 2.20 and Theorem 1.2 without `Blueprint.LMLem2_3`

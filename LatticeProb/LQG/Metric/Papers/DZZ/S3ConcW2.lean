@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcJ3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcJ3
+
+@[expose] public section
 
 /-!
 # Walled `𝓔*`, part 2: uniformly in the white noise (P2-DZZCONCW)

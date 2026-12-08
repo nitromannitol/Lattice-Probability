@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54F3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F1
+
+@[expose] public section
 
 /-!
 # The truncation of the leg at the first ball meeting `∂𝕍_{u,λ}` (P2-DZZ61K, D117 §2(a)(ii))

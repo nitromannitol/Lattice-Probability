@@ -5,8 +5,11 @@ A ground-set equivalence transports insertion-closed events and finite sums.
 Pulling a coordinate frame back to the original carrier identifies the actual
 atoms with ordered determinant coefficients without transporting inclusion sums.
 -/
-import LatticeProb.Prob.DPP.OrderedAtoms
+module
 
+public import LatticeProb.Prob.DPP.OrderedAtoms
+
+@[expose] public section
 
 namespace LatticeProb.DPP
 open scoped BigOperators Classical

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyLogCov at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Probability.Moments.Covariance
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Probability.Moments.Covariance
+
+@[expose] public section
 
 /-!
 # Dominated convergence for `logCov` (task P2-FHEAT, part 3c)

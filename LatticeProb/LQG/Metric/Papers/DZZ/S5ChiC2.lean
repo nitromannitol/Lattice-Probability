@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiC2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiC1
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasExp
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiC1
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasExp
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA2
+
+@[expose] public section
 
 /-!
 # D129 packet P-129C, part 2: `χ > 0` (P2-CHIC)

@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGCircleTail
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGCircleTail
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+
+@[expose] public section
 
 /-! # Upper tail of the mass of a small ball: the Chernoff and Markov assembly
 

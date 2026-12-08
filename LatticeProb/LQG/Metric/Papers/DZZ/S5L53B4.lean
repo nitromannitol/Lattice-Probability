@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
-import LatticeProb.LQG.Metric.Dimension.LGDScale
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+public import LatticeProb.LQG.Metric.Dimension.LGDScale
+
+@[expose] public section
 
 /-!
 # Similarity coupling of `ĥ` (rotations included) for DZZ (eq-translation-invariant) (P2-DZZ53b)

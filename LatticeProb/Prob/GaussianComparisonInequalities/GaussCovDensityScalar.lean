@@ -17,9 +17,13 @@ exponent `x ⬝ᵥ (v⁻¹ • 1 *ᵥ x) = v⁻¹ * ∑ (x i)^2`.  The orthant s
 `Set.Iic b` with `Set.pi univ (fun i => Set.Iic (b i))`, `Measure.restrict_pi_pi`, and
 `integral_fintype_prod_eq_prod`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantLink
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantLink
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix
 open scoped NNReal

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114S7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S6
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S6
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S1
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: the piece event through events at radii `< 𝔯`

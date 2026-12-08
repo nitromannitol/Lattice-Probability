@@ -1,19 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.UpperMoment at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.UpperMomentBands
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.UpperMomentBands
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -272,7 +265,5 @@ theorem upper_moment (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) (j : ℕ)
     _ ≤ Real.exp (C * Real.sqrt n + C) ^ j * lambdaN ξ W P n ^ j :=
         mul_le_mul_of_nonneg_right hexp (pow_nonneg hlam0.le _)
     _ = (Real.exp (C * Real.sqrt n + C) * lambdaN ξ W P n) ^ j := (mul_pow _ _ _).symm
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

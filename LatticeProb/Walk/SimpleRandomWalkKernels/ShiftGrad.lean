@@ -24,8 +24,12 @@ The bound on ONE generator is taken as a hypothesis here.  In the plane it is
 still owed, and it is what the block splitting of the kernel for a pair of
 coordinates against the rest is for.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+
+@[expose] public section
 
 noncomputable section
 
@@ -219,6 +223,5 @@ theorem eq_single_of_graphNorm_eq_one {u : Site d} (hu : graphNorm u = 1) :
       rw [Finset.sum_eq_zero_iff_of_nonneg (fun k _ => Nat.zero_le _)] at hzero
       exact hzero k (by simp [hk])
     simp [hk, Int.natAbs_eq_zero.mp hk']
-
 
 end LatticeProb

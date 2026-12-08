@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Assembly.AStar at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Section2
-import LatticeProb.LQG.Dimension.Statement.Main
-import Mathlib.Analysis.Subadditive
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Section2
+public import LatticeProb.LQG.Dimension.Statement.Main
+public import Mathlib.Analysis.Subadditive
+
+@[expose] public section
 
 /-!
 # Assembly: the first assertion of Theorem 1.1

@@ -6,7 +6,11 @@ product of the densities.  Mathlib has the Bochner form of Fubini in `n`
 variables but not the lower-integral form, and neither form of the density
 statement; both are what a multivariate Gaussian density rests on.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

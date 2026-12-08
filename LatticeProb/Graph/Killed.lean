@@ -22,7 +22,11 @@ Connectedness is not used; the hypothesis is the positivity of the degree,
 which is what the averages need and is what an infinite connected graph
 provides.
 -/
-import LatticeProb.Graph.WalkLemmas
+module
+
+public import LatticeProb.Graph.WalkLemmas
+
+@[expose] public section
 
 namespace LatticeProb.Graph
 

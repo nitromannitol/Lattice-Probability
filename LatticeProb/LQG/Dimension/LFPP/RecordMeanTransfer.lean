@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordMeanTransfer at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
-import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
-import LatticeProb.LQG.Dimension.LFPP.CircCovDominated
-import LatticeProb.LQG.Dimension.LFPP.SimilarityCov
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
+public import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+public import LatticeProb.LQG.Dimension.LFPP.CircCovDominated
+public import LatticeProb.LQG.Dimension.LFPP.SimilarityCov
+
+@[expose] public section
 
 /-!
 # Node `MT` (`Draft.RecordMeanTransfer`)

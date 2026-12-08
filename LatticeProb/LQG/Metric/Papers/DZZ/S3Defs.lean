@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Defs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Eta
-import Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Eta
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+
+@[expose] public section
 
 /-!
 # DZZ §3 setup: dyadic partition, approximate LGD `D'`, ξ-admissible pairs (P2-DZZ3A, WP-113)

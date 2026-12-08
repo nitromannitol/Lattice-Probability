@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.CrudeBounds at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.SupBounds
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Quantile
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Scaling
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.SupBounds
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Quantile
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Scaling
+
+@[expose] public section
 
 /-!
 # Lemma S, Lemma 3.4′ and the crude bounds on `λ_n` (packet P-X5b, targets T2 and T3)

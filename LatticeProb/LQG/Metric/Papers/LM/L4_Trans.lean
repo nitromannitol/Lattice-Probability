@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L4_Trans at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Centre
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Centre
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
+
+@[expose] public section
 
 /-!
 # LM S4.0: ξ-additivity is preserved under translation (task P2-LM42)

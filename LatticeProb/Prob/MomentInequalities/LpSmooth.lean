@@ -20,9 +20,13 @@ hypothesis beyond the two `p`-th moments is discharged by Young's inequality,
 which dominates both the linear and the cross integrand by multiples of `|X|^p`
 and `|Y|^p`.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.PowerIneq
-import LatticeProb.Prob.MomentInequalities.EfronStein
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.PowerIneq
+public import LatticeProb.Prob.MomentInequalities.EfronStein
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -308,7 +312,6 @@ theorem exists_lp_two_smooth {p : ℝ} (hp : 2 ≤ p) :
         Real.rpow_le_rpow hnn hfin (by positivity)
     _ = A ^ (2 / p) + C * B ^ (2 / p) := by
         rw [← Real.rpow_mul hbase, show p / 2 * (2 / p) = 1 by field_simp, Real.rpow_one]
-
 
 /-! ### Jensen, and a sum raised to a power -/
 
@@ -859,7 +862,6 @@ theorem integrable_of_comp_mp {α β : Type*} [MeasurableSpace α] [MeasurableSp
   have := (integrable_map_measure (μ := μa) (f := g) (g := f)
     (by rwa [hg.map_eq]) hg.measurable.aemeasurable).mpr h
   rwa [hg.map_eq] at this
-
 
 /-! ### The Efron-Stein inequality, with no Lipschitz hypothesis -/
 

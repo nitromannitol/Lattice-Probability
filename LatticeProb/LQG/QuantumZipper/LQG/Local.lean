@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.LQG.Local at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+module
+
+public import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+
+@[expose] public section
 
 /-!
 # Local LQG measures for fields constrained only on a subdomain

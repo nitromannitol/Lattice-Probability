@@ -1,7 +1,11 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogAvoidDisc
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingAgreeOutsideDisc
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainMeasurable
-import LatticeProb.LQG.MassMoments.LQGMassInner
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogAvoidDisc
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingAgreeOutsideDisc
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainMeasurable
+public import LatticeProb.LQG.MassMoments.LQGMassInner
+
+@[expose] public section
 
 /-!
 # Locality of the Weyl scaling of an LQG metric by a logarithmic weight

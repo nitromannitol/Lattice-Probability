@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.GMS.WalkSRWLaw at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused hypotheses are renamed. -/
-import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.Projective
-import Mathlib.Topology.Order.LeftRight
-import Mathlib.Util.AssertNoSorry
+module
+
+public import LatticeProb.Walk.ReflectedGMS.GMS.Theorem116Statement
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.Projective
+public import Mathlib.Topology.Order.LeftRight
+public import Mathlib.Util.AssertNoSorry
+
+@[expose] public section
 
 /-!
 # GMS's simple random walk: uniqueness of its law, measurability, and the interpolated path

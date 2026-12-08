@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6TailsDec at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # DDDF (6.102)/(6.103): decoupling the low frequencies (task P2-DDDF6c)

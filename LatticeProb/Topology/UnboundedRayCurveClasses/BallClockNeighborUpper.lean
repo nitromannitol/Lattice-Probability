@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayIntervalIntegrand
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayIntervalIntegrand
+
+@[expose] public section
 
 /-! # Stability of ball exit times across neighboring radii -/
 

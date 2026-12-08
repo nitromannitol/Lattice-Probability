@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricAnnulusLocal
-import LatticeProb.LQG.InternalMetric.InternalMetricSupTailUniform
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricAnnulusLocal
+public import LatticeProb.LQG.InternalMetric.InternalMetricSupTailUniform
+
+@[expose] public section
 
 /-! # Good circles for the internal diameter of an LQG metric
 

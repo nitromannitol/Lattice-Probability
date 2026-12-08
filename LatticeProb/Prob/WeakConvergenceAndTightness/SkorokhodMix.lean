@@ -4,7 +4,11 @@ https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/SkorokhodMix.lean.
 -/
 
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import Mathlib.Probability.ConditionalProbability
+
+@[expose] public section
 
 /-!
 # Skorokhod representation, step 2: the mixture laws of Billingsley's construction

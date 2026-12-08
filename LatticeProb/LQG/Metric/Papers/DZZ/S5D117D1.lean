@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117D1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
+
+@[expose] public section
 
 /-!
 # D117, packet P-DIH, part 1: the symmetries of `𝕍` and the kernel `p_𝕍`

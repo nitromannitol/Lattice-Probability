@@ -29,8 +29,12 @@ The mollification estimate `SobolevMollificationEstimate` is proved as
 Fourier-side bound `sobolevNormSq_sub_convReal_le_of_translate_le` of `f - f ⋆ ρ` by the
 `ρ`-average of the translation errors.
 -/
-import LatticeProb.Analysis.Sobolev.Convolution
-import LatticeProb.Analysis.Sobolev.Additivity
+module
+
+public import LatticeProb.Analysis.Sobolev.Convolution
+public import LatticeProb.Analysis.Sobolev.Additivity
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal FourierTransform Topology

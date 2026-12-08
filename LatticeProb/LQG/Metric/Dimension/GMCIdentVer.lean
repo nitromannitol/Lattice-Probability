@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentVer at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added. -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+
+@[expose] public section
 
 /-!
 # Dyadic versions of random fields, measurable for a sub-σ-algebra (P2-GMCID, D67)

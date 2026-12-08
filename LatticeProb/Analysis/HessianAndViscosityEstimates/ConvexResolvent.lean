@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexSubgradient
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexSubgradient
+
+@[expose] public section
 
 /-!
 # The resolvent of a convex function

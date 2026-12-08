@@ -8,7 +8,11 @@ real numbers only, so this module can move verbatim into the shared library.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 noncomputable section
 

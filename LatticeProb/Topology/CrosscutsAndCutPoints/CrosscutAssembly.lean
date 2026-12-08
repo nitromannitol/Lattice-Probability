@@ -1,9 +1,13 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutArc
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSides
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutLoop
-import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutContinuum
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalCrossingData
-import LatticeProb.Topology.CrosscutsAndCutPoints.TorhorstAssembly
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutArc
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSides
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutLoop
+public import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutContinuum
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalCrossingData
+public import LatticeProb.Topology.CrosscutsAndCutPoints.TorhorstAssembly
+
+@[expose] public section
 
 /-!
 # Separation of the frontier by a locally polygonal crosscut

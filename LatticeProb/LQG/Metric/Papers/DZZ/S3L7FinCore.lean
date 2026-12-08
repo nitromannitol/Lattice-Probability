@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7FinCore at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7PercIndep
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7MainBox
-import LatticeProb.LQG.Metric.Perc.AnnulusClipPeierls
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7PercIndep
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7MainBox
+public import LatticeProb.LQG.Metric.Perc.AnnulusClipPeierls
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7, (eq-B-percolation-Phi): the percolation step with explicit parameters (P2-DZZ3F)

@@ -7,11 +7,13 @@ equal to that edge's radial pairing. Nonzero derivatives control the signs on
 both sides of the original angle. The exact level-line meeting formula then
 determines which incident half-open marker changes.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalEndpointJump
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalEndpointJump
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology

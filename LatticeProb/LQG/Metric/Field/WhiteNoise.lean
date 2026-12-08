@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoise at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+
+@[expose] public section
 
 /-!
 # Space-time white noise as an isonormal Gaussian process (task P2-WN, decision D-WN1)

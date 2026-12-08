@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.MatedCRT.BrownianPathFacts at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
-import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianLaw
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.TailTrivial
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.OccupationHit2
+module
+
+public import LatticeProb.LQG.MatedCRT.MatedCRT.BrownianLaw
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.TailTrivial
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.OccupationHit2
+
+@[expose] public section
 
 /-!
 # One-sided Brownian coordinates of the mated-CRT path law

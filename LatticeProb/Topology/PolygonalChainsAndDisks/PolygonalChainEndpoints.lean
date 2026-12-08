@@ -4,9 +4,11 @@
 Attaching the two endpoint segments preserves the finite chain trace exactly
 as the union of those segments and the original middle chain.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
 
+@[expose] public section
 
 open Set
 

@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistFieldFactor at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistGoodSite
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistGoodSite
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -41,8 +44,6 @@ theorem pt_dist_exp_linear_le_two_rpow_double (ζ : ℝ) (hζ : 0 ≤ ζ) (k : �
       rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
 
  
-
-
 
 theorem pt_dist_site_cost_compare (ξ Q T ζ u v : ℝ) (k : ℕ)
     (hξ : 0 < ξ) (hT : 0 < T) (hζ : 0 ≤ ζ)

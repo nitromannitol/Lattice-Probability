@@ -1,20 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P3Loop at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and tactic combinators are simplified.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3Winding
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3Winding
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

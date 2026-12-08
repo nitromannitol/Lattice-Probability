@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.HighProbability at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.FiniteUpperTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.TailRate
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.FiniteUpperTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.TailRate
+
+@[expose] public section
 
  
 
@@ -15,8 +19,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.QPos
 
  
-
-
 
 theorem upper_annulus_shifted_quantile_window
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

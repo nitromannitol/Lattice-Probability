@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.Metric.Field.MarkovNorm
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovNorm
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # Germ measurability of the harmonic part: the Hilbert-space reduction (task P2-MKD, part 1)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BTight at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.C17
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWUnif
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.C17
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWUnif
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, last sentence: tightness from bounded quantile ratios (task P2-DDDFT20b)

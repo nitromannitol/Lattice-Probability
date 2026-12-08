@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.Consumers at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma27
-import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
-import LatticeProb.LQG.MatedCRT.GMS3.Lemma31
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma27
+public import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
+public import LatticeProb.LQG.MatedCRT.GMS3.Lemma31
+
+@[expose] public section
 
 /-!
 # [18] Lemma 2.7 in the forms consumed by the cell-family estimate and G3

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412S at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412jAsm
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Main
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412U4
-import LatticeProb.LQG.Metric.Field.HarmLocD
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412kBridge
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412jAsm
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Main
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412U4
+public import LatticeProb.LQG.Metric.Field.HarmLocD
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412kBridge
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12 at the CONF §3 parameters (D104, P2-M2J2i)

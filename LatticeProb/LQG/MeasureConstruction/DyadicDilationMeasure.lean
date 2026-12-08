@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import LatticeProb.LQG.MeasureConstruction.LQGCoordChangeFixed
-import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGCoordChangeFixed
+public import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+
+@[expose] public section
 
 /-!
 # Dilation of a whole-plane GFF and of its LQG measure by a power of two

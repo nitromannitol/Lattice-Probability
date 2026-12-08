@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L36G at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36F
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36F
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: property B from the one-step bounds

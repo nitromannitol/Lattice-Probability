@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCCondIndepMoment at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCCoarseGaussianMoment
-import Mathlib.Probability.ConditionalExpectation
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCCoarseGaussianMoment
+public import Mathlib.Probability.ConditionalExpectation
+
+@[expose] public section
 
  
 
@@ -16,7 +20,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
 
 theorem laneC_conditional_lintegral_eq_of_indep
     {Ω : Type*} {m₁ m₂ : MeasurableSpace Ω}
@@ -48,8 +51,6 @@ theorem laneC_conditional_lintegral_eq_of_indep
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
-
 
 theorem laneC_conditional_coarse_phi_exp_moment_of_indep
     {Ω : Type*} {m₂ : MeasurableSpace Ω}

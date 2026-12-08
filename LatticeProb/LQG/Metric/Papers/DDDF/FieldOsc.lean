@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.FieldOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # DDDF Prop. 3, (2.16): the oscillation tail of `φ_{0,n}` (task P2-DDDFFIELD, WP-94)

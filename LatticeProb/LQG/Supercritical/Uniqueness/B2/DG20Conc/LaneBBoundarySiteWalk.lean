@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBBoundarySiteWalk at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalk
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLongCost
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalk
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLongCost
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
+
+@[expose] public section
 
  
 
@@ -19,9 +23,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
-
-
 
 theorem laneB_boundary_site_walk {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)

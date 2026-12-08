@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7FinCells at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: enclosures around all `δ`-cells (P2-DZZ3G)

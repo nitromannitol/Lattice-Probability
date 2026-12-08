@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovWeyl2Mv at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeyl2Fam
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeyl2Fam
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

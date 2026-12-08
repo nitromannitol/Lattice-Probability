@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! # Interior Hessian estimates
 
@@ -211,7 +215,6 @@ private theorem eLpNorm_comp_isometry (e : E ≃ₗᵢ[ℝ] F) (f : E → ℝ) (
   rw [e.toHomeomorph.measurableEmbedding.eLpNorm_map_measure]
   change eLpNorm (fun x => f (e.symm (e x))) p _ = _
   simp only [LinearIsometryEquiv.symm_apply_apply]
-
 
 private theorem q2_isometry (e : E ≃ₗᵢ[ℝ] F) (h : Q2At F volume) : Q2At E volume := by
   intro p hp hpt a r hr

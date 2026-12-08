@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasB4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.6 (b): `Stab_{k,r}(z)` is a.s. determined by `h|_{ℂ∖B_ρ(z)}` (task P2-E3b)

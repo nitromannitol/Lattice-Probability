@@ -2,7 +2,11 @@
    source module QuantumZipper.Proofs.LQG.AllOffsets at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Opens of namespaces with no copied declaration are removed (BdryVague, GaussTK). -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsModulus
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsModulus
+
+@[expose] public section
 
 /-!
 # M4-B4: the boundary measure along all offsets `a 2^{-k}` simultaneously; M4-T2

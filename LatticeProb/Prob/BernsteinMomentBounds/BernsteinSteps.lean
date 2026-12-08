@@ -13,7 +13,11 @@ Route items 4 and 6 of `scratch/pk/bernstein-route.md` for
 Item 5 (`exists_martingale_rosenthal`, the cumulative Pinelis induction) is the research-level core
 and is not attempted here; it remains the exact hypothesis of the final assembly.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinMartingale
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinMartingale
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal
@@ -109,7 +113,6 @@ theorem one_step {p : ℝ} (hp : 2 ≤ p) :
   rw [hvpull] at hstep_i
   exact hstep_i
 
-
 /-! ### Item 6 — the factorial-moment conditional exponential bound -/
 
 /-- The factorial-series form of the exponential. -/
@@ -187,7 +190,6 @@ theorem tsum_le_exp_bernstein {a v lam : ℝ} (ha : 0 < a) (_hv : 0 ≤ v) (hlam
     _ ≤ Real.exp (lam ^ 2 * v / (2 * (1 - a * lam))) := by
         have := Real.add_one_le_exp (lam ^ 2 * v / (2 * (1 - a * lam)))
         linarith
-
 
 /-- The factorial series of `x` is summable. -/
 theorem summable_exp_series_div' (x : ℝ) :
@@ -316,7 +318,6 @@ theorem condExp_exp_le_of_factorial {m : MeasurableSpace Ω} (hm : m ≤ m₀) [
   filter_upwards [hinter, hall, hsumm] with ω hinterω hallω hsummω
   rw [hinterω]
   exact tsum_le_exp_bernstein ha hv hlam hlam_a hsummω (hallω 0) (hallω 1) (fun q => hallω (q + 2))
-
 
 #print axioms LatticeProb.one_step
 #print axioms LatticeProb.exp_eq_tsum_div'

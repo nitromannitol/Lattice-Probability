@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L36Lower at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36Graph
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36Graph
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

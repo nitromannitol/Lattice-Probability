@@ -1,5 +1,9 @@
-import LatticeProb.Walk.HarmonicDifference.Boundary
-import LatticeProb.Walk.HarmonicDifference.Arithmetic
+module
+
+public import LatticeProb.Walk.HarmonicDifference.Boundary
+public import LatticeProb.Walk.HarmonicDifference.Arithmetic
+
+@[expose] public section
 
 /-!
 # Harmonic difference estimate

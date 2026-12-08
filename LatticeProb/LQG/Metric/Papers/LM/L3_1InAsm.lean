@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1InAsm at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InScale
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InQ
-import LatticeProb.LQG.Metric.Papers.MQ.Lem41
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InScale
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InQ
+public import LatticeProb.LQG.Metric.Papers.MQ.Lem41
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 inputs: assembly of (3.8) at all scales; (3.10) as the remaining leaf

@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainFormula
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainFormula
+
+@[expose] public section
 
 /-!
 # Measurability of the internal metric of a Weyl-scaled random length metric

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.LfppLength at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Rd
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Rd
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Frozen definition: `lfppLength`

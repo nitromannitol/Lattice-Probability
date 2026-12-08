@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    commit 31e7483. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCov
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTTwoSidedMin
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCov
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTTwoSidedMin
+
+@[expose] public section
 
 /-!
 # `IsCorrelatedBM2`

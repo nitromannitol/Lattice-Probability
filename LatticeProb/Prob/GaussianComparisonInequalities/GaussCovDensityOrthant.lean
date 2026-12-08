@@ -29,11 +29,15 @@ conditions are, verbatim after `beta` reduction,
 and the global hypothesis `hint` is `integrable_partial2_covDensity`.  The boundary integral is
 nonnegative because `covDensity S` is positive (`covDensity_pos`).
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPartials
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPair
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPartials
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPair
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.LemmaA1 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.RemainderVar
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
-import LatticeProb.LQG.HigherDim.LFPP.Field.OscBlock
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegBoundary
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.RemainderVar
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
+public import LatticeProb.LQG.HigherDim.LFPP.Field.OscBlock
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegBoundary
+
+@[expose] public section
 
 /-!
 # Lemma A.1 for circle averages (packet P-X10, target T3)

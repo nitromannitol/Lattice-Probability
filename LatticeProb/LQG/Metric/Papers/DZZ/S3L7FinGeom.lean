@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7FinGeom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7PercChain
-import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7PercChain
+public import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7: from a percolation enclosure in `ℤ²` to `HasEnclosure` (P2-DZZ3F)

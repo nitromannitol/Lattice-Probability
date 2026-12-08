@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut3Visit at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Sep
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Sep
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.11, entry step: `P^φ` visits `O_u` (decision D83, step 5)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.ItoLite.Oscillation at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Increments
-import Mathlib.Probability.Martingale.OptionalStopping
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Increments
+public import Mathlib.Probability.Martingale.OptionalStopping
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # BM-OSC: moments of the Brownian oscillation

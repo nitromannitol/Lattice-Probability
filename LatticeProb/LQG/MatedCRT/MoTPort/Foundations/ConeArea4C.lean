@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4C at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4B
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3B
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4B
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3B
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
+
+@[expose] public section
 
 /-!
 # Whole-plane LQG area, part 3: law transfer to every whole-plane GFF

@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L3_5 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Topo.CircleUnion
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.LQG.Metric.Topo.CircleUnion
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

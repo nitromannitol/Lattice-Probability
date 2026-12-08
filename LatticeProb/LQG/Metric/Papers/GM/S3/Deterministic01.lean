@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.Deterministic01 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1, the zero-one step via GM Lemma 2.7 (task P2-M2D, decision D15)

@@ -18,7 +18,11 @@ being the hold.  Its transition operator on functions is the `Q` of
 that averaging a function over the neighbours and pushing a measure forward by
 one step are the same operator.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+
+@[expose] public section
 
 noncomputable section
 

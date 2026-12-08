@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.ZBCM at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovHarm
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedM7D2
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovHarm
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedM7D2
+
+@[expose] public section
 
 /-!
 # Cameron–Martin for the zero-boundary GFF, shift by `F ∈ C_c^∞(U)` (task P2-MQ)

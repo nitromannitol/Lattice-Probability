@@ -17,9 +17,13 @@ instruction, and it is what makes the statement usable without naming the
 sigma-algebra the exposure generates: the identity holds against EVERY bounded
 function invariant in that sense, which is the conditional-expectation statement.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
-import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

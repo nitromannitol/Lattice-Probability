@@ -10,8 +10,12 @@ the data reads the stack of `y + v` and translates its instructions back, and
 translating a uniform choice of a neighbour of `y + v` by `-v` is a uniform
 choice of a neighbour of `y`, so that factor is invariant too.
 -/
-import LatticeProb.Parking.Equivariance
-import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+module
+
+public import LatticeProb.Parking.Equivariance
+public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+
+@[expose] public section
 
 noncomputable section
 
@@ -129,7 +133,6 @@ theorem rankLaw_map_shiftRank (v : Site d) :
     exact Prod.ext (shiftLabel_injective v h.1) h.2
   exact (measurePreserving_coordShift
     (fun _ : Label d × ℕ => volume.restrict (Set.Icc (0 : ℝ) 1)) hinj fun _ => rfl).map_eq
-
 
 end LatticeProb
 

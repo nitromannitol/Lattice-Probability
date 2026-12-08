@@ -17,7 +17,11 @@ linear equivalence `EuclideanSpace.equiv`.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 open scoped RealInnerProductSpace

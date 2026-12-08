@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: the two segments of the ring, and the cells next to `𝖢_{i,1}`, `𝖢_{i,2}`

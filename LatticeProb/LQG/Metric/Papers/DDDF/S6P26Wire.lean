@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Wire at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Mul
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Wire
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Mul
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Wire
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26 (5.76), (6.99), (1.3) from the Step-1 circuit bound (task P2-DDDF6b)

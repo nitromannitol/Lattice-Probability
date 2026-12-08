@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.FieldDecomposition at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,9 +19,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem ae_crossLenIn_band_compare_center
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

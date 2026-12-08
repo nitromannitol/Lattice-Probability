@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAcrossSite at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointCrossLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointCrossLaw
+
+@[expose] public section
 
  
 
@@ -15,7 +19,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem pt_dist_across_site_upper_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMonotone
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMonotone
+
+@[expose] public section
 
 /-!
 # From first-passage levels to all times in Lévy's excursion-count theorem

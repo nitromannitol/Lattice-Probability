@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmall
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmall
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+
+@[expose] public section
 
 /-!
 # Uniformly small internal diameters of the closed dyadic subsquares for a Weyl-scaled LQG metric

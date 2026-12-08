@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CircleAvgKolm at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgGP
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgGP
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+
+@[expose] public section
 
 /-!
 # A jointly continuous version of the circle-average process

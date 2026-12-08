@@ -1,4 +1,8 @@
-import LatticeProb.Sandpile.FeyMeesterRedigLeastAction
+module
+
+public import LatticeProb.Sandpile.FeyMeesterRedigLeastAction
+
+@[expose] public section
 
 /-!
 # The least action principle of Fey, Meester and Redig, proved

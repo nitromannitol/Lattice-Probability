@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.RegularityCond7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Prob
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Prob
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.11, condition 7 (DV-B4): `ℰ^𝕫_{ℓ𝕣}(a)` for every `𝕫 ∈ 𝕣U`

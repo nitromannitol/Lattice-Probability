@@ -1,7 +1,11 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogHalfCrossings
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogLocality
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingHomeomorph
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogHalfCrossings
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogLocality
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingHomeomorph
+
+@[expose] public section
 
 /-!
 # The axioms I-IV for the LQG metric of a field with a log singularity, from short half crossings

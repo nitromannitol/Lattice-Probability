@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Pos2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos1
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5 with no null-measurability hypotheses (task P2-E2T)

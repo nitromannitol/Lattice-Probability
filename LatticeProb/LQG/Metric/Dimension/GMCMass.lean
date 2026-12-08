@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMass at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMoment
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMoment
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.10, first moment and `0 < p ≤ 1` (task P2-GMC, WP-24)

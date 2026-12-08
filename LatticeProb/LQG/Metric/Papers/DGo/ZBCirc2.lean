@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBCirc2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DGo.ZBCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBCirc
+
+@[expose] public section
 
 /-!
 # `zbKer(σ_{x,δ} * ψ_n) = ∫ ψ_n(z) K_{δ,x+z} dz` weakly, and the rate (task P2-DGZB)
@@ -88,7 +92,6 @@ lemma circBump_eq_zero_of (hδ : 0 < δ) (hB : ∀ z : ℂ, ‖z‖ < (2 : ℝ)�
       show y - (x + (y - circleMap x δ θ)) = circleMap x δ θ - x by ring]
     simp [circleMap, abs_of_pos hδ]
   simp only [this, integral_zero, mul_zero]
-
 
 lemma zbKerFun_circBd (hL : 0 < L) (hδ : 0 < δ)
     (hB : ∀ z : ℂ, ‖z‖ < (2 : ℝ)⁻¹ ^ n → closedBall (x + z) δ ⊆ sqOpen a L) (q : ℝ × ℂ) :

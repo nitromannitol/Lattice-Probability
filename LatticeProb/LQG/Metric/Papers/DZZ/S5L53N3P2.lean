@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53N3P2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NU2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J10
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NU2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J10
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: the asymptotics of the parameter choice (P2-DZZ53N3P)

@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTailSite at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundPolarScale
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointCrossLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundPolarScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointCrossLaw
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem around_cfg_box_tail_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

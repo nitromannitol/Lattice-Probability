@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricChaining
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricChaining
+
+@[expose] public section
 
 /-!
 # Chaining the internal metric over nested closed dyadic squares

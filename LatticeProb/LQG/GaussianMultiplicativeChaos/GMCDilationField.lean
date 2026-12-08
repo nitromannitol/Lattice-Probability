@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Dilated recentred whole-plane Gaussian free fields and annular comparison with the singular field

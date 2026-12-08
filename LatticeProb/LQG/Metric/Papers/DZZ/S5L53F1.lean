@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53F1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53E3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Good
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53E3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Good
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, node 1: the cell chain of `𝒟₁` (P2-DZZ53F)

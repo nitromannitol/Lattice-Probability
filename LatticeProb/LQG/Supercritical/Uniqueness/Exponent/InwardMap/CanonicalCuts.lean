@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.CanonicalCuts at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.MappedSegmentTrace
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.MappedSegmentTrace
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -98,6 +97,5 @@ theorem canonicalMappedSegment_cost_le (a : ℚ) (ha0 : 0 ≤ a)
   mapped_segment_cost_le a ha0 ha ξ G hξ hG0 f hfd hG p q hpath
     (canonicalCuts_strictMono p q) (canonicalCuts_zero p q)
     (canonicalCuts_last p q) (canonicalCuts_range p q)
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableMgf
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableMgf
+
+@[expose] public section
 
 /-!
 # Exponential moments under factorial budgets

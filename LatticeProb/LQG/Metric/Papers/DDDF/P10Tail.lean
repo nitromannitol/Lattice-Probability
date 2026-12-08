@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P10Tail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
-import LatticeProb.LQG.Metric.LFPP.PathAnalytic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+public import LatticeProb.LQG.Metric.LFPP.PathAnalytic
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 9 / DF Lemma 4.7 for crossing lengths in a compact set (for DDDF Prop 10)

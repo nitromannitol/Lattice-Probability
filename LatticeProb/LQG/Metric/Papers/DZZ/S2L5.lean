@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.5 for `h̃` (`lem-variance-continuity`; task P2-DZZPRE, WP-112)

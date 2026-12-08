@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.TreeInequalityAux at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-!
 # Auxiliary lemmas for node `J42` (`TreeInequality`)

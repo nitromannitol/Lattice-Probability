@@ -1,31 +1,27 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RPhysical at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RAllArc
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCEssentialLoop
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleEventually
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
-import LatticeProb.LQG.Metric.Topo.Shortcut
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
-import Mathlib.Topology.Order.IntermediateValue
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepeatLift
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import LatticeProb.LQG.Metric.Topo.SectorRect
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalContinuousLimit
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundWitness
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleWitness
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLargeKScale
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RAllArc
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCEssentialLoop
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleEventually
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+public import LatticeProb.LQG.Metric.Topo.Shortcut
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
+public import Mathlib.Topology.Order.IntermediateValue
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepeatLift
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import LatticeProb.LQG.Metric.Topo.SectorRect
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalContinuousLimit
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundWitness
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleWitness
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLargeKScale
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

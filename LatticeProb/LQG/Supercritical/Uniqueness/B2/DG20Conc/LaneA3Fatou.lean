@@ -1,17 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Fatou at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Persistent
-import Mathlib.Order.LiminfLimsup
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Persistent
+public import Mathlib.Order.LiminfLimsup
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -24,7 +20,6 @@ attribute [local instance] Classical.propDecidable
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
 
 theorem laneA3_fatou_eventual_visit_sum
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)
@@ -61,8 +56,6 @@ theorem laneA3_fatou_eventual_visit_sum
   exact le_liminf_of_le (h := hev)
 
  
-
-
 
 theorem laneA3_eventual_visit_mass_of_near_cost
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)

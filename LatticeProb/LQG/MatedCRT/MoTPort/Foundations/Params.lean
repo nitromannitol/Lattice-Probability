@@ -3,11 +3,15 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.QuantumZipper.LQG.Wedge
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.QuantumZipper.LQG.Wedge
+
+@[expose] public section
 
 /-!
 # Wedge, cone and zipping parameters (DMS Tables 1.1–1.3)

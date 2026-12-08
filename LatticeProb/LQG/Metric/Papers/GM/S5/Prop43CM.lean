@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43CM at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventDefs
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventDefs
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.4: the conditional Cameron–Martin comparison (task P2-M2N, WP-M2n)

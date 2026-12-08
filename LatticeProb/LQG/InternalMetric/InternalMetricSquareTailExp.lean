@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.Gauss.CircleAverageDyadicScaleFactor
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.Gauss.CircleAverageDyadicScaleFactor
+
+@[expose] public section
 
 /-!
 # Finite internal diameter of a closed square for the γ-LQG metric from the unit-square crossing tail

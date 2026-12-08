@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P9JointClosure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsJoint
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.VaryingJointTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P9DGFFClosure
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Uniqueness
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsJoint
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.VaryingJointTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P9DGFFClosure
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Uniqueness
+
+@[expose] public section
 
  
 

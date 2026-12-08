@@ -4,7 +4,11 @@
 GM Proposition 4.3 (`P4_3`, l. 1582–1593) from the assembly `gm_P4_3_core` (P2-M2N3), after
 decision D91 (`νs < 1`, GM l. 1586).
 -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cMain
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

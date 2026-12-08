@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L9Asm at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Scaled
-import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
-import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Scaled
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.9 (`lem-scaling-coupling`; task P2-DZZPRE4)

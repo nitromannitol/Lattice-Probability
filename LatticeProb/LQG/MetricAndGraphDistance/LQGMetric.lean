@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+
+@[expose] public section
 
 /-! # The γ-Liouville quantum gravity metric: random half
 

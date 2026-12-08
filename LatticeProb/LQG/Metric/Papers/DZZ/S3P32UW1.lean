@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32UW1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YCross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YCross
+
+@[expose] public section
 
 /-!
 # Walled (Eq.boundDprime), UW1: the deterministic crossing at a dyadic wall by similarity

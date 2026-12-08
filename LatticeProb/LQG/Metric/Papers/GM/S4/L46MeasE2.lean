@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasE2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 /-!
 # Analytic relations: combinators, the frontier of the filled ball, Jordan parametrizations

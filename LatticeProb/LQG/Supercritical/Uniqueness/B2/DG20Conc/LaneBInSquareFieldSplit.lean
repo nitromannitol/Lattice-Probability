@@ -2,11 +2,15 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBInSquareFieldSplit at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1OscExtended
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1OscExtended
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
+
+@[expose] public section
 
  
 

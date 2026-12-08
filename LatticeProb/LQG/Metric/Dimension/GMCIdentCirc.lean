@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentCirc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentBoch
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentBoch
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+
+@[expose] public section
 
 /-!
 # `E(μ_ε(·) 1_B)` for `B ∈ 𝓖_n`: the circle-average step of Berestycki's argument

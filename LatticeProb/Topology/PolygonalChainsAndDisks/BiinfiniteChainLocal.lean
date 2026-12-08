@@ -1,9 +1,13 @@
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainLocal
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Algebra.Module.Basic
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainLocal
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Algebra.Module.Basic
+
+@[expose] public section
 
 /-!
 # Local structure of a simple bi-infinite polygonal chain at an interior edge point

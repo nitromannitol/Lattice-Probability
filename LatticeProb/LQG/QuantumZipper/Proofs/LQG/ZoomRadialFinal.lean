@@ -3,7 +3,11 @@
    Changed for Lean v4.35: set_option autoImplicit true after the imports, the default of the source repository (this library disables it).
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+
+@[expose] public section
 
 set_option autoImplicit true
 

@@ -6,7 +6,11 @@ used in the Peierls bound. Adapted from Ahmed Bou-Rabee's Exploding-Sandpiles,
 `Exploding/Support/ExtMHProof8.lean` and `Exploding/Support/Vocab.lean`, commit
 `dfcc6d2091673aacabe6aa1602c39aa0c37c8392` (Apache-2.0).
 -/
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 namespace LatticeProb.Percolation
 

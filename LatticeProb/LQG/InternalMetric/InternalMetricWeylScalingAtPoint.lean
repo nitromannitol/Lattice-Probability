@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallCells
-import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
-import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallCells
+public import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
+public import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+
+@[expose] public section
 
 /-!
 # Weyl-scaled internal distances near a point and dyadic subsquares of corner squares

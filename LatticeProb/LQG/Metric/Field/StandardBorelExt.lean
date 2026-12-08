@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.StandardBorelExt at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Distribution.TestFunction
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+@[expose] public section
 
 /-!
 # Tools for `StandardBorelSpace (DistOn U)`

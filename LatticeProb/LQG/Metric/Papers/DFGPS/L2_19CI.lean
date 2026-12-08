@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_19CI at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.BilipLocal
-import LatticeProb.LQG.Metric.Prob.CondIndepUnion
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.BilipLocal
+public import LatticeProb.LQG.Metric.Prob.CondIndepUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Lemma51 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux4
-import LatticeProb.LQG.Dimension.LFPP.Lemma33
-import LatticeProb.LQG.Dimension.Assembly.AStarProved
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux4
+public import LatticeProb.LQG.Dimension.LFPP.Lemma33
+public import LatticeProb.LQG.Dimension.Assembly.AStarProved
+
+@[expose] public section
 
 /-!
 # Lemma 5.1 (node `L51`, `Blueprint.Draft.Lemma51`)

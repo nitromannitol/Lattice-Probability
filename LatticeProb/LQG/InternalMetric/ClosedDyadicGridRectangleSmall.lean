@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallWeyl
-import LatticeProb.LQG.InternalMetric.ClosedDyadicSubsquareUnion
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallWeyl
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicSubsquareUnion
+
+@[expose] public section
 
 /-!
 # Uniformly small internal diameters of grid rectangles of closed dyadic subsquares

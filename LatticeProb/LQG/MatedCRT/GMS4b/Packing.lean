@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMS4b.Packing at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMS4b.Localized
+module
+
+public import LatticeProb.LQG.MatedCRT.GMS4b.Localized
+
+@[expose] public section
 
 /-!
 # The area-packing core of [18] Lemma 4.7

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1ThresholdShift at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
+
+@[expose] public section
 
  
 

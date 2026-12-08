@@ -17,7 +17,11 @@ under adding a fixed vector to both sides, coordinate by coordinate.  So the
 equivariance holds at the level of the labels and not only of the counts, which
 is what the survivor counts of a mass transport argument need.
 -/
-import LatticeProb.Parking.ParticleHoleLemmas
+module
+
+public import LatticeProb.Parking.ParticleHoleLemmas
+
+@[expose] public section
 
 noncomputable section
 
@@ -279,7 +283,6 @@ theorem state_shift (hD : ShiftDriver v D' D) :
       · simp only [state, initial, shiftLabel]; abel
       · simp only [state, initial, hD.eta]
   | t + 1 => step_shift hD (state_shift hD t) t
-
 
 /-! ### The observables -/
 

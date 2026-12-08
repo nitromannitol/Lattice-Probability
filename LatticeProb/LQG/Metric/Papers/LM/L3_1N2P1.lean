@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1N2P1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InQ
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InQ
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 (1) with `N = 2`: the counting step from a per-scale input (task P2-LM31N2)

@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.BandCarrier at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.RationalCoords
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.RationalCoords
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -44,6 +43,5 @@ theorem bandPolygon_path (n : ℕ) (v : ℕ → ℂ)
     (hv : ∀ i ≤ n, v i ∈ gaussRat) :
     (bandPolygon n v hv).path = Exponent.PolygonCofinality.polygonPath v n := by
   exact polygonPath_congr_of_le _ _ n (bandPolygon_vertex n v hv)
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

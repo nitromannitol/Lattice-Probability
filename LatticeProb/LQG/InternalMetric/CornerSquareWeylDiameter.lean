@@ -1,8 +1,12 @@
-import LatticeProb.LQG.InternalMetric.CornerSquareWeylChaining
-import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
-import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.ShellWeightBound
-import LatticeProb.Gauss.CircleAverageShellSum
+module
+
+public import LatticeProb.LQG.InternalMetric.CornerSquareWeylChaining
+public import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+public import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.ShellWeightBound
+public import LatticeProb.Gauss.CircleAverageShellSum
+
+@[expose] public section
 
 /-!
 # Internal diameter of a corner square for a γ-LQG metric with a log singularity at the corner

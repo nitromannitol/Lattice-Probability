@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBSFubG at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable). -/
-import LatticeProb.LQG.Metric.Field.ExistSFub2
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistSFub2
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini for antiderivative fields, generic kernels (task P2-DGZB)

@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.GFF
+module
+
+public import LatticeProb.Gauss.GFF
+
+@[expose] public section
 
 /-!
 # Deterministic shifts of a field do not change its local σ-algebras

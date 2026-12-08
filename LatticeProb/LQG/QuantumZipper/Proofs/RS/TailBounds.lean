@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TailBounds at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.MartingaleBound
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.MartingaleBound
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+
+@[expose] public section
 
 /-!
 # RS E2: tail bounds for `|(revMap)'|`

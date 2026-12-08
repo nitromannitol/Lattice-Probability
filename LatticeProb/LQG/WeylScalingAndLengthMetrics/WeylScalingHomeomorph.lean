@@ -1,4 +1,8 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+
+@[expose] public section
 
 /-!
 # Weyl scaling under a change of coordinates, and the coordinate change for a log-singular field

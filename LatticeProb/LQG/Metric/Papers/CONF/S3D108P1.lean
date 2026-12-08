@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108P1 at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module and CONFZBMetricN. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108A
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreG
-import LatticeProb.LQG.Metric.Metric.WeylLocal
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108A
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreG
+public import LatticeProb.LQG.Metric.Metric.WeylLocal
+
+@[expose] public section
 
 /-!
 # CONF Remark 1.2: the metric of the zero-boundary part (D108 packet P1)

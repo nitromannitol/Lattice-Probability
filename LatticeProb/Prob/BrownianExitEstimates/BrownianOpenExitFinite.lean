@@ -4,16 +4,20 @@ https://github.com/leobon12/lean-formalizations
 Later edits: a deprecated Mathlib import is replaced by the imports that its deprecation names.
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Algebra.Order.Module.Field
-import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.Measurability
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Algebra.Order.Module.Field
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Tactic.Measurability
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 /-!
 # Finiteness of the open-set exit time of Brownian motion

@@ -16,7 +16,11 @@ the increments need not be independent, only conditionally centred.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 

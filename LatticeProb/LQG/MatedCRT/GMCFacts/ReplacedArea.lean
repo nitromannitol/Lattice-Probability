@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.ReplacedArea at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.Replaced
-import LatticeProb.LQG.MatedCRT.GMCFacts.NoAtom
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4D
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3B
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.Replaced
+public import LatticeProb.LQG.MatedCRT.GMCFacts.NoAtom
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4D
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3B
+
+@[expose] public section
 
 /-!
 # Normalization and LQG measure of the replaced field

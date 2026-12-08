@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L7Tele at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.7: telescoping over the scale bands and the lemma (task P2-DZZPRE, WP-112)

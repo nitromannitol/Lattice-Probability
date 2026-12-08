@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiZeroBoundaryReal at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiPathComparison
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPhiPathComparison
+
+@[expose] public section
 
  
 

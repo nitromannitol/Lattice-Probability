@@ -17,7 +17,11 @@ The dense half remains an explicit hypothesis; no domination statement is proved
 `Prop` is frozen.
 -/
 
-import LatticeProb.Percolation.LSSThinFinal
+module
+
+public import LatticeProb.Percolation.LSSThinFinal
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

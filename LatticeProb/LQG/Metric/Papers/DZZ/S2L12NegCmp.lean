@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L12NegCmp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+
+@[expose] public section
 
 /-!
 # Scaled negative moments on a small square: Kahane comparison with a reference square (P2-NEGMOMU)

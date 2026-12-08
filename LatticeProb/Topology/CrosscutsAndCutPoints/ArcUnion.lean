@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Instances.AddCircle.Defs
-import Mathlib.Topology.UnitInterval
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.Topology.UnitInterval
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+
+@[expose] public section
 
 /-!
 # Two arcs with common endpoints form a simple closed curve

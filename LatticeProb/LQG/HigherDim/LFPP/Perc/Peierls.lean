@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.Peierls at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Lattice
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.FieldSimp
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Lattice
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-!
 # Peierls bound for finite-range dependent site percolation on `ℤ^d` (HA5 D6(i)–(ii))

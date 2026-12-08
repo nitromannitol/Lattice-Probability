@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
+
+@[expose] public section
 
 /-!
 # Thin points of the circle-average approximations at a general scale ratio

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L3_1B2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B
-import LatticeProb.LQG.Metric.Papers.DG.L3_1
-import LatticeProb.LQG.Metric.Papers.DG.AppAShell
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1
+public import LatticeProb.LQG.Metric.Papers.DG.AppAShell
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 3.1 for the pairs `(h^U, ĥ^tr)` and `(ĥ, ĥ^tr)`, `U = 𝕍` (task P2-DG3E)

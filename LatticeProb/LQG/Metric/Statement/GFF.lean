@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.GFF at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Field
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.LQG.Metric.Statement.Field
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 /-!
 # Statement layer, part 2: the whole-plane GFF and "GFF plus a continuous function"

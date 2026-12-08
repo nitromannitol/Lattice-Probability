@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.BoundaryExistence at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+
+@[expose] public section
 
 /-!
 # M4-B3, part 1: the two-radius lemma for the free field's approximating boundary measures

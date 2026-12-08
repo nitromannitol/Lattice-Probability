@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatSection4Iface at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointIface
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaleIface
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointIface
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaleIface
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.LMResults at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Field.ZeroBoundary
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Field.ZeroBoundary
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+
+@[expose] public section
 
 /-!
 # Blueprint: results of LM (Gwynne–Miller, *Local metrics of the Gaussian free field*) used by GM

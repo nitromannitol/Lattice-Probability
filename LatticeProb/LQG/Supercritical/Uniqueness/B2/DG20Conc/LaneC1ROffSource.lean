@@ -1,20 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1ROffSource at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSupport
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScale
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleEventually
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSourceIdxVisited
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSupport
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScaleEventually
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSourceIdxVisited
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

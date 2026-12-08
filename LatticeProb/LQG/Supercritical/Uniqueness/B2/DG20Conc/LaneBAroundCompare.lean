@@ -2,20 +2,16 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAroundCompare at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFieldCompare
-import LatticeProb.LQG.Metric.LFPP.WeylUpper
-import LatticeProb.LQG.Metric.Metric.WeylPathLength
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFieldCompare
+public import LatticeProb.LQG.Metric.LFPP.WeylUpper
+public import LatticeProb.LQG.Metric.Metric.WeylPathLength
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -103,7 +99,6 @@ theorem laneB_aroundDist_compare_of_abs_sub_le
   exact ⟨around_le f g hf hg hbound, around_le g f hg hf hbound'⟩
 
  
-
 
 theorem laneB_aroundDist_compare_cutoff
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

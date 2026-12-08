@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartBound
-import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartBound
+public import LatticeProb.Prob.BrownianExcursions.StoppingDyadic
+
+@[expose] public section
 
 /-!
 # A Brownian restart bound at general stopping times

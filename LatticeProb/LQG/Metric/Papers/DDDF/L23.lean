@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L23 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L23Gauss
-import LatticeProb.LQG.Metric.Papers.DDDF.L23Var
-import LatticeProb.LQG.Metric.Papers.DDDF.L23Disc
-import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23Gauss
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23Var
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23Disc
+public import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 23: `Var log L^{(n)}_{1,1}(φ) ≤ ξ² (n+1) log 2`

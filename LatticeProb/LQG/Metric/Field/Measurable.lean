@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.Measurable at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Field
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import LatticeProb.LQG.Metric.Statement.Field
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 /-!
 # Measurability of the field operations (FOUNDATIONS §9 item 3, part 1)

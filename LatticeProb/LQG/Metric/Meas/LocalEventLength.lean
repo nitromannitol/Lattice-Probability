@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Meas.LocalEventLength at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.LocalEvent
-import LatticeProb.LQG.Metric.Meas.Geod
-import LatticeProb.LQG.Metric.Metric.Midpoint
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+module
+
+public import LatticeProb.LQG.Metric.Meas.LocalEvent
+public import LatticeProb.LQG.Metric.Meas.Geod
+public import LatticeProb.LQG.Metric.Metric.Midpoint
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+
+@[expose] public section
 
 /-!
 # A Borel set of boundedly compact length metrics (task P2-LOCMEAS, decision D51)

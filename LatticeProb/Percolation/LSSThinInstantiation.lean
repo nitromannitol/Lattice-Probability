@@ -13,7 +13,11 @@ No domination statement is proved here; the dense half is an explicit hypothesis
 `thinUpper_of_transported_dense_planar`.  No unconditional claim is made.
 -/
 
-import LatticeProb.Percolation.LSSThinComplement
+module
+
+public import LatticeProb.Percolation.LSSThinComplement
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.CellFamily.Interfaces at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.AnnularEvent
-import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
-import LatticeProb.LQG.MatedCRT.Frozen.ScaledGridControl
-import LatticeProb.LQG.MatedCRT.Frozen.VertexPath
-import LatticeProb.LQG.MatedCRT.Core.CellInterfaces
-import LatticeProb.LQG.MatedCRT.RouteM.RItinerary
-import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.AnnularEvent
+public import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
+public import LatticeProb.LQG.MatedCRT.Frozen.ScaledGridControl
+public import LatticeProb.LQG.MatedCRT.Frozen.VertexPath
+public import LatticeProb.LQG.MatedCRT.Core.CellInterfaces
+public import LatticeProb.LQG.MatedCRT.RouteM.RItinerary
+public import LatticeProb.LQG.MatedCRT.RouteM.PsiBundle
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
+
+@[expose] public section
 
 /-!
 # Intermediate random-cell and [18] interfaces for the scaled-grid estimate

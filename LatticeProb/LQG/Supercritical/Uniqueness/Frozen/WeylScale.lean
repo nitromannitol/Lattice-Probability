@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.WeylScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.AroundDist
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.AroundDist
+
+@[expose] public section
 
 /-! Scratch freeze split of SLUMetric.lean:221. -/
 set_option autoImplicit false

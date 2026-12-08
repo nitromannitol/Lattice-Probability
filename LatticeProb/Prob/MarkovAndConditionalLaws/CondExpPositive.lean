@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+
+@[expose] public section
 
 /-!
 # Almost sure positivity of a conditional probability

@@ -4,8 +4,12 @@ proofs are adapted from finite-avalanches, Electrical/Trees/SignedPathTraversal.
 The cut-color identity uses only the exact elementary rooted forest predicate.
 Later edits: a deprecated import is replaced.
 -/
-import LatticeProb.Graph.CopiedGraph.TwoRootForest
-import Mathlib.Basic.Real.Basic
+module
+
+public import LatticeProb.Graph.CopiedGraph.TwoRootForest
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical

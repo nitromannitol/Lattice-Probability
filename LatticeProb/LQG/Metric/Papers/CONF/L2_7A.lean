@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L2_7A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.7: leftmost geodesics map arcs to arcs

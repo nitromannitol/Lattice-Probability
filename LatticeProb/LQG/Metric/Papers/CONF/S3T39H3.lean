@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39H3 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39H2
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412gTrace
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39H2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412gTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

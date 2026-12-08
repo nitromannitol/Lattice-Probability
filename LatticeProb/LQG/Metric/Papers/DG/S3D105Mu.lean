@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3D105Mu at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3MuHat
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3MuHat
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -350,7 +354,6 @@ theorem exists_hatCircVer (hW : IsWhiteNoise P W) {K : Set ℂ} (hKU : K ⊆ ope
     rw [h1, h2]
     simp only [dgHU, radius]
     ring
-
 
 end DG
 end LQGMetric

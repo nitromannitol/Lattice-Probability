@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCBall at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMass
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMass
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.10 at the scale of the ball: `E μ(B̄(x, ρ)) ≤ C_γ π ρ²` (task P2-GMC, WP-24)

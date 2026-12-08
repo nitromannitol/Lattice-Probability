@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+
+@[expose] public section
 
 /-!
 # Universe transport of the LQG metric axioms

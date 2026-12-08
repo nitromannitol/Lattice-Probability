@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.IsStrongLQGMetric at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInternalSetDist
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInternalSetDist
+
+@[expose] public section
 
 /-! Batch-2 frozen anchor (author-approved 2026-10-24, ruling A24). One declaration: `IsStrongLQGMetric`. -/
 
@@ -14,7 +18,6 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
   IsGFFPlusBddCont IsPiecewiseC1Path lfppLen)
 
 namespace SupercriticalLQGUniqueness
-
 
 /-- `D` is a **(strong) LQG metric with parameter `ξ`** and distance exponent `Q` (DG Definition 1.7,
 `def-metric0`, l. 440–460): a measurable map `h ↦ D_h` from `𝒟'(ℂ)` to the lower semicontinuous

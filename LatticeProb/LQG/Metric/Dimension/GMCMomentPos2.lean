@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.Kahane2Const
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.Kahane2Const
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+
+@[expose] public section
 
 /-!
 # Positive moments of discrete GMC sums over dyadic grids: setting and scaling step (P2-KAHANE3)

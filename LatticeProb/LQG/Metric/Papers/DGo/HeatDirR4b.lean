@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR4b at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4a
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
-import LatticeProb.LQG.Metric.Field.WhiteNoiseL4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4a
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseL4
+
+@[expose] public section
 
 /-!
 # DGo Proposition 3.3 on a square (DG's "Proposition 3.2") (task P2-HEAT3)

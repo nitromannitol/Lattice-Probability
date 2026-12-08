@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinCrossTerm
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinCrossTerm
+
+@[expose] public section
 
 /-!
 # First crossings for bounded increments

@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
-import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+public import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+
+@[expose] public section
 
 /-!
 # Restarting a Brownian motion with drift at the hitting time of a level

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.L510C3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C2
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56CLay
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event2Fin
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C2
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56CLay
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event2Fin
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.10, condition (9): internal diameter of `W_r^x` (task P2-M2M6)

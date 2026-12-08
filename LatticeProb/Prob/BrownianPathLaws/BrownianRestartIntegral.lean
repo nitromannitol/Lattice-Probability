@@ -15,8 +15,12 @@ gained after the exit time is the value of a fresh motion started at the exit
 position, and the excess of the free value over the value localized to the ball
 is the expectation over `E` of that value.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology
@@ -107,7 +111,6 @@ theorem HasStrongMarkovRestart.setIntegral_restart [IsProbabilityMeasure P] {d :
     _ = ∫ ω in E, (∫ z, F (Y ω, z) ∂(Measure.map
           (fun ω (t : ℝ≥0) => B t ω - B 0 ω) P)) ∂P :=
         integral_map hYm.aemeasurable hG.aestronglyMeasurable
-
 
 /-- The past at a stopping time is independent of the restarted path. -/
 theorem HasStrongMarkovRestart.indep [IsProbabilityMeasure P] {d : ℕ} {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}

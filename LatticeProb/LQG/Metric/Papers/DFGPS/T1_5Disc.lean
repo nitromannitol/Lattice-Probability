@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T1_5Disc at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
-import LatticeProb.LQG.Metric.Metric.Internal
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Topo.RectCross
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

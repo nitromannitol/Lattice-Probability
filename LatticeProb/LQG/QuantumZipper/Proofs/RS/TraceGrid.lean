@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceGrid at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TailBounds
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceShift
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TailBounds
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceShift
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 /-!
 # EXT-RS node TR1: the grid bound on the imaginary axis at dyadic times

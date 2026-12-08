@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54G1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, `<;>` becomes `;` where one goal remains, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61F1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D123
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61F1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D123
+
+@[expose] public section
 
 /-!
 # D117 P-54C (1): deterministic tools for the contradiction of DZZ L5.4 (P2-DZZ54C)

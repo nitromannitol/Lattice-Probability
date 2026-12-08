@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Zipper.FibreGaussMaxChain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.RegressionDualCauchy
+module
+
+public import LatticeProb.Gauss.RegressionDualCauchy
+
+@[expose] public section
 
 /-!
 # Shifts by covariance limits in a centred Gaussian space

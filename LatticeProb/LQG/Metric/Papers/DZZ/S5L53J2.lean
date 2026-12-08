@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53J2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
-import LatticeProb.LQG.Metric.Perc.AnnulusMain
+module
+
+public import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+public import LatticeProb.LQG.Metric.Perc.AnnulusMain
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: the good cluster of a box grid (deterministic part)

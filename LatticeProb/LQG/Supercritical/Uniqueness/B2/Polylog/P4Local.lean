@@ -1,35 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P4Local at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Translate
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.AnnulusTails.Good
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Translate
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.AnnulusTails.Good
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -169,7 +147,6 @@ theorem ae_plEventLoc_addConst_iff {Ω : Type} [MeasurableSpace Ω] (P : Measure
 
  
 
-
 theorem canonical_plEventLoc_local {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P)
     {ξ : Set.Ioi (0 : ℝ)} {D : DistC → LSCMetric} {c : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ)}
@@ -210,8 +187,6 @@ theorem canonical_plEventLoc_local {Ω : Type} [MeasurableSpace Ω] (P : Measure
   exact hFe
 
  
-
-
 
 theorem plEventLoc_centered_local {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P)

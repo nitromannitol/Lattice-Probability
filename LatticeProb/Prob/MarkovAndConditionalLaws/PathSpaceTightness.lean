@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Compact sets and tight families of continuous paths with prescribed moduli of continuity

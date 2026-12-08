@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Paths at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Red
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event4RadEnd
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Red
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event4RadEnd
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the Euclidean paths of Step 2, as a statement (task P2-M2L58)

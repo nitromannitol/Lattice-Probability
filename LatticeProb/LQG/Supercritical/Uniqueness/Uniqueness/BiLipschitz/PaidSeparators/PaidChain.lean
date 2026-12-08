@@ -2,16 +2,13 @@
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidRecursion
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidRecursion
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -61,6 +58,5 @@ theorem exists_selected_component_at_terminal {ι : Type*}
   exact ⟨i, hi, hmem⟩
 
  
-
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators

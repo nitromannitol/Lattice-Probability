@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1 at commit 31e7483; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1Core
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1Core
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 (`N = 0`) from its inputs (3.8), (3.9), (3.10)

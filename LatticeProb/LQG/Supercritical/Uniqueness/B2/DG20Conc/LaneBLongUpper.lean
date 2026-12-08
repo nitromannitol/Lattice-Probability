@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLongUpper at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBAroundUpper
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBAroundUpper
+
+@[expose] public section
 
  
 
@@ -17,7 +21,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
 
 theorem laneB_long_rectangle_of_large_around {R : ℝ} (hR : 24 ≤ R)
     (ξ : ℝ) (f : ℂ → ℝ) (hf : Continuous f) (bnd : ℝ)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.CaraBdrySurj at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdryFold
-import Mathlib.Topology.Compactification.OnePoint.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraBdryFold
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+@[expose] public section
 
 /-!
 # EXT-CA C7 and the Jordan case of C6: boundary surjectivity, homeomorphism onto the frontier

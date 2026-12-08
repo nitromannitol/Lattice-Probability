@@ -2,27 +2,27 @@
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale.CanonicalH at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Metric.Field.CircleAvgProc
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
-import LatticeProb.LQG.Metric.Meas.LocalEvent
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import LatticeProb.LQG.Metric.Papers.DG.S3P18R1
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Metric.Field.CircleAvgProc
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+public import LatticeProb.LQG.Metric.Meas.LocalEvent
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18R1
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import Mathlib.Probability.Distributions.Gaussian.Real
 
-
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

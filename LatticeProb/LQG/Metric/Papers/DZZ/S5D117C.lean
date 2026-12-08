@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117C at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Perc
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Perc
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # D117 packet P-SIM (c): (eq-var-compare) for two points and two dyadic scales (P2-DZZSIM)

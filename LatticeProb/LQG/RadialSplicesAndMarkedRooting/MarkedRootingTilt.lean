@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCircle
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneCircleTilt
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCircle
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneCircleTilt
+
+@[expose] public section
 
 /-!
 # The marked rooting identity with an exponential circle-average weight

@@ -11,7 +11,11 @@ through a moment bound (`rpow_neg_half_rpow_half`, `rpow_quarter_mul_rpow_neg_qu
 (`toNat_cast_real`).  Every statement is for abstract reals, sequences, or finite sets: none
 depends on a particular choice of random field.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,7 +63,6 @@ theorem rpow_neg_half_rpow_half (n : ℕ) (p : ℝ) :
   congr 1
   ring
 
-
 /-- **Floors of nearby points differ by at most one.** -/
 theorem abs_intFloor_sub_le {x y : ℝ} (h : |x - y| ≤ 1) : |⌊x⌋ - ⌊y⌋| ≤ 1 := by
   have h1 := Int.floor_le x
@@ -73,7 +76,6 @@ theorem abs_intFloor_sub_le {x y : ℝ} (h : |x - y| ≤ 1) : |⌊x⌋ - ⌊y⌋
   have hhi' : ⌊x⌋ - ⌊y⌋ < 2 := by exact_mod_cast hhi
   rw [abs_le]
   constructor <;> omega
-
 
 /-- **The floor difference is bounded by the real difference plus one.** -/
 theorem abs_floor_sub_le (x y : ℝ) : |(⌊x⌋ : ℝ) - ⌊y⌋| ≤ |x - y| + 1 := by
@@ -117,7 +119,6 @@ theorem abs_add_add_rpow_le (a b c p : ℝ) (hp : 1 ≤ p) :
     _ ≤ 3 ^ p * (|a| ^ p + |b| ^ p + |c| ^ p) :=
         mul_le_mul_of_nonneg_left h2 (Real.rpow_nonneg (by norm_num) _)
 
-
 /-- **The centered difference of two floor pairs** is the centered real
 difference up to the rounding error `3/2`. -/
 theorem abs_floor_sub_half_floor_sub_le (a b c d : ℝ) :
@@ -155,7 +156,6 @@ theorem sqrt_rpow_half_mul_rpow_neg_quarter (n : ℕ) (hn : 1 ≤ n) {ρ p : ℝ
 theorem toNat_cast_real {m : ℤ} (hm : 0 ≤ m) : ((m.toNat : ℕ) : ℝ) = (m : ℝ) := by
   exact_mod_cast Int.toNat_of_nonneg hm
 
-
 /-- **Floors of points within `3/2` differ by at most two.** -/
 theorem abs_intFloor_sub_le_two {x y : ℝ} (h : |x - y| ≤ 3 / 2) : |⌊x⌋ - ⌊y⌋| ≤ 2 := by
   have hR : |(⌊x⌋ : ℝ) - ⌊y⌋| ≤ 5 / 2 := le_trans (abs_floor_sub_le x y) (by linarith)
@@ -172,7 +172,6 @@ theorem abs_intFloor_sub_le_two {x y : ℝ} (h : |x - y| ≤ 3 / 2) : |⌊x⌋ -
     have h5 : (3 : ℤ) ≤ ⌊x⌋ - ⌊y⌋ := by omega
     have h6 : (3 : ℝ) ≤ ((⌊x⌋ - ⌊y⌋ : ℤ) : ℝ) := by exact_mod_cast h5
     linarith
-
 
 end LatticeProb.KolmogorovChentsov
 

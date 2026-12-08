@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.KilledHeatSqMarkov at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatDens
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen2
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatDens
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

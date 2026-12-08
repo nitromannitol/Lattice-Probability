@@ -1,4 +1,8 @@
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneVector
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality for the Laplace functionals `y ↦ e^{-λ y}`

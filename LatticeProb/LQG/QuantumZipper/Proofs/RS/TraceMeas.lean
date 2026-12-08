@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceMeas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceMain
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceMain
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+
+@[expose] public section
 
 /-!
 # EXT-RS node TR6: a measurable, continuous version of the SLE trace

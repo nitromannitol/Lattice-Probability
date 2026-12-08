@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.FiniteArea at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+
+@[expose] public section
 
 /-!
 # M4-A3: fractional moments of the area measure near `ℝ` and finiteness of `μ(B(0,a) ∩ ℍ)`

@@ -1,4 +1,8 @@
-import LatticeProb.Sandpile.Toppling
+module
+
+public import LatticeProb.Sandpile.Toppling
+
+@[expose] public section
 
 /-!
 # Radius bound for a cubical FdBR configuration

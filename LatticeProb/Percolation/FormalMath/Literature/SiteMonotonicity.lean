@@ -5,16 +5,20 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Algebra.Order.Round
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Combinatorics.SimpleGraph.Dart
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
-import LatticeProb.Percolation.FormalMath.Literature.SitePercolationMeasure
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Combinatorics.SimpleGraph.Dart
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
+public import LatticeProb.Percolation.FormalMath.Literature.SitePercolationMeasure
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Monotonicity in `p` of site percolation: local increasing events and `θ`

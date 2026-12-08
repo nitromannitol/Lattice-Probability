@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistJointLaw at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -70,7 +69,6 @@ private lemma map_restrict_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
 
  
 
-
 theorem map_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (k : Sum ℂ ℂ → WNSpace)
@@ -93,9 +91,6 @@ theorem map_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
   exact h1.unique h2
 
  
-
-
-
 
 theorem map_phiMN_pair_motion {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {W : WNSpace → Ω → ℝ}

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eFin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
-import LatticeProb.LQG.Metric.Metric.InternalC
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # `hfin`: a finite-length competitor path to `x ∈ ∂B_r(z)` (DEC-86 (3))

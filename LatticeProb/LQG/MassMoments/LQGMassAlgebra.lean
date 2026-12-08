@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Algebra of moments of a finite sum of `[0, ∞]`-valued random variables

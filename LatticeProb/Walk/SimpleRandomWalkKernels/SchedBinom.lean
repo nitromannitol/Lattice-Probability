@@ -25,7 +25,11 @@ Cauchy-Schwarz turns that into the bound on the inverse SQUARE ROOT, which is
 what a one-dimensional gradient of size `K^{-1/2}` needs.  No large deviation
 estimate for the block count is required, and no binomial coefficient appears.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -72,7 +76,6 @@ theorem sum_ite_mem (B : Finset (Fin d)) (u : ℝ) :
   simp only [nsmul_eq_mul, mul_one]
   push_cast [Nat.cast_sub hle]
   ring
-
 
 theorem integral_add_mul_pow (m b : ℝ) (hb : b ≠ 0) (r : ℕ) :
     (∫ u in (0:ℝ)..1, (m + b * u) ^ r)
@@ -123,7 +126,6 @@ theorem sum_inv_succ_blockCnt_le (B : Finset (Fin d)) (hB : 0 < B.card) (r : ℕ
     have hp : (0 : ℝ) ≤ ((d : ℝ) - B.card) ^ (r + 1) := pow_nonneg hnn _
     linarith
   exact (div_le_div_iff_of_pos_right hpos).mpr h2
-
 
 /-! ### The average of the inverse square root of the block count -/
 

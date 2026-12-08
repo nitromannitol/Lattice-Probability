@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta3 at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: eLpNorm_one_eq_lintegral_enorm takes the measurability argument. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta2
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+
+@[expose] public section
 
 /-!
 # DZZ's η-chaos: the approximations form a martingale; a.s. convergence (P2-DZZETA)

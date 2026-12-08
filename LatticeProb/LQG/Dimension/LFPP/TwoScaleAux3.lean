@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.TwoScaleAux3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux2
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux2
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # Lemma 3.1, auxiliary file 3: the unregularized bound

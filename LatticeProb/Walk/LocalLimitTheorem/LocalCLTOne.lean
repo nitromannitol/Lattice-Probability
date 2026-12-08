@@ -21,9 +21,13 @@ central limit theorem in the parity form: the sites of the wrong parity are not
 mentioned because the kernel vanishes there, and the factor `2` of the
 `d`-dimensional parity form is the density of one parity class.
 -/
-import LatticeProb.Walk.LocalLimitTheorem.BinomRatio
-import LatticeProb.Walk.LocalLimitTheorem.CentralBinom
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+module
+
+public import LatticeProb.Walk.LocalLimitTheorem.BinomRatio
+public import LatticeProb.Walk.LocalLimitTheorem.CentralBinom
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+
+@[expose] public section
 
 noncomputable section
 

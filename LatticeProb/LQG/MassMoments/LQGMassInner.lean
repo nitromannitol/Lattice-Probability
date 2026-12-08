@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
+
+@[expose] public section
 
 /-!
 # Inner measurability of the LQG mass

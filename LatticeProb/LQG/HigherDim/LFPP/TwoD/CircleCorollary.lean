@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.CircleCorollary at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.ExponentTransfer
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleLaw
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
-import LatticeProb.LQG.HigherDim.LFPP.Var.Theorem11
-import LatticeProb.LQG.Dimension.Assembly.Theorem11
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.ExponentTransfer
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleLaw
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
+public import LatticeProb.LQG.HigherDim.LFPP.Var.Theorem11
+public import LatticeProb.LQG.Dimension.Assembly.Theorem11
+
+@[expose] public section
 
 /-!
 # The `d = 2` corollary for the whole-plane GFF, from the white-noise exponent (packet P-X10, T6)

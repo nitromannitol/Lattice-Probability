@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L33 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Blueprint.CONFResults
-import Mathlib.Probability.Independence.Basic
-import Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.CONFResults
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3 (conditional diameter): statement and the conditioning argument

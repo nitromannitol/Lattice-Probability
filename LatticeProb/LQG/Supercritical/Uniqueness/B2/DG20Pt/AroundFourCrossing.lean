@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourCrossing at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFourPath
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCrossingPath
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFourPath
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCrossingPath
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +19,6 @@ open LQGMetric LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem around_loop_of_four_crossLen
     (A : EuclideanAnnulus) (ξ : ℝ) (φ : ℂ → ℝ)

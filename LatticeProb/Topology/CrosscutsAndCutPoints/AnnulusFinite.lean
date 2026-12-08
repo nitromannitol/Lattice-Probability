@@ -9,9 +9,13 @@ by a preconnected subset of `closedBall x (r / 2) \ K`. Sorting `N` of these poi
 `le_ncard_annulus_crossings_of_sorted_gaps` gives at least `N` components of `K ∩ {r / 4 ≤ dist · x ≤ r / 2}`
 crossing the annulus, of which there are finitely many by `finite_crossing_connectedComponentsIn`.
 -/
-import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusGapCount
-import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusCrossing
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrossingContinua
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusGapCount
+public import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusCrossing
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrossingContinua
+
+@[expose] public section
 
 open Set Metric Complex
 open scoped Topology

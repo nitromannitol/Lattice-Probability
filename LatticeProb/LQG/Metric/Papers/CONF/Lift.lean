@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.Lift at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+
+@[expose] public section
 
 /-!
 # Log-cover lifts: positive Jordan lifts, angle lifts, `WeaklyRightOf` (DEC-D (a), D-D1)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.GreenLower4Trunc at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower4
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower4
+
+@[expose] public section
 
 /-!
 # GFF-K3, node H5 (continued): truncated Green potentials as test functions

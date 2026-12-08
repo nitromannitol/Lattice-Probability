@@ -1,6 +1,10 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+
+@[expose] public section
 
 /-!
 # Local identification of an LQG measure

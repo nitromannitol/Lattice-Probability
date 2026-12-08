@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensity
+module
+
+public import Mathlib
+public import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensity
+
+@[expose] public section
 
 /-!
 # Extension from rectangles with cylinder sides, for a random measure on `X × (ι → ℝ)`

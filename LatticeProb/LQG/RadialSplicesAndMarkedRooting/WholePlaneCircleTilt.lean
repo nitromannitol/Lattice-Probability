@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Gauss.GaussianTilt
-import LatticeProb.Gauss.GFFIncrementBound
-import LatticeProb.Gauss.CircleAverageApprox2
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCov
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GaussianTilt
+public import LatticeProb.Gauss.GFFIncrementBound
+public import LatticeProb.Gauss.CircleAverageApprox2
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCov
+
+@[expose] public section
 
 /-!
 # Exponential tilt of a whole-plane GFF by a circle average

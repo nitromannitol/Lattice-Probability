@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer3F at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer3E
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer3E
+
+@[expose] public section
 
 /-!
 # Germ step and leaf (D) for unbounded `V` (task P2-MKD3)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53W2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Meas
+
+@[expose] public section
 
 /-!
 # The wiring of `hbadB`: per selected chain, per cell, union (P2-DZZ53W, D131 P-131W)

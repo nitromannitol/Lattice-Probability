@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGPieceDecoupling
-import LatticeProb.LQG.MassMoments.LQGCircleDecoupling
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGPieceDecoupling
+public import LatticeProb.LQG.MassMoments.LQGCircleDecoupling
+
+@[expose] public section
 
 /-!
 # Decoupling of products of piece masses of the approximate Liouville measure

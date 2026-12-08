@@ -11,7 +11,11 @@ The dense half is an explicit hypothesis, quantified uniformly over the field la
 statement is proved here, and no unconditional claim is made.
 -/
 
-import LatticeProb.Percolation.LSSThinIsIncreasing
+module
+
+public import LatticeProb.Percolation.LSSThinIsIncreasing
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

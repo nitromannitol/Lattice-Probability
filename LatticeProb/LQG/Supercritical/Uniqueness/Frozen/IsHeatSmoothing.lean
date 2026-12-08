@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.IsHeatSmoothing at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsStrongLQGMetric
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsStrongLQGMetric
+
+@[expose] public section
 
 /-! Batch-2 frozen anchor (author-approved 2026-10-24, ruling A24). One declaration: `IsHeatSmoothing`. -/
 
@@ -14,7 +18,6 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
   IsGFFPlusBddCont IsPiecewiseC1Path lfppLen)
 
 namespace SupercriticalLQGUniqueness
-
 
 /-- `X` is a continuous version of the heat-kernel mollification `h*_ε = h * p_{ε²/2}` of the
 random distribution `h` (DG (1.2), l. 284–288; l. 302 for a GFF plus a bounded continuous

@@ -1,5 +1,9 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
-import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
+public import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+
+@[expose] public section
 
 /-! # Normalization of interval reparametrization distances -/
 

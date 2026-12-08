@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53J4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53E4
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53E4
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: chains of open boxes inside the good cluster

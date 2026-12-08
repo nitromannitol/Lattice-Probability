@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.SectorOrder at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.Metric.Topo.SectorRect
+module
+
+public import LatticeProb.LQG.Metric.Topo.SectorRect
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

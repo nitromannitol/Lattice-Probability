@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L23Var at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Topology.MetricSpace.Sequences
+module
+
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Topology.MetricSpace.Sequences
+
+@[expose] public section
 
 /-!
 # Variance bounds pass to pointwise limits (tool for DDDF Lemma 23)

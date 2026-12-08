@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.AppAVar at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppASP2
-import LatticeProb.LQG.Metric.Papers.DG.S3L1Tr
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppASP2
+public import LatticeProb.LQG.Metric.Papers.DG.S3L1Tr
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma A.2: the variance bound for `ĥ − ĥ^tr`, per time slice (task P2-DG3B)

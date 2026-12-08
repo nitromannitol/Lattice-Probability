@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53FN2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, final assembly 2: the node-4 bad events at `ε = ε*²` (P2-DZZ53FIN)

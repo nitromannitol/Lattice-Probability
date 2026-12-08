@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32F1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCore
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCore
+
+@[expose] public section
 
 /-!
 # DZZ Prop 3.2 at `μIn`, (eq-B-percolation-Psi): the percolation core with abstract site events

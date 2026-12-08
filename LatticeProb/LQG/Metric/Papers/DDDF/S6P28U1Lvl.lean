@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P28U1Lvl at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Mom
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Geo
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamSum
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Mom
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Geo
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamSum
+
+@[expose] public section
 
 /-!
 # DDDF Prop 28 Part 1 Step 1 for the family: one level of the chaining (task P2-DDDF28U)

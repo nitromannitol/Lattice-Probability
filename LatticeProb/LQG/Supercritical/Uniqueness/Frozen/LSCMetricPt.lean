@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.LSCMetricPt at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricSpace
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricSpace
+
+@[expose] public section
 
 /-! Scratch freeze split of SLUMetric.lean:126. -/
 set_option autoImplicit false

@@ -20,7 +20,11 @@ to `o` at all.  Hence
 which is the escape probability as the reciprocal of the effective resistance,
 now with `1 - ρ` built from the kernel rather than read off a potential.
 -/
-import LatticeProb.Network.Escape
+module
+
+public import LatticeProb.Network.Escape
+
+@[expose] public section
 
 open Finset
 open scoped Classical

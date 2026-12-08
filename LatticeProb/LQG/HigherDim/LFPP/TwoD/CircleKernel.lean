@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.CircleKernel at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.Plane
-import LatticeProb.LQG.HigherDim.LFPP.Field.LogCov
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.Plane
+public import LatticeProb.LQG.HigherDim.LFPP.Field.LogCov
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+
+@[expose] public section
 
 /-!
 # Circle kernels of the κ-white-noise representation (packet P-X10, target T1)

@@ -21,10 +21,14 @@ The conclusion is `LatticeProb.exists_srwGreen_gradient`, uniform in the
 truncation, which the infinite-horizon form of `LatticeProb/Walk/GreenAndPotential/SimpleTransfer.lean`
 does not give and which is what a sum over horizons needs.
 -/
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.BinomWindow
-import LatticeProb.Walk.SimpleRandomWalkKernels.GRGrad
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.BinomWindow
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GRGrad
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

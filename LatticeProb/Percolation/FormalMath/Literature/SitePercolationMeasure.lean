@@ -6,14 +6,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Combinatorics.SetFamily.FourFunctions
-import Mathlib.Probability.Distributions.Bernoulli
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.ProductMeasure
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Combinatorics.SetFamily.FourFunctions
+public import Mathlib.Probability.Distributions.Bernoulli
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.ProductMeasure
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Site percolation measure: coordinates, symmetries and the Harris–FKG inequality

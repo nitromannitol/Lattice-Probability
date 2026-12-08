@@ -2,23 +2,18 @@
    source module SupercriticalLQGUniqueness.B2.QPos.P2SubdivGreen at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Subdiv
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2RayKnight
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
-import Mathlib
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2VisitGen
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Subdiv
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2RayKnight
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
+public import Mathlib
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2VisitGen
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

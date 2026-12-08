@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.LWBeurlingDeriv at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingCarl
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingCarl
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

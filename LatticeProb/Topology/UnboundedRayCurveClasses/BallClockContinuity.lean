@@ -1,5 +1,9 @@
-import LatticeProb.Topology.FirstExitTraces.BallClockLowerSemicontinuity
-import LatticeProb.Topology.UnboundedRayCurveClasses.BallClockNeighborUpper
+module
+
+public import LatticeProb.Topology.FirstExitTraces.BallClockLowerSemicontinuity
+public import LatticeProb.Topology.UnboundedRayCurveClasses.BallClockNeighborUpper
+
+@[expose] public section
 
 /-! # Joint continuity of ball exit times -/
 

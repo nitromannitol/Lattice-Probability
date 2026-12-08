@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.CondIndepAEDet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
-import LatticeProb.LQG.Metric.Statement.Metric
-import Mathlib.MeasureTheory.Function.FactorsThrough
+module
+
+public import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

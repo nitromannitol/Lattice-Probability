@@ -1,7 +1,11 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingAnnulusCrossing
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.PathLengthMinComparison
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocality
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingAnnulusCrossing
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.PathLengthMinComparison
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocality
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+
+@[expose] public section
 
 /-!
 # Weyl scalings by weights that agree outside a disc

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut3Core at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Out
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
-import LatticeProb.LQG.Metric.Metric.WeylLength
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Out
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
+public import LatticeProb.LQG.Metric.Metric.WeylLength
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.11, entry step: the first hitting time of `cl B_{3r}(0)` (decision D83 (a))

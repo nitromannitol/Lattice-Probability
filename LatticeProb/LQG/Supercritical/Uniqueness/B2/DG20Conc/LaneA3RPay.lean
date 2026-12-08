@@ -1,25 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RPay at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Mass
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Fatou
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLargeKScale
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Mass
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3Fatou
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLargeKScale
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -217,7 +207,6 @@ theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)
     _ = (4 * 2 ^ m + 1) ^ 2 := by rw [hR]; ring
 
  
-
 
 theorem laneA3R_hit_payment {γ : ℝ → ℂ}
     (hγ : AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁ (rectAB 1 1).side₂ γ)

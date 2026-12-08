@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.HarmonicPart at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 /-!
 # Harmonic sample paths of the harmonic part (L4 prerequisite (a))

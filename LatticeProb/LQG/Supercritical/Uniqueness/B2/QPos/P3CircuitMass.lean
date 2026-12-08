@@ -1,17 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P3CircuitMass at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3SmallN
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3SmallN
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -96,7 +91,6 @@ namespace SupercriticalLQGUniqueness.B2.QPos
 open P3
 
  
-
 
 theorem circuitMass_proved : InputsP2.CircuitMass := by
   refine ⟨min (contConst * dgffConductance / 21) (dgffConductance * (1 / 4 : ℝ) ^ (9 * 2 ^ 16)),

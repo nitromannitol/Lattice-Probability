@@ -3,177 +3,181 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Params
-import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Field.ZeroBoundary
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import Mathlib.Probability.Independence.Conditional
-import Mathlib.Probability.Independence.Basic
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.Probability.CondVar
-import Mathlib.Probability.Moments.Variance
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Metric.Internal
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Statement.Metric
-import Mathlib.MeasureTheory.Function.FactorsThrough
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.WithDensityFinite
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.Analysis.Distribution.TestFunction
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Data.Finsupp.Encodable
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.UnitInterval
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Algebra.Order.Module.Field
-import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.Measurability
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.EReal.Lemmas
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
-import LatticeProb.LQG.Metric.Metric.LengthSpace
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.MeasureTheory.Measure.Tight
-import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
-import Mathlib.Analysis.Complex.Harmonic.Analytic
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.Complex.CauchyIntegral
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.MarkovExt
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
-import Mathlib.Analysis.Complex.Harmonic.Poisson
-import Mathlib.Probability.Kernel.WithDensity
-import Mathlib.Probability.Kernel.Composition.MapComap
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
-import LatticeProb.LQG.Metric.Statement.LFPP
-import LatticeProb.LQG.Metric.LFPP.DistOn
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import Mathlib.MeasureTheory.Measure.Prod
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.Probability.CDF
-import Mathlib.MeasureTheory.Measure.Interval
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Finset.Basic
-import LatticeProb.LQG.Metric.Field.HeatMollifyVar
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
-import LatticeProb.LQG.Metric.Metric.WeylBasic
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
-import LatticeProb.LQG.Metric.LFPP.PathPiece
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Constructions.Projective
-import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.LocallyConvex.Barrelled
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Probability.ConditionalProbability
-import LatticeProb.LQG.Metric.Statement.GFF
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
-import Mathlib.Probability.Moments.Covariance
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.Metric.Field.GreenSquare2
-import LatticeProb.LQG.Metric.Papers.DDDF.P29Second
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareTheta
-import LatticeProb.LQG.Metric.Field.KilledHeatBound
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.L2Space
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import Mathlib.MeasureTheory.Integral.Indicator
-import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Params
+public import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Field.ZeroBoundary
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import Mathlib.Probability.Independence.Conditional
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.Probability.CondVar
+public import Mathlib.Probability.Moments.Variance
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensityFinite
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import Mathlib.Algebra.Order.Module.Field
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Tactic.Measurability
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.MeasureTheory.Measure.Tight
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.MarkovExt
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Probability.Kernel.WithDensity
+public import Mathlib.Probability.Kernel.Composition.MapComap
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+public import LatticeProb.LQG.Metric.Statement.LFPP
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Finset.Basic
+public import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegKolm
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
+public import LatticeProb.LQG.Metric.Metric.WeylBasic
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+public import LatticeProb.LQG.Metric.LFPP.PathPiece
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Constructions.Projective
+public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Probability.ConditionalProbability
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
+public import Mathlib.Probability.Moments.Covariance
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.Metric.Field.GreenSquare2
+public import LatticeProb.LQG.Metric.Papers.DDDF.P29Second
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareTheta
+public import LatticeProb.LQG.Metric.Field.KilledHeatBound
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.L2Space
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import Mathlib.MeasureTheory.Integral.Indicator
+public import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+
+@[expose] public section
 
 /-!
 # Quantum cones (DMS Def 4.10)

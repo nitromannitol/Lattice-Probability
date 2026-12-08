@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicCompareCoupling at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicScaleCoupling
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicScaleCoupling
+
+@[expose] public section
 
  
 
@@ -23,7 +27,6 @@ private theorem rpow_mul_inverse (s : ℝ) :
   rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2), add_neg_cancel, Real.rpow_zero]
 
  
-
 
 theorem dg20_non_dyadic_field_difference_coupled
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

@@ -18,8 +18,12 @@ path that the differentiation of the orthant probability (route item 3) and the 
   `S i j - (v • 1) i j` (so `S i j` off the diagonal, and `0` on the diagonal when `S` has
   constant diagonal `v`), and continuous in `t`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+
+@[expose] public section
 
 open scoped MatrixOrder Matrix
 

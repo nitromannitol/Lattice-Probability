@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L2
-import LatticeProb.LQG.Metric.Perc.Basic
-import Mathlib.Basic.Real.ENatENNReal
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L2
+public import LatticeProb.LQG.Metric.Perc.Basic
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.11, deterministic part: a good crossing of squares bounds the LGD (P2-DG105g)

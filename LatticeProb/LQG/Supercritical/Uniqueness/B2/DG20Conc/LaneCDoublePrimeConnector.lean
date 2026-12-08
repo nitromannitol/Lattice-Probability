@@ -1,16 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCDoublePrimeConnector at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeLong
-import LatticeProb.LQG.Metric.Topo.RectCross
-import LatticeProb.LQG.Metric.LFPP.PathOps
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeLong
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -106,7 +104,6 @@ theorem laneC_top_connector_middle
       exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩, h.2⟩)
 
  
-
 
 theorem laneC_top_connector_meets_both
     {γ₀ γ₁ δ : ℝ → ℂ}

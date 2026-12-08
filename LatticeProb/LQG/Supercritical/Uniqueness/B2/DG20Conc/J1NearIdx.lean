@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearIdx at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
-import Mathlib.Data.Int.Interval
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
  
 

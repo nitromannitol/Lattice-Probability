@@ -2,20 +2,17 @@
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.AcrossLocalization
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.Components
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import LatticeProb.LQG.Metric.Metric.InternalOps
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.AcrossLocalization
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.Components
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import LatticeProb.LQG.Metric.Metric.InternalOps
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +26,6 @@ def sepAnn (x : ℂ) (r : ℝ) (hr : 0 < r) : EuclideanAnnulus :=
   ⟨(x, 2 * r, 3 * r), by linarith, by linarith⟩
 
  
-
 
 theorem first_hit_stays_component {K : Set ℂ} (hK : IsClosed K)
     {P : ℝ → ℂ} {s T : ℝ} (hPc : ContinuousOn P (Icc s T))
@@ -163,6 +159,5 @@ theorem exists_trace_near_terminal {K V Vlast : Set ℂ} {x xlast p w : ℂ}
   calc
     dist w q ≤ dist w p + dist p q := dist_triangle w p q
     _ < 13 * ε := by rw [dist_comm w p]; linarith
-
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators

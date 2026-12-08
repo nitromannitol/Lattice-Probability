@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGSubSquareLimit
-import LatticeProb.LQG.MassMoments.LQGNegSplit
-import LatticeProb.LQG.MassMoments.LQGNegSmall
-import LatticeProb.Prob.WalkBrownianCoupling.ProductLaplaceFactor
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGSubSquareLimit
+public import LatticeProb.LQG.MassMoments.LQGNegSplit
+public import LatticeProb.LQG.MassMoments.LQGNegSmall
+public import LatticeProb.Prob.WalkBrownianCoupling.ProductLaplaceFactor
+
+@[expose] public section
 
 /-!
 # The recursion for Laplace transforms of the mass of the square

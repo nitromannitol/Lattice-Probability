@@ -15,10 +15,14 @@ functions over a finite set of sites is integrable for the i.i.d. law and
 its mean is the product of the one-site means.  It supplies the exponential
 moment of a finite sum of counts.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
-import LatticeProb.Lattice.Site
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
-import LatticeProb.Prob.ProductMeasuresAndResampling.CountableMeasurable
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+public import LatticeProb.Lattice.Site
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+public import LatticeProb.Prob.ProductMeasuresAndResampling.CountableMeasurable
+
+@[expose] public section
 
 open MeasureTheory
 

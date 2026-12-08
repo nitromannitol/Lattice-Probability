@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.BallIndep at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.PosMoment
-import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
-import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
-import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.PosMoment
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+public import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
+public import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+
+@[expose] public section
 
 /-!
 # Exact scaling of the GMC approximations at the origin

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5W1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YMain
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YMain
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.5, W1: the dyadic sub-boxes of a wall box as a copy of the dyadic grid of `𝕍`

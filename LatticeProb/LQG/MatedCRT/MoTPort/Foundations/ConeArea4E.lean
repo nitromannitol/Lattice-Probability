@@ -2,8 +2,12 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4E at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4D
-import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4D
+public import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+
+@[expose] public section
 
 /-!
 # Whole-plane LQG area, part 5: a continuous version of the radial part

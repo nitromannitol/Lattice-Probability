@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Rigid at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P16Law
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16Law
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+
+@[expose] public section
 
 /-!
 # Invariance of the law of `ψ_{0,n}` under rigid motions (for DDDF Prop 18, Step 1)

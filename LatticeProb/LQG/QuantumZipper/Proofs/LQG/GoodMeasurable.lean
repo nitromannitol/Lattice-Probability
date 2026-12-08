@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.GoodMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryVague
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryVague
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+
+@[expose] public section
 
 /-!
 # M4-R5(a): the good set is measurable

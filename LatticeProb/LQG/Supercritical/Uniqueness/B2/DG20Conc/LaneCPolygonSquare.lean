@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPolygonSquare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPolygonCarrier
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPolygonCarrier
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -25,7 +23,6 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
  
-
 
 theorem laneC_exists_polygon_in_open_square_cost_le
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)
@@ -68,7 +65,6 @@ theorem laneC_exists_polygon_in_open_square_cost_le
       (fun i hi => hPS (t i) (htmem i hi))).2.1
 
  
-
 
 theorem laneC_exists_polygon_in_open_square_cost_lt
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

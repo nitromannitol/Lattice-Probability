@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordsAux3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.RecordsAux2
-import Mathlib.Data.Int.Log
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.RecordsAux2
+public import Mathlib.Data.Int.Log
+
+@[expose] public section
 
 /-!
 # Records (node `R44`), auxiliary part 3: grids at dyadic scales, chord geometry

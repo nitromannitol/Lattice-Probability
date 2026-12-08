@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteWalkMeet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundarySiteWalk
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundarySiteWalk
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
+
+@[expose] public section
 
  
 
@@ -18,7 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
  
-
 
 theorem laneB_siteWalk_meet_adjK {ξ : ℝ} {f : ℂ → ℝ}
     {z z' : ℤ × ℤ} {c c' : ℝ≥0∞}

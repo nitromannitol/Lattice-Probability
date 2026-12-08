@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /-!
 # Splitting a compact set between two closed sets

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicOrigin
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicOrigin
+
+@[expose] public section
 
 /-! # Existence of the LQG measure for a nonpositive logarithmic singularity
 

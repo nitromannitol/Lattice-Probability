@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1StepAnn at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepCross
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5CentreGeom
-import LatticeProb.LQG.Metric.Papers.DFGPS.P3_10Neg
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1GaussMom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepCross
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5CentreGeom
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_10Neg
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1GaussMom
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1, Steps 1–2: annulus bounds on a general space; the tube condition

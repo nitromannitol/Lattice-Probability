@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.ConcentrationCov at commit 31e7483; only the module paths of local imports are changed; unused instance arguments are omitted from some theorems. -/
-import LatticeProb.LQG.Dimension.Gaussian.Concentration
-import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Probability.Moments.MGFAnalytic
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.Concentration
+public import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Probability.Moments.MGFAnalytic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

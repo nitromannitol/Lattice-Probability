@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Percolation.ProductDomination.Defs
+module
+
+public import Mathlib
+public import LatticeProb.Percolation.ProductDomination.Defs
+
+@[expose] public section
 
 /-!
 # Dependence graphs of fields of bits
@@ -81,7 +85,6 @@ theorem rn_dependence_graph {Ω A : Type*} {S : Type} [MeasurableSpace Ω] (P : 
   rw [indepFun_iff_map_prod_eq_prod_map_map (hmI.comp hmeasF).aemeasurable (hmJ.comp hmeasF).aemeasurable] at hc2
   rw [Measure.map_map (hmI.prodMk hmJ) hmeasF, Measure.map_map hmI hmeasF, Measure.map_map hmJ hmeasF]
   exact hc2
-
 
 variable {d : ℕ}
 
@@ -338,7 +341,6 @@ theorem rn_site_dom (hLSSB : LiggettSchonmannStaceyBoundedDegree)
     exact pow_le_pow_of_le_one hρ₁0 h1 (by simpa using rn_card_incident_le x)
   have := hp (P.map F) inferInstance hdep hmarg' A hA hinc
   rwa [Measure.map_apply hFm hA] at this
-
 
 section
 

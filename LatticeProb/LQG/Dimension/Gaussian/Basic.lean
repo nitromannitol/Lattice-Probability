@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Gaussian.Basic at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Gaussian
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+
+@[expose] public section
 
 /-!
 # Finite Gaussian families: Gram bridge, Gram representation, integrability

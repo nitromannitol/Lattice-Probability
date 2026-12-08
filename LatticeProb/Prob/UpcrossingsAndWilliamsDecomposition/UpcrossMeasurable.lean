@@ -10,9 +10,13 @@ a compact interval), and so are the first hit of a level after a random time, th
 a random time, the ends `d₁`, `d₂` and the start `g₁` of the first two up-crossing intervals, and
 the pieces of the path on them.
 -/
-import Mathlib
-import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossIntervals
-import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+module
+
+public import Mathlib
+public import LatticeProb.Prob.UpcrossingsAndWilliamsDecomposition.UpcrossIntervals
+public import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

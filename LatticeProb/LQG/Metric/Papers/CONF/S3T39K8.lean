@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.ArcDisconnect
-import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+module
+
+public import LatticeProb.LQG.Metric.Topo.ArcDisconnect
+public import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d, node O2: chains of rational balls

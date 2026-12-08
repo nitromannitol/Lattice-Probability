@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableSupermartingale
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableSupermartingale
+
+@[expose] public section
 
 /-!
 # Moment-generating functions with predictable exponents

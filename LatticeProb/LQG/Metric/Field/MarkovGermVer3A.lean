@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer3A at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2E
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleTransfer
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2E
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleTransfer
+
+@[expose] public section
 
 /-!
 # Germ step for unbounded `V`: the logarithmic cutoff at infinity (task P2-MKD3)

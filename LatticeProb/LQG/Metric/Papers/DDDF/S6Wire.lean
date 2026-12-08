@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Wire at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Expo
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Low
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Expo
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Low
+
+@[expose] public section
 
 /-!
 # DDDF (6.99) and (1.3) from (5.76) and the hypotheses of Theorem 20 (task P2-DDDF6)

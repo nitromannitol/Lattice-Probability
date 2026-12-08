@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2GFF at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
-import LatticeProb.LQG.Metric.Dimension.GMCSqCont
-import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Dimension.GMCTest
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCont
+public import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Dimension.GMCTest
+
+@[expose] public section
 
 /-!
 # The square GFF in the middle third is log-correlated (P2-KAHANE3)

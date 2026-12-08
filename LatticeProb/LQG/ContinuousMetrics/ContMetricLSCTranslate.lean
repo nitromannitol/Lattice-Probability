@@ -1,6 +1,10 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSC
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.TranslateDist
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSC
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.TranslateDist
+
+@[expose] public section
 
 /-!
 # Translation invariance for continuous metrics as extended metrics

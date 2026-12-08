@@ -9,7 +9,11 @@ below by the reciprocal of its total conductance.  Summing over pairwise
 disjoint cutsets gives `nashWilliams`, and with Thomson's principle a lower
 bound on the effective resistance.
 -/
-import LatticeProb.Network.Flow
+module
+
+public import LatticeProb.Network.Flow
+
+@[expose] public section
 
 open Finset
 

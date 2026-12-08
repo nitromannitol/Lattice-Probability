@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePsiCont at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCmp
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCmp
+
+@[expose] public section
 
 /-!
 # Continuous versions of `Ïˆ_{a,b}` (task P2-DDDFPSI; blueprint DDDF.D2.psi)
@@ -118,7 +122,6 @@ theorem exists_continuous_modification_of_kernel (hW : IsWhiteNoise P W) (F : â„
   have := hYm (fromC x)
   simp only [hZ, hft] at this
   exact this
-
 
 namespace PsiParams
 

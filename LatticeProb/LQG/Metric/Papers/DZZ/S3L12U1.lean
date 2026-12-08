@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12U1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: ring enclosures and the parent count (P2-DEC93, D93)

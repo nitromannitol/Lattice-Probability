@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.JordanJ1bTop at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `simpa` becomes `simp` where `simp` already closes the goal. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1b
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1b
+
+@[expose] public section
 
 /-!
 # Node J1b, topological half: MS l. 572–582 reduced to a sector lemma for crossing continua

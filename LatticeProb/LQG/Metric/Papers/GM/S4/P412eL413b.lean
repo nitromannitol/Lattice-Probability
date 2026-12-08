@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eL413b at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eL413
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eAccess
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eL413
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eAccess
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.13′: the set `X = X₀ ∪ P((s,t])` (l. 2075–2081)

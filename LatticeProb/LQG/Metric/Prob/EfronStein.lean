@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.EfronStein at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.CondVar
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Moments.Variance
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3SchemeCI
+module
+
+public import Mathlib.Probability.CondVar
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Moments.Variance
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3SchemeCI
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

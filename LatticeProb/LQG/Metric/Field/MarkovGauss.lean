@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGauss at commit 31e7483; only the module paths of local imports are changed, unused simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgGaussLim
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgGaussLim
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+@[expose] public section
 
 /-!
 # The Gaussian Hilbert space of a centred Gaussian process (task P2-MARKOV, part 1)

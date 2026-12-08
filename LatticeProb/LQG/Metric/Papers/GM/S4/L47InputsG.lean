@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47InputsG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasC1
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasC1
+
+@[expose] public section
 
 /-!
 # GM (4.12) ⇒ (4.13) with `G ∈ σ(h|_{ℂ∖B_r(z)})` only almost surely (task P2-L47)

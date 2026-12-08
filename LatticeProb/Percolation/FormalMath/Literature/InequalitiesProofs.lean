@@ -6,18 +6,22 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import LatticeProb.Percolation.FormalMath.Literature.HarrisInequality
-import LatticeProb.Percolation.FormalMath.Literature.HarrisLocal
-import LatticeProb.Percolation.FormalMath.Literature.Inequalities
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import LatticeProb.Percolation.FormalMath.Literature.HarrisInequality
+public import LatticeProb.Percolation.FormalMath.Literature.HarrisLocal
+public import LatticeProb.Percolation.FormalMath.Literature.Inequalities
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Proofs of correlation inequalities for Bernoulli bond percolation

@@ -2,10 +2,12 @@
 Finite ordered sets after deleting a position from a finite ordinal.
 -/
 
-import Mathlib.Data.Finset.Sort
-import Mathlib.Algebra.BigOperators.Fin
+module
 
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Algebra.BigOperators.Fin
 
+@[expose] public section
 
 namespace Finset
 open scoped BigOperators

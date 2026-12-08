@@ -1,16 +1,20 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.StrongWeak at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.StandardBorelMetric
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.StandardBorelMetric
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+
+@[expose] public section
 
 /-!
 # GM §1.4: `C D` is a weak metric (GM.S1.7) and the axioms I–IV′ for a strong metric

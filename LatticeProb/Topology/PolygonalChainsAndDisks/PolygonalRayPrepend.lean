@@ -1,4 +1,8 @@
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+
+@[expose] public section
 
 /-!
 # Prepending a simple polygonal chain to a simple polygonal ray

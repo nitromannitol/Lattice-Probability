@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.CaraExt at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtModulus
-import Mathlib.Topology.ExtendFrom
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtModulus
+public import Mathlib.Topology.ExtendFrom
+
+@[expose] public section
 
 /-!
 # EXT-CA C3: continuous extension of a conformal map of `H` (Carathéodory, quantitative)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2Exp at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2
+
+@[expose] public section
 
 /-!
 # Exponential moments and the a priori bound for discrete GMC sums (P2-KAHANE3)

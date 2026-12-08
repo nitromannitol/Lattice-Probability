@@ -6,14 +6,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.BurtonKeaneCombinatorics
-import LatticeProb.Percolation.FormalMath.Literature.CerfTwoArms
-import LatticeProb.Percolation.FormalMath.Literature.Connectivity
-import LatticeProb.Percolation.FormalMath.Literature.InsertionTolerance
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
-import LatticeProb.Percolation.FormalMath.Literature.ZeroOneLaw
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.BurtonKeaneCombinatorics
+public import LatticeProb.Percolation.FormalMath.Literature.CerfTwoArms
+public import LatticeProb.Percolation.FormalMath.Literature.Connectivity
+public import LatticeProb.Percolation.FormalMath.Literature.InsertionTolerance
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
+public import LatticeProb.Percolation.FormalMath.Literature.ZeroOneLaw
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Uniqueness of the infinite open cluster (Aizenman–Kesten–Newman; Burton–Keane)

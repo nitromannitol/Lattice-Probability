@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.CircleAverageApprox2
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureSquare
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.CircleAverageApprox2
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureSquare
+
+@[expose] public section
 
 /-!
 # The circle-average link from the whole-plane GFF, and unconditional locality of the LQG measure

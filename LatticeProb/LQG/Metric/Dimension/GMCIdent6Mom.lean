@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent6Mom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent6Aux
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2All
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent6Aux
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2All
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+
+@[expose] public section
 
 /-!
 # DZZ (eq-LQG-positive-moment) for `1 < p < 4/γ²` and (eq-LQG-negative-moment) (P2-GMCID6)

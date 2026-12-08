@@ -4,7 +4,11 @@ and the king-graph section of `Exploding/Support/ExtMHCount.lean`. Names and sta
 kept; the namespace is `LatticeProb.Percolation.Peierls`, and the site, lattice and component
 notions are those of `LatticeProb/Lattice/Site.lean`.
 -/
-import LatticeProb.Percolation.ProductDomination.Basic
+module
+
+public import LatticeProb.Percolation.ProductDomination.Basic
+
+@[expose] public section
 
 /-!
 # `*`-connected sets in `ℤ^d`
@@ -168,7 +172,6 @@ theorem xmh_grow {F : Set (Site d)} (hF : xmh_SConn F) {p : Site d} (hp : p ∈ 
     · rw [Finset.card_insert_of_notMem (fun h => hbF' (Finset.mem_coe.2 h)), hF'card]
     · rw [Finset.coe_insert]
       exact xmh_SConn_insert hF'conn haF' hab
-
 
 /-! ### King adjacency as a graph -/
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.KahaneBound at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Gaussian.KahaneCore
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.KahaneCore
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality: admissible functions and the integrand bounds

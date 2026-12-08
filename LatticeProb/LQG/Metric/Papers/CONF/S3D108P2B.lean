@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108P2B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 2 for the zero-boundary part `h̊^U` (D108 packet P2)

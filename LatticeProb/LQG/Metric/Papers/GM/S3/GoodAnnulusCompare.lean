@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulusCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusUnique
-import LatticeProb.LQG.Metric.Meas.UM
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusUnique
+public import LatticeProb.LQG.Metric.Meas.UM
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+
+@[expose] public section
 
 /-!
 # Condition 1 of `𝖤_r(z)` is universally measurable (task P2-M2E, decision D48)

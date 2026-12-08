@@ -2,10 +2,12 @@
 The unique component correspondence between root sets of the same copied forest.
 -/
 
-import LatticeProb.Graph.CopiedGraph.RootedForest
-import Mathlib.Logic.Equiv.Defs
+module
 
+public import LatticeProb.Graph.CopiedGraph.RootedForest
+public import Mathlib.Logic.Equiv.Defs
 
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical

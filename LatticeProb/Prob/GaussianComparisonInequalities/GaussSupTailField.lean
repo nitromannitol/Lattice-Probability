@@ -3,12 +3,16 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/SupTailField.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellSeq
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSupTailBorell
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Order.Compact
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellSeq
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSupTailBorell
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 /-!
 # Suprema of continuous Gaussian fields on compact index spaces

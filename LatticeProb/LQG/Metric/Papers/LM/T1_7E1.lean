@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7E1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
-import Mathlib.Probability.Kernel.CondDistrib
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+module
+
+public import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
+public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-ES (DEC-107 §5): Efron–Stein under a conditional law

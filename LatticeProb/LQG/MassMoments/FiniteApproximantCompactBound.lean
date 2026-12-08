@@ -1,6 +1,10 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 /-! # Compact density bounds for finitely many LQG approximants -/
 

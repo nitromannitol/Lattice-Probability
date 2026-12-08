@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L1Tr at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+
+@[expose] public section
 
 /-!
 # DG's truncated white-noise field `ĥ^tr_t` and its spatial independence (task P2-DG3A)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BBlocks at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
-import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 2 set-up: the block decomposition of `ψ_{K,n}` (task P2-DDDFT20b)

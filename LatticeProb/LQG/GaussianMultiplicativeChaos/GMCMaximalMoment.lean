@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
+
+@[expose] public section
 
 /-!
 # A uniform tail bound for the maximal mass of the unit ball
@@ -77,7 +81,6 @@ theorem lqgApprox_ball_le {γ : ℝ} {h : ℝ → ℂ → ℝ} {ε : ℝ} (R : �
   · rw [Set.indicator_of_notMem hz]
     exact zero_le
 
-
 /-- The thick-point level `α` of the `L¹` rate of the increments: `2γ` for `γ < 1` and `2` for `1 ≤ γ < 2`. -/
 noncomputable def thickLevel (γ : ℝ) : ℝ := if γ < 1 then 2 * γ else 2
 
@@ -136,7 +139,6 @@ theorem integrable_integral_recentred (hh : IsWholePlaneGFF P hC hcirc) {r R : �
   refine (hh.integrable_prod_mul_exp_recentred hHm hHae hr hR ν hgm hg hgs γ).integral_prod_left.congr ?_
   filter_upwards [hHae] with ω hω
   simp only [hω]
-
 
 /-- **Tail of the maximal mass of the unit ball.** For a whole-plane Gaussian free field, `0 < γ < 2` and `t > 0`,
 `P(sup_n μ_n(B(0,1)) > t) ≤ maximalMassConst γ / √t`, `μ_n = ε_n^{γ²/2} e^{γ h_{ε_n}(z)} dz`, `ε_n = 2^{-n}`.

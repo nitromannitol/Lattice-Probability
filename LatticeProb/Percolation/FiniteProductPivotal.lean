@@ -3,7 +3,11 @@ Adapted from `nitromannitol/rotor-23` (the `FiniteProduct` section), Apache-2.0;
 Bou-Rabee and Yuval Peres.  The declarations are stated for a bare finite index type `ι` and do not
 mention the rotor mechanism.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Russo's formula and pivotal-coordinate calculus for a finite product model

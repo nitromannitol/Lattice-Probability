@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiC1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9D
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W14
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L4Tail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9D
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W14
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L4Tail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
+
+@[expose] public section
 
 /-!
 # D129 packet P-129C, part 1: the small-ball lower tail of `μIn` (P2-CHIC)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412mMain at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module, P412OfL36AE0 and gm_P4_12S. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412mQk
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412S
-import LatticeProb.LQG.Metric.Field.HarmLocD
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412mQk
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412S
+public import LatticeProb.LQG.Metric.Field.HarmLocD
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12 without the sure-boundary leaf `P412jCentres` (decision D106, part 4)

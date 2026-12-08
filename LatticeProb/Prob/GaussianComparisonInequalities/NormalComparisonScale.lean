@@ -14,7 +14,11 @@ same integrand by `Real.sqrt_eq_rpow` and `Real.rpow_neg`.
 This file lands the scale integral on top of the smart path and the bivariate density bound of
 `LatticeProb/Prob/GaussianComparisonInequalities/NormalComparison.lean`.  No `External` is touched and no `Prop` is frozen.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+
+@[expose] public section
 
 open MeasureTheory
 open scoped Interval

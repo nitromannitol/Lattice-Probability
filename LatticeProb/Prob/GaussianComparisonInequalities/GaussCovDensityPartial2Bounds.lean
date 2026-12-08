@@ -12,10 +12,14 @@ correlation `t * S i j / v` (`boundary_covDensity_path_le`).
 * `orthantPartial2_nonneg_le`: `0 ≤ orthantPartial2 (normalComparisonSmartPath v S t) b i j` and
   it is at most `bivariateGaussDensity v (t * S i j / v) (b i) (b j)`, for `i ≠ j`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPairs
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityBoundary
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthant
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPairs
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityBoundary
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthant
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

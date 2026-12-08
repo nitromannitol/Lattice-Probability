@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
-import LatticeProb.LQG.MeasureConstruction.MassFunctional
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+public import LatticeProb.LQG.MeasureConstruction.MassFunctional
+
+@[expose] public section
 
 /-! # Weyl scaling of the γ-LQG measure
 

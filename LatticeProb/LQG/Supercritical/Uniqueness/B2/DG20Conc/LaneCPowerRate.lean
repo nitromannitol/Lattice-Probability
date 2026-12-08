@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPowerRate at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -19,7 +18,6 @@ open Filter Topology
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
 
 theorem laneC_sublinear_power_le
     {a C ζ : ℝ} (ha : a < 1) (hζ : 0 < ζ) :

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundUpperCover at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1AffineAround
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RectLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoverUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBRepairedLargeAnnulusGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitLong
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1AffineAround
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RectLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoverUpper
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBRepairedLargeAnnulusGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitLong
+
+@[expose] public section
 
  
 

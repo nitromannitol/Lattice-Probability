@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialPredictable
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialPredictable
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+@[expose] public section
 
 /-!
 # Integrability of predictable products

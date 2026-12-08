@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MeasurableAvg at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.Measurable
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+public import Mathlib.MeasureTheory.Group.Integral
+
+@[expose] public section
 
 /-!
 # Measurability of circle averages and heat-kernel mollifications (FOUNDATIONS §9 item 3)

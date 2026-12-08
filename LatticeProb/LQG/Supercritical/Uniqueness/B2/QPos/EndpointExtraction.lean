@@ -1,9 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.EndpointExtraction at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointCost
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointCost
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +14,6 @@ noncomputable section
 namespace SupercriticalLQGUniqueness.B2.QPos
 
  
-
 
 theorem annular_indices_of_nearest_neighbor
     (f : ℕ → ℤ) (N : ℕ) (r R : ℤ)

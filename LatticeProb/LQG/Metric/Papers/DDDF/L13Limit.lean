@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L13Limit at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+module
+
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 13: positive association passes to pointwise limits (task P2-DDDFL913)

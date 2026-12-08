@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412U3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412U2
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fCore
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412U2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fCore
+
+@[expose] public section
 
 /-!
 # The deterministic core of GM Prop 4.12 with a uniform threshold (P2-M2J2i, part 3)
@@ -199,7 +203,6 @@ theorem p412f_coreU
   refine p412b_zkE_nonempty ⟨z, r, hcand, hEr, hst, u / L,
     ⟨div_nonneg hu.1 hL0.le, (div_le_one hL0).2 hu.2⟩, ?_⟩
   exact hPu
-
 
 theorem p412_eq439U
     {a β κ : ℝ}

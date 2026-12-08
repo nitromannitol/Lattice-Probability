@@ -1,8 +1,12 @@
-import LatticeProb.Sandpile.FeyDenBoerRedigCubicalCluster
-import LatticeProb.Sandpile.RadiusConsequences
-import LatticeProb.Sandpile.FdBR.Stabilize
-import LatticeProb.Sandpile.FdBR.CubeSupport
-import LatticeProb.Sandpile.FdBR.RadiusBound
+module
+
+public import LatticeProb.Sandpile.FeyDenBoerRedigCubicalCluster
+public import LatticeProb.Sandpile.RadiusConsequences
+public import LatticeProb.Sandpile.FdBR.Stabilize
+public import LatticeProb.Sandpile.FdBR.CubeSupport
+public import LatticeProb.Sandpile.FdBR.RadiusBound
+
+@[expose] public section
 
 /-!
 # The cubical cluster of Fey-den Boer and Redig, proved

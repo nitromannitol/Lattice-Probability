@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.ConcentrationMollify at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationSmooth
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationSmooth
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -149,7 +153,6 @@ theorem mgf_le_of_lipschitz_bdd {F : E → ℝ} {L : ℝ≥0} {M : ℝ} (hF : Li
     exact mul_le_mul_of_nonneg_left ((abs_sub _ _).trans (add_le_add (hFkb k x) (hcb k)))
       (abs_nonneg _)
   · exact (((hlim x).sub hc).const_mul t).rexp
-
 
 end GaussConc
 

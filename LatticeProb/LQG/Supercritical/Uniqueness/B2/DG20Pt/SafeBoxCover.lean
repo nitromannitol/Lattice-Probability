@@ -1,13 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.SafeBoxCover at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BoxExitCross
-import LatticeProb.LQG.Metric.Papers.DFGPS.P3_1Geom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BoxExitCross
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_1Geom
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -33,9 +33,6 @@ private theorem mem_outer_sq_dist_le {c z : ℂ} {ρ : ℝ} (_hρ : 0 ≤ ρ)
     _ ≤ 6 * ρ := by linarith
 
  
-
-
-
 
 theorem exists_finite_safe_box_cover
     (U : TopologicalSpace.Opens ℂ) (K₁ K₂ : Set ℂ)

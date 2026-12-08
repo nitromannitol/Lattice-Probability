@@ -7,7 +7,11 @@ Rellich and Kondrachov; the paper's linearization lemma
 it.  It is proved in `LatticeProb.Analysis.Sobolev.RellichConvolvedCompact`
 (`LatticeProb.Sobolev.rellichKondrachovNegSobolev_holds`).
 -/
-import LatticeProb.Analysis.Sobolev.Basic
+module
+
+public import LatticeProb.Analysis.Sobolev.Basic
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform

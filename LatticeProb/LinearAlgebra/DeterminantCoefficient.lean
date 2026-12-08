@@ -7,11 +7,13 @@ first row and then the first column isolates `X` in the upper left entry;
 Laplace expansion gives the coefficient. In particular, adding arbitrary row
 and column potentials does not change it.
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Tactic.Ring
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 

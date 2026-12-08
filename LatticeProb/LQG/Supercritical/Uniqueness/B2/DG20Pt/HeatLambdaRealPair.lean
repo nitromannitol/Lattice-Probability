@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatLambdaRealPair at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLambdaDyadicPair
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatDyadicPairGeometry
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Aux
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLambdaDyadicPair
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatDyadicPairGeometry
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Aux
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
+
+@[expose] public section
 
  
 

@@ -1,4 +1,8 @@
-import LatticeProb.Lattice.Planar.ExteriorBoundaryVisibility
+module
+
+public import LatticeProb.Lattice.Planar.ExteriorBoundaryVisibility
+
+@[expose] public section
 
 /-!
 # Connectivity of the exterior vertex boundary

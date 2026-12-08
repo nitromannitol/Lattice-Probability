@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T12P6A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.WeylMetric
-import LatticeProb.LQG.Metric.Metric.WeylPathLength
+module
+
+public import LatticeProb.LQG.Metric.Metric.WeylMetric
+public import LatticeProb.LQG.Metric.Metric.WeylPathLength
+
+@[expose] public section
 
 /-!
 # DFGPS Thm 1.2, P-4 item 1: composition of Weyl scalings

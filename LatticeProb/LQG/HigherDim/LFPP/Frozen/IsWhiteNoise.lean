@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.IsWhiteNoise at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.WN
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.HasLaw
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.WN
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.HasLaw
+
+@[expose] public section
 
 /-!
 # Frozen definition: `IsWhiteNoise`

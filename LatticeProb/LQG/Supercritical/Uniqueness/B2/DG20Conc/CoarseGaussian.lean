@@ -1,18 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.CoarseGaussian at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ContinuousGaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ContinuousGaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -29,8 +24,6 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
  
-
-
 
 theorem coarse_psi_variance_fixed_background (hW : IsWhiteNoise P W)
     (Q : PsiParams) (ξ : ℝ) (K : ℕ)

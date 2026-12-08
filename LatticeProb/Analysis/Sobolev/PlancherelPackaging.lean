@@ -5,7 +5,11 @@ For `L¹ ∩ L²` functions the `L²` Fourier transform (`MeasureTheory.Lp.fouri
 agrees almost everywhere with the pointwise Fourier integral `𝓕`.  Integrability is
 needed because the Bochner integral defining `𝓕` is `0` off `L¹`.
 -/
-import LatticeProb.Analysis.Sobolev.Defs
+module
+
+public import LatticeProb.Analysis.Sobolev.Defs
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform SchwartzMap ComplexInnerProductSpace ContDiff

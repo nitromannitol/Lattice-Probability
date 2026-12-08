@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentFinal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentMain
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentMain
+
+@[expose] public section
 
 /-!
 # Main theorem: the circle-average LQG measure is the a.s. limit of the white-noise

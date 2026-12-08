@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BStep3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L23CondField
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiBlock
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23CondField
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiBlock
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 3 for `ψ` (task P2-DDDFT20b)

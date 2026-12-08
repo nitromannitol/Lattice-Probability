@@ -3,7 +3,11 @@ The Brownian optimal-stopping value for a general reward, taking the supremum
 over integrable payoffs. At reward `-Z_T`, this agrees with the noise-field
 value because stopping at the horizon attains zero.
 -/
-import LatticeProb.Prob.ContinuumStoppingBounds
+module
+
+public import LatticeProb.Prob.ContinuumStoppingBounds
+
+@[expose] public section
 
 open MeasureTheory
 open scoped NNReal ENNReal

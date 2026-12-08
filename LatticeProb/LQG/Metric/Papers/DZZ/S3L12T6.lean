@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12T6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, one-step claim: `𝖢_{i,1}` and `𝖢_{i,2}` (P2-DZZ312S)

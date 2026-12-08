@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.BasicsReflection at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
-import Mathlib.Analysis.Calculus.Deriv.Star
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
+public import Mathlib.Analysis.Calculus.Deriv.Star
+
+@[expose] public section
 
 /-!
 # Schwarz reflection consequences of `painleveRealLine` (EXT-CA node A3)

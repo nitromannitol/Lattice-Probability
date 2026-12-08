@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5W3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCore
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCore
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.5, W3: enclosures relative to a dyadic wall, the percolation step

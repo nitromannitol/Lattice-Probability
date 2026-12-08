@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPushEstimate at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInwardPush
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInwardPush
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+
+@[expose] public section
 
  
 

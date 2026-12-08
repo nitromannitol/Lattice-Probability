@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event3Loc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Inv
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Sat2
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event2Fin
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Main
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Inv
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Sat2
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event2Fin
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Main
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.9: reduction to the measurability of `E_r` (task P2-M2M4, D83 P4b)

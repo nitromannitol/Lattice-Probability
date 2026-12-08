@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18S1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18R4
-import LatticeProb.LQG.Metric.Papers.DG.S3L37V2
-import LatticeProb.LQG.Metric.Field.ExistGFF
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18R4
+public import LatticeProb.LQG.Metric.Papers.DG.S3L37V2
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+
+@[expose] public section
 
 /-!
 # DG:1774–1775: P3.22 at every square by scaling (task P2-DG105s, DEC-118 P-118c step 4)

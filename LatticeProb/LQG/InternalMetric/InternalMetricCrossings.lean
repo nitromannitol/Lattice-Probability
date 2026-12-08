@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
-import LatticeProb.LQG.Metric.Topo.RectMeet
+module
+
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+
+@[expose] public section
 
 /-!
 # Crossings of closed rectangles and the internal metric

@@ -6,10 +6,12 @@ bijection with the inverse increasing enumeration constructs the permutation
 of terminal indices. Its evaluation identities relate the original list and
 the `orderEmbOfFin` map in both directions, including the empty-list case.
 -/
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.Card
+module
 
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.Card
 
+@[expose] public section
 
 namespace LatticeProb.Combinatorics
 

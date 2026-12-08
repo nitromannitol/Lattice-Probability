@@ -8,7 +8,11 @@ coordinate derivatives.  These are analytic primitives, stated for a bare
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/SoftMaximum.lean`.
 Later edits: a deprecated lemma name is replaced.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open scoped BigOperators
 

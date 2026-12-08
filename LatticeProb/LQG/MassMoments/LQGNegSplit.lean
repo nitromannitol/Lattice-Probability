@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGOnePieceScaling
-import LatticeProb.LQG.MassMoments.LQGNegSmall
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGOnePieceScaling
+public import LatticeProb.LQG.MassMoments.LQGNegSmall
+
+@[expose] public section
 
 /-!
 # Self-similar splitting of the mass of a square

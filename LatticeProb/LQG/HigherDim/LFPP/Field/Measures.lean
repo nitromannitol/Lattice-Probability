@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.Measures at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandVec
-import LatticeProb.LQG.Dimension.Blueprint.Gaussian
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandVec
+public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
+
+@[expose] public section
 
 /-!
 # Measure-level band vectors and their covariance (packet P-F2, target T1)
@@ -446,7 +450,6 @@ theorem IsPairable.sub (hκ : IsLFPPKernel κ) {S : Set ℝ} {μ ν μ' ν' : Me
     (h : IsPairable κ S μ ν) (h' : IsPairable κ S μ' ν') :
     IsPairable κ S (μ + ν') (ν + μ') :=
   IsPairable.add hκ h (isPairable_comm.1 h')
-
 
 end Algebra
 

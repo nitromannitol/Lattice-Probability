@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53O1A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J13
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NN1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J13
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NN1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: chain interfaces are grid-aligned side pieces (P2-DZZ53O1)

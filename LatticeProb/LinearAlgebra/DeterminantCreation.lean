@@ -5,10 +5,12 @@ The added vector is the first column. First-column Laplace expansion therefore
 has exactly the signed deletion coefficients of left exterior multiplication.
 -/
 
-import LatticeProb.LinearAlgebra.OrderedMinorInsertion
-import LatticeProb.LinearAlgebra.DeterminantContraction
+module
 
+public import LatticeProb.LinearAlgebra.OrderedMinorInsertion
+public import LatticeProb.LinearAlgebra.DeterminantContraction
 
+@[expose] public section
 
 namespace LatticeProb.SubsetContraction
 open scoped BigOperators Classical Matrix

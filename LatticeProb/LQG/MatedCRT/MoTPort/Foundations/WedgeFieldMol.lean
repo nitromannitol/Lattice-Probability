@@ -3,26 +3,30 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Field
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Field.MarkovNorm
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.Metric.Field.CircleAvgIndep
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower2
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFF
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WedgeRC3All2Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
-import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Field
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Field.MarkovNorm
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.Metric.Field.CircleAvgIndep
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower2
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFF
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WedgeRC3All2Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
+public import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
+
+@[expose] public section
 
 /-!
 # W.field (1): `toFS` of a radial function with a logarithmic singularity

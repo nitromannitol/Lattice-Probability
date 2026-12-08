@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Law at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
+
+@[expose] public section
 
 /-!
 # Rigid-motion invariance of the law of `φ_{m,n}` (for DDDF Prop 18, Steps 1 and 3)

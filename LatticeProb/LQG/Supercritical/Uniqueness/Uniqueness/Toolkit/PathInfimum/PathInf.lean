@@ -1,21 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.PathInfimum.PathInf at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.FellBase
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.FellBase
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import LatticeProb.LQG.Metric.Topo.Disconnect
 
-
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -195,7 +193,6 @@ theorem lipschitz_limit_of_epi {G : ℕ → LSCMetric} {D : LSCMetric}
     apply liminf_le_of_frequently_le'
     exact Frequently.of_forall fun n => hLip n s t
   exact hlim.trans hbound
-
 
 end Uniqueness.Toolkit.PathInfimum
 
@@ -517,9 +514,7 @@ theorem compactPathInf_seq_liminf {G : ℕ → LSCMetric} {D : LSCMetric}
     exact (not_le_of_gt hw) (hInf.trans hlen₀)
   exact hvw.trans_le (Filter.le_liminf_of_le (by isBoundedDefault) htail)
 
-
  
-
 
 theorem compactPathInf_lsc_of_firstCountable
     [FirstCountableTopology LSCMetric] {K E F : Set ℂ}
@@ -539,7 +534,6 @@ theorem compactPathInf_measurable {K E F : Set ℂ}
     (hK : IsCompact K) (hE : IsCompact E) (hF : IsCompact F) :
     Measurable (fun D : LSCMetric => compactPathInf D K E F) :=
   (compactPathInf_lsc hK hE hF).measurable
-
 
 end Uniqueness.Toolkit.CompactPathInfimum
 
@@ -565,7 +559,6 @@ theorem continuous_euclidean_of_metric_on_compact
   simpa only [heq] using hw
 
  
-
 
 theorem curve_continuousOn_euclidean_of_bounded
     (D : LSCMetric) {U : Set ℂ} (hUb : Bornology.IsBounded U)

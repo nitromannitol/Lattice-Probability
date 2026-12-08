@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.Clusters at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Peierls
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Surgery
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Peierls
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Surgery
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Diameters of closed clusters and the enclosure bound (HA5 D6(iii)–(iv))

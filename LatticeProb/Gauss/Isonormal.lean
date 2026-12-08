@@ -9,8 +9,12 @@ What makes the image Gaussian is that the partial sums along an exhaustion of
 the index set are Gaussian by `map_gaussSum`, and that Gaussian laws survive
 almost sure limits.
 -/
-import Mathlib
-import LatticeProb.Gauss.Coords
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.Coords
+
+@[expose] public section
 
 noncomputable section
 

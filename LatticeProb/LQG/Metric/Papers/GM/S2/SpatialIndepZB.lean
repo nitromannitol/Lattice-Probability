@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepZB at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DisjointUnion
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+module
+
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DisjointUnion
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7: the pieces of a zero-boundary GFF on disjoint balls are independent

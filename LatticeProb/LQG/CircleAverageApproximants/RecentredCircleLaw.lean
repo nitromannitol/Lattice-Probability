@@ -1,4 +1,8 @@
-import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
+
+@[expose] public section
 
 /-! # Gaussian law of a recentred circle average -/
 

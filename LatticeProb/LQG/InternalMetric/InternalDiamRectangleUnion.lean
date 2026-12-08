@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
-import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
+public import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+
+@[expose] public section
 
 /-!
 # Internal diameters of finite unions of closed rectangles, from closed squares

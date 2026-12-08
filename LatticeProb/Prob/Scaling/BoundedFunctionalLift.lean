@@ -17,7 +17,11 @@ model-specific object appears in any statement.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -303,7 +307,6 @@ theorem hΦu_of_lipschitz (K : Set E) (Φ0 : (E → ℝ) → ℝ) (Nice : (E →
   calc |liftPhiOn K Φ0 Nice L0 v - liftPhiOn K Φ0 Nice L0 w| ≤ L0 * capDistOn K v w := hb
     _ ≤ L0 * (ε / (L0 + 1)) := mul_le_mul_of_nonneg_left hcap hL0
     _ ≤ ε := h2
-
 
 /-- A uniform change in the original functional gives the same bound on its lift. -/
 theorem liftPhiOn_le_add_of_le (K : Set E) (Φ Ψ : (E → ℝ) → ℝ)

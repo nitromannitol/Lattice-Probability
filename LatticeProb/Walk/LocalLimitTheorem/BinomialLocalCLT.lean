@@ -13,8 +13,12 @@ left-hand side is `2 · gaussianDensity` at every second `j` and `0` at the othe
 unconstrained statement is false.
 -/
 
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.CentralBinom
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.CentralBinom
+
+@[expose] public section
 
 open Filter Finset Real MeasureTheory
 open scoped Topology
@@ -31,7 +35,6 @@ def gaussianDensity (x : ℝ) : ℝ := (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp
 
 /-- The exponent of the binomial coefficient: `g t = (1+t)/2 log(1+t) + (1-t)/2 log(1-t)`. -/
 def gfun (t : ℝ) : ℝ := (1 + t) / 2 * Real.log (1 + t) + (1 - t) / 2 * Real.log (1 - t)
-
 
 /-- **Vacuity check at `m = 1`.**  The only `j` of the right parity with `|j| ≤ 1` is `±1`, and
 there `P_1(j) = 1/2`. -/
@@ -75,7 +78,6 @@ theorem gaussianDensity_le_one (x : ℝ) : gaussianDensity x ≤ 1 := by
   calc (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(x ^ 2) / 2)
       ≤ 1 * 1 := mul_le_mul h1 h2 (Real.exp_pos _).le (by positivity)
     _ = 1 := by ring
-
 
 /-- **Stirling's sequence is at most `√π e^{1/(12n)}`.**  This is Robbins' bound
 `log (stirlingSeq n) - log (stirlingSeq (n+1)) ≤ 1/(12 n (n+1))` summed from `n` to infinity. -/
@@ -759,7 +761,6 @@ theorem gfun_quartic_bound (t : ℝ) (ht : |t| ≤ 1 / 2) :
     linarith [hstep2]
   linarith [hsub1, hsub2]
 
-
 /-! ### Region 1: the central range `|j| ≤ m/2` -/
 /-! ### Region 1: the central range `|j| \u2264 m/2` -/
 
@@ -776,7 +777,6 @@ theorem m_ge_two_of_region1 (m : ℕ) (hm : 1 ≤ m) (j : ℤ) (hj : j ≡ (m : 
     rw [hj0, hm1] at hj
     simp [Int.ModEq] at hj
   · exact hge
-
 
 theorem ab_facts_region1 (m : ℕ) (hm2 : 2 ≤ m) (j : ℤ) (hj : j ≡ (m : ℤ) [ZMOD 2])
     (hjR : |(j:ℝ)| ≤ (m:ℝ) / 2) :
@@ -914,7 +914,6 @@ theorem prefactor_ge (t : ℝ) (ht : |t| < 1) :
   rw [le_div_iff₀ hsqrt_pos]
   nlinarith [Real.sqrt_nonneg (2:ℝ), hsqrt_le1]
 
-
 theorem gaussianDensity_two_eq (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (j : ℤ) (ht : t = (j:ℝ)/(m:ℝ)) :
     2 * gaussianDensity ((j:ℝ) / Real.sqrt m)
       = Real.sqrt 2 * (Real.sqrt Real.pi)⁻¹ * Real.exp (-(m:ℝ) * t^2 / 2) := by
@@ -932,7 +931,6 @@ theorem gaussianDensity_two_eq (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (j : ℤ) (ht 
   rw [show -((m:ℝ) * t^2) / 2 = -((m:ℝ)*t^2/2) from by ring]
   rw [← hconst]
   ring_nf
-
 
 theorem region1_A3_bounds (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (htabs : |t| ≤ 1/2) :
     Real.exp (-(m:ℝ) * gfun t) ≤ Real.exp (-(m:ℝ)*t^2/2) ∧
@@ -956,7 +954,6 @@ theorem region1_A3_bounds (m : ℕ) (hm : 1 ≤ m) (t : ℝ) (htabs : |t| ≤ 1/
       have hae := Real.add_one_le_exp (-((8/3)*(m:ℝ)*t^4))
       linarith [hae]
     linarith [hstep, hstep2]
-
 
 theorem key_bound1 (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
     t^2 * Real.exp (-(m:ℝ)*t^2/2) ≤ 2 * Real.exp (-1) / m := by
@@ -989,7 +986,6 @@ theorem key_bound2 (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
   have hm2 : (m:ℝ)^2 = (m:ℝ) * (m:ℝ) := by ring
   rw [hm2] at hkey
   nlinarith [hkey, hexp_pos, hm0]
-
 
 theorem region1_upper_diff (m : ℕ) (hm : 1 ≤ m) (t : ℝ) :
     ((Real.sqrt Real.pi)⁻¹ * (1 + 1/(6*(m:ℝ)))) * (Real.sqrt 2 + 2*t^2)
@@ -1164,8 +1160,6 @@ theorem region1_bound (m : ℕ) (hm : 1 ≤ m) (j : ℤ) (hj : j ≡ (m:ℤ) [ZM
   constructor
   · linarith [hlower_final, hsplit, hXnn]
   · linarith [hupper_final, hsplit, hYnn]
-
-
 
 /-! ### Region 2: the far range `m/2 < |j| \le m-2`, and the extreme case `|j| = m` -/
 
@@ -1465,7 +1459,6 @@ theorem extreme_bound (m : ℕ) (hm : 1 ≤ m) (j : ℤ) (hjeq : |(j:ℝ)| = (m:
   constructor
   · linarith [hgd_le, hP_nn, hXnn, hsplit]
   · linarith [hbound1, hgd_nn, hYnn, hsplit]
-
 
 /-! ### The main theorem -/
 

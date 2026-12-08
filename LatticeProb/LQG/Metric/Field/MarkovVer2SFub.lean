@@ -2,8 +2,12 @@
    source module LQGMetric.Field.MarkovVer2SFub at commit 31e7483; only the module paths of local imports are changed.
    v4.35 port: use MemLp.aestronglyMeasurable in place of a conjunction projection.
    v4.35 port: replace deprecated push_neg with push Not. -/
-import LatticeProb.LQG.Metric.Field.ExistKerId
-import LatticeProb.LQG.Metric.Field.ExistSFub2
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistKerId
+public import LatticeProb.LQG.Metric.Field.ExistSFub2
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini for continuous `L²` fields (task P2-MKV)

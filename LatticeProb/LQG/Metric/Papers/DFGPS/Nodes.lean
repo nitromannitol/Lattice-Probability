@@ -1,22 +1,26 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.Nodes at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of a comment. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
-import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
-import LatticeProb.LQG.Metric.Field.Measurable
-import Mathlib.Analysis.Distribution.TestFunction
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Data.Finsupp.Encodable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
+public import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Data.Finsupp.Encodable
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

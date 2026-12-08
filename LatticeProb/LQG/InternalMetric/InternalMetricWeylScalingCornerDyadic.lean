@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingCornerSquare
-import LatticeProb.LQG.InternalMetric.ClosedDyadicShellIndex
-import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerSquareEq
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingCornerSquare
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicShellIndex
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerSquareEq
+
+@[expose] public section
 
 /-!
 # Small internal diameters of all dyadic cells of a square with a log singularity at a corner

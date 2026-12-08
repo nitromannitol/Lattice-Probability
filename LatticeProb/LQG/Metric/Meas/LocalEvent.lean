@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Meas.LocalEvent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.UM
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import LatticeProb.LQG.Metric.Meas.UM
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+@[expose] public section
 
 /-!
 # Events of a local random object are local events (task P2-LOCMEAS, decision D51)

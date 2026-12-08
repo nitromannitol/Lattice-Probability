@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Asm at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Junc
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Paths
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Junc
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Paths
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: toolkit for assembling `U_r^{x,y}` from squares (task P2-M2L58)

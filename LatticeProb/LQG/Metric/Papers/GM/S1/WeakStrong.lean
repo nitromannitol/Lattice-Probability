@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.WeakStrong at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
-import LatticeProb.LQG.Metric.Papers.GM.S1.Eq115
-import LatticeProb.LQG.Metric.Field.CircleAvgKolm
-import LatticeProb.LQG.Metric.Analysis.Multiplicative
-import LatticeProb.LQG.Metric.Blueprint.GMWeakUniqueness
-import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Eq115
+public import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+public import LatticeProb.LQG.Metric.Analysis.Multiplicative
+public import LatticeProb.LQG.Metric.Blueprint.GMWeakUniqueness
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
+
+@[expose] public section
 
 /-!
 # GM Lemma 1.10: every weak γ-LQG metric is strong
@@ -378,7 +382,6 @@ theorem gm_l1_10 (hγ : 0 < γ) (hγ2 : γ < 2) (h19 : Blueprint.GMWeakUniquenes
   have hβ' := gm_s1_13 hγ hγ2 h15 (gm_s1_12 hγ hD β hβ)
   subst hβ'
   exact gm_s1_14 hγ hD hβ
-
 
 end GM
 end LQGMetric

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent6Aux at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent6Sq
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent6Sq
+
+@[expose] public section
 
 /-!
 # Auxiliary facts for the moment bounds of `M̃_{γ,δ}` (P2-GMCID6)
@@ -81,7 +85,6 @@ lemma ae_tendsto_fineInt (hW : IsWhiteNoise P' W) {γ : ℝ} (hγ : 0 < γ) (hγ
   have ht := (tendsto_add_atTop_iff_nat m).2 (h.2.2 _ hf hfc hfU)
   simp_rw [hk] at ht
   exact ht
-
 
 end GMCIdent6
 end LQGMetric

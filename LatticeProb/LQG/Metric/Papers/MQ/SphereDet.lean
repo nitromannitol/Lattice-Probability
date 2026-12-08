@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.SphereDet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.GeodCurve
-import LatticeProb.LQG.Metric.Metric.WeylBasic
-import LatticeProb.LQG.Metric.Metric.WeylScaling
+module
+
+public import LatticeProb.LQG.Metric.Meas.GeodCurve
+public import LatticeProb.LQG.Metric.Metric.WeylBasic
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+
+@[expose] public section
 
 /-!
 # MQ Theorem 1.2: the deterministic monotonicity step (task P2-MQ2)

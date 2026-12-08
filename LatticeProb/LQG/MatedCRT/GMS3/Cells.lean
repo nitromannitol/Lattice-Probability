@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMS3.Cells at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMS3.Energy
-import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
-import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
+module
+
+public import LatticeProb.LQG.MatedCRT.GMS3.Energy
+public import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
+public import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
+
+@[expose] public section
 
 /-!
 # Cells of a cellular embedding and the density `u^ε` of GMS [18] (2.12)

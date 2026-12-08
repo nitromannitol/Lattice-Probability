@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovWeyl2Rad at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeyl2Pot
-import LatticeProb.LQG.Metric.Field.MarkovHarm
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeyl2Pot
+public import LatticeProb.LQG.Metric.Field.MarkovHarm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

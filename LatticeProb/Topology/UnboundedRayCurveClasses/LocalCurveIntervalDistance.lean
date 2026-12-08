@@ -1,5 +1,9 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
-import LatticeProb.Analysis.ExponentialWeightedSelection
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
+public import LatticeProb.Analysis.ExponentialWeightedSelection
+
+@[expose] public section
 
 /-!
 # Local distance from interval reparametrization

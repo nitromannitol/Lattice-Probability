@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.BasicsMontel at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 /-!
 # Montel's theorem (EXT-CA node A4)

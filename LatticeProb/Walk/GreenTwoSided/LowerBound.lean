@@ -1,16 +1,20 @@
-import LatticeProb.Lattice.Site
-import LatticeProb.Graph.Zd
-import LatticeProb.Graph.ExitDecomp
-import LatticeProb.Network.Killed
-import LatticeProb.Network.KilledGreen
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
-import LatticeProb.Walk.GreenAndPotential.GreenIdentity
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
-import LatticeProb.Walk.LocalLimitTheorem.LocalCLTOne
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
-import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
-import LatticeProb.Walk.GreenTwoSided.ChainingBound
+module
+
+public import LatticeProb.Lattice.Site
+public import LatticeProb.Graph.Zd
+public import LatticeProb.Graph.ExitDecomp
+public import LatticeProb.Network.Killed
+public import LatticeProb.Network.KilledGreen
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+public import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+public import LatticeProb.Walk.LocalLimitTheorem.LocalCLTOne
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+public import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
+public import LatticeProb.Walk.GreenTwoSided.ChainingBound
+
+@[expose] public section
 
 /-!
 # Small scales and the lower bound
@@ -53,7 +57,6 @@ private theorem killedHeat_div_two_mul_le_killedHeat_succ (hd : 1 ≤ d) (C : Se
     exact le_trans (le_add_of_nonneg_left (hnn (x + unit i)))
       (Finset.single_le_sum (fun j _ => add_nonneg (hnn (x + unit j)) (hnn (x - unit j)))
         (Finset.mem_univ i))
-
 
 -- Finset.add_sum_erase at i on both sides; the erased sums agree termwise (Finset.sum_congr,
 -- Finset.ne_of_mem_erase, hoff); omega.
@@ -240,7 +243,6 @@ private theorem killedHeat_div_two_mul_le_killedGreenReal (hd : 1 ≤ d) (B : Fi
   rw [killedGreenReal_eq_tsum_killedHeat_div hd B x y]
   exact div_le_div_of_nonneg_right hk (by positivity)
 
-
 -- ρ ↦ s conversion: s ≤ ρ ≤ 2 M s ⇒ ρ^{2-d} ≤ 2M s^{2-d}.  d = 1: zpow_one; d ≥ 2:
 -- zpow_le_zpow_left₀-type antitonicity for nonpositive exponents (s ≤ ρ), and 1 ≤ 2M.
 /-- For `s ≤ ρ ≤ 2Ms`, `ρ^{2-d} ≤ 2M s^{2-d}`. -/
@@ -276,7 +278,6 @@ private theorem rpow_two_sub_le_two_mul_rpow_two_sub (M s ρ : ℕ) (hM : 1 ≤ 
     have hcast : ((2 * M * s : ℕ) : ℝ) = 2 * (M : ℝ) * (s : ℝ) := (by push_cast; ring)
     exact le_trans (Nat.cast_le.mpr hρ) (le_of_eq hcast)
 
-
 -- For 1 ≤ ρ: ρ^{2-d} ≤ ρ (zpow_le_zpow_right₀ with 2 - d ≤ 1, one_le_cast), zpow_one.
 /-- For `ρ ≥ 1`, `ρ^{2-d} ≤ ρ`. -/
 private theorem rpow_two_sub_le_self (ρ : ℕ) (hρ : 1 ≤ ρ) (hd : 1 ≤ d) :
@@ -284,7 +285,6 @@ private theorem rpow_two_sub_le_self (ρ : ℕ) (hρ : 1 ≤ ρ) (hd : 1 ≤ d) 
   calc (ρ : ℝ) ^ ((2 : ℤ) - (d : ℤ)) ≤ (ρ : ℝ) ^ (1 : ℤ) :=
         zpow_le_zpow_right₀ (by exact_mod_cast hρ) (by omega)
     _ = ρ := zpow_one _
-
 
 -- graphNorm (x - y) ≤ 2 d m for x, y ∈ box m (as sum_natAbs_le_two_mul_mul: each |x j - y j| ≤ 2m).
 /-- For integers `a, b` with `|a|, |b| ≤ m`, `|a-b| ≤ 2m`. -/
@@ -318,7 +318,6 @@ private theorem graphNorm_sub_le_two_mul_mul_of_mem_box (m : ℕ) {x y : Site d}
     (hy : y ∈ box d m) :
     graphNorm (x - y) ≤ 2 * d * m := by
   exact graphNorm_sub_le_two_mul_mul_of_mem_box' m hx hy
-
 
 -- Box monotonicity: intro i; le_trans (hx i) (Nat.cast_le.mpr hab) (exact_mod_cast).
 /-- Box monotonicity: `x ∈ box d a` and `a ≤ b` give `x ∈ box d b`. -/

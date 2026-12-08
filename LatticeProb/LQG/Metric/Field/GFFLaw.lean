@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.GFFLaw at commit 31e7483; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.MeasureTheory.Constructions.Projective
+module
+
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.MeasureTheory.Constructions.Projective
+
+@[expose] public section
 
 /-!
 # Uniqueness of the law of the whole-plane GFF (task P2-FINV)

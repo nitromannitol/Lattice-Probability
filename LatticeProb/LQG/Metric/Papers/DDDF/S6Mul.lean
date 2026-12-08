@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Mul at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Defs
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Real
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
-import LatticeProb.LQG.Metric.Papers.DDDF.L25
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputs
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Defs
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Real
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+public import LatticeProb.LQG.Metric.Papers.DDDF.L25
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputs
+
+@[expose] public section
 
 /-!
 # DDDF (5.77), (6.99) and (1.3) from (5.76), (6.98) and the DG bounds (task P2-DDDF6)

@@ -6,9 +6,11 @@ preserves its grounded determinant. Adding all columns into the ground
 column gives a block triangular matrix, without any condition on proper
 minors. This provides an invertible border for complementary-minor identities.
 -/
-import LatticeProb.LinearAlgebra.InverseComplementaryMinor
+module
 
+public import LatticeProb.LinearAlgebra.InverseComplementaryMinor
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 

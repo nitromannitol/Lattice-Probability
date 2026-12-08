@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureOriginBound
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCOriginGrowth
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureOriginBound
+
+@[expose] public section
 
 /-!
 # Existence of the LQG measure of the whole-plane Gaussian free field

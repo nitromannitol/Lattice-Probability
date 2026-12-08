@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarginalDensity
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarginalDensity
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
+
+@[expose] public section
 
 /-!
 # The occupation integral of Brownian motion up to a stopping time and a horizon

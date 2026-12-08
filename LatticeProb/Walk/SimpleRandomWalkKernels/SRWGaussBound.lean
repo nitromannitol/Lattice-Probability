@@ -10,11 +10,15 @@ schedule average, and what is left is the average of `∏_i (N_i+1)^{-1/2}`, whi
 is of order `r^{-d/2}`.  The bound is in the `ℓ¹` norm, hence stronger than the
 usual Euclidean form.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGauss
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
-import LatticeProb.Walk.SimpleRandomWalkKernels.S1Gauss
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGauss
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+public import LatticeProb.Walk.SimpleRandomWalkKernels.S1Gauss
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

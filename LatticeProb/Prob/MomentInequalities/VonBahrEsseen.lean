@@ -29,7 +29,11 @@ which covers the case where the negative increment `c = -b` overshoots `a`.  And
 the constant `2` coming from `p ≤ 2`.  Reduction to `a ≥ 0` is the symmetry
 `(a,b) ↦ (-a,-b)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Real
 
@@ -63,7 +67,6 @@ theorem rpow_mul_le_add_rpow {p a c : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
       field_simp
     rw [he] at hkey
     nlinarith [hkey, hanonneg]
-
 
 theorem add_rpow_le_of_le_two {p a b : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -114,7 +117,6 @@ theorem add_rpow_le_of_le_two {p a b : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
   have hz2 : (a + 0 : ℝ) = a := by ring
   rw [hz2] at hfd
   linarith [hfd, hbound, hval]
-
 
 theorem sub_rpow_le_of_le {p a c : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
     (hc : 0 ≤ c) (hca : c ≤ a) :
@@ -170,7 +172,6 @@ theorem sub_rpow_le_of_le {p a c : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2)
   have hpc : p * c ^ p ≤ 2 * c ^ p := by nlinarith [hcpnn, hp2]
   have hcomm : p * a ^ (p - 1) * c = p * c * a ^ (p - 1) := by ring
   linarith [hlow2, hmul, hpc, hcomm.le, hcomm.ge]
-
 
 theorem abs_add_rpow_le_of_nonneg {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2) {a : ℝ} (ha : 0 ≤ a)
     (b : ℝ) :

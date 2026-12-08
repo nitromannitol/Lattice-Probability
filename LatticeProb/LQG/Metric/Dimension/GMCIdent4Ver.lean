@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent4Ver at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal and eLpNorm_one_eq_lintegral_enorm take the measurability hypothesis, now supplied. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Circ
-import LatticeProb.LQG.Metric.Dimension.GMCIdentAbs
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Circ
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentAbs
+
+@[expose] public section
 
 /-!
 # Identification for the white-noise field, part 2: `𝓖_∞`-measurable versions (P2-GMCID4, R1)

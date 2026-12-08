@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P3_10Neg at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5
-import LatticeProb.LQG.Metric.Papers.DFGPS.P3_10Moment
-import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_10Moment
+public import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

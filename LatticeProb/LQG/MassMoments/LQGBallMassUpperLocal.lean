@@ -1,9 +1,13 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovSymm
-import LatticeProb.Gauss.UncorrelatedIndependence
-import LatticeProb.Gauss.CircleAverageApprox
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovSymm
+public import LatticeProb.Gauss.UncorrelatedIndependence
+public import LatticeProb.Gauss.CircleAverageApprox
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+
+@[expose] public section
 
 /-! # A circle average of radius `R ≥ 1` is independent of the field inside the unit disc
 

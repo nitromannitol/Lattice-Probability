@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments
+
+@[expose] public section
 
 /-!
 # Pointwise exponential moments of circle averages at a general scale ratio

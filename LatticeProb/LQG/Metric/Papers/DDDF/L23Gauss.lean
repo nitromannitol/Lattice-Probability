@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L23Gauss at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationVector
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationVector
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+@[expose] public section
 
 /-!
 # Variance of Lipschitz functions of Gaussian vectors (tool for DDDF Lemma 23)

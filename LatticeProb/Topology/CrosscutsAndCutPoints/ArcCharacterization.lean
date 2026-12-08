@@ -1,5 +1,9 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.SeparationOrder
-import LatticeProb.Topology.CrosscutsAndCutPoints.IntervalCharacterization
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.SeparationOrder
+public import LatticeProb.Topology.CrosscutsAndCutPoints.IntervalCharacterization
+
+@[expose] public section
 
 /-!
 # A continuum with exactly two non-cut points is an arc

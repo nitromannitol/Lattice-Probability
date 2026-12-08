@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Analysis.RiemannSquare
-import LatticeProb.LQG.MassMoments.LQGSubSquareGaussian
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.RiemannSquare
+public import LatticeProb.LQG.MassMoments.LQGSubSquareGaussian
+
+@[expose] public section
 
 /-!
 # Riemann sums of the approximate Liouville density on two sub-squares

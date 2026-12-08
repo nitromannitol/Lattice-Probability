@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DiamChain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20EStrip
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import LatticeProb.LQG.Metric.LFPP.DistOn
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20EStrip
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+
+@[expose] public section
 
 /-!
 # DDDF Prop 27, Step 1: the chaining bound, generic part (task P2-DDDF6d)

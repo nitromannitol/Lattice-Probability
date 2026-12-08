@@ -1,17 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBMeetDetour at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundSeg
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundConcat
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLengthSplit
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundSeg
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundConcat
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLengthSplit
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -39,8 +37,6 @@ private theorem laneB_concatPath_one (P Q : ℝ → ℂ) :
 
  
 
-
-
 theorem laneB_meetDetour_piecewise {P Q : ℝ → ℂ} {a b c d : ℂ}
     (hP : IsPiecewiseC1Path P a b) (hQ : IsPiecewiseC1Path Q c d)
     {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -66,7 +62,6 @@ theorem laneB_meetDetour_piecewise {P Q : ℝ → ℂ} {a b c d : ℂ}
     (isPiecewiseC1Path_concatPath hP' hP₁')
 
  
-
 
 theorem laneB_meetDetour_contains_crossing {P Q : ℝ → ℂ}
     {s t : ℝ} (hmeet : P s = Q t) :
@@ -125,7 +120,6 @@ theorem laneB_seg_split_cover (P : ℝ → ℂ) {s : ℝ}
 
  
 
-
 theorem laneB_meetDetour_contains_base {P Q : ℝ → ℂ}
     {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hmeet : P s = Q t) :
     P '' Icc (0 : ℝ) 1 ⊆ laneBMeetDetour P Q s t '' Icc (0 : ℝ) 1 := by
@@ -150,7 +144,6 @@ theorem laneB_meetDetour_contains_base {P Q : ℝ → ℂ}
   · exact Or.inr h
 
  
-
 
 theorem laneB_meetDetour_mapsTo {P Q : ℝ → ℂ} {U : Set ℂ}
     {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -196,9 +189,6 @@ theorem laneB_meetDetour_mapsTo {P Q : ℝ → ℂ} {U : Set ℂ}
 
  
 
-
-
-
 theorem laneB_meetDetour_len_le_add {ξ : ℝ} {f : ℂ → ℝ}
     {P Q : ℝ → ℂ} {s t : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -238,6 +228,5 @@ theorem laneB_meetDetour_len_le_add {ξ : ℝ} {f : ℂ → ℝ}
       simp only [add_mul, one_mul]
 
  
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

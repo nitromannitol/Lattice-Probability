@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W6
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Mom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W6
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Mom
+
+@[expose] public section
 
 /-!
 # D97, packet P-1: from vague convergence on `(0,1)²` to the masses of balls (`IsChaosLimit`)

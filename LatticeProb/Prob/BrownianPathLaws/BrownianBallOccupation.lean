@@ -1,8 +1,12 @@
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExitDynkin
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExitKelvin
-import LatticeProb.Prob.BrownianPathLaws.BrownianOccupationTrunc
-import LatticeProb.Analysis.HeatEquation.BrownianHeatTime
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExitDynkin
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExitKelvin
+public import LatticeProb.Prob.BrownianPathLaws.BrownianOccupationTrunc
+public import LatticeProb.Analysis.HeatEquation.BrownianHeatTime
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+@[expose] public section
 
 /-!
 # Occupation of a ball by Brownian motion

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T12P6D at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6C
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
-import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6C
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+
+@[expose] public section
 
 /-!
 # DFGPS Thm 1.2, P-4 item 3: translation invariance (Axiom IV′) for `patchT`

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Discretize at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Paths.DistOn
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Clusters
-import Mathlib.Algebra.Order.Round
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.DistOn
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Clusters
+public import Mathlib.Algebra.Order.Round
+
+@[expose] public section
 
 /-!
 # Discretization of the coarse path (DGZ Lemma 3.3, Step 2; packet P-X7a, target T1)

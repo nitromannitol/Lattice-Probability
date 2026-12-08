@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceRadial at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceShift
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceShift
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-!
 # EXT-RS node TR3: the trace from the radial derivative bound

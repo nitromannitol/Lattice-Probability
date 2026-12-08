@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CircleAvgGauss at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+
+@[expose] public section
 
 /-!
 # Mollified circle averages of a whole-plane GFF: Gaussian structure

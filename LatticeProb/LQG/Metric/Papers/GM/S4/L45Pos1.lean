@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Pos1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE10
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE10
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5, decoding events with positive hit clauses: analyticity (task P2-E2T)

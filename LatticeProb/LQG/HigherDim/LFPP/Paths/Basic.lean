@@ -2,16 +2,20 @@
    source module HigherDimLFPP.Paths.Basic at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.Deriv.CompMul
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+
+@[expose] public section
 
 /-!
 # Piecewise `C¹` paths in `ℝ^d` and their LFPP lengths
@@ -410,7 +414,6 @@ theorem IsPcwC1Path.revPath (hγ : IsPcwC1Path γ x y) :
 theorem mapsTo_revPath {V : Set (Rd d)} (hV : MapsTo γ (Icc 0 1) V) :
     MapsTo (revPath γ) (Icc 0 1) V := fun u hu =>
   hV ⟨by linarith [hu.2], by linarith [hu.1]⟩
-
 
 end Reverse
 

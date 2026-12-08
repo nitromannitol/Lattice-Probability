@@ -1,15 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundBoxTail at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFourCrossing
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercBandTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.CoarseOscLog
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldTailSplit
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFourCrossing
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercBandTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.CoarseOscLog
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldTailSplit
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -55,8 +56,6 @@ private theorem around_sqrt_threshold (ξ T r lam c : ℝ)
   ac_rfl
 
  
-
-
 
 theorem around_box_tail_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

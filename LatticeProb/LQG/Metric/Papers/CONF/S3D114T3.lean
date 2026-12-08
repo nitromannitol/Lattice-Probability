@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114T3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114T2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114W
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114T2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114W
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6: the Step 3 node for `fatG`, wiring, and the a.s. measurability of `G̃ⁿ`

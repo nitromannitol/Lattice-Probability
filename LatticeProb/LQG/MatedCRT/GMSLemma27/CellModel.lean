@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.CellModel at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.Metric.Statement.Field
+module
+
+public import Mathlib
+public import LatticeProb.LQG.Metric.Statement.Field
+
+@[expose] public section
 
 /-!
 # The SLE/LQG cell model of [18] §1.4 and the deterministic core of [18] Lemma 2.7

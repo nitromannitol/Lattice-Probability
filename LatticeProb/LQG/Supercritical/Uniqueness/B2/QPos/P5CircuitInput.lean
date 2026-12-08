@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5CircuitInput at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsDGFF
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsDGFF
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +27,6 @@ def IsDGFFAroundPath (n : ℕ) (p : List (DGFFSite n)) : Prop :=
 namespace Inputs
 
  
-
 
 def DGFFCircuitLower : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 4 ≤ n → ∀ u : ℝ, 0 < u →

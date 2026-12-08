@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm12.TwoPointExpansion at commit fdb5cad; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # Deterministic short-time expansion of the pulled-back Neumann kernel

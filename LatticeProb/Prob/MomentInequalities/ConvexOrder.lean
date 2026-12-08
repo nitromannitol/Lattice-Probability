@@ -23,10 +23,14 @@ inequality gives for the symmetrization of a law with `∫ e^{θ|z|} ≤ A`. The
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.MomentInequalities.Laplace
-import LatticeProb.Prob.MomentInequalities.ConvexProduct
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Order.Group.Lattice
+module
+
+public import LatticeProb.Prob.MomentInequalities.Laplace
+public import LatticeProb.Prob.MomentInequalities.ConvexProduct
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder
@@ -222,7 +226,6 @@ theorem le_integral_shift {μ : Measure ℝ} [IsProbabilityMeasure μ] {f : ℝ 
     (Filter.Eventually.of_forall fun _ => Set.mem_univ _) hg hfi
   rwa [hmean2] at hj
 
-
 /-! ### The symmetrized law has the square of the exponential moment -/
 
 /-- The triangle inequality for a difference: `|a - b| ≤ |a| + |b|`. -/
@@ -293,7 +296,6 @@ theorem integrable_id_of_exp_moment {ν : Measure ℝ} [IsProbabilityMeasure ν]
     rw [← le_div_iff₀' hθ] at h
     rwa [inv_mul_eq_div]
   exact hx
-
 
 /-! ### The even part of a convex function -/
 
@@ -385,7 +387,6 @@ theorem integrable_evenPart_abs {ν : Measure ℝ} [IsProbabilityMeasure ν] {f 
     have h := abs_evenPart_le hfL |x|
     rw [abs_abs] at h
     simpa [Real.norm_eq_abs] using h
-
 
 /-! ### A convex function increases under symmetrization -/
 
@@ -553,7 +554,6 @@ theorem integral_eq_evenPart {μ : Measure ℝ} [IsProbabilityMeasure μ]
     integral_const]
   simp
 
-
 /-! ### The comparison with the reference law -/
 
 /-- **Any mean-zero law with an exponential moment bounded by `A` lies below a canonical
@@ -702,7 +702,6 @@ theorem integral_refLaw_sq (b c : ℝ) :
   rw [integral_refLaw (f := fun x : ℝ => x ^ 2) (by fun_prop) hsq hsqn, hneg,
     integral_sq_shift_expMeasure]
   ring
-
 
 /-- The reference law has finite variance. -/
 theorem evariance_refLaw_lt_top (b c : ℝ) : evariance (id : ℝ → ℝ) (refLaw b c) < ⊤ :=

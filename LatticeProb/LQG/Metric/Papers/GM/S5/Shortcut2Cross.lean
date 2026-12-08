@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut2Cross at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # A crossing lemma for GM Lemma 5.14

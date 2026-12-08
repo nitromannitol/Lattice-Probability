@@ -5,13 +5,17 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.ConnectivityProofs
-import LatticeProb.Percolation.FormalMath.Literature.HarrisTheorem
-import LatticeProb.Percolation.FormalMath.Literature.KestenTheorem
-import LatticeProb.Percolation.FormalMath.Literature.RSWLemma
-import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.ConnectivityProofs
+public import LatticeProb.Percolation.FormalMath.Literature.HarrisTheorem
+public import LatticeProb.Percolation.FormalMath.Literature.KestenTheorem
+public import LatticeProb.Percolation.FormalMath.Literature.RSWLemma
+public import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Kesten's theorem `p_c(ℤ²) = 1/2`: final assembly

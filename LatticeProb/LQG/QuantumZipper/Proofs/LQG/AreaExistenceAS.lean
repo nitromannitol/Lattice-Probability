@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.AreaExistenceAS at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+
+@[expose] public section
 
 /-!
 # M4-A1, part 2: almost sure existence of the area measure of the free field

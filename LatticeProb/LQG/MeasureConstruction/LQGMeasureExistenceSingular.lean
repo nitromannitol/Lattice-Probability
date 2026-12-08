@@ -1,4 +1,8 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceNonpos
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceNonpos
+
+@[expose] public section
 
 /-! # The LQG measure with a logarithmic singularity: reduction to the mass near the origin
 

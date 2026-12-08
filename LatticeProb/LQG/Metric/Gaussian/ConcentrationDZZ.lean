@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.ConcentrationDZZ at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `simpa` becomes `simp` where `simp` already closes the goal. -/
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

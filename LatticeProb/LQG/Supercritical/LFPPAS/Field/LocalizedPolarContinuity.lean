@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLFPPAS.Field.LocalizedPolarContinuity at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedExponentContinuity
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.RadialHeatIdentity
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
+module
+
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedExponentContinuity
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.RadialHeatIdentity
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
+
+@[expose] public section
 
 /-!
 # Continuity of the localized radial integral in its cutoff exponent

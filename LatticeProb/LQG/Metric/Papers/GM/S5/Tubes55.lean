@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes55 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightC
-import LatticeProb.LQG.Metric.Field.GFFInvariance
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightC
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.5 (`lem-endpoint-geodesic`) (task P2-M2L)

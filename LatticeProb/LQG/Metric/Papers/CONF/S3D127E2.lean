@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127E2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127E1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127E1
+
+@[expose] public section
 
 /-!
 # D127 N3, step 2 tools: the killed-Green seminorm and smooth approximation

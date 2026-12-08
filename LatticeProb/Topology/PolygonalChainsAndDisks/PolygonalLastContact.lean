@@ -6,10 +6,12 @@ remaining closed segment meets the old trace at just that contact, including
 when earlier segments overlap it along a line. A finite prefix ending at the
 contact supplies a new polygonal chain with the same initial point.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
-import Mathlib.Topology.Order.Compact
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+public import Mathlib.Topology.Order.Compact
 
+@[expose] public section
 
 open Set AffineMap
 

@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareCompactCenterBound
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareCompactCenterBound
+
+@[expose] public section
 
 /-! # Uniform compact-center bounds for approximant ball masses -/
 

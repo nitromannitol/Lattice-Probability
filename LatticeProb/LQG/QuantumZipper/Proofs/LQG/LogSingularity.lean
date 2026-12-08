@@ -3,33 +3,37 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (Positivity). -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import Mathlib.Logic.Equiv.List
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.Probability.Moments.Variance
-import Mathlib.MeasureTheory.Constructions.Cylinders
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LocalRule
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import Mathlib.Logic.Equiv.List
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Moments.ComplexMGF
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.MeasureTheory.Constructions.Cylinders
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+
+@[expose] public section
 
 /-!
 # M4-P4: boundary log singularities of strength `α < Q`

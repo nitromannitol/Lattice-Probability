@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.PolygonTraceLast at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonFamilyImage
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonFamilyImage
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -48,6 +47,5 @@ theorem polygonPath_trace_edges_last (v : ℕ → ℂ) (n : ℕ) :
       simpa [heq] using
         (right_mem_segment ℝ (v (n-1)) (v (n-1+1)))
     · exact Or.inr h
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

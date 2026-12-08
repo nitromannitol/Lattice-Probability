@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.FourBandImage at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FourBandCarrier
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FourBandCarrier
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -158,6 +157,5 @@ theorem mappedFourBandFamily_admitted (a : ℚ) (ha0 : 0 < a)
       ha (F.trace_subset_closedSquareAnnulus hw)
   · exact inwardMap_preserves_disconnects (a:ℝ)
       (by exact_mod_cast ha0) ha _ F.disconnects
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

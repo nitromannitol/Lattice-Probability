@@ -2,16 +2,20 @@
    source module QuantumZipper.Proofs.LQG.AreaLogSing at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaP3bSup
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadiusTilt
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaP3bSup
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadiusTilt
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+
+@[expose] public section
 
 /-!
 # M4-P3(b), area version, part 6: fractional moments of the interior area mass

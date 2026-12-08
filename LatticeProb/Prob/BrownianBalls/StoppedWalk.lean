@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.StoppedWalk at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.DiscretePDEAlgebra
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
-import Mathlib.Probability.ProbabilityMassFunction.Integrals
-import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-import Mathlib.Probability.Process.HittingTime
+module
+
+public import LatticeProb.Prob.BrownianBalls.DiscretePDEAlgebra
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+public import Mathlib.Probability.ProbabilityMassFunction.Integrals
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Mathlib.Probability.Process.HittingTime
+
+@[expose] public section
 
 /-!
 # Finite conductance transitions with absorption

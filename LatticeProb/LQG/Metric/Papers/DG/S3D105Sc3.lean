@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3D105Sc3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
+
+@[expose] public section
 
 /-!
 # D105 packet P7, part 1: `ĥ_δ` as a continuous field; its circle averages

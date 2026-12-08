@@ -1,15 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.PlanarSeparation.PathHit at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import LatticeProb.LQG.Metric.Metric.CurveLength
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.Metric.Topo.RectCross
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-import Mathlib.Analysis.Convex.PathConnected
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import LatticeProb.LQG.Metric.Metric.CurveLength
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import Mathlib.Analysis.Convex.PathConnected
 
-
+@[expose] public section
 
  
 set_option autoImplicit false
@@ -17,9 +18,7 @@ noncomputable section
 open Set Metric
 namespace SupercriticalLQGUniqueness.Uniqueness.Toolkit.PlanarSeparation
 
-
 namespace LSCMetric
-
 
 theorem eq_of_euclidean_and_metric_limits (D : LSCMetric) {u : ℕ → ℂ} {w x : ℂ}
     (hw : Filter.Tendsto u Filter.atTop (nhds w))
@@ -32,7 +31,6 @@ theorem eq_of_euclidean_and_metric_limits (D : LSCMetric) {u : ℕ → ℂ} {w x
     D.lowerSemicontinuous.isClosed_epigraph.mem_of_tendsto hpair
       (Filter.Eventually.of_forall fun n => (show D (u n, x) ≤ D (u n, x) from le_rfl))
   exact D.isExtMetric.2.1 w x (le_zero_iff.mp hle)
-
 
 theorem continuousOn_euclidean_of_bounded (D : LSCMetric) (P : ℝ → ℂ) {a b : ℝ}
     (hP : D.IsCurve P a b) (hbounded : Bornology.IsBounded (P '' Icc a b)) :
@@ -58,7 +56,6 @@ theorem continuousOn_euclidean_of_bounded (D : LSCMetric) (P : ℝ → ℂ) {a b
   have hweq : w = P t := LSCMetric.eq_of_euclidean_and_metric_limits D hw hD
   change Filter.Tendsto (fun n => P (ns (φ n))) Filter.atTop (nhds w) at hw
   simpa only [hweq] using hw
-
 
 end LSCMetric
 

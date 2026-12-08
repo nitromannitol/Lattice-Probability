@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.LowerAssemblyAux1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-!
 # Deterministic lemmas for the lower assembly (`LA`)

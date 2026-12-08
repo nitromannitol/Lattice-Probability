@@ -2,9 +2,13 @@
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBandAdd at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaleArithmetic
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
-import LatticeProb.LQG.Metric.Field.WhiteNoiseVersion
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaleArithmetic
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseVersion
+
+@[expose] public section
 
  
 

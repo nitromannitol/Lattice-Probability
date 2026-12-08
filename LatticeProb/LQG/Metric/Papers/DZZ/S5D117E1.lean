@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117E1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117D2
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117D2
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
+
+@[expose] public section
 
 /-!
 # D117, packet P-DIH, part 3: the law of `ballMassQ (dzzMuIn γ W)` does not depend on `W`

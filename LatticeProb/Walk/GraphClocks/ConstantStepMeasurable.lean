@@ -1,5 +1,9 @@
-import LatticeProb.Walk.GraphClocks.ConstantStepInterpolation
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import LatticeProb.Walk.GraphClocks.ConstantStepInterpolation
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-! # Measurability of constant-step interpolation -/
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8Final at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8
-import LatticeProb.LQG.Metric.Papers.LM.C1_8Lim
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Final
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8Lim
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Final
+
+@[expose] public section
 
 /-!
 # LM Corollary 1.8 from LM Theorem 1.7 (task P2-LMC18)

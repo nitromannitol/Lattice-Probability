@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.Asymptotic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Transfer
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.GenericSup
-import LatticeProb.LQG.HigherDim.LFPP.Exist.CrudeBounds
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Transfer
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.GenericSup
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.CrudeBounds
+
+@[expose] public section
 
 /-! Sublinear growth of the fixed-variance Gaussian supremum estimate. -/
 set_option autoImplicit false

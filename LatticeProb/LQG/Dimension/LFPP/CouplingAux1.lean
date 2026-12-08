@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.CouplingAux1 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.HeatKernel
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.HeatKernel
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+
+@[expose] public section
 
 /-!
 # Node `C36`, auxiliary file 1: circle measures and the Gaussian kernel

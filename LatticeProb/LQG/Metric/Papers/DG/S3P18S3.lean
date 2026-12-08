@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18S3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18S2
-import LatticeProb.LQG.Metric.Papers.DG.S3P17
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18S2
+public import LatticeProb.LQG.Metric.Papers.DG.S3P17
+
+@[expose] public section
 
 /-!
 # DG:1593–1595: P3.17 in `𝕊(1)` coordinates for a whole-plane GFF (task P2-DG105s, P-118d)

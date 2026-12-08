@@ -1,4 +1,8 @@
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayPrepend
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayPrepend
+
+@[expose] public section
 
 /-!
 # Tails and junctions of simple polygonal rays

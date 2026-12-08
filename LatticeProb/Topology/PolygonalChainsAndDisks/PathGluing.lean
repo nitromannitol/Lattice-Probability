@@ -6,8 +6,12 @@ about a point `x`, where `ρ n → 0`. Running `γ n` on the interval `[1 - 2⁻
 value `x` at time `1` defines a curve that is continuous on `[0, 1]`, ends at `x`, and before time `1` only takes
 values on the paths `γ n`.
 -/
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.LocalizedCont at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.LFPP.Localized
-import LatticeProb.LQG.Metric.LFPP.Length
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.LFPP.Localized
+public import LatticeProb.LQG.Metric.LFPP.Length
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 /-!
 # DFGPS.S4: continuity of `ĥ*_ε` and the localized LFPP metric

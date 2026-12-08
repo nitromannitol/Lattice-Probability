@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12V1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P1
-import LatticeProb.LQG.Metric.Perc.AnnulusClipCross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P1
+public import LatticeProb.LQG.Metric.Perc.AnnulusClipCross
+
+@[expose] public section
 
 /-!
 # DZZ Def 3.6 / Lemma 3.16 in crossing form (decision D93, packet P-2)

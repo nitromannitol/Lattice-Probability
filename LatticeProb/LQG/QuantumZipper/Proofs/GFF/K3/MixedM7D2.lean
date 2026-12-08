@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.MixedM7D2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedM7D1
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedM7D1
+
+@[expose] public section
 
 /-!
 # K3-mixed M7-a3, half-disc covariance, step D2: the reflection upper bound

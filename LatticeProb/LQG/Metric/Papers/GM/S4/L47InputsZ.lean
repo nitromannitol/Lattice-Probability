@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47InputsZ at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+
+@[expose] public section
 
 /-!
 # GM's event `G = {(z,r) ∈ 𝒵_k} ∩ {𝕨 ∉ B_R(𝓑^•_{t_k})}` is a.s. in `σ(h|_{ℂ∖B_ρ(z)})` (task P2-L47)

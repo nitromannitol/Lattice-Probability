@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W6Meas at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed; one proof step is completed after the replacement of a deprecated name.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin4
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Glue
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W0
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin4
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Glue
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W0
+
+@[expose] public section
 
 /-!
 # W6 (part 1): killed functionals and their measurability

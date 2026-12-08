@@ -1,6 +1,10 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylPiecewiseLength
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.CurveLengthLimit
-import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylPiecewiseLength
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.CurveLengthLimit
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+
+@[expose] public section
 
 /-!
 # Chaining to a singular point over shells, for a Weyl-scaled metric

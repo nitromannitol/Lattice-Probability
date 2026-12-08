@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes57Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Chain
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Chain
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.7, deterministic part: `F_r(z)` is determined by the internal metrics of `B_{3r}(z)`

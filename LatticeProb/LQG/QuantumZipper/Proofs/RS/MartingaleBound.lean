@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.MartingaleBound at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.MartingaleBoundGen
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.NonSwallowing
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.OnePointExpansion
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.MartingaleBoundGen
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.NonSwallowing
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.OnePointExpansion
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+
+@[expose] public section
 
 /-!
 # RS E1: the Rohde–Schramm martingale bound

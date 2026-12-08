@@ -1,5 +1,9 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSeparation
-import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSeparation
+public import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
+
+@[expose] public section
 
 /-!
 # The two sides of a crosscut

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Y3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Q1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Q1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, R1: the near-diagonal cut-off and `P[bad_𝖡 ∣ A₀] ≤ C₁ K⁻²`

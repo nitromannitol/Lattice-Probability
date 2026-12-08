@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate3F at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoC
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L420H
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L420H
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.19: the event `F_k` (D81, packets B2 and the assembly of `F_k`)

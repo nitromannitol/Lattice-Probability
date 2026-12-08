@@ -1,17 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCChordApprox at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import LatticeProb.LQG.Metric.LFPP.Length
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonCofinality
+module
+
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import LatticeProb.LQG.Metric.LFPP.Length
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonCofinality
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -58,7 +56,6 @@ theorem laneC_chord_cost_le_mul_distance
       simpa only [mul_comm] using mul_le_mul_left hlow (ENNReal.ofReal (1 + δ))
 
  
-
 
 theorem laneC_sampled_polygon_cost_le
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

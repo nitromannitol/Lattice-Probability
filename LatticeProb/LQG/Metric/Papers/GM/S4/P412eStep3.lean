@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eStep3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412dL414
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cStep3
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412dL414
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cStep3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 3 for filled metric balls (l. 2157–2166, 2236–2244)

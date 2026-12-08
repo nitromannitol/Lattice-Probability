@@ -1,18 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module NV1Evidence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
-import LatticeProb.LQG.Metric.LFPP.Measurable
-import LatticeProb.LQG.Metric.Prob.Median
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+public import LatticeProb.LQG.Metric.Prob.Median
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 

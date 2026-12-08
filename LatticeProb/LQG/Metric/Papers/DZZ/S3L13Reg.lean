@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13Reg at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Sel
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Meas
-import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Sel
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Meas
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: space-time regions of the fine field and of the box masses (P2-DZZ313)

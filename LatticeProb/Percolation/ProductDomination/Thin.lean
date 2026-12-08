@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.ProductDomination.LocalLemma
+module
+
+public import LatticeProb.Percolation.ProductDomination.LocalLemma
+
+@[expose] public section
 
 /-!
 # Thinning of a field of bits

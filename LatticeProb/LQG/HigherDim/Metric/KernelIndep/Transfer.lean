@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.Transfer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralDiff
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Scaling
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralDiff
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Scaling
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+
+@[expose] public section
 
 /-! Continuous spectral versions and transfer of their LFPP distance laws. -/
 

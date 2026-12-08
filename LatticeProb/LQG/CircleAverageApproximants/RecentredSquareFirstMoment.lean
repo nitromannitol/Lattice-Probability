@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareGeometric
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrementMoment
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareGeometric
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrementMoment
+
+@[expose] public section
 
 /-! # First moments of normalized recentred square increments -/
 

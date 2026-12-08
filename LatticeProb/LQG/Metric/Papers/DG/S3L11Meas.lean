@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11Meas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19Sc
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19Sc
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
+
+@[expose] public section
 
 /-!
 # Measurability of DG's random factors `T_R`, `T_S` (P2-DG105g)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.ZeroRegularization at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegPotential
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegPotential
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+
+@[expose] public section
 
 /-!
 # Regularization of the zero-boundary GFF on `ℍ` (task RG-0)

@@ -1,14 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneASource at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -28,8 +26,6 @@ def laneA_upperConstant (G C c : ℝ) : ℝ :=
     ((Real.log (max (3 * G) (G^2)))^2 / Real.log (Real.log 3)))
 
  
-
-
 
 theorem laneA_source_tails_of_cover
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

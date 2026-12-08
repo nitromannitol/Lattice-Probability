@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.BallExitOscillationLimit
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.BallExitOscillationLimit
+
+@[expose] public section
 
 /-! # Stability of boundary and exit clocks -/
 

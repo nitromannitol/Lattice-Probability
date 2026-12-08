@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR4c at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4a
-import LatticeProb.LQG.Metric.Papers.DG.S3L4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR4a
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4
+
+@[expose] public section
 
 /-!
 # (3.9) and the continuous version of `ĥ^D_δ` at a fixed scale (task P2-HEAT3)

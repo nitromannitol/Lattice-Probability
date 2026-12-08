@@ -1,17 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm12.CharFun at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Statements.Thm12
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Regularization
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm12
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Regularization
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Characteristic functions and the assembly of Theorem 1.2

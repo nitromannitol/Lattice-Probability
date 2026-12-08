@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.MatedCRT.BrownianG0NearZero at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.BrownianMotion.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+module
+
+public import Mathlib.Probability.BrownianMotion.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+
+@[expose] public section
 
 /-!
 # Immediate Brownian oscillation for the G0 proof

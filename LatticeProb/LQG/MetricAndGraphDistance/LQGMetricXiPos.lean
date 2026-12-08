@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.Gauss.GFFIncrementBound
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricPointScaling
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceNonpos
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
-import LatticeProb.Gauss.WholePlaneGFFLawTransfer
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFIncrementBound
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricPointScaling
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceNonpos
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
+public import LatticeProb.Gauss.WholePlaneGFFLawTransfer
+
+@[expose] public section
 
 /-!
 # The Weyl scaling exponent of a γ-LQG metric is positive

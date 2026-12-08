@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea3B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea3
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+
+@[expose] public section
 
 /-!
 # C.area-exist for the cone field, input (b1): the cone field off the origin

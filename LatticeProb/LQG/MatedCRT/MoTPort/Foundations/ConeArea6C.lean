@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea6C at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6B
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea
-import LatticeProb.LQG.Metric.Field.CircleAvgKolm
-import LatticeProb.LQG.Metric.Field.CircleAvgGP
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6B
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea
+public import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+public import LatticeProb.LQG.Metric.Field.CircleAvgGP
+
+@[expose] public section
 
 /-!
 # Cone area, part 15: the two-radius hypotheses for the whole-plane GFF

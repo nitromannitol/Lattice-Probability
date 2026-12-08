@@ -1,12 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.UpperPowerWindow at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.HighProbability
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.PowerComparison
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.Inputs
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.HighProbability
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.PowerComparison
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.Inputs
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

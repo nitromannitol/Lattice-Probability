@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
-import LatticeProb.Walk.GreenAndPotential.GaussTimeIntegral
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
+public import LatticeProb.Walk.GreenAndPotential.GaussTimeIntegral
+
+@[expose] public section
 
 /-!
 # The paired heat kernel of the simple random walk in Fourier form

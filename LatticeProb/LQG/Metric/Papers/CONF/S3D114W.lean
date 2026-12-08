@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114W at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36H
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114NA
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112G3
-import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36H
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114NA
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112G3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6 in the D114 form: wiring (packet C1)

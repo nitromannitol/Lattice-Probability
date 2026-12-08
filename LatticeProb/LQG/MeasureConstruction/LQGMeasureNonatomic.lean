@@ -1,11 +1,15 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicOrigin
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWholePlane
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassRescaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassMixture
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicOrigin
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWholePlane
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassRescaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassMixture
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # Non-atomicity of the singular LQG measure (chain statement)

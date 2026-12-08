@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialTail
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinTailIntegrable
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinMoment
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialTail
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinTailIntegrable
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinMoment
+
+@[expose] public section
 
 /-!
 # Bernstein moment estimates

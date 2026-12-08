@@ -17,8 +17,12 @@ Their intersection is the doubled copy of `Top`, which is preconnected; the radi
 `(X ∪ Y)ᶜ` through `b` contains `b'`; it stays inside `ball x (2t)`, and its image under `ρ` is a preconnected
 subset of `closedBall x t \ K` containing `b` and `b'`.
 -/
-import LatticeProb.Topology.ComponentsOfCompactSets.CompactSplit
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+module
+
+public import LatticeProb.Topology.ComponentsOfCompactSets.CompactSplit
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+
+@[expose] public section
 
 open Set Metric
 

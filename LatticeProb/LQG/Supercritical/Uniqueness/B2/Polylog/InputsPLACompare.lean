@@ -1,14 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.InputsPLACompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Event
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Event
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +22,6 @@ def plRadiusCount (ζ ε : ℝ) : ℕ := ⌊ζ / 2 * Real.logb 10 ε⁻¹⌋₊ 
 
  
 
-
 def plRadiusSet (ζ : ℝ) (ε : Set.Ioi (0 : ℝ)) : Finset (Set.Ioi (0 : ℝ)) :=
   (Finset.range (plRadiusCount ζ ε)).image fun i : ℕ =>
     ⟨(10 : ℝ) ^ (-((i : ℝ) + 2)) * (ε : ℝ) ^ (1 - ζ),
@@ -36,8 +33,6 @@ def ratioBC (m c : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ)) (ε r : Set.Ioi (0 :
   lfppScaleFactor m ε r / (c r : ℝ)
 
  
-
-
 
 def compareSubsetHolds (ξ : ℝ) (D : DistC → LSCMetric) (c m : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ))
     (q ζ : ℝ) (U : Set ℂ) (ε : ℝ) (hε : ε ∈ Ioo (0 : ℝ) 1) (Rt : Finset (Set.Ioi (0 : ℝ)))
@@ -53,10 +48,6 @@ def compareSubsetHolds (ξ : ℝ) (D : DistC → LSCMetric) (c m : Set.Ioi (0 : 
         (plLocMetric ξ q m ε hε g).internal U (⟨z, hz⟩, ⟨w, hw⟩)
 
  
-
-
-
-
 
 def PLCompareSubset : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →

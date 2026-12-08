@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteWalk at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFourWalk
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFourWalk
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+
+@[expose] public section
 
  
 
@@ -18,8 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
-
 
 theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
     {c : ℝ≥0∞} (C : SiteCirc ξ f z c) {U : Set ℂ}

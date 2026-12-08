@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+
+@[expose] public section
 
 /-!
 # Weyl composition for the outer scaling, LP
@@ -54,7 +58,6 @@ theorem IsEuclideanLengthMetric.continuous_dist_fix_left {D : ℂ → ℂ → �
   have h4 := hD.symm a b
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
-
 
 theorem two_point_le_curveLength {D : ℂ → ℂ → ℝ} (p : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b) :
     ENNReal.ofReal (D (p b) (p a)) ≤ curveLength D p a b := by

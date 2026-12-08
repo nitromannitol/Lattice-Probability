@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event3Sat2 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Sat1
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Data
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Sat1
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Data
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.9, deterministic part II: `E_r` is determined by `h|_{𝔸_{r/4,4r}(0)}`

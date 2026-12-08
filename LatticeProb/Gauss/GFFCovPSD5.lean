@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovPSD4
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovPSD4
+
+@[expose] public section
 
 /-!
 # Frullani representation of the logarithmic energy, and conditional negativity

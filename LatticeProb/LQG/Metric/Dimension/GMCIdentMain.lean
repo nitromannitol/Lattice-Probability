@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentDCT
-import LatticeProb.LQG.Metric.Dimension.GMCIdentL1
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentDCT
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentL1
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-!
 # The circle-average LQG measure is the limit of the white-noise martingale (P2-GMCID, D67)

@@ -2,8 +2,12 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneRpow
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneRpow
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+
+@[expose] public section
 
 /-!
 # Kahane's inequality up to an additive constant in the covariance

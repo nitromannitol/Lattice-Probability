@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.Peierls at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.DualityMain
-import LatticeProb.LQG.Metric.Perc.Paths
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Basic.ENNReal.Inv
-import Mathlib.Data.Int.GCD
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import LatticeProb.LQG.Metric.Perc.DualityMain
+public import LatticeProb.LQG.Metric.Perc.Paths
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Peierls bound for finite-range dependent site percolation on a rectangle of boxes

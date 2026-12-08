@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Det4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45DetJ
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45DetJ
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Meas
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5: the point of `Conf_k` is determined by the hit pattern of its arc (task P2-E2R)
@@ -48,7 +52,6 @@ theorem gm_conf_hitPattern_injOn (hC24 : CONFLem2_4) (hC27 : CONFLem2_7) (hC14 :
   have h2 := harc x' hx'
   exact gm_hitPattern_ne hV hVo hJ h1.1 h2.1 h1.2.isPreconnected h2.2.isPreconnected
     h1.2.nonempty h2.2.nonempty (hdisj hx hx' hne) he
-
 
 /-- `σ(𝓑^•_{t_k}, h|_{𝓑^•_{t_k}})` at GM's `t_k` (4.6) is the local σ-algebra of
 `gmKt D 𝕫 (ℓ𝕣) (1 + kε^β + ε^{2β})` -/

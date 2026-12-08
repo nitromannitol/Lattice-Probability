@@ -7,8 +7,12 @@ the endpoint of a curve `β : [0, 1] → ℂ` with `β 1 = x` and `β [0, 1) ⊆
 iterating with the radii `2⁻¹ ^ n` gives nested components `V n` accumulating at `x`, and paths joining points of
 consecutive ones inside `V n` concatenate to the access curve (`exists_continuousOn_Icc_of_tendsto_paths`).
 -/
-import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusFinite
-import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusFinite
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology

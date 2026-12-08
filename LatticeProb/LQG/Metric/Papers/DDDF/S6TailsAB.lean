@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6TailsAB at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsDec
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsDec
+
+@[expose] public section
 
 /-!
 # DDDF (6.102)/(6.103) for `[0,A] × [0,B]`: decoupling (task P2-DDDF6e)

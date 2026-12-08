@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112G1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
+
+@[expose] public section
 
 /-!
 # D112 packet G1a: a chain of at most five squares to a full square (`CONFChainFull 4`)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.Frozen.DistExp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.Frozen.IsDistanceExponent
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.Frozen.IsDistanceExponent
+
+@[expose] public section
 
 /-!
 # Frozen definition: `distExp`
@@ -18,7 +22,6 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 noncomputable section
-
 
 namespace HigherDimLQGMetric
 

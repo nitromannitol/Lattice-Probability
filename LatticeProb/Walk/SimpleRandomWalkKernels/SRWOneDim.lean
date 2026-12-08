@@ -9,9 +9,13 @@ proved there transfers.  The consequence recorded here is the sup bound
 `P^n(0, k) ≤ √2 / √(n+1)`, which has no parity restriction because at the times
 and sites where the parity fails the kernel is zero.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDim
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDim
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -108,7 +112,6 @@ theorem srwHeat_one_le (n : ℕ) (j : ℤ) :
       ring
     rw [hval]
     linarith
-
 
 /-! ### The binomial form of the one-dimensional kernel -/
 

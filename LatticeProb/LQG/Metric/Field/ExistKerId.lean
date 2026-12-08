@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistKerId at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.ExistFTC
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistFTC
+
+@[expose] public section
 
 /-!
 # The kernel identity `∫ ∂_re ∂_im φ(x) kerFun 1_{[0,x]} dx = kerFun φ` (task P2-EXIST)

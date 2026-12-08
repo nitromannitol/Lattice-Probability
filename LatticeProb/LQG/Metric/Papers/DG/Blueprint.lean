@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.Blueprint at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Statement.Defs
-import LatticeProb.LQG.Metric.Basic
-import LatticeProb.LQG.Metric.Statement.Dimension
+module
+
+public import LatticeProb.LQG.Dimension.Statement.Defs
+public import LatticeProb.LQG.Metric.Basic
+public import LatticeProb.LQG.Metric.Statement.Dimension
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne: LFPP distances and DG Theorem 1.5 (cited result, explicit hypothesis)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W8 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W7
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: choice of the segment (D93, packet P-8)

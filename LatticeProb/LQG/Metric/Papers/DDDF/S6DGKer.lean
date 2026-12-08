@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DGKer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGWire
-import LatticeProb.LQG.Metric.Field.CircleAvgKolm
-import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGWire
+public import LatticeProb.LQG.Metric.Field.CircleAvgKolm
+public import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc3
+
+@[expose] public section
 
 /-!
 # DGo (3.9)–(3.10) for the free kernel (task P2-DGOKER)

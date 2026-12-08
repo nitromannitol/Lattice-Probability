@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2BridgeLemmas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6EtaVar
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Tele
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6EtaVar
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Tele
+
+@[expose] public section
 
 /-!
 # DZZ Lemmas 2.5, 2.7, 2.8 unconditionally (task P2-DZZPRE2)

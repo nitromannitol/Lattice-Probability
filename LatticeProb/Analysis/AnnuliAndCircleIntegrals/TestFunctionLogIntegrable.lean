@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian
-import LatticeProb.LQG.Metric.Field.WholePlaneCov
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.RotationalAverage
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogPotentialCircle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import LatticeProb.Analysis.AnnuliAndCircleIntegrals.DistributionalLaplacian
+public import LatticeProb.LQG.Metric.Field.WholePlaneCov
+public import LatticeProb.Analysis.AnnuliAndCircleIntegrals.RotationalAverage
+public import LatticeProb.Analysis.AnnuliAndCircleIntegrals.LogPotentialCircle
+
+@[expose] public section
 
 /-!
 # Logarithmic integrability of test functions on the plane

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPhysicalScaleEventually at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScale
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalScale
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
  
 
@@ -22,6 +26,5 @@ theorem laneC_eventually_two_le_K_pow {ε : ℝ} (hε : 0 < ε) :
   exact Filter.eventually_atTop.1 (hlim.eventually_ge_atTop 2)
 
  
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

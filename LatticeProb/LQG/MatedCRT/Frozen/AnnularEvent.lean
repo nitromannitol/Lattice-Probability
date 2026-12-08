@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.AnnularEvent at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
-import LatticeProb.LQG.MatedCRT.Frozen.HitTime
-import LatticeProb.LQG.MatedCRT.Frozen.Annulus
-import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
-import LatticeProb.LQG.MatedCRT.Frozen.Disconnects
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
+public import LatticeProb.LQG.MatedCRT.Frozen.HitTime
+public import LatticeProb.LQG.MatedCRT.Frozen.Annulus
+public import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
+public import LatticeProb.LQG.MatedCRT.Frozen.Disconnects
+
+@[expose] public section
 
 /-!
 # Frozen definition: `LFMultigraph.AnnularEvent`

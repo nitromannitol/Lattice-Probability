@@ -9,8 +9,12 @@ instance of this with `S` the set of terminal values.
 Moved from Parking-Sharpness.
 Later edits: a deprecated import is replaced.
 -/
-import Mathlib.Basic.Real.Pointwise
-import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+module
+
+public import Mathlib.Basic.Real.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
+
+@[expose] public section
 
 open scoped Pointwise
 

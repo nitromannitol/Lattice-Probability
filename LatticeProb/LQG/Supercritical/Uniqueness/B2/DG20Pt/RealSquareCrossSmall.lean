@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.RealSquareCrossSmall at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.RealSquareCrossUniform
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistRateLinear
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.RealSquareCrossUniform
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistRateLinear
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+
+@[expose] public section
 
  
 

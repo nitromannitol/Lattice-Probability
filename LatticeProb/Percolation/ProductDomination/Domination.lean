@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.ProductDomination.Thin
+module
+
+public import LatticeProb.Percolation.ProductDomination.Thin
+
+@[expose] public section
 
 /-!
 # Finite-coordinate domination and projective limits of Bernoulli fields
@@ -21,7 +25,6 @@ open MeasureTheory ProbabilityTheory
 namespace LatticeProb.Percolation.LSS
 
 variable {S : Type}
-
 
 /-- The finite product of probability measures on `ι → Bool`, evaluated on a finite set, as the
 sum of the weights of its elements. -/
@@ -243,7 +246,6 @@ section
 
 open MeasureTheory Set Filter
 open scoped Topology
-
 
 /-- A decreasing sequence of measurable cylinders in `ι → Bool` with empty intersection is
 eventually empty. -/

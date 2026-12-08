@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12S3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: the path surgery reduced to DZZ's one-step claim (P2-DZZ316)

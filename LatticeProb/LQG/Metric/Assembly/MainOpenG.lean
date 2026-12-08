@@ -1,31 +1,35 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.MainOpenG at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Assembly.MainReducedS
-import LatticeProb.LQG.Metric.Papers.CONF.L2_7A
-import LatticeProb.LQG.Metric.Papers.CONF.T1_4
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412mMain
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412nMain
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412kBridge
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412U4
-import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
-import LatticeProb.LQG.Metric.Papers.DFGPS.L217R
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12Blueprint
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V20
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGKer
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412pMain
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412oRK
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Wire
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2Fin
+module
+
+public import LatticeProb.LQG.Metric.Assembly.MainReducedS
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_7A
+public import LatticeProb.LQG.Metric.Papers.CONF.T1_4
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412mMain
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412nMain
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412kBridge
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412U4
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L217R
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12Blueprint
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V20
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGKer
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412pMain
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412oRK
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Wire
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2Fin
+
+@[expose] public section
 
 /-!
 # Theorems 1.1 and 1.2 with the DDDF inputs reduced (status 2026-10-02 17:10)

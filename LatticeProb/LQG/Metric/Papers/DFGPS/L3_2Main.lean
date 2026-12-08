@@ -2,20 +2,24 @@
    source module LQGMetric.Papers.DFGPS.L3_2Main at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Node
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
-import LatticeProb.LQG.Metric.Metric.InternalC
-import Mathlib.Topology.Order.IntermediateValue
-import LatticeProb.LQG.Metric.Field.CircleAvgProc
-import Mathlib.Probability.Moments.Basic
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import Mathlib.Algebra.Order.Field.GeomSum
-import LatticeProb.LQG.Dimension.LFPP.RecordsAux1
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Node
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import Mathlib.Topology.Order.IntermediateValue
+public import LatticeProb.LQG.Metric.Field.CircleAvgProc
+public import Mathlib.Probability.Moments.Basic
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import LatticeProb.LQG.Dimension.LFPP.RecordsAux1
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

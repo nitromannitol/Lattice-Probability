@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.Measurable at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.LFPP.ChainInf
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+module
+
+public import LatticeProb.LQG.Metric.LFPP.ChainInf
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+
+@[expose] public section
 
 /-!
 # Measurability of `D^ε_h`, `lfppCross` and `lfppCrossIn` in the field

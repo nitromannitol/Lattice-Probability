@@ -1,5 +1,9 @@
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteRangeSecondMoment
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPart
+module
+
+public import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteRangeSecondMoment
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPart
+
+@[expose] public section
 
 /-!
 # Thin points of the circle-average approximations of Gaussian multiplicative chaos

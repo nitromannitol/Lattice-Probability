@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/ConcentrationDZZ.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussLipConcentration
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussLipConcentration
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+
+@[expose] public section
 
 /-!
 # Borell–TIS inequality for finite maxima in Gram form

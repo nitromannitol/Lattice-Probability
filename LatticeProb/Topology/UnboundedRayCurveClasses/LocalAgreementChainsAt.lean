@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChains
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChains
+
+@[expose] public section
 
 /-!
 # Gluing along fine chains, pair by pair

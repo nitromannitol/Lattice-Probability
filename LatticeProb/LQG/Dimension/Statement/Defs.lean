@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Statement.Defs at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.EReal.Basic
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Data.EReal.Basic
+
+@[expose] public section
 
 /-!
 # Statement-level definitions

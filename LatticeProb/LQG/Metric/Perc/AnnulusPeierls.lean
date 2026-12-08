@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.AnnulusPeierls at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.AnnulusMain
-import LatticeProb.LQG.Metric.Perc.Peierls
+module
+
+public import LatticeProb.LQG.Metric.Perc.AnnulusMain
+public import LatticeProb.LQG.Metric.Perc.Peierls
+
+@[expose] public section
 
 /-!
 # Peierls bound for good enclosures of a square annulus

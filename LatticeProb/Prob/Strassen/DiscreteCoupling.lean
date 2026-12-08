@@ -1,4 +1,8 @@
-import LatticeProb.Prob.Strassen.MarginalWeights
+module
+
+public import LatticeProb.Prob.Strassen.MarginalWeights
+
+@[expose] public section
 
 /-!
 # D. The discrete coupling on the full space
@@ -31,7 +35,6 @@ private theorem restrict_ext_eq {S : Type} (F : Finset S) (ω : F → Bool) : F.
   funext i
   simp [Finset.restrict, ext, i.2]
 
-
 /-- Extending by `false` preserves the pointwise order: `ω ≤ ω'` gives `ext F ω ≤ ext F ω'`. -/
 private theorem forall_apply_ext_true_imp_of_le {S : Type} (F : Finset S) (ω ω' : F → Bool)
     (h : ω ≤ ω') :
@@ -45,7 +48,6 @@ private theorem forall_apply_ext_true_imp_of_le {S : Type} (F : Finset S) (ω ω
   · rw [dite_eq_right hF] at hs
     exact absurd hs (by simp)
 
-
 /-- Membership in a cylinder over `G ⊆ F` only sees the `F`-coordinates: `ω ∈ cylinder G T ↔ ext F
 (F.restrict ω) ∈ cylinder G T`. -/
 private theorem mem_cylinder_iff_ext_restrict_mem {S : Type} (F G : Finset S) (hGF : G ⊆ F)
@@ -55,7 +57,6 @@ private theorem mem_cylinder_iff_ext_restrict_mem {S : Type} (F G : Finset S) (h
     simp only [StrassenAux.ext, Finset.restrict_def]
     exact dite_eq_left (hGF i.2)
   simp only [cylinder, Set.mem_preimage, h]
-
 
 /-- The real mass of a cylinder event is a sum of pattern weights over the patterns on `F` extending
 into it. -/
@@ -73,7 +74,6 @@ theorem measure_cylinder_toReal_eq_sum_wt {S : Type} (μ : Measure (S → Bool))
   simp only [MeasureTheory.cylinder, Set.mem_preimage, Finset.mem_coe, Finset.mem_filter,
     Finset.mem_univ, true_and]
   exact mem_cylinder_iff_ext_restrict_mem F G hGF T ω
-
 
 /-- The discrete coupling: mass `k y x / D` at `(ext x, ext y)` (first coordinate = large law). -/
 noncomputable def cplMeasure {S : Type} (F : Finset S) (D : ℕ) (k : (F → Bool) → (F → Bool) → ℕ) :
@@ -141,7 +141,6 @@ theorem cplMeasure_prod_univ_eq_sum_div {S : Type} (F : Finset S) (D : ℕ)
   by_cases hx : ext F x ∈ A
   · simp only [hx, ite_true, ENNReal.div_eq_inv_mul, ← Finset.mul_sum, ← Nat.cast_sum]
   · simp only [hx, ite_false, Finset.sum_const_zero]
-
 
 /-- The second marginal of `cplMeasure F D k` on a measurable set `A` is a sum of row sums of `k`
 over patterns landing in `A`, divided by `D`. -/

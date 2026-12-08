@@ -1,8 +1,12 @@
-import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.CircleAvgGaussLim
-import LatticeProb.LQG.Metric.Field.CircleAvgIndep
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.CircleAvgGaussLim
+public import LatticeProb.LQG.Metric.Field.CircleAvgIndep
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 /-!
 # Heat-kernel mollification minus circle average of a whole-plane GFF is centered Gaussian

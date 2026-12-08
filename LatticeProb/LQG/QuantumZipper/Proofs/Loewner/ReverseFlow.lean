@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Loewner.ReverseFlow at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+
+@[expose] public section
 
 /-!
 # Flow properties of the reverse Loewner map

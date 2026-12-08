@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.BubbleHardy at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.MeasureTheory.Integral.CircleIntegral
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
+@[expose] public section
 
 /-!
 # K3-BUB1: Hardy's inequality on an annulus

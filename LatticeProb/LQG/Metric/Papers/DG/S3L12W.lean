@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L12W at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L20B
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L20B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W7
+
+@[expose] public section
 
 /-!
 # DG Lemmas 3.12 and 3.20 at DZZ's internal measure `μIn = dzzMuIn γ W` (P2-DG105h, D105 P9)

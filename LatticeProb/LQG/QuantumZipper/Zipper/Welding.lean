@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Zipper.Welding at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
-import LatticeProb.LQG.QuantumZipper.Loewner.Curves
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
+module
+
+public import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
+public import LatticeProb.LQG.QuantumZipper.Loewner.Curves
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+
+@[expose] public section
 
 /-!
 # Conformal welding and the welding-determined reverse flow

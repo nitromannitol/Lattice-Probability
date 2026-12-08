@@ -5,14 +5,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Order.Interval.Set.ProjIcc
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Correlation inequalities for Bernoulli bond percolation

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentNeg at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Main
+
+@[expose] public section
 
 /-!
 # Negative moments of discrete GMC sums: the bootstrap step (P2-KAHANE3)

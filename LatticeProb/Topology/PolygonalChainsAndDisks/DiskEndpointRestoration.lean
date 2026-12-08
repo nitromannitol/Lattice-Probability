@@ -6,11 +6,13 @@ chains are constructed in neighborhoods of the scaled continua lying inside the
 original disjoint neighborhoods and the open disk. Adding the two radial endpoint
 segments preserves disjointness and leaves only the original endpoints on the circle.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalApproximation
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainEndpoints
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRadialGeometry
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalApproximation
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainEndpoints
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRadialGeometry
 
+@[expose] public section
 
 open Metric Set
 

@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.RieszKernelHolder
-import LatticeProb.Analysis.HessianAndViscosityEstimates.SegmentAveragePotential
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.RieszKernelHolder
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.SegmentAveragePotential
+
+@[expose] public section
 
 /-!
 # Morrey's oscillation estimate on balls

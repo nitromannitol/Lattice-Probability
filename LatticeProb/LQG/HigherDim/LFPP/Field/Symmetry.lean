@@ -2,8 +2,12 @@
    source module HigherDimLFPP.Field.Symmetry at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable), and eLpNorm_eq_lintegral_rpow_enorm_toReal takes the measurability hypothesis. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+@[expose] public section
 
 /-!
 # Similarity symmetries of the white noise (packet P-X2, target T1)

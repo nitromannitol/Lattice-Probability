@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.PittVector at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.PittCore
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.PittCore
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+
+@[expose] public section
 
 /-!
 # Pitt's inequality for smooth monotone functions of a Gaussian vector

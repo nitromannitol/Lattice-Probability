@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Zipper.UnzipInvariance at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and redundant tactic steps are removed. -/
-import LatticeProb.LQG.QuantumZipper.Statements.Thm15
-import LatticeProb.LQG.QuantumZipper.Statements.Thm12
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.Main
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm15
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm12
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.Main
+
+@[expose] public section
 
 /-!
 # `Γ⁰` is invariant under unzipping (blueprint node B1)

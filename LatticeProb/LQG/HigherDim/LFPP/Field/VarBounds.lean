@@ -2,7 +2,11 @@
    source module HigherDimLFPP.Field.VarBounds at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.LogCov
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.LogCov
+
+@[expose] public section
 
 /-!
 # Basic variance bounds: Lemma 3.0 and the single-measure bound (3.12′) (packet P-F2, target T4)

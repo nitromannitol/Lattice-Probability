@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108P2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P1
-import LatticeProb.LQG.Metric.Papers.CONF.S3L33CM
-import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L33CM
+public import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 2: the bump shift (D108 packet P2)

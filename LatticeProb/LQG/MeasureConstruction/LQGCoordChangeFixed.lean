@@ -1,6 +1,10 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassAffine
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassAffine
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-! # The LQG coordinate change for a fixed dilation and translation
 

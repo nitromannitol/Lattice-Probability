@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoiseC1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Proc
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Proc
+
+@[expose] public section
 
 /-!
 # A `C¹` version of DDDF's white-noise field `φ_{a,b}` (task P2-DDDFFIELD, WP-21 `C¹` part)

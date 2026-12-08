@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCCondKernelAeMono at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.Probability.Kernel.Condexp
-import Mathlib.Probability.Kernel.MeasurableIntegral
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.Probability.Kernel.Condexp
+public import Mathlib.Probability.Kernel.MeasurableIntegral
+
+@[expose] public section
 
  
 

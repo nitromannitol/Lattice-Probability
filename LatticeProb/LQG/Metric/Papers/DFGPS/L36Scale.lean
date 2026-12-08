@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L36Scale at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused tactics and simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36Lower
-import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36Lower
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,8 @@
-import LatticeProb.Walk.HarmonicDifference.PairChain
+module
+
+public import LatticeProb.Walk.HarmonicDifference.PairChain
+
+@[expose] public section
 
 /-!
 # Algebraic components of the pair-chain barrier

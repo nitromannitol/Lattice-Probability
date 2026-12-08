@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.TopoDegree at commit 31e7483; only the module paths of local imports are changed.
    v4.35 port: replace deprecated dif_pos with dite_eq_left. -/
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.ContinuousMap.Algebra
+module
+
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.ContinuousMap.Algebra
+
+@[expose] public section
 
 /-!
 # Degree of loops in `ℂ \ {0}` (EXT-CA node T1)

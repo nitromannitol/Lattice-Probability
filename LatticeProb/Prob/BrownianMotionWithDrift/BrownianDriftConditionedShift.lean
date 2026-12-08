@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianExcursions.BrownianDriftExitMoment
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianExcursions.BrownianDriftExitMoment
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
+
+@[expose] public section
 
 /-!
 # Brownian motion with drift conditioned to stay above a negative level: the time to reach a level

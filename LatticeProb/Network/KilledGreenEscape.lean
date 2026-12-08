@@ -23,7 +23,11 @@ vertex still walks out of a finite set and still has a neighbour.
 The connected statements are corollaries: `hesc` is `hG.preconnected x q` for a
 fixed `q ∉ C`, and `hdeg` is `degree_pos_of_ne hG`.
 -/
-import LatticeProb.Network.KilledGreen
+module
+
+public import LatticeProb.Network.KilledGreen
+
+@[expose] public section
 
 open Finset
 open scoped ENNReal

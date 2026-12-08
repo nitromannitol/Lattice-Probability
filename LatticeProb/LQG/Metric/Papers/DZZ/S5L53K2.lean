@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53K2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K1
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117B
-import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB1
+
+@[expose] public section
 
 /-!
 # The proxy mass map in the similarity comparison (P2-DZZ53K, packet P-131C, interface)

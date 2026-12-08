@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8Len at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8Final
-import LatticeProb.LQG.Metric.Meas.UM
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8Final
+public import LatticeProb.LQG.Metric.Meas.UM
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
+
+@[expose] public section
 
 /-!
 # The set of length metrics is universally measurable; `CopyAeLength` (task P2-ANALYTIC)

@@ -25,11 +25,15 @@ with `p_t = covDensity S_t`.
   `hasDerivAt_orthant_covDensity_path`) and `continuousOn_of_dominated` (continuity,
   `continuousOn_orthant_covDensity_path`) for the measure `volume.restrict (Set.Iic b)`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPath
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityMajorant
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityPath
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityMajorant
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+
+@[expose] public section
 
 open MeasureTheory Matrix Topology Filter
 

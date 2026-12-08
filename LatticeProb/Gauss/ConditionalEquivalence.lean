@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.GaussianSpaceShift
+module
+
+public import LatticeProb.Gauss.GaussianSpaceShift
+
+@[expose] public section
 
 /-!
 # Mutual absolute continuity of the conditional laws of a Gaussian family

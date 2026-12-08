@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L5Kernel at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Bridge
-import LatticeProb.LQG.Metric.Field.KilledHeatMeas
-import LatticeProb.LQG.Metric.Field.KilledHeatBound
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
-import LatticeProb.LQG.Metric.Field.ZeroBoundary
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Bridge
+public import LatticeProb.LQG.Metric.Field.KilledHeatMeas
+public import LatticeProb.LQG.Metric.Field.KilledHeatBound
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
+public import LatticeProb.LQG.Metric.Field.ZeroBoundary
+
+@[expose] public section
 
 /-!
 # DZZ's white-noise fields `h̃` (eq:WND_decomposition) and their covariance (P2-DZZPRE, WP-112)

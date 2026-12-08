@@ -4,9 +4,13 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianHarmonicExit.lean, BouRabeeGwynne/HarmonicNearClosureBrownianExit.lean.
 -/
 
-import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedLimit
+module
+
+public import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedLimit
+
+@[expose] public section
 
 /-!
 # Harmonic exit identities on path space

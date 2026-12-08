@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightWind at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FieldLawlerSubSepWind
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FieldLawlerSubSepWind
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
 /-!
 # GM S2.4d, topological part: loops near a circle disconnect an annulus (task P2-TIGHT)

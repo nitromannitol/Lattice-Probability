@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5WallSim3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim2
+
+@[expose] public section
 
 /-!
 # P-317K-SIM, part 3: the one-scale window of the target wall on the original space

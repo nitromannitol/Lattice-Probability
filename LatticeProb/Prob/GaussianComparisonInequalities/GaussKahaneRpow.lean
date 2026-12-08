@@ -3,7 +3,11 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/KahaneRpow.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneVector
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality for the moments `y ↦ y^q`, `q ∉ (0, 1)`

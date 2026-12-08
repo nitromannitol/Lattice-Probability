@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.Disconnect at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Topology.Path
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Complex.Basic
-import LatticeProb.LQG.Metric.Statement.Metric
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Complex.Basic
+public import LatticeProb.LQG.Metric.Statement.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

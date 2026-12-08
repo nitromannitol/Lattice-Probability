@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.DFLem71Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.WeylCont
+module
+
+public import LatticeProb.LQG.Metric.Metric.WeylCont
+
+@[expose] public section
 
 /-!
 # DF Lemma 7.1, deterministic tools: exits, the local comparison, the chain bound

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W11
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W11
+
+@[expose] public section
 
 /-!
 # D97, packet P-1: no mass of the approximations escapes to `∂𝕍`; `IsChaosLimit` for `M^W`

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
-import LatticeProb.Gauss.PairingSigmaAlgebraShift
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricUniv
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+public import LatticeProb.Gauss.PairingSigmaAlgebraShift
+
+@[expose] public section
 
 /-!
 # Locality of the Weyl scaling of the LQG metric by a deterministic continuous function

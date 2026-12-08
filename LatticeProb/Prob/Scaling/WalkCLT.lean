@@ -10,7 +10,11 @@ lazy random walk needs. All five lemmas are fully generic: none of them has any 
 Moved from Parking-Sharpness.
 Later edits: deprecated lemma names are replaced.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Filter Topology
 

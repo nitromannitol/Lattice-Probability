@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53V1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, proof: lower bound on the variance of the `η` band (P-131V, D131 §3)

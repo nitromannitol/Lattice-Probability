@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43cMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cAsm
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bDense
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cAsm
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bDense
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.3, assembly (task P2-M2N3)

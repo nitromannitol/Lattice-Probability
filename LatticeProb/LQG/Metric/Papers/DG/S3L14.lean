@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L14 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L13
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L13
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.14 (rectangle distances at all scales `2^{-m} ≤ ε^β`) (P2-DG105i)

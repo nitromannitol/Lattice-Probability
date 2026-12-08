@@ -22,8 +22,12 @@ final step needs the Gaussian orthant probability to be left-continuous at `t = 
   `tendsto_multivariateGaussian_orthant_path` : the portmanteau theorem gives
   `N(0, S_t)(orthant) → N(0, S)(orthant)` as `t ↑ 1`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped Matrix
@@ -88,7 +92,6 @@ theorem charFun_multivariateGaussian_zero {n : ℕ} {S : Matrix (Fin n) (Fin n) 
   rw [charFun_multivariateGaussian hS]
   simp [sub_eq_add_neg]
 
-
 /-- The quadratic form `ξᵀ S_t ξ` along the smart path is continuous in `t`. -/
 theorem continuous_dotProduct_normalComparisonSmartPath {n : ℕ} (v : ℝ)
     (S : Matrix (Fin n) (Fin n) ℝ) (ξ : EuclideanSpace ℝ (Fin n)) :
@@ -116,7 +119,6 @@ theorem tendsto_charFun_multivariateGaussian_path {n : ℕ} {v : ℝ} (hv : 0 �
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact (charFun_multivariateGaussian_zero
     (normalComparisonSmartPath_posSemidef hS hv ht) ξ).symm
-
 
 /-! ### Weak convergence along the path -/
 

@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.Defs at commit 31e7483; only the module paths of local imports are changed.
    Changed: docstring wording of T4_2. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Blueprint.GMWeakUniqueness
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
-import LatticeProb.LQG.Metric.Blueprint.CONFResults
-import LatticeProb.LQG.Metric.Papers.GM.S3.SigmaMod
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Blueprint.GMWeakUniqueness
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
+public import LatticeProb.LQG.Metric.Blueprint.CONFResults
+public import LatticeProb.LQG.Metric.Papers.GM.S3.SigmaMod
+
+@[expose] public section
 
 /-!
 # GM §3 definitions and the M2 node statements (task P2-M2A, WP-M2a, row 1 of `blueprint/M2.md`)

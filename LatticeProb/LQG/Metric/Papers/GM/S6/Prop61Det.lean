@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.Prop61Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S6.Thm19
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Thm19
+
+@[expose] public section
 
 /-!
 # GM Proposition 6.1, deterministic steps 2–4 (task P2-M2O)

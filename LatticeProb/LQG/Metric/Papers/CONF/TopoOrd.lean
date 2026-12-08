@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.TopoOrd at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCore
-import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdRay
-import LatticeProb.LQG.Metric.Papers.CONF.Lift
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCore
+public import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdRay
+public import LatticeProb.LQG.Metric.Papers.CONF.Lift
+
+@[expose] public section
 
 /-!
 # TOPO-ORD (D-D2, DV-CONF-AN2) and the unconditional CONF L2.5′

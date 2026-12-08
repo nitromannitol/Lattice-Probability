@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.GFFInvariance at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.GFF
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Invariances of the whole-plane GFF (task P2-FINV)

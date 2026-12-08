@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.ReplacedDefs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.Lateral
-import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.Lateral
+public import LatticeProb.LQG.MatedCRT.GMCFacts.RadialProcess
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
+
+@[expose] public section
 
 /-!
 # The whole-plane GFF with replaced radial part: definitions and pairings

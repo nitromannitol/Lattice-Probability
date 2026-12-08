@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut2L514 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Out
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Bump
-import LatticeProb.LQG.Metric.Metric.WeylPathLength
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Out
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Bump
+public import LatticeProb.LQG.Metric.Metric.WeylPathLength
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.14, second assertion

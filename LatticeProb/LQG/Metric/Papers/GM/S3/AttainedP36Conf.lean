@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.AttainedP36Conf at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36Det
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36Det
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
+
+@[expose] public section
 
 /-!
 # GM Prop 3.6, Step 1: geodesic confinement (task P2-M2F2, WP-M2f, row 8 of `blueprint/M2.md`)

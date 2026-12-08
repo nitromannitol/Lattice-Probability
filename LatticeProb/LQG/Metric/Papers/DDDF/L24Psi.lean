@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L24Psi at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable). -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L23
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Integral.ExpDecay
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 24, first step: `Var log L^{(k)}_{1,1}(ψ) ≤ C k` (`k ≥ 1`)

@@ -1,34 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Inputs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Defs
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
-import Mathlib.Probability.Kernel.Condexp
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Defs
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
+public import Mathlib.Probability.Kernel.Condexp
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -97,7 +77,6 @@ def EfronFactorsAt (ξ : ℝ) (Qψ : PsiParams) {Ω : Type*} [MeasurableSpace Ω
       ENNReal.ofReal B)
 
  
-
 
 def EfronFactors (ξ : Ioi (0 : ℝ)) (Qψ : PsiParams) (p : ℝ) : Prop :=
   ∀ C : ℝ, 0 ≤ C → ∃ N₁ N₂ a : ℝ, ∃ K₀ : ℕ, 0 < a ∧

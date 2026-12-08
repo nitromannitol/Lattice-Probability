@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR4a at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR3b
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR2c
-import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
-import LatticeProb.LQG.Metric.Papers.DGo.Smoothness
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
-import LatticeProb.LQG.Metric.Papers.DZZ.S2ContBox
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR3b
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR2c
+public import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
+public import LatticeProb.LQG.Metric.Papers.DGo.Smoothness
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2ContBox
+
+@[expose] public section
 
 /-!
 # A continuous version of `ĥ^D_δ` on a box (task P2-HEAT3, packet R4)

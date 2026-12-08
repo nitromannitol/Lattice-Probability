@@ -22,9 +22,13 @@ is not a point mass. So `a₀` is a quarter of that mass and serves every small 
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.MomentInequalities.NearFamily
-import LatticeProb.Prob.MomentInequalities.ConvexProduct
-import Mathlib.Probability.Moments.Variance
+module
+
+public import LatticeProb.Prob.MomentInequalities.NearFamily
+public import LatticeProb.Prob.MomentInequalities.ConvexProduct
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal

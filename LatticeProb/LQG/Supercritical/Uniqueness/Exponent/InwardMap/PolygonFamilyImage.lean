@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.PolygonFamilyImage at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.CanonicalCuts
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.CanonicalCuts
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -53,6 +52,5 @@ theorem canonicalImagePolygonFamily_last (a : ℚ) (P : Exponent.PolygonalCost.R
     (canonicalImagePolygonFamily a P).paths (Fin.last P.edges) =
       mappedSingleton a (P.vertices (Fin.last P.edges)) := by
   simp [canonicalImagePolygonFamily]
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

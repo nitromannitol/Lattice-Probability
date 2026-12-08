@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent3Wn at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Vague
-import LatticeProb.LQG.Metric.Dimension.GMCIdentL1
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Vague
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentL1
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+
+@[expose] public section
 
 /-!
 # Law transfer, part 3: inputs of the identification for the white-noise field (P2-GMCID3)

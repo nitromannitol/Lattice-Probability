@@ -1,38 +1,42 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.FieldMax at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldOsc
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.Dimension.Gaussian.Concentration
-import LatticeProb.LQG.Dimension.Blueprint.Gaussian
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Probability.Moments.MGFAnalytic
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Probability.Distributions.Gaussian.Fernique
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldOsc
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.Dimension.Gaussian.Concentration
+public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Probability.Moments.MGFAnalytic
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # DDDF Prop. 2, (2.10): the maximum tail of `φ_{0,n}` (task P2-DDDFFIELD, WP-94)

@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialBudget
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialBudget
+
+@[expose] public section
 
 /-!
 # Conditional exponential series

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.GraphCov at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Node `L32g`: the graph covariance limit (Lemma 3.2, `g = 0`)
@@ -203,7 +207,6 @@ lemma integral_lk (c : ℝ) : ∫ u, lk c u = 2 * π * |c| := by
   simp_rw [lk_abs_right] at h
   rw [h, integral_lk_Ioi]; ring
 
-
 /-! ## 2. Segment combinations -/
 
 lemma logCov_cons_left (p : ℝ × ℂ × ℂ) (c e : SegComb) :
@@ -321,7 +324,6 @@ lemma graphComb_eq (M : ℕ) (δ : ℝ) (f : ℝ → ℝ) : graphComb M δ f = p
   rw [graphVerts_eq, edges_map_range, List.map_map]
   refine List.map_congr_left (fun i _ => ?_)
   simp only [Function.comp, Nat.cast_add, Nat.cast_one]
-
 
 /-! ## 3. From segment sums to double integrals -/
 
@@ -548,7 +550,6 @@ theorem logCov_four {M₁ M₂ M₃ M₄ : ℕ} (h₁ : 0 < M₁) (h₂ : 0 < M�
   rw [← intervalIntegral.integral_sub j₁₃ j₁₄, ← intervalIntegral.integral_sub (j₁₃.sub j₁₄) j₂₃,
     ← intervalIntegral.integral_add ((j₁₃.sub j₁₄).sub j₂₃) j₂₄]
   congr 1; funext y; ring
-
 
 /-! ## 4. Curves `A(x) + i δ F(x)` and the substitution -/
 

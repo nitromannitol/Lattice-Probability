@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGraph at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and an unused simp argument is removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2EdgeGraph
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFModel
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2EdgeGraph
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFModel
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

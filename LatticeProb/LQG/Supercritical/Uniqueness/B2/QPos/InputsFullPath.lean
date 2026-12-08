@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.InputsFullPath at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsJoint
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointRadiusGap
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsJoint
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointRadiusGap
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -15,9 +18,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.QPos.Inputs
 
  
-
-
-
 
 def DGFFWhiteNoiseFullPathComparison : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),

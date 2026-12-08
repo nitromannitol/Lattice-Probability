@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P28U1Mean at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Sum
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsABWire
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11Xi
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Sum
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsABWire
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11Xi
+
+@[expose] public section
 
 /-!
 # DDDF Prop 28 Part 1 Step 1 for the family: the mean of the chaining sum (task P2-DDDF28U)

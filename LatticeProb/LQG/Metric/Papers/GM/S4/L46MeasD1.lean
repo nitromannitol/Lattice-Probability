@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasD1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB4
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB4
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.6 (b): `Stab_{k,r}(z)` without the nested quantifier (task P2-E3c)

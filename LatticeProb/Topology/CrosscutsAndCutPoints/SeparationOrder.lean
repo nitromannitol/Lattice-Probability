@@ -1,4 +1,8 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutPoints
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutPoints
+
+@[expose] public section
 
 /-!
 # Sides of the cut points of a continuum with exactly two non-cut points

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4PairOneA at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4RegWG
-import LatticeProb.LQG.Metric.Papers.GM.S4.IterateWitness
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4RegWG
+public import LatticeProb.LQG.Metric.Papers.GM.S4.IterateWitness
+
+@[expose] public section
 
 /-!
 # `T4_2PairOne` at a fixed scale: from Prop 4.17 to the witness (DEC-89, packet C, last step)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13G4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13, cell geometry IV: the door between two good neighbouring cells (P2-DZZ313G)

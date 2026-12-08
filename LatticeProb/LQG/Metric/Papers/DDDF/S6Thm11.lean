@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm11 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6T20Done
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
-import LatticeProb.LQG.Metric.LFPP.Tight
-import Mathlib.MeasureTheory.Measure.Portmanteau
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6T20Done
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
+public import LatticeProb.LQG.Metric.LFPP.Tight
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 1 (1) from the uniform Hölder bounds (task P2-DDDF6e, packet O7)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.GermSplitA at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
-import LatticeProb.LQG.Metric.Field.MarkovHarm
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
-import LatticeProb.LQG.Metric.Papers.GM.S2.BilipLocal
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
+public import LatticeProb.LQG.Metric.Field.MarkovHarm
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+public import LatticeProb.LQG.Metric.Papers.GM.S2.BilipLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

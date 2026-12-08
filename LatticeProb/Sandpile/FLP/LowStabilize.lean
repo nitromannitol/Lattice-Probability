@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FdBR.Stabilize
-import LatticeProb.Sandpile.RadiusConsequences
+module
+
+public import LatticeProb.Sandpile.FdBR.Stabilize
+public import LatticeProb.Sandpile.RadiusConsequences
+
+@[expose] public section
 
 /-!
 # Stabilization of low backgrounds with extra chips at the origin

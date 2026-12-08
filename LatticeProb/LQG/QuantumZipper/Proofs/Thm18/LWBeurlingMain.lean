@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.LWBeurlingMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWFarDefs
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingODE
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingDeriv
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingCut
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingExt
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingLogPolar
-import Mathlib.Analysis.Complex.Harmonic.Analytic
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWFarDefs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingODE
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingDeriv
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingCut
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingExt
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.LWBeurlingLogPolar
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

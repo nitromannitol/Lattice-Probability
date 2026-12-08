@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DiamSum at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamLvl
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamLvl
+
+@[expose] public section
 
 /-!
 # DDDF Prop 27, Step 1: the mean of the diameter, `eq:SumObtained` (task P2-DDDF6d)

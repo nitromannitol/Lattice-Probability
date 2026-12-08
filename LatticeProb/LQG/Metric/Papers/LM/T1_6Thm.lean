@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_6Thm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.6 from LM Lemma 4.2: the assembly (task P2-LM16)

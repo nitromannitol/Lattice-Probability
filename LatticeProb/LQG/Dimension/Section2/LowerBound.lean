@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Section2.LowerBound at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Section2.LowerBoundAux
+module
+
+public import LatticeProb.LQG.Dimension.Section2.LowerBoundAux
+
+@[expose] public section
 
 /-!
 # Lemma 2.2: `a_n ≥ 3 · 2^{-13/3} n`

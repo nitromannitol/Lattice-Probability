@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53X4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53V1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9B
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D125C
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53V1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D125C
+
+@[expose] public section
 
 /-!
 # P-131S (4): the scaling coupling for DZZ's η-chaos on the small side, all `‖a‖ ≤ 1`

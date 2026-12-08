@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.WeylBasic at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Metric
-import LatticeProb.LQG.Metric.Metric.CurveNatural
-import LatticeProb.LQG.Metric.Metric.Geodesic
+module
+
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+
+@[expose] public section
 
 /-!
 # Weyl scaling `e^{ξ f}·D`: basic deterministic identities

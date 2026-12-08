@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR3b at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR3a
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR3a
+
+@[expose] public section
 
 /-!
 # DGo (3.9) on every square (task P2-HEAT3, packet R3, part 2)

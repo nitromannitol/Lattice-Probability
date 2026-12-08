@@ -21,8 +21,12 @@ docstring of `NormalComparison.lean`: the multivariate density
 probability, and the double integration by parts that identifies it with the
 boundary integral.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonScale
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonScale
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal MatrixOrder Matrix

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentLim at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: the measurability argument of tendsto_integral_of_L1' (dropped from its signature) removed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentCirc
-import LatticeProb.LQG.Metric.Dimension.GMCIdentExp
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentCirc
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentExp
+
+@[expose] public section
 
 /-!
 # The limit `r → 0` of the circle step at a fixed point (P2-GMCID, D67)

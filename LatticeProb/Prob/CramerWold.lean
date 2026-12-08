@@ -14,7 +14,11 @@ carry the product measurable structure, not the Euclidean inner product, so the
 device is also recorded on `Fin m → ℝ`, transported along the continuous linear
 equivalence with `EuclideanSpace ℝ (Fin m)` by the continuous mapping theorem.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology Complex
 

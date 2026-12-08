@@ -1,6 +1,10 @@
-import LatticeProb.Gauss.CircleAverageCovariance
-import LatticeProb.Gauss.GaussianBorelCantelli
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+module
+
+public import LatticeProb.Gauss.CircleAverageCovariance
+public import LatticeProb.Gauss.GaussianBorelCantelli
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+
+@[expose] public section
 
 /-!
 # The law of the circle averages about the origin of a whole-plane GFF

@@ -13,8 +13,12 @@ nonnegativity and continuity of the bivariate density along the path.
 obtained from `integral_bivariateGaussDensity_le` at correlation `T r < 1` after the
 substitution `t = T u`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthant
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthant
+
+@[expose] public section
 
 namespace LatticeProb
 

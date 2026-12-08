@@ -2,9 +2,13 @@
    source module LQGMetric.Papers.DG.L3_1C2 at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: the measurability arguments of tendstoInMeasure_of_tendsto_eLpNorm (dropped from its signature) removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.L3_1C1
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1C1
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.1, the pair `(h, ĥ)`: circle averages of the white-noise GFF (task P2-DG105e, D109)

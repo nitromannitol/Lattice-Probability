@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29Asm at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Ker
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Sq
-import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalTail
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Ker
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Sq
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalTail
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 29 on `(−1,2)²`: assembly of the coupling (R4)

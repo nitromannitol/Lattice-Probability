@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent4Circ at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.Metric.Dimension.GMCIdentMain
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentMain
+
+@[expose] public section
 
 /-!
 # Identification for the white-noise field, part 1: the circle step and the DCT step

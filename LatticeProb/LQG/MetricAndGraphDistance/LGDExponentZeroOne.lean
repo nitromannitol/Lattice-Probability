@@ -1,9 +1,13 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentLQGLimit
-import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentSimilarity
-import LatticeProb.LQG.MetricAndGraphDistance.LGDMeasurableInMeasure
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneProfileLaw
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentLQGLimit
+public import LatticeProb.LQG.MetricAndGraphDistance.LGDExponentSimilarity
+public import LatticeProb.LQG.MetricAndGraphDistance.LGDMeasurableInMeasure
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneProfileLaw
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+
+@[expose] public section
 
 /-!
 # The Liouville graph distance exponent between `0` and `1` for the whole-plane GFF

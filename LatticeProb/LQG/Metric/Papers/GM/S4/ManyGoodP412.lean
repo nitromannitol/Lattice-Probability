@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.ManyGoodP412 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGood
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGood
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12: the statement (for WP-M2k)

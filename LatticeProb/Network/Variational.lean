@@ -23,7 +23,11 @@ resistance.
 Sums run over ordered pairs, so every energy here is twice the Dirichlet
 energy; see `LatticeProb/Network/Basic.lean`.
 -/
-import LatticeProb.Network.KilledGreen
+module
+
+public import LatticeProb.Network.KilledGreen
+
+@[expose] public section
 
 open Finset
 open scoped Classical

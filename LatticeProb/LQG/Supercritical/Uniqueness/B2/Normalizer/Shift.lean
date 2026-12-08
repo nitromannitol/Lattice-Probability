@@ -1,20 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Normalizer.Shift at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Normalizer.Window
-import LatticeProb.LQG.Metric.LFPP.WeylField
-import LatticeProb.LQG.Metric.LFPP.WeylBounds
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M7
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Normalizer.Window
+public import LatticeProb.LQG.Metric.LFPP.WeylField
+public import LatticeProb.LQG.Metric.LFPP.WeylBounds
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M7
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

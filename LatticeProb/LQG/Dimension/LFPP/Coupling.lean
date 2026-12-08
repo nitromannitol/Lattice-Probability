@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Coupling at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux3
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux4
-import LatticeProb.LQG.Dimension.Gaussian.Basic
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux3
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux4
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+
+@[expose] public section
 
 /-!
 # Node `C36` (`Draft.CouplingAtPoints`): the coupling (3.6) at finitely many points

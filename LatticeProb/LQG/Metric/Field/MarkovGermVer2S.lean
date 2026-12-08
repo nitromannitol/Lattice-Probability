@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer2S at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2A
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2A
+
+@[expose] public section
 
 /-!
 # A Schur bound for the logarithmic covariance (task P2-MKD2)

@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+
+@[expose] public section
 
 /-!
 # Weyl composition for the outer scaling, LP
@@ -528,7 +532,6 @@ theorem IsEuclideanLengthMetric.weylScaling_innerDist_le_direct {D : ℂ → ℂ
     exact hC
   rw [← hcongr]
   exact le_of_forall_ofReal_mul_le hCfin hρ
-
 
 /-- Continuity of the Weyl-scaled metric composition in the outer variable: the same binders and
 conclusion as in the source, with the predicates `IsEuclideanLengthMetric` and `weylScaling` of `LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean`. -/

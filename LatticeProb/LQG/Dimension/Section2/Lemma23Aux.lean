@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Section2.Lemma23Aux at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Lemma23
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
-import LatticeProb.LQG.Dimension.Section2.ZCovPSD
-import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Lemma23
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+public import LatticeProb.LQG.Dimension.Section2.ZCovPSD
+public import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # Auxiliary lemmas for Lemma 2.3

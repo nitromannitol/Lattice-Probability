@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43Frk at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43CM
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43CM
+
+@[expose] public section
 
 /-!
 # GM §5.2: the event `𝔈_r` and the Radon–Nikodym bound (5.5) (task P2-M2N, WP-M2n)

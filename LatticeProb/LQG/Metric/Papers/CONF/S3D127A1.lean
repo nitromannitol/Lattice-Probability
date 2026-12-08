@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127A1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatSqStop
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatSqStop
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

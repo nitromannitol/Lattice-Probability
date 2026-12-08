@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+
+@[expose] public section
 
 /-! # The γ-Liouville quantum gravity area measure: general definitions
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate6L411 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond7
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond7
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.11 for every `a ∈ (0, a₀]` (P2-M2K6)

@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.BallExitOscillationLimit
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.BallExitOscillationLimit
+
+@[expose] public section
 
 /-! # Exterior clock bounds under path convergence -/
 

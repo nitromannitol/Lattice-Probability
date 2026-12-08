@@ -1,28 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedPolar at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -140,7 +126,6 @@ lemma heatKernel_add_real' (ε : ℝ) (hε : 0 < ε) (z : ℂ) (r : ℝ) :
 
  
 
-
 theorem ae_pairing_eq_polarInt_pt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {g : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ} (hg : IsWholePlaneGFF g P)
     (hH : IsCircleAvgVersion g P H) (w : ℝ → ℝ → ℝ) (ε : ℝ) (hε : 0 < ε) (z : ℂ) (φ : TestC)
@@ -162,7 +147,6 @@ theorem ae_pairing_eq_polarInt_pt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Me
     _ = _ := by ring
 
  
-
 
 theorem ae_pairing_eq_polarInt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {g : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ} (hg : IsWholePlaneGFF g P)

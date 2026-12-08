@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L214P2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L214P1
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
-import LatticeProb.LQG.Metric.Topo.ArcDisconnect
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L214P1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+public import LatticeProb.LQG.Metric.Topo.ArcDisconnect
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

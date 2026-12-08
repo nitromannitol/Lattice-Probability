@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.RandomDistVersion at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.RandomDist
-import LatticeProb.LQG.Metric.Field.RandomDistComplete
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import LatticeProb.LQG.Metric.Field.RandomDist
+public import LatticeProb.LQG.Metric.Field.RandomDistComplete
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+@[expose] public section
 
 /-!
 # Versions: from a process indexed by test functions to a random distribution

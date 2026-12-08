@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate3GeoC at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoB
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoB
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.20, the `Stab`-piece: `Stab_{k,r}(z) ∩ F_k ∈ 𝓕_{k+1}` a.s. (D81, G2)

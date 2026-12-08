@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Junc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Sep
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Sep
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the junction of a path with `V_{ρr}(z)` (task P2-M2L58)

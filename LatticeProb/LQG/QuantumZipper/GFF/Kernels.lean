@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.GFF.Kernels at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
 
 /-!
 # Green's functions on `ℍ` and admissible measures

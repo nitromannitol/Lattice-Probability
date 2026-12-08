@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8CondBd at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Prob.CondCopies
+module
+
+public import LatticeProb.LQG.Metric.Prob.CondCopies
+
+@[expose] public section
 
 /-!
 # LM Lemma 5.1 (`lem-cond-bded`), abstract form: a first step of LM Theorem 1.7 (task P2-LMC18)

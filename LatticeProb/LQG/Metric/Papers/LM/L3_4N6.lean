@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4N6 at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_4N5
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4N5
+
+@[expose] public section
 
 /-!
 # `𝔥^r(0) = h_r(0)` (`LMHarmCenterLeaf`), proved

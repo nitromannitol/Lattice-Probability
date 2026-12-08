@@ -2,8 +2,12 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneInterp
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneInterp
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality for Gaussian vectors

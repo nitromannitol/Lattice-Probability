@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent4LGD at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Dy
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasQ
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Dy
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasQ
+
+@[expose] public section
 
 /-!
 # Law transfer of the LGD event (P2-GMCID4, D85, handoff/P2-GMCID3.md "T2 consumers")

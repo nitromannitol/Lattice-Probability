@@ -1,8 +1,12 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricGoodCircle
-import LatticeProb.LQG.InternalMetric.AnnulusIterateNoGood
-import LatticeProb.LQG.InternalMetric.InternalMetricCircleChainUpper
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_4
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricGoodCircle
+public import LatticeProb.LQG.InternalMetric.AnnulusIterateNoGood
+public import LatticeProb.LQG.InternalMetric.InternalMetricCircleChainUpper
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_4
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+
+@[expose] public section
 
 /-!
 # Upper tail of the internal distance of two sets: one scale parameter

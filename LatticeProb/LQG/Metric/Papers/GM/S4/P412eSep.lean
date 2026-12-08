@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eSep at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCollar
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eArcs
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cInt
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
-import LatticeProb.LQG.Metric.Topo.CrosscutTheta
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCollar
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eArcs
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cInt
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+public import LatticeProb.LQG.Metric.Topo.CrosscutTheta
+
+@[expose] public section
 
 /-!
 # GM L4.13′, separation step (l. 2081–2082) for filled metric balls

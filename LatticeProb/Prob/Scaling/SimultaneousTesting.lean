@@ -2,9 +2,13 @@
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Bases
+module
+
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Bases
+
+@[expose] public section
 
 open MeasureTheory TopologicalSpace
 namespace LatticeProb.Scaling.SimultaneousTesting

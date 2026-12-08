@@ -19,7 +19,11 @@ differ may still reveal a common law: in the lattice application `X (y, j)` is
 the site the `j`-th departure from `y` moves to, whose law depends on `y`,
 while `g (y, j) z = z - y` is the step, whose law does not.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
+
+@[expose] public section
 
 noncomputable section
 

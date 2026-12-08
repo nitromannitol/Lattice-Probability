@@ -3,10 +3,14 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/AssociationFun.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussAssociationEvents
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.Order.Interval.Finset.Defs
-import Mathlib.Data.Int.Interval
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussAssociationEvents
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 /-!
 # Pitt's theorem for bounded monotone functions of a Gaussian vector

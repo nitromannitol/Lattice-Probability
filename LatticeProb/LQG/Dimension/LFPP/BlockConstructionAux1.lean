@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.BlockConstructionAux1 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+
+@[expose] public section
 
 /-!
 # Node `B57`, auxiliary file 1: Riemann weights, similarities and gluing of polygons

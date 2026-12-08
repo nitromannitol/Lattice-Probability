@@ -1,7 +1,11 @@
-import LatticeProb.Walk.GraphClocks.ConstantStepMeasurable
-import LatticeProb.Topology.StoppedKnotsAndSegments.KnotReparametrization
-import Mathlib.Topology.LocallyFinite
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.Walk.GraphClocks.ConstantStepMeasurable
+public import LatticeProb.Topology.StoppedKnotsAndSegments.KnotReparametrization
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 /-! # Continuous constant-step interpolation -/
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ConstrainedCovMeas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.HeatKernel
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.HeatKernel
+
+@[expose] public section
 
 /-!
 # Segment combinations on a common edge index: probability, growth, couplings, crude bounds

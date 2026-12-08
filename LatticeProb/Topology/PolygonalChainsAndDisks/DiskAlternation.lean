@@ -6,10 +6,12 @@ finite polygonal arcs at their original circle endpoints. Prune the first
 finite chain, preserving strict nonendpoint interior. The original-circle
 endpoint parity jump for that chain contradicts the avoiding second disk path.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskContinuaArcs
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskPolygonalAlternation
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskContinuaArcs
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskPolygonalAlternation
 
+@[expose] public section
 
 namespace LatticeProb.Topology
 open Set LatticeProb.Topology LatticeProb.Topology.PolygonalParity

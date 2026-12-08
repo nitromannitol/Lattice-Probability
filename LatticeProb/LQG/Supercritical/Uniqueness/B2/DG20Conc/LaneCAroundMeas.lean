@@ -1,17 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCAroundMeas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLFPPMetricMeas
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundWitness
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLFPPMetricMeas
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundWitness
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

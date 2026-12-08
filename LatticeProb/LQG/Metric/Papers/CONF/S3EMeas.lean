@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3EMeas at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412jEDet
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Papers.CONF.S3L34
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412jEDet
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L34
+
+@[expose] public section
 
 /-!
 # CONF C:1150–1154, 1270: `E_r(z)` is determined by `(h − h_r(z))` on an annulus

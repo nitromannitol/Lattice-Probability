@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredIncrementZero
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredIncrementZero
+
+@[expose] public section
 
 /-! # Covariance of separated circle-average increments -/
 

@@ -3,12 +3,16 @@
    sample space of `CircleAverageSupBoundModel`, `exists_circleAvgVersion_normalized` and
    `circleAverageSupBound_of_model` may lie in any universe (the source states them for `Type`).
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
-import LatticeProb.LQG.MatedCRT.GMS4b.Lemma47
-import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
-import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+module
+
+public import LatticeProb.LQG.MatedCRT.Frozen.IsMatingOfTreesCoupling
+public import LatticeProb.LQG.MatedCRT.GMS4b.Lemma47
+public import LatticeProb.LQG.MatedCRT.LQGCone.AreaBridge
+public import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+
+@[expose] public section
 
 /-!
 # Model-specific inputs for [18] Lemma 4.7

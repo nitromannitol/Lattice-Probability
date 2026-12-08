@@ -1,48 +1,52 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent4Fact at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Vague
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Exp
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.Metric.Dimension.GMCIdentCirc
-import LatticeProb.LQG.Metric.Field.WhiteNoise
-import Mathlib.Probability.ConditionalExpectation
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import LatticeProb.LQG.Metric.Dimension.GMCSqRate
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
-import LatticeProb.LQG.Metric.Dimension.GMCSqCov
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Analysis.Complex.Schwarz
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
-import LatticeProb.LQG.Metric.Dimension.GMCSqLip
-import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
-import LatticeProb.LQG.Metric.Gaussian.PittVector
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Dimension.GMCTest
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
-import LatticeProb.LQG.Metric.Gaussian.SupTailField
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Vague
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Exp
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentCirc
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+public import Mathlib.Probability.ConditionalExpectation
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import LatticeProb.LQG.Metric.Dimension.GMCSqRate
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCov
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Analysis.Complex.Schwarz
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+public import LatticeProb.LQG.Metric.Dimension.GMCSqLip
+public import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
+public import LatticeProb.LQG.Metric.Gaussian.PittVector
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Dimension.GMCTest
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
+public import LatticeProb.LQG.Metric.Gaussian.SupTailField
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # The DZZ factorization `M_γ = e^{γ h̃_δ − γ²/2 Var h̃_δ} M̃_{γ,δ}` (P2-GMCID4, item 4b)

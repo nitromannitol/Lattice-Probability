@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.CoordApprox at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Scale
-import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Scale
+public import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+
+@[expose] public section
 
 /-!
 # Pairings of the field as limits of coordinates of `pairJ ⊤` (D90)

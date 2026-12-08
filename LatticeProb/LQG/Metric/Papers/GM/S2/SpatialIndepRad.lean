@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepRad at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMV
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMV
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 /-!
 # Radial test functions and point values of harmonic distributions

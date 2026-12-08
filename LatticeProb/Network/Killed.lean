@@ -18,9 +18,13 @@ the first-step recursion.  Everything below is proved from that recursion.
   sums of the survival probability are bounded and the killed Green function is
   finite.
 -/
-import LatticeProb.Network.Basic
-import LatticeProb.Graph.Odometer
-import LatticeProb.Graph.HeatBasic
+module
+
+public import LatticeProb.Network.Basic
+public import LatticeProb.Graph.Odometer
+public import LatticeProb.Graph.HeatBasic
+
+@[expose] public section
 
 open Finset
 open scoped ENNReal
@@ -275,7 +279,6 @@ theorem heat_reversible (k : ℕ) (x y : V) :
   rw [killedHeat_univ, killedHeat_univ] at h
   exact h
 
-
 /-! ### The survival probability -/
 
 /-- The survival probability `P_x(τ_C > k) = ∑_{v ∈ C} p^C_k(x,v)`. -/
@@ -375,7 +378,6 @@ theorem survival_antitone (C : Finset V) {m n : ℕ} (hmn : m ≤ n) (x : V) :
       · have : m = n + 1 := by omega
         subst this
         exact le_refl _
-
 
 /-! ### Exponential decay of the survival probability -/
 
@@ -487,7 +489,6 @@ theorem survival_le_pow {C : Finset V} {N : ℕ} {θ : ℝ} (hθ0 : 0 ≤ θ)
         _ ≤ θ * θ ^ j := by
             exact mul_le_mul_of_nonneg_left (ih k x) hθ0
         _ = θ ^ (j + 1) := by ring
-
 
 /-! ### Summability of the killed Green function -/
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4Meas at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
-import LatticeProb.LQG.Metric.Field.GFFInvariance
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+
+@[expose] public section
 
 /-!
 # Inputs of `T4_2PairOne` (DEC-89, packet C): measurability and the far normalization

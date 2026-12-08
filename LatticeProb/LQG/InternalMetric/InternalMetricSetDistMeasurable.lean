@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricChainSup
-import LatticeProb.LQG.InternalMetric.HalfCrossingsOfSetDistance
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.Gauss.WholePlaneGFFLawTransfer
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricChainSup
+public import LatticeProb.LQG.InternalMetric.HalfCrossingsOfSetDistance
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.Gauss.WholePlaneGFFLawTransfer
+
+@[expose] public section
 
 /-!
 # Measurability of the internal distance between two compact sets

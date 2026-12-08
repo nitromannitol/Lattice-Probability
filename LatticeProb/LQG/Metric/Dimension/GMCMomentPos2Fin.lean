@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2Fin at commit 31e7483; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Cell
-import LatticeProb.LQG.Metric.Dimension.GMCMass
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Cell
+public import LatticeProb.LQG.Metric.Dimension.GMCMass
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.10, positive moments: `E μ(𝕍)^q < ∞` for `1 < q < 4/γ²` (P2-KAHANE3)

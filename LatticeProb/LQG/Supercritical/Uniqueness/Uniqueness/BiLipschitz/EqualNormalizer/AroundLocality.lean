@@ -2,15 +2,16 @@
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.EqualNormalizer.AroundLocality at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain
-import Mathlib.Analysis.SpecificLimits.Basic
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.OneScale.Smoothing
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidChain
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.OneScale.Smoothing
 
-
+@[expose] public section
 
  
 set_option autoImplicit false

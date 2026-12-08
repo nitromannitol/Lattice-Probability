@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112L1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+
+@[expose] public section
 
 /-!
 # D112 packet L1, part 1: the deterministic geometry of the family `(K_C, W_C)`

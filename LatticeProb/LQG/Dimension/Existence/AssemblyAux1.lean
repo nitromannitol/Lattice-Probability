@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Existence.AssemblyAux1 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Existence
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.HasLaw
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Existence
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.HasLaw
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Assembly of `GFFCircleAverageExists`, part 1: Gaussian building blocks

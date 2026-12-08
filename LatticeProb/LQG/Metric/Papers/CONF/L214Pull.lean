@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L214Pull at commit fdb5cad; only the module paths of local imports are changed; haveI and letI are replaced by have and let. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L214Sep
-import LatticeProb.LQG.Metric.Papers.CONF.L214Harm
-import LatticeProb.LQG.Metric.Complex.CircleArcBall
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L214Sep
+public import LatticeProb.LQG.Metric.Papers.CONF.L214Harm
+public import LatticeProb.LQG.Metric.Complex.CircleArcBall
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

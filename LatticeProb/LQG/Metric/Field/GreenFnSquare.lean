@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.GreenFnSquare at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.GreenFn
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.HoloLog
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep3
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
+module
+
+public import LatticeProb.LQG.Metric.Field.GreenFn
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.HoloLog
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep3
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

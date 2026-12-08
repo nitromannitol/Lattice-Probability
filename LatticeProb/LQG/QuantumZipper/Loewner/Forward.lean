@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Loewner.Forward at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Topology.Defs.Filter
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Topology.Defs.Filter
+
+@[expose] public section
 
 /-!
 # The forward centered Loewner flow

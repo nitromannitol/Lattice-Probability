@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43bDense at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import Mathlib.Data.Nat.Nth
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import Mathlib.Data.Nat.Nth
+
+@[expose] public section
 
 /-!
 # Condition (1) of `GeoIterateHyp` from a count of good scales (task P2-M2N2)

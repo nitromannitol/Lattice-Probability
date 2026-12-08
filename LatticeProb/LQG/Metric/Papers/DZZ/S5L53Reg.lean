@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Reg at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
-import LatticeProb.LQG.Metric.Papers.DG.S3D105U2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105U2
+
+@[expose] public section
 
 /-!
 # a.s. regularity of `M^W` on `𝕍°` and DG Lemma 3.12's DZZ input without `hreg` (P2-DZZ53)

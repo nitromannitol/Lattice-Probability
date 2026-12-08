@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K8f at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8e
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8e
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d, node O2: hit events of the centre set

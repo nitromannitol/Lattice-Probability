@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127F1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127E4
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127C7
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127A6
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108R2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127E4
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127C7
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127A6
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108R2
+
+@[expose] public section
 
 /-!
 # D127 N5: `G_U = π ∫ p_U` in pairing form (`ZBHeatRepr`), by polarization

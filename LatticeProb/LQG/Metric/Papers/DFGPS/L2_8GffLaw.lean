@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_8GffLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
-import LatticeProb.LQG.Metric.Field.KilledHeatLaw
-import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
+public import LatticeProb.LQG.Metric.Field.KilledHeatLaw
+public import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

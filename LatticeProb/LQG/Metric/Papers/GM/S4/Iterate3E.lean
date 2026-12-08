@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate3E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3F
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Field.GFFInvariance
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3F
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.20, the `E`-piece (D81b, packet B3)

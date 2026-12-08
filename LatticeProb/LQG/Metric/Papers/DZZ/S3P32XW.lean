@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32XW at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32VGeo
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32VGeo
+
+@[expose] public section
 
 /-!
 # DZZ P3.2 upper bound at the walled measure: wall-interior ring boundaries (D102)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.GoodRadiiLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Defs
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Defs
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
+
+@[expose] public section
 
 /-!
 # GM §5.1: the probability of `attainedLow` does not depend on the GFF (task P2-M2L2)

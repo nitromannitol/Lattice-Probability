@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1N2P3 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P2
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P2
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 with `N = 2`: locality at one scale and the past metrics (task P2-LM31N2)

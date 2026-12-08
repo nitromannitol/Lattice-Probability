@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Var.SubadditiveAux at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Var.Basic
-import Mathlib.Tactic.Module
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Var.Basic
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 /-!
 # The coarse/fine decomposition behind (2.6)

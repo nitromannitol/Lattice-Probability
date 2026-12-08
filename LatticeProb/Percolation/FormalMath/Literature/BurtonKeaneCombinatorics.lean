@@ -5,9 +5,13 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import LatticeProb.Percolation.FormalMath.Literature.ConstrainedClusters
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import LatticeProb.Percolation.FormalMath.Literature.ConstrainedClusters
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The deterministic counting lemma of the Burton–Keane uniqueness argument

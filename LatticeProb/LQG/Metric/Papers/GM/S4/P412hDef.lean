@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412hDef at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eStep3
-import Mathlib.Data.Rat.Denumerable
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eStep3
+public import Mathlib.Data.Rat.Denumerable
+
+@[expose] public section
 
 /-!
 # GM L4.14 with canonical choices (D98 §2, packet P-L414B): the data

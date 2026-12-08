@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistSiteEvent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossSite
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAroundScale
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundEstimate
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossSite
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAroundScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundEstimate
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +36,6 @@ def ptDistSiteGood {Ω : Type*} [MeasurableSpace Ω]
         Real.exp ((ξ : ℝ) * phiMN W P 0 k x ω)))}
 
  
-
 
 theorem pt_dist_site_bad_tail_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

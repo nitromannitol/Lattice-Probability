@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DGFree at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGCmp
-import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2ContBox
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGCmp
+public import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2ContBox
+
+@[expose] public section
 
 /-!
 # The free-kernel DGo Prop 3.3 from the variance bounds (3.9)–(3.10) (task P2-DDDFDG)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Glue2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26, Step 1: scaling tools for the gluing (task P2-DDDF6b)

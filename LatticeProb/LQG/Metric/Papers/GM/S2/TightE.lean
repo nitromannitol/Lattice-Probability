@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightE at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalC
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # GM S2.4e, a deterministic input: distances dominate annulus crossings (task P2-TIGHT)

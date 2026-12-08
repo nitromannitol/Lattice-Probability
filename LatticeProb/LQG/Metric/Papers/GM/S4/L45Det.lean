@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasDet
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
-import LatticeProb.LQG.Metric.Metric.Midpoint
-import LatticeProb.LQG.Metric.Metric.Internal
+module
+
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasDet
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
+public import LatticeProb.LQG.Metric.Metric.Midpoint
+public import LatticeProb.LQG.Metric.Metric.Internal
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5: deterministic locality of `𝓑^•_{t_k}`, its geodesics and arcs (task P2-E2R)

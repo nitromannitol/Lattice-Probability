@@ -12,7 +12,11 @@ is what `killedKer_symm` provides, and then the defining recursion of
 `killedHeat` in the first argument becomes the statement about the Laplacian in
 `v`.
 -/
-import LatticeProb.Network.Killed
+module
+
+public import LatticeProb.Network.Killed
+
+@[expose] public section
 
 open Finset
 open scoped ENNReal

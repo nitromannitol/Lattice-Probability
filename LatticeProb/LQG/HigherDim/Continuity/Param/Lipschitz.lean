@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGContinuity.Param.Lipschitz at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.Continuity.Param.Defs
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.LowerBound
+module
+
+public import LatticeProb.LQG.HigherDim.Continuity.Param.Defs
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.LowerBound
+
+@[expose] public section
 
 /-!
 # D-PHI: `ϕ(ξ) = ξ Q(ξ)` is `√(2d)`-Lipschitz (packet PAR)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412cStep3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bL414
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bL414
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 3 for boundary points (DEC-86 item (2))

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.EventStmts at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventDefs
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventDefs
+
+@[expose] public section
 
 /-!
 # GM §5.4–§5.5: statements of Lemmas 5.9, 5.10, 5.11 and Proposition 5.2

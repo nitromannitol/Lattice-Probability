@@ -17,7 +17,11 @@ between two consecutive powers of `a` by monotonicity.
 
 The reference for the statement is de Haan and Ferreira, Proposition B.1.9(5).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Filter Topology
 
@@ -187,7 +191,6 @@ theorem one_lt_rpow_base {δ E : ℝ} (hδ : 0 < δ) (hE : 0 < E) :
   have hEinv : (0 : ℝ) < 1 / E := by positivity
   exact (Real.one_lt_rpow_iff_of_pos (by linarith)).mpr (Or.inl ⟨hd, hEinv⟩)
 
-
 /-- **Potter's bound at ratios `≥ 1`.**  For a monotone regularly varying `f` of index `ρ`
 and every `δ > 0`, `f s / f r ≤ (1+δ) (s/r)^(ρ+δ)` at all large `r ≤ s`. -/
 theorem potter_upper {f : ℝ → ℝ} {ρ : ℝ} (hf : RegularlyVaryingAtTop f ρ) (hmono : Antitone f)
@@ -251,7 +254,6 @@ theorem potter_upper {f : ℝ → ℝ} {ρ : ℝ} (hf : RegularlyVaryingAtTop f 
     _ ≤ L ^ (ρ + δ / 2) * a ^ |ρ + δ / 2| := h5
     _ ≤ L ^ (ρ + δ) * (1 + δ) := by nlinarith [h6, h7, h8, h9, h10]
     _ = (1 + δ) * L ^ (ρ + δ) := by ring
-
 
 /-- **Potter's bound at ratios `≤ 1`.**  For a monotone regularly varying `f` of index `ρ`
 and every `δ > 0`, `f s / f r ≤ (1+δ) (s/r)^(ρ-δ)` at all large `s ≤ r`. -/
@@ -334,7 +336,6 @@ theorem potter_lower {f : ℝ → ℝ} {ρ : ℝ} (hf : RegularlyVaryingAtTop f 
     _ = L ^ (δ / 2 - ρ) * (a ^ |δ / 2 - ρ| * a ^ (δ / 2 - ρ)) := by ring
     _ ≤ L ^ (δ - ρ) * (1 + δ) := by nlinarith [h6, h7, h8, h9, h10, h11]
     _ = (1 + δ) * L ^ (δ - ρ) := by ring
-
 
 /-- **Potter's bounds** (de Haan and Ferreira, Proposition B.1.9(5)) for a monotone
 regularly varying function: for every `δ > 0` there is a level beyond which the ratio of

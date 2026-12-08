@@ -6,10 +6,14 @@ hold simultaneously for every continuous test coefficient.
 Moved from Parking-Sharpness.
 Later edits: letI is replaced by let.
 -/
-import LatticeProb.Prob.Scaling.SimultaneousTesting
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import LatticeProb.Prob.Scaling.SimultaneousTesting
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+
+@[expose] public section
 
 open MeasureTheory TopologicalSpace
 noncomputable section

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.BinomialDomination at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Prob.BinomialTail
-import Mathlib.Probability.Process.Filtration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+module
+
+public import LatticeProb.LQG.Metric.Prob.BinomialTail
+public import Mathlib.Probability.Process.Filtration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

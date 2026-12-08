@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.SphereCover at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.MQ.SphereDet
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Meas.CR
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+module
+
+public import LatticeProb.LQG.Metric.Papers.MQ.SphereDet
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Meas.CR
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+
+@[expose] public section
 
 /-!
 # MQ Theorem 1.2: the countable family of bumps and the "tie" events (task P2-MQ2)

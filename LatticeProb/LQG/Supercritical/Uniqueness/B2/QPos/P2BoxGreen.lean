@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P2BoxGreen at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GreenBounds
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipSum
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2GreenBounds
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipSum
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

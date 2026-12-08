@@ -1,5 +1,9 @@
-import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B2
+
+@[expose] public section
 
 /-!
 # The normalized whole-plane GFF minus the zero-boundary GFF of the unit square

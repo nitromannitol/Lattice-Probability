@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Defs
-import LatticeProb.LQG.Metric.Dimension.LGDScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Defs
+public import LatticeProb.LQG.Metric.Dimension.LGDScale
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.8: comparison of the LGDs of two coupled fields (P2-DZZ3C, WP-113 part 3)

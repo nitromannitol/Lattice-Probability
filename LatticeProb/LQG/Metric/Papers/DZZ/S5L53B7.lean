@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B6
+
+@[expose] public section
 
 /-!
 # The law of `D̃_δ(u,v)` does not depend on the white noise (P2-DZZ53b)

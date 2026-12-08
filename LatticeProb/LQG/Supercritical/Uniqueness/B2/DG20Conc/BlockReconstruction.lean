@@ -1,18 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.BlockReconstruction at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -35,7 +30,6 @@ def psiPiece (Q : PsiParams) (W : WNSpace → Ω → ℝ) (P : Measure Ω)
   | some b => T20B.blkKn Q W P K n b.1
 
  
-
 
 theorem iIndepFun_psi_piece (hW : IsWhiteNoise P W) (Q : PsiParams)
     {K n : ℕ} (hKn : K ≤ n) :

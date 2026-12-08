@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7Mass at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
-import LatticeProb.LQG.Metric.Papers.DZZ.S3D6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3D6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7, first display: mass of small boxes near a light box (P2-DZZ3D, WP-113)

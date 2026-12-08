@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
-import LatticeProb.Prob.BrownianPathLaws.GamblersRuinOvershoot
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+public import LatticeProb.Prob.BrownianPathLaws.GamblersRuinOvershoot
+
+@[expose] public section
 
 /-!
 # Brownian motion with positive drift: the survival probability

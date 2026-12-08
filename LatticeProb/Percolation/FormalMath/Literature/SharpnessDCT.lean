@@ -5,10 +5,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Order.Interval.Set.ProjIcc
-import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Sharpness of the phase transition for Bernoulli percolation on `ℤ^d` (Duminil-Copin–Tassion 2016): the quantities `φ_p(S)`, `p̃_c` and the named steps

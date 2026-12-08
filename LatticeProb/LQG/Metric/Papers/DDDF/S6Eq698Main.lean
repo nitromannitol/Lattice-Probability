@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Eq698Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CGather
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CGather
+
+@[expose] public section
 
 /-!
 # DDDF (6.98) (`eq:AprioriMul`, l. 1608–1613) (task P2-DDDF6)

@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.Parallel
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWPos
+module
+
+public import LatticeProb.Sandpile.Parallel
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWPos
+
+@[expose] public section
 
 /-!
 # Bounds for sandpile odometers on boxes
@@ -111,7 +115,6 @@ private theorem pconf_ge_received {d : ℕ} (s : Site d → ℤ) (T t : ℕ) (x 
   rw [hinc]
   linarith
 
-
 private theorem exists_last_topple {d : ℕ} (s : Site d → ℤ) (T : ℕ) (x : Site d)
     (hpos : 0 < podo s T x) :
     ∃ t < T, 2 * (d : ℤ) ≤ pconf s t x ∧ podo s T x = podo s (t + 1) x := by
@@ -151,7 +154,6 @@ private theorem one_le_received {d : ℕ} (s : Site d → ℤ) (T t t' : ℕ) (y
   have hmono := podo_mono s htt y
   rw [hlast, podo_succ, ite_eq_left hfire]
   omega
-
 
 private theorem box_edge_card (d k : ℕ) (x : Site d) (i : Fin d) :
     ({y ∈ Fintype.piFinset (fun j => Finset.Icc (x j - k) (x j + k)) |
@@ -193,7 +195,6 @@ private theorem box_edge_card (d k : ℕ) (x : Site d) (i : Fin d) :
   rw [hprod]
   exact Nat.mul_comm _ _
 
-
 private theorem edges_le_sum {d : ℕ} (B E : Finset (Site d)) (i : Fin d)
     (r : Site d → Site d → ℤ) (hsub : E ⊆ B)
     (hsubplus : E.image (fun y => y + unit i) ⊆ B)
@@ -219,7 +220,6 @@ private theorem edges_le_sum {d : ℕ} (B E : Finset (Site d)) (i : Fin d)
   simp only [Finset.sum_const, nsmul_eq_mul, mul_one,
     Finset.sum_add_distrib] at he ⊢
   omega
-
 
 end LatticeProb.Sandpile.FLP
 

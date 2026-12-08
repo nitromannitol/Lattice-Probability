@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianProductVectors
-import LatticeProb.Prob.WalkBrownianCoupling.ProductCovariance
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneExpNeg
-import LatticeProb.LQG.MassMoments.LQGSubSquareCovariance
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianProductVectors
+public import LatticeProb.Prob.WalkBrownianCoupling.ProductCovariance
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneExpNeg
+public import LatticeProb.LQG.MassMoments.LQGSubSquareCovariance
+
+@[expose] public section
 
 /-!
 # Gaussian vectors for the comparison of two sub-squares

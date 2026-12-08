@@ -3,8 +3,12 @@ Ported from the Exploding-Sandpiles repository (Apache-2.0): `Exploding/Support/
 declarations `xmh_conn_walk_aux` through `xmh_SConn_iff_preconnected`. Names and statements are
 kept; the namespace is `LatticeProb.Percolation.Peierls`.
 -/
-import LatticeProb.Percolation.Peierls.StarCount
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import LatticeProb.Percolation.Peierls.StarCount
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+
+@[expose] public section
 
 /-!
 # King walks and `*`-connected sets

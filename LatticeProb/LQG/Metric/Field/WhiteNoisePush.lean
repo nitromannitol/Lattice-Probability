@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePush at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
-import LatticeProb.LQG.Metric.Field.WhiteNoise
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+
+@[expose] public section
 
 /-!
 # Conformal pushforward of space-time white noise: the change of variables (task P2-DDDFL6)

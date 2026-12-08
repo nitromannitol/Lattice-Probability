@@ -1,26 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Cover at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Families
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Families
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -246,7 +232,5 @@ theorem longTiles_count {ξ : ℝ} (hξ : 0 ≤ ξ) {φ : ℂ → ℝ} (hφ : Co
     _ ≤ ∑ e ∈ famEdges G, 16 * segCost ξ φ (famA G e) (famB G e) :=
         Finset.sum_le_sum fun e _ => sum_segCostIn_block_le ha _ ξ hφ _ _
     _ = 16 * G.cost ξ φ := by rw [← Finset.mul_sum, famCost_eq_segments]
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

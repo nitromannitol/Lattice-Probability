@@ -1,7 +1,11 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellSummable
-import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricXiPos
-import LatticeProb.Gauss.CircleAverageGeometricShellSum
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellSummable
+public import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricXiPos
+public import LatticeProb.Gauss.CircleAverageGeometricShellSum
+
+@[expose] public section
 
 /-!
 # Summability of the weighted shell diameters for `α₀ < Q`

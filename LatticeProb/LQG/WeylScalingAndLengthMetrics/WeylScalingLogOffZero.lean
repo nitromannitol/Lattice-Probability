@@ -1,4 +1,8 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocalBound
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocalBound
+
+@[expose] public section
 
 /-!
 # The Weyl scaling by a log weight away from the singular point

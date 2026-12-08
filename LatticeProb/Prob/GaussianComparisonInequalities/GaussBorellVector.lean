@@ -3,7 +3,11 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/ConcentrationVector.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellFinite
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellFinite
+
+@[expose] public section
 
 /-!
 # Borell–TIS inequality for the maximum of a centred Gaussian vector

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V4
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V4
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-VAR (c): the per-metric product bound, assembled

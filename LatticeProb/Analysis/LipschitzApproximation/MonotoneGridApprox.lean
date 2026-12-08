@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Order.Interval.Set.LinearOrder
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Order.Interval.Set.LinearOrder
+
+@[expose] public section
 
 /-!
 # Grid approximation of monotone functions and of integrals over initial segments

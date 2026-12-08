@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L33M at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L33
-import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Field.MarkovAsmB
-import LatticeProb.LQG.Metric.Field.GFFInvariance
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L33
+public import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Field.MarkovAsmB
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3: the Markov decomposition and the reduction to Steps 1–3

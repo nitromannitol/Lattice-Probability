@@ -1,11 +1,15 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCCoordChange
-import LatticeProb.LQG.ContinuousMetrics.ContMetricInternalFinite
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCInternal
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCMeasurable
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.WeakOfStrong
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
-import LatticeProb.LQG.MetricAndGraphDistance.DistExpXiGamma
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCCoordChange
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricInternalFinite
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCInternal
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCMeasurable
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.WeakOfStrong
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
+public import LatticeProb.LQG.MetricAndGraphDistance.DistExpXiGamma
+
+@[expose] public section
 
 /-!
 # A γ-LQG metric as a strong and weak LQG metric with lower semicontinuous values

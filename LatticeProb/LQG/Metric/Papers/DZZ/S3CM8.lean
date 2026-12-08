@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3CM8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM7
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM6
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
+
+@[expose] public section
 
 /-!
 # DZZ crude moments at `μIn` (P2-DZZCM)

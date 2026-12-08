@@ -1,28 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Tiles at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Reroute
-import LatticeProb.LQG.Metric.LFPP.DistOn
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.PolygonFull
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Reroute
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.PolygonFull
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -273,7 +260,5 @@ theorem short_block_loop {a : ℝ} (ha : 0 < a) (ij : ℤ × ℤ) {ι : Type*} (
   · exact hc₁' ⟨z, hzKB, h⟩
   · exact hd₂' ⟨z, hzKB, h⟩
   · exact hc₂' ⟨z, hzKB, h⟩
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

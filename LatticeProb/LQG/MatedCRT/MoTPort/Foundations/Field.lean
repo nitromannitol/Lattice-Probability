@@ -2,13 +2,17 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.Field at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.Metric.Statement.Field
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.Metric.Field.Measurable
-import Mathlib.Analysis.Complex.Isometry
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower1
+module
+
+public import LatticeProb.LQG.Metric.Statement.Field
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import Mathlib.Analysis.Complex.Isometry
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower1
+
+@[expose] public section
 
 /-!
 # The field type of the mating-of-trees project

@@ -6,9 +6,11 @@ has strictly negative radial pairing. A simple finite chain has a neighborhood
 of its first endpoint meeting only its first segment. The proofs use the exact
 squared coordinate radius and compactness of the remaining finite trace.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCircleParityInternal
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCircleParityInternal
 
+@[expose] public section
 
 open Set Metric
 namespace LatticeProb.Topology

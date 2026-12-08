@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112N2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112N1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112N1
+
+@[expose] public section
 
 /-!
 # `CONFHarmLowZB`, part 2: `hlz_unit` (task P2-CONFHLZ)

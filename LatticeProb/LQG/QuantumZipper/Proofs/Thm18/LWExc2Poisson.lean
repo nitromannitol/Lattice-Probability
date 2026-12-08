@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.LWExc2Poisson at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import Mathlib.Analysis.Complex.Harmonic.Poisson
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+module
+
+public import Mathlib.Analysis.Complex.Harmonic.Poisson
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

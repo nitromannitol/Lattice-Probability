@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HarmExistA at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L33M
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
-import Mathlib.Probability.ConditionalExpectation
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L33M
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+public import Mathlib.Probability.ConditionalExpectation
+
+@[expose] public section
 
 /-!
 # Existence of the harmonic part (DEC-110 packet P3, part A): the raw form

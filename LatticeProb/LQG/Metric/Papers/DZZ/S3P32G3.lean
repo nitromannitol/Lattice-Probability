@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32G3 at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module and P32StartGeomS. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G2
+
+@[expose] public section
 
 /-!
 # `P32StartGeomS`, steps 3–4: DZZ's row of balls and the assembly (P2-DZZ32G)

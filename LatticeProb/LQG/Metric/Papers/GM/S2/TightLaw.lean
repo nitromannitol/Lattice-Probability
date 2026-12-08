@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightLaw at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightCore
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightCore
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+
+@[expose] public section
 
 /-!
 # GM S2.4: laws of the rescaled metrics, uniformly in the centre (task P2-TIGHT)

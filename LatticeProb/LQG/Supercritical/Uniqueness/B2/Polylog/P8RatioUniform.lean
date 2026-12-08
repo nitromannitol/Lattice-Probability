@@ -1,35 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P8RatioUniform at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P8Chain
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Trunc
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Prob
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusTight
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P8Chain
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Trunc
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Prob
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusTight
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -99,12 +80,7 @@ lemma annAt_dilate_eq (c : ℂ) {s t : ℝ} (hs : 0 < s) (hst : s < t) (r : Ioi 
 def netAnn (b : Bool) (i : Fin 9) : EuclideanAnnulus :=
   annAt (netPt b i) (1 / 8) (1 / 4) (by norm_num) (by norm_num)
 
-
  
-
-
-
-
 
 theorem pl_ratio_uniform_of_inputs (hP2 : PLHeatAnnulusTight) (hP6 : PLCompareSubset)
     (hS4 : Iface.DG20Section4) : PLRatioUniform := by

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.TwoScaleAux2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.HeatKernel
-import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux1
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.HeatKernel
+public import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux1
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # Lemma 3.1, auxiliary file 2: segment measures, growth and double integrals

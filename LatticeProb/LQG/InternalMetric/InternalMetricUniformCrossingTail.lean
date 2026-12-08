@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricStripTailPoly
-import LatticeProb.LQG.InternalMetric.InternalMetricStripTailUniversal
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricStripTailPoly
+public import LatticeProb.LQG.InternalMetric.InternalMetricStripTailUniversal
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
+
+@[expose] public section
 
 /-!
 # The uniform tail of the unit-square crossing distance of a γ-LQG metric

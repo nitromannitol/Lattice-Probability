@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54G2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H3
+
+@[expose] public section
 
 /-!
 # D117 P-54C (2): the 40 crossings of a ring around a moving centre, w.p. → 1 (P2-DZZ54C)

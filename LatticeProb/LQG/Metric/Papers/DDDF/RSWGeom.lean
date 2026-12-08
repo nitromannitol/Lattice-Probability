@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.RSWGeom at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
+
+public import LatticeProb.LQG.Metric.Topo.RectCross
+
+@[expose] public section
 
 /-!
 # RSW geometry: iterating DDDF Lemma 11 (DF Lemma 4.8) down to scale `2^{-p}`

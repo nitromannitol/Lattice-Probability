@@ -1,10 +1,14 @@
-import LatticeProb.Prob.SpaceTimeWhiteNoise.WhiteNoise
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import LatticeProb.Prob.SpaceTimeWhiteNoise.WhiteNoise
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+
+@[expose] public section
 
 /-!
 # The heat kernel of `(2d)⁻¹ Δ`
@@ -150,7 +154,6 @@ theorem heatKernel_hasDerivAt {d : ℕ} (hd : 1 ≤ d) {τ : ℝ} (x : Fin d →
   simp only [hinner, smul_eq_mul, Finset.sum_div]
   refine Finset.sum_congr rfl fun i _ => ?_
   field_simp
-
 
 theorem heatKernel1_eq_const_mul_gaussian {d : ℕ} {τ : ℝ} (y : ℝ) :
     heatKernel1 d τ y = (2 * Real.pi * τ / d) ^ (-(1 : ℝ) / 2) *

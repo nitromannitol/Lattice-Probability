@@ -5,7 +5,11 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Lean
+module
+
+public import Lean
+
+@[expose] public section
 
 /-!
 # Unused-variables linter: named binders of `∀` telescopes

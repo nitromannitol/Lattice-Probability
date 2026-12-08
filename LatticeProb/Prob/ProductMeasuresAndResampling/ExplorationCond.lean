@@ -24,8 +24,12 @@ same values so far give the same next index.  That implies `pred`, and with
 values read through an injective `g` it gives the congruence in terms of the
 revealed values alone.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Exploration
+
+@[expose] public section
 
 noncomputable section
 

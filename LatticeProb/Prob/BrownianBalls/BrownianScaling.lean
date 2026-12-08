@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.BrownianScaling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.Prob.BrownianBalls.BrownianLawUniqueness
+module
+
+public import LatticeProb.Prob.BrownianBalls.BrownianLawUniqueness
+
+@[expose] public section
 
 /-! Positive parabolic scaling preserves the actual continuous Euclidean
 Brownian path law. The coordinate scaling theorem is the pinned mathlib

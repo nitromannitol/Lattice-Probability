@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovAsmA at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeyl3
-import LatticeProb.LQG.Metric.Field.MarkovExt
-import LatticeProb.LQG.Metric.Field.MarkovAdm
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeyl3
+public import LatticeProb.LQG.Metric.Field.MarkovExt
+public import LatticeProb.LQG.Metric.Field.MarkovAdm
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

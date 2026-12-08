@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+
+@[expose] public section
 
 /-!
 # Events with polynomially high probability

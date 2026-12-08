@@ -9,7 +9,11 @@ annulus. Each gap `(θ i, θ (i + 1))` (with `θ N = θ 0 + 2π`) carries a cros
 `exists_crossing_component_meets_gap`, and two different gaps carry different components by the alternation lemma
 `false_of_alternating_annulus_crossings`.
 -/
-import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusGaps
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.AnnulusGaps
+
+@[expose] public section
 
 open Set Metric Complex
 

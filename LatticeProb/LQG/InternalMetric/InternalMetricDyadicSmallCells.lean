@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallWeyl
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallWeyl
+
+@[expose] public section
 
 /-!
 # Small internal diameters of the closed dyadic subsquares inside chosen cells of a coarser level

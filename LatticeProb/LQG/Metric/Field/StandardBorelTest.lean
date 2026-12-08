@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.StandardBorelTest at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Distribution.TestFunction
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-!
 # `𝓓_K(ℂ)` is second countable (first step towards `StandardBorelSpace (DistOn U)`)

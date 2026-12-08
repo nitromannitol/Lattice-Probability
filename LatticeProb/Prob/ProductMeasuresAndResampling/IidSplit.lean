@@ -6,8 +6,12 @@ step of case (b) of `prop:dgt4-contact-asymptotics` is Fubini for the i.i.d. fie
 split at that site.  This file records the identity in the shape the sandpile
 formalization consumes.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.UpdateSite
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.UpdateSite
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+
+@[expose] public section
 
 noncomputable section
 

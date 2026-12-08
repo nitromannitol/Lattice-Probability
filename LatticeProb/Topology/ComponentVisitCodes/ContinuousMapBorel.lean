@@ -5,9 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Etienne Marion, Rémy Degenne
 Later edits: deprecated lemma names are replaced.
 -/
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+
+@[expose] public section
 
 /-!
 # A measurable space structure on the type of continuous maps

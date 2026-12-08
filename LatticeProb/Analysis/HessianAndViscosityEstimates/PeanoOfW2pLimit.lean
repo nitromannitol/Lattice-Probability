@@ -1,9 +1,13 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.GradientLimit
-import LatticeProb.Analysis.HessianAndViscosityEstimates.GradientUniformCauchy
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianGradientBound
-import LatticeProb.Analysis.HessianAndViscosityEstimates.LpLebesguePoints
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfFderiv
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.GradientLimit
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.GradientUniformCauchy
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianGradientBound
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.LpLebesguePoints
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfFderiv
+
+@[expose] public section
 
 /-! # Peano expansions of `W^{2,p}` limits
 

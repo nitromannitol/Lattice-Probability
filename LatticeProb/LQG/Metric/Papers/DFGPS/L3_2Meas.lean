@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L3_2Meas at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

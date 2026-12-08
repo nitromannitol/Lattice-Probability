@@ -35,8 +35,12 @@ In the shift by `e_i + e_j` the rotated coordinates move by `(2, 0)`, so only
 one factor is touched, and the one-dimensional two-step gradient applies with
 the RANDOM length `K(c)`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -224,7 +228,6 @@ theorem KR_zero_fun (i j : Fin d) (x : Site d) :
     · simp only [add_zero, S1_zero]
       rw [ite_eq_right hs]
       ring
-
 
 /-- Splitting a sum over the coordinates into the pair and the rest. -/
 theorem sum_split_pair {i j : Fin d} (hij : i ≠ j) (G : Fin d → ℝ) :

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.RegularityCond5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Regularity
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
-import LatticeProb.LQG.Metric.Blueprint.LMResults
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Regularity
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.11, condition 5 (existence of good annuli): the per-point bound

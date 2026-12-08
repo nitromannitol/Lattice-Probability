@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.ChainLaw at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.HistKernel
-import LatticeProb.LQG.MatedCRT.Frozen.HistKernelIsMarkov
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.HistKernel
+public import LatticeProb.LQG.MatedCRT.Frozen.HistKernelIsMarkov
+
+@[expose] public section
 
 /-!
 # Frozen definition: `Markov.chainLaw`

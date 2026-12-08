@@ -1,18 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P2LocalTime at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed and unused binders are renamed; unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Soup
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Holding
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Soup
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2Holding
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

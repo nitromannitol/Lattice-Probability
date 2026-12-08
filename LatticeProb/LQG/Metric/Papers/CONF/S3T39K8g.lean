@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K8g at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8f
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8f
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d, node O2: Effros-measurability of the centre and of `t39jGoodAct`

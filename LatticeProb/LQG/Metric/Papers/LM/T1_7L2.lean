@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7L2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7L1
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P1A
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7L1
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P1A
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7 from the conditional variance bound (packet P-LIM, DEC-107 §3(vi))

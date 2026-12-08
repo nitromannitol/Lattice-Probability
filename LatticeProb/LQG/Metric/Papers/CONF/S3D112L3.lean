@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112L3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112L2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2E
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112L2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2E
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
+
+@[expose] public section
 
 /-!
 # D112 packet L1, part 3: CONF Lemma 3.3 for `fatG` (`L33Gen γ D c p (fatG p)`)

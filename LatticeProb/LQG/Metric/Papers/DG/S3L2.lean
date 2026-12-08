@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Probability.Notation
+module
+
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Probability.Notation
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.2, deterministic part: LGD under `dμ₁ = e^{γ f} dμ₂` (task P2-DG3A, WP-118)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.ManyGoodL422E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422b
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422b
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.22 on `ℰ_𝕣`: deterministic consequences of `ℰ_𝕣` used in the proof

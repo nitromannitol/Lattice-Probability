@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W5Fin2 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin1
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin1
+
+@[expose] public section
 
 /-!
 # W5 (part 10): de-integration in time (W5(ii), abstract form)

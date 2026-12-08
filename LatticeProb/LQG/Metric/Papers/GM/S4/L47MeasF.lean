@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47MeasF at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasA
-import LatticeProb.LQG.Metric.Field.MarkovGermVer
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasA
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+
+@[expose] public section
 
 /-!
 # GM (4.8): `𝓕_k ⊆ 𝓕` on a complete probability space (D70, `decisions/DEC-47.md`)

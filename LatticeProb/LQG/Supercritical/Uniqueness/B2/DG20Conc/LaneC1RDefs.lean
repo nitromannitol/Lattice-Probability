@@ -1,21 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RDefs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundShapes
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIndexRange
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1RoundShapes
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceIdx
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIndexRange
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -68,7 +64,6 @@ def laneA3Across {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (LaneCInputs.sourceOuter K (laneBCoarseIndex Q K) b)
 
  
-
 
 def C1EventualHitResampling.{u} (Q : PsiParams) : Prop :=
   ∀ ξ : ℝ, ∃ K₀ : ℕ,

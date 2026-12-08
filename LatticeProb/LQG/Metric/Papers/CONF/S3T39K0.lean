@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K0 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.StoppingAE
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.StoppingAE
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+
+@[expose] public section
 
 /-!
 # A.s. filled-ball stopping times of the mod-constant filtration (D130 §4)

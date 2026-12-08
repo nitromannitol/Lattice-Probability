@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.PathPiece at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Statement.LFPP
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.Deriv.CompMul
-import Mathlib.Topology.Piecewise
+module
+
+public import LatticeProb.LQG.Metric.Statement.LFPP
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 /-!
 # Piecewise C¹ paths: breakpoint form, affine reparametrization, reversal, concatenation

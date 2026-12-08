@@ -1,28 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P4GreenBridge at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4Green
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4CoarseCovariance
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFBoxDegree
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4Green
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4CoarseCovariance
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFBoxDegree
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -301,7 +287,6 @@ theorem green_symm (U : Finset (ℤ × ℤ)) (a b : ℤ × ℤ) : green U a b = 
  
 
  
-
 
 theorem harmonic_increment_variance_eq_green (n : ℕ) (S : Finset (DGFFSite n))
     (i j : {z : DGFFSite n // z ∈ S}) :

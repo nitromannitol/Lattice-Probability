@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Base at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PhiUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBX0Window
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PhiUpper
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBX0Window
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

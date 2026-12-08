@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/SkorokhodSpace.lean.
 -/
-import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodPartition
-import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodMix
+module
+
+public import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodPartition
+public import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodMix
+
+@[expose] public section
 
 /-!
 # Skorokhod representation, step 3: the data of Billingsley's construction

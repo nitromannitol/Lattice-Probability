@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.BrownianLawUniqueness at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.Prob.BrownianBalls.BrownianWeakMarkov
-import Mathlib.MeasureTheory.Constructions.Projective
+module
+
+public import LatticeProb.Prob.BrownianBalls.BrownianWeakMarkov
+public import Mathlib.MeasureTheory.Constructions.Projective
+
+@[expose] public section
 
 /-!
 # Uniqueness and stationary shifts of the actual Brownian path law

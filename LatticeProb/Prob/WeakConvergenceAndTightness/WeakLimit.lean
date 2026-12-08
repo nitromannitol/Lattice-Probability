@@ -12,7 +12,11 @@ a limit point against which every bounded Lipschitz integral converges is the we
 convergence is then read against all bounded continuous test functions
 (`exists_weak_limit_of_cutoff`, `exists_weak_limit`).
 -/
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.WeakLimit

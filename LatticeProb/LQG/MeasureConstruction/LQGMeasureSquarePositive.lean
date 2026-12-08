@@ -1,12 +1,16 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassRescaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport3
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassRescaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport3
+
+@[expose] public section
 
 /-!
 # Square positivity of the LQG measure

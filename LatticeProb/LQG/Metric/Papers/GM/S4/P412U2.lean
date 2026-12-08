@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412U2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412U1
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCore
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eExt
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412U1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCore
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eExt
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
+
+@[expose] public section
 
 /-!
 # The deterministic core of GM Prop 4.12 with a uniform threshold (P2-M2J2i, part 2)
@@ -129,7 +133,6 @@ theorem p412e_coreU
     hfin x₀ hx₀ z (mem_closedBall_self hr0.le) (ρ - 2 * (R.lam 1 * r)) hext'
     (hsmall r ⟨hr0, hrIcc.2⟩)
 
-
 theorem p412e_core_noHitU
     {a β : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -215,7 +218,6 @@ theorem p412e_core_noHitU
   exact HC n (hn.trans_le (min_le_left _ _)) hna ω hω 𝕫 h𝕫 hH0 hH𝕫 hL hbd hgeod hrr k hk hKreg4
     Pc L hPg.1 (gm_geodL_continuousOn hPg) hPg.2.1 d₀ hlow hup hPL x₀ hx₀ _ hext
     (fun r hr => HS ε ⟨hε0, hn.trans_le (min_le_right _ _)⟩ 𝕣 h𝕣 r hr)
-
 
 theorem p412f_timesU
     {a β κ : ℝ}

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19R2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19R1
-import LatticeProb.LQG.Metric.Papers.DG.S3L12W
-import LatticeProb.LQG.Metric.Papers.DG.S3TrInv4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19R1
+public import LatticeProb.LQG.Metric.Papers.DG.S3L12W
+public import LatticeProb.LQG.Metric.Papers.DG.S3TrInv4
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 at `μ = μ_ĥ`: the unit-frame event `E_𝕊` and (eqn-perc-prob') (P2-DG105r)

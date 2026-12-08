@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58T3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58P4
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event4RadEnd
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58P4
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event4RadEnd
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the end paths `L̂_x`, `L̂_y` are radial near `x`, `y` (task P2-M2M4, D83 P5)
@@ -27,7 +31,6 @@ noncomputable section
 open Set Metric Real
 
 namespace LQGMetric.GM
-
 
 lemma radEnd_of_rad {P : Set ℂ} {r R θ ρ : ℝ} (hr : 0 < r) (hR4 : R ≤ r / 4) (hρ : ρ ≤ 7 / 4 * r)
     (hsub : radSet θ ρ (2 * r) ⊆ P)

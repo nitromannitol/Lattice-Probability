@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.ExistsUnique_isLFPPNormalizer at commit fdb5cad; only the module paths of local imports are changed. -/
 -- FROZEN_ANCHOR_PREFIX_BEGIN
-import LatticeProb.LQG.Supercritical.Uniqueness.Implementation.ExistsUnique_isLFPPNormalizer
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Implementation.ExistsUnique_isLFPPNormalizer
+
+@[expose] public section
 
 /-! Batch-2 frozen anchor (author-approved 2026-10-24, ruling A24). One declaration: `existsUnique_isLFPPNormalizer`. Its proof body is the registered DRAFT_SORRY placeholder until the two-key seal. -/
 
@@ -15,7 +19,6 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
   IsGFFPlusBddCont IsPiecewiseC1Path lfppLen)
 
 namespace SupercriticalLQGUniqueness
-
 
 /-- DG (1.4), l. 295–299: for every `ξ > 0` and `ε > 0` the LFPP normalizing factor `𝔞_ε` is
 well defined, i.e. there is exactly one positive real that is a median of the left–right

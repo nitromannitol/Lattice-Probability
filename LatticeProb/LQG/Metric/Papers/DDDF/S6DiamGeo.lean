@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DiamGeo at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamChain
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamChain
+
+@[expose] public section
 
 /-!
 # DDDF Prop 27, Step 1: the systems of a dyadic square (task P2-DDDF6d)
@@ -95,7 +99,6 @@ theorem exists_near {ξ : ℝ} {f : ℂ → ℝ} {U A B : Set ℂ} (hfin : cross
   obtain ⟨γ, hlt1⟩ := iInf_lt_iff.1 hlt
   obtain ⟨hγ, hlt'⟩ := iInf_lt_iff.1 hlt1
   exact ⟨γ, hγ, by rw [crossLenIn_eq_biInf]; exact hlt'.le⟩
-
 
 /-- the four crossings `γ 0, γ 1` (horizontal halves) and `γ 2, γ 3` (vertical halves) of the
 square `[X, X+2h] × [Y, Y+2h]` -/

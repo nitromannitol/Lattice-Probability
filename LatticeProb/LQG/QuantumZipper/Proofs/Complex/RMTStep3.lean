@@ -5,8 +5,12 @@ Copyright (c) 2026 The quantum-zipper authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: quantum-zipper (EXT-CA nodes M3, M4)
 -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep2
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep2
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsAutomorphisms
+
+@[expose] public section
 
 /-!
 # Riemann mapping theorem, steps 3–4 (EXT-CA nodes M3, M4)

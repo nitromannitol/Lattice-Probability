@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47MeasC at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.GFF
-import Mathlib.MeasureTheory.Measure.AEMeasurable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
 
 /-!
 # The whole-plane GFF on the completed probability space (D70 packet D70-T, `decisions/DEC-47.md`)

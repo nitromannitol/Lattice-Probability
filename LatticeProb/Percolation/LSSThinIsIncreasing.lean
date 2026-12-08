@@ -13,7 +13,11 @@ The dense half is an explicit hypothesis throughout; no domination statement is 
 `Prop` is frozen, and nothing is claimed about `Rotor.External.LSS`.
 -/
 
-import LatticeProb.Percolation.LSSThinInstantiation
+module
+
+public import LatticeProb.Percolation.LSSThinInstantiation
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

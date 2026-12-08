@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L4Fine at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L4
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.4 at finer centres (P2-DZZ3B, WP-113)

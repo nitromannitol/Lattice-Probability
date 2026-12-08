@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.Surgery at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.ExtBoundary
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.GetD
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.ExtBoundary
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 /-!
 # The surgery lemma (HA5 D7(iii))

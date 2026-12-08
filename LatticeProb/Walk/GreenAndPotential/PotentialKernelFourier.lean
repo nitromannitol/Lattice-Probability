@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.ContinuousHeat
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.ContinuousHeat
+
+@[expose] public section
 
 /-!
 # The planar potential kernel in Fourier form

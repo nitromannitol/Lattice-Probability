@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11In3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
-import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

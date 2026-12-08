@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Y1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Q1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G6
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI2L
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Q1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53K1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI2L
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, R1: the per-pair far bound for the proxy (P2-DZZ53Y, packet P-131F)
@@ -44,7 +48,6 @@ open WhiteNoise GMCIdent
 /-! ### The proxy is a function of the white-noise vector -/
 
 section Law
-
 
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
   {P' : Measure Ω'} {W : WNSpace → Ω → ℝ} {W' : WNSpace → Ω' → ℝ}

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Dy
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Dy
+
+@[expose] public section
 
 /-!
 # The Liouville graph distance is a measurable function of the measure

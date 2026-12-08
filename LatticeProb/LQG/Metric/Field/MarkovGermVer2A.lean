@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer2A at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
-import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
+public import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+
+@[expose] public section
 
 /-!
 # Mean-zero pairings are whole-plane Dirichlet pairings (task P2-MKD2, nodes (a1), (a2))

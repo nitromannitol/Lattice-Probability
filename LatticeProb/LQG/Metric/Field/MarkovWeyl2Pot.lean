@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovWeyl2Pot at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMV
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMV
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

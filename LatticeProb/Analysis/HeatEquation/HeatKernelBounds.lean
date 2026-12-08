@@ -1,7 +1,11 @@
-import LatticeProb.Analysis.HeatEquation.HeatKernel
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import LatticeProb.Analysis.HeatEquation.HeatKernel
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # Regularity of the heat kernel away from the spatial origin

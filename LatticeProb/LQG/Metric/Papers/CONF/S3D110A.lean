@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D110A at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems.
    Changed: docstring wording of the module and isHarmPart0_addConst_iff. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108A
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3Norm
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
-import LatticeProb.LQG.Metric.Field.HarmLocC
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108A
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3Norm
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
+public import LatticeProb.LQG.Metric.Field.HarmLocC
+
+@[expose] public section
 
 /-!
 # D110: the random additive constant and the conditioning σ-algebras (adapters)

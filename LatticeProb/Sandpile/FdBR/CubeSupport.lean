@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FdBR.BoxClosure
-import LatticeProb.Sandpile.RadiusConsequences
+module
+
+public import LatticeProb.Sandpile.FdBR.BoxClosure
+public import LatticeProb.Sandpile.RadiusConsequences
+
+@[expose] public section
 
 /-!
 # The positive support of the parallel toppling odometer is an integer cube

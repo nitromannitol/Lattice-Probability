@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1NearSmallOsc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSmallAnnulusOsc
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSmallAnnulusOsc
+
+@[expose] public section
 
  
 

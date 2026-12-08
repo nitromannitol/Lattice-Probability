@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3D105Sc1 at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal takes the measurability hypotheses, supplied after the rewrite; MemLp is now the bound eLpNorm < ∞. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePushL2
-import LatticeProb.LQG.Metric.Field.KilledHeatScale
-import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B3
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B
-import LatticeProb.LQG.Metric.Papers.DG.S3L3
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePushL2
+public import LatticeProb.LQG.Metric.Field.KilledHeatScale
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B3
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B
+public import LatticeProb.LQG.Metric.Papers.DG.S3L3
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # DG scale invariance of `ĥ`, part 1: the white-noise scaling isometry (task P2-DG105c, D105 N5)

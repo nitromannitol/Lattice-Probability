@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR3a at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
-import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Dimension.GMCSqLip
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
-import LatticeProb.LQG.Metric.Field.KilledHeatSqKer
-import LatticeProb.LQG.Metric.Field.KilledHeatSupp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Dimension.GMCSqLip
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+public import LatticeProb.LQG.Metric.Field.KilledHeatSqKer
+public import LatticeProb.LQG.Metric.Field.KilledHeatSupp
+
+@[expose] public section
 
 /-!
 # DGo (3.9) on the unit square (task P2-HEAT3, packet R3, part 1)

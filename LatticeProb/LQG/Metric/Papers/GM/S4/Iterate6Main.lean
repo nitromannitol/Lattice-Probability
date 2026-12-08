@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate6Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Pair
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L411
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Chain
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Pair
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6L411
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Chain
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasC
+
+@[expose] public section
 
 /-!
 # `T4_2PairOne` and GM Theorem 4.2, modulo Proposition 4.12 (P2-M2K6)

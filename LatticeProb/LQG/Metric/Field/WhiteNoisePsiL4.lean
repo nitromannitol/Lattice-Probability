@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePsiL4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 4 for `ψ_δ` and the full Lemma 4 (task P2-DDDFPSI; blueprint DDDF.L4)

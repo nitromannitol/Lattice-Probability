@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.DFGPSEstimates at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+
+@[expose] public section
 
 /-!
 # Blueprint: the DFGPS estimates GM §2.4 cites, GM's tightness facts S2.4a–e, and ξQ < 1 + ξ²/2

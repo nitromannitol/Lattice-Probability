@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLengthSplit at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundSeg
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundSeg
+
+@[expose] public section
 
  
 
@@ -17,7 +21,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP
 
  
-
 
 theorem laneB_lfppLen_split (ξ : ℝ) (f : ℂ → ℝ) (P : ℝ → ℂ)
     {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :

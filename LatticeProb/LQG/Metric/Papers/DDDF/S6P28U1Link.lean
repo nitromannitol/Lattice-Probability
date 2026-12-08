@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P28U1Link at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Up2
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Up2
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
+
+@[expose] public section
 
 /-!
 # DDDF Prop 28 Part 1 Step 1 for the family: the finest link (task P2-DDDF28U)

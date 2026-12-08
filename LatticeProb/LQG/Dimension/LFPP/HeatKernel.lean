@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.HeatKernel at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Node `HK`: heat-kernel (Frullani) representation of the log kernel

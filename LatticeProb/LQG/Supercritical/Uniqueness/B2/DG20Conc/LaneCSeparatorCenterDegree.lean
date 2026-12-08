@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSeparatorCenterDegree at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSeparatorReparam
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSeparatorReparam
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+
+@[expose] public section
 
  
 
@@ -15,7 +19,6 @@ open Set Metric
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
 
 theorem laneC_ratio_degree_eq_center_degree
     {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Icc (0 : ℝ) 1))

@@ -1,18 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.RingSeparation at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Top3
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
 
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Top3
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+public import LatticeProb.LQG.Metric.Topo.Disconnect
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 
@@ -42,13 +39,11 @@ private theorem adm_geom (R : DDDF.MarkedRect) {P : ℝ → ℂ}
     rw [hpc.target]
     exact hw
 
-
 private theorem hit_image_of_hit_preimage {P : ℝ → ℂ} {S : Set ℂ}
     (h : (Icc (0 : ℝ) 1 ∩ P ⁻¹' S).Nonempty) :
     ((P '' Icc (0 : ℝ) 1) ∩ S).Nonempty := by
   obtain ⟨t, ht, hs⟩ := h
   exact ⟨P t, ⟨t, ht, rfl⟩, hs⟩
-
 
  
 theorem siteCirc_union_pathHit {ξ : ℝ} {f : ℂ → ℝ} {c : ENNReal}
@@ -87,7 +82,6 @@ theorem siteCirc_union_pathHit {ξ : ℝ} {f : ℂ → ℝ} {c : ENNReal}
     hγ (Set.mem_range_self (0 : unitInterval))
     (Set.mem_range_self (1 : unitInterval)) hp' hq'
   simpa only [Set.union_assoc] using hmeet
-
 
  
 end SupercriticalLQGUniqueness.Exponent.RingSeparation

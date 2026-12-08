@@ -2,7 +2,11 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea6B at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6
+
+@[expose] public section
 
 /-!
 # Cone area, part 14: rate form of the step bound and the sup bound (abstract process)

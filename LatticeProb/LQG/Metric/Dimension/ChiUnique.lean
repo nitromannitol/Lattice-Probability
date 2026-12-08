@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.ChiUnique at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Dimension
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+module
+
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+
+@[expose] public section
 
 /-!
 # Uniqueness of the LGD exponent χ

@@ -2,8 +2,12 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.TimeTest
-import LatticeProb.Prob.Scaling.TimeRiemannEstimate
+module
+
+public import LatticeProb.Prob.Scaling.TimeTest
+public import LatticeProb.Prob.Scaling.TimeRiemannEstimate
+
+@[expose] public section
 
 open MeasureTheory
 noncomputable section

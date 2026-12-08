@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoiseC1Kernel at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-!
 # Pointwise analysis of the heat kernel for the `C¹` version of `φ_{a,b}` (task P2-DDDFFIELD)

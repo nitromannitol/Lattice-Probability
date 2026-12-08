@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.KoebeBasic at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Complex.BranchLogRoot
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Mathlib.Analysis.Complex.BranchLogRoot
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 /-!
 # Univalent maps: basic tools (EXT-CA, node A2 and helpers for the K nodes)

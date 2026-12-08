@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Quantile at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Concentration
-import LatticeProb.LQG.Metric.Prob.Quantile
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Concentration
+public import LatticeProb.LQG.Metric.Prob.Quantile
+
+@[expose] public section
 
 /-!
 # Quantiles of LFPP distances (packet P-X5, target T3: HA5 D3, DGZ (3.2) and Lemma 3.2)

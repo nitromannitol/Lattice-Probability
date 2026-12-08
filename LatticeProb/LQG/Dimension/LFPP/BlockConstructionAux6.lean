@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.BlockConstructionAux6 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed, unused section instances are omitted and redundant tactic steps are removed. -/
-import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux5
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux5
+
+@[expose] public section
 
 /-!
 # Node `B57`, auxiliary file 6: the exact recursion (5.7)

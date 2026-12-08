@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.AreaExistenceTRL at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadius
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
+@[expose] public section
 
 /-!
 # M4-A1, part 0: the two-radius lemma with a planar index set

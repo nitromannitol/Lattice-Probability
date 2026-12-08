@@ -7,7 +7,11 @@ invariant sets — no invertibility of the maps `τ z` is used.  This lets the a
 rectangle theorem (`RectangleErgodicAll`) be reduced to the `0 ≤ a` one (`RectangleErgodic`) by
 reflecting the coordinates.
 -/
-import LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodic
+module
+
+public import LatticeProb.Prob.AkcogluKrengelAE.RectangleErgodic
+
+@[expose] public section
 
 open MeasureTheory Filter Topology Set Finset
 open scoped BigOperators

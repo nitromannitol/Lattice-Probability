@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iConf at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iStopK
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos1
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iStopK
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos1
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 3–4: `{#Conf_k > ε^{-ω}}` is an event of `σ(𝓑^•_{t_{k+1}}, h|)` (a.s.)

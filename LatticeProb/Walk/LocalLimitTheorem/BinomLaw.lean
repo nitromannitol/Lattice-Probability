@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.BinomialLocalCLT
+
+@[expose] public section
 
 /-!
 # The fair binomial law and its shift-energy identity
@@ -576,7 +580,6 @@ theorem exists_binomLaw_localCLT :
   rw [binomLaw_eq_binomPMF m j hj hjm]
   exact h m hm j hj hjm
 
-
 /-- For `m ≥ 1`, `m * exp (-(m:ℝ)/2) ≤ 8`. -/
 theorem mul_exp_neg_half_le (m : ℕ) (_hm : 1 ≤ m) : (m : ℝ) * Real.exp (-(m : ℝ) / 2) ≤ 8 := by
   have hm0 : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
@@ -683,6 +686,5 @@ theorem exists_binomLaw_localCLT' :
       linarith
     rw [h4]
     linarith
-
 
 end LatticeProb.Walk

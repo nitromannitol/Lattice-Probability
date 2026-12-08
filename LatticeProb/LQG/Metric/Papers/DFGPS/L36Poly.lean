@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L36Poly at commit fdb5cad; only the module paths of local imports are changed, `simpa` becomes `simp` where `simp` already closes the goal.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.Adapter
-import LatticeProb.LQG.Dimension.LFPP.PolygonRiemann
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.Adapter
+public import LatticeProb.LQG.Dimension.LFPP.PolygonRiemann
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

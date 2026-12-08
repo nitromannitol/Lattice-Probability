@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.GaussianToolkit at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.KernelIdentities
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.KernelIdentities
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+
+@[expose] public section
 
 /-!
 # M4-R2: Gaussian toolkit for the normalized free field

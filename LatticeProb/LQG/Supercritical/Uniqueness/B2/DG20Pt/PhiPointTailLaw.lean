@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PhiPointTailLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointSquareNormalizedCoupling
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointUniformTight
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointSquareNormalizedCoupling
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointUniformTight
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+
+@[expose] public section
 
  
 

@@ -1,18 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RGauss at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RInputs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4GoodMax
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3RSum
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RInputs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4GoodMax
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3RSum
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

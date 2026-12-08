@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallCells
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmallCells
+
+@[expose] public section
 
 /-!
 # The level-`K` cell of a square containing the origin at a corner

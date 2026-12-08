@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerCell
-import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingAtPoint
+module
+
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerCell
+public import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingAtPoint
+
+@[expose] public section
 
 /-!
 # Closed dyadic subsquares near a corner of a square: the shell decomposition

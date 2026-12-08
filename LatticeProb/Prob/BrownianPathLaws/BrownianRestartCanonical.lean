@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+
+@[expose] public section
 
 /-!
 # The strong Markov property on the space of continuous paths

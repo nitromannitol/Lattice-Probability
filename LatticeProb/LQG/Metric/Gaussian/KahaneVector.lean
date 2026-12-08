@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.KahaneVector at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.KahaneInterp
-import LatticeProb.LQG.Metric.Gaussian.PittVector
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.KahaneInterp
+public import LatticeProb.LQG.Metric.Gaussian.PittVector
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality for Gaussian vectors

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4RegWG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kG
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419B
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kG
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419B
+
+@[expose] public section
 
 /-!
 # `ℰ_𝕣 ⊂ W ∩ G` for the index `k` of Lemma 4.7 (DEC-89, packet C input)

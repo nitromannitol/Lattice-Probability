@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.Midpoint at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.LengthSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Approximate midpoints and length spaces (Menger's lemma)

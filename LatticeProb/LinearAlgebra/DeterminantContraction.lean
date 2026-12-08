@@ -5,9 +5,11 @@ These identities express contraction by a vector in determinant coordinates.
 They apply to arbitrary finite index types, including an empty original minor.
 -/
 
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
 
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 open scoped BigOperators

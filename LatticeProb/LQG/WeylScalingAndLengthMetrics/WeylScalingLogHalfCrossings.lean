@@ -1,6 +1,10 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocalBound
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLocalBound
+
+@[expose] public section
 
 /-!
 # Axioms I and III for the LQG metric of a field with a log singularity, `α₀ < Q`

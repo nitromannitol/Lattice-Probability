@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53YC2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X4
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6E
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Y3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53X4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6E
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, R1 closed: G-F1 and G-F3 without `h317`, `hcor`, `hcpl` (P2-DZZ53YC)

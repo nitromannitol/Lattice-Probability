@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/SupTailBorell.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellVector
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellVector
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+
+@[expose] public section
 
 /-!
 # Running maxima and countable suprema of a Gaussian process

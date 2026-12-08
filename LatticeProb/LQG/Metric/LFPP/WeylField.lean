@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.WeylField at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.WeylUpper
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import LatticeProb.LQG.Metric.Metric.WeylMetric
+module
+
+public import LatticeProb.LQG.Metric.LFPP.WeylUpper
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import LatticeProb.LQG.Metric.Metric.WeylMetric
+
+@[expose] public section
 
 /-!
 # DFGPS.S5: the LFPP Weyl identity `D^ε_{h+f} = e^{ξ f*_ε}·D^ε_h`

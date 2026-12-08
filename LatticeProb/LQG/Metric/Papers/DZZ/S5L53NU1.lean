@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53NU1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Z4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Z4
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1: the scale bookkeeping at the sheet's `ℓ = 4κ + ℓ₀` (P2-DZZ53NUM)

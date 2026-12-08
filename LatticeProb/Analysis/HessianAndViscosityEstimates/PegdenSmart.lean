@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
+
+@[expose] public section
 
 /-!
 # The strict interior maximum of Pegden-Smart, Proposition 2.5

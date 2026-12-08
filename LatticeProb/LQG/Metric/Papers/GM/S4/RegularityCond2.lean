@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.RegularityCond2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Det
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond4
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond5b
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Det
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond4
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond5b
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.11, condition 2 (comparison of `D_h`-balls and Euclidean balls)

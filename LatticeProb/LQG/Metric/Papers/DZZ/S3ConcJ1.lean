@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcJ1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI2L
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Low
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI2L
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Low
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S2
+
+@[expose] public section
 
 /-!
 # D124 packet I2, part A: the deterministic chain behind DZZ's event `𝓔*` (P2-DZZI2)

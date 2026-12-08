@@ -2,13 +2,17 @@
    source module MatedCRTHarmonic.GMCFacts.Lateral at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.Symm
-import LatticeProb.LQG.Metric.Field.MarkovNorm
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea7
-import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
-import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
-import LatticeProb.LQG.MatedCRT.GMCFacts.LogCovRadial
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.Symm
+public import LatticeProb.LQG.Metric.Field.MarkovNorm
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea7
+public import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
+public import LatticeProb.LQG.Metric.Field.MarkovGermVerPot
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LogCovRadial
+
+@[expose] public section
 
 /-!
 # The lateral part of a whole-plane GFF paired with a test function

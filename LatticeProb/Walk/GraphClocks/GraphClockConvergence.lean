@@ -1,5 +1,9 @@
-import LatticeProb.Walk.GraphClocks.ConstantStepGraphClocks
-import LatticeProb.Topology.EmbeddedDisks.OrderedClockConvergence
+module
+
+public import LatticeProb.Walk.GraphClocks.ConstantStepGraphClocks
+public import LatticeProb.Topology.EmbeddedDisks.OrderedClockConvergence
+
+@[expose] public section
 
 /-! # Convergence of graph boundary and exit clocks -/
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_6Cross at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Chain
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Chain
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.6: the crossing times along a path (task P2-LM16)

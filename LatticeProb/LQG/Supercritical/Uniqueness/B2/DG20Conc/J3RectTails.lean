@@ -1,25 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J3RectTails at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Defs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB4
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Defs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB4
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -33,7 +26,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem j3_prob_mrectLen_eq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (ξ : ℝ) (K n : ℕ) (u : Circle) (c : ℂ)
@@ -57,7 +49,6 @@ theorem j3_prob_mrectLen_eq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   rfl
 
  
-
 
 theorem j3_mrectLen_tails (hJ2 : J2Defs.QuantileRatioAllP) (ξ : Set.Ioi (0 : ℝ)) (K : ℕ)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :

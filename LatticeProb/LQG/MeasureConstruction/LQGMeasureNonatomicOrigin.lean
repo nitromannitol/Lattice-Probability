@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # Non-atomicity at the logarithmic singularity (chain)

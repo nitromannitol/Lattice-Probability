@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricCrossings
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricCrossings
+public import LatticeProb.LQG.Metric.Topo.RectCross
+
+@[expose] public section
 
 /-!
 # Trimming a path in a strip to a crossing of a rectangle

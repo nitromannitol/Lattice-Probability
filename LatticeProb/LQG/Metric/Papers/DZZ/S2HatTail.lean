@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2HatTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Hat
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Hat
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # DZZ §2.2: Gaussian tail of `sup |ĥ_a^b|` on a box (task P2-DZZPRE, WP-112)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L38Conds at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Prob
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityProb
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond2Prob
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityProb
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.8: conditions 1, 2 and 4 of `𝓔^𝕫_𝕣(a)`

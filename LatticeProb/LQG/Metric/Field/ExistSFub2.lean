@@ -3,7 +3,11 @@
    v4.35 port: use MemLp.aestronglyMeasurable in place of a conjunction projection.
    v4.35 port: replace deprecated push_neg with push Not.
    v4.35 port: silence unused-section-variable linter. -/
-import LatticeProb.LQG.Metric.Field.ExistSFub
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistSFub
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini: `∫ F ∂_re ∂_im φ = W(kerFun φ)` almost surely (task P2-EXIST)

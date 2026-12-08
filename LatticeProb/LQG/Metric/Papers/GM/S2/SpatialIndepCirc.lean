@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepCirc at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepZB
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepZB
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7: the circle average `h_{1+s}(z)` is determined by `h|_{ℂ∖U}`

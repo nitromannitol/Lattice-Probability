@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.BandTailLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenBandLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenBandLaw
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +29,6 @@ private theorem ennreal_mul_lt_mul_iff {r a b : ℝ≥0∞} (hr0 : r ≠ 0)
   · exact ENNReal.mul_lt_mul_right hr0 hrtop
 
  
-
 
 theorem measure_band_crossing_open_lt
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -53,7 +53,6 @@ theorem measure_band_crossing_open_lt
   simpa only [r, F, (ennreal_mul_lt_mul_iff hr0 hrtop)] using h
 
  
-
 
 theorem measure_band_crossing_open_gt
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

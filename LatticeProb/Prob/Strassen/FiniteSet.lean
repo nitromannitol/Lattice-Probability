@@ -3,9 +3,11 @@
 Specialize the finite partial-order coupling to inclusion of finite subsets; insertion closure gives the required upper-set condition.
 -/
 
-import LatticeProb.Prob.Strassen.FiniteOrder
+module
 
+public import LatticeProb.Prob.Strassen.FiniteOrder
 
+@[expose] public section
 
 open scoped BigOperators
 

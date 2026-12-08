@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCBridgeGeneric at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeHorizontalClip
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeTopClip
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCGlue4LFPP
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeHorizontalClip
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeTopClip
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCGlue4LFPP
+
+@[expose] public section
 
  
 
@@ -80,7 +84,6 @@ theorem laneC_bridge_two_paths {ξ : ℝ} {f : ℂ → ℝ}
   exact ⟨p 0, hE, q 1, hF, by simpa [hsource, htarget] using hrp, hrU⟩
 
  
-
 
 theorem laneC_three_crossing_bridge {ξ : ℝ} {f : ℂ → ℝ}
     {U A B : Set ℂ} {γ₀ γ₁ δ : ℝ → ℂ}

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Paths.Measurable at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Polygon
-import Mathlib.Topology.Instances.Rat
-import Mathlib.Topology.CompactOpen
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Polygon
+public import Mathlib.Topology.Instances.Rat
+public import Mathlib.Topology.CompactOpen
+
+@[expose] public section
 
 /-!
 # Rational polygons, measurability of internal LFPP distances, the frozen distance

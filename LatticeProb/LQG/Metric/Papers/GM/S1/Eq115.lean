@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Eq115 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+
+@[expose] public section
 
 /-!
 # GM (1.15): a strong γ-LQG metric is weak with `𝔠_r = r^{ξQ}`

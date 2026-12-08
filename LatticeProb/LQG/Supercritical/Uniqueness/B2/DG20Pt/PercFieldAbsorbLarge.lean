@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PercFieldAbsorbLarge at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateShift
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateShift
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -70,7 +71,6 @@ theorem perc_field_tail_event_div (C B T a b : ℝ)
     exact lt_of_le_of_lt (by gcongr) hω
 
  
-
 
 theorem perc_field_bounded_large_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

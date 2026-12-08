@@ -7,9 +7,11 @@ one pointing forward, a small transverse displacement changes only the forward
 incident marker. Summing the markers gives a parity difference of one. These
 are local finite geometry statements; no Jordan or separation premise is used.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalEndpointDirection
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalEndpointDirection
 
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology

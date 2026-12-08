@@ -11,7 +11,11 @@ formulation of the bridge.
 The domination half is not treated here, and no unconditional claim is made.
 -/
 
-import LatticeProb.Percolation.LSSThinInstantiation
+module
+
+public import LatticeProb.Percolation.LSSThinInstantiation
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

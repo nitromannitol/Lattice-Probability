@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.GeodesicsCM at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Meas.Geod
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Meas.Geod
+
+@[expose] public section
 
 /-!
 # GM S1.2 for `h + φ` (task P2-M2C, WP-M2c)

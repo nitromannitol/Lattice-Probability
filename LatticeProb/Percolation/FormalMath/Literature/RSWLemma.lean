@@ -6,10 +6,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.FiniteEnergy
-import LatticeProb.Percolation.FormalMath.Literature.LowestCrossing
-import LatticeProb.Percolation.FormalMath.Literature.RSWProofs
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.FiniteEnergy
+public import LatticeProb.Percolation.FormalMath.Literature.LowestCrossing
+public import LatticeProb.Percolation.FormalMath.Literature.RSWProofs
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The Russo–Seymour–Welsh step: Bollobás–Riordan's Lemma 4 and Corollary 5

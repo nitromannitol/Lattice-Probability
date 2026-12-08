@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Construction at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Discretize
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Discretize
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # The deterministic construction of DGZ Lemma 3.3 (packet P-X7a, target T2)

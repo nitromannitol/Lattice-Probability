@@ -2,12 +2,16 @@
    source module QuantumZipper.Proofs.Complex.KernelBasic at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeDistortion
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Complex.Order
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeDistortion
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsCayley
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.Order
+
+@[expose] public section
 
 /-!
 # Carathéodory kernel convergence: definition and basic tools (EXT-CA KT1, D7)

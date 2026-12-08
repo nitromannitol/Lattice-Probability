@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneATails at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
-import LatticeProb.LQG.Metric.Papers.DDDF.C17
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
+public import LatticeProb.LQG.Metric.Papers.DDDF.C17
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -43,8 +40,6 @@ theorem laneA_prob_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂
     laneA_law_lenObs_eq hW hV ξ m R]
 
  
-
-
 
 theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos : ℝ,

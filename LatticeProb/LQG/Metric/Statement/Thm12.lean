@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.Thm12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import LatticeProb.LQG.Metric.Statement.LFPP
+module
+
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import LatticeProb.LQG.Metric.Statement.LFPP
+
+@[expose] public section
 
 /-!
 # Target 2: Theorem 1.2 of Gwynne–Miller (existence and uniqueness of the LQG metric)

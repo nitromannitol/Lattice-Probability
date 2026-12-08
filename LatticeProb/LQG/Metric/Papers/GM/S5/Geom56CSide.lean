@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom56CSide at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56CAux
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56CAux
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.6, condition (2) at one junction, with planar hypotheses (task P2-M2L56b)

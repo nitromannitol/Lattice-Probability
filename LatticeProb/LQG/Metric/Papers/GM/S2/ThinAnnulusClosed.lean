@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.ThinAnnulusClosed at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulus
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulus
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.11 for the closed annulus (task P2-M2E, decision D42)
@@ -246,6 +250,5 @@ theorem gm_L2_11_closed (h41 : DFGPSProp4_1) (hXi : GMXiQBound) : L2_11c := by
     refine (add_le_add hA hB).trans ?_
     rw [← ENNReal.ofReal_add hp'.le hp'.le]
     exact ENNReal.ofReal_le_ofReal (by linarith)
-
 
 end LQGMetric.GM

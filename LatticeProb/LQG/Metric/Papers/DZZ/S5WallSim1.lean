@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5WallSim1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW6
+
+@[expose] public section
 
 /-!
 # P-317K-SIM, part 1: the probabilistic tools of the similarity transfer (DEC-123 §3)

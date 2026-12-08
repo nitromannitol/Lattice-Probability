@@ -16,7 +16,11 @@ reverses this to `w_k ^ (1 - p) ≤ ((1 - r) * r ^ k) ^ (1 - p) = (1 - r) ^ (1 -
 p))`, giving the stated bound.  The bound is UNIFORM IN `N`: no summability of `x` is assumed or
 needed.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

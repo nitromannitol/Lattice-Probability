@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Complex.JordanMapCurve at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Complex.JordanMap
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+module
+
+public import LatticeProb.LQG.Metric.Complex.JordanMap
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+@[expose] public section
 
 /-!
 # Carathéodory's theorem for Jordan domains (generic form of DEC-B node J2)

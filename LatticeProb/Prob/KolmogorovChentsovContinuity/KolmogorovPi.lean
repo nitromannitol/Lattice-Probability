@@ -1,8 +1,12 @@
 /-
 Quantitative probability bounds for continuous processes on finite-dimensional boxes.
 -/
-import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiProcess
-import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiLimit
+module
+
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiProcess
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiLimit
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology LatticeProb

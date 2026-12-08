@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.TranslateCompacts at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
-import LatticeProb.LQG.Metric.Statement.GFF
-import LatticeProb.LQG.Metric.Statement.LFPP
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import LatticeProb.LQG.Metric.Statement.LFPP
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+
+@[expose] public section
 
 /-! Scratch freeze split of SLUField.lean:47. -/
 set_option autoImplicit false

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailExp
-import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
-import LatticeProb.Prob.CellConfigurations.DyadicSumBound
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailExp
+public import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
+public import LatticeProb.Prob.CellConfigurations.DyadicSumBound
+
+@[expose] public section
 
 /-!
 # Finite internal diameter of a closed square from a uniform unit-square crossing tail

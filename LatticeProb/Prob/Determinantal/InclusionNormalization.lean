@@ -3,11 +3,13 @@
 Apply the inclusion identity to the empty subset; its determinant is one.
 -/
 
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Basic.Real.Basic
+module
 
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Basic.Real.Basic
 
+@[expose] public section
 
 open scoped BigOperators
 

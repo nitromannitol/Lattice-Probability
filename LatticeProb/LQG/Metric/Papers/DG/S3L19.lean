@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19Det
-import LatticeProb.LQG.Metric.Papers.DG.S3L11
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19Det
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 for a truncated-type field: the Peierls step (P2-DG105g)

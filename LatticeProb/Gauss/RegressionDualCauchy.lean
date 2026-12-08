@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.RegressionDual
+module
+
+public import LatticeProb.Gauss.RegressionDual
+
+@[expose] public section
 
 /-!
 # Dual sums along a fast subsequence are almost surely Cauchy in `L²`

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L12NegMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L12NegBall
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
-import LatticeProb.LQG.Metric.Papers.DG.BallMass
-import LatticeProb.LQG.Metric.Dimension.GMCBall
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L12NegBall
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
+public import LatticeProb.LQG.Metric.Papers.DG.BallMass
+public import LatticeProb.LQG.Metric.Dimension.GMCBall
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.12, lower half: the small-ball lower tail of the LQG measure (P2-NEGMOMU)

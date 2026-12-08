@@ -10,10 +10,14 @@ verbatim into the shared library.  Built from Mathlib's own Bochner-integral Hö
 Moved from Parking-Sharpness.
 Later edits: a deprecated import is replaced.
 -/
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Basic.Real.ConjExponents
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Basic.Real.ConjExponents
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+
+@[expose] public section
 
 open MeasureTheory
 

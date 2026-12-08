@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_3 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
-import Mathlib.Analysis.PSeries
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

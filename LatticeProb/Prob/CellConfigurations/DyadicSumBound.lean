@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-!
 # Finite total of dyadic double sums from a uniform bound at each level

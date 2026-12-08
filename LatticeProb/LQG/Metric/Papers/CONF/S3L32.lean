@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L32 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L34
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
-import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L34
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.2: conditions 1 and 2 of `E_r(z)`

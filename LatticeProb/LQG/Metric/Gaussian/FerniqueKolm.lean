@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.FerniqueKolm at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
-import Mathlib.Topology.UnitInterval
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.KolmN
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

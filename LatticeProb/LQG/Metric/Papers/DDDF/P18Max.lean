@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Max at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+
+@[expose] public section
 
 /-!
 # DDDF Prop 2 on the rectangle `R_{3,1}` (for DDDF Prop 18, Step 2) (task P2-DDDF16)

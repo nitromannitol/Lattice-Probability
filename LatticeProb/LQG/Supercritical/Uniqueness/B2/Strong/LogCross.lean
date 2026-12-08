@@ -1,20 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Strong.LogCross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+module
+
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -85,7 +79,6 @@ theorem affine_rev_mem_Icc {s t u : ℝ} (hst : s ≤ t) (hu : u ∈ Icc (0 : �
   constructor <;> nlinarith [hu.1, hu.2]
 
  
-
 
 theorem crossings_meet {ℓ₁ ℓ₂ : ℝ → ℂ} {a₁ b₁ a₂ b₂ x₀ x₁ y₀ y₁ : ℝ}
     (hab₁ : a₁ ≤ b₁) (hab₂ : a₂ ≤ b₂) (hx : x₀ ≤ x₁) (hy : y₀ ≤ y₁)

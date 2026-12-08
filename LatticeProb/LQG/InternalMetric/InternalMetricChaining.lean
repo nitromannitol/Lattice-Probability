@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-! # Chaining bounds for the internal metric along a convergent sequence
 

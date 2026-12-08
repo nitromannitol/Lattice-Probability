@@ -1,11 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P4GaussianChaining at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
-import Mathlib.Tactic
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
+public import Mathlib.Tactic
+
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -15,12 +17,6 @@ open MeasureTheory ProbabilityTheory LQGMetric
 namespace SupercriticalLQGUniqueness.B2.QPos
 
  
-
-
-
-
-
-
 
 theorem gaussian_box_max_expectation
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
@@ -48,9 +44,6 @@ theorem gaussian_box_max_expectation
       (Real.sqrt_nonneg _) hdiam hinc')
 
  
-
-
-
 
 theorem gaussian_box_max_expectation_uniform
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)

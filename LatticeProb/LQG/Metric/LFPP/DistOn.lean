@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.DistOn at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.PathAnalytic
-import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
-import LatticeProb.LQG.Metric.LFPP.PathConcat
-import LatticeProb.LQG.Dimension.LFPP.TreeInequalityAux
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import LatticeProb.LQG.Metric.Statement.LFPP
+module
+
+public import LatticeProb.LQG.Metric.LFPP.PathAnalytic
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
+public import LatticeProb.LQG.Metric.LFPP.PathConcat
+public import LatticeProb.LQG.Dimension.LFPP.TreeInequalityAux
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import LatticeProb.LQG.Metric.Statement.LFPP
+
+@[expose] public section
 
 /-!
 # The LFPP distance with a general density, internal to a set

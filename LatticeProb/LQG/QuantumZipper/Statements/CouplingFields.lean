@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Statements.CouplingFields at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.Loewner.Forward
-import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.Loewner.Forward
+public import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 /-!
 # The deterministic fields of the SLE/GFF couplings (Theorems 1.1 and 1.2)

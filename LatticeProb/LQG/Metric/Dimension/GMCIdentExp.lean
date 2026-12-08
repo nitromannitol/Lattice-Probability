@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentExp at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_le_eLpNorm_of_exponent_le no longer takes the measurability argument. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+
+@[expose] public section
 
 /-!
 # `L¹` continuity of `g ↦ e^{a W(g)}` for a white noise (P2-GMCID, D67)

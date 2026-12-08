@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K5h at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39KBb
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5c
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5e
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39KBb
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5c
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5e
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d: the arc hit events are local (C:1559–1561), modulo measurability

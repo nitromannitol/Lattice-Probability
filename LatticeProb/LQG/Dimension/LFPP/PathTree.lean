@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.PathTree at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+
+@[expose] public section
 
 /-!
 # The partition tree of Section 4.1: nodes `T41` (`PathTreeExists`) and `CL`

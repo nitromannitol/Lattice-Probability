@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18S2Site at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Chain
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
-import LatticeProb.LQG.Metric.Papers.DDDF.C8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Chain
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+public import LatticeProb.LQG.Metric.Papers.DDDF.C8
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 1: one site of the percolation (task P2-DDDF18P)

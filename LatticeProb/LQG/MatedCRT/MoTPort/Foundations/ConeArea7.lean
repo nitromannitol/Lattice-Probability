@@ -2,11 +2,15 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea7 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6E
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6E
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+
+@[expose] public section
 
 /-!
 # Cone area, part 18: the lateral part kills radial test functions

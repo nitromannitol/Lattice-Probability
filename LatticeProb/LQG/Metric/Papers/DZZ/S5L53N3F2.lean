@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53N3F2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N3F1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NU2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53O2A
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N3F1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53NU2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53O2A
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: the per-cell bound on the fibres of the chain (P2-DZZ53N3F)

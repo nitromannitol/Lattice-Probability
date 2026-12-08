@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.TwoScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux4
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.TwoScaleAux4
+
+@[expose] public section
 
 /-!
 # Node `L31`: Lemma 3.1, the two-scale covariance bound (3.1)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordMeanLimitAux2 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+
+@[expose] public section
 
 /-!
 # Node `M46` (`Draft.RecordMeanLimit`), auxiliary part 2: the parameter space

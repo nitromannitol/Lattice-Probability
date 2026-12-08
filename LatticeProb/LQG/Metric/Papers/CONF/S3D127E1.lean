@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127E1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127D1
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127D1
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 /-!
 # D127 N3, step 1: the truncation test functions `ψ_ε ∘ G_U ρ` (BP Lemma 1.37)

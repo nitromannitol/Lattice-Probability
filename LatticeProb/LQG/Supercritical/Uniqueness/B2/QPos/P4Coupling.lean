@@ -1,28 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P4Coupling at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4Gambler
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4WalkOps
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4Gambler
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4WalkOps
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -348,9 +333,6 @@ theorem pairStopIter_indE_le (U : Finset (ℤ × ℤ)) (t : ℕ) (q : Pair) :
         linarith [exitProb_nonneg U (t + 1) q.2]
 
  
-
-
-
 
 theorem harmonic_diff_le (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
     (hH : ∀ a ∈ U, H a = avg H a) {M : ℝ} (hM : ∀ c, |H c| ≤ M)

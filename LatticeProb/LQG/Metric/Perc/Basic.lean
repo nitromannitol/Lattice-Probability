@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.Basic at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.Logic.Relation
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Finset.Prod
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 /-!
 # Site percolation on boxes of `ℤ²`: lattice notions

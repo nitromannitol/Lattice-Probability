@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePsiBlock at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiAdd
-import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiAdd
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
+
+@[expose] public section
 
 /-!
 # Block fields of `ψ`, finite range and independence (task P2-DDDFPSI; blueprint DDDF.D2.psi)

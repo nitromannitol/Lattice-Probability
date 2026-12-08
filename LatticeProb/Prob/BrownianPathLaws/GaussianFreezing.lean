@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+
+@[expose] public section
 
 /-!
 # Freezing the past against a Gaussian increment

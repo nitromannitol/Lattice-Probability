@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAprioriWindow at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSqrtAbsorb
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSqrtAbsorb
+
+@[expose] public section
 
  
 
@@ -16,7 +20,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem laneB_apriori_unit_quantile_window
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)

@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableProduct
-import Mathlib.Probability.Process.Filtration
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinPredictableProduct
+public import Mathlib.Probability.Process.Filtration
+
+@[expose] public section
 
 /-!
 # Normalized exponential products

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D123 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
+
+@[expose] public section
 
 /-!
 # D123: the leg walls of DZZ Lemma 5.4 as axis-parallel squares (decision DEC-123)

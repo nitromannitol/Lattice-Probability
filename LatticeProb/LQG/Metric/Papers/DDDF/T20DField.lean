@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20DField at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CGather
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CGather
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: field comparisons on the boxes `\hat P` (task P2-DDDFT20d)

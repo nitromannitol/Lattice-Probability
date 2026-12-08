@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingFunction
-import LatticeProb.Gauss.CircleAverageApprox2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingFunction
+public import LatticeProb.Gauss.CircleAverageApprox2
+
+@[expose] public section
 
 /-!
 # The marked rooting identity with the circle average as an extra mark
@@ -131,7 +135,6 @@ theorem tendsto_integral_circleApprox_mul_wholePlaneCov {ρ : ℝ} (hρ : 0 < ρ
   rw [hval]
   simp_rw [hrw]
   exact (h2.const_add _).sub h3
-
 
 theorem continuous_circleAverage_wholePlaneCov_root {ρ : ℝ} (hρ : 0 < ρ) :
     Continuous fun z : ℂ => Real.circleAverage (fun y => wholePlaneCov z y) 0 ρ := by

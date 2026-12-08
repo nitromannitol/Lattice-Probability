@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5CircuitBase at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5AnnulusNonempty
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5AnnulusNonempty
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

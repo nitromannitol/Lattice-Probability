@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMoment at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCTest
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCTest
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+
+@[expose] public section
 
 /-!
 # First moment of the LQG measure of the unit square (task P2-GMC, WP-24; DZZ Lemma 2.10, part)

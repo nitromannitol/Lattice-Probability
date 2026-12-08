@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm11.ForwardTamed at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardFlow
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardFlow
+
+@[expose] public section
 
 /-!
 # Tamed forward flows, adaptedness, real points and bounded images (THM11 FD-4, FD-5)

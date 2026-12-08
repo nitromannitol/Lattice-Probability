@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.RecordMeanCrude at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrudeAux3
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
-import Mathlib.Algebra.Order.Group.CompleteLattice
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrudeAux3
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
+public import Mathlib.Algebra.Order.Group.CompleteLattice
+
+@[expose] public section
 
 /-!
 # Node `M45`: the crude mean bound (4.5)

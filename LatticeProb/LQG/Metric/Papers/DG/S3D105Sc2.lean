@@ -1,17 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3D105Sc2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc1
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B3
-import LatticeProb.LQG.Metric.Papers.DG.S3L3
-import LatticeProb.LQG.Metric.Papers.DG.L3_1
-import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
-import LatticeProb.LQG.Metric.Field.WhiteNoise
-import LatticeProb.LQG.Metric.Field.KilledHeatScale
-import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
-import LatticeProb.LQG.Metric.Papers.DG.AppAShell
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc1
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B3
+public import LatticeProb.LQG.Metric.Papers.DG.S3L3
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1
+public import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+public import LatticeProb.LQG.Metric.Field.KilledHeatScale
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
+public import LatticeProb.LQG.Metric.Papers.DG.AppAShell
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # DG scale invariance of `ĥ`, part 2: kernel covariance (task P2-DG105c, D105 N5)

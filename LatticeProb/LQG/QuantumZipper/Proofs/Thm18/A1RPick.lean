@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.A1RPick at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Analysis.Complex.Schwarz
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Analysis.Complex.Schwarz
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

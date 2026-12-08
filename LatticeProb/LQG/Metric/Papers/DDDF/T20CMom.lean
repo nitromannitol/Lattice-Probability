@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20CMom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BXMom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BXMom
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: moments of the field quantities on translated boxes (task P2-DDDFT20c)

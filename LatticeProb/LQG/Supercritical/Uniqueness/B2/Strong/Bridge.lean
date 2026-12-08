@@ -1,19 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Strong.Bridge at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsStrongLQGMetric
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsWeakLQGMetric
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.FieldTranslations
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6B
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsStrongLQGMetric
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsWeakLQGMetric
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.FieldTranslations
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6B
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

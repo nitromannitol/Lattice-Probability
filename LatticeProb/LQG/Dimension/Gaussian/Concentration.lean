@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Gaussian.Concentration at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.GaussianConcentration
-import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
-import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.GaussianConcentration
+public import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
+public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+
+@[expose] public section
 
 /-!
 # Gaussian concentration for finite maxima (Maurey–Pisier)

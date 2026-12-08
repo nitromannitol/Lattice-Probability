@@ -15,7 +15,11 @@ matching of `ℕ × Bool`, an infinite locally finite graph of degree one whose
 components are single edges, the walk is back at its starting vertex at every
 even time, so the return probability does not tend to zero.
 -/
-import LatticeProb.Graph.OnDiagonal
+module
+
+public import LatticeProb.Graph.OnDiagonal
+
+@[expose] public section
 
 open scoped Classical
 open Filter Topology

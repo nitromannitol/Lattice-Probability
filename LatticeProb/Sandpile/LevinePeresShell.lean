@@ -1,6 +1,10 @@
-import LatticeProb.Sandpile.Toppling
-import LatticeProb.Sandpile.FLP.Basic
-import LatticeProb.Walk.GreenAndPotential.Ball
+module
+
+public import LatticeProb.Sandpile.Toppling
+public import LatticeProb.Sandpile.FLP.Basic
+public import LatticeProb.Walk.GreenAndPotential.Ball
+
+@[expose] public section
 
 /-!
 # The shell bound of Levine and Peres

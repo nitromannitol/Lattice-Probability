@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412fIn at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419B
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419B
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bScale
+
+@[expose] public section
 
 /-!
 # GM Prop 4.12: the times and regions on `ℰ_𝕣` for the deterministic core

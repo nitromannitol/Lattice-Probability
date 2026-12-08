@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1Core at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Prob.BinomialDomination
-import LatticeProb.LQG.Metric.Blueprint.LMResults
+module
+
+public import LatticeProb.LQG.Metric.Prob.BinomialDomination
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1: the counting argument (abstract core)

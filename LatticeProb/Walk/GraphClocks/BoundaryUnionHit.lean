@@ -1,5 +1,9 @@
-import LatticeProb.Graph.Boundary
-import LatticeProb.LQG.MatedCRT.Markov.HitTime
+module
+
+public import LatticeProb.Graph.Boundary
+public import LatticeProb.LQG.MatedCRT.Markov.HitTime
+
+@[expose] public section
 
 /-!
 # Hitting the inner boundary before exit

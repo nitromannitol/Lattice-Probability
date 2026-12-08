@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CircleAverageModulusRate
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+module
+
+public import LatticeProb.Gauss.CircleAverageModulusRate
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+
+@[expose] public section
 
 /-!
 # A uniform modulus of the circle averages in the radius at dyadic scales

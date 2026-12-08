@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11Wire
-import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11Wire
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 1 (2) on `D = (−1,2)²`, `δ ∈ (0,1/2)`: tightness (task P2-DDDF6e, packet O9)

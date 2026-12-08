@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.LengthLimit at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Metric.Midpoint
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import LatticeProb.LQG.Metric.Metric.Midpoint
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # Uniform limits of length metrics are length metrics (DFGPS Lemma 2.7, BBI Exercise 2.4.19)

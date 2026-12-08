@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistKolm at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+
+@[expose] public section
 
 /-!
 # Kolmogorov–Čentsov for Gaussian fields on `ℂ` with Lipschitz increment variance (P2-EXIST)

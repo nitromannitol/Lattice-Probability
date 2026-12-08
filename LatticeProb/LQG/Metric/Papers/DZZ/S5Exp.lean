@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Exp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Defs
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Sub
-import LatticeProb.LQG.Metric.Dimension.LGDBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Defs
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Sub
+public import LatticeProb.LQG.Metric.Dimension.LGDBasic
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3: the subadditive step (P2-DZZ56)

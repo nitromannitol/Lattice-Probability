@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.PotentialKernelFourier
-import LatticeProb.Walk.GreenAndPotential.GaussTimeIntegral
-import LatticeProb.Walk.GreenAndPotential.LogTimeIntegral
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernelFourier
+public import LatticeProb.Walk.GreenAndPotential.GaussTimeIntegral
+public import LatticeProb.Walk.GreenAndPotential.LogTimeIntegral
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+
+@[expose] public section
 
 /-!
 # The planar potential kernel

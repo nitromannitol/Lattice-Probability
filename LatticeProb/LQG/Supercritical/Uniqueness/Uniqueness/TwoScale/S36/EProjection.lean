@@ -2,40 +2,27 @@
    source module SupercriticalLQGUniqueness.Uniqueness.TwoScale.S36.EProjection at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.Consolidated.RationalAround
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import LatticeProb.LQG.Metric.LFPP.WeylField
-import LatticeProb.LQG.Metric.Meas.UM
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Metric.CurveNatural
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.Consolidated.RationalAround
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import LatticeProb.LQG.Metric.LFPP.WeylField
+public import LatticeProb.LQG.Metric.Meas.UM
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

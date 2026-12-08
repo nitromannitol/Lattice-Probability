@@ -1,12 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAroundScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NormalizerBandScale
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NormalizerBandScale
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -26,8 +26,6 @@ theorem hasAroundLoop_mono {ξ : ℝ} {φ : ℂ → ℝ} {x : ℂ}
   exact ⟨γ, a, b, hγ, hann, hsep, hlen.trans_le hAB⟩
 
  
-
-
 
 theorem around_scale_upper_of_inputs
     (hAround : Inputs.DG20AroundEstimate)

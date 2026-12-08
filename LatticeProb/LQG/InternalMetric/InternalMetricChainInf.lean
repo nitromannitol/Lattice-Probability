@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricRationalChain
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricRationalChain
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+
+@[expose] public section
 
 /-!
 # A countable chain infimum for the internal metric

@@ -12,8 +12,12 @@ Li--Shao normal comparison, route items 3 and 4
 
 proves it positive, and restates `multivariateGaussian_eq_withDensity` in terms of it.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonDensity
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonDensity
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix
 

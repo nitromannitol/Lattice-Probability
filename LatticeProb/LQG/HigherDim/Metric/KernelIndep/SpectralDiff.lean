@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.SpectralDiff at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralGram
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralGram
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+
+@[expose] public section
 
 /-! Radial cancellation for the difference of two normalized spectral densities. -/
 

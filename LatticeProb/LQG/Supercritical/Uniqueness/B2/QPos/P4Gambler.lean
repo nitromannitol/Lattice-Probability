@@ -1,21 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P4Gambler at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and linter-suggested tactic edits are applied.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

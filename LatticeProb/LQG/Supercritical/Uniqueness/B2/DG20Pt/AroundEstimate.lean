@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundEstimate at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFailureGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateCompact
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFailureGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateShift
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateCompact
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -21,8 +20,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
 
 theorem dg20AroundEstimate_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate') :

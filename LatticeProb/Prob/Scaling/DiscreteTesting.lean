@@ -2,9 +2,13 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Lattice.Site
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import LatticeProb.Lattice.Site
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 open LatticeProb
 noncomputable section

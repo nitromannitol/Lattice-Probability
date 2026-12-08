@@ -6,19 +6,23 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Algebra.Order.Round
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.Pi.Interval
-import Mathlib.Order.UpperLower.Basic
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Order.UpperLower.Basic
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Rectangle crossings, planar duality on `ℤ²`, conformal-rectangle crossing events

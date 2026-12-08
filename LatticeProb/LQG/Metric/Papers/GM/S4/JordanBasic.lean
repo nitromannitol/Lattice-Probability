@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.JordanBasic at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Metric.InternalC
-import Mathlib.Analysis.Normed.Module.Connected
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import Mathlib.Analysis.Normed.Module.Connected
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+
+@[expose] public section
 
 /-!
 # Filled metric balls: elementary plane topology (DEC-B J0, J1a, J1c)
@@ -127,7 +131,6 @@ theorem jb_compl_filledBall_eq {R : ℝ} (hR : closure (ballM D z s) ⊆ ball 0 
     refine ⟨hxX, fun _ hb => ?_⟩
     rw [← connectedComponentIn_eq hx] at hb
     exact jb_not_isBounded_lt_norm R (hb.subset hfar)
-
 
 theorem jb_exists_far (hbd : Bornology.IsBounded (ballM D z s)) :
     ∃ R : ℝ, ∃ p : ℂ, closure (ballM D z s) ⊆ ball 0 R ∧ R < ‖p‖ := by

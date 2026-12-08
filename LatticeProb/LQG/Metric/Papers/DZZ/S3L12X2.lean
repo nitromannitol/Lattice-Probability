@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12X2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XBridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XBridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: an enclosure is not inside one cell; rotating a ring (D93, P-6a)

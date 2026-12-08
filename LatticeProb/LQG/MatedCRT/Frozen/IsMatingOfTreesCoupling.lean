@@ -1,29 +1,33 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    commit 31e7483. -/
-import Mathlib
-import LatticeProb.LQG.Metric.Statement.GFF
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
-import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTField
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIgChi
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRadial
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeField
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLqgAreaApprox
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsVagueLimitC
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeScale
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRescaleField
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRescaleCurve
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTBrownRescale
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTAffineReroot
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIgPullback
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTRestrictCircles
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTExcursionSegment
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSegmentsContainBalls
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDiamAreaSup
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDegInner
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDegOuter
+module
+
+public import Mathlib
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
+public import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTField
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIgChi
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRadial
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeField
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLqgAreaApprox
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsVagueLimitC
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeScale
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRescaleField
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTConeRescaleCurve
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTBrownRescale
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDirectRel
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTAffineReroot
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIgPullback
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTRestrictCircles
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTExcursionSegment
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSegmentsContainBalls
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDiamAreaSup
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDegInner
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDegOuter
+
+@[expose] public section
 
 /-!
 # `IsMatingOfTreesCoupling`

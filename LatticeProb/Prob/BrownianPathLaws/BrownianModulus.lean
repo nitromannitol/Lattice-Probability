@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+
+@[expose] public section
 
 /-!
 # Modulus of continuity of Brownian motion

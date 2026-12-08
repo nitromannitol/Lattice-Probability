@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bStep1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.15, Step 1: bounding the number of confluence points (probabilistic part)

@@ -1,7 +1,11 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Topology.Instances.ZMultiples
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Topology.Instances.ZMultiples
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 /-!
 # Unicoherence of the plane

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W5Fin3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin2
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Fin2
+
+@[expose] public section
 
 /-!
 # W5 (part 11): W5(ii), the killed finite-dimensional laws of `Ŷ` and `revHit X c` agree

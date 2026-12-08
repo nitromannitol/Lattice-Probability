@@ -12,17 +12,21 @@ The key analytic tool is the `L²` (hence `L¹`) convergence of conditional expe
 decreasing sequence of σ-algebras with trivial intersection, proved through monotone orthogonal
 projections (on the orthogonal complements), avoiding backward martingale convergence.
 -/
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Independence.ZeroOne
-import Mathlib.Probability.ConditionalExpectation
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Constructions.Projective
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Independence.ZeroOne
+public import Mathlib.Probability.ConditionalExpectation
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Constructions.Projective
+public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal

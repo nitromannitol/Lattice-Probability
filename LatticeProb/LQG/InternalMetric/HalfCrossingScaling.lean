@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
-import LatticeProb.LQG.InternalMetric.InternalMetricHalfCrossings
+module
+
+public import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+public import LatticeProb.LQG.InternalMetric.InternalMetricHalfCrossings
+
+@[expose] public section
 
 /-!
 # Scaling of short half crossings of rectangles

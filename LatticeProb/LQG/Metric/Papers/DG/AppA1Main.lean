@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.AppA1Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppA1Tail
-import LatticeProb.LQG.Metric.Papers.DG.AppA1Var2
-import LatticeProb.LQG.Metric.Papers.DG.S3L1Tail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppA1Tail
+public import LatticeProb.LQG.Metric.Papers.DG.AppA1Var2
+public import LatticeProb.LQG.Metric.Papers.DG.S3L1Tail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma A.1: the increments of `h^U_{1,∞}` (task P2-DG3C)

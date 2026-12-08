@@ -9,8 +9,12 @@ does all three: it is injective, the one-site law does not depend on the site,
 and a finite set is contained in a box, which `n` translations leave once `n`
 exceeds twice the radius of the box.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
-import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+
+@[expose] public section
 
 noncomputable section
 

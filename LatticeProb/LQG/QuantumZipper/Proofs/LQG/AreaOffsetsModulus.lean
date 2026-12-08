@@ -2,9 +2,13 @@
    source module QuantumZipper.Proofs.LQG.AreaOffsetsModulus at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsets
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsets
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # Area analogue of M4-B4, part 2: the modulus in the offset for interior circles (B4a)

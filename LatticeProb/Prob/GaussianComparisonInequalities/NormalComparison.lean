@@ -33,8 +33,12 @@ that produces the exponential factor).
 With items 1, 3, 4, 5 and 7, the interpolation `∫_0^1 deriv F t dt` plus the two
 real inequalities proved here closes the Li--Shao bound.
 -/
-import LatticeProb.Gauss.MultivariateDensity
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussDensity
+module
+
+public import LatticeProb.Gauss.MultivariateDensity
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussDensity
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal MatrixOrder

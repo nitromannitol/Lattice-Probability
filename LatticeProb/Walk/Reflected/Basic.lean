@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedWalk.Basic at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 /-!
 # Conductance graphs (Gwynne–Sung, Section 1.1)

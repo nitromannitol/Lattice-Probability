@@ -1,28 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4REfronFactors at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3REfron
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RMax
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RHit
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RResampling
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1ROffSource
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PsiSource
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.LQG.Metric.Papers.DDDF.C17
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3REfron
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RMax
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RHit
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RResampling
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1ROffSource
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PsiSource
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.LQG.Metric.Papers.DDDF.C17
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

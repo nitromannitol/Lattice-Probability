@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoiseKernel at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoise
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # The heat kernels of DDDF's white-noise field (task P2-WN)

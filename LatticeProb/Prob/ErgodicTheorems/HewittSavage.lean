@@ -16,7 +16,11 @@ Its proof is the proof of `measure_eq_zero_or_one_of_preimage_eq` with the
 iterate replaced by the transformation the hypothesis supplies, and it is
 therefore adapted from the same Apache-2.0 licensed source; see NOTICE.
 -/
-import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+module
+
+public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+
+@[expose] public section
 
 noncomputable section
 
@@ -114,7 +118,6 @@ theorem measure_eq_zero_or_one_of_family [IsProbabilityMeasure μ] {C : Set (Set
   · right
     rw [measureReal_def] at h
     exact (ENNReal.toReal_eq_one_iff _).1 h
-
 
 end Abstract
 

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1CoarseMetricCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoarseAroundCompare
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1CoarseAroundCompare
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+
+@[expose] public section
 
  
 

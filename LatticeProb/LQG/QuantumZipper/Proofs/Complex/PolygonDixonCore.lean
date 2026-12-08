@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.PolygonDixonCore at commit 31e7483; only the module paths of local imports are changed, one `simpa` becomes `simp`. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonFubini
-import Mathlib.Topology.Algebra.ConstMulAction
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonFubini
+public import Mathlib.Topology.Algebra.ConstMulAction
+
+@[expose] public section
 
 /-!
 # Dixon's theorem: the parametric polygon integral is holomorphic (EXT-CA node H3, part 4)

@@ -5,14 +5,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
-import LatticeProb.Percolation.FormalMath.Literature.ConnectivityProofs
-import LatticeProb.Percolation.FormalMath.Literature.KestenTheorem
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.RSWProofs
-import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
-import LatticeProb.Percolation.FormalMath.Literature.UniquenessInfiniteCluster
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
+public import LatticeProb.Percolation.FormalMath.Literature.ConnectivityProofs
+public import LatticeProb.Percolation.FormalMath.Literature.KestenTheorem
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.RSWProofs
+public import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
+public import LatticeProb.Percolation.FormalMath.Literature.UniquenessInfiniteCluster
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Proofs of the critical-probability facts for Bernoulli bond percolation

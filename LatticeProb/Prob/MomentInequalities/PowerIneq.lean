@@ -21,7 +21,11 @@ proved by applying the mean value theorem twice: once to `(1+s)^{p-1}` to see
 that the derivative of the error vanishes to first order, and once to the error
 itself.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

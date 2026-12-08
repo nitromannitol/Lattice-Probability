@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.NegativeMomentRecursions.GammaLaplaceIntegral
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.NegativeMomentRecursions.GammaLaplaceIntegral
+
+@[expose] public section
 
 /-!
 # Negative moments from a polynomial bound on the Laplace transform

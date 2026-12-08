@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W11
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W11
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: in the harder case all four side rectangles are active (D93, P-5)

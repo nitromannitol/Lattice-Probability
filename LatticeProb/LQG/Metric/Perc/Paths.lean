@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.Paths at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: in mem_percChainsFrom the case split on the tail is done on the goal (the rfl-substitution after it times out at whnf), and the linter constructorNameAsVariable, which times out on this file, is disabled after the imports. -/
-import LatticeProb.LQG.Metric.Perc.Basic
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import LatticeProb.LQG.Metric.Perc.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 set_option linter.constructorNameAsVariable false
 

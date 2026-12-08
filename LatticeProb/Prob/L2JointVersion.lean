@@ -10,7 +10,12 @@ An isonormal covariance identity makes white-noise evaluation an isometry into
 random-variable L2. Composing that isometry with a measurable spatial L2 family
 therefore gives joint versions without any choice of pointwise linear samples.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal NNReal RealInnerProductSpace
 namespace LatticeProb
@@ -21,7 +26,6 @@ theorem stronglyMeasurable_simpleFunc_L2_eval {U Ω : Type*} [MeasurableSpace U]
   exact ((s.comp Prod.fst measurable_fst).measurable_bind
     (fun v p => v p.2) (fun v => (Lp.stronglyMeasurable v).measurable.comp
       measurable_snd)).stronglyMeasurable
-
 
 /-- Geometric L2 approximation implies almost-sure pointwise convergence. -/
 theorem ae_tendsto_of_L2_geometric_approx {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -37,7 +41,6 @@ theorem ae_tendsto_of_L2_geometric_approx {Ω : Type*} [MeasurableSpace Ω] (P :
   filter_upwards [ha, ae_all_iff.mpr (fun n => Lp.coeFn_sub (F n) f)] with ω hω heq
   rw [tendsto_iff_dist_tendsto_zero]
   simpa only [dist_eq_norm, heq, Pi.sub_apply] using hω.tendsto_atTop_zero
-
 
 /-- A strongly measurable L2-valued family has a joint scalar version at every parameter. -/
 theorem exists_stronglyMeasurable_L2_version {U Ω : Type*} [MeasurableSpace U] [MeasurableSpace Ω]
@@ -68,7 +71,6 @@ theorem exists_stronglyMeasurable_L2_version {U Ω : Type*} [MeasurableSpace U] 
   filter_upwards [ae_tendsto_of_L2_geometric_approx P (fun n => a n u) (F u) hb] with ω hω
   exact hω.limsup_eq
 
-
 /-- The covariance identity passes to the inner product of the L2 classes. -/
 theorem inner_toLp_eq_of_covariance {Ω H : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] (P : Measure Ω)
@@ -84,7 +86,6 @@ theorem inner_toLp_eq_of_covariance {Ω H : Type*} [MeasurableSpace Ω]
         rw [hf, hg]
     _ = inner ℝ f g := (hc g f).trans (real_inner_comm f g)
 
-
 /-- Preserving real inner products preserves distances. -/
 theorem isometry_of_inner_eq {H E : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -98,7 +99,6 @@ theorem isometry_of_inner_eq {H E : Type*}
     simp only [inner_sub_left, inner_sub_right, hJ]
   simp only [dist_eq_norm]
   nlinarith [norm_nonneg (J f - J g), norm_nonneg (f - g)]
-
 
 /-- Covariance identifies noise evaluations of almost-everywhere equal test functions. -/
 theorem toLp_eq_of_covariance_of_ae_eq {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
@@ -137,7 +137,6 @@ theorem toLp_eq_of_covariance_of_ae_eq {X Ω : Type*} [MeasurableSpace X] [Measu
   rw [inner_sub_left, inner_sub_right, inner_sub_right,
     hi f f hf hf, hi f g hf hg, hi g f hg hf, hi g g hg hg, hfg, hgf, hgg]
   ring
-
 
 /-- Isonormal covariance supplies joint versions along strongly measurable test families. -/
 theorem exists_joint_version_of_covariance {X Ω U : Type*}

@@ -2,27 +2,15 @@
    source module SupercriticalLQGUniqueness.B2.LscTop.Limits at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Metrizable
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Metrizable
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

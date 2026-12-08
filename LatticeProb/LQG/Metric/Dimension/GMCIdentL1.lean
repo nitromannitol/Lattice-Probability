@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentL1 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_one_eq_lintegral_enorm takes the measurability argument, supplied by a.e. measurability of the a.e. limit. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+
+@[expose] public section
 
 /-!
 # `L¹` convergence of the circle-average approximations of the square LQG measure

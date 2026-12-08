@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm11Xi at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
-import LatticeProb.LQG.Metric.Papers.DG.BallMass
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamMean
+public import LatticeProb.LQG.Metric.Papers.DG.BallMass
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+
+@[expose] public section
 
 /-!
 # `ξ = γ/d_γ < 2` and DDDF Prop 27 without it (task P2-DDDF6e)

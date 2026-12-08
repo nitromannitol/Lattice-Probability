@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Assembly.Theorem11 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Assembly.Final
-import LatticeProb.LQG.Dimension.LFPP.Lemma51
-import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux5
-import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux6
+module
+
+public import LatticeProb.LQG.Dimension.Assembly.Final
+public import LatticeProb.LQG.Dimension.LFPP.Lemma51
+public import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux5
+public import LatticeProb.LQG.Dimension.LFPP.Lemma51Aux6
+
+@[expose] public section
 
 /-!
 # Theorem 1.1

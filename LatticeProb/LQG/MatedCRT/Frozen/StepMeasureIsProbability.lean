@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.StepMeasureIsProbability at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
-import LatticeProb.LQG.MatedCRT.Frozen.Dart
-import LatticeProb.LQG.MatedCRT.Frozen.Dsrc
-import LatticeProb.LQG.MatedCRT.Frozen.OutDarts
-import LatticeProb.LQG.MatedCRT.Frozen.Deg
-import LatticeProb.LQG.MatedCRT.Frozen.State
-import LatticeProb.LQG.MatedCRT.Frozen.StateMeasurableSpace
-import LatticeProb.LQG.MatedCRT.Frozen.StepMeasure
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
+public import LatticeProb.LQG.MatedCRT.Frozen.Dart
+public import LatticeProb.LQG.MatedCRT.Frozen.Dsrc
+public import LatticeProb.LQG.MatedCRT.Frozen.OutDarts
+public import LatticeProb.LQG.MatedCRT.Frozen.Deg
+public import LatticeProb.LQG.MatedCRT.Frozen.State
+public import LatticeProb.LQG.MatedCRT.Frozen.StateMeasurableSpace
+public import LatticeProb.LQG.MatedCRT.Frozen.StepMeasure
+
+@[expose] public section
 
 /-!
 # Frozen definition: `LFMultigraph.instIsProbabilityMeasureStateStepMeasure`

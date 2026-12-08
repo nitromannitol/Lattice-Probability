@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L316P3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.16: boundary boxes of enclosing boxes enclose (P2-DZZ316), part 2

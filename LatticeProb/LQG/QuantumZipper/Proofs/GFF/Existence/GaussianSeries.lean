@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.Existence.GaussianSeries at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.Dimension.Existence.AssemblyAux1
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
+module
+
+public import LatticeProb.LQG.Dimension.Existence.AssemblyAux1
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
+
+@[expose] public section
 
 /-!
 # Gaussian processes from a Gram representation in a separable Hilbert space

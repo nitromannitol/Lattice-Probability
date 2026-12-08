@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Markov.HitTime at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.Markov.Chain
-import Mathlib.Probability.Process.Stopping
-import Mathlib.Data.ENat.Lattice
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
-import LatticeProb.LQG.MatedCRT.Frozen.HitTime
+module
+
+public import LatticeProb.LQG.MatedCRT.Markov.Chain
+public import Mathlib.Probability.Process.Stopping
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+public import LatticeProb.LQG.MatedCRT.Frozen.HitTime
+
+@[expose] public section
 
 /-!
 # Hitting times, stopped states and entry pairs of paths

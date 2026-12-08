@@ -5,16 +5,20 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Pi.Interval
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Order.Interval.Finset.Basic
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Interval.Finset.Basic
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Boxes in `ℤ^d` and thermodynamic (infinite-volume) limits

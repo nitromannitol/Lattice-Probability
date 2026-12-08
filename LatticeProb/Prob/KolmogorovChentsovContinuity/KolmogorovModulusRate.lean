@@ -1,4 +1,8 @@
-import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound
+module
+
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound
+
+@[expose] public section
 
 /-!
 # Kolmogorov's modulus of continuity on a box, with an explicit rate

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53UF2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M4
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, node 4 with the near-point cut-off (P2-DZZ53UF)

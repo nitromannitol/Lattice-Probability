@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.LogCov at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.Measures
-import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
-import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Measures
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
+public import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
+
+@[expose] public section
 
 /-!
 # The log covariance (3.2), its positivity, and cutoff domination (3.3) (packet P-F2, target T2)

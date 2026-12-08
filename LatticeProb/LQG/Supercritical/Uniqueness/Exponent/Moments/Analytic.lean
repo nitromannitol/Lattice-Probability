@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.Moments.Analytic at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
+module
 
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -20,7 +19,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.Exponent.Moments
 
  
-
 
 theorem moment_consequences (μ lam M₂ R S : ℝ) (hlam : 0 < lam)
     (hgeomLower : Real.exp (-R) * lam ≤ μ)
@@ -55,9 +53,7 @@ theorem moment_consequences (μ lam M₂ R S : ℝ) (hlam : 0 < lam)
   rw [Real.exp_add]
   nlinarith [mul_le_mul_of_nonneg_left hlamμ (Real.exp_pos S).le]
 
-
  
-
 
 theorem l1_07_of_annular_moments (μ lam M₂ : ℕ → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (hlam : ∀ n, 0 < lam n)
@@ -78,7 +74,6 @@ theorem l1_07_of_annular_moments (μ lam M₂ : ℕ → ℝ) (C : ℝ) (hC : 0 �
   rw [← Real.exp_add]
   congr 1
   ring
-
 
  
 
@@ -119,7 +114,6 @@ theorem exp_sqrt_sub_four_thirds_eventually_half
         ≤ K * Real.exp (-(n : ℝ)) := by gcongr
     _ ≤ 1 / 2 := hsmalln.le
 
-
  
 theorem recursion_absorb_half (u good coeff : ℝ) (hu : 0 ≤ u)
     (hcoeff : coeff ≤ 1 / 2) (hsplit : u ≤ good + coeff * u) :
@@ -128,10 +122,7 @@ theorem recursion_absorb_half (u good coeff : ℝ) (hu : 0 ≤ u)
     mul_le_mul_of_nonneg_right hcoeff hu
   linarith
 
-
  
-
-
 
 theorem recursion_of_covered_split (μ : ℕ → ℝ) (C K M c : ℝ)
     (hμ : ∀ n, 0 ≤ μ n) (hK : 0 ≤ K)
@@ -156,9 +147,6 @@ theorem recursion_of_covered_split (μ : ℕ → ℝ) (C K M c : ℝ)
       c * ((m + k : ℕ) : ℝ) ^ (4 / 3 : ℝ))) (hμ _) hhalf hsplit
   convert habs using 1; ring
 
-
  
-
-
 
 end SupercriticalLQGUniqueness.Exponent.Moments

@@ -2,47 +2,27 @@
    source module SupercriticalLQGUniqueness.Uniqueness.Objects.AnnulusTails.Good at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.AnnulusIteration.Bridge
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.ELocalA
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import Mathlib
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Analysis.Normed.Module.Basic
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.AnnulusIteration.Bridge
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.ELocalA
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import Mathlib
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Analysis.Normed.Module.Basic
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

@@ -1,22 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneAInputs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAFamilies
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAFamilies
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -44,7 +37,6 @@ def RectAnnulusCover (Ucross Uaround E F : Set ℂ) (N : ℝ) : Prop :=
 
  
 
-
 def LargeAnnulusGeometry : Prop :=
   ∃ R₀ G : ℝ, 1 ≤ R₀ ∧ 1 ≤ G ∧
     ∀ R : ℝ, R₀ ≤ R →
@@ -54,8 +46,6 @@ def LargeAnnulusGeometry : Prop :=
         (sphere (0 : ℂ) R) (sphere (0 : ℂ) (2 * R)) (G * R)
 
  
-
-
 
 def UnitBlockGeometry {ι : Type*}
     (Ucross Uaround E F : ι → Set ℂ) : Prop :=

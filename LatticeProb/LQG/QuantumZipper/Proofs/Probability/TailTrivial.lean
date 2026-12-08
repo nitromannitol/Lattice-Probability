@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.TailTrivial at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied, unused simp arguments are removed and the attribute instance_reducible is added to class-valued definitions. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
-import Mathlib.Probability.StrongLaw
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+public import Mathlib.Probability.StrongLaw
+
+@[expose] public section
 
 /-!
 # Tail triviality for the increments of a Brownian motion (blueprint BM-tail)

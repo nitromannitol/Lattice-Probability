@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W9 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W8
+
+@[expose] public section
 
 /-!
 # D97, packet P-1: `M^W` does not charge circles

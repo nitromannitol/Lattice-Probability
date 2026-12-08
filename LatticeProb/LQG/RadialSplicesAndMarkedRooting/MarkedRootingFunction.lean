@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingMeasurableSet
-import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensityFun
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingMeasurableSet
+public import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensityFun
+
+@[expose] public section
 
 /-!
 # The marked rooting identity for nonnegative functions of the marks

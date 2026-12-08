@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.BubbleCutoff at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused tactics are removed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedPoincare
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.MixedPoincare
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # K3-BUB2: vertical Poincaré on a ball, and the logarithmic cutoff

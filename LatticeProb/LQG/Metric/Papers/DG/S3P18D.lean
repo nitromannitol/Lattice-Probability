@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18D at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18C
-import LatticeProb.LQG.Metric.Papers.DG.S3D105B
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18C
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105B
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

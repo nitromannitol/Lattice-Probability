@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.GoodSample at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
-import LatticeProb.LQG.QuantumZipper.Proofs.Field.Factorization
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+public import LatticeProb.LQG.QuantumZipper.Proofs.Field.Factorization
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+@[expose] public section
 
 /-!
 # Good samples and the transformation rules for continuous shifts (M4-R5, M4-T1)

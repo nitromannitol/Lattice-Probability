@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.StandardBorelRange at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
+module
+
+public import LatticeProb.LQG.Metric.Field.StandardBorelDistOn
+
+@[expose] public section
 
 /-!
 # `𝒟'(U)` is standard Borel: the converse inclusion and the instance

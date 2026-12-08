@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialIntegratedBudget
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialSummability
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialIntegratedBudget
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialSummability
+
+@[expose] public section
 
 /-!
 # Conditional exponential moments from factorial budgets

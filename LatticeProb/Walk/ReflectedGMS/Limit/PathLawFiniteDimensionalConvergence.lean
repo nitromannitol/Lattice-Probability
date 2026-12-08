@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Limit.PathLawFiniteDimensionalConvergence at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
-import LatticeProb.Prob.BrownianBalls.BrownianLawUniqueness
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.Projective
+module
+
+public import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
+public import LatticeProb.Prob.BrownianBalls.BrownianLawUniqueness
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.Projective
+
+@[expose] public section
 
 /-!
 # Tightness plus finite-dimensional convergence gives the quenched path limit

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1N2P2 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P1
-import LatticeProb.LQG.Metric.Papers.LM.LocNest
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2P1
+public import LatticeProb.LQG.Metric.Papers.LM.LocNest
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InScale
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 with `N = 2`: Borel versions of the metric σ-algebras and locality at one scale

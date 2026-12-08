@@ -14,9 +14,13 @@ five and above.  Everything is written with `√s ^ d` in place of `s^{d/2}`, so
 that in each fixed dimension the exponent is a natural number and no real power
 appears; the two forms agree by `Real.sqrt_eq_rpow`.
 -/
-import LatticeProb.Walk.GreenAndPotential.GreenSq
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
-import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+module
+
+public import LatticeProb.Walk.GreenAndPotential.GreenSq
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+
+@[expose] public section
 
 noncomputable section
 

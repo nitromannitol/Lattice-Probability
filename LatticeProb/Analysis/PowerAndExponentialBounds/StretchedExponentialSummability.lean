@@ -7,7 +7,11 @@ at `x = c √s`.
 
 These are analytic bounds for real sequences.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace LatticeProb
 

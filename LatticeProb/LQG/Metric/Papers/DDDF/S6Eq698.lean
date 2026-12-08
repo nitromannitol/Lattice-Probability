@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Eq698 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Defs
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Defs
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+
+@[expose] public section
 
 /-!
 # DDDF (6.98): `e^{-C} λ_n ≤ λ_{n+r} ≤ e^{C} λ_n` (task P2-DDDF6)

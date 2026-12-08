@@ -2,41 +2,45 @@
    source module LQGMetric.Papers.DFGPS.Defs at commit fdb5cad; only the module paths of local imports are changed, a Mathlib import is replaced or added.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG2
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import Mathlib.Probability.Kernel.CondDistrib
-import Mathlib.Probability.Independence.Conditional
-import Mathlib.Probability.Independence.Basic
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import Mathlib.Probability.Independence.Integration
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.Probability.CondVar
-import Mathlib.Probability.Moments.Variance
-import LatticeProb.LQG.Metric.Statement.Metric
-import Mathlib.MeasureTheory.Function.FactorsThrough
-import LatticeProb.LQG.Metric.Field.Measurable
-import Mathlib.Analysis.Distribution.TestFunction
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Data.Finsupp.Encodable
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.MetricSpace.Polish
-import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Finset.Basic
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
-import LatticeProb.LQG.Metric.LFPP.Dyadic
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsDG2
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import Mathlib.Probability.Kernel.CondDistrib
+public import Mathlib.Probability.Independence.Conditional
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.Probability.CondVar
+public import Mathlib.Probability.Moments.Variance
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import Mathlib.MeasureTheory.Function.FactorsThrough
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.MetricSpace.Polish
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Finset.Basic
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
+public import LatticeProb.LQG.Metric.LFPP.Dyadic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

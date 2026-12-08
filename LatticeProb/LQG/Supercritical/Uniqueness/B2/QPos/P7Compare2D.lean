@@ -1,18 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P7Compare2D at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare1D
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare1D
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

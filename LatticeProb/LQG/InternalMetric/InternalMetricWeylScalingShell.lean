@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSubsquareTail
-import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingAtPoint
-import LatticeProb.Gauss.CircleAverageShellSum
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSubsquareTail
+public import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingAtPoint
+public import LatticeProb.Gauss.CircleAverageShellSum
+
+@[expose] public section
 
 /-!
 # Uniformly small Weyl-scaled internal diameters on the dyadic shells around a log singularity

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm12.OnePointExpansion at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseODE
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+@[expose] public section
 
 /-!
 # Deterministic short-time expansion of the reverse Loewner flow at one point

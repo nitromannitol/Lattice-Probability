@@ -1,7 +1,11 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Rate
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Prob.SummableIncrements
-import LatticeProb.LQG.MeasureConstruction.LQGLimitExists
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Rate
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Prob.SummableIncrements
+public import LatticeProb.LQG.MeasureConstruction.LQGLimitExists
+
+@[expose] public section
 
 /-!
 # Almost sure convergence of circle-average Gaussian multiplicative chaos along dyadic scales

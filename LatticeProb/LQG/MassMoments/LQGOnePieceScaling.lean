@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
-import LatticeProb.LQG.MassMoments.LQGCircleMoments
-import LatticeProb.Gauss.UncorrelatedIndependence
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+public import LatticeProb.LQG.MassMoments.LQGCircleMoments
+public import LatticeProb.Gauss.UncorrelatedIndependence
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+
+@[expose] public section
 
 /-!
 # Scaling and independence for the mass of a small ball under the approximate Liouville measure

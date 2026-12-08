@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Loewner.Algebra at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardODE
-import LatticeProb.LQG.QuantumZipper.Blueprint.External
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardODE
+public import LatticeProb.LQG.QuantumZipper.Blueprint.External
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-!
 # Loewner algebra (blueprint node A1, parts (c)–(f))

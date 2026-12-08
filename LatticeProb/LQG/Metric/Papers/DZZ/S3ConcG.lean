@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcG at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcF
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P317B
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcF
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P317B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C
+
+@[expose] public section
 
 /-!
 # The Lipschitz inputs in terms of the coarse field (P2-DZZCONC)

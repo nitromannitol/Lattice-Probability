@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.InfimumFour at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FixedBandUpperBound
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FixedBandUpperBound
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -64,6 +63,5 @@ theorem le_mul_four_iInf {α β γ δ : Type*} (x c : ℝ≥0∞)
       ← ENNReal.mul_iInf_of_ne hc0 hct,
       ← ENNReal.mul_iInf_of_ne hc0 hct] at hbase
   simpa only [mul_add] using hbase
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

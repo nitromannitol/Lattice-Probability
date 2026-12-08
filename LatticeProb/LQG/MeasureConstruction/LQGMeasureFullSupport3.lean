@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport2
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWeight
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport2
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureFullSupport
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWeight
+
+@[expose] public section
 
 /-!
 # The ball clause of arXiv:2208.11795, Lemma 2.4 from the multiscale bound, part A

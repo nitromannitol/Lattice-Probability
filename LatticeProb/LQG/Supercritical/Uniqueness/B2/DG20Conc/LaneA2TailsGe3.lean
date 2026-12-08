@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2TailsGe3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2TailAbsorb
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2TailAbsorb
+
+@[expose] public section
 
  
 
@@ -18,7 +22,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 universe u
 
  
-
 
 theorem laneA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Aneg Apos Cneg cNeg Cpos cPos : ℝ,

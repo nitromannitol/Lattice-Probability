@@ -5,8 +5,12 @@ converges jointly with that block without identifying the two probability spaces
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
-import LatticeProb.Prob.FddTight
+module
+
+public import Mathlib
+public import LatticeProb.Prob.FddTight
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology
@@ -109,7 +113,6 @@ theorem exists_net_integral_close {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measu
   rw [Real.dist_eq] at h
   exact h.le
 
-
 variable [Nonempty B]
 
 omit [PseudoMetricSpace B] [MeasurableSpace B] [BorelSpace B] in
@@ -177,9 +180,6 @@ theorem abs_integral_netFunctional_sub_le {Ω : Type*} [MeasurableSpace Ω] {P :
           exact ENNReal.toReal_le_of_le_ofReal hρ hbad
         nlinarith
 
-
-
-
 omit [Nonempty B] in
 /-- Joint finite-dimensional laws control bounded continuous tests of the block and net. -/
 theorem tendsto_integral_of_tendstoInDistribution {ι : Type*} {Ω : ι → Type*}
@@ -200,7 +200,6 @@ theorem tendsto_integral_of_tendstoInDistribution {ι : Type*} {Ω : ι → Type
     fun i => integral_map (h.forall_aemeasurable i) hc.aestronglyMeasurable
   simpa [MeasureTheory.ProbabilityMeasure.coe_mk,
     BoundedContinuousFunction.coe_ofNormedAddCommGroup, hX, hZ] using hconv
-
 
 /-- Equicontinuity upgrades joint finite-dimensional convergence to convergence of a
 bounded uniformly continuous block-and-path functional. Pre-limit paths may be discontinuous. -/
@@ -269,8 +268,6 @@ theorem tendsto_integral_of_fdd_of_equicontinuous
   have hfinal := key _ _ _ _ h1 hi hclose
   rw [Real.dist_eq, ← hεmul]
   exact hfinal
-
-
 
 omit [PseudoMetricSpace B] [MeasurableSpace B] [BorelSpace B] [Nonempty B] in
 /-- A uniformly continuous finite vector of path functionals converges jointly with

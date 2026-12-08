@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7L1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7D1
-import LatticeProb.LQG.Metric.Papers.LM.C1_8CondBd
-import LatticeProb.LQG.Metric.Papers.LM.C1_8Lim
-import LatticeProb.LQG.Metric.Metric.WeylBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7D1
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8CondBd
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8Lim
+public import LatticeProb.LQG.Metric.Metric.WeylBasic
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-LIM (DEC-107 §3(vi)): helper lemmas

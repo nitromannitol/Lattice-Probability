@@ -1,4 +1,8 @@
-import LatticeProb.Walk.GraphClocks.ConstantStepGraphExit
+module
+
+public import LatticeProb.Walk.GraphClocks.ConstantStepGraphExit
+
+@[expose] public section
 
 /-! # Physical clocks for constant-step graph walks -/
 

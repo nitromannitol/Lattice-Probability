@@ -1,6 +1,10 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
-import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
+public import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
+
+@[expose] public section
 
 /-!
 # The γ-LQG measure as the vague limit along every ratio of the dyadic scales

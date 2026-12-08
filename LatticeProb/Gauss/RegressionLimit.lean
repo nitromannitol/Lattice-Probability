@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CameronMartinLimitShift
-import LatticeProb.Prob.CovarianceRegression
+module
+
+public import LatticeProb.Gauss.CameronMartinLimitShift
+public import LatticeProb.Prob.CovarianceRegression
+
+@[expose] public section
 
 /-!
 # Limits of linear regressions on a sequence of pairwise uncorrelated random variables

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T1_5Trans at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGContinuity.Param.Upper at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Continuity.Param.Lipschitz
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVecNormSq
+module
+
+public import LatticeProb.LQG.HigherDim.Continuity.Param.Lipschitz
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVecNormSq
+
+@[expose] public section
 
 /-!
 # The Markov upper bound `ϕ(ξ) ≤ 1 + ξ²/2` (packet PAR)

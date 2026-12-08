@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7D1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7: the repaired Step 2–3 (decision D107, task P2-DEC107)

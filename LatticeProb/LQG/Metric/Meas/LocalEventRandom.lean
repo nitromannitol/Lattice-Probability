@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Meas.LocalEventRandom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # Local events of a random local set: the dyadic-hull reduction (task P2-E2R)
@@ -372,7 +376,6 @@ theorem aeEventIn_localSigma_of_pieces [MeasurableSpace Ω] {P : Measure Ω} (h 
       ∀ᵐ ω ∂P, dyadicHull n (A ω) = hullFin n s → (ω ∈ E ↔ ω ∈ F)) :
     AEEventIn P (localSigma h A) E :=
   aeEventIn_localSigma h hA fun n => aeEventIn_hullSigma_of_pieces h A hb n (hE n)
-
 
 end Sigma
 

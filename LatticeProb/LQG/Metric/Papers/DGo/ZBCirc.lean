@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBCirc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.ZBDist
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBDist
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+
+@[expose] public section
 
 /-!
 # The kernel of a mollified circle is the mollified circle kernel (task P2-DGZB)

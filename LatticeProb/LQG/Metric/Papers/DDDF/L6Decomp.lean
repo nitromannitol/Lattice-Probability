@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6Decomp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePushCoupling
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.GermZeroOne
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6: the decomposition `φ̃_δ ∘ F − φ_δ = φ_L + φ_H` and the independence of `φ_H`

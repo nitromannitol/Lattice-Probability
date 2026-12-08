@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.NormalizedCircleSupremumDyadic
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.NormalizedCircleSupremumDyadic
+
+@[expose] public section
 
 /-! # All-scale circle-average bounds for normalized whole-plane fields -/
 

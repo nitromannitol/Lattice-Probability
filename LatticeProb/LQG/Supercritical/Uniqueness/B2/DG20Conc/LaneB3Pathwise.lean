@@ -1,20 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3Pathwise at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Mul
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Mul
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sub
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -55,8 +49,6 @@ theorem laneB3ShortFamily_card_le (k : ℕ) :
     _ = 36 * 4 ^ k := by ring
 
  
-
-
 
 theorem laneB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ)
@@ -179,11 +171,7 @@ theorem laneB3_lower_pathwise {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
         have : 0 ≤ lenN ξ W P 1 1 (n + k) ω := ENNReal.toReal_nonneg
         nlinarith
 
-
  
-
-
-
 
 theorem laneB3_upper_pathwise {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ k : ℕ, 2 ≤ k → ∃ circ : ℤ × ℤ → Finset (Circle × ℂ),

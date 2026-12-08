@@ -15,7 +15,11 @@ This is the single-time building block of the maximal estimate
 `LatticeProb.IsBrownianReal.measure_exists_le_abs_le` (the reflection
 principle / dyadic chaining bound).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal
@@ -136,7 +140,6 @@ theorem measure_ge_le_exp (hB : IsPreBrownianReal B P)
     field_simp
     ring
   rw [h8]
-
 
 end LatticeProb
 end

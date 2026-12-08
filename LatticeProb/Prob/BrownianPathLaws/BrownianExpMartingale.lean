@@ -13,7 +13,11 @@ by `exp (-2 c δ)`, and by path continuity along dyadic skeletons the same bound
 for the whole half line.  No reflection principle and no continuous-time optional
 stopping is used.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter MeasurableSpace
 open scoped ENNReal NNReal
@@ -49,7 +53,6 @@ theorem brownian_indep_filtration_sub (hB : IsPreBrownianReal B P)
     exact MeasurableSpace.comap_mono (measurable_pi_apply (t - s)).comap_le
   rw [h1]
   exact (indep_of_indep_of_le_left h hle).symm
-
 
 /-- The exponential moment of a pre-Brownian motion is finite. -/
 theorem brownian_integrable_exp_mul (hB : IsPreBrownianReal B P) (a : ℝ) (t : ℝ≥0) :
@@ -131,7 +134,6 @@ theorem martingale_exp_drift (hB : IsPreBrownianReal B P)
     rw [hsplit]
     filter_upwards [hmul, hcond] with ω h1 h2
     rw [h1, Pi.mul_apply, h2, hDmean, mul_one]
-
 
 theorem integral_exp_drift (hB : IsPreBrownianReal B P) (c : ℝ) (t : ℝ≥0) :
     ∫ ω, Real.exp (-(2 * c) * (B t ω + c * t)) ∂P = 1 := by

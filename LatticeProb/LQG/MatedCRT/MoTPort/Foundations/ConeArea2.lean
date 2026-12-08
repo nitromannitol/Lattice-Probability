@@ -2,8 +2,12 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea2 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+
+@[expose] public section
 
 /-!
 # C.area-exist for the cone field: localization at the singular point `0`

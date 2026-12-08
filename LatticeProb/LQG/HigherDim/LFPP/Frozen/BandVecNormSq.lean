@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.BandVecNormSq at commit fdb5cad; only the module paths of local imports are changed. -/
 -- FROZEN_ANCHOR_PREFIX_BEGIN
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVec
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandVec
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVec
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandVec
+
+@[expose] public section
 
 /-!
 # Frozen theorem: `bandVec_norm_sq`

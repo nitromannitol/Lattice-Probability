@@ -1,4 +1,8 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+
+@[expose] public section
 
 /-!
 # Complementary components of closed plane sets, cut points and simple loops

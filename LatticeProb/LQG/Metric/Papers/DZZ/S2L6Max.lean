@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L6Max at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
-import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
+public import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.6, second inequality: tail form (task P2-DZZPRE2)

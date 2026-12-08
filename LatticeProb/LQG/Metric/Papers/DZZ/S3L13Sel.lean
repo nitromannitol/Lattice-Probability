@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13Sel at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: explored boxes, the partition determined by them, measurable selection (P2-DZZ313)

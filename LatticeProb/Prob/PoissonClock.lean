@@ -43,8 +43,12 @@ underlying Mathlib Poisson-distribution API changed from a real-valued pmf
 this library's Mathlib revision, and re-deriving the same facts against the
 new API is a genuine rewrite, not a mechanical port.
 -/
-import Mathlib
-import LatticeProb.Prob.CauchySchwarzTsum
+module
+
+public import Mathlib
+public import LatticeProb.Prob.CauchySchwarzTsum
+
+@[expose] public section
 
 namespace LatticeProb
 

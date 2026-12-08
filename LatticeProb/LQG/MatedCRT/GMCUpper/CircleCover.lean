@@ -4,8 +4,12 @@
    `circleAverageSupBoundModel_holds` and a private lemma may lie in any universe (the source states
    them for `Type`); as the Lean v4.35 linters ask, four `letI` are written `let` and an unused
    hypothesis of the private lemma `square_tail_rate` is named `_hδ`. -/
-import LatticeProb.LQG.MatedCRT.GMCUpper.CircleBox
-import LatticeProb.LQG.Metric.Papers.DG.S3L4Max
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCUpper.CircleBox
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4Max
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53X2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G1
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Scaled
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Scaled
+
+@[expose] public section
 
 /-!
 # P-131S (2): DZZ Lemmas 2.7 and 2.8 along `c 2^{-j}`, with constants uniform in `c ∈ (0, 1]`

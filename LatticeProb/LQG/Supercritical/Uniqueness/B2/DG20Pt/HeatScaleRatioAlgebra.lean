@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatScaleRatioAlgebra at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaleTransfer
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatScaleTransfer
+
+@[expose] public section
 
  
 

@@ -1,4 +1,8 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+
+@[expose] public section
 
 /-!
 # Continua avoiding a non-cut point of a Peano continuum

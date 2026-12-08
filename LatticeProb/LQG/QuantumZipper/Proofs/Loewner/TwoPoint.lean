@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Loewner.TwoPoint at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-!
 # The deterministic reverse-Loewner two-point identity and its consequences

@@ -5,15 +5,19 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
-import LatticeProb.Percolation.FormalMath.Literature.Connectivity
-import LatticeProb.Percolation.FormalMath.Literature.Crossings
-import LatticeProb.Percolation.FormalMath.Literature.LatticeSymmetry
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.RSW
-import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
+public import LatticeProb.Percolation.FormalMath.Literature.Connectivity
+public import LatticeProb.Percolation.FormalMath.Literature.Crossings
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeSymmetry
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.RSW
+public import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Kesten's theorem `p_c(ℤ², bond) = 1/2`: the proof DAG of `kesten_criticalProb_Z2`

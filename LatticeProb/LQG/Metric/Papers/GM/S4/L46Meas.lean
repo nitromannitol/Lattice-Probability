@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46Meas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasDet
-import LatticeProb.LQG.Metric.Meas.Internal
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasDet
+public import LatticeProb.LQG.Metric.Meas.Internal
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.6 (a): `{(z,r) ∈ 𝒵_k}` is a.s. determined by `h|_{ℂ∖B_ρ(z)}` (task P2-E3a)

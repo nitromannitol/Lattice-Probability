@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWeight
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassWeight
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # Non-atomicity of the LQG measure off the origin from the multiscale mass bound

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulusMeas4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
-import LatticeProb.LQG.Metric.Meas.LocalEventLength
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4a
+public import LatticeProb.LQG.Metric.Meas.LocalEventLength
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.7: the measurability part `L3_7meas` (task P2-LOCMEAS, decision D51)

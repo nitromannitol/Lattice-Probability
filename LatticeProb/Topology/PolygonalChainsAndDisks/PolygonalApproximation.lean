@@ -4,10 +4,12 @@
 The connections are constructed in disjoint connected open neighborhoods.
 The continua themselves need only be topologically connected.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
-import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedThickening
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+public import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedThickening
 
+@[expose] public section
 
 open Metric Set
 

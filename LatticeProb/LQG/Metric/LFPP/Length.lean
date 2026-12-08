@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.Length at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.Metric.WeylConcat
-import LatticeProb.LQG.Metric.Metric.InternalC
+module
+
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.Metric.WeylConcat
+public import LatticeProb.LQG.Metric.Metric.InternalC
+
+@[expose] public section
 
 /-!
 # LFPP is a length metric; curve length of piecewise C¹ paths

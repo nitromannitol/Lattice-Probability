@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.StandardBorelMetric at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Metric
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.MetricSpace.Polish
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+module
+
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.MetricSpace.Polish
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+
+@[expose] public section
 
 /-!
 # The space of continuous metrics is standard Borel (FOUNDATIONS §9 item 4, second half)

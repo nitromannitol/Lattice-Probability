@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.PairedLocalCLT
-import LatticeProb.Walk.GreenAndPotential.LatticeGreen
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.PairedLocalCLT
+public import LatticeProb.Walk.GreenAndPotential.LatticeGreen
+
+@[expose] public section
 
 /-!
 # The local central limit theorem on parabolic windows

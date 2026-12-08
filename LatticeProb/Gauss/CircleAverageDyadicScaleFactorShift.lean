@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageShellScaleFactor
+module
+
+public import LatticeProb.Gauss.CircleAverageShellScaleFactor
+
+@[expose] public section
 
 /-!
 # Shifted double sum of dyadic one-point tails

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B9
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
-import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B9
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+public import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+
+@[expose] public section
 
 /-!
 # D117 packet P-SIM (b): walled LGDs of two chaos limits related by a similarity (P2-DZZSIM)

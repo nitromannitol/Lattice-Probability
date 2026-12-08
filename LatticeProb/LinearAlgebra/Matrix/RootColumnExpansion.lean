@@ -2,10 +2,12 @@
 Determinant expansion along increasingly ordered final unit columns.
 -/
 
-import LatticeProb.Combinatorics.Finset.SuccAbove
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
 
+public import LatticeProb.Combinatorics.Finset.SuccAbove
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+@[expose] public section
 
 namespace Matrix
 open scoped BigOperators

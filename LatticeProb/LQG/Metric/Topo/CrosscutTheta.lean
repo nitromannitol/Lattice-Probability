@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.CrosscutTheta at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.CrosscutSep
+module
+
+public import LatticeProb.LQG.Metric.Topo.CrosscutSep
+
+@[expose] public section
 
 /-!
 # Crosscuts, part IV: gluing separations, and the theta-curve separation for GM L4.13′

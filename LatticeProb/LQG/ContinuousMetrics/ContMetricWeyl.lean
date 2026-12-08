@@ -1,5 +1,9 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLength
-import LatticeProb.LQG.Metric.Metric.WeylScaling
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLength
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+
+@[expose] public section
 
 /-!
 # Weyl scaling of a continuous metric

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.Lemma28 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Gaussian
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Grid
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Bookkeeping
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Gaussian
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Grid
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Bookkeeping
+
+@[expose] public section
 
 /-!
 # [18] Lemma 2.8: LQG mass of small balls

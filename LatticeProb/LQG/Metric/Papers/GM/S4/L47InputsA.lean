@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47InputsA at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.6 (c), input `hA`: `σ(𝓑^•_{t_k}, h|_{𝓑^•_{t_k}})` traced on `Stab ∩ Hit` (task P2-L47)

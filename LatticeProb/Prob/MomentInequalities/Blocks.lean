@@ -9,8 +9,12 @@ reindexing: reading the family along the disjoint union of the blocks is reading
 it along an injective family of indices, so the joint law is the product, and
 uncurrying the disjoint union is exactly the grouping.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+
+@[expose] public section
 
 noncomputable section
 

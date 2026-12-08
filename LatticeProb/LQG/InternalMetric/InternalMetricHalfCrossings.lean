@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricCrossings
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicChaining
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricCrossings
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicChaining
+
+@[expose] public section
 
 /-!
 # Internal diameter of a closed square from crossings of the halves of its dyadic subsquares

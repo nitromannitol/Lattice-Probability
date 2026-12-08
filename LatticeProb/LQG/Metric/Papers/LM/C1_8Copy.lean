@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8Copy at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.C1_8Trans
-import LatticeProb.LQG.Metric.Prob.CondCopies
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.C1_8Trans
+public import LatticeProb.LQG.Metric.Prob.CondCopies
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputsLM
+
+@[expose] public section
 
 /-!
 # LM Corollary 1.8, step 1: the copy pair `(D, D̃)` is ξ-additive (task P2-LMC18)

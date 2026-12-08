@@ -22,7 +22,11 @@ Moved from Parking-Sharpness (`Parking.NearFamily` in `Parking/Support/Near.lean
 `Parking.shiftLaw` together with its lemmas in `Parking/Support/XiLaw.lean`, and
 `Parking.integrable_intCast_of_exp` of `Parking/Support/MeanHorizonStep1.lean`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 

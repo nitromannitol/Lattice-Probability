@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32K5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K2
+
+@[expose] public section
 
 /-!
 # Walled P3.2, K5: the lower-half input for a dyadic wall and the cells inside it (P2-DZZ317K)

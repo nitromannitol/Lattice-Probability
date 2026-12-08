@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53YC1 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G6
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H4
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1: the `(u,v)`-step `l53_uv_far` without the walled Cor 3.9 at `𝕍̃_{u,v}`

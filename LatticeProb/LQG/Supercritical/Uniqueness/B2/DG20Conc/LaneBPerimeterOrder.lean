@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterOrder at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalkMeet
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalkMeet
+
+@[expose] public section
 
  
 

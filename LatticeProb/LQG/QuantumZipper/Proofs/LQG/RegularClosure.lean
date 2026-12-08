@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.RegularClosure at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleDefs
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Zipper.Maps
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleDefs
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Zipper.Maps
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Closure properties of regular samples (blueprint node M4-R4)

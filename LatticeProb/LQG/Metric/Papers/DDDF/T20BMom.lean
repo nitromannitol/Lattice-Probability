@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BMom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: exponential moments from `e^{-cs²/log s}` tails (task P2-DDDFT20b)

@@ -12,7 +12,11 @@ up-crossing intervals inside `[0, t]` bijectively to those of the new path, via
 `[g, d] ↦ [t - d, t - g]` (`existsUnique_upcross_revStop`), and the piece of the path on an
 interval to the reversed and reflected piece (`pieceAt_revStop`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Set
 open scoped ENNReal NNReal

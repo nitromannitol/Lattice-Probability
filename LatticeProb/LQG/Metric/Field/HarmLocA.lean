@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HarmLocA at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.Green
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepRad
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HarmonicPart
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.FrozenLocalDynkin
+module
+
+public import LatticeProb.LQG.Metric.Field.Green
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepRad
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HarmonicPart
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.FrozenLocalDynkin
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

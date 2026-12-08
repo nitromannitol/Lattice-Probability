@@ -2,12 +2,16 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea3 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea2
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeCirc
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc4
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Fact
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea2
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeCirc
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc4
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Fact
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 /-!
 # Density change under continuous perturbations of a GFF

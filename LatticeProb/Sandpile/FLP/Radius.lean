@@ -1,6 +1,10 @@
-import LatticeProb.Sandpile.FLP.LowHeightOuter
-import LatticeProb.Sandpile.FLP.SlabStabilizer
-import LatticeProb.Sandpile.FeyLevinePeresRadius
+module
+
+public import LatticeProb.Sandpile.FLP.LowHeightOuter
+public import LatticeProb.Sandpile.FLP.SlabStabilizer
+public import LatticeProb.Sandpile.FeyLevinePeresRadius
+
+@[expose] public section
 
 /-!
 # Radius bound for the abelian sandpile

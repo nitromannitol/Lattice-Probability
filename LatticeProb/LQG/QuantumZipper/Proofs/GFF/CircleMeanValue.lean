@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.CircleMeanValue at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.GFF.Kernels
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.GFF.Kernels
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+
+@[expose] public section
 
 /-!
 # Mean value property of `log` on circles, and circle averages of the kernels on `ℍ`

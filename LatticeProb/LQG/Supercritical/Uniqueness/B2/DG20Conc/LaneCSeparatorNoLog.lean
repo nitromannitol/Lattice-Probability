@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSeparatorNoLog at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSeparatorFiber
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSeparatorFiber
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
  
 
@@ -15,7 +19,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric
 
  
-
 
 theorem laneC_separator_has_no_ratio_log
     {X : Set ℂ} (hX : IsCompact X) {c v : ℂ} {r : ℝ}

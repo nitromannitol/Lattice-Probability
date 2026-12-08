@@ -1,9 +1,13 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Rate
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPartLe
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPartLe
-import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGCoordChangeIdent
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCL1Rate
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThickPartLe
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPartLe
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGCoordChangeIdent
+
+@[expose] public section
 
 /-!
 # L¹ rate of the increments of circle-average Gaussian multiplicative chaos between scales of ratio at most `2`

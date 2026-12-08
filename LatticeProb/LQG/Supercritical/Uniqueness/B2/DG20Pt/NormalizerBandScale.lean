@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NormalizerBandScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +25,6 @@ private theorem two_rpow_complement (a b : ℝ) (hab : a + b = 1) (k : ℕ) :
   rw [he, Real.rpow_neg_eq_inv_rpow, Real.rpow_natCast, inv_pow]
 
  
-
 
 theorem normalizer_band_scale_of_exponentRelation
     (hExp : DG20ExponentRelation)

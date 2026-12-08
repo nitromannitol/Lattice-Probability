@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceMain at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceInterp
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceGrid
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.BMModulus
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceInterp
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceGrid
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.BMModulus
+
+@[expose] public section
 
 /-!
 # EXT-RS nodes TR2 (almost sure form) and TR4: existence of the SLE trace for `κ < 8`

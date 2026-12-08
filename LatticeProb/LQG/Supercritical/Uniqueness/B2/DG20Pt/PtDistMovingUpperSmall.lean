@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistMovingUpperSmall at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMovingUpperTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistTailParameters
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMovingUpperTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistTailParameters
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

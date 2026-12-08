@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5XCount at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XConn
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XConn
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: the cells of a ring (P2-DEC84, D84)

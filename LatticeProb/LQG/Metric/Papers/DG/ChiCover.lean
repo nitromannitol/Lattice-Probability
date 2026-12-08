@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.ChiCover at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.Dimension
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # Covering the segment `[1/4, 3/4] × {1/2}` by `M + 1` rational balls (for `χ ≤ 2`)

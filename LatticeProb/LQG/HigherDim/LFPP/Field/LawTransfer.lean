@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.LawTransfer at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
-import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 /-!
 # Law transfer for the white-noise band fields (packet P-X2, target T3)

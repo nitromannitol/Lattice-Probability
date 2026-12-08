@@ -6,7 +6,11 @@ theorems that the unique-continuation formalization cites from outside itself.
 the setting of the cited plane-topology theorems, which are stated as
 `Prop`-valued predicates in `LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalTopology`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

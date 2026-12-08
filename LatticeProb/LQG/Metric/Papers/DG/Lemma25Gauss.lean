@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.Lemma25Gauss at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.OscillationAux
-import Mathlib.Probability.Moments.MGFAnalytic
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+public import Mathlib.Probability.Moments.MGFAnalytic
+
+@[expose] public section
 
 /-!
 # Exponential moments of circle averages (input to DG Lemma 2.5)

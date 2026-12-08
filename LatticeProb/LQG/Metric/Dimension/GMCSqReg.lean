@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqReg at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqCov
-import LatticeProb.LQG.Metric.Dimension.GMCSqLip
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCov
+public import LatticeProb.LQG.Metric.Dimension.GMCSqLip
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceAS
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+
+@[expose] public section
 
 /-!
 # The regularized circle average of the square GFF equals the circle average (P2-GMC, WP-24)

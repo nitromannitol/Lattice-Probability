@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L2_4C at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L2_4B
-import LatticeProb.LQG.Metric.Dimension.LGDBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_4B
+public import LatticeProb.LQG.Metric.Dimension.LGDBasic
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.4: approximation by geodesics to rational points

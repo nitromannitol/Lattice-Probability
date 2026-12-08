@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.BallClockContinuity
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.BallClockContinuity
+
+@[expose] public section
 
 /-! # Oscillation between neighboring ball exit times -/
 

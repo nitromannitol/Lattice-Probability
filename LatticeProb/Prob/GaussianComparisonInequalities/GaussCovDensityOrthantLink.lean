@@ -17,10 +17,14 @@ value on the (measurable) orthant is a set lintegral; `lintegral_orthant_eq` tra
 `Set.Iic b` along the volume-preserving `WithLp.toLp 2`.  The real form is
 `integral_eq_lintegral_of_nonneg_ae` with `0 ≤ covDensity S` (`covDensity_pos`).
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantSigned
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantDeriv
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityIntegrable
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantSigned
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantDeriv
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix
 

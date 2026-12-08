@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Measure.AEMeasurable
+module
+
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+@[expose] public section
 
 /-!
 # Events measurable for a family of random variables, up to null sets

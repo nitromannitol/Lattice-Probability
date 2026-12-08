@@ -1,10 +1,14 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovLocal
-import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovTaylor
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Hausdorff
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovLocal
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.AlexandrovTaylor
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+
+@[expose] public section
 
 /-!
 # Alexandrov's theorem

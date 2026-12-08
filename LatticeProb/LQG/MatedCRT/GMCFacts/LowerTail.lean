@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.LowerTail at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.NegMoment
-import LatticeProb.LQG.MatedCRT.GMCFacts.Version
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.NegMoment
+public import LatticeProb.LQG.MatedCRT.GMCFacts.Version
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg3Fin
+
+@[expose] public section
 
 /-!
 # [GHM15, Lemma 3.12]: the lower tail of the LQG mass of a ball

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMoment
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6B
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMoment
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6B
+
+@[expose] public section
 
 /-! # Increments of recentred circle-average approximations -/
 

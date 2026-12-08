@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P29SqA at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Sq
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Sq
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -114,6 +118,5 @@ theorem zb_lim_posOffDiag' (h11 : DDDFThm1_1) (h29 : DDDFProp29Sq) {γ : ℝ} (h
     rw [hνA, hαB]
     exact (map_smallSet_le_of_le_on hAm.aemeasurable hBm.aemeasurable (Real.exp_pos _) hdomE
       r η).trans (add_le_add_right hEc _)
-
 
 end LQGMetric.DFGPS

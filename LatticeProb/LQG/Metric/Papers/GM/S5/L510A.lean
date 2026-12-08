@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.L510A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusLong
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusLong
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.10: the tightness conditions (4), (7), (8) of `E_r` (task P2-M2M5, D83 packet P6)

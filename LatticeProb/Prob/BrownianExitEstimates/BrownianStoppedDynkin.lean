@@ -5,7 +5,11 @@ Source: BouRabeeGwynne/BrownianStoppedSum.lean, BouRabeeGwynne/BrownianStoppedLi
 (harmonic case; extended here by the Laplacian drift term).
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedLimit
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedLimit
+
+@[expose] public section
 
 /-!
 # Dynkin's formula for Brownian motion at a bounded stopping time

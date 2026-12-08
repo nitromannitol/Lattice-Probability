@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatKernelSquareCK at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.HeatKernelSquare
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquare
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

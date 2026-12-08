@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Phase torus: the circle, the two-dimensional torus, the doubling map and a product ergodicity statement

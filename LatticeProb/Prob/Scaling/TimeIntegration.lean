@@ -4,8 +4,12 @@ a continuous time derivative and a smooth test function supported in that set.
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.TimeTest
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.Prob.Scaling.TimeTest
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 noncomputable section

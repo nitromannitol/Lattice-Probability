@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcC at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcB
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P317A
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcB
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P317A
+
+@[expose] public section
 
 /-!
 # The concentration step of DZZ Proposition 3.17, and the Lipschitz inputs (P2-DZZCONC)

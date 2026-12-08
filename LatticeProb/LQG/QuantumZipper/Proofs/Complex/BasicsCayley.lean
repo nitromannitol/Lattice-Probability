@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.BasicsCayley at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Normed.Field.Lemmas
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
+module
+
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+
+@[expose] public section
 
 /-!
 # Cayley and Möbius toolkit (EXT-CA node A1)

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightE2Core at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightGauss
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightEvent
-import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import Mathlib.Algebra.Order.Field.GeomSum
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightGauss
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightEvent
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSScaling
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import Mathlib.Algebra.Order.Field.GeomSum
+
+@[expose] public section
 
 /-!
 # GM S2.4e at centre 0 for a normalized field (task P2-TIGHT)

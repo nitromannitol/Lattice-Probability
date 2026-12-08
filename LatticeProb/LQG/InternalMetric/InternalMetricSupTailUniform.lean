@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricChainSup
-import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
-import LatticeProb.Gauss.WholePlaneGFFLawTransfer
-import LatticeProb.Gauss.GFFIncrementBound
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricChainSup
+public import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+public import LatticeProb.Gauss.WholePlaneGFFLawTransfer
+public import LatticeProb.Gauss.GFFIncrementBound
+
+@[expose] public section
 
 /-!
 # Uniform tails of the internal diameter of a compact connected set for the γ-LQG metric

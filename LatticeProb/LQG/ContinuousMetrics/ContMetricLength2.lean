@@ -1,4 +1,8 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLength
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLength
+
+@[expose] public section
 
 /-! # Euclidean length metrics are continuous length metrics
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.CoordRegFubini at commit 31e7483; only the module paths of local imports are changed; unused section instances are omitted and redundant tactic steps are removed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini for a family of admissible measures (helper for RC2)

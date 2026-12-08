@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicChaining
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnionOfTriangle
-import LatticeProb.Topology.CornerSquareShells
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicChaining
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnionOfTriangle
+public import LatticeProb.Topology.CornerSquareShells
+
+@[expose] public section
 
 /-!
 # Grid rectangles of closed dyadic subsquares

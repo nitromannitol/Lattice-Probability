@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassCross
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassCross
+
+@[expose] public section
 
 /-!
 # One step of the induction for the positive moments of the mass

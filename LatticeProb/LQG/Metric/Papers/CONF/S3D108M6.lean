@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108M6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M5
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M5
+
+@[expose] public section
 
 /-!
 # CONF Proposition 2.8 in the frozen form of Lemma 3.3, Step 3 (`CONFFKGFrozenEU`, countable `A`)

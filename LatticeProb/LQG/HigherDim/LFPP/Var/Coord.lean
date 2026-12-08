@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Var.Coord at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Var.Subadditive
-import LatticeProb.LQG.Dimension.Section2.Bounds
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Var.Subadditive
+public import LatticeProb.LQG.Dimension.Section2.Bounds
+public import Mathlib.Algebra.Order.Chebyshev
+
+@[expose] public section
 
 /-!
 # Comparison with independent scalar copies: Lemma 2.3 at fixed `n`

@@ -5,7 +5,11 @@ The Peierls estimate and the zero-one law imply that Bernoulli site
 percolation on the planar lattice has an infinite open component almost surely
 at sufficiently high density.
 -/
-import LatticeProb.Percolation.Peierls.Bound
+module
+
+public import LatticeProb.Percolation.Peierls.Bound
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

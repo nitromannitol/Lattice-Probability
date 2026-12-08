@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovFinal at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovAsm
-import LatticeProb.LQG.Metric.Blueprint.LMResults
-import LatticeProb.LQG.Metric.Field.MarkovGermVer3F
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovAsm
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer3F
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.ManyGood at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
+
+@[expose] public section
 
 /-!
 # GM.S4.7: a geodesic from the centre crosses `∂𝓑^•_t` once and never re-enters `𝓑^•_t`

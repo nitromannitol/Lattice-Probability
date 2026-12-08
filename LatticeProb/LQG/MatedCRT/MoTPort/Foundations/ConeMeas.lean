@@ -2,9 +2,13 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeas at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+
+@[expose] public section
 
 /-!
 # C.meas (part 1): a.e.-measurability of `qAreaC` and `scaleC` given the vague limit

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3Sec3W3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112M2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112M5
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112L3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112N3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114U3
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112M2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112M5
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112L3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112N3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114U3
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3 (D112 form) and Lemma 3.6 from CONF L2.10 at `confU` (DEC-127 packet J, P2-CONFW)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.GeodSelN at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import LatticeProb.LQG.Metric.Meas.Geod
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import LatticeProb.LQG.Metric.Meas.Geod
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+
+@[expose] public section
 
 /-!
 # A measurable geodesic selector invariant under additive constants (D79 (4))

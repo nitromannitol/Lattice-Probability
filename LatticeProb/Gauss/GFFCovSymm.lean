@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFFExistence
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFExistence
+
+@[expose] public section
 
 /-!
 # Symmetry of the whole-plane GFF covariance (`LatticeProb.Gauss.WholePlaneCovSymmStmt`)

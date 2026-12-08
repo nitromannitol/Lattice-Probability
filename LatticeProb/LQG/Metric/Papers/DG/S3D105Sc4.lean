@@ -1,26 +1,30 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3D105Sc4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc3
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Convex.Measure
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Measure.Prod
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.Probability.CDF
-import Mathlib.MeasureTheory.Measure.Interval
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import Mathlib.MeasureTheory.Integral.CircleIntegral
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc3
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Convex.Measure
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.Prod
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
+@[expose] public section
 
 /-!
 # D105 packet P7, part 2: deterministic vague-limit transfer under `y ↦ δy + c`

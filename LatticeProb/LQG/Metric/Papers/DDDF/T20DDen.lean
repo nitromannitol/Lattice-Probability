@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20DDen at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: the denominator bound (5.67) (task P2-DDDFT20d)

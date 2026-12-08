@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53I2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53I1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53I1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T2
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.12, step 2: the localized surgery step (P2-DZZ53I)
@@ -51,7 +55,6 @@ theorem l312_loop_eraseMem {ε : ℝ} {u v : ℂ} {L : List DyBox} (hj : JoinsCe
   · refine l312Bad_mono hsub fun a b h => ?_
     rw [← hp]
     exact pair_of_edge_support p (p.edges_bypass_subset_edges (edge_of_pair_support q h))
-
 
 theorem l312_spliceLoc {ε : ℝ} {u v : ℂ} {l A M B R : List DyBox} {x y C : DyBox}
     (hj : JoinsCells m δ u v l) (hch : l.IsChain Neighbour) (hnd : l.Nodup)
@@ -200,7 +203,6 @@ theorem l312_spliceLoc {ε : ℝ} {u v : ℂ} {l A M B R : List DyBox} {x y C : 
       · exact absurd ⟨c, h, hc⟩ hd
     have := Finset.card_le_card hs
     omega
-
 
 end DZZ
 end LQGMetric

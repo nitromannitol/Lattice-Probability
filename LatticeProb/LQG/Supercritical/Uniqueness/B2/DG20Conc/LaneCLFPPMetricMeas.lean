@@ -1,20 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCLFPPMetricMeas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
-import LatticeProb.LQG.Metric.LFPP.Measurable
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqTRL at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
-import LatticeProb.LQG.Metric.Dimension.GMCMoment
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Dimension.GMCSqGauss
+public import LatticeProb.LQG.Metric.Dimension.GMCMoment
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistence
+
+@[expose] public section
 
 /-!
 # The planar two-radius lemma for the zero-boundary GFF on the unit square (P2-GMC, WP-24)

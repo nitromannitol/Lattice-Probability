@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Adapt at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
-import LatticeProb.LQG.Metric.Papers.DG.S3L12
-import LatticeProb.LQG.Metric.Papers.DG.S3L20B
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
+public import LatticeProb.LQG.Metric.Papers.DG.S3L12
+public import LatticeProb.LQG.Metric.Papers.DG.S3L20B
+
+@[expose] public section
 
 /-!
 # Adapters: DZZ Proposition 3.17 + Lemma 5.3 / 6.1 at `ν = μIn` in DG's form (P2-DZZ56)

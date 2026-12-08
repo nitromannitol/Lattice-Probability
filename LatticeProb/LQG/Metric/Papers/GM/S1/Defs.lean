@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Defs at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import LatticeProb.LQG.Metric.Statement.LFPP
+module
+
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import LatticeProb.LQG.Metric.Statement.LFPP
+
+@[expose] public section
 
 /-!
 # GM §1.4: definitions for the proof of Theorems 1.1 and 1.2 (blueprint M1, §2, row 1)

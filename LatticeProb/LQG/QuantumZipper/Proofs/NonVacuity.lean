@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.NonVacuity at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
-import LatticeProb.LQG.QuantumZipper.LQG.Wedge
-import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
+public import LatticeProb.LQG.QuantumZipper.LQG.Wedge
+public import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+
+@[expose] public section
 
 /-!
 # Non-vacuity of the main hypotheses

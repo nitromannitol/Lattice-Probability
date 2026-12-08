@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMonotone
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMonotone
+
+@[expose] public section
 
 /-!
 # Rational witnesses for the excursion count

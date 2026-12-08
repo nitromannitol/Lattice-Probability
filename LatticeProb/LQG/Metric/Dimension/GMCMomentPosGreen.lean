@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPosGreen at commit 31e7483; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqCov
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.A1RPick
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCov
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.A1RPick
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+
+@[expose] public section
 
 /-!
 # Upper bound for the circle-average covariances of the square GFF (P2-KAHANE2)

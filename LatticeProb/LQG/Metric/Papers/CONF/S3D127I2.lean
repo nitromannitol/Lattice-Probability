@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127I2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127I1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127H4
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
-import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127I1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127H4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Cont
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
+
+@[expose] public section
 
 /-!
 # (L4) of D127, part 2: the continuous coarse field `h_{t,∞}` at one level of the white-noise

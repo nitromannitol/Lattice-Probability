@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiAnnulusTailLaw at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRealAnnulusUniformLower
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaleArithmetic
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRealAnnulusUniformLower
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistScaleArithmetic
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm11
+
+@[expose] public section
 
  
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.PsiSupTail at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # Sup tails of a Gaussian field on small boxes (DZZ Lemma 2.7, step (2.40); P2-DDDFPSI)
@@ -108,7 +112,6 @@ theorem tail_iSup_abs_box {x₀ : ℂ} {b : ℝ} (hb : 0 < b) {G : ℂ → Ω �
   congr 2
   rw [div_pow, div_pow]
   field_simp
-
 
 /-- Every `t ∈ [0,1]` lies in some `[i/n, (i+1)/n]`, `i < n`. -/
 lemma exists_mem_grid {n : ℕ} (hn : 0 < n) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :

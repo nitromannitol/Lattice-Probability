@@ -4,11 +4,13 @@
 This construction uses arbitrary compact connected continua and the original
 ordered angles. It supplies finite chains and their exact circle traces.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointRestoration
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainPlane
-import LatticeProb.Topology.CrosscutsAndCutPoints.CircleAngleWindow
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointRestoration
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChainPlane
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CircleAngleWindow
 
+@[expose] public section
 
 open Metric Set LatticeProb.Topology
 

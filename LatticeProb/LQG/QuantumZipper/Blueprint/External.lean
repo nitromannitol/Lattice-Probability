@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Blueprint.External at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Analysis.Removability
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import LatticeProb.LQG.QuantumZipper.Loewner.Curves
-import Mathlib.Probability.BrownianMotion.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Analysis.Removability
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import LatticeProb.LQG.QuantumZipper.Loewner.Curves
+public import Mathlib.Probability.BrownianMotion.Basic
+
+@[expose] public section
 
 /-!
 # External (literature) blueprint items

@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K1 at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K0
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39J5a
-import LatticeProb.LQG.Metric.Papers.CONF.L2_1B
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K0
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39J5a
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_1B
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6a: the base of the mod-constant stopping-time iteration (D130 §4)

@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiD1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiC2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6E
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiC2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiB2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6E
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+
+@[expose] public section
 
 /-!
 # The exponent identification `DZZChiIdent` (D129, packet P-129D: assembly)

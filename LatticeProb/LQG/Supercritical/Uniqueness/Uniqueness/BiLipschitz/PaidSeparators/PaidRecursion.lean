@@ -1,15 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidRecursion at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.PaidSeparators.PaidTraceCriterion
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -19,8 +16,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators
 
  
-
-
 
 theorem finite_first_hit_recursion
     (D : LSCMetric) {P : ℝ → ℂ} {T η : ℝ}
@@ -119,6 +114,5 @@ theorem finite_first_hit_recursion
         connectedComponentIn (K (I (S J)))ᶜ (c (I (S J))) :=
       (connectedComponentIn_eq (hstart (S J) (hSI J))).symm
     simpa only [heq] using hstay
-
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators

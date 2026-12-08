@@ -1,25 +1,20 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiLower at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3Pathwise
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3Arith
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBUnitSquareTails
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFineShortFiniteTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBProbabilityTransfer
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3Pathwise
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3Arith
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBUnitSquareTails
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFineShortFiniteTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBProbabilityTransfer
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -36,8 +31,6 @@ open LQGMetric.DDDF.T20C LQGMetric.DDDF.T20D
 universe u
 
  
-
-
 
 theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

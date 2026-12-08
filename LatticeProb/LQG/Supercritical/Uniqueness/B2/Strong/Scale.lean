@@ -1,25 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Strong.Scale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Dilate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Tight
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX3
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.LocalEvents.LocalEventToolkit
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.EProjection
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Bridge
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Dilate
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Tight
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX3
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.LocalEvents.LocalEventToolkit
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.EProjection
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -47,7 +40,6 @@ theorem exp_scale_eq (ξ Q r a : ℝ) (hr : 0 < r) :
   ring
 
  
-
 
 theorem ae_annulus_scale {ξ : Set.Ioi (0 : ℝ)} {Q : ℝ} {D : DistC → LSCMetric}
     (hS : IsStrongLQGMetric ξ Q D) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

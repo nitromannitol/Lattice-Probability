@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61H1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D125C
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D125C
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+
+@[expose] public section
 
 /-!
 # D117 P-61G (4): the 40 short crossings of the ring, one scale (P2-DZZ125)

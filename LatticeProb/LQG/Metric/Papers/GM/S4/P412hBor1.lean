@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412hBor1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412hDef
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412hDef
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
+
+@[expose] public section
 
 /-!
 # Borel tests for a random closed set (D98 §2, packet P-L414Borel, part 1)

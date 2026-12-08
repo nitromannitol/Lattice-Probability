@@ -1,19 +1,23 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.PfeAxioms.HeatVersionMeasurable at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Measure.AEMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCTendsto
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Metrizable
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import LatticeProb.LQG.Metric.Metric.Internal
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.LFPP
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreB
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6A
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCTendsto
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Metrizable
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.LFPP
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreB
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P6A
+
+@[expose] public section
 
  
 

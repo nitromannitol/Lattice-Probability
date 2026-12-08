@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Up
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Cor33
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Up
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Cor33
+
+@[expose] public section
 
 /-!
 # DZZ Proposition 3.2 assembled; Corollary 3.3 wired; statement of Proposition 3.17 (P2-DZZ32)

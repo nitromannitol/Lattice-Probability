@@ -1,27 +1,31 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Assembly.Final at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Assembly.Main
-import LatticeProb.LQG.Dimension.Assembly.AStarProved
-import LatticeProb.LQG.Dimension.LFPP.UpperAssembly
-import LatticeProb.LQG.Dimension.LFPP.LowerAssembly
-import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
-import LatticeProb.LQG.Dimension.LFPP.Oscillation
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanTransfer
-import LatticeProb.LQG.Dimension.LFPP.PathTree
-import LatticeProb.LQG.Dimension.LFPP.TreeInequality
-import LatticeProb.LQG.Dimension.LFPP.Records
-import LatticeProb.LQG.Dimension.LFPP.ChainUnion
-import LatticeProb.LQG.Dimension.LFPP.ZLimit
-import LatticeProb.LQG.Dimension.LFPP.ExponentFromProb
-import LatticeProb.LQG.Dimension.LFPP.Coupling
-import LatticeProb.LQG.Dimension.LFPP.PolygonRiemann
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimit
-import LatticeProb.LQG.Dimension.LFPP.RecordVariance
-import LatticeProb.LQG.Dimension.LFPP.ConstrainedCov
-import LatticeProb.LQG.Dimension.LFPP.TwoScale
-import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrude
-import LatticeProb.LQG.Dimension.LFPP.BlockConstruction
-import LatticeProb.LQG.Dimension.LFPP.Conversions
+module
+
+public import LatticeProb.LQG.Dimension.Assembly.Main
+public import LatticeProb.LQG.Dimension.Assembly.AStarProved
+public import LatticeProb.LQG.Dimension.LFPP.UpperAssembly
+public import LatticeProb.LQG.Dimension.LFPP.LowerAssembly
+public import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+public import LatticeProb.LQG.Dimension.LFPP.Oscillation
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanTransfer
+public import LatticeProb.LQG.Dimension.LFPP.PathTree
+public import LatticeProb.LQG.Dimension.LFPP.TreeInequality
+public import LatticeProb.LQG.Dimension.LFPP.Records
+public import LatticeProb.LQG.Dimension.LFPP.ChainUnion
+public import LatticeProb.LQG.Dimension.LFPP.ZLimit
+public import LatticeProb.LQG.Dimension.LFPP.ExponentFromProb
+public import LatticeProb.LQG.Dimension.LFPP.Coupling
+public import LatticeProb.LQG.Dimension.LFPP.PolygonRiemann
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanLimit
+public import LatticeProb.LQG.Dimension.LFPP.RecordVariance
+public import LatticeProb.LQG.Dimension.LFPP.ConstrainedCov
+public import LatticeProb.LQG.Dimension.LFPP.TwoScale
+public import LatticeProb.LQG.Dimension.LFPP.RecordMeanCrude
+public import LatticeProb.LQG.Dimension.LFPP.BlockConstruction
+public import LatticeProb.LQG.Dimension.LFPP.Conversions
+
+@[expose] public section
 
 /-!
 # Final assembly of Theorem 1.1

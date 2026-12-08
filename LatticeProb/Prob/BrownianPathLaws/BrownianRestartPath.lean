@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartIntegral
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartIntegral
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
+
+@[expose] public section
 
 /-!
 # The strong Markov property on path space

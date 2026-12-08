@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomic
+
+@[expose] public section
 
 /-!
 # The universal non-atomicity statement

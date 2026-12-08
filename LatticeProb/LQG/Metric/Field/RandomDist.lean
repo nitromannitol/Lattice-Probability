@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.RandomDist at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.StandardBorelRange
-import Mathlib.MeasureTheory.Constructions.Projective
+module
+
+public import LatticeProb.LQG.Metric.Field.StandardBorelRange
+public import Mathlib.MeasureTheory.Constructions.Projective
+
+@[expose] public section
 
 /-!
 # Random distributions: weak-* Borel σ-algebra = cylinder σ-algebra (task P2-RANDDIST)

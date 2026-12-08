@@ -11,10 +11,14 @@ Together with `torhorstSimpleLoop_of_access_rays` this proves Torhorst's theorem
 complementary component of a nondegenerate locally connected plane continuum without cut points is a simple
 closed curve.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.BoundaryAccessChains
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalPieces
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayFlatten
-import LatticeProb.Topology.PolygonalChainsAndDisks.TorhorstFromAccess
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BoundaryAccessChains
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalPieces
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayFlatten
+public import LatticeProb.Topology.PolygonalChainsAndDisks.TorhorstFromAccess
+
+@[expose] public section
 
 open Set Filter Topology Metric
 

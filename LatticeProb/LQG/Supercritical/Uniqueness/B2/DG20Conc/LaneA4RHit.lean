@@ -2,85 +2,77 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RHit at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Ratio
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Order.LiminfLimsup
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB2
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Zero
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2QuantileBridge
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitTails
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
-import LatticeProb.LQG.Metric.LFPP.Length
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
-import Mathlib.Data.Fintype.EquivFin
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
-import Mathlib.Analysis.Complex.Convex
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LogCross
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
-import LatticeProb.LQG.Metric.Topo.RectCross
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import LatticeProb.LQG.Metric.LFPP.PathConcat
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
-import LatticeProb.LQG.Metric.LFPP.PathAnalytic
-import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamGeo
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
-import Mathlib.Data.Int.Interval
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Families
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.LFPP.WeylUpper
-import LatticeProb.LQG.Metric.Metric.WeylPathLength
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBProbabilityTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Data.Nat.Choose.Bounds
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1OscExtended
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRoundCutoffTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3RPay
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RDefs
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Ratio
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Order.LiminfLimsup
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1QuantileStep
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Step2
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB2
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Zero
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneALaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2QuantileBridge
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitTails
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
+public import LatticeProb.LQG.Metric.LFPP.Length
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+public import Mathlib.Data.Fintype.EquivFin
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+public import Mathlib.Analysis.Complex.Convex
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LogCross
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import LatticeProb.LQG.Metric.LFPP.PathConcat
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
+public import LatticeProb.LQG.Metric.LFPP.PathAnalytic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamGeo
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
+public import Mathlib.Data.Int.Interval
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Families
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.LFPP.WeylUpper
+public import LatticeProb.LQG.Metric.Metric.WeylPathLength
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBProbabilityTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1NearbyIdx
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Data.Nat.Choose.Bounds
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRadius
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1OscExtended
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRoundCutoffTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA3RPay
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

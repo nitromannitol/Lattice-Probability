@@ -2,12 +2,14 @@
 Paired ordered incidence minors retain the exact component root permutation sign.
 -/
 
-import LatticeProb.Graph.CopiedGraph.RootMatching
-import LatticeProb.Graph.CopiedGraph.IncidenceSpan
-import LatticeProb.LinearAlgebra.Matrix.ColumnSpanDeterminant
-import Mathlib.Tactic.Ring
+module
 
+public import LatticeProb.Graph.CopiedGraph.RootMatching
+public import LatticeProb.Graph.CopiedGraph.IncidenceSpan
+public import LatticeProb.LinearAlgebra.Matrix.ColumnSpanDeterminant
+public import Mathlib.Tactic.Ring
 
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical BigOperators

@@ -5,10 +5,14 @@ Copyright (c) 2026 The quantum-zipper authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: quantum-zipper (EXT-CA node M2)
 -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep1
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsMontel
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsHurwitz
-import Mathlib.Analysis.Complex.AbsMax
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.RMTStep1
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsMontel
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsHurwitz
+public import Mathlib.Analysis.Complex.AbsMax
+
+@[expose] public section
 
 /-!
 # Riemann mapping theorem, step 2: the extremal problem (EXT-CA node M2)

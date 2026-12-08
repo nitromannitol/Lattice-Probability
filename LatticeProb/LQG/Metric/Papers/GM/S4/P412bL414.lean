@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bL414 at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanLC
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
-import LatticeProb.LQG.Metric.Topo.CrosscutMain
-import LatticeProb.LQG.Metric.Topo.Shortcut
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanLC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
+public import LatticeProb.LQG.Metric.Topo.CrosscutMain
+public import LatticeProb.LQG.Metric.Topo.Shortcut
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.14′ (`lem-dc-set`): statement, and the choice of `z_y` in L4.15 Step 3

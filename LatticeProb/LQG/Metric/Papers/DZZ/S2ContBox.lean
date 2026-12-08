@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2ContBox at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Cont
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Cont
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.6, first inequality, for fields on a box (task P2-DZZPRE, WP-112)

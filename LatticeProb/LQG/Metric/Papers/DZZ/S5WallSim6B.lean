@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5WallSim6B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6A
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim6A
+
+@[expose] public section
 
 /-!
 # P-317K-SIM, part 6B: (eq-concentration-1) at a similar image of `B̄₀`

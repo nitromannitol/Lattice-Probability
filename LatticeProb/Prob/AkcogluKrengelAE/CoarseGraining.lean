@@ -1,4 +1,8 @@
-import LatticeProb.Prob.AkcogluKrengelAE.UnitScaleLowerBound
+module
+
+public import LatticeProb.Prob.AkcogluKrengelAE.UnitScaleLowerBound
+
+@[expose] public section
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedSimpArgs false
@@ -66,7 +70,6 @@ theorem blowup_latticeBox_eq_latticeBox_smul {d m : ℕ} (hm : 1 ≤ m) (a b : S
       have hmod_lt := Int.emod_lt_of_pos (y i) hm0
       refine ⟨?_, ?_⟩ <;> linarith
 
-
 /-- The size-`m` blocks of two distinct sites under blow-up are disjoint. -/
 theorem disjoint_map_addRight_cube_smul_of_ne {d m : ℕ} (_unused_hm : 1 ≤ m) {z w : Site d}
     (hzw : z ≠ w) :
@@ -114,7 +117,6 @@ theorem blowup_union_and_disjoint {d m : ℕ} (hm : 1 ≤ m) (B₁ B₂ : Finset
     exact disjoint_map_addRight_cube_smul_of_ne hm (fun hzw => (Finset.disjoint_left.mp h hz)
         (hzw.symm ▸ hw))
 
-
 /-- Blow-up by `m` turns an `IsBoxSplit` into an `IsBoxSplit` of the blown-up pieces. -/
 theorem isBoxSplit_blowup {d m : ℕ} (hm : 1 ≤ m) {B B₁ B₂ : Finset (Site d)}
     (h : IsBoxSplit B B₁ B₂) : IsBoxSplit (blowup m B) (blowup m B₁) (blowup m B₂) := by
@@ -140,7 +142,6 @@ theorem blowup_map_addRight_eq_map_addRight_blowup {d : ℕ} (m : ℕ) (B : Fins
   · rintro ⟨t, ⟨b, hb, v, hv, rfl⟩, ht⟩
     refine ⟨b + z, ⟨b, hb, rfl⟩, v, hv, ?_⟩
     rw [← ht, smul_add, add_assoc]
-
 
 /-- The size-`m` blocks of two distinct sites under blow-up are disjoint. -/
 theorem disjoint_map_addRight_cube_smul_of_ne' {d m : ℕ} (hm : 1 ≤ m) {z w : Site d} (hne :
@@ -183,7 +184,6 @@ theorem card_blowup_eq_pow_mul_card {d m : ℕ} (hm : 1 ≤ m) (B : Finset (Site
   · intro z _ w _ hne
     exact disjoint_map_addRight_cube_smul_of_ne' hm hne
 
-
 /-- Blowing up the cube of side `k` by `m` gives the cube of side `k * m`. -/
 theorem blowup_cube_eq_cube_mul {d m : ℕ} (hm : 1 ≤ m) (k : ℕ) :
     blowup m (latticeCube d k) = latticeCube d (k * m) := by
@@ -193,7 +193,6 @@ theorem blowup_cube_eq_cube_mul {d m : ℕ} (hm : 1 ≤ m) (k : ℕ) :
   unfold latticeBox latticeCube
   congr 1
   all_goals (funext i; simp only [Pi.add_apply, Pi.smul_apply]; push_cast; ring)
-
 
 /-- The coarse-grained process `coarse f m` is measurable, satisfies the volume bound with the same
 `C`, is subadditive along two-box splits, and is stationary under the sublattice action `z ↦ τ
@@ -233,7 +232,6 @@ theorem coarse_isBoxSplit_and_stat {d : ℕ} {f : Finset (Site d) → Ω → ℝ
       show coarse f m A (τ ((m : ℤ) • z) ω) =
         f (blowup m A) (τ ((m : ℤ) • z) ω) / (m : ℝ) ^ d from rfl]
     rw [blowup_map_addRight_eq_map_addRight_blowup m A z, hstat]
-
 
 omit [MeasurableSpace Ω] in
 /-- `cubeRatio (coarse f m) k` equals `cubeRatio f (k * m)`. -/

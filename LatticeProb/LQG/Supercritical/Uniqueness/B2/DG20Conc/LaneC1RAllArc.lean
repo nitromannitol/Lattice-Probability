@@ -1,18 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneC1RAllArc at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RQuadrant
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefXCost
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneC1RQuadrant
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefXCost
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -26,7 +21,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
  
-
 
 def LaneC1RDetour (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) (c : ℂ) (r : ℝ)
     (γ : ℝ → ℂ) : Prop :=

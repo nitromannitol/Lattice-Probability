@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53GA2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Z4
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Z4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1: the common mass map G-M and the numerics G-W2 (P2-DZZ53GA)

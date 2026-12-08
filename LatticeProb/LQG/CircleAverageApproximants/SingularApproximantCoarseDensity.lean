@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+
+@[expose] public section
 
 /-! # Bounds for singular approximants below the regularization scale -/
 

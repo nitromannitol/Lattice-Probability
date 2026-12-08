@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # An exponentially damped Riesz kernel on the quadrant `[0, ∞)²`

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bEnter at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+
+@[expose] public section
 
 /-!
 # GM.S4.6 on `ℰ_𝕣`: the geodesic enters a good ball (P4.12 assembly, piece (a))

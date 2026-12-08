@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DeterministicTrans at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicGMMeas
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicGMMeas
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1: translation invariance and positivity of GM's event (task P2-M2D)

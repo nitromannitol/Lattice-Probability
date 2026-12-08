@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL3
+
+@[expose] public section
 
 /-!
 # Walled good sets: `DZZDistLip{1,2}CoreIn` at a dyadic wall (P2-DZZCONCW)

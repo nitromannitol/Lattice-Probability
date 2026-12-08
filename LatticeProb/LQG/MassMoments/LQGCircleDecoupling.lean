@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGCircleMoments
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGCircleMoments
+
+@[expose] public section
 
 /-!
 # Decoupling of products of circle-average densities in the unit disc

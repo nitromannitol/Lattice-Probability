@@ -10,9 +10,13 @@ product of intervals, so it carries `(2r+1)^d` sites, and the shell at radius
 turns the pointwise bound `Γ_m(y) ≤ C(1+|y|)^{2-2d}` into a constant when
 `d ≥ 3` and into a logarithm when `d = 2`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
-import LatticeProb.Parking.ParticleHoleLemmas
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+public import LatticeProb.Parking.ParticleHoleLemmas
+
+@[expose] public section
 
 noncomputable section
 
@@ -114,7 +118,6 @@ theorem sum_box_radial (f : ℕ → ℝ) (n : ℕ) :
           Finset.sum_const, card_sdiff_box, nsmul_eq_mul]
       rw [hconst]
       ring
-
 
 /-! ### The size of a shell -/
 

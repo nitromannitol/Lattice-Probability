@@ -1,28 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P8Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Net
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Scale
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.WeakStrong.Homothety
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Producer.BLb
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Net
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Scale
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.WeakStrong.Homothety
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Producer.BLb
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -90,9 +77,6 @@ lemma le_internalSetDist_of_dilateM (M : LSCMetric) {r : ℝ} (hr : 0 < r) (V : 
     _ = M.internal V (x, y) := by rw [hint, ex, ey]
 
  
-
-
-
 
 theorem chain_scale (M₁ M₂ : LSCMetric) {r ρ R : ℝ} (hr : 0 < r) (hrR : r ≤ R) (hρ0 : 0 < ρ)
     (hρ : ρ ≤ r / 16) {Y L K : ℝ≥0∞}

@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.Gauss.CameronMartinDerived
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.Gauss.CameronMartinDerived
+
+@[expose] public section
 
 /-! # Circle-density approximants of the whole-plane GFF circle averages
 
@@ -34,7 +38,6 @@ theorem IsTestFunction.const_mul_add_const_mul {U : Set ℂ} {χ φ : ℂ → �
       exact hx (hsub (Function.mem_support.2 h))
   · exact (closure_minimal hsub (isClosed_tsupport χ |>.union (isClosed_tsupport φ))).trans
       (union_subset hχU hφU)
-
 
 /-- A smooth bump in squared radius, supported in an annulus around the circle. -/
 noncomputable def circleRadiusBump (r δ : ℝ) (hδ : 0 < δ) : ContDiffBump (r ^ 2) where

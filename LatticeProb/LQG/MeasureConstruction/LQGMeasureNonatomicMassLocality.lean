@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+
+@[expose] public section
 
 /-!
 # Deterministic locality of the vague LQG limit

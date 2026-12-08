@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMoments
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+
+@[expose] public section
 
 /-!
 # Thick points of the circle-average approximations of Gaussian multiplicative chaos

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingSingularLengthMetric
-import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingSingularLengthMetric
+public import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
+
+@[expose] public section
 
 /-!
 # Local upper bound for a Weyl scaling, and the log-singular field with a nonpositive exponent

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bCore at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStab
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bEnter
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bScale
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStab
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bEnter
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bScale
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12: the deterministic core on `ℰ_𝕣` — (4.41) at `k` ⇒ `𝒵^E_k ≠ ∅`

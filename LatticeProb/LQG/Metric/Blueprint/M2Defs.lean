@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.M2Defs at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LQGMetric
-import LatticeProb.LQG.Metric.Metric.SetDist
-import LatticeProb.LQG.Metric.Prob.CondIndepEv
+module
+
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+public import LatticeProb.LQG.Metric.Metric.SetDist
+public import LatticeProb.LQG.Metric.Prob.CondIndepEv
+
+@[expose] public section
 
 /-!
 # Blueprint-side definitions for milestone M2 (GM §§2–6 and the results they cite)

@@ -1,4 +1,8 @@
-import LatticeProb.LQG.Metric.Dimension.LGDScale
+module
+
+public import LatticeProb.LQG.Metric.Dimension.LGDScale
+
+@[expose] public section
 
 /-!
 # Invariance of the Liouville graph distance exponent under similarities and constant factors

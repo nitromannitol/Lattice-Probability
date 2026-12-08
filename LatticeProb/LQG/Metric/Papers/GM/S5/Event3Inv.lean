@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event3Inv at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bInv
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bInv
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+
+@[expose] public section
 
 /-!
 # GM Proposition 5.2: `E_r` is a.s. unaffected by adding a constant to `h` (task P2-M2M4, D83 P4a)

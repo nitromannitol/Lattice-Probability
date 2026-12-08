@@ -1,8 +1,12 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareBorelCantelli
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylShellChaining
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
-import LatticeProb.Topology.CornerSquareShells
-import LatticeProb.Prob.TsumEventuallyGeometric
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareBorelCantelli
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylShellChaining
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
+public import LatticeProb.Topology.CornerSquareShells
+public import LatticeProb.Prob.TsumEventuallyGeometric
+
+@[expose] public section
 
 /-!
 # Distance to the corner of a corner square for a Weyl-scaled γ-LQG metric

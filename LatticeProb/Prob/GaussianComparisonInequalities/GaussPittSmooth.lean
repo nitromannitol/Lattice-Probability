@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/PittSmooth.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittCore
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittCore
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittVector
+
+@[expose] public section
 
 /-!
 # Pitt's inequality for `C¹` Lipschitz monotone functions of a Gaussian vector

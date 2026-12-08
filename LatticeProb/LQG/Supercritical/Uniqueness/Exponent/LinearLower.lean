@@ -1,10 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.LinearLower at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6XiQ
+module
 
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6XiQ
 
-
+@[expose] public section
 
  
 set_option autoImplicit false
@@ -63,7 +64,5 @@ theorem annular_mean_logb_linear_lower_of_moment_lower
   dsimp [K]
   field_simp
   nlinarith [hlow]
-
-
 
 end SupercriticalLQGUniqueness.Exponent.LinearLower

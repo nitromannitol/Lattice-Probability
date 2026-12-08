@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61H3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H2
+
+@[expose] public section
 
 /-!
 # D117 P-61G (6): `dzzL61GlueK_of_scale` (P2-DZZ125)

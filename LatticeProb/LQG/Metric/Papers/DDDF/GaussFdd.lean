@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.GaussFdd at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Limit
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Gaussian.AssociationSqrt
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Limit
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Gaussian.AssociationSqrt
+
+@[expose] public section
 
 /-!
 # `φ_{0,n}` is a Gaussian field with nonnegative covariances; DDDF Lemma 13 for `φ_{0,n}`

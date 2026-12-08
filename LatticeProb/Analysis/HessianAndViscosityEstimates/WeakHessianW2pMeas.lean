@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceW2p
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceW2p
+
+@[expose] public section
 
 /-!
 # Measurable weak Hessians of `W^{2,p}` limits of smooth approximate solutions

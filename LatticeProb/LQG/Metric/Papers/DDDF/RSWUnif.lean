@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.RSWUnif at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWHigh
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWHigh
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 7 (`Prop:RSWphi`): RSW estimates uniform over `[A, B]`

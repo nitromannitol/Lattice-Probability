@@ -6,10 +6,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.Connectivity
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.ZeroOneLaw
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.Connectivity
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.ZeroOneLaw
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The zero–one law for the existence of an infinite open cluster (Grimmett 1999, Thm. (1.11))

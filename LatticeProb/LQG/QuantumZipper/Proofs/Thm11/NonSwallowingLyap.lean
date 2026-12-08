@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm11.NonSwallowingLyap at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.LyapunovAlgebra
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardTamed
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.LyapunovAlgebra
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardTamed
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # DF-1/DF-2, analytic layer: the Lyapunov function and its smooth cutoff

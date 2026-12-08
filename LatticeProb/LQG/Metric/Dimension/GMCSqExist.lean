@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqExist at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqRate
-import LatticeProb.LQG.Metric.Dimension.GMCBall
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqRate
+public import LatticeProb.LQG.Metric.Dimension.GMCBall
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueOpenExist
+
+@[expose] public section
 
 /-!
 # Existence of the LQG measure of the zero-boundary GFF on the unit square (P2-GMC, WP-24)

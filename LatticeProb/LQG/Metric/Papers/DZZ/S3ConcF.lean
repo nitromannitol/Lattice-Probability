@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcF at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcE
-import LatticeProb.LQG.Metric.Papers.DZZ.S3D124
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcE
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3D124
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+
+@[expose] public section
 
 /-!
 # The coarse field `𝒳_δ` and the good set `𝒜` (P2-DZZCONC, re-based on D124 by P2-DZZI0)

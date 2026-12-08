@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointNormProb at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointCompareSmall
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointNormCompare
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointScale
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointCompareSmall
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointNormCompare
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointScale
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelTightness
-import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceTightness
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelTightness
+public import LatticeProb.Prob.MarkovAndConditionalLaws.PathSpaceTightness
+
+@[expose] public section
 
 /-!
 # Continuity from above of the path modulus events

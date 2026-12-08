@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
-import LatticeProb.Prob.BrownianExcursions.BoundedStopping
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
+public import LatticeProb.Prob.BrownianExcursions.BoundedStopping
+
+@[expose] public section
 
 /-!
 # Exit of a Brownian motion with drift from a strip

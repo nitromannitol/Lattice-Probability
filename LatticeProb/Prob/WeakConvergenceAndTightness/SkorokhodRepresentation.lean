@@ -2,7 +2,11 @@
 Built on modules adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
-import LatticeProb.Prob.WeakConvergenceAndTightness.Skorokhod
+module
+
+public import LatticeProb.Prob.WeakConvergenceAndTightness.Skorokhod
+
+@[expose] public section
 
 /-!
 # Skorokhod representation theorem, almost sure form

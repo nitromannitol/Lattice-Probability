@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1StepArc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg
-import Mathlib.Analysis.Complex.CoveringMap
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1: elementary facts for the tube around a circle or an arc

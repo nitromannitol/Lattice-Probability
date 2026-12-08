@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+
+@[expose] public section
 
 /-!
 # Weyl comparison of internal metrics on a closed set, with arclength reparametrization
@@ -42,6 +46,5 @@ theorem weylInternalClosed_derived : WeylInternalClosed := by
         le_iInf₂ fun P hP => (iInf₂_le P hP).trans (pathLength_le_of_weylScaling hD hscale hweight P hP)
     _ = ENNReal.ofReal (Real.exp B) * ⨅ (P : Path x y) (_ : ∀ t, P t ∈ U), pathLength D P := by
         simp only [ENNReal.mul_iInf_of_ne hc0 hctop]
-
 
 end LatticeProb.LQG

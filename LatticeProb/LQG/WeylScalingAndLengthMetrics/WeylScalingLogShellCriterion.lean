@@ -1,6 +1,10 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingShellBound
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogOffZero
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingShellBound
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogOffZero
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+
+@[expose] public section
 
 /-!
 # A shell criterion for the Weyl scaling by a logarithmic singularity at the origin

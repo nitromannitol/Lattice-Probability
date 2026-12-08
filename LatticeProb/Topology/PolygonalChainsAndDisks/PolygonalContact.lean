@@ -5,7 +5,11 @@ A finite polygonal chain that meets a closed set `A` has a final piece, ending a
 that meets `A` only at its initial point, and an initial piece, starting at the first vertex, that meets `A`
 only at its final point. Both pieces are again finite polygonal chains inside the original trace.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLastContact
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLastContact
+
+@[expose] public section
 
 open Set
 

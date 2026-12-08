@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54J1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I4
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54C
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117F
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54C
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117F
+
+@[expose] public section
 
 /-!
 # D117 P-54C/T (wiring): DZZ Lemma 5.4 at `μIn` from L5.3 and the walled P3.17 (P2-DZZ54C)

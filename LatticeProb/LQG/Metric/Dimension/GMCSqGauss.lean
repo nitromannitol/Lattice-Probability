@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqGauss at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqCov
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCov
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+
+@[expose] public section
 
 /-!
 # Independence of circle-average increments of the square GFF (P2-GMC, WP-24)

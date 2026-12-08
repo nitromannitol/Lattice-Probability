@@ -15,10 +15,14 @@ independent of the new summand, which is centred; Markov's inequality at
 exponent `p` turns the moment bound into the tail bound.  The constant is
 `C_p = 2`.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.VonBahrEsseen
-import LatticeProb.Prob.MomentInequalities.Moments
-import LatticeProb.Prob.MomentInequalities.LpSmooth
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.VonBahrEsseen
+public import LatticeProb.Prob.MomentInequalities.Moments
+public import LatticeProb.Prob.MomentInequalities.LpSmooth
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

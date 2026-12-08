@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcL4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM9
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM9
+
+@[expose] public section
 
 /-!
 # D124 wiring: DZZ Prop 3.17 at `μIn` from DZZ's `𝓔*` estimates (P2-DZZI3)

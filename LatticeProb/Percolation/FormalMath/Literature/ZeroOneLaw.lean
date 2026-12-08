@@ -6,14 +6,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Dynamics.Ergodic.Ergodic
-import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
-import Mathlib.MeasureTheory.Measure.MeasuredSets
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Probability.ProductMeasure
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Dynamics.Ergodic.Ergodic
+public import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+public import Mathlib.MeasureTheory.Measure.MeasuredSets
+public import Mathlib.Probability.Independence.InfinitePi
+public import Mathlib.Probability.ProductMeasure
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The zero–one law for shift-invariant events of independent families

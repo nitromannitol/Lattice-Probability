@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.KilledHeatScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatMeas
-import LatticeProb.LQG.Metric.Field.KilledHeatBound
-import Mathlib.MeasureTheory.Integral.MeanInequalities
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatMeas
+public import LatticeProb.LQG.Metric.Field.KilledHeatBound
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+
+@[expose] public section
 
 /-!
 # Killed heat kernel, part 17: Brownian scaling and log-convexity in time

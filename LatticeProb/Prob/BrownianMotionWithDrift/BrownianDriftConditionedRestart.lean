@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. Released under the Apache 2.0 license.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftConditionedShift
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftConditionedShift
+
+@[expose] public section
 
 /-!
 # Restarting a Brownian motion with drift at the time it reaches a level

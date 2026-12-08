@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
-import LatticeProb.Walk.GreenAndPotential.Ball
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+public import LatticeProb.Walk.GreenAndPotential.Ball
+
+@[expose] public section
 
 /-!
 # The asymptotics of the lattice Green function and potential kernel

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer3C at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer3B
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer3B
+
+@[expose] public section
 
 /-!
 # Germ step for unbounded `V`: a radial Hardy inequality (task P2-MKD3)

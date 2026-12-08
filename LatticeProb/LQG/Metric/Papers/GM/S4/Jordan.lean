@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Jordan at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+
+@[expose] public section
 
 /-!
 # The boundary of a filled metric ball is a Jordan curve (GM.S-Jordan, DEC-B J1, J1d, J2)

@@ -2,24 +2,23 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2QuantileBridge at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
-import LatticeProb.LQG.Metric.LFPP.Length
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
-import Mathlib.Data.Fintype.EquivFin
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Step3
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ReverseBridge
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
+public import LatticeProb.LQG.Metric.LFPP.Length
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
+public import Mathlib.Data.Fintype.EquivFin
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Step3
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ReverseBridge
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -79,7 +78,6 @@ theorem laneA2_lambdaN_le_B_ellN
   exact hmed.trans hbar
 
  
-
 
 theorem laneA2_three_octave_of_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

@@ -7,8 +7,12 @@ orthonormal basis, and proves no density for it.  The density is the product of
 the one-dimensional densities, because the pushforward is along a volume
 preserving map.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.PiDensity
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.PiDensity
+
+@[expose] public section
 
 noncomputable section
 

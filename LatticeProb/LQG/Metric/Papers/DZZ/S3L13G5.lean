@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13G5 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G4
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13, cell geometry V: the corridor through a cell (P2-DZZ313G)

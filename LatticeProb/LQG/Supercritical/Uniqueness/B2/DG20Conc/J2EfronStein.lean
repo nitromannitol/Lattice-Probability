@@ -1,22 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J2EfronStein at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Inputs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConditionalVariance
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.EfronBlocks
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.BlockReconstruction
-import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Inputs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConditionalVariance
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.EfronBlocks
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.BlockReconstruction
+public import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -81,7 +76,6 @@ theorem j2_condLogLen_ae_eq (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiS
   ring
 
  
-
 
 theorem j2_efron_stein (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiSmall Qψ)
     (ξ : ℝ) {K n : ℕ} (hKn : K ≤ n) :

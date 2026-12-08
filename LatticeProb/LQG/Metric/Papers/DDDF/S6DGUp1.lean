@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DGUp1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36Graph
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36Graph
+
+@[expose] public section
 
 /-!
 # DDDF (5.78), deterministic part: a graph path of `(0,1)² ∩ δℤ²` gives a crossing (P2-DDDFDG)

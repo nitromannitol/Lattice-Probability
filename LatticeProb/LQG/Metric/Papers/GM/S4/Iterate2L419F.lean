@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2L419F at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L419
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.19: the ball part of `F_k`, its `𝓕_{k+1}`-measurability and `ℰ_𝕣 ⊂ F_k`

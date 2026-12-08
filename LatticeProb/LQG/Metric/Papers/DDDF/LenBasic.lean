@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.LenBasic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LFPP
-import LatticeProb.LQG.Dimension.LFPP.TreeInequalityAux
-import Mathlib.Analysis.Complex.ReImTopology
+module
+
+public import LatticeProb.LQG.Metric.Statement.LFPP
+public import LatticeProb.LQG.Dimension.LFPP.TreeInequalityAux
+public import Mathlib.Analysis.Complex.ReImTopology
+
+@[expose] public section
 
 /-!
 # DDDF length observables, deterministic layer (task P2-DDDFLEN; blueprint DDDF.D2.len, S2.c)

@@ -6,9 +6,11 @@ orthonormal basis, annihilated by the smaller projection. Summing the
 coordinate projections of this basis reconstructs the difference.
 -/
 
-import LatticeProb.LinearAlgebra.OrthonormalProjectionSum
+module
 
+public import LatticeProb.LinearAlgebra.OrthonormalProjectionSum
 
+@[expose] public section
 
 namespace LatticeProb.ProjectionFiltration
 

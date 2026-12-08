@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TransienceCanon at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceMeas
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.PathLaw
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceMeas
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.PathLaw
+
+@[expose] public section
 
 /-!
 # EXT-RS node TRANS, tool: the canonical space of continuous paths

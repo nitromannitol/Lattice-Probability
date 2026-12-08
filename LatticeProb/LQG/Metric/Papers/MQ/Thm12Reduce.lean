@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.Thm12Reduce at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+
+@[expose] public section
 
 /-!
 # MQ Theorem 1.2 (weak metrics): the first reduction (task P2-MQ)

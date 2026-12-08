@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Fin2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Fin1
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Paths
-import LatticeProb.LQG.Metric.Papers.GM.S5.SepMeas56
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Fin1
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Paths
+public import LatticeProb.LQG.Metric.Papers.GM.S5.SepMeas56
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the tube `U_r^{x,y}` of Step 2 (task P2-M2L58b)

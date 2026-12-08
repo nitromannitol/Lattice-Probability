@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.ItoLite.OptionalStopping at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Martingale.OptionalSampling
-import Mathlib.Probability.Process.HittingTime
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.Probability.Martingale.OptionalSampling
+public import Mathlib.Probability.Process.HittingTime
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # ITO-LITE: continuous-time optional stopping, hitting times, and the glue lemma

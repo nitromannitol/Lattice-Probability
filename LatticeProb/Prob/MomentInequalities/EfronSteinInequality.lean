@@ -12,8 +12,12 @@ lemmas its proof by induction on the coordinates requires.
 
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/EfronStein.lean`.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.EfronStein
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.EfronStein
+
+@[expose] public section
 
 open MeasureTheory
 

@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.OpenCrossingLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
-import LatticeProb.LQG.Metric.Field.StandardBorelDist
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
+public import LatticeProb.LQG.Metric.Field.StandardBorelDist
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -21,9 +21,6 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem crossLenIn_eq_iInf_exhaustK (ξ : ℝ) (f : ℂ → ℝ)
     (U : Opens ℂ) (A B : Set ℂ) :
@@ -50,7 +47,6 @@ theorem crossLenIn_eq_iInf_exhaustK (ξ : ℝ) (f : ℂ → ℝ)
 
  
 
-
 theorem measurable_crossLenIn_open
     {Ω : Type*} [MeasurableSpace Ω] (ξ : ℝ) (U : Opens ℂ)
     (A B : Set ℂ) (Y : ℂ → Ω → ℝ)
@@ -67,7 +63,6 @@ theorem measurable_crossLenIn_open
     (LQGMetric.exhaustK U n).2 hYc hYm
 
  
-
 
 theorem measure_crossLenIn_open_eq
     {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₂]

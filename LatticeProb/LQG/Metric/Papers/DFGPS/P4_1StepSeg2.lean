@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1StepSeg2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepSeg
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1: `TubeBlocks` for a line segment

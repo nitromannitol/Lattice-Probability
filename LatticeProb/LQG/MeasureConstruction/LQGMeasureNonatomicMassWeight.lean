@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassLocality
-import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassLocality
+public import LatticeProb.LQG.MeasureConstruction.LQGWeylScaling
+
+@[expose] public section
 
 /-!
 # The log singularity of `h = h^ℂ - α₀ log |·|` off the origin

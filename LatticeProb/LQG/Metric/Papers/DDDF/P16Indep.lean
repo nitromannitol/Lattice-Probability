@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P16Indep at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P16Law
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Cross
-import LatticeProb.LQG.Metric.Topo.RectCross
-import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiBlock
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Cross
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseIndep
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiBlock
+
+@[expose] public section
 
 /-!
 # DDDF (4.44): `P(L_{3,3}(ψ) ≤ l) ≤ P(L_{1,3}(ψ) ≤ l)²` (for DDDF Proposition 16)

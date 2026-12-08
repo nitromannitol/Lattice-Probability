@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53I1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W10
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W10
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W3
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.12, step 1: the replacement claim with the position of `𝖢_{i,1}`, `𝖢_{i,2}`

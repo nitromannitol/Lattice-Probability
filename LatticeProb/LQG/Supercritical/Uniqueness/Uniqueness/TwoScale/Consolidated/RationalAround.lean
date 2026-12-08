@@ -1,17 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.TwoScale.Consolidated.RationalAround at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.Consolidated.NestedAnnulus
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.Consolidated.NestedAnnulus
 
-
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -144,6 +140,5 @@ theorem measurable_aroundRat : Measurable aroundRat := by
     exact iInf_eq_if _
   rw [heq]
   exact Measurable.ite hset hf measurable_const
-
 
 end SupercriticalLQGUniqueness.Uniqueness.TwoScale.Consolidated

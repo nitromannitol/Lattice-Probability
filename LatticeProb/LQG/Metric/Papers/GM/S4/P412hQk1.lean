@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412hQk1 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412hFill
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iConf
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412hFill
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iConf
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+
+@[expose] public section
 
 /-!
 # The guard set `Q_k` (D98 §2, packet P-Qk, part 1): membership is a.s. local

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53N4F3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N4F1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N4F1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53YC1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, node 4: the far bound and the bad events without `hcor` (P2-DZZ53N4F)
@@ -56,7 +60,6 @@ theorem l53n4_far_gen (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : 
   exact hL₀ L hL l hl
 
 /-! ### DZZ's parameters -/
-
 
 /-- `l53uf_far_bound` (S5L53UF1) without `hcor`. -/
 theorem l53n4_far_bound (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {ξ ξ' : ℝ}
@@ -145,7 +148,6 @@ theorem l53n4_far_bound (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 
       ≤ C * Real.exp (2 * L ^ (0.6 : ℝ)) *
           Real.exp (-(L ^ (0.6 : ℝ) * L) / (C * (L ^ (0.6 : ℝ) + 1))) := by
         gcongr
-
 
 /-- **The bad event of `w` at `boxAt n w`, at `ε = ε*²`, without `hcor`** (`l53fn_hbad`,
 S5L53FN2). -/
@@ -245,7 +247,6 @@ theorem l53n4_hbad (hW : IsWhiteNoise P W) [SFinite P] {γ : ℝ} (hγ : 0 < γ)
   rw [hau, hbv] at key
   rw [pow_add]
   exact key
-
 
 end DZZ
 end LQGMetric

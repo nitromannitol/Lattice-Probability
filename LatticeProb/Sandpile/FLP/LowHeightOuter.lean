@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FLP.LowStabilize
-import LatticeProb.Sandpile.LevinePeresShell
+module
+
+public import LatticeProb.Sandpile.FLP.LowStabilize
+public import LatticeProb.Sandpile.LevinePeresShell
+
+@[expose] public section
 
 /-!
 # The outer bound for low background height

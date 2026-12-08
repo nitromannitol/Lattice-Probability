@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4G at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4F
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.WedgeFieldMol
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4F
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.WedgeFieldMol
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas2
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+
+@[expose] public section
 
 /-!
 # Cone area, part 7: local integrability of the cone profile

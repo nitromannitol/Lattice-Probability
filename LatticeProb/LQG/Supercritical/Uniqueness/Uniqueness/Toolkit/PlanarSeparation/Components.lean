@@ -1,13 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.PlanarSeparation.Components at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.PathHit
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
-import LatticeProb.LQG.Metric.Field.GreenFnSquare
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.PathHit
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+public import LatticeProb.LQG.Metric.Field.GreenFnSquare
 
-
+@[expose] public section
 
  
 set_option autoImplicit false

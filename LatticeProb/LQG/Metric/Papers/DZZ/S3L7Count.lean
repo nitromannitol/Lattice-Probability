@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7Count at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Indep
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Indep
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7: the count `|𝓑_∂(B', 2^{-k'})| ≤ 8(2^{k'} + 2)` and the bad-box bounds (P2-DZZ3E)

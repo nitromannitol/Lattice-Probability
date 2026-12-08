@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W6Main at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Fub
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Coc
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Tail
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Red
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.PathLaw
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Fub
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Coc
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Tail
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W6Red
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.PathLaw
+
+@[expose] public section
 
 /-!
 # W6 (part 4): assembly of `WilliamsDriftDecomposition` (L14)

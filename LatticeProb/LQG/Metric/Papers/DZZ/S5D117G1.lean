@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117G1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C2
-import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Tele
+
+@[expose] public section
 
 /-!
 # D117 packet P-SIM: DZZ Lemma 2.7 along the scales `c 2^{-j}` (P2-DZZSIM2)

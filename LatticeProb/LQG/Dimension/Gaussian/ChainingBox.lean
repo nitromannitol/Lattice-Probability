@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Gaussian.ChainingBox at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
-import LatticeProb.LQG.Dimension.Gaussian.Basic
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+
+@[expose] public section
 
 /-!
 # A minimal Dudley bound: chaining on a box (node `G4`, `Blueprint.Draft.ChainingBox`)

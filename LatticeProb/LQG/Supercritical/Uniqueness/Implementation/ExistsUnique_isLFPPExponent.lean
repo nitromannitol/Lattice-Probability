@@ -1,20 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Implementation.ExistsUnique_isLFPPExponent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Slope
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Slope
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -96,14 +88,9 @@ theorem existsUnique_isLFPPExponent_of_normalized_reference_slopes :
   exact Exponent.SlopeAssembly.existsUnique_of_normalized_reference_slopes LQGDimension.ExistAsm.stdP hW₀
     fun ξ => reference_slope hW₀ ξ.2
 
-
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion
 
  
-
-
-
-
 
 namespace SupercriticalLQGUniqueness.Implementation
 

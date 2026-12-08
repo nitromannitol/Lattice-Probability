@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR2a at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirFree
-import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29KerFn
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirFree
+public import LatticeProb.LQG.Metric.Papers.DGo.CircleKernel
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29KerFn
+
+@[expose] public section
 
 /-!
 # DGo (3.10), the free parts `G_{v;2}` and `G_{v;4}` in function form (task P2-HEAT2, packet R2)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13G1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Asym
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XGeo
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YSq
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Asym
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XGeo
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YSq
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13, cell geometry I: half-open membership, neighbourhoods, chains in a box (P2-DZZ313G)

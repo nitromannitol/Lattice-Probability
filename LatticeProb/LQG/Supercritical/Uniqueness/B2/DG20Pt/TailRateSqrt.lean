@@ -1,10 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.TailRateSqrt at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercFieldReparam
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercFieldReparam
+
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +17,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem gaussian_sum_sqrt_bound
     (c₀ c₁ d₀ d₁ T : ℝ)
@@ -59,9 +60,6 @@ theorem gaussian_sum_sqrt_bound
       ring
 
  
-
-
-
 
 theorem gaussian_loglog_sum_sqrt_bound
     (c₀ c₁ d₀ d₁ T : ℝ)

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L13Cross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Limit
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Gaussian.AssociationSqrt
-import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Approx
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Limit
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Gaussian.AssociationSqrt
+public import LatticeProb.LQG.Metric.Papers.DDDF.GaussFdd
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 13 for general crossings `(K, A, B)` (task P2-DDDFRSW2)

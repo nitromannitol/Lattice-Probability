@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.BubbleTransfer at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleCutoff
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleHardy
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleCutoff
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.BubbleHardy
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 /-!
 # K3-BUB3: transfer of test functions from `D` to `Ω` through a closing gate

@@ -2,12 +2,16 @@
    source module HigherDimLFPP.Exist.Sites at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Construction
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
-import LatticeProb.LQG.HigherDim.LFPP.Field.FiniteRange
-import LatticeProb.LQG.HigherDim.LFPP.Field.Symmetry
-import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
-import LatticeProb.LQG.Metric.Prob.Quantile
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Construction
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
+public import LatticeProb.LQG.HigherDim.LFPP.Field.FiniteRange
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Symmetry
+public import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
+public import LatticeProb.LQG.Metric.Prob.Quantile
+
+@[expose] public section
 
 /-!
 # The site percolation model of DGZ Lemma 3.3 (packet P-X7a, target T3)

@@ -3,10 +3,14 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/AssociationSets.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittLipschitz
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussPittLipschitz
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 /-!
 # Lipschitz approximation of indicators of closed upper sets

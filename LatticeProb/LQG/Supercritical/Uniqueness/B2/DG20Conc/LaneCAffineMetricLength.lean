@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCAffineMetricLength at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCConjMetric
-import LatticeProb.LQG.Metric.Metric.WeylScaling
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCConjMetric
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+
+@[expose] public section
 
  
 

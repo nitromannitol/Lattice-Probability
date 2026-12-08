@@ -22,10 +22,14 @@ each read looks only at the finitely many reads that precede it in the
 dependency order once the configuration is fixed, and every instruction law
 pushes forward to the SAME displacement law (`instructionLaw_map_sub`).
 -/
-import LatticeProb.Parking.ReadIndex
-import LatticeProb.Parking.Invariance
-import LatticeProb.Prob.ProductMeasuresAndResampling.DagExploration
-import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum
+module
+
+public import LatticeProb.Parking.ReadIndex
+public import LatticeProb.Parking.Invariance
+public import LatticeProb.Prob.ProductMeasuresAndResampling.DagExploration
+public import LatticeProb.Prob.ProductMeasuresAndResampling.PiSum
+
+@[expose] public section
 
 noncomputable section
 

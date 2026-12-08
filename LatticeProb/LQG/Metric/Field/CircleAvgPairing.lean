@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CircleAvgPairing at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgIntegral
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgIntegral
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 /-!
 # Circle averages of mollified fields are pairings with one test function

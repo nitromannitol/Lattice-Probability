@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P28L1F at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28L1E
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Wire
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsABWire
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28L1E
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Wire
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsABWire
+
+@[expose] public section
 
 /-!
 # DDDF Prop 28 Part 2 Step 1 for the family `δ ∈ (0,1)` (task P2-DDDF28L)

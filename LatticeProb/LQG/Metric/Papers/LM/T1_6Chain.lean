@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_6Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.CircleUnion
-import LatticeProb.LQG.Metric.Statement.Metric
+module
+
+public import LatticeProb.LQG.Metric.Topo.CircleUnion
+public import LatticeProb.LQG.Metric.Statement.Metric
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.6: the deterministic chaining step (task P2-LM16)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.BMModulus at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Oscillation
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Oscillation
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-!
 # RS P2: modulus of continuity of Brownian motion

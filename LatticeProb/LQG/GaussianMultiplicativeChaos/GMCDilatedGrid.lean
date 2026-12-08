@@ -1,6 +1,10 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrementUniform
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleGrid
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrementUniform
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleGrid
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+
+@[expose] public section
 
 /-!
 # Grid estimate for the dilated recentred fields

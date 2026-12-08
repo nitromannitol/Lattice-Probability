@@ -1,23 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.WeakStrong.Homothety at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInstMeasurableSpace
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInstMeasurableSpace
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

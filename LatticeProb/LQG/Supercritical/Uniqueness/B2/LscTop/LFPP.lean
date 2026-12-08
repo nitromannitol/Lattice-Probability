@@ -1,34 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.LscTop.LFPP at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Limits
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.RescaledLFPP
-import LatticeProb.LQG.Metric.LFPP.ContMetric
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Limits
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.RescaledLFPP
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -47,7 +28,6 @@ def ofContinuousMap (g : C(ℂ × ℂ, EReal)) : LSCFun :=
   ⟨g, g.continuous.lowerSemicontinuous⟩
 
  
-
 
 theorem lfppDistance_eq_lfppD (ξ : ℝ) (φ : C(ℂ, ℝ)) (p : ℂ × ℂ) :
     lfppDistance ξ φ p = LQGMetric.LFPP.lfppD ξ φ p.1 p.2 :=

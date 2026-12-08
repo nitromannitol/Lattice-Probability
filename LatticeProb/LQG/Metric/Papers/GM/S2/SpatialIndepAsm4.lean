@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepAsm4 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm3
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7, assembly: `P[𝔐_z > A] ≤ ε` uniformly (GM l. 984–988)

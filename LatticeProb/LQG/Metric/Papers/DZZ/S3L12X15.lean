@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12X15 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X14
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X14
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: `CoarseRingOfCross` (D93 §2, packet P-6a) and DZZ Lemma 3.12

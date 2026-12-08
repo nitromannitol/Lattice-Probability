@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassFatou
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassFatou
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+
+@[expose] public section
 
 /-!
 # Ball-mass bounds of the whole-plane LQG measure from negative moments

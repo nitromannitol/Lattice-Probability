@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2Hat at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+
+@[expose] public section
 
 /-!
 # DZZ §2.2: the stationary white-noise field `ĥ` (task P2-DZZPRE, WP-112)

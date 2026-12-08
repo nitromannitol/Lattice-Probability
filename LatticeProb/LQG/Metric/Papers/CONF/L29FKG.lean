@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L29FKG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L29Approx
-import LatticeProb.LQG.Metric.Gaussian.AssociationFun
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L29Approx
+public import LatticeProb.LQG.Metric.Gaussian.AssociationFun
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.9: FKG for continuous positively correlated Gaussian functions

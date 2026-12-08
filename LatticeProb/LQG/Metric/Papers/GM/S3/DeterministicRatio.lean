@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DeterministicRatio at commit fdb5cad; only the module paths of local imports are changed; anonymous instances are named, so that the modules can be imported together. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicTrans
-import Mathlib.Topology.Algebra.Order.Archimedean
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicTrans
+public import Mathlib.Topology.Algebra.Order.Archimedean
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1: the zero-one law for `{C_* > C}` and the optimal constants (task P2-M2D)

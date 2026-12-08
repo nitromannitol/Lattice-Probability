@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Final at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Wire
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Wire
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue3
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26 (5.76), (6.99), (1.3) from the inputs of Theorem 20 (task P2-DDDF6b)

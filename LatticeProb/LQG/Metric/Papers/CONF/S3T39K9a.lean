@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K9a at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5g
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5g
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d / D132 P-132A (N1): the analytic saturated set `t39k9Ban`

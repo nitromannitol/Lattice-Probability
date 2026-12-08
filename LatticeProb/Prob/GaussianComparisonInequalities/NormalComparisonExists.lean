@@ -1,5 +1,9 @@
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonLimit
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonInterpolation
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonLimit
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonInterpolation
+
+@[expose] public section
 
 /-!
 # The normal comparison inequality

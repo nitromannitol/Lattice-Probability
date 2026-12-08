@@ -5,7 +5,12 @@ second measure after multiplying by a further, coordinate-dependent integrand.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace LatticeProb.Scaling.TimeCell

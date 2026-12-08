@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylLogTruncation
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylLogTruncation
+
+@[expose] public section
 
 /-!
 # Weyl-scaled length of a curve with piecewise weight bounds

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.CoordRegPush at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegSwap
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegLog
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegSwap
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegLog
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
+
+@[expose] public section
 
 /-!
 # Folded circles pushed forward by an unzip map (helpers for RC2 and RC3)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes55Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Defs
-import LatticeProb.LQG.Metric.Metric.Midpoint
-import LatticeProb.LQG.Metric.Metric.Internal
-import LatticeProb.LQG.Metric.Metric.LengthSpace
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Defs
+public import LatticeProb.LQG.Metric.Metric.Midpoint
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.5, deterministic part (task P2-M2L)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.BilipR at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
-import LatticeProb.LQG.Metric.Papers.LM.LocJoint
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+public import LatticeProb.LQG.Metric.Papers.LM.LocJoint
+
+@[expose] public section
 
 /-!
 # GM S2.3 and Proposition 2.2 without `Blueprint.LMLem1_4`
@@ -24,7 +28,6 @@ namespace LQGMetric.GM
 open Blueprint
 
 namespace Bilip
-
 
 variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
 variable {γ : ℝ} {D D' : DistC → ContMetric} {c c' : ℝ → ℝ}
@@ -53,10 +56,7 @@ theorem gm_S2_3' (hD : IsWeakLQGMetric γ D c) (hD' : IsWeakLQGMetric γ D' c')
     rw [show -xiGamma γ * circleAvg (h ω) r z = xiGamma γ * -circleAvg (h ω) r z by ring]
     exact (hω (ContinuousMap.const ℂ (-circleAvg (h ω) r z)) V _ hV (fun _ _ => rfl) u v).symm
 
-
-
 variable {D₁ D₂ : DistC → ContMetric} {c : ℝ → ℝ}
-
 
 /-- For a normalized whole-plane GFF `k`, there is `C > 0` with a.s. `D₂_k ≤ C D₁_k` (GM's proof
 of Prop 2.2, l. 927–936, via LM Thm 1.6). -/

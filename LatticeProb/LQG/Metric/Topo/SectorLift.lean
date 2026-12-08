@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.SectorLift at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.SectorOrder
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bTop
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+module
+
+public import LatticeProb.LQG.Metric.Topo.SectorOrder
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanJ1bTop
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

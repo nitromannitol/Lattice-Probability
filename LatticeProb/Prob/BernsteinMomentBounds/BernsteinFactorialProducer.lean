@@ -18,7 +18,11 @@ supplies that exponent and the matching conditional-exponential bound:
 The exponent is the increment's own conditional moment series, so summing over the increments and
 invoking the raw factorial bound gives `∑_i d_λ(i) ≤ λ²v/(2(1-aλ))`.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinSteps
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinSteps
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Finset
 open scoped NNReal ENNReal

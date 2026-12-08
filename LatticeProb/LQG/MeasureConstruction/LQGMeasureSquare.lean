@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality
+
+@[expose] public section
 
 /-! # Square measurability of the γ-Liouville quantum gravity area measure
 

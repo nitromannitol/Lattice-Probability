@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.P52Bilip at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bGeo
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Meas
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicGMMeas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bGeo
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Meas
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicGMMeas
+
+@[expose] public section
 
 /-!
 # GM Prop 5.2 (C): the bi-Lipschitz bounds at `h − φ` (task P2-M2M9)

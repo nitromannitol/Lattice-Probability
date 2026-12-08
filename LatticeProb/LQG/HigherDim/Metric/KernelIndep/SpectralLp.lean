@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.SpectralLp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralMass
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.SpectralMass
+
+@[expose] public section
 
 /-! Square integrability of the cosine-sine spectral representatives. -/
 

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.EndpointPathAdapter at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointExtraction
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointExtraction
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+
+@[expose] public section
 
  
 
@@ -15,7 +19,6 @@ theorem latticeSupRadius_eq_latticeRadius (z : ℤ × ℤ) :
   simp [latticeSupRadius, latticeRadius]
 
  
-
 
 theorem dgff_annulus_subpath_of_full_path
     (n N : ℕ) (p : ℕ → DGFFSite n)

@@ -6,8 +6,12 @@ approximation in separated connected neighborhoods. Finite loop pruning then
 produces two disjoint injective paths, with the same original endpoints and
 strictly interior nonendpoint points, from arbitrary compact connected continua.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskArcPair
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRestoredEndpoints
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskArcPair
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskRestoredEndpoints
+
+@[expose] public section
 
 open Set LatticeProb.Topology
 

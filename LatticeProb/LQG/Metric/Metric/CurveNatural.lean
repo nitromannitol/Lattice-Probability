@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.CurveNatural at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.LengthSpace
-import Mathlib.Analysis.ConstantSpeed
+module
+
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+public import Mathlib.Analysis.ConstantSpeed
+
+@[expose] public section
 
 /-!
 # Curves parametrized by length

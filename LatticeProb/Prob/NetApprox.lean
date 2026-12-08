@@ -16,7 +16,11 @@ one.  Together these turn a functional which is uniformly continuous for the sup
 a function of finitely many values of `v`, up to an error controlled by the modulus of
 continuity of `v`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

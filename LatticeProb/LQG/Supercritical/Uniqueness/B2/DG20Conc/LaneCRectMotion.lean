@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRectMotion at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCTwelveNear
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCTwelveNear
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+
+@[expose] public section
 
  
 

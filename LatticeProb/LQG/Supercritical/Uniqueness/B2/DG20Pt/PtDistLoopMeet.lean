@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistLoopMeet at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20EChain
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.PathHit
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20EChain
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PlanarSeparation.PathHit
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -62,8 +61,6 @@ theorem annular_loop_meets_crossing {K : Set ℂ} {x : ℂ} {r : ℝ}
 
  
 
-
-
 theorem annular_loop_meets_two_crossings {K : Set ℂ} {x w : ℂ} {r : ℝ}
     (hr : 0 < r) (hxw : dist x w ≤ 3 * r)
     (hsep : LQGMetric.Disconnects K (sphere x (4 * r)) (sphere x (8 * r)))
@@ -89,7 +86,6 @@ theorem annular_loop_meets_two_crossings {K : Set ℂ} {x w : ℂ} {r : ℝ}
 
  
 
-
 theorem annular_loop_meets_adjacent_crossings {K : Set ℂ} {x y : ℂ} {r : ℝ}
     (hr : 0 < r) (hxy : dist x y ≤ 3 * r / 4)
     (hsep : LQGMetric.Disconnects K (sphere x (4 * r)) (sphere x (8 * r)))
@@ -112,10 +108,6 @@ theorem annular_loop_meets_adjacent_crossings {K : Set ℂ} {x y : ℂ} {r : ℝ
   · exact annular_loop_meets_crossing hr hsep q hq hq0x hq1x
 
  
-
-
-
-
 
 theorem lfppDOn_le_crossings_add_loop {ξ : ℝ} {f : ℂ → ℝ}
     {U : Set ℂ} (p loop q : ℝ → ℂ)
@@ -152,7 +144,6 @@ theorem lfppDOn_le_crossings_add_loop {ξ : ℝ} {f : ℂ → ℝ}
 
  
 
-
 theorem lfppDOn_le_of_around_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     {x w : ℂ} {r : ℝ} (hr : 0 < r) (hxw : dist x w ≤ 3 * r)
     (p loop q : ℝ → ℂ)
@@ -177,7 +168,6 @@ theorem lfppDOn_le_of_around_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     hs hu hv ht hpu.symm hqv.symm
 
  
-
 
 theorem lfppDOn_le_adjacent_crossings_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     {x y : ℂ} {r : ℝ} (hr : 0 < r) (hxy : dist x y ≤ 3 * r / 4)

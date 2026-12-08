@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricChainFormula
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricMeasurable2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricChainFormula
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricMeasurable2
+
+@[expose] public section
 
 /-!
 # Measurability of the supremum of the internal metric over a compact set

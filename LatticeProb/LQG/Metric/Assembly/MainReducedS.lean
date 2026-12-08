@@ -1,34 +1,38 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.MainReducedS at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Assembly.M1
-import LatticeProb.LQG.Metric.Papers.GM.S6.Thm19
-import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Rest
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cFinal
-import LatticeProb.LQG.Metric.Papers.GM.S5.P52Wire
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Main
-import LatticeProb.LQG.Metric.Papers.GM.S2.BilipR
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Papers.MQ.Lem41
-import LatticeProb.LQG.Metric.Papers.MQ.SphereMain
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
-import LatticeProb.LQG.Metric.Papers.DG.BallMass
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_8
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Main
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FMain
-import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm
-import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm2
-import LatticeProb.LQG.Metric.Papers.DFGPS.L217R
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12Blueprint
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412S
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Final
-import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
+module
+
+public import LatticeProb.LQG.Metric.Assembly.M1
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Thm19
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Rest
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S5.P52Wire
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate6Main
+public import LatticeProb.LQG.Metric.Papers.GM.S2.BilipR
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Papers.MQ.Lem41
+public import LatticeProb.LQG.Metric.Papers.MQ.SphereMain
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
+public import LatticeProb.LQG.Metric.Papers.DG.BallMass
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_8
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Main
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FMain
+public import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L217R
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12Blueprint
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412S
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Final
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_4S2
+
+@[expose] public section
 
 /-!
 # M2 and Theorems 1.1/1.2 from GM Proposition 4.12 at the CONF §3 parameters (D104, P2-M2J2i)

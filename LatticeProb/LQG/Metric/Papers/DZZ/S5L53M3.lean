@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53M3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, node 4: the union bound over the cells of `u` and `v` (P2-DZZ53M)

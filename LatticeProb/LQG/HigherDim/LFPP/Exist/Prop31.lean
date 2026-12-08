@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Prop31 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Lemma33
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Sub
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Lemma33
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Sub
+
+@[expose] public section
 
 /-!
 # DGZ Proposition 3.1: existence of `lim (log λ_n)/n` (packet P-X8, target T2)

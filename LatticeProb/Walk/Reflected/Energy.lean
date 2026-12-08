@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedWalk.Energy at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.Reflected.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Positivity
+module
+
+public import LatticeProb.Walk.Reflected.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Dirichlet energy and the Dirichlet form (Gwynne–Sung, (1.4))

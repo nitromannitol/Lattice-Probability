@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6VarH at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6, third term: `Var φ_H^{(δ)}(x) ≤ C` uniformly in `δ` and `x`

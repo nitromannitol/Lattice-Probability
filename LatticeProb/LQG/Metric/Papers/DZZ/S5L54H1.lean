@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54H1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117E2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G0
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117E2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G0
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+
+@[expose] public section
 
 /-!
 # D117 P-54C (3): the ingredients of the contradiction of DZZ L5.4 (P2-DZZ54C)

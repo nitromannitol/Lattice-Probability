@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.CoordRegLog at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused binders are renamed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.FrostmanReg
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.FrostmanReg
+
+@[expose] public section
 
 /-!
 # Frostman regularization with a logarithmic mean (RC1, log-singular form)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta1
+
+@[expose] public section
 
 /-!
 # DZZ's η-chaos `M̃_{γ,δ,η}`: mean, Markov bound, finite-range independence (P2-DZZETA)

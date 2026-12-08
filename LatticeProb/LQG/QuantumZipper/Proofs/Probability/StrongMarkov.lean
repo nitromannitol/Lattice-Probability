@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.StrongMarkov at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.Stopping
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.MeasureTheory.Constructions.Cylinders
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+module
+
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.Stopping
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.MeasureTheory.Constructions.Cylinders
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+
+@[expose] public section
 
 /-!
 # L9: the strong Markov property of Brownian motion

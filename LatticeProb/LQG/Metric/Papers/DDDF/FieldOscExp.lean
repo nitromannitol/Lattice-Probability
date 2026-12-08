@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.FieldOscExp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+
+@[expose] public section
 
 /-!
 # DDDF Prop. 3, (2.17): exponential moments of the oscillation (task P2-DDDFFIELD, WP-94)

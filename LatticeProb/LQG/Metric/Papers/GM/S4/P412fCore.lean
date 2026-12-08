@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412fCore at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCore
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eExt
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eCore
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eExt
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12 on a good `k`, with the deterministic inputs discharged on `ℰ_𝕣`

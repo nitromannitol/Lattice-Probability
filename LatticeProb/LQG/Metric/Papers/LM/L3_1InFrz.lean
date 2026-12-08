@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1InFrz at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1Filt
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm5
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1Filt
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm5
+
+@[expose] public section
 
 /-!
 # LM (3.8): the frozen conditional-probability bounds (abstract part)

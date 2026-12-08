@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate5Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Enlarge
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4PairRed
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Enlarge
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4PairRed
+
+@[expose] public section
 
 /-!
 # GM Theorem 4.2 from its one-pair form (DEC-89, packets D, E, F; D95)

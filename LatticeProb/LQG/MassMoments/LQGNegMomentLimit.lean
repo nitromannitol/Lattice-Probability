@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassFatou
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
-import LatticeProb.Prob.MomentInequalities.LaplaceNegMoment
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassFatou
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+public import LatticeProb.Prob.MomentInequalities.LaplaceNegMoment
+
+@[expose] public section
 
 /-!
 # Negative moments of the Liouville mass from Laplace bounds on the approximations

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCMaximalMoment
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCMaximalMoment
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+
+@[expose] public section
 
 /-!
 # Subexponential growth of the rescaled unit-ball masses at the origin

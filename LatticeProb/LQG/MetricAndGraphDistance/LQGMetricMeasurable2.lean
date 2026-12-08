@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
-import LatticeProb.LQG.MassMoments.LQGMassInner
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+public import LatticeProb.LQG.MassMoments.LQGMassInner
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-!
 # Inner measurability of the LQG metric (PointwiseAE and internal diameter)

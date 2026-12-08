@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.IterateP417 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.IterateCount
-import LatticeProb.LQG.Metric.Papers.GM.S4.IterateRate
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.IterateCount
+public import LatticeProb.LQG.Metric.Papers.GM.S4.IterateRate
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.17 for abstract events (with GM's thresholds and rates)

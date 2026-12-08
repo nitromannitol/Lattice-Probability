@@ -5,9 +5,13 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Logic.Relation
-import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Logic.Relation
+public import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Paths inside a set of vertices: a relational toolkit for site percolation

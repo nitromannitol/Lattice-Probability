@@ -1,6 +1,10 @@
-import LatticeProb.LQG.Estimates.HeatCircleAverageVariance
-import LatticeProb.LQG.Estimates.GaussianBlockTail
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.LemmaA1
+module
+
+public import LatticeProb.LQG.Estimates.HeatCircleAverageVariance
+public import LatticeProb.LQG.Estimates.GaussianBlockTail
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.LemmaA1
+
+@[expose] public section
 
 /-!
 # Uniform comparison of the heat-kernel mollification and the circle average

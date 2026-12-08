@@ -1,6 +1,10 @@
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.MatedCRT.GMCFacts.ConeCompare
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+
+@[expose] public section
 
 /-!
 # Local vague limits of circle-average approximations of the LQG measure

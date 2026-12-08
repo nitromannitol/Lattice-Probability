@@ -33,8 +33,12 @@ Compared with the route-note formulation, the slice-integrability hypothesis of
 integrability `IntegrableOn pxy (Set.Iic b)` already yields almost-every slice integrability
 through Fubini, and the swap is done on the box before any slice is taken.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantDeriv
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantDeriv
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal

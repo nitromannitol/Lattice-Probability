@@ -1,16 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.Median.Bridge at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.HeatVersion
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Lvl
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.WhiteNoise
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.HeatVersion
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Lvl
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.WhiteNoise
 
-
+@[expose] public section
 
  
 
@@ -106,7 +107,6 @@ theorem octave_crossing_cdf_bounds
               ENNReal.ofReal (Real.exp (|ξ| * d)) * a} + P bad :=
         measure_union_le _ _
       _ ≤ _ := by simpa only [d] using add_le_add_right hbad _
-
 
  
 
@@ -307,6 +307,5 @@ theorem dyadic_crossing_quantile_cdf
       exact ENNReal.le_ofReal_iff_toReal_le (hfin ω) hqhi.le
     rw [he]
     exact hhigh
-
 
 end SupercriticalLQGUniqueness.Exponent.Median

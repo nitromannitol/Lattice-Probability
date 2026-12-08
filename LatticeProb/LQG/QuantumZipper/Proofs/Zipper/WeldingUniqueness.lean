@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Zipper.WeldingUniqueness at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Blueprint.ComplexAnalysis
-import LatticeProb.LQG.QuantumZipper.Analysis.Removability
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+module
+
+public import LatticeProb.LQG.QuantumZipper.Blueprint.ComplexAnalysis
+public import LatticeProb.LQG.QuantumZipper.Analysis.Removability
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+
+@[expose] public section
 
 /-!
 # Deterministic conformal-welding uniqueness (blueprint node A3)

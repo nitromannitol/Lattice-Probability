@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexResolvent
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexResolvent
+
+@[expose] public section
 
 /-!
 # The expansion of the subgradients of a convex function at a differentiability point of its resolvent

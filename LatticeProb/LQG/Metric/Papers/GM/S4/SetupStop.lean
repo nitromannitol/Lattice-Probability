@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.SetupStop at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Setup
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Setup
+
+@[expose] public section
 
 /-!
 # `τ_R` is a filled-ball stopping time (decision D49, package E1 of `decisions/DEC-E.md` §3)

@@ -2,11 +2,15 @@
    source module LQGMetric.Papers.DG.S3L11Loc1 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Convex.Measure
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Convex.Measure
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

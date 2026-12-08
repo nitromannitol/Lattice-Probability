@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistJointCrossLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenCrossingLaw
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistJointLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenCrossingLaw
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -20,9 +20,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem map_pair_pathC_eq {Ω Ω₂ : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω₂]
@@ -97,8 +94,6 @@ theorem map_pair_pathC_eq {Ω Ω₂ : Type*}
 
  
 
-
-
 theorem measure_crossLenIn_coarse_eq {Ω Ω₂ : Type*}
     [MeasurableSpace Ω] [MeasurableSpace Ω₂]
     {P : Measure Ω} {P₂ : Measure Ω₂}
@@ -142,8 +137,6 @@ theorem measure_crossLenIn_coarse_eq {Ω Ω₂ : Type*}
   rw [← Measure.map_apply hp hE, ← Measure.map_apply hp' hE, hpathlaw]
 
  
-
-
 
 theorem measure_crossLenIn_phiMN_coarse_motion {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω}

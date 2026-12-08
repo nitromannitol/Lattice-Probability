@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricMeasurable2
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricMeasurable2
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+
+@[expose] public section
 
 /-!
 # Measurability of the internal diameter of a compact set for the γ-LQG metric

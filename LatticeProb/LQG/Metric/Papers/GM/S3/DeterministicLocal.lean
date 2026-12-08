@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DeterministicLocal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicPath
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Field.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicPath
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Field.Measurable
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1, the events `E(z)` and their locality (task P2-M2D)

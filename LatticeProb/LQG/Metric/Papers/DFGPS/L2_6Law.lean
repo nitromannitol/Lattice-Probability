@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_6Law at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.LFPP.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 2.6, first identity: `D^{ε/r}_{h^r} =ᵈ D^{ε/r}_h`

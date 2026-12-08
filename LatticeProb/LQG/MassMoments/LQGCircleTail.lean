@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
-import LatticeProb.Gauss.GaussianBorelCantelli
+module
+
+public import Mathlib
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCCircleLaw
+public import LatticeProb.Gauss.GaussianBorelCantelli
+
+@[expose] public section
 
 /-! # Gaussian tail of a circle average of the whole-plane GFF
 

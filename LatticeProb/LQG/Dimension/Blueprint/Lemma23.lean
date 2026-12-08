@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Blueprint.Lemma23 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Section2Bounds
-import LatticeProb.LQG.Dimension.Blueprint.GaussianConcentration
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Section2Bounds
+public import LatticeProb.LQG.Dimension.Blueprint.GaussianConcentration
+
+@[expose] public section
 
 /-!
 # Blueprint: Lemma 2.3 (a finite near-optimal family)

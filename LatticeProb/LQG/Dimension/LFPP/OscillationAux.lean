@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.OscillationAux at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import LatticeProb.LQG.Dimension.Gaussian.Concentration
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import LatticeProb.LQG.Dimension.Gaussian.Concentration
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+
+@[expose] public section
 
 /-!
 # Helpers for node `L37` (`Draft.Oscillation37`)

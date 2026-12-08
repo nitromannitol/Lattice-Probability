@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412jEDet at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoA
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3GeoA
+
+@[expose] public section
 
 /-!
 # CONF l. 1260: `E_r(z)` is determined by the field near `cl B_{5r}(z)` (`P412iEDet`)

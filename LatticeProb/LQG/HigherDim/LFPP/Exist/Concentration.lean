@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Concentration at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.SupBound
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Interp
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationVector
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.SupBound
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Interp
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationVector
+
+@[expose] public section
 
 /-!
 # Concentration of `log D` (packet P-X5, targets T1 and T2: HA5 D2, DGZ Lemma 2.7)

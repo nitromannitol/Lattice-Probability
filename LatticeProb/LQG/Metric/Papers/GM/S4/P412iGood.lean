@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iGood at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fCore
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fCore
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fIn
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 4: `ℰ ∩ Badᶜ ∩ A_k ⊆ {𝒵^E_k ≠ ∅}` (input `hgood` of `gm_L4_15_step4_rate`)

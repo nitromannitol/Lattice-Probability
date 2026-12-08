@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.TopoOrdCara at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.Lift
-import LatticeProb.LQG.Metric.Papers.GM.S4.Jordan
-import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.Lift
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Jordan
+public import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+
+@[expose] public section
 
 /-!
 # TOPO-ORD, step 2a: Carathéodory maps of inverted exteriors (generic compact sets)

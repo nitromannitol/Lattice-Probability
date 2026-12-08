@@ -1,6 +1,10 @@
-import LatticeProb.LQG.CircleAverageApproximants.CompactBallApproximantPower
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.CompactBallApproximantPower
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+
+@[expose] public section
 
 /-! # Compact-center bounds for vague limits -/
 

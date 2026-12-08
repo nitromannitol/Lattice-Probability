@@ -1,4 +1,8 @@
-import Mathlib.Probability.Moments.Variance
+module
+
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 /-!
 # Linear regression on pairwise uncorrelated random variables and Bessel's inequality

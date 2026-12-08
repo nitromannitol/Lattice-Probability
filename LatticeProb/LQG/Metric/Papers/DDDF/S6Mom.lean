@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Mom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldExpTail
+
+@[expose] public section
 
 /-!
 # DDDF l. 1218: moments of `L^{(n)}_{3,1}` are comparable to `λ_n^q` (task P2-DDDF6)

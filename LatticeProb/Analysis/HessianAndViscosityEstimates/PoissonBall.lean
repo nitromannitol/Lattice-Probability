@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallIntegral
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallIntegral
+
+@[expose] public section
 
 /-!
 # The Dirichlet problem on balls of `ℝ ^ d`

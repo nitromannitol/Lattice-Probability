@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.DFLem71Sym at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.DFLem71Loc
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.DFLem71Loc
+
+@[expose] public section
 
 /-!
 # DF Lemma 7.1: one comparison step, used for both bounds

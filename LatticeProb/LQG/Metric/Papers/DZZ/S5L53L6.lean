@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53L6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G7
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1: P-131A remainder — the L3.13 refinement of the cell chain (P2-DZZ53LR)

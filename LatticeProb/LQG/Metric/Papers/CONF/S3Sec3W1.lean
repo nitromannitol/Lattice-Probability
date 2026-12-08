@@ -1,20 +1,24 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3Sec3W1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114W
-import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112M2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112M5
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112L3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112N3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114U3
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39J11
-import LatticeProb.LQG.Metric.Papers.CONF.S3L38
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_8
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperFinal
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114W
+public import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112M2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112M5
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112L3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112N3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114U3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39J11
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L38
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_8
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Asm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperFinal
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+
+@[expose] public section
 
 /-!
 # CONF §3 (`Blueprint.CONFSection3`) from the remaining CONF leaves (task P2-CONFW)

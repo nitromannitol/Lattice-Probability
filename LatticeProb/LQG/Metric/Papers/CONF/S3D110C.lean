@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D110C at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110A
+
+@[expose] public section
 
 /-!
 # D110 P5: the trace lemma and CONF Lemma 3.6 on the event `{supp ψ₀ ⊆ int 𝓑^•_τ}`

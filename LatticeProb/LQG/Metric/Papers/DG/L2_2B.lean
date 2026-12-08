@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L2_2B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.L2_2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 2.2, (2.4): the tail bound (task P2-DG3E)

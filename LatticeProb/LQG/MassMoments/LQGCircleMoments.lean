@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGCircleTail
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGCircleTail
+
+@[expose] public section
 
 /-!
 # Exponential moments of circle averages of the whole-plane GFF

@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBUnitSquareTails at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBAprioriWindow
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBAprioriWindow
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneATails
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -71,8 +70,6 @@ theorem laneB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
       _ ≤ _ := hpos m T hT
 
  
-
-
 
 theorem laneB_apriori_unit_square_power_tails
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)

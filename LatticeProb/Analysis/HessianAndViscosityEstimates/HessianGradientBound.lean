@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
+
+@[expose] public section
 
 /-!
 # A sup bound for the gradient of a `C²` function on a ball

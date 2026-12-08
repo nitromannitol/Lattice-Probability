@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5XConn at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XGeo
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XGeo
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: the ring of an enclosure is 4-connected (P2-DEC84, D84)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1AffineAroundLen at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SamePUpperUnion
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
-import LatticeProb.LQG.Metric.Metric.WeylScaling
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SamePUpperUnion
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+
+@[expose] public section
 
  
 

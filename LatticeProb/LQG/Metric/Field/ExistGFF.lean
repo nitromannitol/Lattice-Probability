@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistGFF at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ExistSFub2
-import LatticeProb.LQG.Metric.Field.ExistCov
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistSFub2
+public import LatticeProb.LQG.Metric.Field.ExistCov
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 /-!
 # Existence of the whole-plane GFF in `𝒟'(ℂ)` (task P2-EXIST; non-vacuity obligation N1)

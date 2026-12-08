@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.ConcentrationSmooth at commit 31e7483; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationCov
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationCov
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

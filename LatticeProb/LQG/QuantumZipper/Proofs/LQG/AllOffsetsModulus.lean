@@ -3,15 +3,19 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (GaussTK). -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsBasic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AllOffsetsBasic
+
+@[expose] public section
 
 /-!
 # M4-B4, part 2: the modulus of the density in the offset (blueprint node B4a)

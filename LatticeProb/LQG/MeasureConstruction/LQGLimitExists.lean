@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Analysis.VagueLimits.VagueLimitSequence
+
+@[expose] public section
 
 /-!
 # Existence of the vague limit of the circle-average approximations from countably many integrals

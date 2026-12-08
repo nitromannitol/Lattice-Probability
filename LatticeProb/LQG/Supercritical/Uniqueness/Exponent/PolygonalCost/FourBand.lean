@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PolygonalCost.FourBand at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonalCost.BandRational
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.RingSeparation
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonalCost.BandRational
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.RingSeparation
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -248,7 +247,5 @@ theorem exists_rational_four_band_le {ξ : ℝ} {f : ℂ → ℝ} (hf : Continuo
       rw [← ENNReal.ofReal_add (by positivity) (by positivity),
         ← ENNReal.ofReal_add (by positivity) (by positivity),
         ← ENNReal.ofReal_add (by positivity) (by positivity), hreal]
-
-
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

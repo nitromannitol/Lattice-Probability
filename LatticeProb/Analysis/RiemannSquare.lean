@@ -1,4 +1,8 @@
-import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.SegCombLaw
+
+@[expose] public section
 
 /-!
 # Riemann sums over a centred square of the plane

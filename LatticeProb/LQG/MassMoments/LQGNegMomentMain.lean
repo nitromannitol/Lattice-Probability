@@ -1,9 +1,13 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGNegLognormal
-import LatticeProb.LQG.MassMoments.LQGNegStart
-import LatticeProb.LQG.MassMoments.LQGNegMomentLimit
-import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentLamForm
-import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentBootstrap
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGNegLognormal
+public import LatticeProb.LQG.MassMoments.LQGNegStart
+public import LatticeProb.LQG.MassMoments.LQGNegMomentLimit
+public import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentLamForm
+public import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentBootstrap
+
+@[expose] public section
 
 /-!
 # Negative moments of the mass of the unit ball of the Liouville measure

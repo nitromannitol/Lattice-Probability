@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53N3F1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53O1A
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GB5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53O1A
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GB5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: elementary inputs of the per-cell assembly (P2-DZZ53N3F)

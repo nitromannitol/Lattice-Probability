@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate6L422U at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.22 with a uniform threshold `ε₁` (P2-M2K6)
@@ -251,6 +255,5 @@ theorem gm_L4_22P {Ω : Type} [MeasurableSpace Ω] {D : DistC → ContMetric} {P
       ⟨y, hyK, hyz⟩ hfar hHol hgap u hu
     rw [hN, he4] at hmain
     exact hmain
-
 
 end LQGMetric.GM

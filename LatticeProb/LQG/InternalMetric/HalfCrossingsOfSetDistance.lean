@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricStripCrossing
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricStripCrossing
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
+
+@[expose] public section
 
 /-!
 # Hard half-crossings of the unit square from internal distances between compact sets

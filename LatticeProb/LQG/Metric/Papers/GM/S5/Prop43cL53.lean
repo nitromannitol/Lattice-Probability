@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43cL53 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bL53b
-import LatticeProb.LQG.Metric.Meas.LocalEvent
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bL53b
+public import LatticeProb.LQG.Metric.Meas.LocalEvent
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscTV
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.3: `𝔈_r^{𝕫,𝕨}(z)` is a.s. determined by `h|_{B_{4r}(z)}` and the stopped geodesic

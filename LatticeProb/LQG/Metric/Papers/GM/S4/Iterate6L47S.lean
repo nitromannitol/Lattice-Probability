@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate6L47S at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Core
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Core
+
+@[expose] public section
 
 /-!
 # Lemma 4.7 / `T4_2PairOne` at a fixed scale with a scale-free candidate radius (P2-M2K6)
@@ -283,6 +287,5 @@ theorem gm_T42_fixedS {b β θ ν ζ : ℝ} (hb : 0 < b) (hθ : 0 < θ) (hθβ :
   refine gm_T4_2_pair_bound P sel h R Ef Reg hK1 (Real.rpow_pos_of_pos hε0 (2 * R.ν + ζ)) hℓ𝕣 hε0 h𝕣
     (by linarith) (fun r hr => (hRadsI r hr).2) hfar hRegG ?_
   exact key
-
 
 end LQGMetric.GM

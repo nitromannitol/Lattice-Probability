@@ -9,7 +9,11 @@ increment needs the same factorization against an arbitrary function of the
 coordinate, and that is what these two lemmas are.  Nothing here is special to
 the lattice.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Coordinate
+
+@[expose] public section
 
 noncomputable section
 

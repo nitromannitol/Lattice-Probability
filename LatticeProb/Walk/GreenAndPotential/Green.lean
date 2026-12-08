@@ -17,8 +17,12 @@ at most `r` steps in each coordinate, and the one-dimensional central weight
 `p_m(0)` is at least `(4m+1)^{-1/2}` because `p_m(0)^2 (4m+1)` is
 nondecreasing in `m`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -179,7 +183,6 @@ theorem iterate_delta0_zero_ge (hd : 0 < d) (r : ℕ) :
 theorem sum_le_gR_zero (hd : 0 < d) (R : ℕ) :
     ∑ r ∈ Finset.range R, ((Real.sqrt (4 * (r : ℝ) + 1))⁻¹) ^ d ≤ gR R (0 : Site d) :=
   Finset.sum_le_sum fun r _ => iterate_delta0_zero_ge hd r
-
 
 /-! ### Telescoping sums -/
 

@@ -1,7 +1,11 @@
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChain
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChainLocal
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLocalSides
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutAssembly
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChain
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChainLocal
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLocalSides
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutAssembly
+
+@[expose] public section
 
 /-!
 # Simple bi-infinite polygonal chains as two-sided crosscuts

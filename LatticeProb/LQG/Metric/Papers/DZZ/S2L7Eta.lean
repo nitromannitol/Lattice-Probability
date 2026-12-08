@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L7Eta at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Meas
+
+@[expose] public section
 
 /-!
 # DZZ's truncated white-noise field `η` (eq:WND_decomposition-approximation; P2-DZZPRE, WP-112)

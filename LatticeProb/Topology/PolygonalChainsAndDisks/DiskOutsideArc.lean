@@ -6,10 +6,12 @@ finite segment path with the same original circle endpoints. Its trace meets
 any disk path between these endpoints exactly at the endpoints. If a second
 disk path is disjoint from the first, it also avoids the outside completion.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskOutsideCompletion
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalArc
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskOutsideCompletion
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalArc
 
+@[expose] public section
 
 open Set
 

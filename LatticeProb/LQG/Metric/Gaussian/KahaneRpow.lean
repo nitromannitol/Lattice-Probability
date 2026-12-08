@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.KahaneRpow at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.KahaneVector
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.KahaneVector
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality for the moments `y ↦ y^q`, `q ∉ (0, 1)`

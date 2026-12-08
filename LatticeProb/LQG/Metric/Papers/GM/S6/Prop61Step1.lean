@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.Prop61Step1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S6.GeodSelN
-import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Det
-import LatticeProb.LQG.Metric.Papers.GM.S6.GLowLaw
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S6.GeodSelN
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Det
+public import LatticeProb.LQG.Metric.Papers.GM.S6.GLowLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+
+@[expose] public section
 
 /-!
 # GM Proposition 6.1, Step 1 (task P2-DEC74)

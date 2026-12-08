@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6FinalTail at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalBox
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalBox
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6, Step 2: continuous version and Gaussian sup tail on a compact set

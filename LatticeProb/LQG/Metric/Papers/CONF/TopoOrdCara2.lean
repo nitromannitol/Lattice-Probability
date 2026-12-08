@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.TopoOrdCara2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCara
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCara
+
+@[expose] public section
 
 /-!
 # TOPO-ORD, step 2a (cont.): the Carathéodory map of `Ω(K)`

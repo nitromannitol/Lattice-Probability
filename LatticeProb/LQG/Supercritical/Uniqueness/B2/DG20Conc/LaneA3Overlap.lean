@@ -1,15 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Overlap at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -23,7 +20,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
  
-
 
 theorem laneA3_sum_paid_pieces_le
     {ι : Type*} (s : Finset ι) (U : ι → Set ℂ) (γ : ℝ → ℂ)

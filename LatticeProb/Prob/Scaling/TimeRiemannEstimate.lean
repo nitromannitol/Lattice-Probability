@@ -2,7 +2,11 @@
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory Finset
 namespace LatticeProb.Scaling.TimeRiemannEstimate

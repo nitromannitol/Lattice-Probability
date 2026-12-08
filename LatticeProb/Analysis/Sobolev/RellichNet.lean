@@ -14,8 +14,12 @@ This is the largest sub-lemma of `rkLowFrequencyStatement` that is available
 from the existing truncation and Fourier-decay lemmas; the remaining gap is
 recorded in the docstring of `rk_finite_net_of_Cm_net`.
 -/
-import LatticeProb.Analysis.Sobolev.RellichEstimate
-import LatticeProb.Analysis.Sobolev.Scaling
+module
+
+public import LatticeProb.Analysis.Sobolev.RellichEstimate
+public import LatticeProb.Analysis.Sobolev.Scaling
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform

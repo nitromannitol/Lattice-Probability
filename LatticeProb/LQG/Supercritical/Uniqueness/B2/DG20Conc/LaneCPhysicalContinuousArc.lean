@@ -1,16 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPhysicalContinuousArc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPolygonSquare
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalBoundary
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPolygonSquare
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysicalBoundary
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -25,8 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
-
-
 
 theorem laneC_physical_boundary_resampling_lt_of_continuous_arc
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

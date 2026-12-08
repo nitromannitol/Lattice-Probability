@@ -1,4 +1,8 @@
-import LatticeProb.Prob.SummableIncrements
+module
+
+public import LatticeProb.Prob.SummableIncrements
+
+@[expose] public section
 
 /-!
 # `L¹` convergence from summable mean increments

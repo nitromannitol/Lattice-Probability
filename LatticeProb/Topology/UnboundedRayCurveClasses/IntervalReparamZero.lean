@@ -1,4 +1,8 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamEDist
+
+@[expose] public section
 
 /-! # Reparametrization distance for zero-length intervals -/
 

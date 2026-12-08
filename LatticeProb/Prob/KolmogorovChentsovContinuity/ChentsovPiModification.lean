@@ -13,8 +13,12 @@ bound is finite.  With that, the level-`n` bad events of the dyadic grid have
 summable probabilities, Borel-Cantelli makes the increment bounds hold from some
 level on almost surely, and the chained limit `dlimPi` is continuous.
 -/
-import LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov
-import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound
+module
+
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovBound
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology LatticeProb
@@ -184,7 +188,6 @@ theorem LatticeProb.continuous_dlimPi {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a
     _ ≤ 2 * ((k : ℝ) * dtail a m) + (k : ℝ) * a m := dlimPi_dist_le hb ha hsum hm hz ht hst
     _ < ε := hN m hNm
 
-
 /-- The dyadic truncations of a Kolmogorov process converge to it in measure. -/
 theorem LatticeProb.tendstoInMeasure_dtruncPi {k : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {p q : ℝ} {M : ℝ≥0} {X : (Fin k → ℝ) → Ω → ℝ}
@@ -265,7 +268,6 @@ theorem LatticeProb.exists_continuous_modification_pi {k : ℕ} {Ω : Type*} [Me
     obtain ⟨n₀, hn₀⟩ := hω
     exact continuous_dlimPi (dyadicIncBoundPi_of_notMem hn₀) (fun n => (hrpos n).le) hrsum
 
-
 /-- The sup distance of the space-time coordinates read off a point of
 `Fin (d+1) → ℝ` is at most the distance of the points. -/
 theorem LatticeProb.edist_prod_cons_le {d : ℕ} (u v : Fin (d + 1) → ℝ) :
@@ -316,7 +318,6 @@ theorem LatticeProb.exists_continuous_modification_spaceTime {d : ℕ} {Ω : Typ
   · filter_upwards [hY'cont] with ω hω
     exact hω.comp continuous_finCons
 
-
 /-- The quantitative modulus theorem on a box, with Mathlib's Kolmogorov
 condition as the hypothesis: the modulus `δ` is produced from the parameters
 alone, before the probability space and the process. -/
@@ -334,7 +335,6 @@ theorem LatticeProb.kolmogorovModulusPi_of_kolmogorovProcess (k : ℕ) (a b : Fi
   exact h P hP X hX.measurable
     (fun u _ v _ => integrable_abs_sub_rpow_of_isKolmogorovProcess hX u v)
     (fun u _ v _ => integral_abs_sub_rpow_le_of_isKolmogorovProcess hX u v) hcont
-
 
 /-- The samples that avoid the dyadic bad events from some level on. -/
 def LatticeProb.goodSetPi {k : ℕ} {Ω : Type*} [MeasurableSpace Ω]

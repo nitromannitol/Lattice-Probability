@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6VarG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6VarL
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6VarL
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.BasicsUnivalent
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6: the `W'`-part of `φ_L` (DDDF's `φ_{2,2}`) has bounded variance on `K`

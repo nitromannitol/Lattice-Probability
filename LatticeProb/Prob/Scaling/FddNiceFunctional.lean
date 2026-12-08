@@ -2,8 +2,12 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.FddBlockTightness
-import LatticeProb.Prob.Scaling.BoundedFunctionalLift
+module
+
+public import LatticeProb.Prob.Scaling.FddBlockTightness
+public import LatticeProb.Prob.Scaling.BoundedFunctionalLift
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open LatticeProb.Scaling.BoundedFunctionalLift

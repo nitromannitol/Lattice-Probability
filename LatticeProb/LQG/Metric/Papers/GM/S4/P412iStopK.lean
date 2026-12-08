@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412iStopK at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iPiece2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasF
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasA
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iPiece2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasF
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasA
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 4 (l. 2189–2191): `σ_k` is a stopping time — the events of D98 (b) for `A_k`

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event3Sat1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Det
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Det
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.9, deterministic part I: the event of Lemma 5.8 is determined by internal metrics

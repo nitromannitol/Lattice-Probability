@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.SmoothingConvergence at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Mathlib.MeasureTheory.Group.LIntegral
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+
+@[expose] public section
 
 /-!
 # Almost sure convergence of smoothed pairings of the free GFF

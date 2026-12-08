@@ -21,9 +21,13 @@ The conclusion is the Gaussian bound `C exp (- c A ^ 2 / T)` on the probability
 that the motion leaves the ball of radius `A` about its starting point before
 time `T`, with `C = 4 d + 4` and `c = 1 / 32` depending only on the dimension.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianMax
-import LatticeProb.Gauss.BrownianCont
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMax
+public import LatticeProb.Gauss.BrownianCont
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 
@@ -70,7 +74,6 @@ theorem measure_exists_abs_sub_ge_le' [IsProbabilityMeasure P] (hB : IsBrownianR
     rw [← hω s, ← hω 0]
     exact hsa
   exact le_trans (measure_mono_ae hsub) (measure_exists_abs_sub_ge_le hC hCm T ha)
-
 
 /-! ### Brownian motion on `ℝ ^ d` -/
 

@@ -1,21 +1,25 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCCoarseGaussianMoment at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCJ1MaxLogMoment
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundMeas
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPowerRate
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CMain
-import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
-import Mathlib.Probability.Kernel.Condexp
-import Mathlib.Probability.Kernel.MeasurableIntegral
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCCondKernelAeMono
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
-import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCJ1MaxLogMoment
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAroundMeas
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPowerRate
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CMain
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.Probability.Kernel.Condexp
+public import Mathlib.Probability.Kernel.MeasurableIntegral
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCCondKernelAeMono
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
+public import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
+
+@[expose] public section
 
  
 
@@ -32,7 +36,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem laneC_coarse_phi_exp_moment
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412nUnion at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110C
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110C
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412iCond
+
+@[expose] public section
 
 /-!
 # GM (4.40′) at one stopping time from the on-event form of CONF Lemma 3.6 (D110 P6, part 1)

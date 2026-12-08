@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiB2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54J1
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54J1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P2
+
+@[expose] public section
 
 /-!
 # DZZ Proposition 5.1, lower bound at `μIn` at the walled box, with rates (D129, P-129B)

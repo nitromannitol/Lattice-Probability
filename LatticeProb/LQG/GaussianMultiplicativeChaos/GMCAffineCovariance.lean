@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilation
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # Affine covariance of the circle-average approximations of Gaussian multiplicative chaos

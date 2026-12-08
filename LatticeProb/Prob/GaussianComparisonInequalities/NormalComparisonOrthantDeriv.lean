@@ -38,8 +38,12 @@ covariance derivative) still needs `LatticeProb.multivariateGaussian_eq_withDens
 together with `hasDerivAt_integral_of_dominated_loc_of_deriv_le`, and route item 5
 (`boundaryIntegral_le_bivariateDensity`) the conditional factorisation.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthant
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthant
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal

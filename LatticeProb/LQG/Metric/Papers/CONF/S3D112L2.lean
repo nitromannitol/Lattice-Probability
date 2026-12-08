@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112L2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112L1b
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2D
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112L1b
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2D
+
+@[expose] public section
 
 /-!
 # D112 packet L1, part 2: Step 2 of CONF Lemma 3.3 for the family `(K_C, W_C)`

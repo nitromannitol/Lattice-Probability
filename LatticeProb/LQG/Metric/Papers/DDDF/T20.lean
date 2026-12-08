@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20Ind
-import LatticeProb.LQG.Metric.Papers.DDDF.L24
-import LatticeProb.LQG.Metric.Papers.DDDF.C8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20Ind
+public import LatticeProb.LQG.Metric.Papers.DDDF.L24
+public import LatticeProb.LQG.Metric.Papers.DDDF.C8
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20 from the recursive inequality (5.70)
@@ -136,7 +140,6 @@ theorem dddf_thm20_psi_of_recursive (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ 
     refine mul_le_mul_of_nonneg_left (max_le (by exact_mod_cast h.le) (by exact_mod_cast hK1))
       hCv0
 
-
 /-- **`Λ_n(φ, p) ≤ C Λ_n(ψ, p/2)` uniformly in `n`** (DDDF l. 1212: "`Λ_∞(ψ,p/2) < ∞` thus
 `Λ_∞(φ,p) < ∞`"; the `φ ↔ ψ` mirror of (2.27) = `eq:RatiosPsiPhi`, l. 478–487, from Prop 5 through
 the tail of `X_{1,1}`). -/
@@ -195,7 +198,6 @@ theorem LambdaN_le_LambdaNPsi (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
   exact mul_le_mul_of_nonneg_left (Finset.le_sup' (fun k =>
     ellBarQ ξ P (psiMN Q W P 0 k) (rectAB 1 1) (ENNReal.ofReal (p / 2)) /
       ellQ ξ P (psiMN Q W P 0 k) (rectAB 1 1) (ENNReal.ofReal (p / 2))) hk') (by positivity)
-
 
 /-- **DDDF Theorem 20 from (5.70)**: the recursive inequality of Steps 2–4 gives
 `Λ_∞(φ, p) < ∞`, `Λ_∞(ψ, p/2) < ∞` and `sup_n Var log L^{(n)}_{1,1}(ψ) < ∞` (DDDF l. 1185,

@@ -1,7 +1,11 @@
-import Mathlib.Order.Zorn
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Order.Zorn
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 /-!
 # Non-cut points of continua

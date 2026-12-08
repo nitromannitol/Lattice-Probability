@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.C17 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P16
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16
+
+@[expose] public section
 
 /-!
 # DDDF Corollary 17: lower tail of `L^{(n)}_{1,3}(φ)` (task P2-DDDF16)

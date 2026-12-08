@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGContinuity.Param.Prop18 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Continuity.Param.Interval
+module
+
+public import LatticeProb.LQG.HigherDim.Continuity.Param.Interval
+
+@[expose] public section
 
 /-!
 # The parametrization `γ ↦ ξ` and `prop18_holds` (packet PAR, target A)

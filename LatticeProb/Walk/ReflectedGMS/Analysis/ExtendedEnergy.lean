@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Analysis.ExtendedEnergy at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.Reflected.DirichletSpace
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import LatticeProb.Walk.Reflected.DirichletSpace
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 open scoped ENNReal NNReal
 

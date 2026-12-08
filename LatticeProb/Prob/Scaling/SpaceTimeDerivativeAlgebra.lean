@@ -2,7 +2,11 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.SpaceTimeDerivatives
+module
+
+public import LatticeProb.Prob.Scaling.SpaceTimeDerivatives
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.Scaling.SpaceTimeDerivatives

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11R2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11R1
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Sc
-import LatticeProb.LQG.Metric.Papers.DG.S3L12
-import LatticeProb.LQG.Metric.Papers.DG.S3TrInv5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11R1
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Sc
+public import LatticeProb.LQG.Metric.Papers.DG.S3L12
+public import LatticeProb.LQG.Metric.Papers.DG.S3TrInv5
+
+@[expose] public section
 
 /-!
 # DG L3.11 at `μ = μ_ĥ`: node 1 and the geometry of the `s/32` grid (P2-DG105p, D116)

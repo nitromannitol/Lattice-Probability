@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcJ2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W8
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcJ2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+
+@[expose] public section
 
 /-!
 # Walled `𝓔*`, part 1: the probability of the walled `𝓔*` for one white noise (P2-DZZCONCW)

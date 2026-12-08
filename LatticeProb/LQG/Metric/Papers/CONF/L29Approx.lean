@@ -1,17 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L29Approx at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.Topology.EMetricSpace.Paracompact
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.ContinuousMap.Ordered
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Normed.Ring.Lemmas
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.ContinuousMap.Ordered
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.9, approximation step: finite-dimensional approximations of a random

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.NoGap at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Median
-import LatticeProb.LQG.Metric.Metric.WeylBasic
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Metric.InternalC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Median
+public import LatticeProb.LQG.Metric.Metric.WeylBasic
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Metric.InternalC
+
+@[expose] public section
 
 /-!
 # GM.S1.18′: no gap in the law of the left–right crossing distance

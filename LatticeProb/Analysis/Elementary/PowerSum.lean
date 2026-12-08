@@ -17,7 +17,11 @@ for `0 < β ≤ 1` and `x ≥ 1`,
 since `(x-1)^β = x^β (1 - 1/x)^β ≤ x^β (1 - β/x)`.  Summing this over
 `x = 1, …, N` telescopes to `N^β`.
 -/
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 noncomputable section
 

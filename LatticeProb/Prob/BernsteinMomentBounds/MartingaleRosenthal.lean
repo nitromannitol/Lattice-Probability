@@ -20,7 +20,11 @@ The conditional moment generating function that plays the same role in the
 Bernstein (tail) route is `LatticeProb.condExp_exp_le` in `Prob/BernsteinMomentBounds/Freedman.lean`;
 the pointwise input here is `LatticeProb.exists_abs_add_rpow_bound`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal

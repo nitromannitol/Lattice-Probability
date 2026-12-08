@@ -1,10 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.Median.Composition at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; redundant tactic steps are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
 
-
+@[expose] public section
 
  
 
@@ -138,7 +139,6 @@ theorem cdf_margins_of_two_eighth_errors
     exact hnum ▸ h'
 
  
-
 
 theorem exists_reference_heat_median_sandwich
     {Ω : Type} {Ω₀ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₀]
@@ -305,7 +305,6 @@ theorem log_bound_of_triple_exp_sandwich
   exact ⟨ha0, hat,
     Exponent.HeatVersion.log_median_bound_of_sandwich hu hv hlam har hlor hhir hqu hqv⟩
 
-
  
 
 theorem exists_reference_heat_median_log_bound
@@ -389,7 +388,6 @@ theorem exists_reference_heat_median_log_bound
     mul_nonneg (abs_nonneg ξ) (sub_nonneg.mpr hM),
     mul_nonneg (abs_nonneg ξ) (sub_nonneg.mpr hx)]
 
-
  
 
 theorem exists_normalized_heat_version_median_log_bound
@@ -416,7 +414,6 @@ theorem exists_normalized_heat_version_median_log_bound
   intro X hX ε hε hεsmall a hm
   exact hRef ε hε hεsmall a
     (isMedian_heat_rectLen_of_version hh ξ ε hε (X ε) (hX ε hε) a hm)
-
 
  
 

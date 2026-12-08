@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.GMCInterfaces at commit 31e7483; only the module paths of local imports are changed.
    Changed: docstring wording of GMCLowerTail. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.CellModel
-import LatticeProb.LQG.Dimension.Statement.Defs
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.CellModel
+public import LatticeProb.LQG.Dimension.Statement.Defs
+
+@[expose] public section
 
 /-!
 # SLE-free (GFF / LQG-measure) inputs of [18] Lemmas 2.7 and 2.8

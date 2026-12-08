@@ -18,8 +18,12 @@ with `a = M⁻¹ x`.  This file provides
   diagonal;
 * `hasDerivAt_orthant_covDensity_path_pairs`, the pair-sum form of the derivative.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPath
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantPath
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

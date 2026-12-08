@@ -1,26 +1,30 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentKer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
-import LatticeProb.LQG.Metric.Field.WhiteNoise
-import Mathlib.Probability.ConditionalExpectation
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
-import LatticeProb.LQG.Metric.Gaussian.SupTailField
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentTilde
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+public import Mathlib.Probability.ConditionalExpectation
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
+public import LatticeProb.LQG.Metric.Gaussian.SupTailField
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # White-noise kernels of measures and their fine/coarse splitting (P2-GMCID, D67)

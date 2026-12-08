@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5W8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W7
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.5, W8: the walled start pieces and the walled Lemma 3.5 (P2-DZZSTW)

@@ -26,7 +26,11 @@ How the paper's objects are modelled here:
 - The particles that can be at `y` after round `t` started within sup-distance
   `t` of `y`, so every count below is over an explicit finite set.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+
+@[expose] public section
 
 noncomputable section
 
@@ -113,7 +117,6 @@ instance {d : ℕ} : Std.Trichotomous (labelLT (d := d)) :=
   ⟨fun _ _ h₁ h₂ => eq_of_not_labelLT h₁ h₂⟩
 
 instance {d : ℕ} : Std.Irrefl (labelLT (d := d)) := ⟨labelLT_irrefl⟩
-
 
 /-- The particles active at `y` after round `t`, among the candidates. -/
 def activeAt {d : ℕ} (D : Driver d) (S : State d) (t : ℕ) (y : Site d) : Finset (Label d) :=

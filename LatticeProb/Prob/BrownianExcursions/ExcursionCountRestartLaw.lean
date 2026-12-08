@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMeasurable
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountMeasurable
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftRestartHit
+
+@[expose] public section
 
 /-!
 # The excursion count of a Brownian motion restarted at a stopping time

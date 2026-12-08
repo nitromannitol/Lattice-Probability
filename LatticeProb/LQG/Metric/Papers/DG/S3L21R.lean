@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L21R at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L21
-import LatticeProb.LQG.Metric.Papers.DG.S3L13R
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L21
+public import LatticeProb.LQG.Metric.Papers.DG.S3L13R
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.21 for the dyadic squares of side `δ_ε` (P2-DG105i)

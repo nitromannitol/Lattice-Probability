@@ -18,8 +18,12 @@ of the inverse root.
 
 No `External` is touched and no `Prop` is frozen.
 -/
-import LatticeProb.Gauss.MultivariateDensity
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussOrthant
+module
+
+public import LatticeProb.Gauss.MultivariateDensity
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussOrthant
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix
 open scoped ENNReal MatrixOrder

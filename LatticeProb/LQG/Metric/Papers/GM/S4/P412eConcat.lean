@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eConcat at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused instance arguments are omitted from some theorems and unused binder names in proofs are replaced by underscores; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.Metric.Metric.Internal
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Infinite concatenation of curves with summable lengths (for `hfin`, DEC-86 (3))

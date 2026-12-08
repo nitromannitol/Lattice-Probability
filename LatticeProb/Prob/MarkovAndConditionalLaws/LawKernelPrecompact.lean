@@ -1,7 +1,11 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Precompactness of equicontinuous families of continuous maps into probability measures

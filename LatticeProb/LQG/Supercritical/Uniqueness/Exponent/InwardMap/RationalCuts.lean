@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.RationalCuts at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.AffineCost
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.AffineCost
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -180,6 +179,5 @@ theorem ratSegmentCuts_no_cut_between (p q : ℚ × ℚ)
   have hj1 : i.castSucc < j := hm.lt_iff_lt.mp hbetween.1
   have hj2 : j < i.succ := hm.lt_iff_lt.mp hbetween.2
   exact absurd hj2 (not_lt.mpr (Fin.castSucc_lt_iff_succ_le.mp hj1))
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

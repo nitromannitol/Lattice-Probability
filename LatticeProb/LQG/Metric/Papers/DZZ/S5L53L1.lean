@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53L1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Cov
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Cov
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53G3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, R3: the conditioning event `𝓕*` as an event of the white noise (P2-DZZ53L)

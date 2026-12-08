@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
-import LatticeProb.LQG.MassMoments.LQGNegLognormal
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+public import LatticeProb.LQG.MassMoments.LQGNegLognormal
+
+@[expose] public section
 
 /-!
 # The law of the LQG measure of a whole-plane Gaussian free field is the same in every model

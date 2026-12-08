@@ -9,7 +9,11 @@ injective on `A` the ranks run over `0, 1, …, |A| - 1` exactly once each, so t
 elements of rank below `H` number `min |A| H`.  Nothing here is about the
 lattice; it is stated for a finite set and a key in an arbitrary linear order.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace LatticeProb
 

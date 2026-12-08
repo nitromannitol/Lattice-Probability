@@ -1,9 +1,13 @@
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricLen
-import LatticeProb.LQG.Supercritical.Uniqueness.Support.LSCMetricInstCoeFun
+module
+
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricLen
+public import LatticeProb.LQG.Supercritical.Uniqueness.Support.LSCMetricInstCoeFun
+
+@[expose] public section
 
 /-!
 # Continuous metrics as lower semicontinuous extended metrics

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53Z1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, R2: the domination (eq-M-A-upper-bound-bis), deterministic part

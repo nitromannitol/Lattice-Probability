@@ -1,35 +1,20 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SLUMetricAPI2 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import LatticeProb.LQG.Metric.Metric.CurveNatural
-import LatticeProb.LQG.Metric.Metric.Internal
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -41,7 +26,6 @@ open scoped ENNReal NNReal Pointwise
 namespace SupercriticalLQGUniqueness
 
 namespace LSCMetric
-
 
 theorem apply_le_len (D : LSCMetric) (P : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b) :
     D (P a, P b) ≤ D.len P a b :=
@@ -96,7 +80,6 @@ variable {D : LSCMetric} {P : ℝ → ℂ} {a b : ℝ}
 
  
 
-
 theorem LSCMetric.IsCurve.isClosed_inter_preimage (hP : D.IsCurve P a b) {F : Set ℂ}
     (hF : IsCompact F) : IsClosed (Icc a b ∩ P ⁻¹' F) := by
   refine IsSeqClosed.isClosed fun t t₀ ht htt₀ => ?_
@@ -140,8 +123,6 @@ theorem LSCMetric.IsCurve.aemeasurable (hP : D.IsCurve P a b) :
 
  
 
-
-
  
 theorem LSCMetric.IsCurve.continuousOn_of_mapsTo (hP : D.IsCurve P a b) {B : Set ℂ}
     (hB : IsCompact B) (hPB : MapsTo P (Icc a b) B) : ContinuousOn P (Icc a b) := by
@@ -178,7 +159,6 @@ theorem LSCMetric.IsCurve.isClosed_image (hP : D.IsCurve P a b) : IsClosed (P ''
 end CurveEuclidean
 
  
-
 
 theorem disconnects_iff_lqgMetric_disconnects {K E F : Set ℂ} (hK : IsClosed K) :
     Disconnects K E F ↔ LQGMetric.Disconnects K E F := by

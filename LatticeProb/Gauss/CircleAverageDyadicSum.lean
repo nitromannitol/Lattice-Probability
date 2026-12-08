@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CircleAverageTailUniform
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import LatticeProb.Gauss.CircleAverageTailUniform
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Summable one-point tails of circle averages on dyadic grids

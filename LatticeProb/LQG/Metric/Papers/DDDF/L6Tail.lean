@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6Tail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6KerG
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6KerG
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6: `φ_L^{(δ)}` and `φ_H^{(δ)}` are Gaussian processes

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMoment
-import Mathlib.Analysis.MeanInequalitiesPow
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareMoment
+public import Mathlib.Analysis.MeanInequalitiesPow
+
+@[expose] public section
 
 /-! # Positive moments of recentred square increments -/
 

@@ -25,9 +25,13 @@ factor `(e μ/s)^{s/β} = (2e μ/t)^p` supplies the missing power of `M_p`.  Wri
 The two regimes `m ≥ (2p)^{-p}` and `u < 12p` are trivial for `C_p ≥ (2p)^p` and
 `c ≤ (log 2)/(12 p)` respectively.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
-import LatticeProb.Prob.PoissonTail
-import LatticeProb.Prob.MomentInequalities.VonBahrEsseenSum
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.Bernstein
+public import LatticeProb.Prob.PoissonTail
+public import LatticeProb.Prob.MomentInequalities.VonBahrEsseenSum
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 
@@ -559,7 +563,6 @@ theorem fukNagaev_trunc {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : M
           + ENNReal.ofReal (2 * Real.exp (-(t ^ 2 / 32) / (B ^ 2 + τ * t / 6))) :=
         (add_assoc _ _ _).symm
 
-
 /-! ### The Fuk-Nagaev inequality -/
 
 /-- The constant of the polynomial term. -/
@@ -794,7 +797,6 @@ theorem fukNagaev_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : M
       ring
     rw [hexpand]
     linarith [hmidle, hexple, hexpnn]
-
 
 /-- The one-sided form of the Fuk-Nagaev inequality. -/
 theorem fukNagaev_bound_one_sided {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : Measure Ω)

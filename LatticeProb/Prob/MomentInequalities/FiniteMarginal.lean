@@ -8,7 +8,11 @@ independent family along a finite injective family of indices gives exactly the
 finite product of the corresponding laws.  Nothing here needs the index type to
 be the lattice.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.IID
+
+@[expose] public section
 
 noncomputable section
 

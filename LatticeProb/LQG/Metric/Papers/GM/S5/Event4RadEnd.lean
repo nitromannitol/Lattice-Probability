@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event4RadEnd at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: radial ends of the paths `L̂_x`, `L̂_y` (the predicate) (task P2-M2M7)

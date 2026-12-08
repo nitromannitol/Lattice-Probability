@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ConstrainedCovPoly at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced; unused hypothesis names in theorem statements are marked by an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Section2.SubadditiveAux
+
+@[expose] public section
 
 /-!
 # The constrained polygon of Lemma 3.2 (third parametrization)
@@ -146,7 +150,6 @@ lemma norm_uv_step {M : ℕ} (δ : ℝ) (f : ℝ → ℝ) {i : ℕ} (hi : i + 1 
     field_simp
     ring
   rw [e, Real.sqrt_sq (by positivity)]
-
 
 /-! ## Elementary inequalities -/
 

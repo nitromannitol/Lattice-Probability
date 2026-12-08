@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
-import LatticeProb.Prob.BrownianPathLaws.BrownianWeakMarkovPath
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
+public import LatticeProb.Prob.BrownianPathLaws.BrownianWeakMarkovPath
+
+@[expose] public section
 
 /-!
 # The law of the centred path of Brownian motion

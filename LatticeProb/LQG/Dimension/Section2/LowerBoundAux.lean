@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Section2.LowerBoundAux at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Section2
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Section2
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Algebra.Order.Floor.Semifield
+
+@[expose] public section
 
 /-!
 # Auxiliary lemmas for Lemma 2.2 (`a_n ≥ 3 · 2^{-13/3} n`)

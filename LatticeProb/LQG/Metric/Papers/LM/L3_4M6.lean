@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4M6 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M5
-import LatticeProb.LQG.Metric.Papers.LM.L3_4N6
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M5
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4N6
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,9 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPhiPathComparison at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -14,9 +17,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem dg20_heat_phi_lfppLen_compare_on_compact
     (ξ : ℝ) (X Φ : ℂ → ℝ) (K : Set ℂ) (γ : ℝ → ℂ) (a : ℝ)

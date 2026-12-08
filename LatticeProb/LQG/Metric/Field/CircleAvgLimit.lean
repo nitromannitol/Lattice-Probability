@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CircleAvgLimit at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+module
+
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+
+@[expose] public section
 
 /-!
 # Almost sure existence of the circle-average limit from a variance bound

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61A at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 6.1, lower half: boundary segments of a box (P2-DZZ61L)

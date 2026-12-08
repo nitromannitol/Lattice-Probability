@@ -1,4 +1,8 @@
-import LatticeProb.Walk.HarmonicDifference.Midpoint
+module
+
+public import LatticeProb.Walk.HarmonicDifference.Midpoint
+
+@[expose] public section
 
 /-!
 # Boundary geometry for the pair chain

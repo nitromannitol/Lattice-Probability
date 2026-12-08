@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.C8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWUnifQ
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiQuantile
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWUnifQ
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiQuantile
+
+@[expose] public section
 
 /-!
 # DDDF Corollary 8 (`Cor:RSWpsi`), small quantiles: RSW for `ψ`

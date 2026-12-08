@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.NegMoment at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.LogCorrFamily
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LogCorrFamily
+
+@[expose] public section
 
 /-!
 # Uniform negative moments of the recentred GMC approximations on small squares

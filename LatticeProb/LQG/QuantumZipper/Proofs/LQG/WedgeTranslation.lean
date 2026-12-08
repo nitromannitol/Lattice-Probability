@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.WedgeTranslation at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed and unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.StrongMarkov
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.UnzipInvariance
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeMeasurable
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.StrongMarkov
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.UnzipInvariance
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+
+@[expose] public section
 
 /-!
 # Wedge translation invariance (blueprint `E_BRANCH_BLUEPRINT.md` §5, node "B4(c) from L14")

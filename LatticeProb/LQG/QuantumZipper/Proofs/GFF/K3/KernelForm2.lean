@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.KernelForm2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.KernelForm
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.KernelForm
+
+@[expose] public section
 
 /-!
 # GFF-K3 §3, node C2: helpers for the density form

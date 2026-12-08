@@ -10,8 +10,12 @@ vocabulary of the dependent formalizations.  The two are related by
 `LatticeProb.Graph.killedOdometer_isLUB` read on the lattice, through the
 identification of the finite-horizon walk average with the integral.
 -/
-import LatticeProb.Graph.Killed
-import LatticeProb.Graph.ZdRepresentation
+module
+
+public import LatticeProb.Graph.Killed
+public import LatticeProb.Graph.ZdRepresentation
+
+@[expose] public section
 
 open MeasureTheory LatticeProb
 

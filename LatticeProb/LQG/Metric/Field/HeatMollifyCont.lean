@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyCont at commit 31e7483; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Metric.Statement.Field
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import LatticeProb.LQG.Metric.Statement.Field
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Heat-kernel mollification of a continuous function (task P2-FHEAT, part 1)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta9B at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9A
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L4FineHP
-import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
-import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9A
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L4FineHP
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3VarBdry
+
+@[expose] public section
 
 /-!
 # The field events behind DZZ l. 1193–1195 (P2-DZZETA2, step (1), probabilistic part)

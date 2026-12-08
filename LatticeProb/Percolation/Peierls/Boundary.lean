@@ -1,5 +1,9 @@
-import LatticeProb.Lattice.Site
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Poincare
+module
+
+public import LatticeProb.Lattice.Site
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Poincare
+
+@[expose] public section
 
 /-!
 # Star-connected boundaries on integer lattices
@@ -44,7 +48,6 @@ def xmh_BoundaryStar (d : ℕ) : Prop :=
       (y ∈ B ∧ ∃ c ∈ A, (lattice d).Adj c y) →
       ReflTransGen (fun a b => (a ∈ B ∧ ∃ c ∈ A, (lattice d).Adj c a) ∧
         (b ∈ B ∧ ∃ c ∈ A, (lattice d).Adj c b) ∧ xmh_star a b) x y
-
 
 /-- The status of a vertex: in `A`; in the part `D₁` of the boundary; in the rest `D₂`
 of the boundary; inside `B` but off the boundary; or elsewhere. -/
@@ -91,7 +94,6 @@ theorem ec_square_parity : ∀ s0 s1 s2 s3 : ECSt,
 theorem ECSt.cross_eq_zero_of_ne_a {s t : ECSt} (hs : s ≠ .a) (ht : t ≠ .a) :
     ECSt.cross s t = 0 := by
   cases s <;> cases t <;> simp_all [ECSt.cross]
-
 
 private theorem ec_zmod2_add_self (a : ZMod 2) : a + a = 0 := CharTwo.add_self_eq_zero a
 
@@ -576,7 +578,6 @@ theorem xmh7_componentIn_conn {S : Set (Site d)} {x u v : Site d}
   have h2 := (key mv cv hcv0 hcvS hcvadj).2
   rw [hcvm] at h2
   exact (xmh_rtg_symm (fun a b h => ⟨h.2.1, h.1, h.2.2.symm⟩) h1).trans h2
-
 
 /-- A path inside a set ends in the component of its starting site. -/
 theorem mem_componentIn_of_path {S : Set (Site d)} {x y : Site d} (hx : x ∈ S)

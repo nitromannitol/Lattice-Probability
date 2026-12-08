@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.GMWeakUniqueness at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Statement.LQGMetric
+module
+
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+
+@[expose] public section
 
 /-!
 # Blueprint: GM Theorem 1.9 (weak uniqueness of weak LQG metrics)

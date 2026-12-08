@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112A at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36In
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36B
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36C
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36In
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36B
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36C
+
+@[expose] public section
 
 /-!
 # D112: CONF Lemma 3.3 as consumed by Lemma 3.6 — the grid-component event `fatG`

@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialSummability
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialSummability
+
+@[expose] public section
 
 /-!
 # Integrability of factorial exponential series

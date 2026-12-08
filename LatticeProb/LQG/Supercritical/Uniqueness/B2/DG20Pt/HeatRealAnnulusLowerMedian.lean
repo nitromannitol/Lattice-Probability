@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatRealAnnulusLowerMedian at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRealAnnulusLowerLambda
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianUniform
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMedianLowerArithmetic
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatRealAnnulusLowerLambda
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianUniform
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMedianLowerArithmetic
+
+@[expose] public section
 
  
 

@@ -43,7 +43,11 @@ real-valued neighbour sum, `LatticeProb/Lattice/Site.lean`); the integer-valued 
 here is `nbrSumZ`, matching the source repo's own choice of name for exactly
 this reason.
 -/
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 namespace LatticeProb.Sandpile
 

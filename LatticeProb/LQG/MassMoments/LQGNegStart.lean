@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassInduction
-import LatticeProb.LQG.MassMoments.LQGMassFatou
-import LatticeProb.Prob.MomentInequalities.LaplaceOfMoments
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassInduction
+public import LatticeProb.LQG.MassMoments.LQGMassFatou
+public import LatticeProb.Prob.MomentInequalities.LaplaceOfMoments
+
+@[expose] public section
 
 /-!
 # First moment of the mass and a uniform Laplace-transform bound

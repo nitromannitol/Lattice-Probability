@@ -1,23 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Families at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Tiles
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonalUpperBound
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Tiles
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonalUpperBound
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -240,7 +230,5 @@ theorem disconnects_affine {K I J : Set ℂ} (α β : ℂ) (hα : α ≠ 0)
   rw [← ht]
   simp only [Path.map_coe, Function.comp_apply]
   exact hAg _
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

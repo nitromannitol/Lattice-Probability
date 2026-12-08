@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpReduction
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpReduction
+
+@[expose] public section
 
 /-!
 # The Hessian energy identity

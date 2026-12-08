@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovPSD2
-import LatticeProb.Gauss.GFFCovPSD5
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovPSD2
+public import LatticeProb.Gauss.GFFCovPSD5
+
+@[expose] public section
 
 /-!
 # Logarithmic potentials, the unit circle, and the covariance decomposition

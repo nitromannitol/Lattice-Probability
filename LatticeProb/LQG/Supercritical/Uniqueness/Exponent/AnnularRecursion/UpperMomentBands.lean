@@ -1,28 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.UpperMomentBands at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.LowerMoment
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonalUpperBound
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Mom
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.LowerMoment
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonalUpperBound
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28U1Mom
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -264,7 +253,5 @@ theorem lintegral_ofReal_mul_le {f g : Ω → ℝ} (hf0 : ∀ ω, 0 ≤ f ω) (h
         gcongr
     _ = ENNReal.ofReal (Real.sqrt A * Real.sqrt B) := by
         rw [hsq A hA, hsq B hB, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

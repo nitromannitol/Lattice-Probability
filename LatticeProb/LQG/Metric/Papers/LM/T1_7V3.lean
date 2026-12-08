@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V1
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V2
-import LatticeProb.LQG.Metric.Papers.LM.T1_7E4
-import LatticeProb.LQG.Metric.Papers.LM.T1_7E5
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V1
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V2
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7E4
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7E5
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-VAR (c): Efron–Stein over the grid squares with `D^S`, per `g`

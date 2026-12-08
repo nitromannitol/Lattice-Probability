@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1InRep at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InFrz
-import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
-import LatticeProb.LQG.Metric.Field.MarkovFinal
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InFrz
+public import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+
+@[expose] public section
 
 /-!
 # LM (3.8): the Markov decomposition at scale `r` and the good event

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V14 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V12
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V8
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V12
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V8
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, Step 1 per field, averaged over the grid shift

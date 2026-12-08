@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.GMS.Theorem116Statement at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.ReflectedGMS.Environment.Code
-import LatticeProb.Walk.ReflectedGMS.Environment.Similarity
-import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import LatticeProb.Walk.ReflectedGMS.Environment.Code
+public import LatticeProb.Walk.ReflectedGMS.Environment.Similarity
+public import LatticeProb.Walk.ReflectedGMS.Process.QuenchedLimit
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
 
 /-!
 # Gwynne–Miller–Sheffield, Theorem 1.16 — the statement, with GMS's own setup

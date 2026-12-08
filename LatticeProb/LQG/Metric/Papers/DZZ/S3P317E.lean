@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P317E at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM7
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+
+@[expose] public section
 
 /-!
 # Walled DZZ Proposition 3.17 from the walled P3.2, crude moments and `D'^K`-concentration

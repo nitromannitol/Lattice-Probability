@@ -1,6 +1,10 @@
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+
+@[expose] public section
 
 /-!
 # Circle averages of the whole-plane GFF on the unit square: almost-sure decomposition

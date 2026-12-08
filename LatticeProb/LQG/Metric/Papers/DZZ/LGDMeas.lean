@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.LGDMeas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L8
+
+@[expose] public section
 
 /-!
 # ω-measurability of DZZ's Liouville graph distance (P2-LGDMEAS)

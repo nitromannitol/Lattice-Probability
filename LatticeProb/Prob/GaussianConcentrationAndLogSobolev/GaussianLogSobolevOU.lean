@@ -22,8 +22,12 @@ entropy-dissipation proof of the `n = 1` instance runs on:
 
 Nothing here is conditional on `sorry`; `OUHeatEquation` is a named `Prop`, never an axiom.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolev
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.GaussianLogSobolev
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Topology

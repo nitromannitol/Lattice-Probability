@@ -1,14 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBShortPiece at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundaryFamily
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundaryFamily
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -30,7 +28,6 @@ private theorem laneB_open_box_subset_hatBox (b : ℤ × ℤ) :
   exact ⟨⟨hx.1.1.le, hx.1.2.le⟩, hx.2.1.le, hx.2.2.le⟩
 
  
-
 
 theorem laneB_short_piece_of_radial_path
     {R : ℝ} (hR : 24 ≤ R) {G : ℝ → ℂ} {z w : ℂ}

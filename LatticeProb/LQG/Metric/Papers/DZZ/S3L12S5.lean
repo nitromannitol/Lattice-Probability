@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12S5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, one-step claim: good points avoid `𝖢_large` of bad cells (P2-DZZ316)

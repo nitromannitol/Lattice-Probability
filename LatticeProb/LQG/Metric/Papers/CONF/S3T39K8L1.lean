@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K8L1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCara
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eArcs
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.TopoOrdCara
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eArcs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoJaniszewski
+
+@[expose] public section
 
 /-!
 # `T39K8LocAccessI`, part 1: the unbounded complementary component of a Jordan-bounded set

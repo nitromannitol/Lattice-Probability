@@ -2,10 +2,14 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1OscExtended at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPhiOscGaussianEvent
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPhiOscGaussianEvent
+
+@[expose] public section
 
  
 

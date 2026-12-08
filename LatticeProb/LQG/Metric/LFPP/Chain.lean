@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.DistOn
+module
+
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+
+@[expose] public section
 
 /-!
 # Reduction of the LFPP infimum to polygonal chains with vertices in a countable dense set

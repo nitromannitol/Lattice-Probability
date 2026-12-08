@@ -2,19 +2,16 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.Separator at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConnectedDomain
-import LatticeProb.LQG.Metric.LFPP.PathAnalytic
-import LatticeProb.LQG.Metric.Topo.RectCross
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConnectedDomain
+public import LatticeProb.LQG.Metric.LFPP.PathAnalytic
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

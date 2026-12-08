@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.HarmGrad at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
-import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.Harmonic.Analytic
-import Mathlib.Analysis.Complex.Liouville
+module
+
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Analysis.Complex.Liouville
+
+@[expose] public section
 
 /-!
 # Gradient estimate for harmonic functions (task P2-MQ)

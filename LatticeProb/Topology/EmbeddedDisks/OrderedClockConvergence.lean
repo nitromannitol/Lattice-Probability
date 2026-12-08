@@ -1,5 +1,9 @@
-import LatticeProb.Topology.EmbeddedDisks.BoundaryClockConvergence
-import LatticeProb.Topology.EmbeddedDisks.ExteriorClockBound
+module
+
+public import LatticeProb.Topology.EmbeddedDisks.BoundaryClockConvergence
+public import LatticeProb.Topology.EmbeddedDisks.ExteriorClockBound
+
+@[expose] public section
 
 /-! # Convergence of ordered clocks -/
 

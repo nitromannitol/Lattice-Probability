@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta4
+
+@[expose] public section
 
 /-!
 # DZZ (eq-LQG-negative-moment) for the η-chaos `M̃_{γ,δ,η}` (P2-DZZETA)

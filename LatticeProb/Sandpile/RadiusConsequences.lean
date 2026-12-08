@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FeyDenBoerRedigCubicalCluster
-import LatticeProb.Sandpile.FeyLevinePeresRadius
+module
+
+public import LatticeProb.Sandpile.FeyDenBoerRedigCubicalCluster
+public import LatticeProb.Sandpile.FeyLevinePeresRadius
+
+@[expose] public section
 
 /-!
 # Radius consequences for the parallel toppling odometer

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBSiteExitMeet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBRectMeet
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBRectMeet
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
+
+@[expose] public section
 
  
 
@@ -18,7 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
  
-
 
 theorem laneB_siteCirc_meets_top_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
@@ -258,7 +261,6 @@ theorem laneB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
   simpa only [P, Strong.seg, r] using he.symm
 
  
-
 
 theorem laneB_siteCirc_meets_exit {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)

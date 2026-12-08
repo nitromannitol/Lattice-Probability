@@ -1,13 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.AroundFourPath at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundConcat
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundConcat
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -19,8 +19,6 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
 
 theorem around_loop_of_four_admPaths
     (A : EuclideanAnnulus) (ξ : ℝ) (φ : ℂ → ℝ)

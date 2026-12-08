@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.LQG.WedgeProcess at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Independence.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 /-!
 # The α-quantum wedge: lateral part, radial process, and wedge field

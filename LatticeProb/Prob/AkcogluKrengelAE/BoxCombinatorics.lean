@@ -1,4 +1,8 @@
-import LatticeProb.Prob.AkcogluKrengelAE.Defs
+module
+
+public import LatticeProb.Prob.AkcogluKrengelAE.Defs
+
+@[expose] public section
 
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedSimpArgs false
@@ -27,7 +31,6 @@ theorem boxFun_empty_eq_zero {d : ℕ} {f : Finset (Site d) → Ω → ℝ} {C :
   simp only [Finset.card_empty, Nat.cast_zero, mul_zero] at h0
   linarith [h0.1, h0.2]
 
-
 omit [MeasurableSpace Ω] in
 /-- The volume bound constant `C` is nonnegative, read off at the singleton box. -/
 theorem nonneg_of_boxFun_bound {d : ℕ} {f : Finset (Site d) → Ω → ℝ} {C : ℝ}
@@ -36,13 +39,11 @@ theorem nonneg_of_boxFun_bound {d : ℕ} {f : Finset (Site d) → Ω → ℝ} {C
   simp at h
   linarith [h.1, h.2]
 
-
 /-- `IsBoxSplit` is symmetric in its two pieces. -/
 theorem isBoxSplit_symm {d : ℕ} {B B₁ B₂ : Finset (Site d)} (h : IsBoxSplit B B₁ B₂) :
     IsBoxSplit B B₂ B₁ := by
   obtain ⟨hB, hB₁, hB₂, hdisj, hunion⟩ := h
   exact ⟨hB, hB₂, hB₁, hdisj.symm, by rw [Finset.union_comm]; exact hunion⟩
-
 
 omit [MeasurableSpace Ω] in
 /-- Subadditivity along a box split bounds `f B` by `f B₁` plus `C` times the volume of the
@@ -58,7 +59,6 @@ theorem boxFun_le_add_defect_of_isBoxSplit {d : ℕ} {f : Finset (Site d) → Ω
   have hcard : (B.card : ℝ) = (B₁.card : ℝ) + (B₂.card : ℝ) := (by exact_mod_cast hcardnat)
   have hcast : C * ((B.card : ℝ) - B₁.card) = C * (B₂.card : ℝ) := (by rw [hcard]; ring)
   linarith
-
 
 /-- A site lies in the box `latticeBox a b` iff it lies between `a` and `b` in every coordinate. -/
 theorem mem_latticeBox_iff {d : ℕ} (a b x : Site d) :
@@ -147,7 +147,6 @@ theorem boxFun_le_trim_add_defect {d : ℕ} {f : Finset (Site d) → Ω → ℝ}
   rw [show (e + 1 : ℤ) - 1 = e from by omega] at hU
   linarith [hL, hU]
 
-
 /-- Updating the indicator description of a box's corner at a coordinate `i` not yet in `S` matches
 the description over `insert i S`. -/
 theorem update_ite_mem_insert {d : ℕ} (S : Finset (Fin d)) (i : Fin d) (a a' : Site d) :
@@ -158,7 +157,6 @@ theorem update_ite_mem_insert {d : ℕ} (S : Finset (Fin d)) (i : Fin d) (a a' :
   · subst hj
     simp
   · simp [ hj, Finset.mem_insert]
-
 
 omit [MeasurableSpace Ω] in
 /-- Trimming a box in every coordinate of a subset `S` to a nested box decreases `f` by at most `C`
@@ -200,7 +198,6 @@ theorem boxFun_le_trim_subset_add_defect' {d : ℕ} {f : Finset (Site d) → Ω 
             (fun j => if j ∈ S then b' j else b j)).card) := by
   exact boxFun_le_trim_subset_add_defect hC hsub a b a' b' ha hab hb ω S
 
-
 omit [MeasurableSpace Ω] in
 /-- For any two nested boxes, `f` of the outer box is at most `f` of the inner box plus `C` times
 the volume difference. -/
@@ -218,14 +215,12 @@ theorem boxFun_le_nested_add_defect {d : ℕ} {f : Finset (Site d) → Ω → �
     rw [boxFun_empty_eq_zero hC ω, Finset.card_empty]
     simpa using (hC (latticeBox a b) ω).2
 
-
 /-- The cube `latticeCube d n` has `n ^ d` sites. -/
 theorem card_latticeCube_eq_pow (d n : ℕ) : (latticeCube d n).card = n ^ d := by
   rw [latticeCube, Pi.card_Icc]
   simp only [Pi.zero_apply, Int.card_Icc, sub_zero,
     show ((n : ℤ) - 1 + 1) = (n : ℤ) from by ring, Int.toNat_natCast,
     Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-
 
 omit [MeasurableSpace Ω] in
 /-- `f` of the cube of side `n` is at most `f` of the cube of side `m ≤ n` plus `C` times the volume
@@ -246,7 +241,6 @@ theorem boxFun_cube_le_cube_add_defect {d : ℕ} {f : Finset (Site d) → Ω →
   rw [h1, h2, Nat.cast_pow, Nat.cast_pow] at h
   exact h
 
-
 /-- Translating the cube of side `m` by `z` gives the box with lower corner `z` and side `m`. -/
 theorem map_addRight_latticeCube_eq_latticeBox (d m : ℕ) (z : Site d) :
     (latticeCube d m).map (Equiv.addRight z).toEmbedding =
@@ -255,7 +249,6 @@ theorem map_addRight_latticeCube_eq_latticeBox (d m : ℕ) (z : Site d) :
   have h : (Equiv.addRight z).toEmbedding = addRightEmbedding z := rfl
   rw [h, Finset.map_add_right_Icc]
   congr 1 <;> funext i <;> simp only [Pi.add_apply, Pi.zero_apply] <;> ring
-
 
 omit [MeasurableSpace Ω] in
 /-- `f` vanishes on a box whose bounds are inverted in some coordinate, since the box is empty. -/
@@ -317,7 +310,6 @@ theorem gridSet_empty (d n : ℕ) : gridSet d ∅ n = {0} := by
   simp only [Finset.notMem_empty, ite_false]
   exact Fintype.piFinset_singleton 0
 
-
 /-- A coordinate outside `s` vanishes on every point of the partial grid `gridSet d s n`. -/
 theorem gridSet_apply_eq_zero_of_notMem {d : ℕ} {s : Finset (Fin d)} {n : ℕ} {w : Fin d → ℕ}
     {i : Fin d}
@@ -326,7 +318,6 @@ theorem gridSet_apply_eq_zero_of_notMem {d : ℕ} {s : Finset (Fin d)} {n : ℕ}
   have h := hw i
   rw [ite_eq_right hi, Finset.mem_singleton] at h
   exact h
-
 
 /-- Updating coordinate `i` of a grid point in `gridSet d s n` to a value `j` lands in `gridSet d
 (insert i s) n` iff `j < n`. -/
@@ -420,7 +411,6 @@ theorem sum_gridSet_insert {d : ℕ} {M : Type*} [AddCommMonoid M] (s : Finset (
   · intro w hw
     rw [Function.update_idem, Function.update_eq_self]
 
-
 /-- Updating the lower and upper corner descriptions of `gridBox` at coordinate `i` to slide by `j`
 slabs identifies the result with `gridBox` over `insert i s` at the updated grid point. -/
 theorem gridBox_update_eq_gridBox_insert {d : ℕ} (m k : ℕ) (s : Finset (Fin d)) (i : Fin d)
@@ -466,7 +456,6 @@ theorem boxFun_gridBox_le_sum_gridBox_insert {d : ℕ} {f : Finset (Site d) → 
   intro j hj
   rw [gridBox_update_eq_gridBox_insert m k s i hi w hwi j]
 
-
 /-- The grid box over the empty coordinate set at the origin is the cube of side `k * m`. -/
 theorem gridBox_empty_eq_latticeCube {d : ℕ} (m k : ℕ) : gridBox m k (∅ : Finset (Fin d)) (0
     : Fin d → ℕ) = latticeCube d (k * m) := by
@@ -496,7 +485,6 @@ theorem boxFun_cube_le_sum_gridBox {d : ℕ} {f : Finset (Site d) → Ω → ℝ
     exact le_trans ih (Finset.sum_le_sum (fun w hw => boxFun_gridBox_le_sum_gridBox_insert hC hsub m
         k t i hi w hw ω))
 
-
 /-- The grid box over all coordinates at grid point `w` is the translate of the cube of side `m` by
 `m • natToSite w`. -/
 theorem gridBox_univ_eq_map_addRight {d : ℕ} (m k : ℕ) (w : Fin d → ℕ) :
@@ -522,7 +510,6 @@ theorem boxFun_cube_le_sum_stat {d : ℕ} {f : Finset (Site d) → Ω → ℝ} {
       ∑ w ∈ gridSet d Finset.univ k, f (latticeCube d m) (τ ((m : ℤ) • natToSite w) ω) := by
   exact le_trans (boxFun_cube_le_sum_gridBox hC hsub m k ω Finset.univ)
     (Finset.sum_le_sum (fun w _ => by rw [gridBox_univ_eq_map_addRight m k w, hstat]))
-
 
 /-- The cube `latticeCube d n` has `n ^ d` sites. -/
 theorem card_latticeCube_eq_pow' (d n : ℕ) : (latticeCube d n).card = n ^ d := by
@@ -550,7 +537,6 @@ theorem cubeRatio_nonneg_le {d : ℕ} (hd : 1 ≤ d) {f : Finset (Site d) → Ω
       rw [hcard] at h
       push_cast at h
       exact h
-
 
 /-- `cubeRatio f n` is measurable, being `f (latticeCube d n)` divided by a constant. -/
 theorem measurable_cubeRatio {d : ℕ} {f : Finset (Site d) → Ω → ℝ} (hmeas : ∀ A, Measurable

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BRec at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20: the recursive inequality (5.70) from Step 4 (task P2-DDDFT20b)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.LQG.Wedge at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
+module
+
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+
+@[expose] public section
 
 /-!
 # The α-quantum wedge (canonical description)

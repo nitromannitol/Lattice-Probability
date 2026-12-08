@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.M1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Assembly
-import LatticeProb.LQG.Metric.LFPP.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Assembly
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+
+@[expose] public section
 
 /-!
 # Milestone M1: Theorems 1.1 and 1.2 of Gwynne–Miller from three cited results

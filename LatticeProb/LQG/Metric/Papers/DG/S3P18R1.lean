@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18R1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18T5
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18T5
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
+
+@[expose] public section
 
 /-!
 # DG:1774–1777, 1593–1595: law transfer between zero-boundary GFFs (task P2-DG105q)

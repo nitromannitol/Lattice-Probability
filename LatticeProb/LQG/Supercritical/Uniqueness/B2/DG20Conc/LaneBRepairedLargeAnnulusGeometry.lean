@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBRepairedLargeAnnulusGeometry at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLongUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBShortFamily
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAInputs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepairedInputs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLongUpper
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBShortFamily
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAInputs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepairedInputs
+
+@[expose] public section
 
  
 

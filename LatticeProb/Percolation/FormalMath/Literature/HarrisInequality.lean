@@ -5,11 +5,15 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.Order.PropInstances
-import Mathlib.Probability.ProductMeasure
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.Order.PropInstances
+public import Mathlib.Probability.ProductMeasure
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The Harris inequality on infinite product spaces

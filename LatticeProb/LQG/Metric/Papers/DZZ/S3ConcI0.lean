@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcI0 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcF
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcF
+
+@[expose] public section
 
 /-!
 # D124 packet I0 (walled form): `D'_S` as a function of `𝒳_δ` (P2-DZZI0)

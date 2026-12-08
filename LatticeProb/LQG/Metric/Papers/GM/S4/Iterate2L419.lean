@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2L419 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasG
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasG
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.19: the properties of `F_k` (deterministic part)

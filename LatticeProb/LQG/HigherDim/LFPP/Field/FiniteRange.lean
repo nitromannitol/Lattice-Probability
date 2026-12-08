@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.FiniteRange at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+
+@[expose] public section
 
 /-!
 # Finite range of the band fields (packet P-X2, target T2)

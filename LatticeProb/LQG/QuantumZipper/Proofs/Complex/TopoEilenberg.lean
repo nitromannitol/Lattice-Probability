@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.TopoEilenberg at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
-import Mathlib.Analysis.Complex.Tietze
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoSep
+public import Mathlib.Analysis.Complex.Tietze
+
+@[expose] public section
 
 /-!
 # Eilenberg's criterion (EXT-CA node T2)

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53H4 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UW10
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W8
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UW10
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K4
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, the `d_i` comparison, part 4: one box (P2-DZZ53H)

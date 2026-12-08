@@ -1,5 +1,9 @@
-import LatticeProb.Percolation.ProductDomination.Defs
-import LatticeProb.Percolation.ProductDomination.Thin
+module
+
+public import LatticeProb.Percolation.ProductDomination.Defs
+public import LatticeProb.Percolation.ProductDomination.Thin
+
+@[expose] public section
 
 /-!
 # Domination by product measures: from finitely many coordinates

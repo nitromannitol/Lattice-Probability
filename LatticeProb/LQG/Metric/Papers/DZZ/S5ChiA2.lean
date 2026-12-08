@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiA2 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11A
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11A
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G1
+
+@[expose] public section
 
 /-!
 # DZZ Proposition 5.1, upper bound at `μIn` for interior pairs, with rates (D129, P-129A)

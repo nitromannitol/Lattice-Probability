@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L38 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L38Conds
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
-import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L38Conds
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
+public import LatticeProb.LQG.Metric.Papers.DFGPS.DFGPSM2Asm2
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.8 (`lem-finite-geo-reg`): `P[𝓔^𝕫_𝕣(a)] ≥ p` uniformly in `𝕣` and `𝕫`

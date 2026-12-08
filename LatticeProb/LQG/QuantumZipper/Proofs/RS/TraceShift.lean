@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceShift at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.UnzipInvariance
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.UnzipInvariance
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.TwoPoint
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+
+@[expose] public section
 
 /-!
 # EXT-RS node P3: shift, reversal and scaling for traces

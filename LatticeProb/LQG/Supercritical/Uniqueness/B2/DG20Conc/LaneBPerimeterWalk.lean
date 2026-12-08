@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBPerimeterWalk at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBChainWalk
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundarySiteWalk
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalkMeet
-import LatticeProb.LQG.Metric.Perc.Annulus
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBChainWalk
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundarySiteWalk
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteWalkMeet
+public import LatticeProb.LQG.Metric.Perc.Annulus
+
+@[expose] public section
 
  
 
@@ -20,8 +24,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
-
 
 theorem laneB_perimeter_walk {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)

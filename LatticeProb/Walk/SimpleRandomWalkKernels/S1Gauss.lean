@@ -18,10 +18,14 @@ is absorbed by comparing `16(m+1)` with `8(n+2)`.  The result is the bound
 
 valid at every time and every site.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

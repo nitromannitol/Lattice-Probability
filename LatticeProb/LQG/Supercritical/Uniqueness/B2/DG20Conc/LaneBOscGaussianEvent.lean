@@ -1,13 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBOscGaussianEvent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBOscillation
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBObigGaussian
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBOscillation
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,7 +21,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem laneB_coarse_oscillation_gaussian_bad_event :
     ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧

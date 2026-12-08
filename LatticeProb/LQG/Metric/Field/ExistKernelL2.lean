@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistKernelL2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ExistKernel
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistKernel
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-!
 # `L²` bound for the white-noise kernels of the antiderivative field (task P2-EXIST, part 2)
@@ -54,7 +58,6 @@ lemma lintegral_ofReal_sq_heatKernel_sub_le {s : ℝ} (hs : 0 < s) (u : ℂ) :
       (integrable_heatKernel_mul_heatKernel s hs 0 0)
   rw [← ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun y => sq_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (integral_sq_heatKernel_sub_le s hs u)
-
 
 /-- standing hypotheses on `g`: measurable, bounded by `M`, vanishing outside `B̄_R(0)` -/
 structure BddSupp (g : ℂ → ℝ) (M R : ℝ) : Prop where

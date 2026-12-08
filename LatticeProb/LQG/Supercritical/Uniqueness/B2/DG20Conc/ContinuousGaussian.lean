@@ -1,15 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.ContinuousGaussian at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L23CondField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L23CondField
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -56,7 +53,6 @@ private lemma disc_variance_add_le {ξ s : ℝ} (hs : 0 ≤ s)
   simpa only [heq, coe_nnnorm, Real.norm_eq_abs, sq_abs] using h
 
  
-
 
 theorem continuous_gaussian_log_cross_variance_le {ξ s : ℝ} (hs : 0 ≤ s)
     {Y : ℂ → Ω → ℝ} (hY : IsGaussianProcess Y P)

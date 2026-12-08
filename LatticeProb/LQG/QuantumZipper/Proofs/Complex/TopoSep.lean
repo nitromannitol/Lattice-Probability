@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.TopoSep at commit 31e7483; the module paths of local imports are
    changed, and the deprecated `mem_setOf_eq` is replaced by its new name `mem_ofPred_eq`. -/
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+@[expose] public section
 
 /-!
 # Separation predicate, the unbounded component (T6), and ULC sets (T7)

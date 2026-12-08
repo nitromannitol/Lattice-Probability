@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.DGFFDistanceMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+
+@[expose] public section
 
  
 

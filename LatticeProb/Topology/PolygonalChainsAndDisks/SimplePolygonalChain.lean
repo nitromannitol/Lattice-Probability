@@ -6,10 +6,12 @@ trace only at its next vertex. Prefix cutting preserves this property. Finite
 induction and the last-contact splice erase intersections and overlaps without
 enlarging the original trace.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLastContact
-import Mathlib.Data.List.Induction
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalLastContact
+public import Mathlib.Data.List.Induction
 
+@[expose] public section
 
 open Set
 

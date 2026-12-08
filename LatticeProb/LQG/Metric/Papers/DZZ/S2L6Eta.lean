@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L6Eta at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.5, `η` part (task P2-DZZPRE, WP-112) — modulo the bridge shell bound

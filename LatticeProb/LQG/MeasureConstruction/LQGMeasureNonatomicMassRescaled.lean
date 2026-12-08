@@ -1,11 +1,15 @@
-import Mathlib
-import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassAffine
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassMixture
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFAffineInvariance
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassAffine
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassMixture
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassScaled
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # Ding-Gwynne Lemma 3.8 for the rescaled fields, uniformly in the scale
@@ -107,7 +111,6 @@ theorem exists_square_preimage {R : ℝ} (hR : 0 < R) {w : ℂ} (hw : w ∈ clos
     · simp [squareA, squareB]
       field_simp
       ring
-
 
 /-- Ding-Gwynne Lemma 3.8 on `closedBall 0 R`, from the bound on the unit square for the affine image of the field. The additive constant `h_{2R}(-R(1+i))` is centred
 Gaussian, so `e^{γ h_{2R}(-R(1+i))} ∈ [r^{γc₀}, r^{-γc₀}]` with polynomially high probability; the slack `β⁺ < β⁺'`,
@@ -377,5 +380,4 @@ theorem rescaledBallMassUniformStep_lp
           _ = max C 0 * mixMass.toReal * ((k : ℝ) + 1) ^ 2 * r ^ p := by ring
 
 end LatticeProb.LQG.LQGMeasureNonatomicMass
-
 

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
-import LatticeProb.Prob.SummableIncrementsL1
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+public import LatticeProb.Prob.SummableIncrementsL1
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # L¹ convergence of circle-average Gaussian multiplicative chaos inside the unit disk

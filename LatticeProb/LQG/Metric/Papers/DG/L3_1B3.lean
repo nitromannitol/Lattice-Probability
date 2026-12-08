@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L3_1B3 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.L3_1B2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1B2
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 3.1: assembly with the whole-plane field `h` (task P2-DG3E)

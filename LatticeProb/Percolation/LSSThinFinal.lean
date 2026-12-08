@@ -16,8 +16,12 @@ carrier.
 No domination statement is proved here, and no unconditional claim is made.
 -/
 
-import LatticeProb.Percolation.LSSThinOneSite
-import LatticeProb.Percolation.LSSThinKDependent
+module
+
+public import LatticeProb.Percolation.LSSThinOneSite
+public import LatticeProb.Percolation.LSSThinKDependent
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

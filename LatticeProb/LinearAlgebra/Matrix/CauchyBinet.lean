@@ -5,10 +5,12 @@ The square minors are indexed by explicit equivalences with the selected subset.
 Both minors use the same enumeration, and their product is independent of it.
 -/
 
-import LatticeProb.LinearAlgebra.Matrix.RectangularDeterminant
-import Mathlib.Data.Fintype.Powerset
+module
 
+public import LatticeProb.LinearAlgebra.Matrix.RectangularDeterminant
+public import Mathlib.Data.Fintype.Powerset
 
+@[expose] public section
 
 namespace Matrix
 open scoped BigOperators Classical

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P16Law at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Push
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Push
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+
+@[expose] public section
 
 /-!
 # Translation invariance of the law of `ψ_{0,n}` (for DDDF Proposition 16)

@@ -2,23 +2,19 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInputs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
-import LatticeProb.LQG.Metric.Papers.DDDF.D5T
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.Topo.Disconnect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
+public import LatticeProb.LQG.Metric.Papers.DDDF.D5T
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

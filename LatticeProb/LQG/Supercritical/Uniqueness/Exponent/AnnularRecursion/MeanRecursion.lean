@@ -1,27 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.MeanRecursion at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Selector
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.UpperMoment
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Moments.ScaleLaw
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Selector
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.UpperMoment
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Moments.ScaleLaw
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -177,6 +164,5 @@ theorem mean_recursion (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 ≤ ξ) {m k 
     _ = μk * (20 * ∫⁻ ω, ENNReal.ofReal (Real.exp (54 * ξ * T20C.Obig m Y ω)) *
         (Exponent.PolygonalCost.polyAnnularCost ξ (fun x => Y x ω) + δ) ∂P) := by
         rw [lintegral_const_mul' _ _ (by norm_num)]
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

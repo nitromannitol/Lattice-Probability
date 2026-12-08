@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.TracePartition at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.SegmentImageCost
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.SegmentImageCost
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -113,6 +112,5 @@ theorem polygon_trace_of_segment_partition (z w : ℂ) (v : ℕ → ℝ)
     apply iUnion_congr
     intro hj
     exact (segment_trace_interval z w (v j) (v (j+1)) (hv j)).symm
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

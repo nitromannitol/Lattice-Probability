@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
 
 /-! # Continuous maps with unbounded range -/
 

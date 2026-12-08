@@ -8,8 +8,12 @@ starts, such that consecutive pieces meet only at their common vertex and pieces
 apart are disjoint. The piece `L n` runs inside `σ n` from its starting point up to the first contact
 with `σ (n + 1)`.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalContact
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalContact
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+
+@[expose] public section
 
 open Set
 

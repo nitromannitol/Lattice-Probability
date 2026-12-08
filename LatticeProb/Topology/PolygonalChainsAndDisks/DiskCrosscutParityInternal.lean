@@ -11,11 +11,13 @@ constancy forces equal parity at its original second and fourth endpoints.
 This is an internal path-data theorem. The opposite parity of the two original
 boundary intervals, needed for the disk alternation contradiction, is the circle endpoint jump proved in the endpoint modules.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityChain
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskOutsideArc
-import LatticeProb.Topology.CrosscutsAndCutPoints.CircleAngleWindow
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityChain
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskOutsideArc
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CircleAngleWindow
 
+@[expose] public section
 
 open Set
 namespace LatticeProb.Topology.PolygonalParity

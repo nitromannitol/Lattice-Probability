@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.DGFFSchur at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -23,7 +23,6 @@ variable {m n : Type*} [Fintype m] [Fintype n]
   (C : Matrix n m ℝ) (D : Matrix n n ℝ)
 
  
-
 
 theorem dgff_schur_cross_zero [Invertible A]
     [Invertible (D - C * ⅟A * B)]

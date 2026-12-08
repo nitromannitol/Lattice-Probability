@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.CellGradientCost at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FieldBound
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FieldBound
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -38,6 +37,5 @@ theorem segCost_inwardMap_on_cell_gradient_le (a ξ G : ℝ)
       inwardMap_field_difference_le a G ha0 ha hG0 f hfd hG (hpath u hu))
   convert h using 1
   ring
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

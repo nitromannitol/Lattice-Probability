@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.Lemma27 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma28
-import LatticeProb.LQG.MatedCRT.GMSLemma27.SLEInterfaces
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Lemma28
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.SLEInterfaces
+
+@[expose] public section
 
 /-!
 # [18] Lemma 2.7: maximal cell diameter

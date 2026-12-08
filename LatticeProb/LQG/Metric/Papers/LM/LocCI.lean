@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.LocCI at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, unused binder names are prefixed with an underscore, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19CI
-import LatticeProb.LQG.Metric.Meas.Internal
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19CI
+public import LatticeProb.LQG.Metric.Meas.Internal
+
+@[expose] public section
 
 /-!
 # LM §1–2 locality: conditional-independence toolkit (task P2-LMLOC)

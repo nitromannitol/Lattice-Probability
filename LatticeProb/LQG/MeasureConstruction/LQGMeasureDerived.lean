@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Gauss.GFF
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Gauss.GFF
+
+@[expose] public section
 
 /-!
 # Measurability of the LQG measure as a function of its circle-average profile

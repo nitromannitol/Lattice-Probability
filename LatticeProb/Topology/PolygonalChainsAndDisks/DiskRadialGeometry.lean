@@ -4,10 +4,12 @@
 Every point of an inward radial segment other than its original circle endpoint
 lies in the open coordinate disk.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointNeighborhoods
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskPolygonalApproximation
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointNeighborhoods
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskPolygonalApproximation
 
+@[expose] public section
 
 open Set
 

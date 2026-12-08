@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePsiAdd at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
+
+@[expose] public section
 
 /-!
 # Scale additivity and monotonicity for `ψ` (task P2-DDDFPSI; blueprint DDDF.D2.psi)
@@ -84,7 +88,6 @@ lemma sq_psiKernel_sub_mono (a : ℝ) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c)
   · simp only [sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]; positivity
 
 end PsiParams
-
 
 /-- `ψ_{a,c} = ψ_{a,b} + ψ_{b,c}` almost surely (DDDF l. 361–363). -/
 theorem psi_add_ae (hW : IsWhiteNoise P W) (Q : PsiParams) {a b c : ℝ} (ha : 0 < a)

@@ -7,7 +7,11 @@ and quadratically with the number of composition layers.
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/SoftComposition.lean`.
 Later edits: deprecated lemma names are replaced.
 -/
-import LatticeProb.Analysis.SmoothMaximum.SoftMaximum
+module
+
+public import LatticeProb.Analysis.SmoothMaximum.SoftMaximum
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.PolygonDixonBasic at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.Polygon
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.Polygon
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+
+@[expose] public section
 
 /-!
 # The difference quotient of a holomorphic function (EXT-CA node H3, part 1)

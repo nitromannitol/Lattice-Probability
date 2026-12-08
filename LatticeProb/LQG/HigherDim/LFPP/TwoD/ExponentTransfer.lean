@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.ExponentTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.LemmaA1
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.Plane
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.LemmaA1
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.Plane
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+
+@[expose] public section
 
 /-!
 # Exponent transfer between `H_{ε,1}` and the coupled circle averages (packet P-X10, target T4)

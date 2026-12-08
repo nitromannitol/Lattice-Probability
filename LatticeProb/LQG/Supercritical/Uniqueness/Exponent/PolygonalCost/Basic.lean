@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PolygonalCost.Basic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonalCost.PaidLower
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
-import LatticeProb.LQG.Metric.Papers.DDDF.C8
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonalCost.PaidLower
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+public import LatticeProb.LQG.Metric.Papers.DDDF.C8
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -179,8 +178,5 @@ theorem lintegral_polyAnnularCost_pow_ge_quantile {Ω : Type*}
       (MeasureTheory.lintegral_indicator_const hE _).symm
     _ ≤ ∫⁻ ω, (polyAnnularCost ξ (fun x => Y x ω)) ^ j ∂P :=
       MeasureTheory.lintegral_mono hpoint
-
-
-
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

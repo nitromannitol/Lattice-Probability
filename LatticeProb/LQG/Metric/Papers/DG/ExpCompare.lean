@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.ExpCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # From the coupling bound of DG Lemma 2.5 to the exponent inequality (DG eqn-exponent-mono)

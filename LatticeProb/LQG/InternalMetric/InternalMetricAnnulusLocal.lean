@@ -1,7 +1,11 @@
-import LatticeProb.LQG.InternalMetric.AnnulusIterateNoGood
-import LatticeProb.LQG.InternalMetric.InternalMetricCompactSupMeasurable
-import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
-import LatticeProb.Prob.HittingAndExitTimes.AeEqSigma
+module
+
+public import LatticeProb.LQG.InternalMetric.AnnulusIterateNoGood
+public import LatticeProb.LQG.InternalMetric.InternalMetricCompactSupMeasurable
+public import LatticeProb.LQG.InternalMetric.LQGMetricInternalScaling
+public import LatticeProb.Prob.HittingAndExitTimes.AeEqSigma
+
+@[expose] public section
 
 /-!
 # The diameter event of a γ-LQG metric is local on an annulus
@@ -61,7 +65,6 @@ theorem IsLQGMetric.exists_measurableSet_ae_eq_scaledInternalSupEvent (h𝔇 : I
   show T ω ≤ ENNReal.ofReal C ↔ _ ≤ ENNReal.ofReal (C * Real.exp (ξ * (hcirc ω r z + lqgQ γ * Real.log r)))
   rw [hsup, ← hT, ENNReal.ofReal_mul' (Real.exp_pos _).le, mul_comm (ENNReal.ofReal C) a]
   exact (ENNReal.mul_le_mul_iff_right ha0 ENNReal.ofReal_ne_top).symm
-
 
 /-- **Transfer of an event of the recentred field to an annulus event of a distribution-valued version.** Let `H` be a
 normalized whole-plane GFF with values in the space of distributions whose pairings with test functions and circle

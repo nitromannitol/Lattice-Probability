@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/KahaneInterp.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneBound
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneStein
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneBound
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneStein
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality in Gram form

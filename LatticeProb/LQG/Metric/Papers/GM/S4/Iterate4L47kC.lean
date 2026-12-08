@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4L47kC at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47k
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47Fix
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Meas
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47k
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47Fix
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Meas
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7 at index `k` for `𝒵^E_k`, `𝒵^𝔈_k` (DEC-89, packet B, concrete form)

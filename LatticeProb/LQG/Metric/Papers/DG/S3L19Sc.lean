@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19Sc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19Lev
-import LatticeProb.LQG.Metric.Papers.DG.S3L21R
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Sc
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19Lev
+public import LatticeProb.LQG.Metric.Papers.DG.S3L21R
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Sc
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 transported by (3.7): `DGLem319Scaled` from single-square inputs (P2-DG105g)

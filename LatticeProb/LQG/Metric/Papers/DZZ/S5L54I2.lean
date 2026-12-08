@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54I2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I1
+
+@[expose] public section
 
 /-!
 # D117 P-54T (2): a boundary segment lies on one side, and its image under `θ_j` (P2-DZZ54C)

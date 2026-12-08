@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Assembly at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.NoGap
-import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
-import LatticeProb.LQG.Metric.Field.ExistGM
-import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
-import LatticeProb.LQG.Metric.Statement.Thm11
-import LatticeProb.LQG.Metric.Statement.Thm12
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.NoGap
+public import LatticeProb.LQG.Metric.Papers.GM.S1.WeakStrong
+public import LatticeProb.LQG.Metric.Field.ExistGM
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
+public import LatticeProb.LQG.Metric.Statement.Thm11
+public import LatticeProb.LQG.Metric.Statement.Thm12
+
+@[expose] public section
 
 /-!
 # GM §1.4: proof of Theorems 1.1 and 1.2 from Theorem 1.9 (rows 17, 20, 23–25 of M1)

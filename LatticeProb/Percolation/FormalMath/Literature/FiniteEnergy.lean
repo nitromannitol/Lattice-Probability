@@ -6,9 +6,13 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.BernoulliPercolation
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Disjoint edge sets are independent; closing `k` edges costs a factor `(1 - p)^k`

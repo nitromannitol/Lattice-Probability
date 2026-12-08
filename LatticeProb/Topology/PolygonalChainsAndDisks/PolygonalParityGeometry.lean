@@ -14,16 +14,18 @@ Copyright (c) 2026 Álvaro Begué. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
+@[expose] public section
 
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity
@@ -182,7 +184,6 @@ theorem exists_isDirection_det_ne_zero {S : Set Plane} (hS : S.Finite) :
   rcases mul_eq_zero.1 hdet with h | h
   · exact absurd h hc.ne'
   · exact h
-
 
 end Plane
 /-- A polygonal edge is its pair of endpoints. -/

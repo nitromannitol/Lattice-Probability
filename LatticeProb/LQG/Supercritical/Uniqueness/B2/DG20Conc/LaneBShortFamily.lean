@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBShortFamily at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBShortLower
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBShortLower
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -58,7 +57,6 @@ theorem laneB_shortRect_of_annulus_small
   exact ⟨j, Finset.mem_biUnion.mpr ⟨b, hb, hj⟩, hlt⟩
 
  
-
 
 noncomputable def laneBShortEnumerate (R : ℝ) (k : ℕ) : Circle × ℂ :=
   if hk : k < (laneBShortRects R).card then

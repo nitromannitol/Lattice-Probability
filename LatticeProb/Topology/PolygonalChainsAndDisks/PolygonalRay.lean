@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+module
+
+public import Mathlib
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PathGluing
+
+@[expose] public section
 
 /-!
 # Polygonal rays

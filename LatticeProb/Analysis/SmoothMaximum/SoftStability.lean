@@ -5,7 +5,11 @@ composing with a smooth maximum's softmax weight.
 
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/SoftStability.lean`.
 -/
-import LatticeProb.Analysis.SmoothMaximum.SoftComposition
+module
+
+public import LatticeProb.Analysis.SmoothMaximum.SoftComposition
+
+@[expose] public section
 
 namespace LatticeProb
 

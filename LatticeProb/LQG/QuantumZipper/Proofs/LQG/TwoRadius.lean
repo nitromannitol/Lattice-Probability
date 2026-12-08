@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.TwoRadius at commit 31e7483; only the module paths of local imports are changed, unused binder names are renamed and unused section instance arguments are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadiusTilt
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Probability.Moments.Variance
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.TwoRadiusTilt
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 /-!
 # M4-B2: the (truncated) two-radius lemma at the Gaussian level

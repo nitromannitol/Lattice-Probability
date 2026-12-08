@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.PolygonRiemann at commit fdb5cad; only the module paths of local imports are changed; simpa is replaced by simp and tactic combinators are simplified. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,6 @@ def polyPath (t : ℝ) : ℂ := edgeAff V m ⌊t * (m : ℝ)⌋₊ t
 
 /-- Segment parametrization by `s ∈ [0,1]`. -/
 def segAff (i : ℕ) (s : ℝ) : ℂ := V i + (s : ℝ) • (V (i + 1) - V i)
-
 
 /-- Key value-matching lemma. -/
 theorem polyPath_eq_edgeAff (hm : 0 < m) (i : ℕ) (_hi : i < m) (t : ℝ)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.Ag at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Vg
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Energy
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.GCov
-import LatticeProb.LQG.Dimension.Statement.Defs
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Vg
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Energy
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.GCov
+public import LatticeProb.LQG.Dimension.Statement.Defs
+
+@[expose] public section
 
 /-!
 # Frozen definition: `Ag`

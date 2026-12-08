@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CircleAverageTailUniform
-import LatticeProb.Gauss.CircleAverageDyadicSum
+module
+
+public import LatticeProb.Gauss.CircleAverageTailUniform
+public import LatticeProb.Gauss.CircleAverageDyadicSum
+
+@[expose] public section
 
 /-!
 # Summable one-point tails of circle averages along shrinking circles

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112N1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryVar
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryVar
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Sup1
+
+@[expose] public section
 
 /-!
 # `CONFHarmLowZB`, part 1: the unit-scale bound for `h − X` (task P2-CONFHLZ)

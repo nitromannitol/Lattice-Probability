@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K8L3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8g
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8L2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8g
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K8L2
+
+@[expose] public section
 
 /-!
 # `hCtr`, `hGood` for `K` with nonempty interior, from `T39K8LocAccessI`

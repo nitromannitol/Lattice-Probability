@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.SegmentImageCost at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.SegmentPartitionCost
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.AffineCells
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.SegmentPartitionCost
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.AffineCells
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -150,6 +149,5 @@ theorem mapped_segment_cost_le (a : ℚ) (ha0 : 0 ≤ a) (ha : (a:ℝ) ≤ 1/256
         exact_mod_cast cutTime_mono n t hm j
       · simp [cutTime_zero, hzero]
       · simp [cutTime_last, hone]
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

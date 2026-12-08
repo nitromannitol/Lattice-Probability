@@ -19,14 +19,17 @@ compact set whose derivatives up to order `m` are bounded by `1` has
 
 No hypothesis of the paper is assumed here; the two results are unconditional.
 -/
-import LatticeProb.Analysis.Sobolev.Weight
-import LatticeProb.Analysis.Sobolev.RellichKondrachovNegSobolev
+module
+
+public import LatticeProb.Analysis.Sobolev.Weight
+public import LatticeProb.Analysis.Sobolev.RellichKondrachovNegSobolev
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform Topology Filter
 
 namespace LatticeProb.Sobolev
-
 
 /-! ### The quantitative Fourier-decay estimate
 

@@ -6,10 +6,12 @@ nonzero vector excludes at most one perturbation parameter. A finite exclusion
 therefore leaves a parameter in every open interval. Positive normalization
 preserves the strict inward and outward forward inequalities.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointGeometry
-import Mathlib.Order.Interval.Set.Infinite
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointGeometry
+public import Mathlib.Order.Interval.Set.Infinite
 
+@[expose] public section
 
 open Set Metric
 namespace LatticeProb.Topology.PolygonalParity

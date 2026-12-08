@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm12.Generator at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.OnePointExpansion
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.TwoPointExpansion
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.OnePointExpansion
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.TwoPointExpansion
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseHolo
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ReverseFlow
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-!
 # The short-time generator estimate in the proof of Theorem 1.2

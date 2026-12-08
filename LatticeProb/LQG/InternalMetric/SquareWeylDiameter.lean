@@ -1,7 +1,11 @@
-import LatticeProb.LQG.InternalMetric.CornerSquareWeylDiameter
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailWeyl
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnionOfTriangle
-import LatticeProb.Topology.CrosscutsAndCutPoints.SquareCoverAtZero
+module
+
+public import LatticeProb.LQG.InternalMetric.CornerSquareWeylDiameter
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailWeyl
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnionOfTriangle
+public import LatticeProb.Topology.CrosscutsAndCutPoints.SquareCoverAtZero
+
+@[expose] public section
 
 /-!
 # Internal diameter of a closed square through the origin for a γ-LQG metric with a log singularity

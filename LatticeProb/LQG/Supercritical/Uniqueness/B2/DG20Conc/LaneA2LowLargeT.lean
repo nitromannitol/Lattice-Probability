@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2LowLargeT at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2LowThreshold
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2RateAbsorb
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2LowThreshold
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2RateAbsorb
+
+@[expose] public section
 
  
 

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.IsLFPPExponent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LfppCrossingLength
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LfppCrossingLength
+
+@[expose] public section
 
 /-! Scratch freeze split of SLUField.lean:212. -/
 set_option autoImplicit false

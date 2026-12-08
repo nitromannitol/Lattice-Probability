@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialProducerThree
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialProducerThree
+
+@[expose] public section
 
 /-!
 # Conditional factorial moment budgets
@@ -43,7 +47,6 @@ theorem sum_condExp_expMomentSeries_le [IsProbabilityMeasure μ]
     · exact Filter.Eventually.of_forall fun _ h' => (h h').elim
   filter_upwards [hnn, hq'] with ω hnnω hqω
   exact sum_expMomentSeries_le ha hlam hlam_a (fun i _ q => hnnω i q) hqω
-
 
 /-- Each predictable exponential-series term is summable under a total
 conditional factorial moment budget. -/

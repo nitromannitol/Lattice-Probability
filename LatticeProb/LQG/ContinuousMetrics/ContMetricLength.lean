@@ -1,5 +1,9 @@
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+
+@[expose] public section
 
 /-! # Continuous length metrics are Euclidean length metrics
 

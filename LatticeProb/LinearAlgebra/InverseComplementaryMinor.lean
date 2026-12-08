@@ -6,9 +6,11 @@ is the complementary block determinant. Multiplying by a block triangular
 matrix built from the inverse proves the identity without assuming that
 any proper block is invertible.
 -/
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
 
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 

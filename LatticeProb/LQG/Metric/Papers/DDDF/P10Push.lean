@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P10Push at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.LFPP.PathPiece
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.LFPP.PathPiece
+
+@[expose] public section
 
 /-!
 # Crossing lengths under a conformal map (for DDDF Prop 10)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108Q3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108L1
-import LatticeProb.LQG.Metric.Field.KilledHeatLaw
-import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108L1
+public import LatticeProb.LQG.Metric.Field.KilledHeatLaw
+public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.10: transfer of the coarse/fine splitting to an arbitrary realisation

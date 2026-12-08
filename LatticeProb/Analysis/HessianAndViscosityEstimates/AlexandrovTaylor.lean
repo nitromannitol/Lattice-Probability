@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexSubgradient
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.ConvexSubgradient
+
+@[expose] public section
 
 /-!
 # A second-order Taylor expansion of a convex function from an expansion of its subgradients

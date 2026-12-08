@@ -1,6 +1,10 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSC
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInstMeasurableSpace
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSC
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInstMeasurableSpace
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+
+@[expose] public section
 
 /-!
 # Measurability of continuous metrics as lower semicontinuous metrics

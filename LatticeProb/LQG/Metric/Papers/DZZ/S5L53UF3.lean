@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53UF3 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, node 4: the bad events of `w ∈ {u, v}` at the boxes `boxAt n w`

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32YCross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YGeo
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YGeo
+
+@[expose] public section
 
 /-!
 # DZZ P3.2 upper bound at the walled measure: the wall-interior crossing claim (D102, P-4aW)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P10Law at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Gaussian.PittVector
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Gaussian.PittVector
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+
+@[expose] public section
 
 /-!
 # Law transfer for crossing lengths of `φ_{a,b}` between white noises (for DDDF Prop 10)

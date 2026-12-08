@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm11.FrozenLocalDynkin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Dynkin
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # Local Dynkin formula with stopping (tool for MF-1, MF-2)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyUnif at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
+
+@[expose] public section
 
 /-!
 # A.s. locally uniform convergence and continuity of `h*_ε` (task P2-FHEAT, part 2b)

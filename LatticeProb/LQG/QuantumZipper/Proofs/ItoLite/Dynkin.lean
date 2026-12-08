@@ -1,16 +1,20 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.ItoLite.Dynkin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused simp arguments are removed and unused section instance arguments are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
-import Mathlib.Probability.Martingale.Basic
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Order.Floor
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+public import Mathlib.Probability.Martingale.Basic
+public import Mathlib.Probability.Independence.Integration
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Order.Floor
+
+@[expose] public section
 
 /-!
 # ITO-LITE IL-3: Dynkin's formula for SDEs with additive noise

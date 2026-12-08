@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovPSD1
-import LatticeProb.Gauss.GFFCovPSD3
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovPSD1
+public import LatticeProb.Gauss.GFFCovPSD3
+
+@[expose] public section
 
 /-!
 # Gaussian positive semidefiniteness of the smeared logarithmic kernel

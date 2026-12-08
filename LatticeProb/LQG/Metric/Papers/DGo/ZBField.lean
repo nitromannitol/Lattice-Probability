@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBField at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirCoupling
-import LatticeProb.LQG.Metric.Field.ExistField
-import LatticeProb.LQG.Metric.Field.ExistSFub2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirCoupling
+public import LatticeProb.LQG.Metric.Field.ExistField
+public import LatticeProb.LQG.Metric.Field.ExistSFub2
+
+@[expose] public section
 
 /-!
 # The antiderivative field of the white-noise zero-boundary GFF on a square (task P2-DGZB)

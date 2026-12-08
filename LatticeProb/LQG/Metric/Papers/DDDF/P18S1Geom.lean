@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18S1Geom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
-import LatticeProb.LQG.Metric.LFPP.DistOn
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import LatticeProb.LQG.Metric.Perc.Basic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import LatticeProb.LQG.Metric.Perc.Basic
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 1: circuits of `3 × 1` crossings around a site (task P2-DDDF18S1)

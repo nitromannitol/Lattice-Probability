@@ -8,7 +8,11 @@ sandpile formalization: the integral of a function of the resampled field equals
 integral of the function itself, and a function of the resampled field may be averaged
 over the fresh coordinate first.
 -/
-import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+module
+
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+
+@[expose] public section
 
 noncomputable section
 

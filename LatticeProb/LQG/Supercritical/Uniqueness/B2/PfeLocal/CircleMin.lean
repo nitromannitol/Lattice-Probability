@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.PfeLocal.CircleMin at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +19,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.PfeLocal
 
  
-
 
 theorem setDistance_eq_at_min (D : LSCMetric) {A B : Set ℂ}
     (hA : IsCompact A) (hB : IsCompact B) (hneA : A.Nonempty) (hneB : B.Nonempty) :

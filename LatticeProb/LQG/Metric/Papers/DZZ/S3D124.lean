@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3D124 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Exp
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
-import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P317E
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Exp
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
+
+@[expose] public section
 
 /-!
 # D124: the coarse field `𝒳_δ`, the mixing white noise and DZZ's event `𝓔*` (shared statements)

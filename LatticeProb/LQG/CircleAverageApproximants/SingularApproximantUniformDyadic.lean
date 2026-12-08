@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseGeometric
-import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantComparableScales
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseGeometric
+public import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantComparableScales
+
+@[expose] public section
 
 /-! # Uniform dyadic bounds for singular approximants -/
 

@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.SegmentPartitionCost at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.IntegralPartition
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.Basic
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.IntegralPartition
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.Basic
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -49,6 +48,5 @@ theorem segCost_partition (ξ : ℝ) (f : ℂ → ℝ) (z w : ℂ)
         exact segCost_interval_eq ξ f z w (hv i)
     _ = ∫⁻ u in Icc (v 0) (v n), lenDens ξ f (segPath z w) u := hsum
     _ = segCost ξ f z w := by rw [h0, hn]; rfl
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

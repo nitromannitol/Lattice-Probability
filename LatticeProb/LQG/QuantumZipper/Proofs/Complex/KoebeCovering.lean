@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.KoebeCovering at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeBasic
+
+@[expose] public section
 
 /-!
 # Koebe covering and Koebe's estimate on a disk (EXT-CA nodes K3, K5a-disk; EXT-JS node D2)

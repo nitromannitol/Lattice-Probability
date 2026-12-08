@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.Existence.AdmissibleAux at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.HeatFeature
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.HeatFeature
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+
+@[expose] public section
 
 /-!
 # Admissible measures: the integrability package, and examples

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.CameronMartin at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.Green
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
-import Mathlib.MeasureTheory.Integral.MeanInequalities
+module
+
+public import LatticeProb.LQG.Metric.Field.Green
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.CameronMartin
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+
+@[expose] public section
 
 /-!
 # Cameron–Martin for the whole-plane GFF (task P2-FCM, part 2)

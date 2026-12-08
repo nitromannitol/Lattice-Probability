@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2RawTails at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2Rate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2CommonP
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitTails
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2Rate
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2CommonP
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2UnitTails
+
+@[expose] public section
 
  
 
@@ -20,7 +24,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 universe u
 
  
-
 
 theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos Drev Dfor CL AL CU AU : ℝ,

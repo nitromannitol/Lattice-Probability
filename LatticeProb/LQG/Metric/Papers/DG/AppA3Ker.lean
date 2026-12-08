@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.AppA3Ker at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppAPair
-import LatticeProb.LQG.Metric.Dimension.GMCIdentBoch
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import LatticeProb.LQG.Metric.Field.ExistKernel
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppAPair
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentBoch
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import LatticeProb.LQG.Metric.Field.ExistKernel
+
+@[expose] public section
 
 /-!
 # The kernel of `h^U − ĥ` integrated against a measure (task P2-DG3D)

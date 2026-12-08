@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulusMeas4a at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas3
-import LatticeProb.LQG.Metric.Meas.CR
-import LatticeProb.LQG.Metric.Meas.Internal
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas3
+public import LatticeProb.LQG.Metric.Meas.CR
+public import LatticeProb.LQG.Metric.Meas.Internal
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.7: conditions 2 and 3 of `𝖤_r(z)` are universally measurable (task P2-LOCMEAS)

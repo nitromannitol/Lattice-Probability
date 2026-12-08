@@ -1,21 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Closure at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Step
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Induction
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.QuantileVariance
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.B4ExponentRelation
-import LatticeProb.LQG.Metric.Papers.DDDF.T20
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Step
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2Induction
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.QuantileVariance
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.B4ExponentRelation
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

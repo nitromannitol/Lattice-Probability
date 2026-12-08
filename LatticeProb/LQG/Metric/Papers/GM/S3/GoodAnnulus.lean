@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulus at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import Mathlib.Algebra.Order.Round
-import Mathlib.Order.Interval.Finset.Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.Order.Interval.Finset.Defs
+
+@[expose] public section
 
 /-!
 # GM §3.3: the events `𝖤_r(z)` and Lemmas 3.7–3.9 (task P2-M2E, WP-M2e, row 7 of `blueprint/M2.md`)

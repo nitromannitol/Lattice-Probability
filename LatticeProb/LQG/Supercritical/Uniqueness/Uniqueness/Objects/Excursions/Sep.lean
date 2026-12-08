@@ -2,33 +2,21 @@
    source module SupercriticalLQGUniqueness.Uniqueness.Objects.Excursions.Sep at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Producer.BLb
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import Mathlib
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
-import LatticeProb.LQG.Metric.Papers.CONF.S3L35
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Producer.BLb
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import Mathlib
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L35
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

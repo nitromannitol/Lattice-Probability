@@ -1,22 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.InputsP2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2PathSum
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -34,7 +25,6 @@ def ExcursionEncircles (n : ℕ) (γ : Excursion (DGFFSite n)) : Prop :=
 namespace InputsP2
 
  
-
 
 def CircuitMass : Prop :=
   ∃ m : ℝ, 0 < m ∧ ∀ n : ℕ, 4 ≤ n →

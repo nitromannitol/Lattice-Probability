@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.BandKernel at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.ScaleKernel
-import Mathlib.Algebra.Order.Group.Indicator
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.ScaleKernel
+public import Mathlib.Algebra.Order.Group.Indicator
+
+@[expose] public section
 
 /-!
 # Frozen definition: `bandKernel`

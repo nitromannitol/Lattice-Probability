@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.AppA1Var2 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppA1Var
-import LatticeProb.LQG.Metric.Papers.DG.AppAVar3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppA1Var
+public import LatticeProb.LQG.Metric.Papers.DG.AppAVar3
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma A.1 at `t = 0` (task P2-DG3B)

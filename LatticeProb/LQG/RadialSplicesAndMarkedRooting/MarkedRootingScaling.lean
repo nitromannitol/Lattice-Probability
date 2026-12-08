@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCircle
-import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingCircle
+public import LatticeProb.Analysis.AnnuliAndCircleIntegrals.TestFunctionLogIntegrable
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Rescaled test functions and the reference shift

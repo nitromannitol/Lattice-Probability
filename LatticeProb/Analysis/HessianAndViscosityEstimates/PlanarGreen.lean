@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Planar Newtonian kernel, harmonic minorants and Green function of an open set

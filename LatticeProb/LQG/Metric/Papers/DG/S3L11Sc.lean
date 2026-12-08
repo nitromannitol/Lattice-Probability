@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11Sc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Lev
-import LatticeProb.LQG.Metric.Papers.DG.S3L13R
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Lev
+public import LatticeProb.LQG.Metric.Papers.DG.S3L13R
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.11 transported by (3.7): `DGLem311Scaled` from single-square inputs (P2-DG105g)

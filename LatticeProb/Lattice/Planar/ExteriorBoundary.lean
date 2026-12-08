@@ -1,6 +1,10 @@
 /- Adapted from Lattice-Probability, commit 53bfe67ec31657683152f0b47fab1bbaf19681c0,
    module LatticeProb.Lattice.Planar.ExteriorBoundary. -/
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 /-!
 # Exterior vertex boundary of a finite star-connected set in `ℤ^d`

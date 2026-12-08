@@ -1,15 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneAAssembly at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAInputs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAInputs
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -27,8 +24,6 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ} {ξ p Cneg cNeg Cpos cPos : ℝ}
 
  
-
-
 
 theorem laneA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
     {Ucross Uaround E F : Set ℂ} {N : ℝ}

@@ -7,10 +7,12 @@ with the same endpoints cancels this boundary. Their segment trace is exactly
 the union of the original chain traces when the endpoints differ. Geometric
 simplicity supplies nondegeneracy of every consecutive edge.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityCoordinates
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityCoordinates
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
 
+@[expose] public section
 
 open Set
 namespace LatticeProb.Topology.PolygonalParity

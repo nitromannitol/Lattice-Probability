@@ -13,7 +13,11 @@ the reflected translate `t ↦ ρ (x - t)`, and for a directional derivative
 `ContDiffBump`, centred at an arbitrary point.  The convolution-value pairing is positive;
 the derivative consumer has a nonzero kernel and applies its pairing bound.
 -/
-import LatticeProb.Analysis.Sobolev.DualityAssembly
+module
+
+public import LatticeProb.Analysis.Sobolev.DualityAssembly
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal FourierTransform

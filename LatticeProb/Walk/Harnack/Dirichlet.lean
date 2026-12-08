@@ -1,10 +1,14 @@
-import LatticeProb.Lattice.Site
-import LatticeProb.Network.KilledGreen
-import LatticeProb.Graph.Zd
-import LatticeProb.Network.MaximumPrinciple
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
-import LatticeProb.Walk.GreenAndPotential.GreenTwoSided
-import LatticeProb.Walk.Harnack.Basics
+module
+
+public import LatticeProb.Lattice.Site
+public import LatticeProb.Network.KilledGreen
+public import LatticeProb.Graph.Zd
+public import LatticeProb.Network.MaximumPrinciple
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+public import LatticeProb.Walk.GreenAndPotential.GreenTwoSided
+public import LatticeProb.Walk.Harnack.Basics
+
+@[expose] public section
 
 /-!
 # The minimum principle and the Dirichlet extension
@@ -54,7 +58,6 @@ private theorem nonneg_of_harmonicOn (hd : 1 ≤ d) (A : Finset (Site d)) (w : S
   intro z
   have := key z
   linarith
-
 
 -- unfold nbrSum; ← Finset.sum_neg_distrib; Finset.sum_congr rfl (ring).
 /-- `nbrSum (-w) x = -nbrSum w x`. -/
@@ -153,7 +156,6 @@ theorem eq_sum_harnackGreen_mul_laplacian (hd : 1 ≤ d) (B : Finset (Site d))
     w x = ∑ y ∈ B, harnackGreen B x y * (2 * (d : ℝ) * w y - nbrSum w y) := by
   exact eq_sum_harnackGreen_mul_laplacian' hd B w hw x
 
-
 /-! ### The Dirichlet problem on `B \ K` -/
 
 -- unfold harnackExt; if_pos hx; each summand has harnackGreen (B \ K) x y = 0 by
@@ -172,7 +174,6 @@ theorem harnackExt_eq_of_mem (hd : 1 ≤ d) (B K : Finset (Site d)) (u : Site d 
       rw [harnackGreen_eq_zero_of_not_mem hd (B \ K) hx' y, zero_mul]
   rw [Finset.sum_eq_zero hzero, add_zero]
 
-
 -- unfold harnackExt; x ∉ K (hK : K ⊆ B); x ∉ B \ K; harnackGreen_eq_zero_of_not_mem kills the sum.
 /-- `harnackExt B K u x = 0` for `x ∉ B`. -/
 theorem harnackExt_eq_zero_of_not_mem (hd : 1 ≤ d) (B K : Finset (Site d)) (hK : K ⊆ B)
@@ -185,7 +186,6 @@ theorem harnackExt_eq_zero_of_not_mem (hd : 1 ≤ d) (B K : Finset (Site d)) (hK
       [harnackGreen_eq_zero_of_not_mem hd (B \ K) (show x ∉ B \ K from fun h => hx
           (Finset.mem_sdiff.mp h).1) y,
     zero_mul]
-
 
 -- A := B \ K, f := indicator of K times u.  nbrSum (harnackExt) x = nbrSum f x
 -- + ∑_{y∈A} nbrSum (harnackGreen A · y) x * nbrSum f y  (nbrSum_add_const_mul/11 after `show` the
@@ -240,7 +240,6 @@ theorem nbrSum_harnackExt_eq_of_mem_sdiff (hd : 1 ≤ d) (B K : Finset (Site d))
     rw [ite_eq_right hxK, zero_add])
   rw [hstep, hsum2, hExt]
   ring
-
 
 -- Comparison v ≤ u.  Apply nonneg_of_harmonicOn on A := B \ K to w := fun z => if z ∈ D then u z -
 -- v z else 0
@@ -299,7 +298,6 @@ private theorem harnackExt_le_of_harmonicOn (hd : 1 ≤ d) (B K : Finset (Site d
   simp only [ite_eq_left (hBD x hx)] at h3
   linarith
 
-
 -- v y = u y (harnackExt_eq_of_mem) and nbrSum v y ≤ nbrSum u y termwise (unfold nbrSum;
 -- Finset.sum_le_sum; add_le_add): a neighbour z in B uses harnackExt_le_of_harmonicOn, a neighbour
 -- z ∉ B has
@@ -346,7 +344,6 @@ theorem zero_le_two_mul_harnackExt_sub_nbrSum (hd : 1 ≤ d) (B K : Finset (Site
   have hh := hharm y (hK hy)
   rw [hvy]
   linarith
-
 
 -- nbrSum_congr with harnackExt_eq_of_mem on y and all its neighbours (hnbK), then
 -- harnackExt_eq_of_mem at y

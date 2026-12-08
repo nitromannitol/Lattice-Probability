@@ -1,36 +1,40 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent5Ind at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Fact
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
-import LatticeProb.LQG.Metric.Statement.Dimension
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Instances.Rat
-import Mathlib.Analysis.SpecificLimits.Basic
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Field.KilledHeatMeas
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Probability.Kernel.Basic
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Logic.Equiv.List
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import LatticeProb.LQG.Metric.Dimension.GMCMass
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Fact
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4LGD
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Instances.Rat
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Wn
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Field.KilledHeatMeas
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Probability.Kernel.Basic
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Logic.Equiv.List
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import LatticeProb.LQG.Metric.Dimension.GMCMass
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+
+@[expose] public section
 
 /-!
 # Independence of `M̃_{γ,δ}` from `h̃_δ` (P2-GMCID5, item 1)

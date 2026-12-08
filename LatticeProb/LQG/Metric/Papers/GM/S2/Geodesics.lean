@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.Geodesics at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
-import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import LatticeProb.LQG.Metric.Metric.InternalC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+public import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import LatticeProb.LQG.Metric.Metric.InternalC
+
+@[expose] public section
 
 /-!
 # GM S1.1, S1.2: existence and a.s. uniqueness of `D_h`-geodesics (task P2-M2C, WP-M2c)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L9Tail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L9Moment
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.HasLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L9Moment
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.HasLaw
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 9: the tail estimate `P(L(Γ+Ψ) > e^s L(Γ)) ≤ ε` (task P2-DDDFL913; DDDF.L9)

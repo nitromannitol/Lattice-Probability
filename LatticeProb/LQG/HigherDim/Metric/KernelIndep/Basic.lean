@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.Basic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.Frozen.DistExp
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Exponent
-import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.Frozen.DistExp
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Exponent
+public import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
+
+@[expose] public section
 
 /-!
 # Kernel-specific LFPP exponents and Gaussian law transfer

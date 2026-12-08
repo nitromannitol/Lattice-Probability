@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.ShortcutDist at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.ShortcutHit
-import LatticeProb.LQG.Metric.Metric.WeylLength
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.ShortcutHit
+public import LatticeProb.LQG.Metric.Metric.WeylLength
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.13: an upper bound for `D_{h−φ}(𝕩', 𝕪')`

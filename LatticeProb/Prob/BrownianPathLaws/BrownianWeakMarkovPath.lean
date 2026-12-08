@@ -5,10 +5,14 @@ Source: BouRabeeGwynne/IndependentCoordinatePairs.lean, BouRabeeGwynne/BrownianW
 BouRabeeGwynne/BrownianLawUniqueness.lean.
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
-import Mathlib.MeasureTheory.Constructions.Projective
-import Mathlib.Probability.HasLaw
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+public import Mathlib.MeasureTheory.Constructions.Projective
+public import Mathlib.Probability.HasLaw
+
+@[expose] public section
 
 /-!
 # Future increments and uniqueness of the standard Brownian law on path space

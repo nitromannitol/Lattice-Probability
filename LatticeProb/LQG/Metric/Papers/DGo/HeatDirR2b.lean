@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirR2b at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR2a
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirR2a
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
+
+@[expose] public section
 
 /-!
 # DGo (3.10): `max_v Var Δ_δ(v) = O_{𝒰,ε}(1)` on a square (task P2-HEAT2, packet R2)

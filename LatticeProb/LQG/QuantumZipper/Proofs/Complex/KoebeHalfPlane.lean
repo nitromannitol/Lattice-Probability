@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.KoebeHalfPlane at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeDistortion
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.KoebeDistortion
+
+@[expose] public section
 
 /-!
 # Koebe estimates for univalent maps of the upper half-plane (EXT-CA node K5)

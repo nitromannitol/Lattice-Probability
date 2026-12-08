@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyPoint at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.LQG.Metric.Field.HeatMollifyVar
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Pointwise a.s. existence of `h*_ε(z)` for the whole-plane GFF (task P2-FHEAT, part 2a)

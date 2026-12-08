@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Low
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YSq
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Low
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5YSq
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XCell
+
+@[expose] public section
 
 /-!
 # D97, packet P-3 (deterministic part): balls covered by 4 cells give `D'_{δ'} ≤ 4 D_δ`

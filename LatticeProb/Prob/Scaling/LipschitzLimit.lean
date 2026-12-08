@@ -9,7 +9,11 @@ structure, measurable. This is free from the Lipschitz bound and the pointwise l
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Filter Topology
 

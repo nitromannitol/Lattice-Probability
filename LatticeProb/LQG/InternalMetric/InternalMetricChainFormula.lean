@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricChainInf
-import LatticeProb.LQG.InternalMetric.InternalMetricChainSound
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricChainInf
+public import LatticeProb.LQG.InternalMetric.InternalMetricChainSound
+
+@[expose] public section
 
 /-!
 # The chain formula for the internal metric

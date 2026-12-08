@@ -2,18 +2,16 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3Persistent at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Ratio
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Ratio
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInputs
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

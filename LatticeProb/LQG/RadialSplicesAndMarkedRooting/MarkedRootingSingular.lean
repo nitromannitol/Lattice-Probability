@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingBall
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingBall
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+
+@[expose] public section
 
 /-!
 # The marked rooting identity for the field with a logarithmic singularity

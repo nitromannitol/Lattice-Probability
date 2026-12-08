@@ -12,8 +12,12 @@ nearest neighbours, and no point equals `x`, while the rectangle spanned by the 
 The detour is total in its index: the formula is given for every natural index, and only the
 first `2 R + 2` points are used by the statement.
 -/
-import Mathlib
-import LatticeProb.Lattice.Site
+module
+
+public import Mathlib
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 namespace LatticeProb
 

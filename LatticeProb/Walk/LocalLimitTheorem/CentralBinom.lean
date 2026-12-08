@@ -10,8 +10,12 @@ normalization of the one-dimensional local limit theorem: the ratio
 `C(2m,m+k)/C(2m,m)` is handled without Stirling in `LatticeProb.Walk.LocalLimitTheorem.BinomRatio`,
 and the peak value is handled here.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+@[expose] public section
 
 noncomputable section
 

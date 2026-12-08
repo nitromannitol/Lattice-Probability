@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatPointOpenTight at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointOpenSmallUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointOpenSmallLower
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointAwayZeroNormalized
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.HeatVersionMeasurable
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointOpenSmallUpper
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointOpenSmallLower
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointAwayZeroNormalized
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.HeatVersionMeasurable
+
+@[expose] public section
 
  
 

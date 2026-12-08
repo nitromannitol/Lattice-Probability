@@ -1,4 +1,8 @@
-import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
+module
+
+public import LatticeProb.Walk.ReflectedGMS.GMS.WalkSRWLaw
+
+@[expose] public section
 
 /-!
 # Constant-step interpolation

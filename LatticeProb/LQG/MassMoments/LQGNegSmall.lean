@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGNegStart
-import LatticeProb.Prob.MomentInequalities.NegativeMomentMean
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGNegStart
+public import LatticeProb.Prob.MomentInequalities.NegativeMomentMean
+
+@[expose] public section
 
 /-!
 # Negative moments of the approximate mass at a fixed scale, and the small-scale Laplace bound

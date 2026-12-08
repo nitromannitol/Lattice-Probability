@@ -2,14 +2,18 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SamePUpperUnion at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ShiftRate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ThresholdShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SamePRawSmall
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUnitGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockUnion
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockCrossLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ShiftRate
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1ThresholdShift
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SamePRawSmall
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2ThresholdExp
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAShift
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUnitGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockUnion
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1BlockCrossLaw
+
+@[expose] public section
 
  
 

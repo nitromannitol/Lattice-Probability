@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20EChain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Analysis.Convex.PathConnected
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: gluing a family of crossings (task P2-DDDFT20e)

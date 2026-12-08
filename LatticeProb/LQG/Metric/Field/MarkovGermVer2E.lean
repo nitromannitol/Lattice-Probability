@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovGermVer2E at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
-import LatticeProb.LQG.Metric.Field.MarkovAdmCov
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
+public import LatticeProb.LQG.Metric.Field.MarkovAdmCov
+
+@[expose] public section
 
 /-!
 # Germ measurability of the harmonic part: the reduction for unbounded `V` (task P2-MKD2)

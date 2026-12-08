@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Environment.AELineConnectivity at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.ReflectedGMS.Environment.Geometry
-import LatticeProb.Walk.ReflectedGMS.MeasureTheory.AENullSet
+module
+
+public import LatticeProb.Walk.ReflectedGMS.Environment.Geometry
+public import LatticeProb.Walk.ReflectedGMS.MeasureTheory.AENullSet
+
+@[expose] public section
 
 /-! # Almost-everywhere line connectivity -/
 

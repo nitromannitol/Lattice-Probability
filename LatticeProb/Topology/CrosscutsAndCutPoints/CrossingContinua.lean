@@ -8,9 +8,13 @@ Then `γ '' [τ₀, τ₁]` is a continuum of the closed annulus `closedBall x t
 circle, and meets the outer circle in the single point `γ τ₁`. It lies in the connected component of `p` in
 `W ∩ closedBall x t`, since `γ '' [0, τ₁]` does.
 -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+
+@[expose] public section
 
 open Set Metric
 

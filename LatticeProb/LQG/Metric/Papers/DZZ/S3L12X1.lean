@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12X1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W12
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12W12
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: refining a coarse ring of boxes through the boundary rings (D99, P-6a)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11Loc2 at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: eLpNorm_eq_lintegral_rpow_enorm_toReal measurability side goal closed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc1
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc1
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc2
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

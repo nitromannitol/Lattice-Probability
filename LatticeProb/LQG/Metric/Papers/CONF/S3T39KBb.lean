@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39KBb at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K9a
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K9a
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, DEC-132 packet P-132B: saturation and membership of `t39k9Ban`

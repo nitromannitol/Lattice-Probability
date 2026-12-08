@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountLadderRational
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountSandwich
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountLadderRational
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountSandwich
+
+@[expose] public section
 
 /-!
 # Measurability of the excursion count of a random continuous path

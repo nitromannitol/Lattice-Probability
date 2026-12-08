@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53F3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XAdj
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XAdj
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1, node 1: the interfaces `Λ_i` and the adapter to `hdes` (P2-DZZ53F)

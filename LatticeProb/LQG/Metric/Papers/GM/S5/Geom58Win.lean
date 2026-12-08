@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Win at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced, linter-suggested tactic edits are applied and unused binder names are renamed. -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the staircase paths inside a window of points (task P2-M2L58b)

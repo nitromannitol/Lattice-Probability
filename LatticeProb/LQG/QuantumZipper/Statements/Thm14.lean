@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Statements.Thm14 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Statements.Thm13
-import LatticeProb.LQG.QuantumZipper.Loewner.Curves
-import LatticeProb.LQG.QuantumZipper.Field.Law
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm13
+public import LatticeProb.LQG.QuantumZipper.Loewner.Curves
+public import LatticeProb.LQG.QuantumZipper.Field.Law
+
+@[expose] public section
 
 /-!
 # Theorem 1.4 (the welding determines the curve)

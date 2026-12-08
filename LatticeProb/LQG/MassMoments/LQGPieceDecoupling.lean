@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.PiDensity
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianConcentrationAndLogSobolev.PiDensity
+
+@[expose] public section
 
 /-!
 # Decoupling of a product of integrals over separated pieces

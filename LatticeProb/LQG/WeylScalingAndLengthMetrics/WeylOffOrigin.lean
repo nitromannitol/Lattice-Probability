@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+
+@[expose] public section
 
 /-! # The Weyl relation off the origin
 
@@ -503,7 +507,6 @@ theorem eq_withDensity_offOrigin_of_integral_eq {m μ : Measure ℂ} [IsLocallyF
     _ = ∫⁻ z in s, ENNReal.ofReal (w z) ∂μ := by
         unfold withDensityOffOrigin
         exact withDensity_apply _ hs
-
 
 /-! ## The almost-sure identity of integrals and the Weyl relation -/
 

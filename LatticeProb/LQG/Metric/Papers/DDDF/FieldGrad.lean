@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.FieldGrad at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Var
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Var
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+
+@[expose] public section
 
 /-!
 # Gaussian tail of the gradient of `φ_{a,b}` on one small square (task P2-DDDFFIELD)

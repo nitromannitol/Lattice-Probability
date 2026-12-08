@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm14.DoubledHull at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Loewner.Curves
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import LatticeProb.LQG.QuantumZipper.Loewner.Curves
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-!
 # The doubled SLE hull has empty interior

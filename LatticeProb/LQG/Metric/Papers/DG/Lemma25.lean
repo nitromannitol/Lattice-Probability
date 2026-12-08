@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.Lemma25 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.Coupling
-import LatticeProb.LQG.Metric.Papers.DG.LFPPMeas
-import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.Coupling
+public import LatticeProb.LQG.Metric.Papers.DG.LFPPMeas
+public import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+
+@[expose] public section
 
 /-!
 # DG Lemma 2.5 (monotonicity of re-scaled LFPP distances)

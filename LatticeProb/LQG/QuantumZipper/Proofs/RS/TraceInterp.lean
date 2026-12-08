@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.TraceInterp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.KoebeLoewnerTime
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.KoebeLoewnerTime
+
+@[expose] public section
 
 /-!
 # EXT-RS node TR2 (deterministic part): from the dyadic grid to all points of the axis

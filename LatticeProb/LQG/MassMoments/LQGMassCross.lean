@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassSquares
-import LatticeProb.LQG.MassMoments.LQGMassAlgebra
-import LatticeProb.LQG.MassMoments.LQGMassMoment
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassSquares
+public import LatticeProb.LQG.MassMoments.LQGMassAlgebra
+public import LatticeProb.LQG.MassMoments.LQGMassMoment
+
+@[expose] public section
 
 /-!
 # Cross terms of the mass of a cut-off function against the approximate Liouville measure

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_8GenTrans at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

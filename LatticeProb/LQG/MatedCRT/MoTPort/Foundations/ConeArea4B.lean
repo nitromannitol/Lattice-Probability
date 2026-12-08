@@ -2,9 +2,13 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused binder names are renamed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc1
-import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc1
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
+
+@[expose] public section
 
 /-!
 # Whole-plane LQG area, part 2: the white-noise whole-plane GFF on a window

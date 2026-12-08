@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L2_4A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
-import LatticeProb.LQG.Metric.Papers.MQ.SphereMain
-import LatticeProb.LQG.Metric.Papers.CONF.LiftGeod
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanPunct
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+public import LatticeProb.LQG.Metric.Papers.MQ.SphereMain
+public import LatticeProb.LQG.Metric.Papers.CONF.LiftGeod
+
+@[expose] public section
 
 /-!
 # CONF Lemmas 2.2, 2.3 and the compactness part of Lemma 2.4

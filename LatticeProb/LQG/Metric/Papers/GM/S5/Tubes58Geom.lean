@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes58Geom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58Indep
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58Indep
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the deterministic linking geometry, as a statement (task P2-M2L3)

@@ -6,11 +6,15 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.HarrisLocal
-import LatticeProb.Percolation.FormalMath.Literature.LatticeSymmetry
-import LatticeProb.Percolation.FormalMath.Literature.PlanarDuality
-import LatticeProb.Percolation.FormalMath.Literature.RSW
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.HarrisLocal
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeSymmetry
+public import LatticeProb.Percolation.FormalMath.Literature.PlanarDuality
+public import LatticeProb.Percolation.FormalMath.Literature.RSW
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Russo–Seymour–Welsh theory on `ℤ²`: proofs of the duality and gluing steps

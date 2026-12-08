@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
-import LatticeProb.LQG.MassMoments.LQGCircleTail
-import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureSquare
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+public import LatticeProb.LQG.MassMoments.LQGCircleTail
+public import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureSquare
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureLocality2
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDyadicLimit
+
+@[expose] public section
 
 /-! # Lower tail of the mass of small balls from negative moments
 

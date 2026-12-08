@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.CellScaling.Radial at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
-import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+public import LatticeProb.LQG.MatedCRT.CellScaling.ConeDefs
+
+@[expose] public section
 
 /-!
 # the cone-radius asymptotic: `log R_{2^k} / (k log 2) → a_γ` almost surely (pathwise proof)

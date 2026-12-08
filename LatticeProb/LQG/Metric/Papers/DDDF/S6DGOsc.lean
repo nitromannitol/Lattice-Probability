@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DGOsc at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up0
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1
+
+@[expose] public section
 
 /-!
 # The oscillation of `φ_{0,K}` at scale `2^{-K}` is `o(K)` (task P2-DDDFDG)

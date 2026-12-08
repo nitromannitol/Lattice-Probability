@@ -1,16 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.FellBase at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import Mathlib.Topology.Bases
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
-
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +43,6 @@ theorem tests_open {B S : Set (Set (ℂ × ℂ))}
   · exact LSCFun.isOpen_setOf_exists_lt (hB O hO) _
   · exact LSCFun.isOpen_setOf_forall_lt (hS K hK) _
 
-
  
 
 theorem condition_i_of_miss_tests {B S : Set (Set (ℂ × ℂ))}
@@ -76,7 +73,6 @@ theorem condition_i_of_miss_tests {B S : Set (Set (ℂ × ℂ))}
     filter_upwards [hF hnhds, hp hKq] with n hn1 hn2
     exact (hn1 (p n) hn2).le
   exact absurd (le_liminf_of_le (by isBoundedDefault) hev) (not_le.2 hrlo)
-
 
  
 
@@ -137,7 +133,6 @@ theorem lscTendsto_of_tests {B S : Set (Set (ℂ × ℂ))}
         limsup_le_limsup (hxP.mono fun n hn => hn.2.le)
     _ = f.1 q := (hs_lim.comp hρ).limsup_eq
 
-
  
 
 theorem exists_countable_compact_local_base :
@@ -167,7 +162,6 @@ theorem exists_countable_compact_local_base :
       exacts [image_mem_map hn, (TopologicalSpace.isOpen_of_mem_countableBasis U.2).mem_nhds q.2]
     · rw [Set.image_subset_iff]
       exact fun y hy => hUV y.2
-
 
  
 
@@ -203,7 +197,6 @@ theorem secondCountable_of_countable_open_tests
 
  
 
-
 instance instSecondCountableLSCFun : SecondCountableTopology LSCFun := by
   obtain ⟨S, hSc, hSk, hSloc⟩ := exists_countable_compact_local_base
   let B := TopologicalSpace.countableBasis (ℂ × ℂ)
@@ -223,8 +216,6 @@ instance instFirstCountableLSCMetric : FirstCountableTopology LSCMetric := by
 
 instance instSequentialLSCMetric : SequentialSpace LSCMetric := by
   infer_instance
-
-
 
 end Uniqueness.Toolkit.CountableBase
 end SupercriticalLQGUniqueness

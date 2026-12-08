@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageIncrement
+module
+
+public import LatticeProb.Gauss.CircleAverageIncrement
+
+@[expose] public section
 
 /-!
 # Moments of increments of the rescaled circle-average process

@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4Gaussian at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.HitExponent
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.HitExponent
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -43,7 +40,6 @@ theorem laneA4_tilt_exponent (ξ β : ℝ) :
     ring
 
  
-
 
 theorem laneA4_truncated_gaussian_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -109,7 +105,6 @@ theorem laneA4_truncated_gaussian_upper
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem laneA4_coarse_phi_truncated_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8Trans at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.LocJoint
-import LatticeProb.LQG.Metric.Papers.LM.L4_Trans
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3F
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.LocJoint
+public import LatticeProb.LQG.Metric.Papers.LM.L4_Trans
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core3F
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # LM Corollary 1.8, step 0: joint locality only depends on the joint law (task P2-LMC18)

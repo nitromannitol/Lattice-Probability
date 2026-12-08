@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLFPPAS.Field.LocalizedApproximation at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsNormalizedWholePlaneGFF
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsNormalizedWholePlaneGFF
+
+@[expose] public section
 
 /-!
 # Localized heat fields converge uniformly on compact sets

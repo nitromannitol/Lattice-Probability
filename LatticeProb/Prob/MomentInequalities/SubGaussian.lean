@@ -10,7 +10,11 @@ every real `u`.  Mathlib has the Taylor estimate only on `|u| ≤ 1`
 (`Real.abs_exp_sub_one_sub_id_le`), so it is proved here from
 `Real.add_one_le_exp` alone, in two cases.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

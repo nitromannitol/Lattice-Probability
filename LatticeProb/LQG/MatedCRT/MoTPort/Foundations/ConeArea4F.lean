@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4F at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4E
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4E
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMMoments
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+
+@[expose] public section
 
 /-!
 # Whole-plane LQG area, part 6: local integrability of the radial part

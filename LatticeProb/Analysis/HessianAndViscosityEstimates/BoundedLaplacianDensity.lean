@@ -1,12 +1,16 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
-import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.LaplacianCalculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # Bounded density of the distributional Laplacian

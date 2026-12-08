@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ChainUnion at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and `letI` becomes `let`. -/
-import LatticeProb.LQG.Dimension.LFPP.ChainUnionAux
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.ChainUnionAux
+
+@[expose] public section
 
 /-!
 # Node `U49` (`Draft.ChainUnionBound`): the chain union bound of Section 4.3

@@ -1,20 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.BoundedAdditive at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -24,8 +18,6 @@ open Filter Topology
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
-
-
 
 theorem bounded_additive_real_slope (x : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
     (h : ∀ n m : ℕ, x n + x m - c ≤ x (n + m) ∧
@@ -110,6 +102,5 @@ theorem bounded_additive_real_slope (x : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
   constructor <;> nlinarith [hβv]
 
  
-
 
 end SupercriticalLQGUniqueness.B2.Polylog

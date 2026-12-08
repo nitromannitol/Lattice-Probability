@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.Process.QuenchedLimit at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed, and unused hypotheses are renamed. -/
-import LatticeProb.Walk.ReflectedGMS.StatementIngredients
-import LatticeProb.Prob.BrownianBalls.BrownianScaling
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import LatticeProb.Walk.ReflectedGMS.StatementIngredients
+public import LatticeProb.Prob.BrownianBalls.BrownianScaling
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+@[expose] public section
 
 /-!
 # Genuine anisotropic Brownian targets and quenched path-law limits

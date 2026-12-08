@@ -19,8 +19,12 @@ integrable `f`, truncation gives a bounded `g` with `‖f - g‖₁` as small as
 wanted, and the maximal inequality turns that into an almost sure bound on the
 gap between the two limits of `f`, which is therefore zero.
 -/
-import Mathlib
-import LatticeProb.Prob.ErgodicTheorems.MaximalErgodic
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ErgodicTheorems.MaximalErgodic
+
+@[expose] public section
 
 noncomputable section
 

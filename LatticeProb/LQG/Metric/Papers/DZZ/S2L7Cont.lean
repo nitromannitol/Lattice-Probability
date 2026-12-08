@@ -2,9 +2,13 @@
    source module LQGMetric.Papers.DZZ.S2L7Cont at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
-import Mathlib.Analysis.Complex.ExponentialBounds
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsi
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiCont
+
+@[expose] public section
 
 /-!
 # Continuous versions of white-noise fields with `1/2`-Hölder kernels (P2-DZZPRE, WP-112)
@@ -121,7 +125,6 @@ theorem exists_continuous_modification_of_kernel_half (hW : IsWhiteNoise P W) (F
   have := hYm (fromC x)
   simp only [hZ, hft] at this
   exact this
-
 
 end DZZ
 end LQGMetric

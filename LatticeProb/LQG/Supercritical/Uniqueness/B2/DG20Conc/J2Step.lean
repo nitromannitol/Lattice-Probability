@@ -1,16 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J2Step at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2VarCond
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2VarianceOfCondExp
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2VarCond
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2VarianceOfCondExp
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -76,7 +73,6 @@ theorem j2_efron_rate_le_one (N a : ℝ) (hN : 0 ≤ N) (ha : 0 < a) :
         rw [mul_inv_le_iff₀ (by linarith)]; linarith
 
  
-
 
 theorem j2_step_of_efronFactors (ξ : Ioi (0 : ℝ)) (Qψ : PsiParams) (hQ : PsiSmall Qψ) {p : ℝ}
     (hEF : EfronFactors ξ Qψ p) (C : ℝ) (hC : 0 ≤ C) :

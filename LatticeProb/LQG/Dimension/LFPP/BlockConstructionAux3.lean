@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.BlockConstructionAux3 at commit fdb5cad; only the module paths of local imports are changed, an unused variable name is replaced by `_`.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux2
-import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux2
+public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+
+@[expose] public section
 
 /-!
 # Node `B57`, auxiliary file 3: Gaussian fields indexed by triples

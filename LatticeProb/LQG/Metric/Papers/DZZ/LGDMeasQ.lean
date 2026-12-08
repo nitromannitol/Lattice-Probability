@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.LGDMeasQ at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
-import LatticeProb.LQG.Metric.Papers.DG.BallMass
-import LatticeProb.LQG.Metric.Dimension.GMCMass
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Exp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeas
+public import LatticeProb.LQG.Metric.Papers.DG.BallMass
+public import LatticeProb.LQG.Metric.Dimension.GMCMass
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Exp
+
+@[expose] public section
 
 /-!
 # a.e.-measurability of `D_δ` for the LQG measure on the open unit square (P2-LGDMEAS)

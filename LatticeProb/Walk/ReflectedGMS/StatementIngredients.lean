@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedGMS.StatementIngredients at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.ReflectedGMS.Environment.AELineConnectivity
-import LatticeProb.Walk.ReflectedGMS.Graph.Restriction
-import LatticeProb.Walk.ReflectedGMS.Analysis.ExtendedEnergy
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import LatticeProb.Walk.ReflectedGMS.Environment.AELineConnectivity
+public import LatticeProb.Walk.ReflectedGMS.Graph.Restriction
+public import LatticeProb.Walk.ReflectedGMS.Analysis.ExtendedEnergy
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
 
 /-!
 Concrete ingredients for the two reflected-GMS main theorem conclusions.

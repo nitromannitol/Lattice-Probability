@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.CellFamily.BadEventInterfaces at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.MatedCRT.CellFamily.BadEventCore
-import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
-import Mathlib
-import LatticeProb.LQG.MatedCRT.GMSLemma27.CellModel
+module
+
+public import LatticeProb.LQG.MatedCRT.CellFamily.BadEventCore
+public import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.CellModel
+
+@[expose] public section
 
 /-!
 # Bad-event forms of the scaled-grid estimate probability interfaces

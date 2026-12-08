@@ -11,8 +11,12 @@ This is the first half of the `d`-dimensional local central limit theorem
 (`Sandpile.External.LocalCLT`); the three-region split of the θ-integral and
 the uniformity are in `LatticeProb/Walk/LocalLimitTheorem/LocalCLT.lean`.
 -/
-import LatticeProb.Walk.LocalLimitTheorem.Character
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+module
+
+public import LatticeProb.Walk.LocalLimitTheorem.Character
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+
+@[expose] public section
 
 noncomputable section
 
@@ -37,7 +41,6 @@ def torusMeasure (d : ℕ) : Measure (Fin d → ℝ) :=
 `φ(θ)^n cos(θ · z)` over the torus. -/
 def fourierHeat (d : ℕ) (n : ℕ) (z : Site d) : ℝ :=
   ∫ θ : Fin d → ℝ, charFn d θ ^ n * Real.cos (dotSite θ z) ∂torusMeasure d
-
 
 theorem fourierHeat_zero_self (d : ℕ) : fourierHeat d 0 0 = (2 * Real.pi) ^ d := by
   simp only [fourierHeat, pow_zero, one_mul]

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_5ProofBSp at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofLim
-import LatticeProb.LQG.Metric.LFPP.Dyadic
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofLim
+public import LatticeProb.LQG.Metric.LFPP.Dyadic
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

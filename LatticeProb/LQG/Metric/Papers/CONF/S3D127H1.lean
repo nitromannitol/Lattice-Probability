@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127H1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108R2
-import LatticeProb.LQG.Metric.Papers.DGo.ZBSFub
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108R2
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBSFub
+
+@[expose] public section
 
 /-!
 # (L3) The white-noise zero-boundary GFF on a bounded open `U`: kernel bounds (packet P-127H)

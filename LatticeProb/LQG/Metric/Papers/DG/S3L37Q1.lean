@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L37Q1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and a Mathlib import is replaced or added.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aemeasurable). -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import LatticeProb.LQG.Metric.Papers.DGo.ZBCirc2
-import LatticeProb.LQG.Metric.Papers.DG.S3L37P1
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBCirc2
+public import LatticeProb.LQG.Metric.Papers.DG.S3L37P1
+
+@[expose] public section
 
 /-!
 # DGo's white-noise zero-boundary GFF on `𝕊(1)` as a random distribution (task P2-DGZB)
@@ -69,7 +73,6 @@ lemma ae_tendsto_zero_of_sq_le {Z : ℕ → Ω → ℝ} (hZ : ∀ n, MemLp (Z n)
     simp only [Function.comp_def, Real.sqrt_sq_eq_abs, Real.sqrt_zero] at this
     exact this
   exact (tendsto_zero_iff_abs_tendsto_zero _).2 h3
-
 
 variable {W : WNSpace → Ω → ℝ} {a L δ : ℝ}
 
@@ -153,7 +156,6 @@ theorem ae_circleAvg_eq_of_zb (hL : 0 < L) (hW : IsWhiteNoise P W) {hz : Ω → 
   unfold circleAvg
   simp_rw [circleAverage_pairing]
   exact ht.limUnder_eq
-
 
 /-- **DGo's white-noise zero-boundary GFF on `𝕊(1)` as a random distribution with circle
 averages `√π W(K_{δ,x})`** (DGo (3.1), Lemma 3.1; DG:1104). -/

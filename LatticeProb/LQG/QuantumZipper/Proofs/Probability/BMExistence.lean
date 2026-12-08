@@ -2,17 +2,21 @@
    source module QuantumZipper.Proofs.Probability.BMExistence at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.Probability.BrownianMotion.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.LQG.WedgeProcess
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.Probability.BrownianMotion.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.NonVacuity
+
+@[expose] public section
 
 /-!
 # Existence of Brownian motion

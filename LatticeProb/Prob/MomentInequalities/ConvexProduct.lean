@@ -6,8 +6,12 @@ convex Lipschitz function of all coordinates.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
+module
+
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder

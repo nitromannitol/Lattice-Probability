@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112L1b at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112L1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112L1
+
+@[expose] public section
 
 /-!
 # D112 packet L1, part 1b: connectedness, boundedness and finiteness of `(K_C, W_C)`

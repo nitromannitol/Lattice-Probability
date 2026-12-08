@@ -26,8 +26,12 @@ Route (probabilistic).
 
 The same transfer with `g = 1` gives the normalisation `∫ covDensity S = 1`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix
 

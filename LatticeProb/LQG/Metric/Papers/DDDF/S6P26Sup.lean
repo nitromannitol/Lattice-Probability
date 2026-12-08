@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Sup at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Obig
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Obig
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26, Step 2: weak supermultiplicativity of `λ_n` for large `k` (task P2-DDDF6)

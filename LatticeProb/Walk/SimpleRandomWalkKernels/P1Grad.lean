@@ -17,8 +17,12 @@ Reflecting to the negative half shifts the site by one, which costs a factor
 `e^{1/4}` once the Gaussian rate is relaxed from `4(m+1)` to `8(m+1)`, and
 `5 e^{1/4} ≤ 8`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

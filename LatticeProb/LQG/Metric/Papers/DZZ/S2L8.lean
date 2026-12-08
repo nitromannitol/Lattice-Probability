@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L8 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.8: `ĥ` versus `η` on `𝕍^ξ`, the sum over scales (task P2-DZZPRE, WP-112)
@@ -88,7 +92,6 @@ theorem variance_phi_band_sub_le (hW : IsWhiteNoise P W) {a b : ℝ} (ha : 0 < a
         have hs2p : 0 < Real.sqrt 2 := by positivity
         field_simp
         rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-
 
 /-- DZZ's `Δ_i` of Lemma 2.8 as a kernel: `Δ_i(x) = √π W(hatDeltaKernel i x)`. -/
 def hatDeltaKernel (i : ℕ) (x : ℂ) : WNSpace :=

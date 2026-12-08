@@ -1,15 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PaidDuality.FiniteDuality at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.FourGrids
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.ComponentGap
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.GridSideFix
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.FourGrids
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.ComponentGap
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.GridSideFix
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 

@@ -6,11 +6,13 @@ rank-one increments. The Euclidean operator representation supplies an
 orthonormal basis of the range of their difference.
 -/
 
-import Mathlib.Analysis.Matrix.Hermitian
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import LatticeProb.LinearAlgebra.NestedProjectionBasis
+module
 
+public import Mathlib.Analysis.Matrix.Hermitian
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import LatticeProb.LinearAlgebra.NestedProjectionBasis
 
+@[expose] public section
 
 namespace LatticeProb.ProjectionFiltration
 

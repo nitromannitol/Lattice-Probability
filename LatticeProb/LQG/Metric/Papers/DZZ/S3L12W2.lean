@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12W2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12U1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T8
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12U1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T8
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12: zones of the parents and the clipped case (D93, packets P-5, P-7)
@@ -19,7 +23,6 @@ at most one parent" (l. 1498). Orientation-free form (D93):
   **`le_one_parent_of_not_interior`**: near `∂𝕍` there is at most one parent (l. 1498);
 
 * **`l312CoreR_of_ring`**: the clipped case (any segment of the enclosure, Cases 1–2 with at
-
 
 Own elementary arguments (integer arithmetic on the level-`n_𝖢` grid), DV-D93.
 -/

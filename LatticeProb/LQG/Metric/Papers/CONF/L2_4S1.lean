@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L2_4S1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.L2_4C
-import LatticeProb.LQG.Metric.Papers.CONF.TopoOrd
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_4C
+public import LatticeProb.LQG.Metric.Papers.CONF.TopoOrd
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.4: geodesics cannot cross the geodesics to rational points (order tools)

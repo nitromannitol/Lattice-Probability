@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BStep2 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
-import LatticeProb.LQG.Metric.Papers.DDDF.L24
-import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BBlocks
+public import LatticeProb.LQG.Metric.Papers.DDDF.L24
+public import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Steps 2–3: Efron–Stein for `log L^{(n)}_{1,1}(ψ)` (task P2-DDDFT20b)

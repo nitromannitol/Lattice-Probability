@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.MatedCRTIsLocallyFinite at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsEdge
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsEdge
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
+
+@[expose] public section
 
 /-!
 # Frozen definition: `MatedCRT.IsLocallyFinite`

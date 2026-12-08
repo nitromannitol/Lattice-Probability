@@ -15,10 +15,14 @@ are the probabilities of hitting the origin by time `k`, which identifies
 `∑_k f_k(x)` with the law of the event `{∃ j, X_j = 0}` under the walk started
 at `x`.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
-import LatticeProb.Walk.GreenAndPotential.GreenIdentity
-import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
-import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+public import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+public import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+public import LatticeProb.Prob.ProductMeasuresAndResampling.InfinitePiSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

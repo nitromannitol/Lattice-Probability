@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117D2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117D1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B9
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117D1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B9
+
+@[expose] public section
 
 /-!
 # D117, packet P-DIH, part 2: pathwise covariance of `M_{γ,η}` under a symmetry of `𝕍`

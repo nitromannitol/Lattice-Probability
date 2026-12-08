@@ -1,13 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.BandLaw at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +20,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem map_phiMN_dilate_eq
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -50,7 +50,5 @@ theorem map_phiMN_dilate_eq
     (F := id) measurable_id
 
  
-
-
 
 end SupercriticalLQGUniqueness.B2.DG20Pt

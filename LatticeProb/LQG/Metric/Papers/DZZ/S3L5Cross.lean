@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5Cross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Start
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCells
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Start
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Lower
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinCells
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: the deterministic crossing claim (statement) and the final inequality

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B7
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 3 (`hindep`) from a high-probability coupling (P2-DZZ53b)

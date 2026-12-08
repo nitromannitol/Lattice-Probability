@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.RegularSampleKolmogorov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+
+@[expose] public section
 
 /-!
 # Dyadic Kolmogorov continuity in `d ≤ 4` real parameters (helper for M4-R3)

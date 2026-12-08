@@ -1,25 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Slope at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.MeanRecursion
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.SlopeAssembly
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.LinearLower
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.MeanRecursion
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.SlopeAssembly
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.LinearLower
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -271,6 +260,5 @@ theorem real_recursion (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) {Cm : �
     _ ≤ μk * (20 * (B₀ * Real.exp (c₀ * Real.sqrt m) * μm)) := by gcongr
     _ = 20 * B₀ * Real.exp (c₀ * Real.sqrt m) * μm * μk := by ring
     _ ≤ Crec * Real.exp (Crec * ((m + k : ℕ) : ℝ) ^ (2 / 3 : ℝ)) * μm * μk := by gcongr
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

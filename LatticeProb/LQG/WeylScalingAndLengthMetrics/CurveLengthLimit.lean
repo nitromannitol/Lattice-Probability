@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+
+@[expose] public section
 
 /-!
 # The length of a curve up to its endpoint

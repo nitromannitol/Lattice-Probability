@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.LGDMeasExp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasQ
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.LGDMeasQ
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Lower
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.12, lower half, expectation form (P2-LGDMEAS)

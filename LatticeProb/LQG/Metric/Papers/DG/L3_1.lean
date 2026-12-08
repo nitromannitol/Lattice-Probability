@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L3_1 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppA3SFub
-import LatticeProb.LQG.Metric.Papers.DG.AppA3Ker
-import LatticeProb.LQG.Metric.Dimension.GMCIdent3Law
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppA3SFub
+public import LatticeProb.LQG.Metric.Papers.DG.AppA3Ker
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent3Law
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 3.1 for the pair `(h^U, ĥ)`, `U = 𝕍`, circle-average form (task P2-DG3D)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.C1_8Bdd at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.LocJoint
-import LatticeProb.LQG.Metric.Field.GermSplitA
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.LocJoint
+public import LatticeProb.LQG.Metric.Field.GermSplitA
+
+@[expose] public section
 
 /-!
 # LM Lemma 1.4 at bounded open sets, from `GermSplit.locGermSplitBdd` (task P2-LMC18)
@@ -50,8 +54,6 @@ theorem c18b_locForm2 (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC} {D 
   · exact sup_le ((hgerm P h hh V hVb).trans
       (aeClosure_mono (sup_le le_sup_right (le_sup_left.trans le_sup_left))))
       ((famSigma_le_chainSigma hlen hW).trans (aeClosure_mono (le_sup_right.trans le_sup_left)))
-
-
 
 /-- `D(·,·;V) ⟂ (h, D(·,·;ℂ∖V̄), D'(·,·;ℂ∖V̄)) | h|_V` (LM l. 264–267), Borel versions -/
 theorem c18b_internal_of_local (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC}
@@ -123,7 +125,6 @@ theorem c18b_internal_pair (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC
     · exact (fieldSigma_le_comapH h V).trans (le_sup_left.trans le_sup_right)
   · exact ((chainSigma_le_comap D₂ _).trans le_sup_left).trans (le_aeClosure _)
   · exact ((chainSigma_le_comap D₁ _).trans le_sup_left).trans (le_aeClosure _)
-
 
 /-- **LM Lemma 1.4** (`n = 2`, l. 253–274) at a bounded open set `V`: the joint-locality
 conditional independence at `V`, from `GermSplit.LocGermSplitBdd` (proof of `LM.lmLem1_4_of`) -/

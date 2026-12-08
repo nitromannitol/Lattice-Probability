@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12T8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12T6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, one-step claim: the parents of `𝖢` meet at one corner (P2-DZZ312S)

@@ -1,24 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P8Lattice at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P8Charge
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare2D
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.AnnulusGeometry
-import Mathlib.Combinatorics.SimpleGraph.Paths
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P8Charge
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P7Compare2D
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.AnnulusGeometry
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

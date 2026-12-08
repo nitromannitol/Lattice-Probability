@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.AreaOffsets at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaOffsetsModulus
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaOffsetsModulus
+
+@[expose] public section
 
 /-!
 # Area analogue of M4-B4 (M4-A1 item 5), and almost sure goodness of the free field

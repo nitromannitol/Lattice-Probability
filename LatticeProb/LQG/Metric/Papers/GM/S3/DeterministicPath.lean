@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DeterministicPath at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1, ingredient: internal metrics close to the centre (task P2-M2D)

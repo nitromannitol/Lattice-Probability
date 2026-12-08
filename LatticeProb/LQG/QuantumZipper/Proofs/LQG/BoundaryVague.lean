@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.BoundaryVague at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+
+@[expose] public section
 
 /-!
 # M4-R5(b): vague limits on `ℝ` from a countable family of test functions

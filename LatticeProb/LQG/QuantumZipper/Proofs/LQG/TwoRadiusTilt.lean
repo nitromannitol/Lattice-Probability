@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.TwoRadiusTilt at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.Basic
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Moments.Basic
+
+@[expose] public section
 
 /-!
 # M4-B1: one-point tilt estimates for a centered real Gaussian

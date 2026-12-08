@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.LQGMetric at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Basic
-import LatticeProb.LQG.Metric.Statement.GFF
-import LatticeProb.LQG.Metric.Statement.Metric
-import LatticeProb.LQG.Metric.Statement.Dimension
-import Mathlib.MeasureTheory.Measure.Tight
-import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+module
+
+public import LatticeProb.LQG.Metric.Basic
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import LatticeProb.LQG.Metric.Statement.Metric
+public import LatticeProb.LQG.Metric.Statement.Dimension
+public import Mathlib.MeasureTheory.Measure.Tight
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+
+@[expose] public section
 
 /-!
 # Statement layer, part 5: strong and weak γ-LQG metrics

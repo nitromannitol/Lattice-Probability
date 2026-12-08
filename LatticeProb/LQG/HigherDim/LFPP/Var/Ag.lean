@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Var.Ag at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Var.PSD
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import LatticeProb.LQG.Dimension.Section2.Subadditive
-import LatticeProb.LQG.Dimension.Assembly.AStar
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Var.PSD
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import LatticeProb.LQG.Dimension.Section2.Subadditive
+public import LatticeProb.LQG.Dimension.Assembly.AStar
+
+@[expose] public section
 
 /-!
 # Finite Gaussian families and basic properties of `Ag E n`

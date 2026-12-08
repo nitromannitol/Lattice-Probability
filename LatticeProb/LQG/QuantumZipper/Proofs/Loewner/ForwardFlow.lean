@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Loewner.ForwardFlow at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardODE
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.ForwardODE
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+
+@[expose] public section
 
 /-!
 # Flow property and driver-continuity of the forward centered Loewner flow

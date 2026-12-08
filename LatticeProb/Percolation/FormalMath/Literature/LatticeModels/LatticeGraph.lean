@@ -6,18 +6,22 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Algebra.Group.Pi.Lemmas
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.SuccPred
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Combinatorics.SimpleGraph.Circulant
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Data.Finset.Sym
-import Mathlib.Data.Int.SuccPred
-import Mathlib.Data.ZMod.Basic
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.Group.Pi.Lemmas
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.SuccPred
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Circulant
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Int.SuccPred
+public import Mathlib.Data.ZMod.Basic
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # The hypercubic lattice `ℤ^d` as a simple graph, tori, and finite-volume boundaries

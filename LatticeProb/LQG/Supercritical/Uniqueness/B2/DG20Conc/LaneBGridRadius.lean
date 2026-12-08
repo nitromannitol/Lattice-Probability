@@ -1,15 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBGridRadius at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSquareRing
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSquareRing
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -42,7 +39,6 @@ theorem laneB_grid_buffer_inner {R : ℝ} (hR : 24 ≤ R) :
   linarith
 
  
-
 
 theorem laneB_crossing_hits_grid_square
     {R : ℝ} (hR : 24 ≤ R) {γ : ℝ → ℂ}

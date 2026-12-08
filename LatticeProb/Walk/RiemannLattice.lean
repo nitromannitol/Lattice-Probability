@@ -24,8 +24,12 @@ a continuum test function.
 
 Moved from Parking-Sharpness (`Parking/Support/RiemannLattice.lean`).
 -/
-import LatticeProb.Parking.ParticleHoleLemmas
-import Mathlib
+module
+
+public import LatticeProb.Parking.ParticleHoleLemmas
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 open scoped ENNReal

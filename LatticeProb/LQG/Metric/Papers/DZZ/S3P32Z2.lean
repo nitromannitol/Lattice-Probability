@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32Z2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Count
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Z1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Count
+
+@[expose] public section
 
 /-!
 # DZZ's corner balls cover the wall-interior ring boundary (D102 P-4bW, step (a), geometry)

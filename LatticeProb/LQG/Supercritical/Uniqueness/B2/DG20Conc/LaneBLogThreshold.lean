@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBLogThreshold at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundedCompare
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundedCompare
+
+@[expose] public section
 
  
 
@@ -18,7 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
-
 
 theorem laneB_cutoff_factor_log_eq (ξ δ T : ℝ) (hT : 0 < T) :
     ENNReal.ofReal (Real.exp (|ξ| * (δ * Real.log T))) =

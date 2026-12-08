@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.L510C4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C3
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.10, condition (6): the deterministic step (task P2-M2M6)

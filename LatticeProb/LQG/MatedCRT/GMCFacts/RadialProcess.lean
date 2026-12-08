@@ -2,14 +2,18 @@
    source module MatedCRTHarmonic.GMCFacts.RadialProcess at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.Projective
-import LatticeProb.LQG.MatedCRT.GMCFacts.Version
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.MatedCRT.GMCFacts.CircleCov
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.Projective
+public import LatticeProb.LQG.MatedCRT.GMCFacts.Version
+
+@[expose] public section
 
 /-!
 # The radial process of a whole-plane GFF and the two-sided Brownian motion of a cone

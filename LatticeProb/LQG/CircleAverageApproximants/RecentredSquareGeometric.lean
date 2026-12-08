@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareL1
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareL1
+
+@[expose] public section
 
 /-! # Geometric decay of recentred square increments -/
 

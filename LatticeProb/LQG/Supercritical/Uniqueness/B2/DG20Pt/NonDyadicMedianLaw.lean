@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicMedianLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianCompare
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianCompare
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
+
+@[expose] public section
 
  
 

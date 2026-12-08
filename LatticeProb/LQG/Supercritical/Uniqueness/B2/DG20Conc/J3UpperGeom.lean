@@ -1,23 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J3UpperGeom at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J3LowerGeom
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue2
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J3LowerGeom
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBSiteExitMeet
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue2
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -166,8 +158,6 @@ theorem j3_site_sub {U' : Set ℂ} {q : ℝ → ℂ}
     exact key x ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
 
  
-
-
 
 theorem j3_upper_geometry_unit {U' K₁ K₂ : Set ℂ} {q : ℝ → ℂ} (hq : ContinuousOn q (Icc 0 1))
     (htube : ∀ t ∈ Icc (0 : ℝ) 1, closedBall (q t) 5 ⊆ U')

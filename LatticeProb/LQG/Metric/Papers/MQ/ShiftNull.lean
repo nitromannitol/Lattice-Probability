@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.ShiftNull at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import Mathlib.MeasureTheory.Measure.Prod
+module
+
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import Mathlib.MeasureTheory.Measure.Prod
+
+@[expose] public section
 
 /-!
 # The final step of MQ Theorem 1.2: random shift `h + Aφ`, `A` uniform (task P2-MQ)

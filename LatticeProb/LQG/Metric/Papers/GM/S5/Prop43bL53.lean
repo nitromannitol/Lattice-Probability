@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43bL53 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bEvt
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_21Proof
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bEvt
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_21Proof
+
+@[expose] public section
 
 /-!
 # Towards GM Lemma 5.3: on `𝔈_r`, distances are internal to `B_{4r}(z)` (task P2-M2N2)

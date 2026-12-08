@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBXbigRealUniform at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBXbigUniform
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBXbigUniform
+
+@[expose] public section
 
  
 
@@ -17,8 +21,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
-
 
 theorem laneB_Xbig_real_gaussian_tail_uniform (Q : PsiParams) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧

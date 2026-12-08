@@ -16,7 +16,11 @@ series.  Resistances add.  The factor two is the ordered-pair convention of
 `LatticeProb/Network/Basic.lean`, under which every energy sum counts each edge
 twice.
 -/
-import LatticeProb.Network.NashWilliams
+module
+
+public import LatticeProb.Network.NashWilliams
+
+@[expose] public section
 
 open Finset
 open scoped Classical

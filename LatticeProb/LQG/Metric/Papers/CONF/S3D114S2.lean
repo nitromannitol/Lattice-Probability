@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114S2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114NA
-import LatticeProb.LQG.Metric.Papers.CONF.S3EMeas
-import LatticeProb.LQG.Metric.Field.HarmLocD
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114NA
+public import LatticeProb.LQG.Metric.Papers.CONF.S3EMeas
+public import LatticeProb.LQG.Metric.Field.HarmLocD
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: `Conf36StepNodeD` from (3.25)

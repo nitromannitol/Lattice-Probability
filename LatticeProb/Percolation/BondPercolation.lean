@@ -32,8 +32,12 @@ introduced as a separate declaration, since nothing else in this cluster uses
 it.  `Rotor`'s own `linfDist` on `Site` is not redefined: it is already the
 declaration `LatticeProb.Lattice.Planar.linfDist`.
 -/
-import LatticeProb.Lattice.Planar.Metric
-import LatticeProb.Percolation.FiniteProductPivotal
+module
+
+public import LatticeProb.Lattice.Planar.Metric
+public import LatticeProb.Percolation.FiniteProductPivotal
+
+@[expose] public section
 
 /-!
 # Bernoulli bond percolation on the square lattice

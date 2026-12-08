@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcI1 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcG
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcG
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+
+@[expose] public section
 
 /-!
 # D124 packet I1: the mixing white noise `wnMix` (P2-DZZI0)

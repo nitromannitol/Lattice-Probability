@@ -25,9 +25,13 @@ pair `i ≠ j` of coordinates.  This file moves `(i, j)` to `(0, 1)` by a coordi
   `p' (Fin.cons (b' 0) (Fin.cons (b' 1) x'')) = p (pairCorner σ b x'')` on the right, and the
   final statement `exists_perm_integral_Iic_mixed_deriv` chooses `σ` for a given pair `i ≠ j`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantMixed
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPerm
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantMixed
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPerm
+
+@[expose] public section
 
 open MeasureTheory
 

@@ -8,9 +8,11 @@ Thus geometric local separation applies on the original product plane to
 arbitrary preconnected sets and actual continuous paths. Neighborhoods are
 pulled back as open sets; no product norm ball is identified with a round disk.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityLocalSides
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityLocalSides
 
+@[expose] public section
 
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity

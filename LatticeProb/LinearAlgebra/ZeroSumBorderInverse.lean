@@ -7,9 +7,11 @@ matrix. Its inverse has a constant ground column, and every other column is
 the extended grounded inverse minus its value at the pinning vertex.
 The proof multiplies the displayed inverse by the border explicitly.
 -/
-import LatticeProb.LinearAlgebra.ZeroSumBorder
+module
 
+public import LatticeProb.LinearAlgebra.ZeroSumBorder
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 

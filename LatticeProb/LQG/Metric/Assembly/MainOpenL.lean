@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.MainOpenL at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Assembly.MainOpenK
-import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5InputsW1
+module
+
+public import LatticeProb.LQG.Metric.Assembly.MainOpenK
+public import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5InputsW1
+
+@[expose] public section
 
 /-!
 # Theorems 1.1 and 1.2 from the remaining CONF and DZZ leaves (task P2-CONFW)

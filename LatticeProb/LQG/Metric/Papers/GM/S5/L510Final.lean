@@ -4,10 +4,14 @@
 GM Lemma 5.10 (`L5_10`, l. 3307–3335) from its parts: conditions (5), (6), (9), (10)
 (P2-M2M6, L510C*.lean) and the deterministic-tube Lemma 5.8 (D92).
 -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C8
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C6
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C3
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510C2
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C8
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C6
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C3
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510C2
+
+@[expose] public section
 
 set_option autoImplicit false
 

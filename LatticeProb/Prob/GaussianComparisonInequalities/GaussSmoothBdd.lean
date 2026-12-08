@@ -4,12 +4,16 @@ https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/ConcentrationCov.lean.
 Later edits: an unused instance argument is omitted from one lemma.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussProductRotation
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSteinIBP
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Probability.Distributions.Gaussian.Fernique
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussProductRotation
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSteinIBP
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+
+@[expose] public section
 
 /-!
 # Gaussian covariance identity for smooth bounded functions

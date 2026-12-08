@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatKernelSquareGreen7 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareCK
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareCK
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

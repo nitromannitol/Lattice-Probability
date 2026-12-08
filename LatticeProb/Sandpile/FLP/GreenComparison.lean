@@ -1,8 +1,12 @@
-import LatticeProb.Sandpile.FLP.Basic
-import LatticeProb.Walk.GreenAndPotential.PotentialKernel
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
-import LatticeProb.Walk.GreenAndPotential.GreenAsymptotic
-import LatticeProb.Network.Dirichlet
+module
+
+public import LatticeProb.Sandpile.FLP.Basic
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+public import LatticeProb.Walk.GreenAndPotential.GreenAsymptotic
+public import LatticeProb.Network.Dirichlet
+
+@[expose] public section
 
 /-!
 # Green functions for sandpile comparisons
@@ -28,7 +32,6 @@ private theorem abs_le_ballBound (d : ℕ) (g : Site d → ℝ) (R : ℝ) (x : S
     (hx : euclidNorm x ≤ R) : |g x| ≤ ballBound d g R := by
   apply Finset.single_le_sum (fun y _ => abs_nonneg (g y))
   exact mem_ballFinset_iff.mpr hx
-
 
 private theorem small_mass_lower (d : ℕ) (g : Site d → ℝ) (C M R : ℝ)
     (hC : 0 ≤ C) (hR : 0 ≤ R)
@@ -57,7 +60,6 @@ private theorem small_mass_lower (d : ℕ) (g : Site d → ℝ) (C M R : ℝ)
   have hsq := sq_nonneg (euclidNorm x - M * C)
   nlinarith
 
-
 private theorem small_mass_upper (d : ℕ) (g : Site d → ℝ) (M R : ℝ)
     (hR : 0 ≤ R) (m : ℝ) (hm : 0 ≤ m) (hmM : m ≤ M) (p x : Site d)
     (hp : euclidNorm p ≤ R) (hx : euclidNorm x ≤ R) :
@@ -81,7 +83,6 @@ private theorem small_mass_upper (d : ℕ) (g : Site d → ℝ) (M R : ℝ)
       _ ≤ m * g p := mul_le_mul_of_nonneg_left h2 hm
   have hs : euclidNorm x ^ 2 ≤ R ^ 2 := by nlinarith
   nlinarith [sq_nonneg (euclidNorm p)]
-
 
 private theorem potentialKernel_linear_lower :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : Site 2, -C * (1 + euclidNorm x) ≤ -potentialKernel x := by
@@ -118,7 +119,6 @@ private theorem potentialKernel_linear_lower :
     nlinarith [abs_nonneg κ, abs_nonneg D, mul_nonneg hc0 hu,
       mul_nonneg (abs_nonneg κ) hu, mul_nonneg (abs_nonneg D) hu, mul_nonneg hB hu]
 
-
 private theorem small_radius_comparison (d : ℕ) (g : Site d → ℝ) (R C : ℝ)
     (hR : 1 ≤ R) (hC : 0 ≤ C)
     (hg : ∀ x, -C * (1 + euclidNorm x) ≤ g x) :
@@ -153,7 +153,6 @@ private theorem small_radius_comparison (d : ℕ) (g : Site d → ℝ) (R C : �
       linarith
     exact small_mass_upper d g M (R + max K 1) (by have := le_max_right K (1 : ℝ); linarith)
       _ hm hmM p x hpU hxU
-
 
 private theorem quadratic_bound (f df ddf : ℝ → ℝ) (r u M : ℝ)
     (hM : 0 ≤ M) (hzero : df r = 0)
@@ -237,7 +236,6 @@ private theorem planar_scaled_asymptotic :
   rw [heq, abs_mul, abs_neg, abs_of_nonneg (show 0 ≤ Real.pi * r ^ 2 by positivity)]
   nlinarith
 
-
 private theorem transient_scaled_asymptotic (d : ℕ) (hd : 3 ≤ d) :
     ∃ C R : ℝ, 0 ≤ C ∧ 1 ≤ R ∧ ∀ r : ℝ, 0 ≤ r → ∀ x : Site d, R ≤ euclidNorm x →
       |(euclidNorm x ^ 2 + omegaD d * r ^ d * srwGreenInf d x) -
@@ -269,14 +267,12 @@ private theorem transient_scaled_asymptotic (d : ℕ) (hd : 3 ≤ d) :
     mul_nonneg (omegaD_pos d).le (pow_nonneg hr _))]
   nlinarith
 
-
 private theorem scaled_error_le (d : ℕ) (r u B : ℝ) (hr : 0 ≤ r) (hu : 0 < u)
     (hru : r ≤ B * u) :
     r ^ d * u ^ (-(d : ℝ)) ≤ B ^ d := by
   rw [Real.rpow_neg hu.le, Real.rpow_natCast, ← div_eq_mul_inv, ← div_pow]
   apply pow_le_pow_left₀ (div_nonneg hr hu.le) ?_ d
   exact (div_le_iff₀ hu).2 hru
-
 
 private theorem transient_phi_lower (n : ℕ) (hn : 1 ≤ n) (t : ℝ) (ht : 0 < t) :
     (t - 1) ^ 2 ≤ t ^ 2 - 1 + (2 / (n : ℝ)) * (t ^ (-(n : ℝ)) - 1) := by
@@ -409,7 +405,6 @@ private theorem transient_radial_bounds (d : ℕ) (hd : 3 ≤ d) :
     change _ ≤ r ^ 2 * (Q * (u / r - 1) ^ 2) at hrup
     rwa [heq] at hrup
 
-
 private theorem planar_radial_bounds (r u : ℝ) (hr : 0 < r) (hu : 0 < u) :
     (u-r) ^ 2 ≤ (u ^ 2 - 2 * r ^ 2 * Real.log u) -
         (r ^ 2 - 2 * r ^ 2 * Real.log r) ∧
@@ -433,7 +428,6 @@ private theorem planar_radial_bounds (r u : ℝ) (hr : 0 < r) (hu : 0 < u) :
     have heq : r ^ 2 * (5 * (u / r - 1) ^ 2) = 5 * (u - r) ^ 2 := by
       rw [show r ^ 2 * (5 * (u / r - 1) ^ 2) = 5 * (r ^ 2 * (u / r - 1) ^ 2) by ring, hsquared]
     rwa [heq] at hrup
-
 
 private structure GreenData (d : ℕ) where
   g : Site d → ℝ
@@ -489,7 +483,6 @@ private noncomputable def greenData (d : ℕ) (hd : 2 ≤ d) : GreenData d := Cl
           2 / ((d : ℝ) - 2) * r ^ 2 := by rw [mul_assoc, hid]
       simpa only [hmodel] using h)
 
-
 private theorem green_outer_lower {d : ℕ} (G : GreenData d) (r : ℝ)
     (hrR : 3 * G.R ≤ r) (hr6 : 6 ≤ r) (p x : Site d)
     (hp : |euclidNorm p - r| ≤ 1) (hx : r / 3 ≤ euclidNorm x) :
@@ -523,7 +516,6 @@ private theorem green_outer_lower {d : ℕ} (G : GreenData d) (r : ℝ)
   have hpupper := (abs_le.mp hpErr').2
   have hxlower := (abs_le.mp hxErr').1
   nlinarith
-
 
 private theorem green_shell_upper {d : ℕ} (G : GreenData d) (r K : ℝ)
     (hrR : 2 * G.R ≤ r) (hrK : 2 * max K 1 ≤ r) (p x : Site d)
@@ -563,7 +555,6 @@ private theorem green_shell_upper {d : ℕ} (G : GreenData d) (r K : ℝ)
   have hxx := (abs_le.mp hxErr').2
   have hpp := (abs_le.mp hpErr').1
   nlinarith [sq_nonneg (euclidNorm p - r)]
-
 
 private lemma euclidNorm_neg {d : ℕ} (z : Site d) : euclidNorm (-z) = euclidNorm z := by
   unfold euclidNorm
@@ -627,8 +618,6 @@ private lemma euclidNorm_unit {d : ℕ} (i : Fin d) : euclidNorm (unit i) = 1 :=
   unfold euclidNorm
   rw [hsum, Real.sqrt_one]
 
-
-
 private theorem euclidNorm_le_of_adj {d : ℕ} {x y : Site d} (h : (lattice d).Adj x y) :
     euclidNorm y ≤ euclidNorm x + 1 := by
   obtain ⟨i, hi | hi⟩ := h
@@ -637,7 +626,6 @@ private theorem euclidNorm_le_of_adj {d : ℕ} {x y : Site d} (h : (lattice d).A
   · have heq : y = x + (-unit i) := by rw [hi]; abel
     rw [heq]
     simpa only [euclidNorm_neg, euclidNorm_unit] using euclidNorm_add_le x (-unit i)
-
 
 private theorem superharmonic_ball_lower {d : ℕ} (hd : 1 ≤ d) (g : Site d → ℝ)
     (hg : ∀ x, walkOp g x = g x - if x = 0 then 1 else 0) (R m : ℝ)
@@ -692,7 +680,6 @@ private theorem superharmonic_ball_lower {d : ℕ} (hd : 1 ≤ d) (g : Site d �
     (Network.isCond_unitCond (G := lattice d)) A haccess f m hsupharm hfb x
   rwa [hfx x (by linarith)] at hmin
 
-
 private theorem green_large_lower {d : ℕ} (hd : 1 ≤ d) (G : GreenData d) (r : ℝ)
     (hrR : 3 * G.R ≤ r) (hr6 : 6 ≤ r) (p x : Site d)
     (hp : |euclidNorm p - r| ≤ 1) :
@@ -726,7 +713,6 @@ private theorem green_large_lower {d : ℕ} (hd : 1 ≤ d) (G : GreenData d) (r 
     have hs := sq_nonneg (r - 3)
     dsimp [Fp, m, E] at *
     nlinarith [sq_nonneg (euclidNorm x)]
-
 
 end LatticeProb.Sandpile.FLP
 

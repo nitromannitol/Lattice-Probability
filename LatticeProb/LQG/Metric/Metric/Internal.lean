@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.Internal at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.LengthSpace
+module
+
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+
+@[expose] public section
 
 /-!
 # The internal metric of a subset as a metric space (LM Lemma 1.1, LM S-int (b))

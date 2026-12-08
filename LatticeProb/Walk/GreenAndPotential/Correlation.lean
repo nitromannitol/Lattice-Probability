@@ -19,7 +19,11 @@ equals `m√n`, `m(1+log(n/m))`, `√m` and `1 + log m` in dimensions one to fou
 which is exactly what the two sums above give.  That identity is what makes the
 whole clause four lines of algebra once the sums are estimated.
 -/
-import LatticeProb.Walk.GreenAndPotential.WindowD4
+module
+
+public import LatticeProb.Walk.GreenAndPotential.WindowD4
+
+@[expose] public section
 
 noncomputable section
 

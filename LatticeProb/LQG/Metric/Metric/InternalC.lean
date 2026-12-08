@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.InternalC at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import LatticeProb.LQG.Metric.Statement.Metric
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import LatticeProb.LQG.Metric.Statement.Metric
+
+@[expose] public section
 
 /-!
 # Internal metrics of continuous metrics on `ℂ` (LM Lemma 1.1, GM S3.1 (a))

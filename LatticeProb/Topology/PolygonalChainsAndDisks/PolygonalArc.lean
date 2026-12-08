@@ -6,9 +6,11 @@ paths. Geometric simplicity makes this path injective. Finite loop pruning
 therefore extracts an actual polygonal arc with the original endpoints and
 trace contained in the original chain, without any separation theorem.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
 
+@[expose] public section
 
 open Set unitInterval
 

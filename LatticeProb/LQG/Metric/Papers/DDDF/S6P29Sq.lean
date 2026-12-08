@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29Sq at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.DFGPSInputs
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSInputs
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen6
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 29 on the square `D = (−1,2)²`

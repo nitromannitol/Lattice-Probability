@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Median at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
-import LatticeProb.LQG.Metric.Prob.Median
-import Mathlib.Topology.MetricSpace.Sequences
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
+public import LatticeProb.LQG.Metric.Prob.Median
+public import Mathlib.Topology.MetricSpace.Sequences
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import LatticeProb.LQG.Metric.Field.HeatMollifyUnif
+
+@[expose] public section
 
 /-!
 # GM §1.4: medians of the left–right crossing (GM.S1.16a, S1.17, S1.17a, S1.17b)
@@ -45,7 +49,6 @@ open scoped ENNReal
 
 namespace LQGMetric
 namespace GM
-
 
 lemma zero_mem_leftSide : (0 : ℂ) ∈ leftSide := by simp [leftSide]
 

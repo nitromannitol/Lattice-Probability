@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_5ProofLimPos at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofLimDom
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofTightA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10Proof
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofLimDom
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofTightA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10Proof
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

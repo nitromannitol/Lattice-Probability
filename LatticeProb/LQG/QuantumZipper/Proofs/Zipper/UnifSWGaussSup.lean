@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Zipper.UnifSWGaussSup at commit fdb5cad; only the module paths of local imports are changed,
    and the title of the cited Sheffield-Wang paper is corrected. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FibreGaussMaxMain
-import LatticeProb.LQG.Dimension.LFPP.ExpectedSupLimit
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.FibreGaussMaxMain
+public import LatticeProb.LQG.Dimension.LFPP.ExpectedSupLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

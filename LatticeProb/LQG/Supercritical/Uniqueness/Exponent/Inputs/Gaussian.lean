@@ -1,14 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.Inputs.Gaussian at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused section instance arguments are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L24
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Zero
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Sup
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiSupTail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8
+module
 
+public import LatticeProb.LQG.Metric.Papers.DDDF.L24
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Zero
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Sup
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiSupTail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8
 
-
+@[expose] public section
 
  
 set_option autoImplicit false
@@ -51,7 +52,6 @@ theorem quantile_ratio_sqrt (hW : IsWhiteNoise P W) (ξ : ℝ)
     _ = Real.sqrt (2 * ξ ^ 2 * Real.log 2) / p * Real.sqrt n := by
       rw [Real.sqrt_mul (Nat.cast_nonneg n)]
       ring
-
 
  
 
@@ -131,7 +131,6 @@ theorem octave_sup_tail (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
   simpa only [hfactor, Real.sq_sqrt (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)),
     hcard] using htail
 
-
  
 theorem octave_sup_eighth (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
     (ha0 : 0 < a) (ha_lo : ((2 : ℝ) ^ m)⁻¹ / 2 ≤ a)
@@ -168,7 +167,6 @@ theorem octave_sup_eighth (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
   change P {ω | ENNReal.ofReal (SupTail.ferniqueCF * Real.sqrt (2 * Real.sqrt 2) + u) ≤
       ⨆ z ∈ SupTail.ferniqueBox 0 1, ENNReal.ofReal |Y z ω|} ≤ ENNReal.ofReal (1 / 8 : ℝ)
   simpa only [hR] using htail
-
 
  
 
@@ -213,7 +211,6 @@ theorem octave_sup_sqrt (hW : IsWhiteNoise P W) :
   refine (measure_mono ?_).trans htail
   intro ω hω
   exact (ENNReal.ofReal_le_ofReal hthresh).trans hω
-
 
  
 

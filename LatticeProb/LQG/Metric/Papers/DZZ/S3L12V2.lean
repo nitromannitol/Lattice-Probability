@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12V2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12V1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12V1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.16 in crossing form: the statement (D93, packet P-4, coarse form)

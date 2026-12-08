@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3TrInv2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3TrInv1
-import LatticeProb.LQG.Metric.Papers.DG.S3L11In1
-import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3TrInv1
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11In1
+public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
+
+@[expose] public section
 
 /-!
 # The joint law of the white noise and a continuous modification (P2-DGTRINV, part 2)

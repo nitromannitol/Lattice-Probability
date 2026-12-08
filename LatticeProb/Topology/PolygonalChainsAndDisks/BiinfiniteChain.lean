@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRay
+module
+
+public import Mathlib
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRay
+
+@[expose] public section
 
 /-!
 # Parametrising a bi-infinite polygonal chain

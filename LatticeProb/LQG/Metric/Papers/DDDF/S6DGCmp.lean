@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DGCmp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGLow
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
-import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGLow
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
+public import LatticeProb.LQG.Metric.Papers.DG.L3_1C3
+
+@[expose] public section
 
 /-!
 # `WPPhiCompare` from the free-kernel form of DGo Prop 3.3 (task P2-DDDFDG)

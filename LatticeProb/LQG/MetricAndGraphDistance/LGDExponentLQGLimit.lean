@@ -1,7 +1,11 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LGDDensityExponent
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureUnitSquareDecomp
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneZeroBoundaryCircleMod
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LGDDensityExponent
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureUnitSquareDecomp
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.WholePlaneZeroBoundaryCircleMod
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+
+@[expose] public section
 
 /-!
 # The Liouville graph distance exponent of the LQG measure of the whole-plane GFF

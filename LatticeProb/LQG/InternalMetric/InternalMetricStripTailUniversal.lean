@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricSetDistMeasurable
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricSetDistMeasurable
+
+@[expose] public section
 
 /-!
 # Strip tails of the internal metric are realization-free

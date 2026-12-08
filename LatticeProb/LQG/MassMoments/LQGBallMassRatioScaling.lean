@@ -1,4 +1,8 @@
-import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+
+@[expose] public section
 
 /-! # Ratios of concentric ball masses under dyadic scaling
 

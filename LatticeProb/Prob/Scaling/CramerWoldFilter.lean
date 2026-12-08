@@ -23,7 +23,11 @@ convergence of the pushed-forward expectations, for an arbitrary filter (Mathlib
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.CramerWold
+module
+
+public import LatticeProb.Prob.Scaling.CramerWold
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 open scoped RealInnerProductSpace

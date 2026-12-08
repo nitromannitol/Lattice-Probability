@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12Enc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Good
+
+@[expose] public section
 
 /-!
 # DZZ Remark 3.15 and (eq-percolation-good-surrounding) (P2-DZZ312)

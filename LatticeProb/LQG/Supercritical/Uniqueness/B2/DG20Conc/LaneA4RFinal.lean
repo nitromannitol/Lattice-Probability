@@ -1,19 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA4RFinal at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RClosure
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.QPosClosure
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ExistsUnique_isLFPPExponent
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA4RClosure
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.QPosClosure
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.ExistsUnique_isLFPPExponent
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

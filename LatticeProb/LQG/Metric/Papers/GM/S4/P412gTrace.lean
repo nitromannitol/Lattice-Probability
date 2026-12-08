@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412gTrace at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2FiltA
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 4: events of `σ(𝓑^•_{σ_k}, h|)` on `{σ_k ≤ s}` (decision D98 (b))

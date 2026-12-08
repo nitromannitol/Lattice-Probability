@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19R3 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19R2
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19R2
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Loc5
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 at `μ = μ_ĥ`: locality of the unit-frame event `E_𝕊` (P2-DG105r)

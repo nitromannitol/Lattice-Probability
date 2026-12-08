@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.DyadicDilationMeasure
-import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.DyadicDilationMeasure
+public import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Marks of the dilated whole-plane field

@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistRealTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
-import LatticeProb.LQG.Metric.Prob.Quantile
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenMeasurable
+public import LatticeProb.LQG.Metric.Prob.Quantile
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

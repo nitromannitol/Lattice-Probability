@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAroundBridge at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistLoopMeet
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistLoopMeet
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,8 +19,6 @@ open LQGMetric LQGMetric.LFPP
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
 
 theorem lfppDOn_le_of_hasAroundLoop {ξ : ℝ} {f : ℂ → ℝ}
     {U : Set ℂ} {x w : ℂ} {r : ℝ} (hr : 0 < r)

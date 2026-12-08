@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L35B7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L35B6
-import LatticeProb.LQG.Metric.Papers.DG.L2_2B
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L35B6
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2B
+
+@[expose] public section
 
 /-!
 # DG Lemma 2.2 (2.4) with constants uniform in the field (task P2-CONF35b)
@@ -199,7 +203,5 @@ theorem dg_tail_unif {V : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKV : K �
   refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
   have : -(1 / (4 * B)) * (A / 2) ^ 2 = -(1 / (16 * B)) * A ^ 2 := by field_simp; ring
   rw [this]; ring
-
-
 
 end LQGMetric.CONF

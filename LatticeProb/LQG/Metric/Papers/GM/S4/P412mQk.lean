@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412mQk at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412hQk2
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412mSel
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412hQk2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412mSel
+
+@[expose] public section
 
 /-!
 # The guard centres of GM L4.15 Step 3, a.s. on the boundary (decision D106, part 2)

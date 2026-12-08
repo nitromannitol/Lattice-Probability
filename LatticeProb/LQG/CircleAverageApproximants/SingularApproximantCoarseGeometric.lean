@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseExponent
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseExponent
+
+@[expose] public section
 
 /-! # Geometric bounds below the regularization scale -/
 

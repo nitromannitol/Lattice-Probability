@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.ManyGoodCount at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Prob.BinomialGM
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import LatticeProb.LQG.Metric.Prob.BinomialGM
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.15, Step 4 (GM.S4.10): binomial domination, Hoeffding and the `o^∞_ε(ε)` rate
@@ -175,7 +179,6 @@ theorem gm_hoeffding_superpoly {a β θ ω : ℝ} (ha : 0 < a) (hθ : 0 < θ) (h
   have : a / 4 * ε ^ (-(β - 2 * θ)) ≤ 2 * ((ε ^ θ - ε ^ ω) ^ 2 * (⌊a * ε ^ (-β)⌋₊ : ℝ)) := by
     rw [← hpow]; nlinarith
   linarith
-
 
 open scoped Classical in
 /-- **GM Lemma 4.15, Step 4 with the rate** (l. 2189–2211, GM (4.44) from (4.43)): with

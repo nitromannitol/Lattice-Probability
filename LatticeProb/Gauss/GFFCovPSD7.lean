@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovPSD6
-import LatticeProb.Gauss.GFFExistence
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovPSD6
+public import LatticeProb.Gauss.GFFExistence
+
+@[expose] public section
 
 /-!
 # Positive semidefiniteness of the whole-plane covariance (assembly)

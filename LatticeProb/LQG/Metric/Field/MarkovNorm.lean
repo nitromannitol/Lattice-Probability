@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovNorm at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Field.MarkovExt
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovExt
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Normalized pairings and independence of the two parts (task P2-MARKOV, part 8)

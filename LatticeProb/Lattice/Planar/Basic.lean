@@ -1,5 +1,9 @@
 /- Adapted from nitromannitol/rotor-23, Apache-2.0; copyright 2026 Ahmed Bou-Rabee and Yuval Peres. -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace LatticeProb.Lattice.Planar
 

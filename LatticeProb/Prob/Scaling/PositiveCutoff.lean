@@ -2,7 +2,11 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.BoundedFunctionalLift
+module
+
+public import LatticeProb.Prob.Scaling.BoundedFunctionalLift
+
+@[expose] public section
 
 open Set MeasureTheory
 noncomputable section

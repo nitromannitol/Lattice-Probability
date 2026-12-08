@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLFPPAS.Field.RadialHeatIdentity at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsNormalizedWholePlaneGFF
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedPolar
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsNormalizedWholePlaneGFF
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedPolar
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
+
+@[expose] public section
 
 /-!
 # Radial integration for the heat field

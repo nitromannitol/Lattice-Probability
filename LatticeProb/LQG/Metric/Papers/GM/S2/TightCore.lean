@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightCore at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.CompactOpen
+module
+
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.CompactOpen
+
+@[expose] public section
 
 /-!
 # GM S2.4, abstract core: uniform smallness on a compact set of laws (task P2-TIGHT)

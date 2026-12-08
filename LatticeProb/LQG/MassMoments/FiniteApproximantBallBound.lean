@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MassMoments.FiniteApproximantCompactBound
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import LatticeProb.LQG.MassMoments.FiniteApproximantCompactBound
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
+@[expose] public section
 
 /-! # Ball bounds for finitely many LQG approximants -/
 

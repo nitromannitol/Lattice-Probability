@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Regularity at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.CONFResults
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.CONFResults
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+
+@[expose] public section
 
 /-!
 # GM §4.3: the global regularity event `ℰ_𝕣` (WP-M2h)

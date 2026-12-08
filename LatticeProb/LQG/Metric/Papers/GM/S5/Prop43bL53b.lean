@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43bL53b at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bL53
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43bL53
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Meas
+
+@[expose] public section
 
 /-!
 # Towards GM Lemma 5.3: `𝔈_r` is a.s. a function of internal metrics and the stopped geodesic

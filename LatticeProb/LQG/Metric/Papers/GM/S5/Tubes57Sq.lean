@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes57Sq at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57SqMain
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57SqMain
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.7 for square tubes (task P2-M2L3, decision D66)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.Poincare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Lattice
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Lattice
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-!
 # The mod-2 discrete Poincaré lemma on `ℤ^d` (HA5 D7(i))

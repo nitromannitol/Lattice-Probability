@@ -2,10 +2,14 @@
    source module QuantumZipper.Proofs.LQG.AllOffsetsBasic at commit fdb5cad; only the module paths of local imports are changed; unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryVague
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryExistence
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.BoundaryVague
+
+@[expose] public section
 
 /-!
 # M4-B4, part 1: circle values at arbitrary radii and the two-radius lemma at an offset

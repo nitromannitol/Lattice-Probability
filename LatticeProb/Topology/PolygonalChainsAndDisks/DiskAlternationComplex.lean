@@ -7,7 +7,11 @@ closed round annulus `closedBall x t \ ball x s`, a continuum disjoint from two 
 cannot meet the outer circle at two points alternating with their outer points: the two crossing
 continua, joined through the centre by two radii of the inner disk, form a continuum of the disk.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskAlternation
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskAlternation
+
+@[expose] public section
 
 open Set Metric Complex
 

@@ -3,7 +3,12 @@
 Moved from Parking-Sharpness.
 Later edits: deprecated lemma names are replaced.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 open MeasureTheory Filter Topology
 namespace LatticeProb.Scaling.VanishingMass
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut2UV at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Final
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FTop
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Final
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55Det
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FTop
+
+@[expose] public section
 
 /-!
 # GM §5.5: the metrics `D_{h−φ}`, `D̃_{h−φ}` at the points `u, v` (GM (5.42), (5.43), (5.45))
@@ -112,7 +116,6 @@ lemma range_geod_subset_ball_m2m2 {e : ContMetric} (hlen : e.IsLength) {u v : �
   have := hsph q hq
   rw [lt_div_iff₀ hκ0] at hq'
   linarith
-
 
 section uv
 

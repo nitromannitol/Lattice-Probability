@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatMollifyVar at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Statement.GFF
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower3
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
+@[expose] public section
 
 /-!
 # A crude bound on the log-covariance of bounded compactly supported functions (P2-FHEAT)

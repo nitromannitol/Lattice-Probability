@@ -1,22 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5Independence at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Nested
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Nested
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistance
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -64,7 +56,6 @@ theorem extDet_preimage {n : ℕ} (S : Finset (DGFFSite n)) {E : Set (EuclideanS
 theorem ExtDet.inter {n : ℕ} {S : Finset (DGFFSite n)} {E F : Set (EuclideanSpace ℝ (DGFFSite n))}
     (hE : ExtDet S E) (hF : ExtDet S F) : ExtDet S (E ∩ F) := fun h h' hh =>
   and_congr (hE h h' hh) (hF h h' hh)
-
 
 theorem annDet_extDet {n : ℕ} {z : ℤ × ℤ} {j k : ℕ} (hjk : j < k) (hkn : k ≤ n)
     (hj : GoodScale n z j) {B : Set (EuclideanSpace ℝ (DGFFSite (n - j)))} (hB : AnnDet B) :

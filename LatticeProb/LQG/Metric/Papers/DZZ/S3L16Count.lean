@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L16Count at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Var
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Var
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.16: union bound over `𝓑(B, 2^{-k})` (P2-DZZ312)

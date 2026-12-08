@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.T1_4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.T1_4Det
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412b440
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.T1_4Det
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412b440
+
+@[expose] public section
 
 /-!
 # CONF Theorem 1.4 (`thm-finite-geo0`; GM Theorem 2.15)

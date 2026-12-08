@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.WedgeToolkit at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Regularization
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
-import LatticeProb.LQG.QuantumZipper.LQG.Wedge
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.LinearAlgebra.Complex.Determinant
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Regularization
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+public import LatticeProb.LQG.QuantumZipper.LQG.Wedge
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.LinearAlgebra.Complex.Determinant
+
+@[expose] public section
 
 /-!
 # Wedge toolkit (blueprint `SECTION5_BLUEPRINT.md`, node B4 (a) and (d))

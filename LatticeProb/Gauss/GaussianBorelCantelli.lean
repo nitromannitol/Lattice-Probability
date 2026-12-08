@@ -1,6 +1,10 @@
-import Mathlib.Probability.Distributions.Gaussian.Real
-import Mathlib.Probability.Moments.Basic
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Probability.Moments.Basic
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+
+@[expose] public section
 
 /-!
 # Borel-Cantelli for centred Gaussians with linearly growing variance

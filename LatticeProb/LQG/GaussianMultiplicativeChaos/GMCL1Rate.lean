@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCThinPart
+
+@[expose] public section
 
 /-!
 # L¹ rate of the dyadic increments of circle-average Gaussian multiplicative chaos

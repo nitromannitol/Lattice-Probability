@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Zipper.SWCoreN2Main at commit fdb5cad; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.SWCoreN2Chain
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.SWCoreN2Chain
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

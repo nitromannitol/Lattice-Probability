@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
+
+@[expose] public section
 
 /-!
 # The scale-ratio `L¹` increment bound, uniformly over whole-plane Gaussian free fields

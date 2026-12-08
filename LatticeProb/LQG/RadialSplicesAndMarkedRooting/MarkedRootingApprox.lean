@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.GaussianTilt
-import LatticeProb.Gauss.CircleAverageApprox2
+module
+
+public import LatticeProb.Gauss.GaussianTilt
+public import LatticeProb.Gauss.CircleAverageApprox2
+
+@[expose] public section
 
 /-!
 # Approximate Palm identity for circle-average approximations of the LQG area measure

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47MeasA at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
-import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
-import LatticeProb.LQG.Metric.Field.MarkovZBIndep
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
-import LatticeProb.LQG.Metric.Meas.Geod
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
+public import LatticeProb.LQG.Metric.Field.MarkovZBIndep
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+public import LatticeProb.LQG.Metric.Meas.Geod
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7: measurability inputs on a complete probability space (D70, `decisions/DEC-47.md`)

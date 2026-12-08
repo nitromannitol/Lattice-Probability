@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5XCell at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XSq
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XRec
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Mono
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinGeom
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XSq
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5XRec
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5Mono
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinGeom
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.5: cells of grid squares and the count of a crossing (P2-DEC84, D84)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirGreen at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirCK
-import LatticeProb.LQG.Metric.Field.GreenSquare2
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirCK
+public import LatticeProb.LQG.Metric.Field.GreenSquare2
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+
+@[expose] public section
 
 /-!
 # DGo Lemma 3.1 on a square: `ĥ^D_δ` has the covariance of the circle averages of a zero-boundary

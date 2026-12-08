@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108M7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M6
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M6
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M1
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 3: S-cont-law for condition 2 of `E^U` (`CONFEUSContLaw`)

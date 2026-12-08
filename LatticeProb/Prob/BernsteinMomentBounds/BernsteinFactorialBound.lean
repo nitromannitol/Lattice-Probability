@@ -13,7 +13,11 @@ factorial-Bernstein `r`-th moment bound
 
   `(∫ |S|^r dμ)^{1/r} ≤ 32 (√(r v) + r a)`.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialClause
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialClause
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped NNReal ENNReal

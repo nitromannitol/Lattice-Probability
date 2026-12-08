@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11R4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11R3
-import LatticeProb.LQG.Metric.Papers.DG.S3L11V
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11R3
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11V
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.11 for vertical rectangles at `μ = μ_ĥ`: geometry of the reflection (P2-DG105r)

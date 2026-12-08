@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53GA1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J8
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53V1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Reg
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53V1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Reg
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1: geometric glue G-G3, G-A1, G-G1 (P2-DZZ53GA, DEC-131-IF §3)

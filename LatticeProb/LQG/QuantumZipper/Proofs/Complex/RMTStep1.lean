@@ -5,9 +5,13 @@ Copyright (c) 2026 The quantum-zipper authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: quantum-zipper (EXT-CA node M1)
 -/
-import Mathlib.Analysis.Complex.RiemannMapping
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Analysis.Calculus.Deriv.Shift
+module
+
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+
+@[expose] public section
 
 /-!
 # Riemann mapping theorem, step 1, from holomorphic square roots (EXT-CA node M1)

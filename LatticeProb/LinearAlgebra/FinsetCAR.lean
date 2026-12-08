@@ -4,9 +4,11 @@
 The literal signed sums are transported from the recursive subset matrices.
 -/
 
-import LatticeProb.LinearAlgebra.FiniteSubsetContraction
+module
 
+public import LatticeProb.LinearAlgebra.FiniteSubsetContraction
 
+@[expose] public section
 
 namespace LatticeProb.SubsetContraction
 open scoped BigOperators Classical Matrix

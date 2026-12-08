@@ -11,9 +11,13 @@ every `λ ℓ_i` stays in the range.  From the exponential form of
 for a coordinate-Lipschitz function of the whole configuration, and its
 Bernstein tail by Chernoff.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.SubGaussian
-import LatticeProb.Prob.MomentInequalities.EfronStein
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.SubGaussian
+public import LatticeProb.Prob.MomentInequalities.EfronStein
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -80,7 +84,6 @@ theorem weighted_exp_conc_mgf (θ₀ K₀ : ℝ) (hθ₀ : 0 < θ₀) :
     unfold lTwoNorm
     exact Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)
   rw [hsq]
-
 
 /-! ### The two norms of the weight vector -/
 

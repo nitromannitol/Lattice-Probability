@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6DiamLvl at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamDet
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Max
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6DiamDet
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Max
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Up
+
+@[expose] public section
 
 /-!
 # DDDF Prop 27, Step 1: one scale of the chaining sum (task P2-DDDF6d)

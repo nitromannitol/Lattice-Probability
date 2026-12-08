@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47Final at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
-import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
-import LatticeProb.LQG.Metric.Field.MarkovZBIndep
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsA
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsW
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsG
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsZ
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
+public import LatticeProb.LQG.Metric.Field.MarkovZBIndep
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsA
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsW
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsG
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsZ
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7, (4.12) ⇒ (4.13) at `𝓕_k` with the traces `hA` and `𝕨 ∉ 𝓑^•_{t_k}` discharged

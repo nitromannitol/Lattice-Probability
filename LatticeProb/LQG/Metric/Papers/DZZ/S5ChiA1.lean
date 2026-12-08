@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5ChiA1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
+
+@[expose] public section
 
 /-!
 # Explicit failure rates for DZZ's "with high probability" steps (D129, packet P-129A, part 1)

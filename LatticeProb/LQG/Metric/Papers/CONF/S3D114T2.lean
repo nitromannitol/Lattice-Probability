@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114T2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114T1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D110C
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114T1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D110C
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: CONF (3.25) on one piece

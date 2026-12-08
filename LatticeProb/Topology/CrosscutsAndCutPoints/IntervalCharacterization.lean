@@ -1,10 +1,14 @@
-import Mathlib.Order.CountableDenseLinearOrder
-import Mathlib.Order.CompleteLatticeIntervals
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Order.CountableDenseLinearOrder
+public import Mathlib.Order.CompleteLatticeIntervals
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 /-!
 # The order characterisation of the unit interval

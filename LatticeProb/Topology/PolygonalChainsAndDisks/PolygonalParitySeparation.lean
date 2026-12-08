@@ -8,9 +8,11 @@ set joining the two local sides, and choose the nonlevel ray direction from the
 finite edge family. For cyclic vertex lists, closedness is derived by endpoint
 cancellation. No separation or general-position assumption is required.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParity
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParity
 
+@[expose] public section
 
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity

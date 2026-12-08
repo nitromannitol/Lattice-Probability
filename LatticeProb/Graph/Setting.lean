@@ -9,8 +9,12 @@ component of a vertex in a set.
 it and `supStopValue` is `sup_τ E_x[S_τ | ξ]` over bounded stopping times, both
 in `[0,∞]`, so that the paper's `= ∞` is a value and not a junk real.
 -/
-import LatticeProb.Graph.Walk
-import LatticeProb.Graph.Scenery
+module
+
+public import LatticeProb.Graph.Walk
+public import LatticeProb.Graph.Scenery
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

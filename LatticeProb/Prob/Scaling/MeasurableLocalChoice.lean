@@ -2,7 +2,11 @@
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+module
+
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+
+@[expose] public section
 
 open MeasureTheory Set
 namespace LatticeProb.Scaling.MeasurableLocalChoice

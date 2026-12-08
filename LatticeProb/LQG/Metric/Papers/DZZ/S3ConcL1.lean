@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcL1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcI1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+
+@[expose] public section
 
 /-!
 # D124 packet I3, part 1: DZZ's sandwich on the mixed samples (P2-DZZI3)

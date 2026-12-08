@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageDyadicSum
+module
+
+public import LatticeProb.Gauss.CircleAverageDyadicSum
+
+@[expose] public section
 
 /-!
 # Finite sums of one-point tails over dyadic grids

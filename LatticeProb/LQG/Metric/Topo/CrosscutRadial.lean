@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.CrosscutRadial at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoEilenberg
+
+@[expose] public section
 
 /-!
 # Crosscuts by circle arcs, part I: radial projection and collars

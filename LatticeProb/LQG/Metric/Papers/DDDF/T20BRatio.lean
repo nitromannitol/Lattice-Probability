@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BRatio at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRect
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BMom
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
+
+@[expose] public section
 
 /-!
 # DDDF (5.69): moments of `max L(R^L) / min L(R^S)` at scale `2^{-K}` (task P2-DDDFT20b)

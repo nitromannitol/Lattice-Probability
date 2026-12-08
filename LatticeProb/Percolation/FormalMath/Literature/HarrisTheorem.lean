@@ -6,10 +6,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Analysis.SpecificLimits.Basic
-import LatticeProb.Percolation.FormalMath.Literature.InequalitiesProofs
-import LatticeProb.Percolation.FormalMath.Literature.RSWLemma
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.InequalitiesProofs
+public import LatticeProb.Percolation.FormalMath.Literature.RSWLemma
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Harris' theorem `θ(1/2) = 0` on `ℤ²`: proof of `harris_theta_half`

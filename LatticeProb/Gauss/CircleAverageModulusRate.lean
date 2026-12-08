@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.CircleAverageModulus
-import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovModulusRate
+module
+
+public import LatticeProb.Gauss.CircleAverageModulus
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovModulusRate
+
+@[expose] public section
 
 /-!
 # A quantitative modulus of the rescaled circle-average process on one box

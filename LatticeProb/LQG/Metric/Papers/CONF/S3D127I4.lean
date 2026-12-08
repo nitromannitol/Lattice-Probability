@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127I4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127I3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127G6
-import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127I3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127G6
+public import LatticeProb.LQG.Metric.Papers.CONF.S3Sec3W2
+
+@[expose] public section
 
 /-!
 # (L4) of D127: the white-noise model `CONFZBCoarseModel` and CONF Lemma 2.10 at `confU`

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.IterateT42 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.IterateUnion
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.IterateUnion
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStab
+
+@[expose] public section
 
 /-!
 # GM Theorem 4.2: the union bound with the grid count, and the far-witness lemma

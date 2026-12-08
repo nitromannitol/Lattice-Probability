@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirCoupling at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDirGreen
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN3
+
+@[expose] public section
 
 /-!
 # DGo Lemma 3.1 on a square, coupling form: `ĥ^D_δ(v)` is the circle average of `h^D = zbX W`

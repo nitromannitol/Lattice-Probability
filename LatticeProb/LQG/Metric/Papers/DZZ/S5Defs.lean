@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Defs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Glue
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32X
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Glue
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls0
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32X
+
+@[expose] public section
 
 /-!
 # DZZ §5–§6: boxes, restricted distances, the exponent statements of Lemmas 5.3, 5.4, 6.1, and

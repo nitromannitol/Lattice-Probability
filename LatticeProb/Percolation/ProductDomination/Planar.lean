@@ -21,8 +21,12 @@ of density `ρ` is the image of Bernoulli site percolation of density `ρ`.
   field of density `1/8`, in the consumer vocabulary, with no remaining hypothesis.
 -/
 
-import LatticeProb.Percolation.ProductDomination
-import LatticeProb.Percolation.LSSThinRotorMatch
+module
+
+public import LatticeProb.Percolation.ProductDomination
+public import LatticeProb.Percolation.LSSThinRotorMatch
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal

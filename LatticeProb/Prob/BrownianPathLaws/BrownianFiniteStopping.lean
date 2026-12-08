@@ -3,7 +3,11 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
 
-import LatticeProb.Prob.BrownianPathLaws.BrownianWeakMarkovPath
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianWeakMarkovPath
+
+@[expose] public section
 
 /-!
 # Brownian Markov identity at finitely valued stopping times

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39G1 at commit fdb5cad; only the module paths of local imports are changed; unused simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39Exp
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39Markov
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39Exp
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39Markov
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

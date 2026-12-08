@@ -1,8 +1,12 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingTilt
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingScaling
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.DilatedMarks
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.DilatedLIntegral
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingTilt
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingScaling
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.DilatedMarks
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.DilatedLIntegral
+
+@[expose] public section
 
 /-!
 # The marked rooting identity on a ball of radius `2^j`

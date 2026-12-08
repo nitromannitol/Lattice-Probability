@@ -2,60 +2,48 @@
    source module SupercriticalLQGUniqueness.Uniqueness.Objects.Producer.BLb at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import LatticeProb.LQG.Metric.Topo.Shortcut
-import LatticeProb.LQG.Metric.Topo.CrosscutRadial
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import Mathlib.Order.Interval.Set.Union
-import LatticeProb.LQG.Metric.Metric.CurveLength
-import LatticeProb.LQG.Metric.Metric.Internal
-import LatticeProb.LQG.Metric.Metric.WeylConcat
-import LatticeProb.LQG.Metric.Metric.CurveNatural
-import LatticeProb.LQG.Metric.Topo.RectCross
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import LatticeProb.LQG.Metric.Papers.GM.S6.GeodSelN
-import LatticeProb.LQG.Metric.Field.CircleAvgGauss
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Field.CircleAvgLaw
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
-import LatticeProb.LQG.Metric.Field.CircleAvgProc
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import Mathlib
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI2
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import LatticeProb.LQG.Metric.Topo.Shortcut
+public import LatticeProb.LQG.Metric.Topo.CrosscutRadial
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import Mathlib.Order.Interval.Set.Union
+public import LatticeProb.LQG.Metric.Metric.CurveLength
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import LatticeProb.LQG.Metric.Metric.WeylConcat
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
+public import LatticeProb.LQG.Metric.Topo.RectCross
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import LatticeProb.LQG.Metric.Papers.GM.S6.GeodSelN
+public import LatticeProb.LQG.Metric.Field.CircleAvgGauss
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
+public import LatticeProb.LQG.Metric.Field.CircleAvgProc
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import Mathlib
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 

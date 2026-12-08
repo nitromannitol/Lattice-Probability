@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53W1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L7
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H5
-import LatticeProb.LQG.Metric.Papers.DZZ.S5InputsW1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiD1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53H5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5InputsW1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiD1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1 as an expectation leaf, and the wiring of `hbadB` (P2-DZZ53W, D131 P-131W)

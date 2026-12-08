@@ -7,9 +7,11 @@ matrix; its inverse contains the row differences, and the ordinary signed
 Jacobi identity supplies the complementary minor. Independent full orders
 retain their literal permutation sign, with no proper-minor invertibility.
 -/
-import LatticeProb.LinearAlgebra.ZeroSumBorderInverse
+module
 
+public import LatticeProb.LinearAlgebra.ZeroSumBorderInverse
 
+@[expose] public section
 
 namespace LatticeProb.LinearAlgebra
 

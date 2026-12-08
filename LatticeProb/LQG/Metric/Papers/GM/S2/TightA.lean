@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightA at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+
+@[expose] public section
 
 /-!
 # GM S2.4a, S2.4b, S2.4b′: crossing lower bounds and uniform moduli (task P2-TIGHT)

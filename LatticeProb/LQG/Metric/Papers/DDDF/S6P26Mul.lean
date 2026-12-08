@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Mul at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sup
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Sup
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+
+@[expose] public section
 
 /-!
 # DDDF (5.75): the pathwise weak supermultiplicativity (task P2-DDDF6b)

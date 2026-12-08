@@ -1,14 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatWholePlaneZBVersion at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinSetup
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinSetup
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

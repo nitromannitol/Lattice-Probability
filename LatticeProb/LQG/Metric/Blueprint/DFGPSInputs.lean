@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.DFGPSInputs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSExistence
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+
+@[expose] public section
 
 /-!
 # Blueprint: the DDDF results DFGPS §2 cites (task P2-BP-DF)

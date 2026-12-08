@@ -14,7 +14,11 @@ process.
 
 Nothing here is a new external input; the file is not imported by the root.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Finset
 open scoped NNReal ENNReal

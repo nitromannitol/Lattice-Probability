@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1RoundSourceCutoffRaw at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRoundCutoffTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceSmallCutoffTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBXbigRealUniform
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceRoundCutoffTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceSmallCutoffTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBXbigRealUniform
+
+@[expose] public section
 
  
 

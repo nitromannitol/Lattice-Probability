@@ -17,8 +17,12 @@ using the Bochner layer-cake identity `∫ Y^r dμ = ∫_0^∞ r t^{r-1} μ{Y �
 
   `(∫ Y^r dμ)^{1/r} ≤ 32 (√(r v) + r a)`.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinLayerCake
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinIntegrate
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinLayerCake
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinIntegrate
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped NNReal ENNReal

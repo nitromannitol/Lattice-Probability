@@ -1,7 +1,11 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellSquareCover
-import LatticeProb.LQG.InternalMetric.InternalDiamFinite
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareBorelCantelli
-import LatticeProb.Analysis.PowerAndExponentialBounds.ExpWeightedTailSummable
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellSquareCover
+public import LatticeProb.LQG.InternalMetric.InternalDiamFinite
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareBorelCantelli
+public import LatticeProb.Analysis.PowerAndExponentialBounds.ExpWeightedTailSummable
+
+@[expose] public section
 
 /-!
 # Summability of the weighted internal diameters of the exponential shells

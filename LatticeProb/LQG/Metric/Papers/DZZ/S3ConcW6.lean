@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW3
+
+@[expose] public section
 
 /-!
 # Walled DZZ Proposition 3.17 at a dyadic wall from the walled (Eq.boundDprime) (P2-DZZCONCW)

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 /-!
 # Measures determined by integrals of continuous compactly supported functions

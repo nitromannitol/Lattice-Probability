@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V18 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V17
-import LatticeProb.LQG.Metric.Papers.LM.T1_7E5
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V17
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7E5
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, limit `ε → 0`: integrability (LM Lemma 5.1) and the square count

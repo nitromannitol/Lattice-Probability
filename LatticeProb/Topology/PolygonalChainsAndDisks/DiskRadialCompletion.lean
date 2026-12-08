@@ -6,9 +6,11 @@ the two original outward radial segments. This retains a literal doubled first
 vertex, nondegenerate edges, and a remaining trace disjoint from the first
 circle endpoint. The whole completion need not be simple for crossing parity.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointGeometry
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointGeometry
 
+@[expose] public section
 
 open Set
 namespace LatticeProb.Topology

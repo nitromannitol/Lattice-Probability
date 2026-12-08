@@ -2,17 +2,21 @@
    source module QuantumZipper.Proofs.GFF.ZeroRegBoundary at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegularization
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Probability.Kernel.MeasurableLIntegral
-import Mathlib.Probability.Moments.SubGaussian
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.PSeries
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegularization
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Probability.Kernel.MeasurableLIntegral
+public import Mathlib.Probability.Moments.SubGaussian
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # RG-2 (REG-BDRY): regularization of the zero-boundary GFF at measures touching `ℝ`

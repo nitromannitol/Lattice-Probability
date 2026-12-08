@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.CurveLength at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.LiminfLimsup
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.LiminfLimsup
+
+@[expose] public section
 
 /-!
 # Length of a curve (GM §1.2)

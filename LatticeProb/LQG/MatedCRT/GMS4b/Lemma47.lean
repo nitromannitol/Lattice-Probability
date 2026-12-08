@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMS4b.Lemma47 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMS4b.Window
-import LatticeProb.LQG.MatedCRT.GMS4b.Interfaces
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Bookkeeping
+module
+
+public import LatticeProb.LQG.MatedCRT.GMS4b.Window
+public import LatticeProb.LQG.MatedCRT.GMS4b.Interfaces
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Bookkeeping
+
+@[expose] public section
 
 /-!
 # [18] Lemma 4.7: the outer localized degree

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L4_Meas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L4_Trans
-import LatticeProb.LQG.Metric.Papers.LM.L3_1N2
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L4_Trans
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1N2
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_2Meas
+
+@[expose] public section
 
 /-!
 # LM Lemma 4.1: the event `E_r(z)` is determined by the rescaled internal metrics (task P2-LM42)

@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainLower
+
+@[expose] public section
 
 /-!
 # Weighted chain sums of local internal metrics below the length of a path

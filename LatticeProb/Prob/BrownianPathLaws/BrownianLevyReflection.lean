@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianMax
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSmallBall
-import LatticeProb.Gauss.TailMills
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMax
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSmallBall
+public import LatticeProb.Gauss.TailMills
+
+@[expose] public section
 
 /-!
 # Lévy's reflection inequality for Brownian motion

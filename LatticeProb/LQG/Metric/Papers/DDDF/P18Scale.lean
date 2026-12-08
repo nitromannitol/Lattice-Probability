@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Scale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
-import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P16Indep
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+
+@[expose] public section
 
 /-!
 # DDDF (2.30): scaling of crossing lengths (input of DDDF Proposition 18, Step 2)

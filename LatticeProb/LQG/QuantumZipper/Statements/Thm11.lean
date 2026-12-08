@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Statements.Thm11 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
-import LatticeProb.LQG.QuantumZipper.Field.Law
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
+public import LatticeProb.LQG.QuantumZipper.Field.Law
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Theorem 1.1 (forward coupling; SLE/GFF, "AC geometry")

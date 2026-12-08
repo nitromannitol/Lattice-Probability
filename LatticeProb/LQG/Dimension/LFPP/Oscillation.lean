@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Oscillation at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+
+@[expose] public section
 
 /-!
 # Node `L37` (`Draft.Oscillation37`): oscillation and segment average of `h_ε`

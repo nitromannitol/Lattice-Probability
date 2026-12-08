@@ -15,12 +15,16 @@ counterpart of the lazy statements `LatticeProb.gR_one_dim_le`,
 factor of `√2` per coordinate coming from the parity of the one-dimensional
 walk.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
-import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

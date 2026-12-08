@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4Enlarge at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
+
+@[expose] public section
 
 /-!
 # GM Theorem 4.2 with `λ₃ = λ₄` (DEC-89, packet F)

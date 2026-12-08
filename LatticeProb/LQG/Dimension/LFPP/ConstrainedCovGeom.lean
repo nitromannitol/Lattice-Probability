@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ConstrainedCovGeom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovAux
-import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovPoly
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovAux
+public import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovPoly
+
+@[expose] public section
 
 /-!
 # Geometry of the constrained configuration for small `δ`

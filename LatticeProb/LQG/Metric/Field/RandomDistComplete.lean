@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.RandomDistComplete at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.LocallyConvex.Barrelled
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.MetricSpace.Polish
+module
+
+public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.MetricSpace.Polish
+
+@[expose] public section
 
 /-!
 # `𝓓_K(ℂ)` is a Fréchet space: completeness and the Banach–Steinhaus theorem

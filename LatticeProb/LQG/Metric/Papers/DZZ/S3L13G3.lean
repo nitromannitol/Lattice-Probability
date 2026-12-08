@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13G3 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13, cell geometry III: the door, vertical contact (P2-DZZ313G)

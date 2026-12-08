@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412jComp at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasC
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Meas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Meas
+
+@[expose] public section
 
 /-!
 # D70 completion transfer for GM Proposition 4.12 (`GMP4_12AtC → GMP4_12At`)

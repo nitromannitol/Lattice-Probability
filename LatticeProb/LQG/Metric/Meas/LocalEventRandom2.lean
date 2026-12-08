@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Meas.LocalEventRandom2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+module
+
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+
+@[expose] public section
 
 /-!
 # Local events of a random local set: Lusin separation on each hull piece (task P2-E2R)

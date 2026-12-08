@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMS3.Energy at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.Harmonic.Graph
-import LatticeProb.LQG.MatedCRT.Frozen.Deg
+module
+
+public import LatticeProb.LQG.MatedCRT.Harmonic.Graph
+public import LatticeProb.LQG.MatedCRT.Frozen.Deg
+
+@[expose] public section
 
 /-!
 # Dirichlet energy on finite sub-graphs and the Dirichlet principle

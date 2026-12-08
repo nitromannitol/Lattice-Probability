@@ -2,15 +2,19 @@
    source module MatedCRTHarmonic.CellFamily.ProducersCellCoupling at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
-import LatticeProb.LQG.MatedCRT.Frozen.IsCellCoupling
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.Adj
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
-import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+module
+
+public import LatticeProb.LQG.MatedCRT.CellFamily.Interfaces
+public import LatticeProb.LQG.MatedCRT.Frozen.IsCellCoupling
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.Adj
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTEdge
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIsLocallyFinite
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTGraph
+public import LatticeProb.LQG.MatedCRT.Implementation.MatedCRTGraphConnected
+
+@[expose] public section
 
 /-!
 # Graph-connectivity and looplessness producers from the mated-CRT cell coupling

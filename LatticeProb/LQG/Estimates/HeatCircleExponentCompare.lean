@@ -1,10 +1,14 @@
-import LatticeProb.LQG.Estimates.HeatCircleAverageSup
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.ExponentTransfer
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.PositiveHeatTrunc
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleLaw
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Exponent
+module
+
+public import LatticeProb.LQG.Estimates.HeatCircleAverageSup
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.ExponentTransfer
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.PositiveHeatTrunc
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleLaw
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CoupledGFF
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Exponent
+
+@[expose] public section
 
 /-!
 # Heat-kernel and circle-average Liouville first passage percolation share their exponent

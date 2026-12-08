@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.WedgeMeasurable at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurable
-import LatticeProb.LQG.QuantumZipper.LQG.Wedge
-import Mathlib.Probability.BrownianMotion.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurable
+public import LatticeProb.LQG.QuantumZipper.LQG.Wedge
+public import Mathlib.Probability.BrownianMotion.Basic
+
+@[expose] public section
 
 /-!
 # WEDGE-MEAS (AUDIT-2, M1): measurability of the reference wedge data map

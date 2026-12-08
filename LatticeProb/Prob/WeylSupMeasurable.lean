@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Suprema over a set of a lower semicontinuous random field: countable reduction and a.e. measurability

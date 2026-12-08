@@ -18,8 +18,12 @@ coordinate in turn to squeeze `G(n·1)/n^d` between `G(m·1)/m^d + d C m / n` fo
 a Fekete-type lemma on this bound gives the limit.
 
 -/
-import LatticeProb.Prob.ErgodicTheorems.Kingman
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Prob.ErgodicTheorems.Kingman
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 
@@ -61,7 +65,6 @@ private theorem update_mul_add_le_mul_update_add {d : ℕ} (G : (Fin d → ℕ) 
       rw [show (n + 1) * m + r = m + (n * m + r) by ring_nf]
       push_cast
       linarith [hsub k i m (n * m + r), ih]
-
 
 -- Product bound. Finset.prod_update_of_mem (Finset.mem_univ i) splits off the factor r:
 -- ∏ l, update v i r l = r * ∏ l ∈ univ \ {i}, v l.  Since S ⊆ univ.erase i (hi),
@@ -149,7 +152,6 @@ private theorem pow_card_mul_prod_update_le {d : ℕ} (S : Finset (Fin d)) (i : 
     (q : ℝ) ^ S.card * ∏ l, ((Function.update (fun l => if l ∈ S then m else n) i r l : ℕ) : ℝ)
       ≤ r * (n : ℝ) ^ (d - 1) := by
   exact pow_card_mul_prod_update_le_core S i hi q m n r hqm
-
 
 -- Induction step over the set S of coordinates already shrunk from n = q*m+r to m.
 -- v S i = n (hi), so G (v S) = G (update (v S) i (q*m+r)) (Function.update_eq_self); apply
@@ -247,7 +249,6 @@ private theorem pow_card_insert_mul_le_step_add {d : ℕ} (G : (Fin d → ℕ) �
   rw [Finset.card_insert_of_notMem hi, pow_succ]; push_cast; exact pow_card_mul_le_step_add G C hC0
       hC hsub q m r S i hi
 
-
 -- Finset.induction_on S: empty: simp (v ∅ = fun _ => n, card 0); insert i S:
 -- pow_card_insert_mul_le_step_add,
 -- Finset.card_insert_of_notMem, push_cast, linarith.
@@ -267,7 +268,6 @@ private theorem const_le_pow_card_mul_add_sum {d : ℕ} (G : (Fin d → ℕ) →
     rw [Finset.card_insert_of_notMem hi] at h3 ⊢
     push_cast at h3 ih ⊢
     linarith
-
 
 -- const_le_pow_card_mul_add_sum with S = univ (simp: Finset.mem_univ, Finset.card_univ,
 -- Fintype.card_fin),
@@ -335,7 +335,6 @@ private theorem div_pow_le_div_pow_add_div {d : ℕ} (hd : 1 ≤ d) (G : (Fin d 
   rw [div_le_iff₀ hnpow, hexp]
   linarith [h4, hA, hB]
 
-
 -- L := ⨅ m, a (m + 1) (bounded below by 0: ⟨0, Set.forall_mem_range.2 fun m => ha0 _⟩).
 -- For n ≥ 1: L ≤ a n by ciInf_le with index n - 1 (Nat.sub_add_cancel).
 /-- `⨅ m, a (m+1) ≤ a n` for `n ≥ 1`. -/
@@ -345,7 +344,6 @@ private theorem iInf_succ_le (a : ℕ → ℝ) (ha0 : ∀ n, 0 ≤ a n) (n : ℕ
     ⟨0, Set.forall_mem_range.2 fun m => ha0 _⟩
   have h := ciInf_le hbdd (n - 1)
   rwa [Nat.sub_add_cancel hn] at h
-
 
 -- Given ε > 0: exists_lt_of_ciInf_lt (L < L + ε/2) gives m with a (m+1) < L + ε/2;
 -- choose N ≥ m+1 with K*(m+1)/N < ε/2 (exists_nat_gt; div_lt_iff₀); for n ≥ N use hsub and
@@ -385,7 +383,6 @@ private theorem eventually_lt_iInf_succ_add (a : ℕ → ℝ) (ha0 : ∀ n, 0 �
     (hsub : ∀ m n, 1 ≤ m → m ≤ n → a n ≤ a m + K * m / n) (ε : ℝ) (hε : 0 < ε) :
     ∃ N, ∀ n, N ≤ n → a n < (⨅ m : ℕ, a (m + 1)) + ε := by
   exact eventually_lt_iInf_succ_add_core a ha0 K hK hsub ε hε
-
 
 -- Fekete: ⟨⨅ m, a (m+1), tendsto_order.2 ⟨fun b hb => eventually_atTop.2 ⟨1, fun n hn =>
 -- lt_of_lt_of_le hb (iInf_succ_le ..)⟩, fun b hb => (eventually_lt_iInf_succ_add with ε := b - L)
@@ -439,7 +436,6 @@ private theorem exists_tendsto_of_subadditive (a : ℕ → ℝ) (ha0 : ∀ n, 0 
     ∃ L : ℝ, Tendsto a atTop (𝓝 L) := by
   exact exists_tendsto_of_subadditive_core a ha0 K hK hsub
 
-
 /-! ### Layer A: boxes and the mean functional -/
 
 -- Classical: obtain ⟨C, hC⟩; take max C 0; le_max_left, mul_le_mul_of_nonneg_right
@@ -456,7 +452,6 @@ private theorem exists_nonneg_bound_of_bound {d : ℕ} (f : Finset (Site d) → 
   calc f A ω ≤ C * (A.card : ℝ) := (hC A ω).2
     _ ≤ max C 0 * (A.card : ℝ) := mul_le_mul_of_nonneg_right (le_max_left _ _) (Nat.cast_nonneg _)
 
-
 -- Integrable.of_bound (hmeas A).aestronglyMeasurable (C * A.card) (ae_of_all: Real.norm_eq_abs,
 -- abs_of_nonneg).
 /-- `f A` is integrable, from the pointwise bound `f A ω ≤ C * A.card`. -/
@@ -467,7 +462,6 @@ private theorem integrable_of_bound_card {d : ℕ} (μ : Measure Ω) [IsProbabil
   refine Integrable.of_bound (hmeas A).aestronglyMeasurable (C * A.card) (ae_of_all μ fun ω => ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (hC A ω).1]
   exact (hC A ω).2
-
 
 -- simp_rw [hstat]; then as in LatticeProb.integral_comp_iterate (Kingman.lean):
 -- conv_rhs => rw [← (hτ z).map_eq]; integral_map (hτ z).measurable.aemeasurable
@@ -487,13 +481,11 @@ private theorem integral_map_addRight_eq_integral {d : ℕ} (μ : Measure Ω) (�
       [integral_map (hτ z).measurable.aemeasurable
       (by rw [(hτ z).map_eq]; exact (hmeas A).aestronglyMeasurable)]
 
-
 -- simp [sideBox, Finset.mem_Icc, Pi.le_def, forall_and]; Int.le_sub_one_iff.
 /-- `x ∈ sideBox k` iff each coordinate `x i` lies in `[0, k i)`. -/
 private theorem mem_sideBox_iff {d : ℕ} (k : Fin d → ℕ) (x : Site d) :
     x ∈ sideBox k ↔ ∀ i, 0 ≤ x i ∧ x i < k i := by
   simp [sideBox, Finset.mem_Icc, Pi.le_def, forall_and]
-
 
 -- sideBox, Pi.card_Icc, Int.card_Icc, simp (((k i : ℤ) - 1 + 1 - 0).toNat = k i).
 /-- `(sideBox k).card = ∏ i, k i`. -/
@@ -502,7 +494,6 @@ private theorem card_sideBox {d : ℕ} (k : Fin d → ℕ) : (sideBox k).card = 
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Int.card_Icc]
   simp
-
 
 -- The translate of a box is a box: unfold sideBox latticeBox; ext x;
 -- Finset.mem_map_equiv, Equiv.addRight_symm / Equiv.coe_addRight, Finset.mem_Icc, Pi.le_def,
@@ -519,7 +510,6 @@ private theorem sideBox_map_addRight_eq_latticeBox {d : ℕ} (k : Fin d → ℕ)
   congr 1
   · ext i; simp
   · ext i; simp [add_comm]
-
 
 -- Finset.disjoint_left; x in the first box has x i < a (mem_sideBox_iff at i,
 -- Function.update_self);
@@ -626,7 +616,6 @@ private theorem union_sideBox_update_map_eq_sideBox_update_add {d : ℕ} (k : Fi
       · ext j
         simp
 
-
 -- ⟨⟨0, _, rfl⟩, ⟨0, _, rfl⟩, ⟨_, _, sideBox_map_addRight_eq_latticeBox _ _⟩,
 -- disjoint_sideBox_update_map .., union_sideBox_update_map_eq_sideBox_update_add ..⟩
 -- (sideBox k is definitionally latticeBox 0 (fun i => k i - 1)).
@@ -656,7 +645,6 @@ private theorem isBoxSplit_sideBox_update_add {d : ℕ} (k : Fin d → ℕ) (i :
     union_sideBox_update_map_eq_sideBox_update_add k i a b
   exact ⟨⟨0, _, e1⟩, ⟨0, _, e2⟩, ⟨_, _, e3⟩, e4, e5⟩
 
-
 -- integral_nonneg (fun ω => (hC _ ω).1).
 /-- `0 ≤ ∫ f (sideBox k)`, from the pointwise nonnegativity of `f`. -/
 private theorem integral_sideBox_nonneg {d : ℕ} (μ : Measure Ω) (f : Finset (Site d) → Ω → ℝ)
@@ -664,7 +652,6 @@ private theorem integral_sideBox_nonneg {d : ℕ} (μ : Measure Ω) (f : Finset 
     (hC : ∀ A ω, 0 ≤ f A ω ∧ f A ω ≤ C * A.card) (k : Fin d → ℕ) :
     0 ≤ ∫ ω, f (sideBox k) ω ∂μ := by
   exact integral_nonneg fun ω => (hC (sideBox k) ω).1
-
 
 -- integral_mono_of_nonneg / integral_mono (integrable_of_bound_card, integrable_const) against the
 -- constant
@@ -689,7 +676,6 @@ private theorem integral_sideBox_le_mul_prod {d : ℕ} (μ : Measure Ω) [IsProb
           (ae_of_all μ fun ω => (hC _ ω).2)
     _ = C * (sideBox k).card := hint
     _ = C * ∏ i, (k i : ℝ) := congrArg (fun x => C * x) hcard
-
 
 -- integral_mono (hsub _ _ _ ω (isBoxSplit_sideBox_update_add k i a b)) with integrability
 -- integrable_of_bound_card,
@@ -720,7 +706,6 @@ private theorem integral_sideBox_update_add_le {d : ℕ} (μ : Measure Ω) [IsPr
   · simp only [Pi.add_apply]
     rw [integral_add hA hB, h2]
 
-
 end AKMeanAux
 
 open AKMeanAux in
@@ -745,6 +730,5 @@ theorem akcoglu_krengel_mean (μ : Measure Ω) [IsProbabilityMeasure μ] (d : �
     (fun n => div_nonneg (hG0 _) (pow_nonneg (Nat.cast_nonneg n) d)) ((d : ℝ) * C) hK
     (fun m n hm hmn => div_pow_le_div_pow_add_div hd G C hC0 hG0 hGC hGsub m n hm hmn)
   exact ⟨L, hL⟩
-
 
 end LatticeProb

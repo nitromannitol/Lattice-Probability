@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108M10 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M9
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M9
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 3: condition 1 of `E^U` is an event of `h|_{ℂ∖U}` (`CONFEUOutside1`)

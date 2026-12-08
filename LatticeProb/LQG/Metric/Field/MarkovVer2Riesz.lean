@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovVer2Riesz at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovVer2Poinc
-import LatticeProb.LQG.Metric.Field.MarkovAdmCov
-import Mathlib.Algebra.QuadraticDiscriminant
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovVer2Poinc
+public import LatticeProb.LQG.Metric.Field.MarkovAdmCov
+public import Mathlib.Algebra.QuadraticDiscriminant
+
+@[expose] public section
 
 /-!
 # Riesz vectors of bounded densities: pairing, linearity, variance bound (task P2-MKV)

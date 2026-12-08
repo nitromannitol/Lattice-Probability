@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.ConcentrationLip at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems, unused tactics and simp arguments are removed, and `simpa` becomes `simp` where `simp` already closes the goal. -/
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationMollify
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationMollify
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

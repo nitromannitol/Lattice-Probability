@@ -21,8 +21,12 @@ This is step 1 of the route recorded in `Prob/BernsteinMomentBounds/MartingaleRo
 remaining assembly (Pinelis's induction over the filtration and the factorial-moment
 clause) is recorded in `scratch/pk/bernstein-route.md`.
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.MartingaleRosenthal
-import LatticeProb.Prob.MomentInequalities.PowerIneq
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.MartingaleRosenthal
+public import LatticeProb.Prob.MomentInequalities.PowerIneq
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal

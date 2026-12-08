@@ -4,12 +4,16 @@
 GM Proposition 5.2 (`P5_2`, l. 2731–2752) with every GM-internal input discharged:
 L5.9 (`gm_L5_9`), L5.10 (`gm_L5_10`), L5.8 (`gm_L5_8`), L5.6 (`gm_L5_6_of_geom`), L2.7 (`gm_L2_7`).
 -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.P52Main
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event5LinkRed
-import LatticeProb.LQG.Metric.Papers.GM.S5.L510Final
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56P4
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.P52Main
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event5LinkRed
+public import LatticeProb.LQG.Metric.Papers.GM.S5.L510Final
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes58
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom56P4
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
+
+@[expose] public section
 
 set_option autoImplicit false
 

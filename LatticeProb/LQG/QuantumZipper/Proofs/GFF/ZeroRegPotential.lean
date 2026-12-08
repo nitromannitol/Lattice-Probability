@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.ZeroRegPotential at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+
+@[expose] public section
 
 /-!
 # Folded-circle potentials of the zero-boundary kernel (task RG-0, part 0)

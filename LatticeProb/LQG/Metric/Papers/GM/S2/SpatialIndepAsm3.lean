@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepAsm3 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm2
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepOsc
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCentre
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm2
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepOsc
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCentre
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7, assembly: the good event `{𝔐_z ≤ A}` and the bound on its complement

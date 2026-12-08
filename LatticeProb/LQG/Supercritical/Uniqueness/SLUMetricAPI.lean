@@ -1,23 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SLUMetricAPI at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUSupport
-import LatticeProb.LQG.Metric.Metric.CurveNatural
-import LatticeProb.LQG.Metric.Metric.Internal
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUSupport
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -277,7 +271,6 @@ theorem lowerSemicontinuous_iInf_of_isCompact {K : Set (ℂ × ℂ)}
 
  
 end LSCMetric
-
 
  
 

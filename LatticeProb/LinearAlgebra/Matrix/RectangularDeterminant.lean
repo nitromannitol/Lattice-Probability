@@ -6,9 +6,11 @@ factor. Choices that repeat a row contribute zero, including when the shared
 index carrier is smaller than the square index carrier.
 -/
 
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
 
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+@[expose] public section
 
 namespace Matrix
 open scoped BigOperators Classical

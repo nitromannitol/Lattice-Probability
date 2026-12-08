@@ -14,7 +14,11 @@ the library under that name. The bound by the half-line masses is named
 `lintegral_exp_neg_le_tsum_Iic` here, since `LatticeProb.lintegral_exp_neg_le` is the bound of
 `LatticeProb.Prob.MomentInequalities.LaplaceNegMoment`.
 -/
-import LatticeProb.Prob.MomentInequalities.SubGaussian
+module
+
+public import LatticeProb.Prob.MomentInequalities.SubGaussian
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

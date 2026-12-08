@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasE9 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE7
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE7
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom
+
+@[expose] public section
 
 /-!
 # Null-measurability from analyticity on `lenSet`; hull events; the `arcOf` relation

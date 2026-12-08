@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4L47kG at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kN
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kN
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7 at index `k`: the finite candidate set and the event `G` (DEC-89, packet B)

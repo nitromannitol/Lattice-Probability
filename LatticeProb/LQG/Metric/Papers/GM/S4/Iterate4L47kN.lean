@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4L47kN at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kC
-import LatticeProb.LQG.Metric.Papers.GM.S4.ConditionalL48
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L47kC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ConditionalL48
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7 at index `k`: the count bound (4.19) on `G` (DEC-89, packet B)

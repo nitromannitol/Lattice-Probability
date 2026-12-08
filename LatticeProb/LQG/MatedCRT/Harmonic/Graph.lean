@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Harmonic.Graph at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
-import LatticeProb.LQG.MatedCRT.Frozen.Adj
-import LatticeProb.LQG.MatedCRT.Frozen.Dart
-import LatticeProb.LQG.MatedCRT.Frozen.Dsrc
-import LatticeProb.LQG.MatedCRT.Frozen.Dtgt
-import LatticeProb.LQG.MatedCRT.Frozen.OutDarts
-import Mathlib
+module
+
+public import LatticeProb.LQG.MatedCRT.Frozen.LFMultigraph
+public import LatticeProb.LQG.MatedCRT.Frozen.Adj
+public import LatticeProb.LQG.MatedCRT.Frozen.Dart
+public import LatticeProb.LQG.MatedCRT.Frozen.Dsrc
+public import LatticeProb.LQG.MatedCRT.Frozen.Dtgt
+public import LatticeProb.LQG.MatedCRT.Frozen.OutDarts
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Graph facts for harmonic measure

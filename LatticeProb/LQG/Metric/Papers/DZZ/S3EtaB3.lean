@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3EtaB3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB2
+
+@[expose] public section
 
 /-!
 # (eq-M-tilde-B-bound) at `M^W`: the statement and its proof (P2-DZZETA2, step (2))

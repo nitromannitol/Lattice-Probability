@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Event2Fin at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.SepMeas56
-import LatticeProb.LQG.Metric.Papers.GM.S5.ShortcutDist
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.SepMeas56
+public import LatticeProb.LQG.Metric.Papers.GM.S5.ShortcutDist
+
+@[expose] public section
 
 /-!
 # GM §5.4.1: `𝓖_r` is finite and its elements are supported in `𝔸_{r/4,3r}(0)`

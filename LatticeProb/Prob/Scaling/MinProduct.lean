@@ -6,7 +6,11 @@ kernel-norm bounds) into a single rate constant for their product.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.Scaling.MinProduct

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointUniformTight at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointTight
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointWNLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointTight
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointWNLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianLaw
+
+@[expose] public section
 
  
 

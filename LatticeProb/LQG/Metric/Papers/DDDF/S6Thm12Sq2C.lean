@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm12Sq2C at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2B
-import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2B
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinAsm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

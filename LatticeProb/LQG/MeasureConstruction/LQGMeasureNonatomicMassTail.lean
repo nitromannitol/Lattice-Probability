@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFAffineInvariance
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+
+@[expose] public section
 
 /-!
 # Gaussian tail of the circle average of the whole-plane GFF at the origin

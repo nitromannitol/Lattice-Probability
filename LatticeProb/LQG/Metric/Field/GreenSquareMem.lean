@@ -2,8 +2,12 @@
    source module LQGMetric.Field.GreenSquareMem at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable).
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.GreenSquareCut
-import Mathlib.MeasureTheory.Function.UniformIntegrable
+module
+
+public import LatticeProb.LQG.Metric.Field.GreenSquareCut
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,11 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
-import LatticeProb.Topology.CornerSquareShells
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+public import LatticeProb.Topology.CornerSquareShells
+
+@[expose] public section
 
 /-!
 # Covering an exponential shell by mesh squares

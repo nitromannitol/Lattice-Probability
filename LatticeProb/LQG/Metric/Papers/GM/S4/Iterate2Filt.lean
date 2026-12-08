@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2Filt at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasFinal
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasFinal
+
+@[expose] public section
 
 /-!
 # GM (4.9): the filtration `𝓕_k = σ(𝓑^•_{t_k}, h|_{𝓑^•_{t_k}}, P|_{[0,s_k]})`

@@ -1,7 +1,11 @@
-import LatticeProb.LQG.MetricAndGraphDistance.DimensionLFPPExponent
-import LatticeProb.LQG.HigherDim.Continuity.Param.Prop18
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Exponent
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleCorollary
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.DimensionLFPPExponent
+public import LatticeProb.LQG.HigherDim.Continuity.Param.Prop18
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Exponent
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleCorollary
+
+@[expose] public section
 
 /-!
 # The kernel-independent distance exponent at `ξ_γ = γ / d_γ`

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L10Exp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L9
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L9
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2BridgeLemmas
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L10Var
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.10, second statement (eq-oferberlin1) (P2-DZZ3C)

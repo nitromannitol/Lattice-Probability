@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HarmLocB at commit fdb5cad; only the module paths of local imports are changed; unused section instance arguments are omitted. -/
-import LatticeProb.LQG.Metric.Field.HarmLocA
-import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
-import LatticeProb.LQG.Metric.Field.MarkovHarm
-import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+module
+
+public import LatticeProb.LQG.Metric.Field.HarmLocA
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer2D
+public import LatticeProb.LQG.Metric.Field.MarkovHarm
+public import LatticeProb.LQG.Metric.Papers.DFGPS.MarkovNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

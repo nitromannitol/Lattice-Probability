@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.SphereMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.MQ.SphereCover
-import LatticeProb.LQG.Metric.Papers.MQ.ShiftNull
-import LatticeProb.LQG.Metric.Papers.MQ.Thm12Reduce
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+module
+
+public import LatticeProb.LQG.Metric.Papers.MQ.SphereCover
+public import LatticeProb.LQG.Metric.Papers.MQ.ShiftNull
+public import LatticeProb.LQG.Metric.Papers.MQ.Thm12Reduce
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+
+@[expose] public section
 
 /-!
 # MQ Theorem 1.2 for weak γ-LQG metrics: `MQSphereInter` (task P2-MQ2)

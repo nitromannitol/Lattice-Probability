@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bScale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412Step12
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
+
+@[expose] public section
 
 /-!
 # GM L4.15 Step 1: the time gap `t_k − s_k` dominates `N^{-β}𝔠_{ℓ𝕣}e^{ξh_{ℓ𝕣}(𝕫)}` on `ℰ_𝕣`

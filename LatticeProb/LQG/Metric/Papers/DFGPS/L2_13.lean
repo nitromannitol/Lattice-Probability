@@ -1,15 +1,19 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_13 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Scale
-import LatticeProb.LQG.Metric.Papers.DFGPS.CoordApprox
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_14
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5Final
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
-import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
-import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Scale
+public import LatticeProb.LQG.Metric.Papers.DFGPS.CoordApprox
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_14
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5Final
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenTrans
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenRatio
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffRed
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
+public import LatticeProb.LQG.Metric.Prob.PolishContinuousMap
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W5Hat at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W4
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W4
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMLLN
+
+@[expose] public section
 
 /-!
 # W5 (part 1): the killed finite-dimensional identity, `Ŷ` side

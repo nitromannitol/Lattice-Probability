@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.CameronMartinDerived2
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.CameronMartinDerived2
+
+@[expose] public section
 
 /-!
 # The law of a whole-plane GFF does not depend on the realization

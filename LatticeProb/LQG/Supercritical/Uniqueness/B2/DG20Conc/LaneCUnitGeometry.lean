@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCUnitGeometry at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeFamily
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeUpper
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCShortFamily
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepairedInputs
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeFamily
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeUpper
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCShortFamily
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRepairedInputs
+
+@[expose] public section
 
  
 

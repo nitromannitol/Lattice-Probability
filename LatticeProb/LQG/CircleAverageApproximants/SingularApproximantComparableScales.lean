@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantDyadicPower
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantDyadicPower
+
+@[expose] public section
 
 /-! # Singular approximation bounds at comparable dyadic scales -/
 

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Blueprint.Existence at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Gaussian
-import Mathlib.Probability.ProductMeasure
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
+public import Mathlib.Probability.ProductMeasure
+
+@[expose] public section
 
 /-!
 # Blueprint: existence of the GFF circle-average process (non-vacuity)

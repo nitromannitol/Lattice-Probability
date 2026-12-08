@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.Limit
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.Limit
+
+@[expose] public section
 
 /-!
 # Centred Gaussian spaces are closed under almost sure limits

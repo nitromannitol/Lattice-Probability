@@ -1,12 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5IndependentTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.MeasureTheory.OuterMeasure.Basic
+module
+
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.MeasureTheory.OuterMeasure.Basic
+
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 noncomputable section

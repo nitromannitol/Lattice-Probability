@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Adapt
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.4, upper half (P2-DZZ54)

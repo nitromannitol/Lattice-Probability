@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6TailsAB5 at commit fdb5cad; only the module paths of local imports are changed, unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB4
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB4
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
+
+@[expose] public section
 
 /-!
 # DDDF (6.102)/(6.103) for `[0,a] × [0,b]` (task P2-DDDF6e, packet O6)

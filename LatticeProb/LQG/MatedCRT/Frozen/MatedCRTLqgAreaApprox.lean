@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.MatedCRTLqgAreaApprox at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.Metric.Statement.GFF
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTField
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDyadicScale
+module
+
+public import Mathlib
+public import LatticeProb.LQG.Metric.Statement.GFF
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTField
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTDyadicScale
+
+@[expose] public section
 
 /-!
 # Frozen definition: `MatedCRT.lqgAreaApprox`

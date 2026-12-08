@@ -1,17 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneB3PhiUpper at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PhiLower
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFineLongFiniteTail
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PhiLower
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFineLongFiniteTail
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -41,7 +37,6 @@ theorem laneB3_double_sum_le {ι κ : Type*} (I : Finset ι) (circ : ι → Fins
     _ ≤ C₁ * M := mul_le_mul_of_nonneg_right (hcard b) hM
 
  
-
 
 theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

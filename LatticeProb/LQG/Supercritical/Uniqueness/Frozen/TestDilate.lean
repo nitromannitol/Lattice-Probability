@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Frozen.TestDilate at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+
+@[expose] public section
 
 /-! Batch-2 frozen anchor (author-approved 2026-10-24, ruling A24). One declaration: `testDilate`. -/
 
@@ -14,7 +18,6 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
   IsGFFPlusBddCont IsPiecewiseC1Path lfppLen)
 
 namespace SupercriticalLQGUniqueness
-
 
 /-- `φ ↦ φ((· - z)/r)` on `𝓓(ℂ)` for a positive radius `r` (DG l. 454–456): the test-function
 side of the pullback `h ↦ h(r · + z)`. The carrier is `r > 0` only, so there is no zero-scale

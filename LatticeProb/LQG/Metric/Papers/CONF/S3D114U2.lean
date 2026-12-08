@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114U2 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114T3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114U1
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114T3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114U1
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6 Step 1 (i): `G^ε_x` is a.s. an event of `σ(𝓑^•_{σ^ε}, h|) mod const`, given the

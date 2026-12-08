@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13G7 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13G6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: the cell-geometric node `L313GeomC` and the lemma (P2-DZZ313G)

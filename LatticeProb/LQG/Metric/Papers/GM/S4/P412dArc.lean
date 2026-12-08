@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412dArc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanLC
-import LatticeProb.LQG.Metric.Topo.CrosscutMain
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanLC
+public import LatticeProb.LQG.Metric.Topo.CrosscutMain
+
+@[expose] public section
 
 /-!
 # GM L4.14′, repaired proof (DEC-86 (1)): the two sides of a circle arc, and (†)

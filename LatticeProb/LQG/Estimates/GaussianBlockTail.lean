@@ -1,4 +1,8 @@
-import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.OscillationAux
+
+@[expose] public section
 
 /-!
 # Block tails of planar Gaussian processes with increments Lipschitz in `L²`

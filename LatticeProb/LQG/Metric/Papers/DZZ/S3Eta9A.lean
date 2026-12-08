@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta9A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta3
+
+@[expose] public section
 
 /-!
 # `M^W ≥ c · M̃_{γ,δ,η}` from a density comparison (P2-DZZETA2, step (1), analytic part)

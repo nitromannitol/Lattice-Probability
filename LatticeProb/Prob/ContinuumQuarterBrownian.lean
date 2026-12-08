@@ -3,8 +3,12 @@ A continuous Brownian motion with variance `t/4`, constructed by halving
 a standard Brownian motion. Finite weighted combinations are centred Gaussian
 with covariance `min(s,t)/4`, yielding their characteristic functions.
 -/
-import LatticeProb.Prob.SpaceTimeWhiteNoise.ContinuumNoiseField
-import LatticeProb.Prob.KolmogorovChentsovContinuity.BrownianContAll
+module
+
+public import LatticeProb.Prob.SpaceTimeWhiteNoise.ContinuumNoiseField
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.BrownianContAll
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal RealInnerProductSpace

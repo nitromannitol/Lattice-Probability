@@ -11,8 +11,12 @@ uniformly over every integrable family with a common compact support and a commo
 The mollified family then has finite `H^s` nets (`exists_finite_sobolev_net_of_uniform_jets`),
 which is `FrechetKolmogorovMollifiedCompact`.
 -/
-import LatticeProb.Analysis.Sobolev.RellichConvolvedCompact
-import LatticeProb.Analysis.Sobolev.FrechetKolmogorovReduce
+module
+
+public import LatticeProb.Analysis.Sobolev.RellichConvolvedCompact
+public import LatticeProb.Analysis.Sobolev.FrechetKolmogorovReduce
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal FourierTransform SchwartzMap Pointwise ContDiff Convolution

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117C2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117A
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117B
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117A
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117C
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Space
+
+@[expose] public section
 
 /-!
 # D117 packet P-SIM (d): `DZZSimCoupleU` (P2-DZZSIM)

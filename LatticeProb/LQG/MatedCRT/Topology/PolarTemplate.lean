@@ -3,9 +3,13 @@
    v4.35 port: remove unused simp arguments.
    v4.35 port: remove unused tactics.
    v4.35 port: replace unnecessary simpa. -/
-import LatticeProb.LQG.MatedCRT.Topology.PlanarCore
-import LatticeProb.LQG.Metric.Topo.RectMeet
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import LatticeProb.LQG.MatedCRT.Topology.PlanarCore
+public import LatticeProb.LQG.Metric.Topo.RectMeet
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

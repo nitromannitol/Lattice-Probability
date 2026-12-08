@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.GoodEvent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Sites
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Lemma35
-import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Sites
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Lemma35
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
+
+@[expose] public section
 
 /-!
 # The good event of DGZ Lemma 3.3 (packet P-X8)

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.PathOps at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.PathPiece
+module
+
+public import LatticeProb.LQG.Metric.LFPP.PathPiece
+
+@[expose] public section
 
 /-!
 # Piecewise C¹ paths: segments, sub-paths, reversal, concatenation (with their LFPP lengths)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1: from the good event to near-subadditivity (P2-DZZ53b)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.SLE.Defs at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Loewner.Forward
-import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
-import Mathlib.Topology.Instances.NNReal.Lemmas
+module
+
+public import LatticeProb.LQG.QuantumZipper.Loewner.Forward
+public import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+
+@[expose] public section
 
 /-!
 # Chordal SLE: the driving function, and the random Loewner objects it drives

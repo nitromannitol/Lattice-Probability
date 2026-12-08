@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.ConnectedDomain at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3T15
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3T15
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -27,8 +24,6 @@ open LQGMetric LQGMetric.DDDF
 
  
 
-
-
 theorem exists_admPath_of_open_connected {U A B : Set ℂ}
     (hU : IsOpen U) (hUc : IsConnected U)
     (hA : A.Nonempty) (hB : B.Nonempty)
@@ -42,8 +37,6 @@ theorem exists_admPath_of_open_connected {U A B : Set ℂ}
   · exact fun t ht => hq.mapsTo ht
 
  
-
-
 
 theorem exists_uniform_tube_of_admPath {U A B : Set ℂ}
     (hU : IsOpen U) {q : ℝ → ℂ} (hq : AdmPath U A B q) :

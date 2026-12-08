@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412hFill at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412hBor3
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412hL414
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB1
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412hBor3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412hL414
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+
+@[expose] public section
 
 /-!
 # `gd` for filled metric balls (D98 §2: P-L414B and P-L414Borel, filled-ball form)

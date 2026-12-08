@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.GLowLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.GoodRadiiLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.GoodRadiiLaw
+
+@[expose] public section
 
 /-!
 # Law invariance of `P[G̲_r(c', β)]` (task P2-M2O, input of GM Proposition 6.1)

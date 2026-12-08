@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.KilledHeatSqKer at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatSqOpen
-import LatticeProb.LQG.Metric.Field.KilledHeatCK
-import LatticeProb.LQG.Metric.Field.KilledHeatSupp
-import LatticeProb.LQG.Metric.Field.KilledHeatBound
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen7
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen5
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen3
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareCK2
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatSqOpen
+public import LatticeProb.LQG.Metric.Field.KilledHeatCK
+public import LatticeProb.LQG.Metric.Field.KilledHeatSupp
+public import LatticeProb.LQG.Metric.Field.KilledHeatBound
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen7
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen5
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen3
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareCK2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

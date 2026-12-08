@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19R1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19Det
-import LatticeProb.LQG.Metric.Papers.DG.S3L20
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19Det
+public import LatticeProb.LQG.Metric.Papers.DG.S3L20
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 at `μ = μ_ĥ`: deterministic steps of node 4 (P2-DG105r)

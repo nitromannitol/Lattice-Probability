@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.AnnulusMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.Annulus
+module
+
+public import LatticeProb.LQG.Metric.Perc.Annulus
+
+@[expose] public section
 
 /-!
 # Good enclosures in a square annulus of boxes
@@ -215,6 +219,5 @@ theorem perc_annulus_enclosure (n N : ℤ) (hn : 1 ≤ n) (hnN : n ≤ N) (G : S
       ⟨e', c, he', hc, rtg_end_mem hce ⟨hcX, hcΓ⟩ |>.1, (rtg_end_mem hce ⟨hcX, hcΓ⟩).2,
         percStepIn_rev (fun x y h => by simp only [PercAdjK] at h ⊢; omega) hce⟩
     exact ⟨z, hzU, hzΓ⟩
-
 
 end LQGMetric

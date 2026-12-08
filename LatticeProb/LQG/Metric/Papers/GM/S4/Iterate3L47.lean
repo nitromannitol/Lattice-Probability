@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate3L47 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasFinal
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos2
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Pos2
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7, (4.12) ⇒ (4.13) per pair, without measurability hypotheses (handoff item 4)

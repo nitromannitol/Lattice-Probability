@@ -1,4 +1,8 @@
-import LatticeProb.Prob.Strassen.LevelCoupling
+module
+
+public import LatticeProb.Prob.Strassen.LevelCoupling
+
+@[expose] public section
 
 /-!
 # F. Passage to the limit
@@ -36,7 +40,6 @@ private theorem exists_finset_forall_subset_of_countable {S : Type} [Countable S
   rw [Finset.mem_preimage, Finset.mem_range]
   exact lt_of_lt_of_le (Nat.lt_succ_of_le (Finset.le_sup hx)) hN
 
-
 /-- `couplingSupport S` is the intersection, over `s`, of the preimages of `{(a, b) | b = true → a =
 true}` under the `s`-coordinate maps. -/
 private theorem couplingSupport_eq_iInter_preimage (S : Type) :
@@ -54,14 +57,12 @@ private theorem isClosed_couplingSupport (S : Type) : IsClosed (couplingSupport 
       (Continuous.prodMk ((continuous_apply s).comp continuous_fst)
         ((continuous_apply s).comp continuous_snd)) (isClosed_discrete _)
 
-
 /-- Every measurable cylinder set is clopen. -/
 private theorem isClopen_of_mem_measurableCylinders {S : Type} (C : Set (S → Bool))
     (hC : C ∈ measurableCylinders (fun _ : S => Bool)) : IsClopen C := by
   obtain ⟨s, T, hT, rfl⟩ := (mem_measurableCylinders _).mp hC
   have : DiscreteTopology (↥s → Bool) := Pi.discreteTopology
   exact IsClopen.preimage (isClopen_discrete T) (Finset.continuous_restrict s)
-
 
 /-- By compactness of the space of probability measures, every sequence `Ps` has a subsequential
 limit along some ultrafilter refining `atTop`. -/
@@ -76,7 +77,6 @@ private theorem exists_ultrafilter_tendsto_of_compactSpace_probabilityMeasure {Y
   refine ⟨Ultrafilter.of atTop, P₀, Ultrafilter.of_le atTop, ?_⟩
   rw [Ultrafilter.coe_map] at hP₀
   exact hP₀
-
 
 /-- If `Ps n K = 1` for every `n` and `Ps` tends to `P₀` along an ultrafilter, on a closed set `K`,
 then `P₀ K = 1`. -/
@@ -96,7 +96,6 @@ private theorem apply_eq_one_of_tendsto_of_forall_apply_eq_one {Y : Type*} [Meas
   exact le_antisymm (ProbabilityMeasure.apply_le_one P₀ K)
     (ENNReal.coe_le_coe.mp (by simpa using h))
 
-
 /-- If `Ps n E → c` along `atTop` and `Ps` tends to `P₀` along a finer ultrafilter, on a clopen set
 `E`, then `P₀ E = c`. -/
 private theorem apply_eq_of_isClopen_of_tendsto {Y : Type*} [MeasurableSpace Y] [TopologicalSpace Y]
@@ -107,7 +106,6 @@ private theorem apply_eq_of_isClopen_of_tendsto {Y : Type*} [MeasurableSpace Y] 
     (hc : Tendsto (fun n => Ps n E) atTop (𝓝 c)) : P₀ E = c := by
   exact tendsto_nhds_unique
     (ProbabilityMeasure.tendsto_measure_of_isClopen_of_tendsto hlim hE) (hc.mono_left hU)
-
 
 /-- If `π (C ×ˢ univ) = μ C` for every measurable cylinder `C`, then the first marginal of `π` is
 `μ`. -/
@@ -126,7 +124,6 @@ private theorem map_fst_eq_of_forall_apply_prod_univ_eq {S : Type}
   · rw [Measure.map_apply measurable_fst MeasurableSet.univ]
     simp
 
-
 /-- If `π (univ ×ˢ C) = ν C` for every measurable cylinder `C`, then the second marginal of `π` is
 `ν`. -/
 private theorem map_snd_eq_of_forall_apply_univ_prod_eq {S : Type}
@@ -143,7 +140,6 @@ private theorem map_snd_eq_of_forall_apply_univ_prod_eq {S : Type}
   · rw [Measure.map_apply measurable_snd MeasurableSet.univ, Set.preimage_univ,
       measure_univ, measure_univ]
 
-
 /-- An NNReal sequence within `e N` of `c`, with `e → 0`, tends to `c`. -/
 private theorem tendsto_of_forall_abs_sub_le_of_tendsto_zero (x : ℕ → NNReal) (c : NNReal)
     (e : ℕ → ℝ) (he : Tendsto e atTop (𝓝 0))
@@ -153,7 +149,6 @@ private theorem tendsto_of_forall_abs_sub_le_of_tendsto_zero (x : ℕ → NNReal
   simpa only [Real.norm_eq_abs] using
     squeeze_zero' (Filter.Eventually.of_forall fun N => abs_nonneg _)
       (hx.mono fun N hN => le_trans hN (le_abs_self _)) (by simpa using he.abs)
-
 
 /-- The error sequence `card P_N / ((N + 1) * card P_N)` tends to `0`. -/
 private theorem tendsto_div_card_mul_add_one_atTop_zero (c : ℕ → ℕ) (hc : ∀ N, 0 < c N) :
@@ -165,7 +160,6 @@ private theorem tendsto_div_card_mul_add_one_atTop_zero (c : ℕ → ℕ) (hc : 
     field_simp
   simp only [hfun]
   exact tendsto_one_div_add_atTop_nhds_zero_nat
-
 
 /-- Restates a probability measure's value `P A = r` as the value `(P : Measure Ω) A = r` of its
 underlying measure. -/
@@ -301,7 +295,6 @@ private theorem exists_coupling_of_tendsto_marginals {S : Type} [Countable S]
         (prob_compl_eq_zero_iff (μ := (↑P₀ : Measure ((S → Bool) × (S → Bool))))
           hK.measurableSet).mpr
       (apply_couplingSupport_eq_one_of_tendsto Ps hK hsupp U P₀ hlim)
-
 
 /-- **Strassen's theorem** for `{0,1}`-valued fields on a countable set, in the domination form of
 the Exploding externals: if every measurable increasing event is at least as likely under `μ` as

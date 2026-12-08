@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ZeroBoundaryAffine at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ZeroBoundary
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Conformal
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH
+module
+
+public import LatticeProb.LQG.Metric.Field.ZeroBoundary
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Conformal
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

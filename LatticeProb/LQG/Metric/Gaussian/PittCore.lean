@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.PittCore at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
-import Mathlib.Probability.Distributions.Gaussian.Fernique
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Pitt's inequality for the standard Gaussian: the smooth core

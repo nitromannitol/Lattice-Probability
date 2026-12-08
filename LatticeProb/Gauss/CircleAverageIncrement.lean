@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageCovariance
+module
+
+public import LatticeProb.Gauss.CircleAverageCovariance
+
+@[expose] public section
 
 /-!
 # Increment variance of the circle average process of the whole-plane GFF

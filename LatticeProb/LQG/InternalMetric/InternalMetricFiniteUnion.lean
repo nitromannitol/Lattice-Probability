@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-!
 # Internal diameters of finite connected unions

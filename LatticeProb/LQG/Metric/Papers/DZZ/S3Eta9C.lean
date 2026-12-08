@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta9C at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9B
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta8
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Var
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta9B
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L16Var
+
+@[expose] public section
 
 /-!
 # Bookkeeping for DZZ l. 1193–1195 (P2-DZZETA2)

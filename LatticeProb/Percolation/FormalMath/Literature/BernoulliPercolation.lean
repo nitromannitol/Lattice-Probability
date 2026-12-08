@@ -6,14 +6,18 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Independence.InfinitePi
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.ThermodynamicLimit
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Independence.InfinitePi
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.ThermodynamicLimit
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Bernoulli bond percolation: basic statements

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.MarkovHit at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused section instances are omitted.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Markov
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Markov
+
+@[expose] public section
 
 /-!
 # W1b: the strong Markov property of drift Brownian motion at a hitting time

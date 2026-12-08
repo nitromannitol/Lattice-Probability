@@ -23,9 +23,13 @@ Write `q x = ∑ k, x k ^ 2`.  For `v > 0`, `S` positive semidefinite, `T ∈ [0
   `C * (1 + q x) * exp (-(c * q x))`, using `|(S_t⁻¹ x)_i| ≤ D ∑ |x_k|` and
   `(∑ |x_k|)² ≤ n q x`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonPath
+
+@[expose] public section
 
 open Matrix
 

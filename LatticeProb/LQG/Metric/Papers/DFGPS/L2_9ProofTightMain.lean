@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_9ProofTightMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_9ProofMeas
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_9ProofMeas
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -141,6 +145,5 @@ theorem lem2_9_tight (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {W
           refine ENNReal.ofReal_le_ofReal ?_
           rw [mul_div_assoc', div_le_iff₀ (by positivity)]
           nlinarith
-
 
 end LQGMetric.DFGPS

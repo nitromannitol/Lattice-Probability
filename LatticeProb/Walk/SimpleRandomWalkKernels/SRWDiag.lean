@@ -10,10 +10,14 @@ Cauchy-Schwarz against that ball, whose cardinality is `O(n^{d/2})`, finishes.
 
 This is the estimate that `∑_y g_t(0,y)^2 = ∑_{a,b<t} p_{a+b}(0,0)` rests on.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
-import LatticeProb.Walk.GreenAndPotential.Shells
-import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGaussBound
+public import LatticeProb.Walk.GreenAndPotential.Shells
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12Good at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Geom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Defs
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Geom
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, proof step "u and v are good" (P2-DZZ312)

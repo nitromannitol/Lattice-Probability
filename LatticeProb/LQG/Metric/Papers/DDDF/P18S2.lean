@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18S2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Indep
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Conv
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWUncond
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Indep
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Conv
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWUncond
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 1 (percolation) and Prop 18 (task P2-DDDF18P)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Straight at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
-import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L9Tail
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseLaw
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 18, Step 4: the straight-path moment bound (task P2-DDDF16)

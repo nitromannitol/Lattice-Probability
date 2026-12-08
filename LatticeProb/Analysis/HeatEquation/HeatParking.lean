@@ -1,8 +1,12 @@
-import LatticeProb.Analysis.HeatEquation.HeatKernelBounds
-import LatticeProb.Analysis.HeatEquation.HeatDuhamel
-import LatticeProb.Analysis.HeatEquation.HeatRepresentation
-import LatticeProb.Analysis.HeatEquation.HeatInterior
-import LatticeProb.Analysis.HeatEquation.HeatCompactness
+module
+
+public import LatticeProb.Analysis.HeatEquation.HeatKernelBounds
+public import LatticeProb.Analysis.HeatEquation.HeatDuhamel
+public import LatticeProb.Analysis.HeatEquation.HeatRepresentation
+public import LatticeProb.Analysis.HeatEquation.HeatInterior
+public import LatticeProb.Analysis.HeatEquation.HeatCompactness
+
+@[expose] public section
 
 /-!
 # Interior regularity and compactness for the heat equation `∂ₛu = (2d)⁻¹Δu`

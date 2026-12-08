@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqKer at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCSqMap
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCSqMap
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegHarm
+
+@[expose] public section
 
 /-!
 # Covariances of circle averages of the zero-boundary GFF on the unit square (P2-GMC, WP-24)

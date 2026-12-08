@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.P52Main at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.P52Card
-import LatticeProb.LQG.Metric.Papers.GM.S5.P52Bilip
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Entry
-import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Inv
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.P52Card
+public import LatticeProb.LQG.Metric.Papers.GM.S5.P52Bilip
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Entry
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Event3Inv
+
+@[expose] public section
 
 /-!
 # GM Proposition 5.2 (task P2-M2M9, D83 packet P7, D87 shape)

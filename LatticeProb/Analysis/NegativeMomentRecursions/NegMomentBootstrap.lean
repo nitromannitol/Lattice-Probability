@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Splitting and bootstrap for a recursive inequality on a Laplace envelope

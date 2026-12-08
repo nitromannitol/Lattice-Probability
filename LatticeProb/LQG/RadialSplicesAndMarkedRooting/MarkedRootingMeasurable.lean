@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingUnitDisk
-import LatticeProb.Prob.HittingAndExitTimes.OpenIndicatorApprox
-import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensity
+module
+
+public import Mathlib
+public import LatticeProb.LQG.RadialSplicesAndMarkedRooting.MarkedRootingUnitDisk
+public import LatticeProb.Prob.HittingAndExitTimes.OpenIndicatorApprox
+public import LatticeProb.Prob.HittingAndExitTimes.RandomMeasureIntensity
+
+@[expose] public section
 
 /-!
 # The marked rooting identity for open sets of marks
@@ -290,7 +294,6 @@ theorem lintegral_indicator_mul_measure_eq_of_isOpen (hh : IsWholePlaneGFF P hC 
       rw [← lintegral_indicator hA.measurableSet]
       refine lintegral_congr fun z => ?_
       by_cases hz : z ∈ A <;> simp [hz]
-
 
 end IsWholePlaneGFF
 

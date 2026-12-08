@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.MartingaleBoundGen at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.FrozenLocalDynkin
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardTamed
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.FrozenLocalDynkin
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardTamed
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-!
 # RS E1, part 1: the Rohde–Schramm test function has zero Dynkin generator

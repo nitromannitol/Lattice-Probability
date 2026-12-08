@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18S1Chain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Order.Interval.Finset.Defs
-import Mathlib.Data.Int.Interval
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 1: a crossing of `R_{3k,k}` from a chain of open sites (task P2-DDDF18S1)

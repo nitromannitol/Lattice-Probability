@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Loewner.ReverseODE at commit 31e7483; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Algebra.Order.Group.MinMax
+module
+
+public import LatticeProb.LQG.QuantumZipper.Loewner.Reverse
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Algebra.Order.Group.MinMax
+
+@[expose] public section
 
 /-!
 # Existence, uniqueness and basic properties of the reverse Loewner flow

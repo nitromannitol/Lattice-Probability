@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Dilate at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import Mathlib.MeasureTheory.Measure.DiracProba
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Mathlib.MeasureTheory.Measure.Prokhorov
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.StrongWeak
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import Mathlib.MeasureTheory.Measure.DiracProba
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+
+@[expose] public section
 
 /-!
 # GM.S1.8: `D^{(b)}_h := D_{h(·/b)}(b·, b·)` is a weak γ-LQG metric with the same `𝔠_r`

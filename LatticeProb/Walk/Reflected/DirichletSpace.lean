@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module ReflectedWalk.DirichletSpace at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Walk.Reflected.Energy
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.Tactic.Linarith
+module
+
+public import LatticeProb.Walk.Reflected.Energy
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # The Dirichlet space (Gwynne–Sung, Lemma 2.1 in function-space form)

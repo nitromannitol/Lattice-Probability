@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovWeylConv at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovWeylInt
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovWeylInt
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

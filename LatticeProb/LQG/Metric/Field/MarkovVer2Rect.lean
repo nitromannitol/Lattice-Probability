@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovVer2Rect at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovVer2Riesz
-import LatticeProb.LQG.Metric.Field.ExistKolm
-import LatticeProb.LQG.Metric.Field.ExistRect
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovVer2Riesz
+public import LatticeProb.LQG.Metric.Field.ExistKolm
+public import LatticeProb.LQG.Metric.Field.ExistRect
+
+@[expose] public section
 
 /-!
 # The antiderivative field of the zero-boundary part and its continuous version (task P2-MKV)

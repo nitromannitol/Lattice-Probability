@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.AttainedFn at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
-import LatticeProb.LQG.Metric.Meas.LocalEventLength
-import LatticeProb.LQG.Metric.Metric.WeylLength
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
+public import LatticeProb.LQG.Metric.Meas.LocalEventLength
+public import LatticeProb.LQG.Metric.Metric.WeylLength
+
+@[expose] public section
 
 /-!
 # GM footnote at l. 1222 (`footnote-G-prob`): `P[Ḡ_1(C'', β)] ≥ β` (task P2-M2F3)

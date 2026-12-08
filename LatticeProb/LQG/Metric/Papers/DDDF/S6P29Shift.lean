@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29Shift at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePhi
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 29: the time-shifted white noise (R2, coupling of `φ_t`)

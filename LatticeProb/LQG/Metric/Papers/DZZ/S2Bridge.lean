@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2Bridge at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatScale
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Eta
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatScale
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Eta
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+
+@[expose] public section
 
 /-!
 # The bridge shell bound (DZZ L2.5, `η` half; decision D62 route (1); task P2-DZZPRE2)

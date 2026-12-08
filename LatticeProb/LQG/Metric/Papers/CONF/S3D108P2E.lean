@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108P2E at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2D
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2D
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 1: from `G^U` to the `D_h` event (D108 packet P2)

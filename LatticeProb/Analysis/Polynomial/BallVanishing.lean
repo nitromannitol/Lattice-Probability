@@ -3,9 +3,13 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/PolynomialBallIdentity.lean.
 -/
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Order.Interval.Set.Infinite
+
+@[expose] public section
 
 /-!
 # Real polynomials vanishing on a Euclidean ball

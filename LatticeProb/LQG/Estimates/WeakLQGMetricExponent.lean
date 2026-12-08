@@ -1,6 +1,10 @@
-import LatticeProb.LQG.Estimates.LFPPExponentOfPointTight
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.Analysis.PowerAndExponentialBounds.RpowComparableExponent
+module
+
+public import LatticeProb.LQG.Estimates.LFPPExponentOfPointTight
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.Analysis.PowerAndExponentialBounds.RpowComparableExponent
+
+@[expose] public section
 
 /-!
 # The exponent of a weak LQG metric is the LFPP distance exponent

@@ -6,10 +6,14 @@ Source: QuantumZipper/Proofs/Thm18/G3SchemeCI.lean.
 Source: QuantumZipper/Proofs/Thm18/G3Core.lean.
 -/
 
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.Independence.Conditional
+module
+
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.Independence.Conditional
+
+@[expose] public section
 
 /-!
 # Conditional independence of σ-algebras, event form

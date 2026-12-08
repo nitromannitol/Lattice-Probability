@@ -1,9 +1,13 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakHessianW2pMeas
-import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianExpansion
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfW2pLimit
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakHessianW2pMeas
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.MorreyOscillation
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianExpansion
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoOfW2pLimit
+
+@[expose] public section
 
 /-!
 # Proposition 2.4 of Pegden-Smart in Peano form

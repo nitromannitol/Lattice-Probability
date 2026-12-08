@@ -1,13 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.BoxExitCross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -19,9 +19,6 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem min_four_exit_crossings_le_path
     (ξ : ℝ) (f : ℂ → ℝ) {P : ℝ → ℂ} {z w : ℂ}

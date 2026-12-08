@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T12P4A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.T12P3B
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20Conv
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Bdd
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Ae
-import LatticeProb.LQG.Metric.Metric.WeylMetric
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T12P3B
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20Conv
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Bdd
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Ae
+public import LatticeProb.LQG.Metric.Metric.WeylMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

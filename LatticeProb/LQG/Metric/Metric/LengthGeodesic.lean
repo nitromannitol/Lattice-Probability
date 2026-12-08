@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.LengthGeodesic at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.CurveNatural
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import LatticeProb.LQG.Metric.Metric.CurveNatural
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 /-!
 # Shortest paths in proper length spaces

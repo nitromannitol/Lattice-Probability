@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.StoppedCurveLaws at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.CurveSpace
-import LatticeProb.Prob.BrownianBalls.StoppedWalk
-import LatticeProb.Prob.BrownianBalls.TilingNetwork
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+module
+
+public import LatticeProb.Prob.BrownianBalls.CurveSpace
+public import LatticeProb.Prob.BrownianBalls.StoppedWalk
+public import LatticeProb.Prob.BrownianBalls.TilingNetwork
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+
+@[expose] public section
 
 /-!
 # The actual laws occurring in Theorem A

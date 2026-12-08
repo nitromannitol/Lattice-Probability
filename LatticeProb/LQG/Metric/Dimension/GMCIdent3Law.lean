@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent3Law at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.MeasureTheory.Constructions.Projective
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent2Circ
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.MeasureTheory.Constructions.Projective
+
+@[expose] public section
 
 /-!
 # Law transfer for the circle-average LQG measure, part 1: the circle family (P2-GMCID3, D85)

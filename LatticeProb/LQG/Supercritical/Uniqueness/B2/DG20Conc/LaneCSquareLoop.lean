@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSquareLoop at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSquareWinding
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCGlue4LFPP
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeWide
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPushDegree
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSquareWinding
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCGlue4LFPP
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCDoublePrimeWide
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPushDegree
+
+@[expose] public section
 
  
 
@@ -19,7 +23,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
-
 
 theorem laneC_four_wide_closed_loop {ξ : ℝ} {f : ℂ → ℝ}
     {top bot left right : ℝ → ℂ}

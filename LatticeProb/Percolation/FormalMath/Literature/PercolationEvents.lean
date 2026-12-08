@@ -6,12 +6,16 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Data.Set.Card
-import Mathlib.Logic.Function.DependsOn
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.Order.UpperLower.Basic
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Logic.Function.DependsOn
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Order.UpperLower.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Increasing events, finite dependence, pivotality and disjoint occurrence

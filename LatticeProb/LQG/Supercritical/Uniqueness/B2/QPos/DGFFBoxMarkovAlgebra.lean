@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.DGFFBoxMarkovAlgebra at commit fdb5cad; only the module paths of local imports are changed, `letI` becomes `let` and two unused names are prefixed with an underscore.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFSchur
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFModel
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFSchur
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFModel
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

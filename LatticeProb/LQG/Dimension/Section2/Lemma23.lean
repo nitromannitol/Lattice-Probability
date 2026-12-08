@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Section2.Lemma23 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Section2.Lemma23Aux
+module
+
+public import LatticeProb.LQG.Dimension.Section2.Lemma23Aux
+
+@[expose] public section
 
 /-!
 # Lemma 2.3: a finite near-optimal family

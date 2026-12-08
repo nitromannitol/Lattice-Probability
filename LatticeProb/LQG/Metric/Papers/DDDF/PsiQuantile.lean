@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.PsiQuantile at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiProp5
+
+@[expose] public section
 
 /-!
 # Quantile comparison of `φ` and `ψ` through `X_{a,b}` (task P2-DDDFPSI; DDDF (2.26)–(2.28))

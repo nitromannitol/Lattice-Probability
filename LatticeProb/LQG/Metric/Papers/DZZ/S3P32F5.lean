@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32F5 at commit fdb5cad; only the module paths of local imports are changed.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32F2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32F2
+
+@[expose] public section
 
 /-!
 # DZZ (eq-B-good-Psi) at `μIn`: the deterministic reduction (P2-DZZ32F)

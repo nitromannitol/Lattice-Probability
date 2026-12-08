@@ -15,10 +15,14 @@ converges almost everywhere to the functional, because it IS the conditional
 expectation on the coordinates in `S` and Levy's upward theorem applies.  Fatou
 then transfers the variance.
 -/
-import Mathlib
-import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
-import LatticeProb.Prob.MomentInequalities.EfronSteinCov
-import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+module
+
+public import Mathlib
+public import LatticeProb.Prob.ProductMeasuresAndResampling.Splice
+public import LatticeProb.Prob.MomentInequalities.EfronSteinCov
+public import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+
+@[expose] public section
 
 noncomputable section
 

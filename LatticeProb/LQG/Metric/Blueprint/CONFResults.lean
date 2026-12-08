@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.CONFResults at commit 31e7483; only the module paths of local imports are changed.
    Changed: docstring wording of CONFLem3_6AtAE0 and CONFSection3. -/
-import LatticeProb.LQG.Metric.Blueprint.CONFDefs
-import LatticeProb.LQG.Metric.Papers.CONF.Lift
-import LatticeProb.LQG.Metric.Blueprint.StoppingAE
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.CONFDefs
+public import LatticeProb.LQG.Metric.Papers.CONF.Lift
+public import LatticeProb.LQG.Metric.Blueprint.StoppingAE
+
+@[expose] public section
 
 /-!
 # Blueprint: the CONF results used by GM §§2 and 4

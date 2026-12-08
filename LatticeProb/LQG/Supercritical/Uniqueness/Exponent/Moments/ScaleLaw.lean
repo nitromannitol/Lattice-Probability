@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.Moments.ScaleLaw at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Moments.Analytic
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Moments.Analytic
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
 
-
+@[expose] public section
 
  
 set_option autoImplicit false
@@ -63,8 +64,6 @@ theorem tile_fine_field_law
     simpa only [id] using h
   exact hmotionT.trans hscale
 
-
  
-
 
 end SupercriticalLQGUniqueness.Exponent.Moments

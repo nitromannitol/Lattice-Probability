@@ -1,6 +1,10 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.ArcCharacterization
-import LatticeProb.Topology.CrosscutsAndCutPoints.ArcUnion
-import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutPoints
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.ArcCharacterization
+public import LatticeProb.Topology.CrosscutsAndCutPoints.ArcUnion
+public import LatticeProb.Topology.CrosscutsAndCutPoints.NonCutPoints
+
+@[expose] public section
 
 /-!
 # R. L. Moore's characterisation of the simple closed curve
@@ -568,7 +572,6 @@ theorem exists_arc_of_union_eq_compl_pair [T1Space X] [CompactSpace X] [Connecte
     · rw [hf0, unitInterval.symm_zero, h1]
     · rw [hf1, unitInterval.symm_one, h0]
   · exact absurd (h0.trans h1.symm) hne01
-
 
 /-- **R. L. Moore's characterisation of the simple closed curve.** A compact connected second countable Hausdorff
 space with at least two points, in which `X \ {a, b}` is disconnected for all `a ≠ b`, is homeomorphic to the

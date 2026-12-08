@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.AttainedFinal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedFn
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
-import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedFn
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedP36
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+
+@[expose] public section
 
 /-!
 # GM Propositions 3.2–3.5: the closed chain (task P2-M2F3)

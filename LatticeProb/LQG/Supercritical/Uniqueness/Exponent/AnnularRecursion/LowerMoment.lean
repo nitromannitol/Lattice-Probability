@@ -1,23 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.LowerMoment at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Law
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BRatio
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Law
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.Gaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRatio
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -189,7 +181,5 @@ theorem lower_moment (hW : IsWhiteNoise P W) (ξ : ℝ) :
     _ = 3 / 4 * (lambdaN ξ W P n * Real.exp (-(C₁ * Real.sqrt n))) := by ring
     _ ≤ 3 / 4 * ellN ξ W P n (ENNReal.ofReal (1 / 4)) :=
         mul_le_mul_of_nonneg_left hlow (by norm_num)
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

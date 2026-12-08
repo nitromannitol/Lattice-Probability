@@ -1,18 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators.AcrossLocalization at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
-import LatticeProb.LQG.Metric.Metric.Internal
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Barrier.Barrier
+public import LatticeProb.LQG.Metric.Metric.Internal
 
-
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +18,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators
 
  
-
 
 theorem len_eq_internalPartitionSup (D : LSCMetric) {Y : Set ℂ}
     {P : ℝ → ℂ} {a b : ℝ} (hP : D.IsCurve P a b)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L3_20Ball at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L3_20
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L3_20
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

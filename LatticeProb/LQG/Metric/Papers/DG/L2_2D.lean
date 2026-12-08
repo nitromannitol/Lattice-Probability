@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L2_2D at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.L2_2C
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperScale
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryField
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2C
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperScale
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryField
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepAsm1
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 2.2 for `U` meeting `∂𝔻`, by translation (D105, N7)

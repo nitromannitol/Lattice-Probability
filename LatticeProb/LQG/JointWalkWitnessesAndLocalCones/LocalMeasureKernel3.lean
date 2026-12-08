@@ -1,4 +1,8 @@
-import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
+module
+
+public import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel2
+
+@[expose] public section
 
 /-!
 # Local decoder: approximants and kernel
@@ -471,7 +475,6 @@ theorem kernelMeas_restrict_eq (γ α P : ℝ) {c : ℂ} {R : ℝ} (hR : 0 < R) 
   rw [hM, map_comap_subtype_coe measurableSet_ball ν, Measure.restrict_smul,
     Measure.restrict_restrict measurableSet_ball, Set.inter_self, hres, smul_smul,
     ENNReal.ofReal_toReal hKtop]
-
 
 end Approximants
 

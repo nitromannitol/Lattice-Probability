@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm18.G4CMeasLusin at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.WithDensityFinite
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensityFinite
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

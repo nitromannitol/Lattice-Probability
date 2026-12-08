@@ -2,28 +2,26 @@
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.FieldTranslations at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import LatticeProb.LQG.Metric.LFPP.WeylField
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
-import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
-import LatticeProb.LQG.Metric.Field.CircleAvgLaw
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import LatticeProb.LQG.Metric.LFPP.WeylField
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUMetricAPI
+public import LatticeProb.LQG.Supercritical.Uniqueness.SLUFieldSupport
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+public import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_19
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepShift
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
 
-
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section

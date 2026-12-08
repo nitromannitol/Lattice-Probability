@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.DisjointUnion at commit 31e7483; only the module paths of local imports are changed.
    Changed: docstring wording of the module docstring entry for dualCov_union_of_disjoint and dualCov_iUnion_of_pairwise_disjoint. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 /-!
 # GFF-K3, node C3: the dual Dirichlet norm on disjoint unions

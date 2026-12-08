@@ -1,30 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P4Scale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Translate
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P4Translate
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -121,7 +105,6 @@ theorem map_gScale {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {h : Ω �
 
  
 
-
 theorem ae_heatMollify_gScale {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {h : Ω → DistC} (hh : IsNormalizedWholePlaneGFF h P)
     (ε : Set.Ioi (0 : ℝ)) (r : Set.Ioi (0 : ℝ)) (X : Ω → C(ℂ, ℝ)) (hX : IsHeatSmoothing P h ε X) :
@@ -138,7 +121,6 @@ theorem ae_heatMollify_gScale {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     ((tendstoLocallyUniformlyOn_univ.2 hconv.1).tendsto_at (mem_univ u)), hA u, hX' _]
 
  
-
 
 theorem measure_le_of_scaled_version {μ : Measure DistC} {r : ℝ}
     (hmeas : AEMeasurable (gScale r) μ) (hlaw : μ.map (gScale r) = μ) (δ : ℝ)

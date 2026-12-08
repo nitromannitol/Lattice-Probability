@@ -1,10 +1,14 @@
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedHeatEstimates
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.Analysis.GaussianBallMasses.GaussianRadialAverage
-import LatticeProb.Prob.MomentInequalities.WeightedAverageSecondMoment
-import LatticeProb.LQG.Estimates.HeatCircleAverageGaussian
-import LatticeProb.Gauss.IsonormalSum
+module
+
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedHeatEstimates
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_2
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.Analysis.GaussianBallMasses.GaussianRadialAverage
+public import LatticeProb.Prob.MomentInequalities.WeightedAverageSecondMoment
+public import LatticeProb.LQG.Estimates.HeatCircleAverageGaussian
+public import LatticeProb.Gauss.IsonormalSum
+
+@[expose] public section
 
 /-!
 # Second moment of the heat-kernel mollification minus the circle average

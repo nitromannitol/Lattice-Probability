@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.ChiBound at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.ChiCover
-import LatticeProb.LQG.Metric.Papers.DG.XiQBound
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.ChiCover
+public import LatticeProb.LQG.Metric.Papers.DG.XiQBound
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualExistence
+
+@[expose] public section
 
 /-!
 # `χ ≤ 2` from a first-moment tail bound for ball masses (DEC-A node DIM.S-chi-le-2)

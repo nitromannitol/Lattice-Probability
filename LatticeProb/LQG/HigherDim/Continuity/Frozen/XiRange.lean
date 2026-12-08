@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGContinuity.Frozen.XiRange at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.Frozen.DistExp
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.Frozen.DistExp
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 /-!
 # Frozen definition: `xiRange`

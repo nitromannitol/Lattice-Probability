@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_1RadialMeas at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Radial
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Radial
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_3Tail
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.CircleAvgAffine
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

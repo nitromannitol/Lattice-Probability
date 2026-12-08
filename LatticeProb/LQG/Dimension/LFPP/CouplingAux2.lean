@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.CouplingAux2 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux1
+
+@[expose] public section
 
 /-!
 # Node `C36`, auxiliary file 2: logarithmic energies of circles and the heat representation

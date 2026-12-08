@@ -1,7 +1,11 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenSmooth
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenSmooth
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+
+@[expose] public section
 
 /-!
 # Jensen's lemma for continuous weak solutions of the Laplace equation
@@ -90,7 +94,6 @@ theorem mem_maximisers_of_mem_limsup {B : Set E} {G : ℕ → E → ℝ} {u : E 
   have h2 : Tendsto (fun k => G (φ (ψ k)) x + ⟪p (ψ k), x⟫_ℝ) atTop (𝓝 (u x + ⟪pl, x⟫_ℝ)) :=
     ((hconv x hxB).comp hφψ).add (hlim.inner tendsto_const_nhds)
   exact le_of_tendsto_of_tendsto' h1 h2 fun k => hmax (ψ k) y hy
-
 
 /-- Core of Jensen's lemma: a uniformly convergent sequence of smooth functions with `Δ ≥ -K`, whose
 maximisers (for slopes of norm below `δ'`) are interior, gives the measure bound for the maximisers
@@ -206,7 +209,6 @@ theorem jensen_weak_aux (μ : Measure E) [μ.IsAddHaarMeasure] (U : Set E) (u s 
     exact (hN0 (m + N0) (Nat.le_add_left _ _)).2 x hx
   · intro x hx
     exact (hunif0.tendsto_at hx).comp (tendsto_add_atTop_nat N0)
-
 
 /-- **Jensen's lemma** for a continuous weak solution of `Δ u = s` with `|s| ≤ K` almost everywhere:
 if `u` on the sphere `sphere c r` is smaller than `u x₀ - 2 δ r` for some `x₀` in the open ball, then the

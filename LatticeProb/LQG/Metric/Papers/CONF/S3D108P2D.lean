@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108P2D at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2C
-import LatticeProb.LQG.Metric.Papers.LM.T1_7L1
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108P2C
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7L1
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightBlueprint
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.3, Step 2: the bound (3.12) from tightness and the harmonic part (D108 P2)

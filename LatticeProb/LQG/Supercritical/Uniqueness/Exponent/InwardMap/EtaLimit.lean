@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.EtaLimit at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.GradientSup
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.GradientSup
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -34,6 +33,5 @@ theorem le_mul_of_forall_eta (X K : ℝ≥0∞) (C : ℝ) (hC : 0 < C)
         dsimp [η]
         field_simp
       rw [heq, ENNReal.ofReal_coe_nnreal]
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

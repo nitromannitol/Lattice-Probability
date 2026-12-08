@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Markov.Chain at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Kernel.IonescuTulcea.Traj
-import Mathlib.Probability.Kernel.Composition.Lemmas
-import Mathlib.Probability.Process.Filtration
-import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import LatticeProb.LQG.MatedCRT.Frozen.HistKernel
-import LatticeProb.LQG.MatedCRT.Frozen.HistKernelIsMarkov
-import LatticeProb.LQG.MatedCRT.Frozen.ChainLaw
+module
+
+public import Mathlib.Probability.Kernel.IonescuTulcea.Traj
+public import Mathlib.Probability.Kernel.Composition.Lemmas
+public import Mathlib.Probability.Process.Filtration
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
+public import LatticeProb.LQG.MatedCRT.Frozen.HistKernel
+public import LatticeProb.LQG.MatedCRT.Frozen.HistKernelIsMarkov
+public import LatticeProb.LQG.MatedCRT.Frozen.ChainLaw
+
+@[expose] public section
 
 /-!
 # Time-homogeneous Markov chains on path space: law, finite-dimensional distributions and the

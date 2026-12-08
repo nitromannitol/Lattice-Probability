@@ -1,24 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P5Events at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Radii
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasurable
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5Radii
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasurable
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

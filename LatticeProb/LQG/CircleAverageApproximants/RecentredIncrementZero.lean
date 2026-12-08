@@ -1,5 +1,9 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredIncrementCovariance
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6C
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredIncrementCovariance
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6C
+
+@[expose] public section
 
 /-! # Vanishing covariances of circle-average increments -/
 

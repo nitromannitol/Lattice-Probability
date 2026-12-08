@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.WeylLQG at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.WeylLength
-import LatticeProb.LQG.Metric.Statement.LQGMetric
+module
+
+public import LatticeProb.LQG.Metric.Metric.WeylLength
+public import LatticeProb.LQG.Metric.Statement.LQGMetric
+
+@[expose] public section
 
 /-!
 # Weyl scaling by constants and bounded functions for LQG metrics (GM.S1.6, DFGPS.S5)

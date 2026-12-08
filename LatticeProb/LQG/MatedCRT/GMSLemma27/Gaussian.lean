@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.Gaussian at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
-import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+module
+
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.GMCInterfaces
+public import LatticeProb.LQG.Metric.Papers.DG.Lemma25Gauss
+
+@[expose] public section
 
 /-!
 # Gaussian lower tail of circle averages (proof of [18] Lemma 2.8)

@@ -3,7 +3,11 @@ Convexity and Lipschitz bounds for the absolute value of a finite linear sum.
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.MomentInequalities.ConvexProduct
+module
+
+public import LatticeProb.Prob.MomentInequalities.ConvexProduct
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder

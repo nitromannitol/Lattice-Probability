@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoiseC1L2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Kernel
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseC1Kernel
+
+@[expose] public section
 
 /-!
 # The difference-quotient kernels of `φ_{a,b}` in `L²` (task P2-DDDFFIELD)

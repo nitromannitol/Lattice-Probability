@@ -2,9 +2,13 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeCirc at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+
+@[expose] public section
 
 /-!
 # The circle-average process of a cone field

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentAbs at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed and unused section instance arguments are omitted.
    Changed for Lean v4.35: eLpNorm_add_le and eLpNorm_eq_zero_iff no longer take measurability arguments. -/
-import Mathlib.Probability.Martingale.Convergence
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+module
+
+public import Mathlib.Probability.Martingale.Convergence
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
+
+@[expose] public section
 
 /-!
 # Identification of a GMC limit with a martingale approximation, abstract step (P2-GMCID, D67)

@@ -1,10 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.InputsJoint at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.UnconditionalP6
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasurable
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.UnconditionalP6
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasurable
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +19,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.QPos.Inputs
 
  
-
 
 def DGFFWhiteNoiseJointComparison : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),

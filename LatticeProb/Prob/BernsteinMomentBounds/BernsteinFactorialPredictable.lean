@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialCondExp
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialCondExp
+
+@[expose] public section
 
 /-!
 # Predictable factorial exponents

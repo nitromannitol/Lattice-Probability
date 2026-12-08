@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistField at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ExistRect
-import LatticeProb.LQG.Metric.Field.ExistKolm
+module
+
+public import LatticeProb.LQG.Metric.Field.ExistRect
+public import LatticeProb.LQG.Metric.Field.ExistKolm
+
+@[expose] public section
 
 /-!
 # The antiderivative field `F(x) = W(kerFun 1_{[0,x]})` and its continuous version (P2-EXIST)

@@ -1,4 +1,8 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGCoordChangeIdent
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGCoordChangeIdent
+
+@[expose] public section
 
 /-!
 # Circle-average Gaussian multiplicative chaos on a growing grid of radii

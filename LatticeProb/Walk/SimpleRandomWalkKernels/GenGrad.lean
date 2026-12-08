@@ -33,11 +33,15 @@ In dimension one there is no pair, and the statement is the one-dimensional
 gradient `LatticeProb.exists_tsum_abs_S1_shift_le` read through the identification
 of `ℤ` with the sites.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SchedRot
-import LatticeProb.Walk.SimpleRandomWalkKernels.SchedBinom
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGrad
-import LatticeProb.Walk.SimpleRandomWalkKernels.ShiftGrad
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SchedRot
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SchedBinom
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGrad
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ShiftGrad
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -60,7 +64,6 @@ theorem sum_prod_le_prod_sum (g : Fin d → ℤ → ℝ) (hg : ∀ l c, 0 ≤ g 
   refine (Finset.sum_le_sum_of_subset_of_nonneg hsub
     (fun w _ _ => Finset.prod_nonneg fun l _ => hg l (w l))).trans ?_
   rw [Finset.prod_univ_sum]
-
 
 theorem prod_split_pair {i j : Fin d} (hij : i ≠ j) (G : Fin d → ℝ) :
     ∏ m : Fin d, G m = G i * G j * ∏ m ∈ (Finset.univ.erase i).erase j, G m := by
@@ -135,7 +138,6 @@ theorem sum_block_le {i j : Fin d} (hij : i ≠ j) (n : Fin d → ℕ) (f h : �
     _ ≤ (∑' s : ℤ, f s) * (∑' t : ℤ, h t) := by
         exact mul_le_mul hfle hhle hhnn (le_trans hfnn hfle)
 
-
 /-! ### The rotation of a pair of coordinates -/
 
 /-- Replace the coordinates `i` and `j` of a site by their sum and difference. -/
@@ -186,7 +188,6 @@ theorem S1Grad_neg (m : ℕ) (α : ℤ) : S1Grad m (-α) = S1Grad m α := by
   refine tsum_congr fun u => ?_
   simp only [Equiv.coe_addRight]
   rw [show u + α + -α = u from by ring, abs_sub_comm]
-
 
 /-! ### The gradient of the rotated kernel -/
 
@@ -283,7 +284,6 @@ theorem sum_abs_KR_shift_le {i j : Fin d} (hij : i ≠ j) (n : Fin d → ℕ) (g
     exact this
   linarith [h1, h2]
 
-
 theorem S1Grad_le_two (m : ℕ) (α : ℤ) : S1Grad m α ≤ 2 := by
   have hs1 : Summable fun s : ℤ => S1 m s := summable_S1 m
   have hs2 : Summable fun s : ℤ => S1 m (s + α) :=
@@ -334,7 +334,6 @@ theorem exists_S1Grad_le :
   · rw [show (-2 : ℤ) = -(2 : ℤ) from by norm_num, S1Grad_neg]
     exact hkey m
 
-
 /-! ### The gradient of the kernel along a generator -/
 
 theorem blockCnt_pair {i j : Fin d} (hij : i ≠ j) {r : ℕ} (c : Fin r → Fin d) :
@@ -377,7 +376,6 @@ theorem tsum_abs_srwHeat_pair_shift_le (hd : 0 < d) {i j : Fin d} (hij : i ≠ j
   refine (div_le_div_iff_of_pos_right hdr).mpr ?_
   rw [Finset.sum_comm]
   exact Finset.sum_le_sum fun c _ => sum_abs_KR_shift_le hij (cnt c) g hg F
-
 
 /-- **The gradient along a shift supported on a pair of coordinates.**  Averaging
 the one-dimensional gradient over the schedules with the block average of
@@ -442,7 +440,6 @@ theorem tsum_abs_srwHeat_pair_shift_bound (hd : 0 < d) {i j : Fin d} (hij : i �
     _ ≤ 2 * C₀ * (Real.sqrt d / Real.sqrt n) := mul_le_mul_of_nonneg_left hfin hC2
     _ = 2 * C₀ * Real.sqrt d / Real.sqrt n := by ring
 
-
 /-- **The same-parity gradient along a generator, in every dimension `d ≥ 2`.**
 The shift is a sum of two signed unit vectors, so it is supported on at most two
 coordinates; taking those two as the pair of the rotated decomposition, the two
@@ -482,7 +479,6 @@ theorem exists_tsum_abs_srwHeat_gen_le (hd : 2 ≤ d) :
       simp [hl1, hl2]
     · rw [hgi, hgj]; omega
     · rw [hgi, hgj]; omega
-
 
 /-! ### Dimension one -/
 
@@ -530,7 +526,6 @@ theorem exists_tsum_abs_srwHeat_gen_le_one :
     have h2 : Real.sqrt (n : ℝ) ≤ Real.sqrt ((n : ℝ) + 1) := Real.sqrt_le_sqrt (by linarith)
     exact div_le_div_of_nonneg_left hC₀.le h1 h2
   exact le_trans hbound hmono
-
 
 /-! ### The same-parity gradient -/
 

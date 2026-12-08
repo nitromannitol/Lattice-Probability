@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412U1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStab
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStab
+
+@[expose] public section
 
 /-!
 # GM Lemmas 4.22, 4.16 and the stability step with a uniform threshold (P2-M2J2i, part 1)
@@ -242,7 +246,6 @@ theorem gm_L4_22U
     rw [hN, he4] at hmain
     exact hmain
 
-
 theorem gm_L4_16U
     {a β : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -338,7 +341,6 @@ theorem gm_L4_16U
   have := hmain s₁ hs₁ s₂ hs₂ ht₁ ht₂
   rw [show (N : ℝ) * ((ε / 4) ^ R.χ * S) / S = N * (ε / 4) ^ R.χ by field_simp] at this
   linarith
-
 
 theorem p412b_stab_of_extU
     {a β : ℝ}

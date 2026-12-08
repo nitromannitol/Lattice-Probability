@@ -1,14 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Toolkit.CountableBase.Annulus at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
 
-
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +19,6 @@ namespace SupercriticalLQGUniqueness
 namespace Uniqueness.Toolkit.CountableBase
 
  
-
 
 theorem exists_lipschitz_path_range_eq
     {X : Type*} [EMetricSpace X] {x y : X}
@@ -103,7 +100,6 @@ theorem exists_lipschitz_path_range_eq
       exact Path.extend_apply γ s.2
   exact ⟨γ', hlen, hrange, hlipI⟩
 
-
  
 
 theorem exists_path_of_curve_range_eq
@@ -157,7 +153,6 @@ theorem exists_path_of_curve_range_eq
       _ = P '' Icc a b := by rw [hφimage]
   exact ⟨γ, hlen, hrange⟩
 
-
  
 
 theorem exists_lipschitz_reparam_range_eq
@@ -176,7 +171,6 @@ theorem exists_lipschitz_reparam_range_eq
   · change LipschitzWith
       (curveLength (D.pt ∘ P) a b).toNNReal γ'
     simpa only [hlen] using hlip
-
 
  
 
@@ -223,7 +217,6 @@ theorem compact_path_limit_separator
     Toolkit.PathInfimum.separator_stable_of_uniform_limit E F
       (P := fun n => Q (φ n)) hlim (fun n => hsep (φ n))
   exact ⟨P₀, hcurve, htrace₀, hsep₀, hlen'⟩
-
 
  
 def compactSepInf (D : LSCMetric) (K E F : Set ℂ) : ENNReal :=
@@ -315,7 +308,6 @@ theorem compactSepInf_seq_liminf
     exact (not_le_of_gt hw) (hInf.trans hlen₀)
   exact hvw.trans_le (Filter.le_liminf_of_le (by isBoundedDefault) htail)
 
-
 theorem compactSepInf_lsc {K E F : Set ℂ} (hK : IsCompact K) :
     LowerSemicontinuous (fun D : LSCMetric => compactSepInf D K E F) := by
   apply (lowerSemicontinuous_iff_seq).2
@@ -325,7 +317,6 @@ theorem compactSepInf_lsc {K E F : Set ℂ} (hK : IsCompact K) :
 theorem compactSepInf_measurable {K E F : Set ℂ} (hK : IsCompact K) :
     Measurable (fun D : LSCMetric => compactSepInf D K E F) :=
   (compactSepInf_lsc hK).measurable
-
 
 theorem annulus_toSet_open (A : EuclideanAnnulus) : IsOpen A.toSet := by
   unfold EuclideanAnnulus.toSet
@@ -386,7 +377,6 @@ theorem aroundBoundedAnnulus_borel (A : EuclideanAnnulus) :
   convert hmi using 1
   funext D
   exact aroundDist_eq_iInf_compactSepInf D A H
-
 
 end Uniqueness.Toolkit.CountableBase
 end SupercriticalLQGUniqueness

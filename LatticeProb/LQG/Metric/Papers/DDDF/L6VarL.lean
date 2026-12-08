@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6VarL at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6VarH
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6VarH
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6, the low-frequency field `φ_L`: reduction to deterministic kernel bounds

@@ -1,5 +1,9 @@
-import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel3
-import LatticeProb.LQG.MeasureConstruction.MassFunctional
+module
+
+public import LatticeProb.LQG.JointWalkWitnessesAndLocalCones.LocalMeasureKernel3
+public import LatticeProb.LQG.MeasureConstruction.MassFunctional
+
+@[expose] public section
 
 /-!
 # Local decoder: rooted clauses
@@ -395,7 +399,6 @@ theorem clauseA_rooted {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsPro
   exact kernelMeas_restrict_eq γ α (fieldPairing α (hC ω) (bumpRho c hR) + ∫ w, rootShift γ z w * bumpRho c hR w)
     hR (rootedHc γ z (hcirc ω)) hcont' (μz ω) hμω hKs T
     (fun y => decode (fun n => localCoord c hR (d n) y)) ((campbellReferenceObs γ α (ball c R) (hC ω) z).2) hF
-
 
 end Rooted
 

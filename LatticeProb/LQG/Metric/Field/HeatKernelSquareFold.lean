@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.HeatKernelSquareFold at commit fdb5cad; only the module paths of local imports are changed; tactic combinators are simplified.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.HeatKernelSquareImg
-import Mathlib.Algebra.Order.ToIntervalMod
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatKernelSquareImg
+public import Mathlib.Algebra.Order.ToIntervalMod
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

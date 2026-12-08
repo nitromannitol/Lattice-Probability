@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.MainOpenO at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Assembly.MainOpenL
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+module
+
+public import LatticeProb.LQG.Metric.Assembly.MainOpenL
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53W1
+
+@[expose] public section
 
 /-!
 # Theorems 1.1 and 1.2 from the three remaining leaves, with the expectation form of DZZ L5.3

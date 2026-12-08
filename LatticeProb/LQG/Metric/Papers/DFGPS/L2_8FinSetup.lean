@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_8FinSetup at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinMed
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinTight
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8Couple
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffZB
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofF
-import LatticeProb.LQG.Metric.Field.WhiteNoise
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinMed
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinTight
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8Couple
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffZB
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8ProofF
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

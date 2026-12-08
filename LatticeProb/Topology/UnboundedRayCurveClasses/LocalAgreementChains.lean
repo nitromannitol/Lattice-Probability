@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-!
 # Gluing locally agreeing distance functions along fine chains
@@ -90,7 +94,6 @@ def HasFineChains (D : Set α) (d : α → α → ℝ≥0∞) : Prop :=
   ∀ x ∈ D, ∀ y ∈ D, ∀ ε : ℝ≥0∞, 0 < ε → ∃ K ⊆ D, IsCompact K ∧ ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, ∃ m : ℕ → α,
     m 0 = x ∧ m N = y ∧ (∀ i ≤ N, m i ∈ K) ∧ (∀ i < N, dist (m i) (m (i + 1)) < δ) ∧
       ∑ i ∈ Finset.range N, d (m i) (m (i + 1)) ≤ d x y + ε
-
 
 /-- **One-sided gluing.** If `d₂` satisfies the triangle inequality and is symmetric on `D` and tends to `0` at the
 root `z ∈ D`, `d₁` has fine chains on `D`, and `d₁ = d₂` near every point of `D ∖ {z}`, then `d₂ ≤ d₁` on

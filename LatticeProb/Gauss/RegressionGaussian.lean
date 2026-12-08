@@ -1,5 +1,9 @@
-import LatticeProb.Gauss.RegressionResidual
-import LatticeProb.Gauss.CameronMartinLimitShift
+module
+
+public import LatticeProb.Gauss.RegressionResidual
+public import LatticeProb.Gauss.CameronMartinLimitShift
+
+@[expose] public section
 
 /-!
 # The residuals of the linear regression on a Gaussian process

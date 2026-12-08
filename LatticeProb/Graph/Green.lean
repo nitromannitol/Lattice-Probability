@@ -4,7 +4,11 @@ operator, and the value of such an iterate on a scenery supported at one
 vertex.  These are the facts that turn `thm:RW` into a Green-function identity
 when the scenery is nonnegative.
 -/
-import LatticeProb.Graph.Representation
+module
+
+public import LatticeProb.Graph.Representation
+
+@[expose] public section
 
 namespace LatticeProb.Graph
 

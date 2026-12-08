@@ -18,7 +18,11 @@ events `{τ ≤ N}` increase to `{τ < ⊤}`, a set of full measure.  Both integ
 are bounded by the product of the two bounds, so a constant dominates and no
 integrability hypothesis beyond boundedness is needed.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+
+@[expose] public section
 
 noncomputable section
 

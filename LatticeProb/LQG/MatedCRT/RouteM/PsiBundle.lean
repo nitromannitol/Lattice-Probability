@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.RouteM.PsiBundle at commit 31e7483; only the module paths of local imports are changed.
    v4.35 port: replace deprecated if-then-else lemmas.
    v4.35 port: use simp where simpa closes the goal. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSideCond
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTPath2
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTLrCoord
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTSideCond
+
+@[expose] public section
 
 /-!
 # The Peanosphere data and the sheared strip map

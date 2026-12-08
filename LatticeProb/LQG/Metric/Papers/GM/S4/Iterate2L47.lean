@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2L47 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ConditionalCount
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ConditionalCount
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7 per `k` in the form used by Proposition 4.17

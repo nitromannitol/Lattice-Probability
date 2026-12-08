@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Length metrics, Weyl scaling and internal diameters on `ℂ`

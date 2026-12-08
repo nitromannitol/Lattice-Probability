@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Gaussian.SudakovFernique at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 /-!
 # The Sudakov–Fernique inequality with drift

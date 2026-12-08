@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Analysis.HeatEquation.HeatKernel
-import LatticeProb.Analysis.HeatEquation.HeatMollify
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HeatEquation.HeatKernel
+public import LatticeProb.Analysis.HeatEquation.HeatMollify
+
+@[expose] public section
 
 /-!
 # Local representation formula and interior bounds for the heat equation

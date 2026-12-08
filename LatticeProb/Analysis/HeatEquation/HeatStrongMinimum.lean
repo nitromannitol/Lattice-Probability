@@ -18,11 +18,15 @@ The proof is a barrier argument.  If `v(s, x₀) = m > 0` for some
 below `v` on the parabolic boundary of `D`.  The weak minimum principle on
 the compact set `D` gives `w ≤ v`, which fails at `(s₀, x₀)`.
 -/
-import LatticeProb.Prob.SpaceTimeWhiteNoise.WhiteNoise
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import LatticeProb.Prob.SpaceTimeWhiteNoise.WhiteNoise
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 open Filter Topology Set
 

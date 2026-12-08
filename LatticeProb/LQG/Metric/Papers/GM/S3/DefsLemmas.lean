@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DefsLemmas at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced; anonymous instances are named, so that the modules can be imported together. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+
+@[expose] public section
 
 /-!
 # GM §3 definitions: elementary properties (task P2-M2A, WP-M2a, row 1 of `blueprint/M2.md`)

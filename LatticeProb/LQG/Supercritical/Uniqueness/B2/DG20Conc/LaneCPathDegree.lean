@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPathDegree at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInwardPush
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCInwardPush
+public import Mathlib.Analysis.Complex.Convex
+
+@[expose] public section
 
  
 

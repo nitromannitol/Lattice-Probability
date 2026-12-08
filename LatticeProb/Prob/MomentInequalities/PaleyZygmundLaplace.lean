@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Paley-Zygmund bound for a half of the mean, and the resulting bound on the Laplace transform

@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.FixedBandUpperBound at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.EtaLimit
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.EtaLimit
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -48,6 +47,5 @@ theorem polyAnnularCost_le_fourBand_fixed (a : ℚ) (ha0 : 0 < a)
   exact polyAnnularCost_le_fourBand a ha0 ha ξ (gradientSup f) hξ
     (gradientSup_nonneg f hfc) f hf hfd (gradientSup_bound f hfc)
     hB hT hL hR hη
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

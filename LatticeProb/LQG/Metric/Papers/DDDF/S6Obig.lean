@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Obig at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CMom
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CMom
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CDefs
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26: the gradient term `2^{-k} sup ‖∇φ_{0,k}‖ ≤ M √k` w.h.p. (task P2-DDDF6)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.Prop61Rest at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61RestDet
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulus
-import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Step1
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61RestDet
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulus
+public import LatticeProb.LQG.Metric.Papers.GM.S6.Prop61Step1
+
+@[expose] public section
 
 /-!
 # GM Proposition 6.1 from Step 1 (task P2-M2O2)

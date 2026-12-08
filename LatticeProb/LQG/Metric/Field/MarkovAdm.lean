@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovAdm at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.MarkovNorm
-import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DisjointUnion
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovNorm
+public import LatticeProb.LQG.QuantumZipper.Proofs.Analysis.Pushforward
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DisjointUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirCK at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.HeatDir
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.HeatDir
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN2
+
+@[expose] public section
 
 /-!
 # DGo (3.1): Chapman–Kolmogorov for circle averages of `p^D` (task P2-HEAT1, packet R1)

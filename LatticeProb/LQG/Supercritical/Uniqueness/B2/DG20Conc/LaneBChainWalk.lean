@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBChainWalk at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterOrder
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBMeetDetour
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterOrder
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBMeetDetour
+
+@[expose] public section
 
  
 
@@ -18,7 +22,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP
 
  
-
 
 theorem laneB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
     {W : ℕ → ℝ → ℂ} {U : Set ℂ} {c : ℝ≥0∞}

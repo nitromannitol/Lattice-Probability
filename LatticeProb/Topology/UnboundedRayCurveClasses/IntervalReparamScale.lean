@@ -1,6 +1,10 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamNormalize
-import Mathlib.Algebra.Order.GroupWithZero.OrderIso
-import Mathlib.Order.Hom.Set
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamNormalize
+public import Mathlib.Algebra.Order.GroupWithZero.OrderIso
+public import Mathlib.Order.Hom.Set
+
+@[expose] public section
 
 /-! # Scaling finite time intervals -/
 

@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.AffineCost at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.RationalMap
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.RationalMap
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -22,7 +21,6 @@ namespace SupercriticalLQGUniqueness.Exponent.InwardMap
 open LQGMetric LQGMetric.LFPP
 
  
-
 
 theorem segCost_affine_image_le {ξ δ : ℝ} (hξ : 0 ≤ ξ)
     (f : ℂ → ℝ) (z w u v : ℂ)
@@ -69,6 +67,5 @@ theorem segCost_affine_image_le {ξ δ : ℝ} (hξ : 0 ≤ ξ)
     _ = ENNReal.ofReal M *
         ∫⁻ t in Icc (0:ℝ) 1, lenDens ξ f (segPath z w) t := by
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

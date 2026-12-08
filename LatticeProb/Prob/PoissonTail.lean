@@ -18,7 +18,11 @@ Unlike Bernstein's inequality, which is governed by the variance, this bound kee
 factor `(μ/s)^{s/β}`: it is what supplies a power of the truncated mean, and that power is
 what the Fuk-Nagaev inequality needs from the middle block of a truncation.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

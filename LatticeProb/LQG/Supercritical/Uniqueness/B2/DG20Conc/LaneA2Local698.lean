@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2Local698 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,7 +20,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.S6 LQGMetric.WhiteNoise
 
  
-
 
 theorem laneA2_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

@@ -3,11 +3,15 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/PittCore.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothBdd
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothBdd
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+
+@[expose] public section
 
 /-!
 # Positive correlation of smooth bounded functions under the standard Gaussian

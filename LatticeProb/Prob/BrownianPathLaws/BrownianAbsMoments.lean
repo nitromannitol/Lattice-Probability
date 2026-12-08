@@ -4,8 +4,12 @@ https://github.com/leobon12/lean-formalizations
 Source: QuantumZipper/Proofs/Probability/BMMoments.lean.
 -/
 
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Distributions.Gaussian.Real
+module
+
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Distributions.Gaussian.Real
+
+@[expose] public section
 
 /-!
 # Absolute moments of Brownian motion

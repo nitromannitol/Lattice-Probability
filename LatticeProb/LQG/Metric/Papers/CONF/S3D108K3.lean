@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108K3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K2
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17Core2H
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+
+@[expose] public section
 
 /-!
 # CONF Proposition 2.8 for internal-diameter events, frozen form (Lemma 3.3, Step 3)

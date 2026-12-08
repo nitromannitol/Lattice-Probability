@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18S2Indep at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems, `<;>` becomes `;` where one goal remains, unused tactics and simp arguments are removed, and `simpa` becomes `simp` where `simp` already closes the goal. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
-import LatticeProb.LQG.Metric.Perc.Peierls
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2Site
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
+public import LatticeProb.LQG.Metric.Perc.Peierls
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 1: independence of far-apart sites (task P2-DDDF18P)

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20BRect at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
-import LatticeProb.LQG.Metric.Papers.DDDF.C17
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
+public import LatticeProb.LQG.Metric.Papers.DDDF.C17
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: tails of crossings of `2^{-K}`-rectangles (task P2-DDDFT20b)

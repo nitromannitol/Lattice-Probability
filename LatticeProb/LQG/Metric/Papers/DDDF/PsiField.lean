@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.PsiField at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePsiAdd
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiSupTail
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePsiAdd
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiSupTail
+
+@[expose] public section
 
 /-!
 # Continuous `ψ_{m,n}` and the per-scale differences `D_k` (task P2-DDDFPSI; DDDF Prop 5)
@@ -188,7 +192,6 @@ theorem exists_incr_deltaM_le (hW : IsWhiteNoise P W) (Q : PsiParams) :
     _ ≤ 2 * (Real.sqrt 2 * ‖v - u‖ / a) + 2 * (|C| * ‖v - u‖ / a) := by linarith
     _ = 2 * (Real.sqrt 2 + |C|) * 2 ^ (m + 1) * ‖u - v‖ := by
         rw [div_eq_mul_inv, div_eq_mul_inv, hainv, hvu]; ring
-
 
 /-- `σ_m = (log 4 · e^{−r₀²(m+1)^{2ε₀}})^{1/2}`, the standard deviation bound of `D_{m+1}`. -/
 def sigmaM (Q : PsiParams) (m : ℕ) : ℝ :=

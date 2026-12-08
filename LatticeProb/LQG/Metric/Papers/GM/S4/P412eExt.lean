@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eExt at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eL413c
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eStep3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eL413c
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eStep3
+
+@[expose] public section
 
 /-!
 # GM (4.41) on `ℰ_𝕣` from Step 3 and the events `G_y` (proof of Prop. 4.12, l. 2236–2244)

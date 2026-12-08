@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P10Core at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6Final
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Node
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Push
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
-import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6Final
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Node
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Push
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Indep
+public import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 10: the core comparison on the coupled space

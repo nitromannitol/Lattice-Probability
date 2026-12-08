@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.GreenLower2 at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed and redundant tactic steps are removed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower1
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegularization
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenLower1
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.ZeroRegularization
+
+@[expose] public section
 
 /-!
 # GFF-K3, node H4 (part 2): smooth approximation of admissible measures in the `B`-norm

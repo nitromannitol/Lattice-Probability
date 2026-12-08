@@ -1,5 +1,9 @@
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenHarmonicExit
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExitTime
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenHarmonicExit
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExitTime
+
+@[expose] public section
 
 /-!
 # Exit averages of the fundamental solutions over a ball

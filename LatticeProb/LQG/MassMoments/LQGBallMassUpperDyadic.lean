@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperTail
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperLocal
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
-import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
-import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperTail
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperLocal
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCPointwiseMomentsLe
+public import LatticeProb.LQG.MassMoments.LQGBallMassLowerTail
+public import LatticeProb.LQG.MeasureConstruction.LQGDyadicScaling
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+
+@[expose] public section
 
 /-! # Upper tail of the mass of small balls from a positive moment
 

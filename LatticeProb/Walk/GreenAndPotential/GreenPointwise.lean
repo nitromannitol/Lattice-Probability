@@ -15,10 +15,14 @@ makes every power an integer power.
 The norm here is the graph norm `|z|_1`, which is at least the Euclidean norm,
 so this form of the bound is the stronger one.
 -/
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.Correlation
-import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
-import LatticeProb.Walk.GreenAndPotential.Ball
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.Correlation
+public import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+public import LatticeProb.Walk.GreenAndPotential.Ball
+
+@[expose] public section
 
 noncomputable section
 

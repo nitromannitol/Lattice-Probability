@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.AppA1Var at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DG.AppA1SP2
-import LatticeProb.LQG.Metric.Papers.DG.AppAVar2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.AppA1SP2
+public import LatticeProb.LQG.Metric.Papers.DG.AppAVar2
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma A.1: the increment bound (A.3) (task P2-DG3B)
@@ -112,7 +116,6 @@ theorem lintegral_kerU_le {U : Set ℂ} (hU : IsOpen U) {s : ℝ} (hs : 0 < s) {
         refine add_le_add (mul_le_mul_of_nonneg_left ?_ zero_le)
           (mul_le_mul_of_nonneg_left hRC zero_le)
         exact hSP.trans (le_of_eq (by rfl))
-
 
 /-- The kernel of `h^U_{t,1} − ĥ^tr_t` at `z` as a function on `ℝ × ℂ`. -/
 def kerAU (U : Set ℂ) (t : ℝ) (z : ℂ) : ℝ × ℂ → ℝ :=

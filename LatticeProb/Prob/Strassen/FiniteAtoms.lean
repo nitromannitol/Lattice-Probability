@@ -3,9 +3,11 @@
 Disjoint singleton fibers recover both marginals. Finite measure bounds and nonnegative weights then identify their real atom sums.
 -/
 
-import LatticeProb.Prob.Strassen.FiniteLaw
+module
 
+public import LatticeProb.Prob.Strassen.FiniteLaw
 
+@[expose] public section
 
 open MeasureTheory
 open scoped BigOperators

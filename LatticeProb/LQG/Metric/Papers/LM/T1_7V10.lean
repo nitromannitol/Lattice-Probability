@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V10 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7V6
-import LatticeProb.LQG.Metric.Papers.LM.T1_7E6
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7V6
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7E6
+
+@[expose] public section
 
 /-!
 # LM Lemma 5.4 for a.e. grid shift, per field (packet P-VAR (d), the `(g, θ)` swap)

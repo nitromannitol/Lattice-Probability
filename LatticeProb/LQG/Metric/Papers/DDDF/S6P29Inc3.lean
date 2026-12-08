@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29Inc3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc2
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Split3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc2
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Split3
+
+@[expose] public section
 
 /-!
 # DDDF Prop 29 on `(−1,2)²`: the first-term increments, hence the proposition (task P2-DDDFP29c)

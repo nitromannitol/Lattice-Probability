@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.Adapter at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.Blueprint
-import LatticeProb.LQG.Dimension.LFPP.LowerAssemblyAux1
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.Blueprint
+public import LatticeProb.LQG.Dimension.LFPP.LowerAssemblyAux1
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-!
 # Adapter: DG Theorem 1.5 gives LQGDimension's LFPP exponent (node DIM.L-LD-exponent)

@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Second moment of a random integral with finite-range correlations

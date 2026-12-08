@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1StepCross at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Metric.Internal
-import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Data.Finset.Max
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Metric.Internal
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Defs
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1, Step 2: the deterministic crossing bound

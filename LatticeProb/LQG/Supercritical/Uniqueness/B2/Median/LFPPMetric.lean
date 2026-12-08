@@ -2,23 +2,22 @@
    source module SupercriticalLQGUniqueness.B2.Median.LFPPMetric at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX3
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
-import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInternalSetDist
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LfppCrossingLength
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.LFPP
-import LatticeProb.LQG.Metric.LFPP.Length
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX3
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Positivity.Witnesses.AX9
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.CountableBase.Annulus
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LSCMetricInternalSetDist
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.LfppCrossingLength
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.LFPP
+public import LatticeProb.LQG.Metric.LFPP.Length
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

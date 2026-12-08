@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.EventMeasurable at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.Measurable
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10ProofScale
-import LatticeProb.LQG.Metric.Papers.GM.S1.Median
+module
+
+public import LatticeProb.LQG.Metric.LFPP.Measurable
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10ProofScale
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Median
+
+@[expose] public section
 
 /-!
 # The events of `TendstoInProbLU` are measurable up to null sets

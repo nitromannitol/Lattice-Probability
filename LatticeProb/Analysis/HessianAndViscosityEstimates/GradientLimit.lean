@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
+
+@[expose] public section
 
 /-! # Limit of the gradients of `W^{2,p}` approximations
 

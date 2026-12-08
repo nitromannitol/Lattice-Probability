@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicLowBandBox at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicCompareCoupling
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Sup
-import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicCompareCoupling
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P28Sup
+public import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+
+@[expose] public section
 
  
 
@@ -16,7 +20,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem dg20_low_band_box_signed_tail
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

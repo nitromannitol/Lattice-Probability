@@ -1,6 +1,10 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
-import LatticeProb.Gauss.CircleAverageDyadicScaleFactorShift
-import LatticeProb.LQG.MassMoments.LQGNegLognormal
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
+public import LatticeProb.Gauss.CircleAverageDyadicScaleFactorShift
+public import LatticeProb.LQG.MassMoments.LQGNegLognormal
+
+@[expose] public section
 
 /-!
 # A summable tail for the internal diameter of the unit square for the γ-LQG metric

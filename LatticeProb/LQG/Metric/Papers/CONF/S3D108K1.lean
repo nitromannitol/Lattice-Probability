@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108K1 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
-import Mathlib.Probability.Moments.Covariance
+module
+
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryLaw
+public import Mathlib.Probability.Moments.Covariance
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.10 (FKG for the zero-boundary GFF) and Proposition 2.8 in frozen form

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.SupBounds at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.OscBlock
-import LatticeProb.LQG.Dimension.Gaussian.Concentration
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.OscBlock
+public import LatticeProb.LQG.Dimension.Gaussian.Concentration
+
+@[expose] public section
 
 /-!
 # Suprema of band fields on boxes (packet P-OSC, targets T3 and T4)

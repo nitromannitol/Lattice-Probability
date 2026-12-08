@@ -1,16 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSupportAnnulus at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSupport
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSupport
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -27,7 +24,6 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
  
-
 
 theorem laneC_hoBlock_subset_center_ball (K : ℕ) (b : ℤ × ℤ) :
     T20B.hoBlock K b ⊆
@@ -88,7 +84,6 @@ theorem laneC_outer_region_subset_farSet
 
  
 
-
 theorem laneC_resampled_field_eq_on_outer_region
     (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     {s : ℝ}
@@ -107,6 +102,5 @@ theorem laneC_resampled_field_eq_on_outer_region
   exact hz b hb x (laneC_outer_region_subset_farSet (hblock b hb) hr hx)
 
  
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentNeg3Cov at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Fin
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Fin
+
+@[expose] public section
 
 /-!
 # Negative moments on a small square: covering and Jensen (P2-NEGMOM2, step 3, tools)

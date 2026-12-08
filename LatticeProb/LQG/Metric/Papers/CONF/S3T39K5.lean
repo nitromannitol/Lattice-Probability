@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K5 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39J9
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K0
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39J2
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39J9
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K0
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39J2
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d (D130 §4): locality of the arcs `I^{(s_k)}`

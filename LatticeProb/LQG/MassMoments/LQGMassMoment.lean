@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGOnePieceMoment
-import LatticeProb.LQG.MassMoments.LQGPieceDecouplingGMC
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGOnePieceMoment
+public import LatticeProb.LQG.MassMoments.LQGPieceDecouplingGMC
+
+@[expose] public section
 
 /-!
 # Moments of the mass of a cutoff function against the approximate Liouville measure

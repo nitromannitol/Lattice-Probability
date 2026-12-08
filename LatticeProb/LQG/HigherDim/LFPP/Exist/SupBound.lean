@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.SupBound at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
-import LatticeProb.LQG.Metric.Gaussian.SupTailField
-import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+public import LatticeProb.LQG.Metric.Gaussian.SupTailField
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
+
+@[expose] public section
 
 /-!
 # Integrability of the supremum of a band field over a compact set (packet P-X5, T1 input)

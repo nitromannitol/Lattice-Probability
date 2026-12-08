@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.FacetMeasure at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.PaperObjects
-import Mathlib.Analysis.Convex.Intrinsic
+module
+
+public import LatticeProb.Prob.BrownianBalls.PaperObjects
+public import Mathlib.Analysis.Convex.Intrinsic
+
+@[expose] public section
 
 open scoped ENNReal MeasureTheory
 open MeasureTheory

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127B1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108R1
-import LatticeProb.LQG.Metric.Field.KilledHeatGreen
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108R1
+public import LatticeProb.LQG.Metric.Field.KilledHeatGreen
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+
+@[expose] public section
 
 /-!
 # D127 N2: the dual Dirichlet norm is bounded by the killed-Green form (BP Lemma 1.38)

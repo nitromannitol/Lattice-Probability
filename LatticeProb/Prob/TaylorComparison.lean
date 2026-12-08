@@ -8,10 +8,14 @@ behind a central limit theorem proved by moment matching.
 Moved from Divisible-Sandpile-Percolation, `Sandpile/Support/ThirdTaylor.lean`.
 This file was already Mathlib-only in the source repository.
 -/
-import Mathlib.Analysis.Calculus.Taylor
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set MeasureTheory
 

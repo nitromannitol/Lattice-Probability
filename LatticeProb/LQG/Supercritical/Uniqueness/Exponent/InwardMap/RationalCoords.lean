@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.RationalCoords at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonFamilyCost
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonFamilyCost
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -45,6 +44,5 @@ def gaussRatCoords (z : ℂ) (hz : z ∈ gaussRat) : ℚ × ℚ :=
 theorem ratComplex_gaussRatCoords (z : ℂ) (hz : z ∈ gaussRat) :
     ratComplex (gaussRatCoords z hz) = z :=
   (gaussRat_unique_coords hz).choose_spec.1
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

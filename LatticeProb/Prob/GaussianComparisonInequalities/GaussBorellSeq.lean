@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/SupTailBorell.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSupTailBorell
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellVector
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSupTailBorell
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussBorellVector
+
+@[expose] public section
 
 /-!
 # Borell–TIS inequality for countable suprema of a Gaussian process

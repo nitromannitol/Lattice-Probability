@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.CameronMartinLimitShift
-import LatticeProb.Gauss.UncorrelatedIndependence
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.CameronMartinLimitShift
+public import LatticeProb.Gauss.UncorrelatedIndependence
+
+@[expose] public section
 
 /-!
 # Exponential tilt of a Gaussian process by a scaled coordinate

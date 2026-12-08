@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12Defs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3D6
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3D6
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # DZZ §3.4 "Regularity of the random partition": definitions and statements (P2-DZZ312)

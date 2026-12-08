@@ -1,6 +1,10 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PegdenSmartProp24Peano
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoCoefficientOfW2pLimit
-import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApproxTrace
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PegdenSmartProp24Peano
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PeanoCoefficientOfW2pLimit
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApproxTrace
+
+@[expose] public section
 
 /-!
 # Proposition 2.4 of Pegden-Smart in printed form

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.IsLFPPExponent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+
+@[expose] public section
 
 /-!
 # Frozen definition: `IsLFPPExponent`

@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarginalDensity
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarginalDensity
+
+@[expose] public section
 
 /-!
 # Time integrals of the Brownian heat kernel

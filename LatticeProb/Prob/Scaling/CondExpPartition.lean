@@ -12,7 +12,11 @@ range of summation is itself random but determined by the smaller σ-algebra.
 Moved from Parking-Sharpness.
 Later edits: haveI is replaced by have.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 

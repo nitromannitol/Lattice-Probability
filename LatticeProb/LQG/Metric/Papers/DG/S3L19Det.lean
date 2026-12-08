@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
-import LatticeProb.LQG.Metric.Papers.DG.S3L20
-import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
-import Mathlib.Algebra.Order.Floor.Extended
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
+public import LatticeProb.LQG.Metric.Papers.DG.S3L20
+public import LatticeProb.LQG.Metric.Perc.AnnulusPeierls
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinPath
+public import Mathlib.Algebra.Order.Floor.Extended
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19, deterministic part: a good enclosure of squares bounds the LGD below (P2-DG105g)

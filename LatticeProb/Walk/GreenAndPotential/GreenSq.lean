@@ -14,7 +14,11 @@ the number of pairs at level `s` as the weight.  That weight is exactly
 is what makes the double sum comparable with `∑_s min(s, t) s^{-d/2}` once the
 on-diagonal bounds of `LatticeProb/Walk/SimpleRandomWalkKernels/SRWDiag.lean` are put in.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+
+@[expose] public section
 
 noncomputable section
 

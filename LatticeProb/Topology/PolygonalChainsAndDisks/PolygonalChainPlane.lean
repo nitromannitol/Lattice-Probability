@@ -5,10 +5,12 @@ A finite chain gives a polygonal set in the existing library convention: a
 finite union of closed segments. Linear maps also transport chains into that
 convention, including the coordinate-pair to `Fin 2 → ℝ` equivalence.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
-import LatticeProb.Topology.PolygonalChainsAndDisks.Polygonal
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+public import LatticeProb.Topology.PolygonalChainsAndDisks.Polygonal
 
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareScalingWeyl
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareScalingWeyl
+
+@[expose] public section
 
 /-!
 # Internal diameters of a sequence of squares, by the Borel-Cantelli lemma

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCSqMap at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Dimension.GMCCircle
-import LatticeProb.LQG.Metric.Field.GreenFnSquare
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.KernelForm
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCCircle
+public import LatticeProb.LQG.Metric.Field.GreenFnSquare
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.KernelForm
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # A conformal map of the unit square onto `ℍ`; pushed circles are admissible (P2-GMC, WP-24)

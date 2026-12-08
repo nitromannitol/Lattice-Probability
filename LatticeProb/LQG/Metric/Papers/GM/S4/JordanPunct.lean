@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.JordanPunct at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
-import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+public import LatticeProb.LQG.Metric.Complex.JordanMapCurve
+
+@[expose] public section
 
 /-!
 # The punctured filled ball `𝓑^•_s ∖ {z}` is connected (DEC-B node J1d, first half)

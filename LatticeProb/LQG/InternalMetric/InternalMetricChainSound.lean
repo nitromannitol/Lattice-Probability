@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
-import LatticeProb.LQG.InternalMetric.InternalMetricRationalChain
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+public import LatticeProb.LQG.InternalMetric.InternalMetricRationalChain
+
+@[expose] public section
 
 /-!
 # Soundness of chains for the internal metric of a Euclidean length metric

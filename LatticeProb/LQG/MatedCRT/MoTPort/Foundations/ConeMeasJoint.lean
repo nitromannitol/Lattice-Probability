@@ -3,12 +3,16 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.Cone
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodSample
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeas
+
+@[expose] public section
 
 /-!
 # C.meas (part 2): joint measurability of rotation and dilation; `surfMapC` is a.e.-measurable

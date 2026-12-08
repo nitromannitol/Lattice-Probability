@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatTranslateNormalized at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperScale
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36UpperScale
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_20TranslB
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+
+@[expose] public section
 
  
 

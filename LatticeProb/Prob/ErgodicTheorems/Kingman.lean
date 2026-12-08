@@ -23,7 +23,11 @@ The lower bound is the block decomposition: for a horizon `N` and a tolerance
 `costFn`, whose mean tends to zero as `N` grows; the set where its Birkhoff
 averages stay large is then shrunk by the maximal ergodic theorem.
 -/import Mathlib
-import LatticeProb.Prob.ErgodicTheorems.Birkhoff
+module
+
+public import LatticeProb.Prob.ErgodicTheorems.Birkhoff
+
+@[expose] public section
 
 noncomputable section
 
@@ -835,6 +839,5 @@ theorem ae_tendsto_div_array (μ : Measure Ω) [IsProbabilityMeasure μ] (θ : �
   have hgm : ∀ n, Measurable (fun ω => X 0 n ω) := fun n => hXm 0 n
   have hlow' : ∀ n y, 1 ≤ n → c * n ≤ X 0 n y := hc
   exact ae_tendsto_div hθ hsub' hgm hint hlow'
-
 
 end LatticeProb

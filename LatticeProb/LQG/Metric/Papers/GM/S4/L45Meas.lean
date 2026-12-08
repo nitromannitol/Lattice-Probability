@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Meas at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupArc
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5 in σ-algebra form (packages E2a, E2b of `decisions/DEC-E.md` §3)

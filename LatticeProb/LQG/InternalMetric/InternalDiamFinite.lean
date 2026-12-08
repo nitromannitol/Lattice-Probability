@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricCompactFinite
+
+@[expose] public section
 
 /-! # Finite internal diameter of a compact connected set
 

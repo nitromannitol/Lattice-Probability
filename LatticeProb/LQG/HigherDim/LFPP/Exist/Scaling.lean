@@ -2,9 +2,13 @@
    source module HigherDimLFPP.Exist.Scaling at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.Symmetry
-import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Symmetry
+public import LatticeProb.LQG.HigherDim.LFPP.Field.LawTransfer
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Measurable
+
+@[expose] public section
 
 /-!
 # Scaling in law of band fields and internal LFPP distances (packet P-X5b, target T1)

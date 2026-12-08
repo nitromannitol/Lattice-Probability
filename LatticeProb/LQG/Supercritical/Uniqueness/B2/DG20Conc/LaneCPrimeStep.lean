@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCPrimeStep at commit fdb5cad; only the module paths of local imports are changed, unused simp arguments are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeMeet
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCBridgeGeneric
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPrimeMeet
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCBridgeGeneric
+
+@[expose] public section
 
  
 

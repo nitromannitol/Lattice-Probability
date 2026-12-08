@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcW4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcW3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+
+@[expose] public section
 
 /-!
 # Walled Lipschitz data: `DZZDistLip{1,2}In` at a dyadic wall (P2-DZZCONCW)

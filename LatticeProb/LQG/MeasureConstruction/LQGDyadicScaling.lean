@@ -1,6 +1,10 @@
-import LatticeProb.LQG.MeasureConstruction.LQGCoordChangeFixed
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGCoordChangeFixed
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCAffineCovariance
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureDerived
+
+@[expose] public section
 
 /-! # Dyadic scaling of the LQG measure about a point
 

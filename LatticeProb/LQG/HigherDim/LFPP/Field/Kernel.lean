@@ -2,15 +2,19 @@
    source module HigherDimLFPP.Field.Kernel at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Group.Integral
+
+@[expose] public section
 
 /-!
 # The kernel `C = κ ⋆ κ` of the white-noise field (packet P-F1, target T3)

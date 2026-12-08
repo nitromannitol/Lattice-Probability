@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58Win2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Win
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58Win
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: windows of points on the upper part of `∂B_r(0)` (task P2-M2L58b)
@@ -114,7 +118,6 @@ lemma stair_norm_aux {r R a b : ℝ} (hr : 0 < r) (hR : 0 < R) (hj : |a| ≤ r /
   constructor
   · nlinarith [sq_nonneg (‖p‖ - r / 2)]
   · nlinarith [sq_nonneg (‖p‖ - (r + 5 * R))]
-
 
 /-- the staircase between consecutive window points stays in `r/2 ≤ |w| ≤ r + 5R` -/
 lemma stair_norm {r R c : ℝ} (hr : 0 < r) (hR : 0 < R) {j : ℕ}

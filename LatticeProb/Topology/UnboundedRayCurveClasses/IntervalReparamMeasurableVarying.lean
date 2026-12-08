@@ -1,6 +1,10 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamScale
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamZero
-import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamScale
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamZero
+public import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPrefixCurve
+
+@[expose] public section
 
 /-! # Measurability of interval distance for varying paths -/
 

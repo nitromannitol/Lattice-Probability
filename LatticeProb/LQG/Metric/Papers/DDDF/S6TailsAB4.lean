@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6TailsAB4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6TailsAB3
+
+@[expose] public section
 
 /-!
 # Left tail of `λ_n^{-1} L^{(n)}_{x,y}`, uniformly over shapes (task P2-DDDF6e)

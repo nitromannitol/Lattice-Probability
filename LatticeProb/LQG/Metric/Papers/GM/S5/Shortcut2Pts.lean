@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut2Pts at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Eq541
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Bump
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Eq541
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2Bump
+
+@[expose] public section
 
 /-!
 # GM §5.5: Lemma 5.15 and Lemma 5.11 at given points of `O_u`, `O_v`

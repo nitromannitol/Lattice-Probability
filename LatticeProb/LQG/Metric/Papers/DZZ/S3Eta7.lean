@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta7 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W15
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Eta6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W15
+
+@[expose] public section
 
 /-!
 # DZZ (Eq.LD-lowerbound-approx-LGD) for one box, from the comparison with `M̃_{γ,ε²s',η}`

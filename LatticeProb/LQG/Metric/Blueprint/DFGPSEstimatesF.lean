@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Blueprint.DFGPSEstimatesF at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+
+@[expose] public section
 
 /-!
 # Blueprint: DFGPS Proposition 4.3 for filled metric balls (decision D68)

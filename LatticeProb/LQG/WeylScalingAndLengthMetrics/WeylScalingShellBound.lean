@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylShellChaining
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylLogTruncation
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylShellChaining
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylLogTruncation
+
+@[expose] public section
 
 /-!
 # Bounds on the extended Weyl scaling along curves and over shells

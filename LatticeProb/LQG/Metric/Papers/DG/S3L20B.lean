@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L20B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L20
-import LatticeProb.LQG.Metric.Papers.DG.S3D105B
-import LatticeProb.LQG.Metric.Papers.DG.S3D105U1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L20
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105B
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105U1
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.20 (`lem-annulus-lower`) from DZZ Proposition 3.17 + Lemma 6.1 (P2-DG105h, D105 P9)

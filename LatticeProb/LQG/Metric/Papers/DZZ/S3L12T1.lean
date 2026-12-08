@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12T1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S6
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S6
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, one-step claim: loop erasure and adjacent pairs (P2-DZZ312S)

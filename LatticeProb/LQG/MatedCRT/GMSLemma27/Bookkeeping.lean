@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMSLemma27.Bookkeeping at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Exponent bookkeeping for [18] Lemmas 2.7 and 2.8

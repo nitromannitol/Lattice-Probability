@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.SkorokhodSpace at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Prob.SkorokhodPartition
-import LatticeProb.LQG.Metric.Prob.SkorokhodMix
-import Mathlib.Probability.ProductMeasure
-import Mathlib.MeasureTheory.Constructions.UnitInterval
+module
+
+public import LatticeProb.LQG.Metric.Prob.SkorokhodPartition
+public import LatticeProb.LQG.Metric.Prob.SkorokhodMix
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

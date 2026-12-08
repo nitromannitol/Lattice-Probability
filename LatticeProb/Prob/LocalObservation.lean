@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Recentred, mass-normalized and weighted restrictions of a random measure on `ℂ`

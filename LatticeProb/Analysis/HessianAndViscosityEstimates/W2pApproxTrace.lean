@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceW2p
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceW2p
+
+@[expose] public section
 
 /-!
 # The trace of the limit Hessian of smooth approximate solutions of `Δ u = s`

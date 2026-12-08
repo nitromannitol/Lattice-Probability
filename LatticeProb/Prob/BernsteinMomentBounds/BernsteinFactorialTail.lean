@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialMgf
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialBound
-import Mathlib.Probability.Moments.IntegrableExpMul
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialMgf
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialBound
+public import Mathlib.Probability.Moments.IntegrableExpMul
+
+@[expose] public section
 
 /-!
 # Tails under factorial moment budgets

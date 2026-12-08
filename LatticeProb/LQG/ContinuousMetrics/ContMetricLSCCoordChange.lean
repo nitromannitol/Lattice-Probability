@@ -1,4 +1,8 @@
-import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCTranslate
+module
+
+public import LatticeProb.LQG.ContinuousMetrics.ContMetricLSCTranslate
+
+@[expose] public section
 
 /-!
 # The coordinate change formula for continuous metrics as lower semicontinuous metrics

@@ -18,7 +18,11 @@ Together they give `∑_{i∈s} d_λ(i) ≤ λ²v/(2(1-aλ))`, the `hD_le` input
 The
 empty-horizon case is `s = ∅` (sum `0`), and `λ = 0` is inside the statement (exponent `0`).
 -/
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialProducerTwo
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialProducerTwo
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Finset
 open scoped NNReal ENNReal

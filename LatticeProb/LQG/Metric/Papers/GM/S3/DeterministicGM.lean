@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.DeterministicGM at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicCore
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicCore
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.1: GM's event (3.1) and the internal event (task P2-M2D)

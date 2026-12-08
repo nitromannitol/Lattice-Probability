@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageCovariance
+module
+
+public import LatticeProb.Gauss.CircleAverageCovariance
+
+@[expose] public section
 
 /-!
 # Pointwise exponential moments of circle averages (truncated second-moment method)

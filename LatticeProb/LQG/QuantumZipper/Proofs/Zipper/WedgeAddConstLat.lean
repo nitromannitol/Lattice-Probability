@@ -3,36 +3,40 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Opens of namespaces with no copied declaration are removed (WedgeTK). -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.LinearAlgebra.Complex.Determinant
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.MeasureTheory.Measure.GiryMonad
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Probability.Kernel.Basic
-import Mathlib.Logic.Equiv.List
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.Probability.Independence.Basic
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSample
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleMeanValue
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.SmoothingConvergence
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm12.CharFun
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.Measurability
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Probability.Kernel.Basic
+public import Mathlib.Logic.Equiv.List
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GoodMeasurableReg
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.Probability.Independence.Basic
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularClosure
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.RegularSampleKolmogorov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Admissible
+
+@[expose] public section
 
 /-!
 # WEDGE-ADDCONST (3): scale invariance of the lateral part under an independent random factor
@@ -61,8 +65,6 @@ open MeasureTheory ProbabilityTheory Filter Set
 
 namespace QuantumZipper
 namespace F1
-
-
 
 /-- **Disintegration along the first factor.** If every section `x ↦ g (u, x)` pushes `ν`
 forward to the same law `ν₀`, then `(u, x) ↦ (u, g (u, x))` pushes `μ ⊗ ν` to `μ ⊗ ν₀`. -/

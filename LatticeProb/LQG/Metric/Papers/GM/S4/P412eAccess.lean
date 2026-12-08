@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412eAccess at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412eConcat
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412cLC
+
+@[expose] public section
 
 /-!
 # Accessibility of boundary points from (LC) (for GM L4.13′, "possibly shrinking `X₀`")

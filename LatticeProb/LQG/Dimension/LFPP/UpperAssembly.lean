@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.UpperAssembly at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.UpperAssemblyAux2
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.UpperAssemblyAux2
+
+@[expose] public section
 
 /-!
 # Conditional assembly of the upper bound (1.7)

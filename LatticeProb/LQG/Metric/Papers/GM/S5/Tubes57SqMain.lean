@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes57SqMain at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Main
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes57Main
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.7 for square tubes (task P2-M2L3, decision D66): measurability of the Borel form

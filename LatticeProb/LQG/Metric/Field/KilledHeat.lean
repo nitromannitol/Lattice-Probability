@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.KilledHeat at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Field.KilledHeatLaw
+module
+
+public import LatticeProb.LQG.Metric.Field.KilledHeatLaw
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -121,7 +125,6 @@ theorem measure_bridgeEvent_eq {t : ℝ≥0} {X : ℝ≥0 → Ω → ℂ} {Y : �
   · intro p q
     show cov[coordProc X _, coordProc X _; P] = cov[coordProc Y _, coordProc Y _; P']
     rw [hX.cov _ _ (clampT_le t _) (clampT_le t _), hY.cov _ _ (clampT_le t _) (clampT_le t _)]
-
 
 /-! ### Planar Brownian motion and its bridge -/
 

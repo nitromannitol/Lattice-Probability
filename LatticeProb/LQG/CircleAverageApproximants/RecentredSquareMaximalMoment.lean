@@ -1,6 +1,10 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareNormalizedIncrement
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrementMoment
-import LatticeProb.LQG.QuantumZipper.Proofs.GMC.BdryMomentsSup
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareNormalizedIncrement
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrementMoment
+public import LatticeProb.LQG.QuantumZipper.Proofs.GMC.BdryMomentsSup
+
+@[expose] public section
 
 /-! # Maximal moments of recentred square approximations -/
 

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W5Main2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Main1
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W5Main1
+
+@[expose] public section
 
 /-!
 # W5 (part 7): the killed occupation identity without integrability; `Ψ`; pathwise reversal

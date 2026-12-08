@@ -19,7 +19,11 @@ to the limit.  The events `{τ ≤ N}` increase to `{τ < ⊤}`, a set of full
 measure.  Both integrands are bounded by the product of the two bounds, so a
 constant dominates and no integrability hypothesis beyond boundedness is needed.
 -/
-import LatticeProb.Graph.ExitTime
+module
+
+public import LatticeProb.Graph.ExitTime
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal NNReal

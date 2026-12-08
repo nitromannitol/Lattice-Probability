@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4M1 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_1InRep
-import LatticeProb.LQG.Metric.Field.MarkovGermVer3B
-import LatticeProb.LQG.Metric.Field.MarkovAsm
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_1InRep
+public import LatticeProb.LQG.Metric.Field.MarkovGermVer3B
+public import LatticeProb.LQG.Metric.Field.MarkovAsm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

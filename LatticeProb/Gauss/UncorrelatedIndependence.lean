@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.TruncatedExpMoment
+module
+
+public import LatticeProb.Gauss.TruncatedExpMoment
+
+@[expose] public section
 
 /-!
 # Uncorrelated linear combinations of a Gaussian process, and the exponential martingale weight

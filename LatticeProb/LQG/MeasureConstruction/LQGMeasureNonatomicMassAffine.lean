@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureInputs
+
+@[expose] public section
 
 /-!
 # The whole-plane GFF and its LQG measure under a complex affine map

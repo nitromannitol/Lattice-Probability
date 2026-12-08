@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412bStab at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412Final
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412Final
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL416b
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodS46
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.12, final step on `ℰ_𝕣`: (4.41) ⇒ `Stab_{k,r}(z)` (P4.12 assembly, piece (c))

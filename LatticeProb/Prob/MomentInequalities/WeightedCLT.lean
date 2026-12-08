@@ -14,9 +14,13 @@ itself a rederivation of the already-existing `LatticeProb.measurePreserving_pic
 directly against the library's own `LatticeProb.iidLaw` and
 `LatticeProb.measurePreserving_pick`, with no new lattice-specific content.
 -/
-import Mathlib.Probability.CentralLimitTheorem
-import Mathlib.Analysis.SpecialFunctions.Exp
-import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+module
+
+public import Mathlib.Probability.CentralLimitTheorem
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ComplexOrder

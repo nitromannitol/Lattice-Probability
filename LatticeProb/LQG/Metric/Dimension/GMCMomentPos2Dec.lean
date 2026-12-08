@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2Dec at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Exp
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Ros
-import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Exp
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Ros
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+
+@[expose] public section
 
 /-!
 # Decoupling of a checkerboard group by Kahane's inequality (P2-KAHANE3)

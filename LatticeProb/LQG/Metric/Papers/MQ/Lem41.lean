@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.Lem41 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.MQ.RNMoment
-import LatticeProb.LQG.Metric.Papers.MQ.Cutoff
-import LatticeProb.LQG.Metric.Papers.MQ.ZBCM
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepZB
-import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
+module
+
+public import LatticeProb.LQG.Metric.Papers.MQ.RNMoment
+public import LatticeProb.LQG.Metric.Papers.MQ.Cutoff
+public import LatticeProb.LQG.Metric.Papers.MQ.ZBCM
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepZB
+public import LatticeProb.LQG.Metric.Blueprint.MQGeodesic
+
+@[expose] public section
 
 /-!
 # MQ Lemma 4.1 with general radii (`Blueprint.MQLem4_1Gen`) (task P2-MQ)

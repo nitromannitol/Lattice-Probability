@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.Frozen.IsDistanceExponent at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+
+@[expose] public section
 
 /-!
 # Frozen definition: `IsDistanceExponent`

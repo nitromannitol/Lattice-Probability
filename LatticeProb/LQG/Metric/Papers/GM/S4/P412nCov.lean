@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412nCov at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412nLocal
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412nLocal
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412fEnd
+
+@[expose] public section
 
 /-!
 # Constant multiples of a metric: leftmost geodesics, `Conf`, arcs, `𝒴_k`, `σ` (D110 P6, part 4)

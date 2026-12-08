@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108K4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.Metric.WeylLength
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
+module
+
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.Metric.WeylLength
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+
+@[expose] public section
 
 /-!
 # S-cont-law: a Weyl-scaled quantity hits a fixed level with probability zero

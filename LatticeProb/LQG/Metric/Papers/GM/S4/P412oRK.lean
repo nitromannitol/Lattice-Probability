@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412oRK at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412nMain
-import LatticeProb.LQG.Metric.Field.HarmExistB
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Centre
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412nMain
+public import LatticeProb.LQG.Metric.Field.HarmExistB
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5Centre
+
+@[expose] public section
 
 /-!
 # `ConfRKAddConst`: the radius `R^ε_𝕣(K)` of CONF (3.16) does not see an additive constant

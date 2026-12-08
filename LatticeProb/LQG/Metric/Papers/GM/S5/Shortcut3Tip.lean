@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Shortcut3Tip at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Hit
-import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2L514d
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut3Hit
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Shortcut2L514d
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.11, entry step: the hitting times `τ₁ < τ₂` near `𝕩'` and `𝕪'` (decision D83 (a))

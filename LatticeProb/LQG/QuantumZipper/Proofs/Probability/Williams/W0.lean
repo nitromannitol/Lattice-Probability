@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W0 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+
+@[expose] public section
 
 /-!
 # W0: reduction of L14 to good versions, and bridging identities

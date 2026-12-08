@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
-import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartCanonical
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
+public import LatticeProb.Prob.BrownianPathLaws.BrownianFiniteStopping
+
+@[expose] public section
 
 /-!
 # Pasting a stopped path and a restarted path

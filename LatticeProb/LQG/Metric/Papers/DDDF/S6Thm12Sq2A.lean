@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Thm12Sq2A at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
-import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P29SqA
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6Thm12Sq2
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -189,6 +193,5 @@ theorem aEpsDF_ratio_bdd' (h11 : DDDFThm1_1) (h12 : DDDFThm1_2Sq) (h29 : DDDFPro
     have hεs : ε / s < εb := lt_of_le_of_lt (div_le_self hε.le hs1.le) hε'
     obtain ⟨h1, h2, h3, h4⟩ := key (ε / s) ε (div_pos hε hs) hεs hε hε' K hK hl hu
     exact ⟨h2, h1, h3, h4⟩
-
 
 end LQGMetric.DFGPS.Q12

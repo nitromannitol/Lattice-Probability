@@ -10,8 +10,12 @@ The chain `σ n` runs inside a component `V n` of `C ∩ ball a (r n)` accumulat
 is at most half the previous one and is chosen after `σ (n - 1)` is built, so that the ball of that
 radius misses `σ (n - 1)`.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.BoundaryAccess
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BoundaryAccess
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+
+@[expose] public section
 
 open Set Metric
 

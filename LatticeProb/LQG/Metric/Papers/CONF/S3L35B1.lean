@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3L35B1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.HarmLocD
-import LatticeProb.LQG.Metric.Papers.CONF.S3EMeas
+module
+
+public import LatticeProb.LQG.Metric.Field.HarmLocD
+public import LatticeProb.LQG.Metric.Papers.CONF.S3EMeas
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.5, leaf `CONFHarmLocN` under the D110 `IsHarmPart` (task P2-CONF35b)

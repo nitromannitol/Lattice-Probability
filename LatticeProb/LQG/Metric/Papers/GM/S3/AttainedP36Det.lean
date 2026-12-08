@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.AttainedP36Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedTele
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSub
-import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedTele
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSub
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
+
+@[expose] public section
 
 /-!
 # GM Prop 3.6, Steps 2–3 for one pair of points (task P2-M2F2, WP-M2f, row 8 of `blueprint/M2.md`)

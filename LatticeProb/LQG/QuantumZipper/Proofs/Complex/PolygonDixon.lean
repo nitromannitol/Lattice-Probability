@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.PolygonDixon at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonCore
-import Mathlib.Analysis.Complex.Liouville
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonCore
+public import Mathlib.Analysis.Complex.Liouville
+
+@[expose] public section
 
 /-!
 # Dixon's theorem (EXT-CA node H3, final assembly)

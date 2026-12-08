@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.StandardBorelDistOn at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.StandardBorelDist
-import LatticeProb.LQG.Metric.Field.StandardBorelExt
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Data.Finsupp.Encodable
+module
+
+public import LatticeProb.LQG.Metric.Field.StandardBorelDist
+public import LatticeProb.LQG.Metric.Field.StandardBorelExt
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Data.Finsupp.Encodable
+
+@[expose] public section
 
 /-!
 # `𝒟'(U)` is a standard Borel space (FOUNDATIONS §9 item 4)

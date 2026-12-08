@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptotics
-import LatticeProb.Walk.GreenAndPotential.GreenAsymptotic
-import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernelAsymptotics
+public import LatticeProb.Walk.GreenAndPotential.GreenAsymptotic
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+
+@[expose] public section
 
 /-!
 # The lattice Green function and potential kernel asymptotics, proved

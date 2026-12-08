@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTailUniform
+
+@[expose] public section
 
 /-!
 # Uniformly small internal diameters of the closed dyadic subsquares

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Strip at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
+public import LatticeProb.LQG.Metric.Topo.RectCross
+
+@[expose] public section
 
 /-!
 # DDDF Prop 18, Step 3: the geometric lower bound (task P2-DDDF16c)

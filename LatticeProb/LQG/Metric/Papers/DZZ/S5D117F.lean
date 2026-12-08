@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5D117F at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
+
+@[expose] public section
 
 /-!
 # D117, packet P-BIG: big balls have mass `> 2δ²` with high probability

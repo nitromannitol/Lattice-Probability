@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
-import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmall
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
+public import LatticeProb.LQG.InternalMetric.InternalMetricDyadicSmall
+
+@[expose] public section
 
 /-!
 # A summable tail for the internal diameters of all the closed dyadic subsquares of the unit square

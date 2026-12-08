@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCRefXCost at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefXGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefYCost
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefXGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefYCost
+
+@[expose] public section
 
  
 

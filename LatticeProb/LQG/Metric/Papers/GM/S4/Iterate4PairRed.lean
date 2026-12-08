@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4PairRed at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4Pair
+
+@[expose] public section
 
 /-!
 # GM Theorem 4.2 for one pair: general `λ₃` and general `ε` (DEC-89, packet D)

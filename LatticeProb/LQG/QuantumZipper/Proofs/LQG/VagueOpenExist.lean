@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.VagueOpenExist at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceVague
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.VagueUniqueOn
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

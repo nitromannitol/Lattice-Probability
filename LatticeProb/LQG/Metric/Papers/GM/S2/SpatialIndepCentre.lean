@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepCentre at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMoment
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicLaw
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepMoment
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryAffine
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7: tightness of the centring offset, uniformly in the centre

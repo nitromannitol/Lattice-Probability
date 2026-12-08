@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Walls3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G0
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54G0
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54F2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
+
+@[expose] public section
 
 /-!
 # The leg walls are DG walls; DZZ Lemma 5.4 at `μIn` from `DZZProp317Walls` (P-317K-ADAPT)

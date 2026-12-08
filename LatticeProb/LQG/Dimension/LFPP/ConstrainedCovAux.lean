@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ConstrainedCovAux at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.GraphCov
-import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovMeas
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.GraphCov
+public import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovMeas
+
+@[expose] public section
 
 /-!
 # Algebra of `logCov` on edge-indexed combinations, and subdivision of a chord

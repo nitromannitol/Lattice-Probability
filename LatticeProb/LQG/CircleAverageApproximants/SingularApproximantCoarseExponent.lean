@@ -1,4 +1,8 @@
-import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseDensity
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.SingularApproximantCoarseDensity
+
+@[expose] public section
 
 /-! # Explicit dyadic mass bounds below the regularization scale -/
 

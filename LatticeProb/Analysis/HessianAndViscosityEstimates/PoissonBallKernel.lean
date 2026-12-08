@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExitKelvin
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExitKelvin
+
+@[expose] public section
 
 /-!
 # The Poisson kernel of the unit ball

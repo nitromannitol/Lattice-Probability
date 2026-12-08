@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P22Chain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L2
-import LatticeProb.LQG.Metric.Papers.DFGPS.L36Poly
-import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L2
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L36Poly
+public import Mathlib.Combinatorics.SimpleGraph.Paths
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

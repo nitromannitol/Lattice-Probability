@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MatedCRT.GMCFacts.PosMoment
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MatedCRT.GMCFacts.PosMoment
+
+@[expose] public section
 
 /-! # Positive moments of recentred square approximations -/
 

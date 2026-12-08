@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassTail
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+
+@[expose] public section
 
 /-!
 # The multiscale ball-mass bound for `h^ℂ` around the origin

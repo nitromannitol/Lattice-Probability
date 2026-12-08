@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassStep
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassStep
+
+@[expose] public section
 
 /-!
 # Uniform positive moments of the mass of a cut-off against the approximate Liouville measure

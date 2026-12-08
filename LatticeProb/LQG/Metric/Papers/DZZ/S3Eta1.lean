@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3Eta1 at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Indep
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7Indep
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Log
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+
+@[expose] public section
 
 /-!
 # DZZ's η-chaos `M̃_{γ,δ,η}`: definition (P2-DZZETA)

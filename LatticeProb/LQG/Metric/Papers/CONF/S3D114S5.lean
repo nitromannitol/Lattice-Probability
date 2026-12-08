@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114S5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3L36I
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L36I
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: the recursion for `{ρ̃^{m+1} = 2^ℓ e}`

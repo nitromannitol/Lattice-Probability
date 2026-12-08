@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.CaraExtModulus at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtSep
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtCurve
-import Mathlib.Analysis.Complex.Schwarz
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtSep
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.CaraExtCurve
+public import Mathlib.Analysis.Complex.Schwarz
+
+@[expose] public section
 
 /-!
 # EXT-CA C3, quantitative step: small half-disks have small images

@@ -1,20 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J3LowerGeom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.Separator
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.Separator
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -49,8 +43,6 @@ theorem j3_mem_dyBlock_floor (K : ℕ) (x : ℂ) :
   exact ⟨key x.re, key x.im⟩
 
  
-
-
 
 theorem j3_lower_geometry {K₁ K₂ : Set ℂ} (hK₁ : IsCompact K₁) (hK₂ : IsCompact K₂)
     (hne : K₁.Nonempty) (hdisj : Disjoint K₁ K₂) :

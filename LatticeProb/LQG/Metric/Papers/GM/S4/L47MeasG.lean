@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47MeasG at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsZ
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
-import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
-import LatticeProb.LQG.Metric.Field.MarkovZBIndep
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47InputsZ
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Sel2
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Conditional
+public import LatticeProb.LQG.Metric.Field.MarkovZBIndep
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+
+@[expose] public section
 
 /-!
 # GM's event `G` is an event of `𝓕_k` (D70, `decisions/DEC-47.md`)

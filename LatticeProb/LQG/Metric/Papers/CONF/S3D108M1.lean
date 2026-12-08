@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108M1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108L2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108L3
-import LatticeProb.LQG.Metric.Field.Measurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108L2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108L3
+public import LatticeProb.LQG.Metric.Field.Measurable
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.10: the frozen functional (item (R1) of `handoff/P2-CONF210.md`)

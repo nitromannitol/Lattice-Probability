@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4N1 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_4Incr
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepOsc
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4Incr
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepOsc
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.4, increment input: the oscillation functional and two Gaussian facts

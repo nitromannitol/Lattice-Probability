@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412b440 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStep1E
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412pLocal
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bStep1E
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bRate
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodP412
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412pLocal
+
+@[expose] public section
 
 /-!
 # GM (4.40): `P[ℰ_𝕣, max_{k ≤ K} #𝒳_k > ε^{-ω}] = o^∞_ε(ε)` (L4.15 Step 1)

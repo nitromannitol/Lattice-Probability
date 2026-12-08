@@ -1,10 +1,14 @@
-import LatticeProb.Analysis.Sobolev.HeatEnergy
-import LatticeProb.Analysis.Sobolev.NegEnergy
-import LatticeProb.Analysis.Sobolev.RieszHeat
-import LatticeProb.Analysis.Sobolev.TestFnCutoff
-import LatticeProb.Analysis.NegativeMomentRecursions.GammaLaplaceIntegral
-import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteRangeSecondMoment
-import Mathlib.Probability.Moments.Variance
+module
+
+public import LatticeProb.Analysis.Sobolev.HeatEnergy
+public import LatticeProb.Analysis.Sobolev.NegEnergy
+public import LatticeProb.Analysis.Sobolev.RieszHeat
+public import LatticeProb.Analysis.Sobolev.TestFnCutoff
+public import LatticeProb.Analysis.NegativeMomentRecursions.GammaLaplaceIntegral
+public import LatticeProb.Prob.TotalVariationAndPhaseConvergence.FiniteRangeSecondMoment
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 /-!
 # Covariance decay and negative Sobolev energy

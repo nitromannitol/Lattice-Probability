@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftDoob
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftDoob
+
+@[expose] public section
 
 /-!
 # Closed stay-above events of drifted Brownian motion

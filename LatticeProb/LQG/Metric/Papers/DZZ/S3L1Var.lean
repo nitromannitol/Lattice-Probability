@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L1Var at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3Defs
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6EtaVar
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3Defs
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6EtaVar
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.1, inputs: variance and tails of the approximate LQG mass (P2-DZZ3A, WP-113)

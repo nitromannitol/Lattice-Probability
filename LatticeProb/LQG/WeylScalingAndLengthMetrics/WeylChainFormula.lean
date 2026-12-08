@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainApprox
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainApprox
+
+@[expose] public section
 
 /-!
 # The internal metric of a Weyl-scaled length metric as a limit of weighted chain infima

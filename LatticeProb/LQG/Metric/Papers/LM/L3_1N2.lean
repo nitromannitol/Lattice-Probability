@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_1N2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.LMResults
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.LMResults
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.1 (1) with `N = 2` metrics (statement only; task P2-LM42)

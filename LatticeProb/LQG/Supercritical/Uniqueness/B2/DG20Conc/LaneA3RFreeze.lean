@@ -1,19 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA3RFreeze at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Kernel.Condexp
-import Mathlib.Probability.ConditionalExpectation
-import Mathlib.Probability.Independence.Basic
+module
+
+public import Mathlib.Probability.Kernel.Condexp
+public import Mathlib.Probability.ConditionalExpectation
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

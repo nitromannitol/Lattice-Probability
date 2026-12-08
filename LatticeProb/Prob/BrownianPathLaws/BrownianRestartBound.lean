@@ -1,6 +1,10 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianStoppingFactor
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathPaste
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartLaw
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianStoppingFactor
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathPaste
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartLaw
+
+@[expose] public section
 
 /-!
 # A Brownian restart bound

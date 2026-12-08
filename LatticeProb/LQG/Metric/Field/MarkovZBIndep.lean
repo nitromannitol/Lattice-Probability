@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.MarkovZBIndep at commit 31e7483; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Field.MarkovGerm
+module
+
+public import LatticeProb.LQG.Metric.Field.MarkovGerm
+
+@[expose] public section
 
 /-!
 # The zero-boundary part is independent of the germ `σ(h|_{ℂ∖U})` (task P2-MARKOV, part 5)

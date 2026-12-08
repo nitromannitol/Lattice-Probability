@@ -5,8 +5,12 @@ declarations `xmh_bitLaw_univ`, `xmh_bitLaw_false`, `xmh_site_closed_prob` and `
 Names and statements are kept; the namespace is `LatticeProb.Percolation.Peierls`, and the Bernoulli
 laws are those of `LatticeProb.Percolation.LSS`.
 -/
-import LatticeProb.Percolation.Peierls.KingWalk
-import LatticeProb.Percolation.ProductDomination.Basic
+module
+
+public import LatticeProb.Percolation.Peierls.KingWalk
+public import LatticeProb.Percolation.ProductDomination.Basic
+
+@[expose] public section
 
 /-!
 # `*`-animals and closed sites under Bernoulli site percolation

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.ExistHeatCov at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Field.HeatMollifyVar
-import LatticeProb.LQG.Dimension.LFPP.HeatKernel
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Group.Prod
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+public import LatticeProb.LQG.Dimension.LFPP.HeatKernel
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Group.Prod
+
+@[expose] public section
 
 /-!
 # Heat-kernel representation of the log-covariance (task P2-EXIST)

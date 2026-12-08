@@ -11,13 +11,17 @@ bound, and averaging it over schedules with the sharper estimate of
 `LatticeProb/Walk/SimpleRandomWalkKernels/SchedExtra.lean` gives `R^{-(d+1)/2}` in place of `R^{-d/2}`,
 with the Gaussian factor in the `l1` norm preserved.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SchedExtra
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGauss
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.P1Grad
-import LatticeProb.Walk.SimpleRandomWalkKernels.LazyBox
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SchedExtra
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGauss
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDimGauss
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.P1Grad
+public import LatticeProb.Walk.SimpleRandomWalkKernels.LazyBox
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

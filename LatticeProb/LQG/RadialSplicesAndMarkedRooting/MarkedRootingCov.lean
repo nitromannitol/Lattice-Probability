@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFIncrementBound
-import LatticeProb.Gauss.GFFAffineInvariance
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFIncrementBound
+public import LatticeProb.Gauss.GFFAffineInvariance
+
+@[expose] public section
 
 /-!
 # Covariance of observables with a small circle average of the whole-plane free field

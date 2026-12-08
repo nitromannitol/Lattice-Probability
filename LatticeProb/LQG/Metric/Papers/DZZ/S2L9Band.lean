@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L9Band at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L8
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.8 at non-dyadic scales: sub-band variance bound (task P2-DZZPRE3)
@@ -126,8 +130,6 @@ theorem pi_sq_norm_phi_sub_eta_subband_le {ξ : ℝ} (hξ : 0 < ξ) {x : ℂ}
           ← intervalIntegral.integral_of_le hab2, integral_inv_of_pos hc₀ (hc₀.trans_le hab2)]
     _ ≤ 2 * Real.exp (-m) * Real.log 4 :=
         mul_le_mul_of_nonneg_left hlog (by positivity)
-
-
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 

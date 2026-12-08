@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D112G3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112G1
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112G2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112G1
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112G2
+
+@[expose] public section
 
 /-!
 # D112 packet G1: the grid claims discharged

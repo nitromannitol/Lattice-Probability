@@ -1,24 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.Reroute at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Complex.ReImTopology
+module
 
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Complex.ReImTopology
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -237,7 +227,6 @@ theorem reroute_finset {ι : Type*} [DecidableEq ι] (s : Finset ι)
 
  
 
-
 theorem disconnects_of_short_loops {K I J : Set ℂ} (hK : LQGMetric.Disconnects K I J)
     {ι : Type*} [DecidableEq ι] (tiles long : Finset ι) (T : ι → Set ℂ)
     (hcover : K ⊆ ⋃ i ∈ tiles, T i) (c₁ c₂ d₁ d₂ : ι → ℝ)
@@ -272,7 +261,5 @@ theorem disconnects_of_short_loops {K I J : Set ℂ} (hK : LQGMetric.Disconnects
       exact hwR (mem_iUnion₂.2 ⟨i, hiSh, (hdata i hiSh).2.2.1 hwT⟩)
   · obtain ⟨i, hi, hwi⟩ := mem_iUnion₂.1 hwS
     exact (hdata i hi).2.2.2.1.le_bot ⟨hwi, hwK⟩
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

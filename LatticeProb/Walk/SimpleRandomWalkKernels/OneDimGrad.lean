@@ -13,10 +13,14 @@ between `k` and `k+2` is HALF the difference at time `m` between `k-1` and
 `k+3`, and two applications of the inductive hypothesis close it, with the
 symmetry of the kernel covering the one case `k = 0` where `k - 1` is negative.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+
+@[expose] public section
 
 noncomputable section
 
@@ -261,6 +265,5 @@ theorem summable_abs_S1_shift_any (n : ℕ) (c : ℤ) :
 theorem tsum_S1_shift (n : ℕ) (c : ℤ) : ∑' k : ℤ, S1 n (k + c) = 1 := by
   have h := (Equiv.addRight c).tsum_eq (fun k : ℤ => S1 n k)
   simpa [Equiv.coe_addRight] using h ▸ tsum_S1 n
-
 
 end LatticeProb

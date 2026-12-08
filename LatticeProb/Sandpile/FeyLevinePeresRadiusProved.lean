@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FLP.Shell
-import LatticeProb.Sandpile.FLP.Radius
+module
+
+public import LatticeProb.Sandpile.FLP.Shell
+public import LatticeProb.Sandpile.FLP.Radius
+
+@[expose] public section
 
 /-!
 # The radius bound of Fey, Levine and Peres, proved

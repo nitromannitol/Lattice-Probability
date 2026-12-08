@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61E at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 6.1, lower half, with the corrected segment length `δ^{2ι/χ}` (P2-DZZ61K, D117)

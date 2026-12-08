@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Frozen.MatedCRTSideCond at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIntervalInf
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MatedCRT.Frozen.MatedCRTIntervalInf
+
+@[expose] public section
 
 /-!
 # Frozen definition: `MatedCRT.SideCond`

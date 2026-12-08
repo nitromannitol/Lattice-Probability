@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6Final at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalTail
-import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalMeas
-import LatticeProb.LQG.Metric.Papers.DDDF.L6Tail
-import LatticeProb.LQG.Metric.Papers.DDDF.L6VarH
-import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
-import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalTail
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6FinalMeas
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6Tail
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6VarH
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6Decomp
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6 (final form)

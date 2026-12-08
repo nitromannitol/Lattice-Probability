@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.L6KerInc at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.L6KerBd
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.L6KerBd
+
+@[expose] public section
 
 /-!
 # DDDF Lemma 6, Step 3: increments of the kernels of `φ_L`

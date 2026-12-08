@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.Vg at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Order.Interval.Set.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Order.Interval.Set.Defs
+
+@[expose] public section
 
 /-!
 # Frozen definition: `Vg`

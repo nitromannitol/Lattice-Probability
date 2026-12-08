@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGMassInduction
-import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGMassInduction
+public import LatticeProb.LQG.MassMoments.LQGBallMassUpperDyadic
+
+@[expose] public section
 
 /-!
 # Positive moments of the mass of a disc against the Liouville measure

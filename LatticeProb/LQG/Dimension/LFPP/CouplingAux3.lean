@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.CouplingAux3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+
+@[expose] public section
 
 /-!
 # Node `C36`, auxiliary file 3: the joint band/circle kernel

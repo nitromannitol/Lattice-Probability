@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBCoarseIndexRange at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
+public import Mathlib.Data.Nat.Choose.Bounds
+
+@[expose] public section
 
  
 
@@ -15,7 +19,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
-
 
 theorem laneB_coarseIndex_add_one_le (Q : PsiParams) (K : ℕ)
     (hε : Q.ε₀ ≤ 1) (hK : 2 ≤ K) :

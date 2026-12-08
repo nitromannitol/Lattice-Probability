@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.CondIndepEv at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.Probability.Independence.Conditional
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3SchemeCI
+module
+
+public import Mathlib.Probability.Independence.Conditional
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.G3SchemeCI
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

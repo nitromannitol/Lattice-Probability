@@ -6,9 +6,13 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Probability.Independence.InfinitePi
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+module
+
+public import Mathlib.Probability.Independence.InfinitePi
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+
+@[expose] public section
 
 /-!
 # Monotonicity of `θ` and `p_c` under passage to (induced) subgraphs

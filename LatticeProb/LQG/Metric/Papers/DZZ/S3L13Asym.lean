@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L13Asym at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Cov
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L13Cov
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S3
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.13: the size inequality `s_B log(1/s_B) < ε* s_𝖢 / 10` (P2-DZZ313)

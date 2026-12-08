@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PolygonalCost.PaidLower at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.PolygonFull
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PaidDuality.PolygonFull
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 
@@ -29,6 +28,5 @@ theorem rectLen_le_polygon_family {ι : Type*} [DecidableEq ι]
   obtain ⟨P, hP, hcost⟩ :=
     Exponent.PaidDuality.paid_central_rect_of_polygon_paths s v n hadmitted k ξ f
   exact (DDDF.crossLenIn_le_lfppLen hP).trans hcost
-
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

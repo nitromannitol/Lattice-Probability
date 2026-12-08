@@ -11,10 +11,14 @@ gives `srwHeat d R x ≤ √2^d · C_d · R^{-d/2}`, the simple-walk counterpart
 statement is the constant `√2^d`, one factor of `√2` per coordinate coming from
 the parity of the one-dimensional walk.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDecomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWOneDim
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127I3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127I2
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127I2
+
+@[expose] public section
 
 /-!
 # (L4) of D127, part 3: stochastic Fubini for the coarse field (packet P-127I, P2-HEATI)

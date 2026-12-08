@@ -2,15 +2,19 @@
    source module QuantumZipper.Proofs.LQG.AtomlessUncond at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LogSingularity
-import LatticeProb.LQG.QuantumZipper.Field.Sample
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Basic.ENNReal.Basic
-import Mathlib.Topology.Defs.Filter
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.LogSingularity
+public import LatticeProb.LQG.QuantumZipper.Field.Sample
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Basic.ENNReal.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
+
+@[expose] public section
 
 /-!
 # Unconditional atomlessness, the `Γ⁰` log singularity, and interior log singularities

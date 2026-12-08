@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.CrosscutSep at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.CrosscutRadial
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.JordanChord
+module
+
+public import LatticeProb.LQG.Metric.Topo.CrosscutRadial
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.JordanChord
+
+@[expose] public section
 
 /-!
 # Crosscuts by circle arcs, part II: the two sides of the arc are separated

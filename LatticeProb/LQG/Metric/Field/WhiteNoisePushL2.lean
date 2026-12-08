@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoisePushL2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore.
    Changed for Lean v4.35: MemLp is now the bound eLpNorm < ∞ (measurability via MemLp.aestronglyMeasurable); eLpNorm_eq_lintegral_rpow_enorm_toReal takes the measurability argument. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoisePush
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoisePush
+
+@[expose] public section
 
 /-!
 # The conformal pushforward operator on `L²(ℝ × ℂ)` (task P2-DDDFL6)

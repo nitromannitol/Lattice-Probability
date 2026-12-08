@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.AssociationFun at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Gaussian.AssociationEvents
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.Order.Interval.Finset.Defs
-import Mathlib.Data.Int.Interval
+module
+
+public import LatticeProb.LQG.Metric.Gaussian.AssociationEvents
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Data.Int.Interval
+
+@[expose] public section
 
 /-!
 # Pitt's theorem: Gaussian vectors with nonnegative covariances are associated

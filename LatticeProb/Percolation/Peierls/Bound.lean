@@ -1,7 +1,11 @@
-import LatticeProb.Percolation.Peierls.Basic
-import LatticeProb.Percolation.Peierls.Boundary
-import LatticeProb.Percolation.Peierls.ClosedAnimals
-import LatticeProb.Percolation.Peierls.CenterBox
+module
+
+public import LatticeProb.Percolation.Peierls.Basic
+public import LatticeProb.Percolation.Peierls.Boundary
+public import LatticeProb.Percolation.Peierls.ClosedAnimals
+public import LatticeProb.Percolation.Peierls.CenterBox
+
+@[expose] public section
 
 /-!
 # Peierls estimate for planar site percolation

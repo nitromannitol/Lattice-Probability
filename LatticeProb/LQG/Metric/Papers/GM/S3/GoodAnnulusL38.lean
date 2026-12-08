@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulusL38 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusLong
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusAround
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
-import Mathlib.Data.Nat.Nth
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusL38Trans
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusLong
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusAround
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicScale
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
+public import Mathlib.Data.Nat.Nth
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.8 from Lemma 3.7 (task P2-M2E2)

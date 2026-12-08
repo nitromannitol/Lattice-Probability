@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.ProductDomination.Domination
+module
+
+public import LatticeProb.Percolation.ProductDomination.Domination
+
+@[expose] public section
 
 /-!
 # Finite-coordinate domination from the thinning and the coupling family
@@ -21,7 +25,6 @@ open scoped Topology ENNReal
 attribute [local instance] Classical.propDecidable
 
 variable {S : Type}
-
 
 /-- The one-site Bernoulli law is a probability measure. -/
 theorem xlss6_bitLaw_isProb {q : ℝ} (h0 : 0 ≤ q) (h1 : q ≤ 1) :
@@ -96,7 +99,6 @@ open scoped Topology ENNReal
 attribute [local instance] Classical.propDecidable
 
 variable {S : Type}
-
 
 /-- The pointwise thinning bound: the weighted indicators of the subsets lying in `A` never
 exceed the indicator of `A`. -/

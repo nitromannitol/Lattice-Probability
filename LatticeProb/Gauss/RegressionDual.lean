@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.RegressionGaussian
+module
+
+public import LatticeProb.Gauss.RegressionGaussian
+
+@[expose] public section
 
 /-!
 # Dual families for the linear regression on pairwise uncorrelated random variables

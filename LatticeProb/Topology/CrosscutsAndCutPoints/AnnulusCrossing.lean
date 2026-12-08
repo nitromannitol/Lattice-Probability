@@ -1,5 +1,9 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.PeanoContinuum
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSides
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PeanoContinuum
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSides
+
+@[expose] public section
 
 /-!
 # Crossing components of a Peano continuum in an annulus

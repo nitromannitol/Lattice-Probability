@@ -6,18 +6,22 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.Data.Set.Card
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Order.Interval.Set.ProjIcc
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Topology.UnitInterval
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
-import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.ThermodynamicLimit
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.Set.Card
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Topology.UnitInterval
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.LatticeGraph
+public import LatticeProb.Percolation.FormalMath.Literature.LatticeModels.ThermodynamicLimit
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Bernoulli bond and site percolation

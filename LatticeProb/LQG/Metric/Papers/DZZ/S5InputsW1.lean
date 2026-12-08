@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5InputsW1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3Wire3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54J1
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P4
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11A
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL5
-import LatticeProb.LQG.Metric.Dimension.ChiUnique
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3Wire3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54J1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P4
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11A
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL5
+public import LatticeProb.LQG.Metric.Dimension.ChiUnique
+
+@[expose] public section
 
 /-!
 # `DG.DZZInputsDG` from the remaining DZZ leaves (task P2-CONFW)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepTight at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.ZeroBoundary
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import Mathlib.Probability.Moments.Covariance
-import Mathlib.Probability.Independence.Integration
+module
+
+public import LatticeProb.LQG.Metric.Field.ZeroBoundary
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Independence.Integration
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7: a configuration-free second-moment bound for the harmonic part

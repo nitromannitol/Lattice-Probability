@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+module
+
+public import LatticeProb.LQG.InternalMetric.HalfCrossingScaling
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+
+@[expose] public section
 
 /-!
 # Almost sure finiteness of the internal diameter of a closed square from crossing tails

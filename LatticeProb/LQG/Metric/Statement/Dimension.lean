@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.Dimension at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.LQG.Local
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.LQG.Local
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 /-!
 # Statement layer, part 4: the LQG dimension `d_γ` and `ξ = γ/d_γ`

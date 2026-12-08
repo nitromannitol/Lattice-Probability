@@ -1,26 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P2HeatBasic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLA
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.HeatVersionMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCompactFieldTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatNormalizerAwayZero
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.EProjection
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLA
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.HeatVersionMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.LocalObservableFiniteMeasurable
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCompactFieldTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatNormalizerAwayZero
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.S36.EProjection
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -42,8 +34,6 @@ theorem lfppMetric_eq_normalizedLFPPMetric (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : 
     (PfeWeyl.normalizedLFPPMetric_apply ξ a φ p).symm
 
  
-
-
 
 theorem aemeasurable_lfppMetric_heat {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P)
@@ -76,8 +66,6 @@ theorem aemeasurable_aroundDist_lfppMetric_heat {Ω : Type} [MeasurableSpace Ω]
     (aemeasurable_lfppMetric_heat P h hh ξ a δ X hX)
 
  
-
-
 
 theorem heat_compact_field_tail_Icc {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P)
@@ -119,8 +107,6 @@ theorem heat_compact_field_tail_Icc {Ω : Type} [MeasurableSpace Ω] (P : Measur
     _ ≤ ENNReal.ofReal ζ := by rw [hnull, add_zero]; exact htail
 
  
-
-
 
 theorem heat_normalizer_bounds_Icc (ξ : Ioi (0 : ℝ)) (m : Ioi (0 : ℝ) → Ioi (0 : ℝ))
     (hm : ∀ ε, IsLFPPNormalizer ξ ε (m ε)) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

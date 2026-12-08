@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate4L47Fix at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L47
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2L47
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7 per `k`: from the candidate pairs to `𝒵^E_k`, `𝒵^𝔈_k` (DEC-89, packet B)

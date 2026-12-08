@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54I1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54H3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54H3
+
+@[expose] public section
 
 /-!
 # D117 P-54T (1): moving a boundary segment of `𝕍_{u,1/20}` to the configuration (P2-DZZ54C)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5Walls2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54C
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54C
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls1
+
+@[expose] public section
 
 /-!
 # The walls of the DG chain and the walled P3.17 at all of them (DEC-123 §2, P-317K-ADAPT)

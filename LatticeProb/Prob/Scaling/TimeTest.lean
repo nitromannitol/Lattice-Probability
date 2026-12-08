@@ -4,8 +4,12 @@ integral along a time slice vanishes by the fundamental theorem of calculus.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 open MeasureTheory
 noncomputable section
@@ -48,7 +52,6 @@ theorem hasCompactSupport_timeDeriv {ψ : ℝ × E → ℝ}
     HasCompactSupport (timeDeriv ψ) := by
   rw [timeDeriv_eq_fderiv hψ]
   exact hc.fderiv_apply ℝ (1, 0)
-
 
 /-- The time integral of the time derivative of a smooth compactly supported test function
 vanishes, at every fixed spatial point, by the fundamental theorem of calculus. -/

@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S6.Thm19 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedFinal
-import LatticeProb.LQG.Metric.Papers.GM.S3.Deterministic
-import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicRatio
-import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
-import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
-import LatticeProb.LQG.Metric.Metric.WeylScaling
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedFinal
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Deterministic
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DeterministicRatio
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndep
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+
+@[expose] public section
 
 /-!
 # GM §6: S6.2, S6.3 and the proof of Theorem 1.9 from Proposition 6.1 (task P2-M2O, WP-M2o)

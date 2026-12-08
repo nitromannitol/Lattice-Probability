@@ -5,11 +5,15 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import Mathlib.Probability.ProductMeasure
-import LatticeProb.Percolation.FormalMath.Literature.Basic
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Literature.SitePercolationMeasure
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Probability.ProductMeasure
+public import LatticeProb.Percolation.FormalMath.Literature.Basic
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Literature.SitePercolationMeasure
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Site percolation: transport of connection events under the lattice symmetries of `ℤ^d`, exit lemma, boxes

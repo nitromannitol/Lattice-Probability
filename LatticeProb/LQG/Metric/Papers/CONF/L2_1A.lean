@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.L2_1A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
-import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
-import Mathlib.Topology.MetricSpace.Sequences
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasD6
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE1
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Geodesics
+public import Mathlib.Topology.MetricSpace.Sequences
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.1, part A: deterministic radii and right-continuity (task P2-CONF21)

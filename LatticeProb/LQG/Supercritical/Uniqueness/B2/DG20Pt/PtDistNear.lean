@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistNear at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -20,10 +20,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
-
 
 theorem pt_dist_near_le (ξ : ℝ) (hξ : 0 ≤ ξ) (φ : ℂ → ℝ)
     (U : Set ℂ) (z w : ℂ) (r A : ℝ)

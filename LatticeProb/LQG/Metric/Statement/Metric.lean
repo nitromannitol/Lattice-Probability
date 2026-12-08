@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Statement.Metric at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.Analysis.ConstantSpeed
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import LatticeProb.LQG.Metric.Metric.CurveLength
-import LatticeProb.LQG.Metric.Metric.LengthSpace
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Analysis.ConstantSpeed
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import LatticeProb.LQG.Metric.Metric.CurveLength
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+
+@[expose] public section
 
 /-!
 # Statement layer, part 3: continuous metrics, lengths, internal metrics, Weyl scaling

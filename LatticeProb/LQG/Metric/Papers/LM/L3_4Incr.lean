@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4Incr at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_4Leaf
-import LatticeProb.LQG.Metric.Papers.MQ.HarmGrad
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4Leaf
+public import LatticeProb.LQG.Metric.Papers.MQ.HarmGrad
+
+@[expose] public section
 
 /-!
 # LM Lemma 3.4: the harmonic decay step and the increment input

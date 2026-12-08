@@ -1,11 +1,15 @@
-import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
-import LatticeProb.Analysis.HarmonicFunctions.HarmonicScaling
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExitPosition
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitFinite
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
+module
+
+public import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
+public import LatticeProb.Analysis.HarmonicFunctions.HarmonicScaling
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExitPosition
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitFinite
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathCoords
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
+
+@[expose] public section
 
 /-!
 # Harmonic exit identities for Brownian motion with open-set exit times

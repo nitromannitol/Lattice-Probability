@@ -2,34 +2,15 @@
    source module SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedProb at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJoint
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedApprox
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJoint
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -276,7 +257,6 @@ lemma ae_heatSmoothing_err_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   simpa only [locErr, plMollifyT_of_mem q _ hε] using this
 
  
-
 
 theorem heatSmoothing_localized_tendsto {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {h : Ω → DistC} (hh : IsNormalizedWholePlaneGFF h P) {q : ℝ}

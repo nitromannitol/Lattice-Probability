@@ -1,24 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PaidDuality.Basic at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.DualityMain
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.Metric.LFPP.DistOn
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
 
+public import LatticeProb.LQG.Metric.Perc.DualityMain
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.Metric.LFPP.DistOn
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 
@@ -493,7 +490,6 @@ theorem segCost_between_points_le (ξ : ℝ) (f : ℂ → ℝ) (a b : ℂ)
         segCost_symm ξ f _ _
       _ ≤ LQGMetric.LFPP.segCost ξ f a b :=
         segCost_subsegment_le ξ f a b ht.1 hts hs.2
-
 
 end SupercriticalLQGUniqueness.Exponent.LatticePath
 

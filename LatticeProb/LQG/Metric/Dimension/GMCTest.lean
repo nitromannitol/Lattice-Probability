@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCTest at commit 31e7483; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Dimension.GMCCircle
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCCircle
+
+@[expose] public section
 
 /-!
 # Cut-off functions exhausting the open unit square (task P2-GMC, WP-24)

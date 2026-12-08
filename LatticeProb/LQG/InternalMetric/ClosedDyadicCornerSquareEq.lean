@@ -1,4 +1,8 @@
-import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerCell
+module
+
+public import LatticeProb.LQG.InternalMetric.ClosedDyadicCornerCell
+
+@[expose] public section
 
 /-!
 # The corner cell as an explicit product of intervals

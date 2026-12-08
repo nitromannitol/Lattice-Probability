@@ -1,7 +1,11 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingShell
-import LatticeProb.LQG.InternalMetric.CornerSquareWeylChaining
-import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
-import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricWeylScalingShell
+public import LatticeProb.LQG.InternalMetric.CornerSquareWeylChaining
+public import LatticeProb.LQG.InternalMetric.InternalMetricUnitSquareTail
+public import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+
+@[expose] public section
 
 /-!
 # Weyl-scaled LQG internal diameters of the corner squares at a log singularity

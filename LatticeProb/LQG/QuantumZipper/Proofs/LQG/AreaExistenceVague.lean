@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.AreaExistenceVague at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Metrizable.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 /-!
 # M4-A1, part 2 (deterministic): vague limits on `ℍ` from a countable family

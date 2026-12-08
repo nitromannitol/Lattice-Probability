@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitMeasure
-import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimitMeasure
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.LQGSingularScaledLimit
+
+@[expose] public section
 
 /-!
 # The LQG measure with a logarithmic singularity along every ratio of the dyadic scales

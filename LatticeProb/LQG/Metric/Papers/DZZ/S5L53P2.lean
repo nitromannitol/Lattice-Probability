@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53P2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53P1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1: the adapter in the form of DEC-131 §2 (P2-DZZ53P, packet P-131B)

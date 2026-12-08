@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.BilipLocal at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
-import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Metric.Internal
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.Defs
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
+public import LatticeProb.LQG.Metric.Prob.CondIndepDetermined
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Metric.Internal
+
+@[expose] public section
 
 /-!
 # GM S2.3: weak LQG metrics are jointly local and ξ-additive (task P2-M2A, row 2)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108R1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+
+@[expose] public section
 
 /-!
 # CONF Lemma 2.10, white-noise model on a general bounded open set: the kernel `K^I_U ρ`

@@ -1,8 +1,12 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelPrecompact
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MarkovAndConditionalLaws.LawKernelPrecompact
+
+@[expose] public section
 
 /-!
 # Tightness of random continuous kernels
@@ -236,7 +240,6 @@ theorem exists_delta_forall_of_eventually (μ : ℕ → Measure Ω) [∀ n, IsFi
     (ENNReal.ofReal_pos.2 (by positivity)) hev
 
 end Upgrade
-
 
 section Laws
 

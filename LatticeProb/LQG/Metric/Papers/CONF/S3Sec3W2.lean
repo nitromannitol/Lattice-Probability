@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3Sec3W2 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108M4
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M10
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M4
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108Q3
+
+@[expose] public section
 
 /-!
 # CONF L2.10 at `confU` threaded through the L3.3 Step 3 chain (DEC-127 packet J, P2-CONFW)

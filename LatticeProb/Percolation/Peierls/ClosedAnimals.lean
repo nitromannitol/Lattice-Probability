@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.Peierls.Animals
+module
+
+public import LatticeProb.Percolation.Peierls.Animals
+
+@[expose] public section
 
 /-!
 # Closed connected sets in Bernoulli site percolation

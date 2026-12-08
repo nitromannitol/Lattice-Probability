@@ -1,5 +1,9 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricUpperTailOneEps
-import LatticeProb.Prob.RandomScaleEvents.PolynomialTailOfScaleFamily
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricUpperTailOneEps
+public import LatticeProb.Prob.RandomScaleEvents.PolynomialTailOfScaleFamily
+
+@[expose] public section
 
 /-!
 # Polynomial upper tail of the internal distance of two sets

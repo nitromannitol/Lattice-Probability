@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53J12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J11
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J11
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: the bottom-side coverage inputs of `l53_cell_desirable_prob`

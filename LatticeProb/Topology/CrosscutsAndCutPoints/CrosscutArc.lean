@@ -1,6 +1,10 @@
-import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSeparation
-import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
-import LatticeProb.LQG.MatedCRT.Topology.PlanarCore
+module
+
+public import LatticeProb.Topology.CrosscutsAndCutPoints.CrosscutSeparation
+public import LatticeProb.Topology.CrosscutsAndCutPoints.ComplementComponents
+public import LatticeProb.LQG.MatedCRT.Topology.PlanarCore
+
+@[expose] public section
 
 /-!
 # Crosscuts of complementary domains: arcs and frontier bookkeeping

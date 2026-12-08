@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.CircleKernel at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.Smoothness
-import Mathlib.MeasureTheory.Integral.CircleIntegral
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.Smoothness
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
+@[expose] public section
 
 /-!
 # Ding–Goswami Prop 3.3: the circle-averaged white-noise kernel and the bound on `G_{v;4}`

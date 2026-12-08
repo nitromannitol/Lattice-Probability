@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PolygonalCost.RationalRect at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.LFPP.ChainInf
-import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
+module
 
+public import LatticeProb.LQG.Metric.LFPP.ChainInf
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -114,8 +113,5 @@ theorem small_segCost_of_compact {S : Set ℂ} (hS : IsCompact S)
     rw [le_div_iff₀ hden] at hq'
     nlinarith [abs_nonneg M, norm_nonneg (q - z)]
   exact (segCost_le hbound).trans (ENNReal.ofReal_le_ofReal hreal)
-
-
-
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

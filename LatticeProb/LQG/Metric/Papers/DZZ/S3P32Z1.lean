@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32Z1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YCross
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3EtaB3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32YCross
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32
+
+@[expose] public section
 
 /-!
 # DZZ Prop 3.2 at `μIn`: assembly, and the first steps of D102 P-4bW (P2-DZZETA2)

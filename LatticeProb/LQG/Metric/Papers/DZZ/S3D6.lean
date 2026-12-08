@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3D6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L4FineHP
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L4FineHP
+
+@[expose] public section
 
 /-!
 # DZZ Definition 3.6: enclosures of a dyadic box (P2-DZZ3D, WP-113)

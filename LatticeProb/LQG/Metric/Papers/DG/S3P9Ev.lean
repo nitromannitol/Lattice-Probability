@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P9Ev at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P9Det2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P9Det2
+
+@[expose] public section
 
 /-!
 # DG Proposition 3.9: the event of Lemma 3.14 gives the crossing paths (P2-DG105j)

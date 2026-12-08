@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.Duality at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Perc.Basic
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Tactic.Ring
+module
+
+public import LatticeProb.LQG.Metric.Perc.Basic
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Planar duality for site percolation in a rectangle of boxes

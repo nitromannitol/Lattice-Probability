@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Plane topology: simple loops, local connectedness, cut points, rectangles and dyadic squares

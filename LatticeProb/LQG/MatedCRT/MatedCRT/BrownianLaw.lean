@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.MatedCRT.BrownianLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TransienceCanon
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
-import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TransienceCanon
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.BMExistence
+public import LatticeProb.LQG.MatedCRT.Frozen.IsCorrelatedBM2
+
+@[expose] public section
 
 /-!
 # Correlated two-sided Brownian law for the mated-CRT map

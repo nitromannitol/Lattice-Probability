@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.W4Cond at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W4Main
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.W4Main
+
+@[expose] public section
 
 /-!
 # W4 (part 3): the time-integrated law of `Ŷ`, conditional on the last zero

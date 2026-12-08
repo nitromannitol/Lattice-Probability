@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBXbigLaw at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBJointLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBGaussianError
-import LatticeProb.LQG.Metric.Papers.DDDF.T20BXMom
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBJointLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBGaussianError
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20BXMom
+
+@[expose] public section
 
  
 
@@ -66,7 +70,6 @@ private theorem laneB_Xbig_ae_eq_dense
   rw [heφ n d, heψ n d]
 
  
-
 
 theorem laneB_Xbig_tail_eq
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']

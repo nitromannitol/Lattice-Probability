@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent5Mom at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
-import LatticeProb.LQG.Metric.Dimension.GMCMass
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent5Ind
+public import LatticeProb.LQG.Metric.Dimension.GMCMass
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FiniteArea
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.FractionalMoments
+
+@[expose] public section
 
 /-!
 # First moment of `M̃_{γ,δ}` and the moment bound (eq-LQG-positive-moment) for `0 < p ≤ 1`

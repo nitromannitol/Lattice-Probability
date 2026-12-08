@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P26Glue3 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue2
+
+@[expose] public section
 
 /-!
 # DDDF Prop 26, Step 1: the gluing `S6Step1Glue` (task P2-DDDF6b)

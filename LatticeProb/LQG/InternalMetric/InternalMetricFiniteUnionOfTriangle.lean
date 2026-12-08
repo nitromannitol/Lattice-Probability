@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
-import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+module
+
+public import Mathlib
+public import LatticeProb.LQG.InternalMetric.InternalMetricFiniteUnion
+public import LatticeProb.LQG.InternalMetric.InternalMetricOfTriangle
+
+@[expose] public section
 
 /-!
 # Internal diameters of finite connected unions, triangle inequality only

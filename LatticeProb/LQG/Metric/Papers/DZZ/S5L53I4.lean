@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53I4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53I3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X15
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53I3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12X15
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K1
+
+@[expose] public section
 
 /-!
 # Walled DZZ Lemma 3.12 (Remark 5.2) for the restricted partition, with a margin (P2-DZZ53I)
@@ -265,7 +269,6 @@ theorem dzz_lemma312Near (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2
     linarith
   rw [← ofReal_measureReal (measure_ne_top _ _)]
   exact ENNReal.ofReal_le_ofReal htot
-
 
 end DZZ
 end LQGMetric

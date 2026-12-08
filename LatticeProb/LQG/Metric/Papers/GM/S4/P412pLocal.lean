@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412pLocal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412nLocal
-import LatticeProb.LQG.Metric.Papers.CONF.L2_1C
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412nLocal
+public import LatticeProb.LQG.Metric.Papers.CONF.L2_1C
+
+@[expose] public section
 
 /-!
 # `𝓑^•_{t_k}` is a local set modulo constants, from the proved CONF Lemma 2.1 (task P2-WIRE21)

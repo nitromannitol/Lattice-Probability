@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLFPPAS.Field.LocalizedExponentContinuity at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedApproximation
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Cont
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Field.Measurable
+module
+
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedApproximation
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedCont
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Cont
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Field.Measurable
+
+@[expose] public section
 
 /-!
 # Dependence on the localization exponent

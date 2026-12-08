@@ -1,8 +1,12 @@
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
-import LatticeProb.Prob.HittingAndExitTimes.ContinuousMapUnboundedRange
-import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamMeasurableVarying
-import LatticeProb.Topology.UnboundedRayCurveClasses.LocalCurveIntervalDistance
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
+public import LatticeProb.Prob.HittingAndExitTimes.ContinuousMapUnboundedRange
+public import LatticeProb.Topology.UnboundedRayCurveClasses.IntervalReparamMeasurableVarying
+public import LatticeProb.Topology.UnboundedRayCurveClasses.LocalCurveIntervalDistance
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 /-! # Ball exits and the local interval-distance integrand -/
 

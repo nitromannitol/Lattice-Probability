@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7V2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and `rwa` is written as `rw` followed by `assumption`. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_7E1
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_7E1
+
+@[expose] public section
 
 /-!
 # LM Theorem 1.7, packet P-VAR (c): Efron–Stein with the resampled metric `D^S`, per `g`

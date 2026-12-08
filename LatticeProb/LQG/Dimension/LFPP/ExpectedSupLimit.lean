@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ExpectedSupLimit at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Gaussian.Chatterjee
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.Chatterjee
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 /-!
 # Convergence of covariances implies asymptotic domination of expected maxima (node `ESL`)

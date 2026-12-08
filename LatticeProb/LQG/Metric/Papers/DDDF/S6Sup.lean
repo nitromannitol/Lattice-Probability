@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6Sup at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
-import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.GaussianTail
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2HatTail
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+
+@[expose] public section
 
 /-!
 # DDDF (6.98): the low-frequency field `φ_{2^{-r},1}`, `r ∈ [0,1]` (task P2-DDDF6)

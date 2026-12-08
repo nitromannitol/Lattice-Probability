@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentDCT at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentLim
-import LatticeProb.LQG.Metric.Dimension.GMCSqRate
-import LatticeProb.LQG.Metric.Dimension.GMCSqExist
-import LatticeProb.LQG.Metric.Dimension.GMCSqCont
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentLim
+public import LatticeProb.LQG.Metric.Dimension.GMCSqRate
+public import LatticeProb.LQG.Metric.Dimension.GMCSqExist
+public import LatticeProb.LQG.Metric.Dimension.GMCSqCont
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+
+@[expose] public section
 
 /-!
 # `E[μ_k(f) 1_B] → E[μ^n(f) 1_B]` for `B ∈ 𝓖_n` (P2-GMCID, D67)

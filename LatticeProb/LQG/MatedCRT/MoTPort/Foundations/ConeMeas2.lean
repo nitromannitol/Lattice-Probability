@@ -2,9 +2,13 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeMeas2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.ZoomRadialFinal
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeCanonical4
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeMeasJoint
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.ZoomRadialFinal
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeCanonical4
+
+@[expose] public section
 
 /-!
 # C.meas, input (a): the cone field is a.e.-measurable

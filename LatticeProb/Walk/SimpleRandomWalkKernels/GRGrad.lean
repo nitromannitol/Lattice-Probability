@@ -7,10 +7,14 @@ space decay `(1 + |x|)^{1-d}`, uniformly in the horizon: that is the summation
 estimate of `LatticeProb/Walk/SimpleRandomWalkKernels/GaussSeries.lean`.  The zero-step term of the sum
 vanishes off the two sites next to the origin and so costs only a constant.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.LazyGrad
-import LatticeProb.Walk.SimpleRandomWalkKernels.GaussSeries
-import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.LazyGrad
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GaussSeries
+public import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.LenObs at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
-import LatticeProb.LQG.Metric.Field.WhiteNoiseVersion
-import LatticeProb.LQG.Metric.Prob.Median
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseVersion
+public import LatticeProb.LQG.Metric.Prob.Median
+
+@[expose] public section
 
 /-!
 # DDDF length observables of the white-noise field (task P2-DDDFLEN; blueprint DDDF.D2.len)

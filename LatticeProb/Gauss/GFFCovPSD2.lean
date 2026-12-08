@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovSymm
-import LatticeProb.Gauss.GFFCovPSD1
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovSymm
+public import LatticeProb.Gauss.GFFCovPSD1
+
+@[expose] public section
 
 /-!
 # Positive semidefiniteness of the whole-plane covariance, 2: the pairing and circle representations

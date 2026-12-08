@@ -3,7 +3,11 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/KahaneBound.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneCore
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussKahaneCore
+
+@[expose] public section
 
 /-!
 # Kahane's convexity inequality: admissible functions and the integrand bounds

@@ -1,4 +1,8 @@
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiD1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiD1
+
+@[expose] public section
 
 /-!
 # The Liouville graph distance exponent from a sandwich with random constants

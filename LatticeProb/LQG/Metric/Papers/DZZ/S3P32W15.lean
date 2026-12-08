@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W15 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W14
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W14
+
+@[expose] public section
 
 /-!
 # D97, packet P-3: (eq-cell-LQG-compare) from the per-box estimate (Eq.LD-lowerbound-approx-LGD)

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Statements.Thm15 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Statements.ConfigLaw
-import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
-import LatticeProb.LQG.QuantumZipper.GFF.Defs
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Independence.Basic
+module
+
+public import LatticeProb.LQG.QuantumZipper.Statements.ConfigLaw
+public import LatticeProb.LQG.QuantumZipper.Statements.CouplingFields
+public import LatticeProb.LQG.QuantumZipper.GFF.Defs
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 /-!
 # Corollary 1.5 (capacity quantum zipper)

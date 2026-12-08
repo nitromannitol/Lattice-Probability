@@ -1,5 +1,9 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+
+@[expose] public section
 
 /-!
 # Annulus crossings and the Weyl scaling of a metric by a weight modified near the origin

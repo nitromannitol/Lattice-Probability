@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.GenericSup at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Version
-import LatticeProb.LQG.HigherDim.LFPP.Field.SupBounds
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Version
+public import LatticeProb.LQG.HigherDim.LFPP.Field.SupBounds
+
+@[expose] public section
 
 /-!
 # Gaussian supremum bound for general white-noise vector families

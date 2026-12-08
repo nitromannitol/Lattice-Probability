@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.CircleAverageShellSum
+module
+
+public import LatticeProb.Gauss.CircleAverageShellSum
+
+@[expose] public section
 
 /-!
 # Summable one-point tails of circle averages along geometric radii

@@ -1,5 +1,9 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayIntervalIntegrand
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.UnboundedRayIntervalIntegrand
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 /-! # Lower semicontinuity of ball exit times -/
 

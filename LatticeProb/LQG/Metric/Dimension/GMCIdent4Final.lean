@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent4Final at commit fdb5cad; only the module paths of local imports are changed.
    Changed for Lean v4.35: the measurability argument of tendsto_integral_of_L1' (dropped from its signature) removed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdent4Ver
-import LatticeProb.LQG.Metric.Dimension.GMCIdentFinal
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdent4Ver
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentFinal
+
+@[expose] public section
 
 /-!
 # Identification for the white-noise field, part 3: the main theorem (P2-GMCID4, D85)

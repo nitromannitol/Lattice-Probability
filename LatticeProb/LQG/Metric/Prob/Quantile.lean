@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Prob.Quantile at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Probability.CDF
-import Mathlib.MeasureTheory.Measure.Interval
+module
+
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Measure.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

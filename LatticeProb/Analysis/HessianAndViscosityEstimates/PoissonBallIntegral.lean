@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallKernel
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.PoissonBallKernel
+
+@[expose] public section
 
 /-!
 # The Poisson integral on the unit ball

@@ -6,8 +6,12 @@ Source: BouRabeeGwynne/BrownianHarmonicExit.lean
 Laplacian drift term).
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedDynkin
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedDynkin
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathHarmonicExit
+
+@[expose] public section
 
 /-!
 # Dynkin's formula at the exit time of a bounded open set

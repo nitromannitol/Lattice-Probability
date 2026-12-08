@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P29WN2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29WN
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 29: the white-noise representation of the zero-boundary GFF (R2, part 2)

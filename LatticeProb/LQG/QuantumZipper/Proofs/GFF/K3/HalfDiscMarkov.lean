@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced, unused simp arguments are removed, unused binders are renamed, unused section instances are omitted, and `outsideSigma` is marked instance-reducible. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscPoisson
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscPoisson
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleFubini
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.Dimension.LFPP.CouplingAux2
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+
+@[expose] public section
 
 /-!
 # Domain Markov property of the free field on a half-disc (blueprint GFF-K3, node L2)

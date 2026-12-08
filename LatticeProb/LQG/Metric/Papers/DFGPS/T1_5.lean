@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.T1_5 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5CentreFin
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.T1_5CentreFin
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

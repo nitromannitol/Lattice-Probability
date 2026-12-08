@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5WallSim6A at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim5
+
+@[expose] public section
 
 /-!
 # P-317K-SIM, part 6A: one scale of DZZ's P3.17 proof through the coupling

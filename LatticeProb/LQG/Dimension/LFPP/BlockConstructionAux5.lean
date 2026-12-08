@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.BlockConstructionAux5 at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused binders are renamed. -/
-import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux4
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux4
+
+@[expose] public section
 
 /-!
 # Node `B57`, auxiliary file 5: locality, measurability, occupation measures

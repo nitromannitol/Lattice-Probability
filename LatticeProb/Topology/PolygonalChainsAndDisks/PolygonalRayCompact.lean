@@ -4,7 +4,11 @@
 If `v n → a`, the union of the segments `[v n, v (n + 1)]` together with `a` is compact: it is the image of
 `[0, 1]` under the continuous parametrisation of the polygonal ray.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteChain
+
+@[expose] public section
 
 open Set Filter Topology
 

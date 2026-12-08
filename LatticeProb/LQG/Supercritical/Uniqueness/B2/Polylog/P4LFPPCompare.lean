@@ -1,27 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P4LFPPCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Median.LFPPMetric
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Ratio
-import LatticeProb.LQG.Metric.LFPP.ContMetric
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Median.LFPPMetric
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.PathInfimum.PathInf
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Ratio
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -79,7 +67,6 @@ lemma lfppD_le_lfppDOn {ξ : ℝ} {φ : ℂ → ℝ} (S : Set ℂ) (x y : ℂ) :
   le_iInf fun P => iInf_le_of_le ⟨P.1, P.2.1, fun _ _ => mem_univ _⟩ le_rfl
 
  
-
 
 lemma exists_lfppD_le_of_abs_sub_le {ξ : ℝ} {φ φ' : ℂ → ℝ} (hφ : Continuous φ) {V T : Set ℂ}
     (hV : IsOpen V) (hT : IsCompact T) (hTV : T ⊆ V) {K : ℝ}
@@ -192,7 +179,6 @@ lemma eVariationOn_Icc_le_mul_of_local {E E' : Type*} [PseudoEMetricSpace E]
     exact zero_le
 
  
-
 
 theorem lfppMetric_len_le_of_abs_sub_le (ξ : ℝ) (a : Set.Ioi (0 : ℝ)) {φ φ' : C(ℂ, ℝ)}
     {V : Set ℂ} (hV : IsOpen V) {K : ℝ} (hK : ∀ x ∈ V, |φ' x - φ x| ≤ K) {γ : ℝ → ℂ} {s t : ℝ}

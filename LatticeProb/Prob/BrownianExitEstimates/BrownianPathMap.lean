@@ -1,4 +1,8 @@
-import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+module
+
+public import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+
+@[expose] public section
 
 /-!
 # Sample paths as continuous maps

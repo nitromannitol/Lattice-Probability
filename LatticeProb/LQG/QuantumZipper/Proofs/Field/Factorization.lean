@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Field.Factorization at commit 31e7483; only the module paths of local imports are changed; deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
-import Mathlib.Logic.Equiv.List
+module
+
+public import LatticeProb.LQG.QuantumZipper.LQG.Surfaces
+public import Mathlib.Logic.Equiv.List
+
+@[expose] public section
 
 /-!
 # Blueprint A4: factorization of field operations through countably many coordinates

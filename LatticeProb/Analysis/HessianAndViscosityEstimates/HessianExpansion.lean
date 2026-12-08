@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.W2pApprox
+
+@[expose] public section
 
 /-!
 # First-order expansion of the limit gradient of a `W^{2,p}` approximation, `p > d`

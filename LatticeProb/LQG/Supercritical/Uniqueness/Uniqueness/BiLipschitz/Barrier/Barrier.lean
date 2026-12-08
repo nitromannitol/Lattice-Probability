@@ -1,24 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.Barrier.Barrier at commit fdb5cad; only the module paths of local imports are changed; the definition Barrier is renamed IsBarrier, so that its name does not repeat its namespace.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
+public import LatticeProb.LQG.Metric.Topo.RectCross
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -122,7 +112,6 @@ def dyadicAnnulus (n : ℕ) : EuclideanAnnulus :=
 def IsBarrier (D : LSCMetric) : Prop :=
   ∀ n₀ M : ℕ, ∃ n, n₀ ≤ n ∧ (M : ℝ≥0∞) < acrossDist D (dyadicAnnulus n)
 
-
 theorem internal_le_len' (D : LSCMetric) {Y : Set ℂ} {P : ℝ → ℂ} {s t : ℝ}
     (hP : D.IsCurve P s t) (hY : ∀ u ∈ Icc s t, P u ∈ Y) :
     D.internal Y (⟨P s, hY s (left_mem_Icc.2 hP.1)⟩, ⟨P t, hY t (right_mem_Icc.2 hP.1)⟩) ≤
@@ -139,9 +128,6 @@ theorem edist_le_internal' (D : LSCMetric) (Y : Set ℂ) (p : Y × Y) :
   exact this
 
  
-
-
-
 
 end Uniqueness.BiLipschitz.Barrier
 end SupercriticalLQGUniqueness

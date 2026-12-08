@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.CoupledGFF at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleKernel
-import LatticeProb.LQG.HigherDim.LFPP.Field.Version
-import LatticeProb.LQG.HigherDim.LFPP.Field.FiniteRange
-import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.TwoD.CircleKernel
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Version
+public import LatticeProb.LQG.HigherDim.LFPP.Field.FiniteRange
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Exists
+
+@[expose] public section
 
 /-!
 # The coupled circle-average process (packet P-X10, target T2)

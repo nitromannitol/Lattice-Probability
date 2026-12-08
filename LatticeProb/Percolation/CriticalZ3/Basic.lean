@@ -1,7 +1,11 @@
 /- Adapted from OpenAI's math repository (https://github.com/openai/math), commit 4eaee875,
    file lean/OAI/Probability/CriticalZ3/Basic.lean, Apache License 2.0;
    changes: the module path is LatticeProb.Percolation.CriticalZ3.Basic in place of OAI.Probability.CriticalZ3.Basic, and the module paths of local imports are changed in the same way; statements and proofs are unchanged. -/
-import LatticeProb.Percolation.CriticalZ3.Model
+module
+
+public import LatticeProb.Percolation.CriticalZ3.Model
+
+@[expose] public section
 
 namespace OAI
 

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistAllScalesEvent at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAllScales
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAllScales
+
+@[expose] public section
 
  
 
@@ -25,6 +29,5 @@ def ptDistScaleRate (Cnet : ℕ) (a₀ a₁ b₀ b₁ D σ2 ζ T : ℝ)
     ENNReal.ofReal (D * 4 ^ k * Real.exp (-t ^ 2 / (2 * σ2)))
 
  
-
 
 end SupercriticalLQGUniqueness.B2.DG20Pt

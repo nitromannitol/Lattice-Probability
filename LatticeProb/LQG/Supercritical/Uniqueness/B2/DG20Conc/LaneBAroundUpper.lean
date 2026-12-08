@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBAroundUpper at commit fdb5cad; only the module paths of local imports are changed; redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterSeparator
-import LatticeProb.LQG.Metric.LFPP.ContMetric
-import LatticeProb.LQG.Metric.LFPP.Length
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBPerimeterSeparator
+public import LatticeProb.LQG.Metric.LFPP.ContMetric
+public import LatticeProb.LQG.Metric.LFPP.Length
+
+@[expose] public section
 
  
 
@@ -34,7 +38,6 @@ private theorem laneB_le_mul_of_forall_pos_add {A b : ℝ≥0∞} (n : ℕ)
       rw [mul_add, ENNReal.mul_div_cancel hn0 hnfin]
 
  
-
 
 theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)

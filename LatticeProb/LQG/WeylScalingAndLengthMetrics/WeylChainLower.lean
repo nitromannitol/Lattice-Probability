@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylCompositionOuter2
+
+@[expose] public section
 
 /-!
 # Inverse Weyl scaling and the local lower comparison of internal metrics

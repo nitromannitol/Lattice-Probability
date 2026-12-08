@@ -1,18 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBFieldCompare at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -51,7 +47,5 @@ theorem laneB_crossLen_compare_cutoff
     exact T20D.abs_sub_le_Xbig Q hfin m (hU hx)
 
  
-
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

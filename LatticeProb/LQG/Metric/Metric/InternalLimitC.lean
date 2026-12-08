@@ -1,19 +1,23 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.InternalLimitC at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.InternalLimit
-import LatticeProb.LQG.Metric.Metric.InternalC
-import LatticeProb.LQG.Metric.Metric.LengthLimit
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.Topology.Order.Compact
-import LatticeProb.LQG.Metric.Metric.InternalOps
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import LatticeProb.LQG.Metric.Metric.LengthSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import LatticeProb.LQG.Metric.Metric.InternalLimit
+public import LatticeProb.LQG.Metric.Metric.InternalC
+public import LatticeProb.LQG.Metric.Metric.LengthLimit
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.Topology.Order.Compact
+public import LatticeProb.LQG.Metric.Metric.InternalOps
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import LatticeProb.LQG.Metric.Metric.LengthSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 2.11: limits of internal metrics (`lem-internal-conv`)

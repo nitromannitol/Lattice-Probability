@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L4_1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L4_Meas
-import LatticeProb.LQG.Metric.Papers.LM.L4_2
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Thm
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L4_Meas
+public import LatticeProb.LQG.Metric.Papers.LM.L4_2
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Thm
+
+@[expose] public section
 
 /-!
 # LM Lemma 4.1 from LM Lemma 3.1 (`N = 2`), and LM Theorem 1.6 (task P2-LM42)

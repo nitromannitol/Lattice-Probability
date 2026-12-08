@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentNeg2Ind at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2Base
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentNeg2Base
+
+@[expose] public section
 
 /-!
 # Polynomial decay of the Laplace transform of discrete GMC sums (P2-NEGMOM)

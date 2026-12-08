@@ -1,17 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.PolygonCofinality at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.LFPP.Chain
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+module
 
+public import LatticeProb.LQG.Metric.LFPP.Chain
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
 
-
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.MeasureConstruction.DyadicDilationMeasure
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MeasureConstruction.DyadicDilationMeasure
+
+@[expose] public section
 
 /-!
 # Rescaling of a local integral against the Liouville measure

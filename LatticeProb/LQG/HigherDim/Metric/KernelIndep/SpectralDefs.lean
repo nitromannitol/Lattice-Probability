@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLQGMetric.KernelIndep.SpectralDefs at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Version
-import LatticeProb.LQG.HigherDim.LFPP.Field.Kernel
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+module
+
+public import LatticeProb.LQG.HigherDim.Metric.KernelIndep.Version
+public import LatticeProb.LQG.HigherDim.LFPP.Field.Kernel
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+
+@[expose] public section
 
 /-!
 # Spectral representatives of LFPP band fields

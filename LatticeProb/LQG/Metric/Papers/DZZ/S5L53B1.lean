@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Mu2
+
+@[expose] public section
 
 /-!
 # `hmeas` of DZZ Lemma 5.3 at `μIn`: `ω ↦ M^W(B(c,r))` is a.e.-measurable (P2-DZZ53b)

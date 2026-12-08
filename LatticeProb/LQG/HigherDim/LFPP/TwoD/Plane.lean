@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.TwoD.Plane at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
-import LatticeProb.LQG.Dimension.Statement.Defs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppDistance
+public import LatticeProb.LQG.Dimension.Statement.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+
+@[expose] public section
 
 /-!
 # The plane `ℝ² ≃ ℂ` and the two LFPP path classes (packet P-X10, target T4, deterministic part)

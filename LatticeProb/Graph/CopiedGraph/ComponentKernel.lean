@@ -2,10 +2,12 @@
 Component indicators in the left kernel of literal copied incidence matrices.
 -/
 
-import LatticeProb.Graph.CopiedGraph.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
 
+public import LatticeProb.Graph.CopiedGraph.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 
@@ -75,7 +77,6 @@ theorem componentIndicator_vecMul_nonroot_incidence_eq_zero {K : Type*} [CommRin
     _ = w (J.left (b j).val) - w (J.right (b j).val) :=
       sum_mul_endpoint_difference w _ _
     _ = 0 := sub_eq_zero.mpr (J.componentIndicator_left_eq_right K F x (b j).property)
-
 
 /-- A root-free component gives a nonzero left kernel of every square nonroot minor.
 Only membership of the selected columns is needed; ambient copy finiteness is unnecessary. -/

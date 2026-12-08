@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicBoundedCompare at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicBoxContain
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicBoxContain
+
+@[expose] public section
 
  
 
@@ -13,7 +17,6 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
 
 theorem dg20_non_dyadic_bounded_compare_pos
     (U : Set ℂ) (hU : Bornology.IsBounded U) :

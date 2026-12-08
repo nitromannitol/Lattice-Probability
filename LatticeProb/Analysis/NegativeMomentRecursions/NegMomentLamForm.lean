@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentRecursion
+module
+
+public import Mathlib
+public import LatticeProb.Analysis.NegativeMomentRecursions.NegMomentRecursion
+
+@[expose] public section
 
 /-!
 # Polynomial decay of a Laplace-transform envelope from a one-step self-improving recursion

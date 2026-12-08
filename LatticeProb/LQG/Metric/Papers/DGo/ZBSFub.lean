@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.ZBSFub at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DGo.ZBField
-import LatticeProb.LQG.Metric.Papers.DGo.ZBSFubG
+module
+
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBField
+public import LatticeProb.LQG.Metric.Papers.DGo.ZBSFubG
+
+@[expose] public section
 
 /-!
 # Stochastic Fubini for the white-noise zero-boundary GFF on a square (task P2-DGZB)

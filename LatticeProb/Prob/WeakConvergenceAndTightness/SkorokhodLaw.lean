@@ -3,9 +3,13 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/SkorokhodLaw.lean.
 -/
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.Probability.ProductMeasure
-import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodSpace
+module
+
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.Probability.ProductMeasure
+public import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodSpace
+
+@[expose] public section
 
 /-!
 # Skorokhod representation, step 4: the random elements and their laws

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Blueprint.Draft.LFPPPlan at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.LFPP
-import LatticeProb.LQG.Dimension.Blueprint.Section2
-import Mathlib.Probability.Moments.SubGaussian
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.LFPP
+public import LatticeProb.LQG.Dimension.Blueprint.Section2
+public import Mathlib.Probability.Moments.SubGaussian
+
+@[expose] public section
 
 /-!
 # Draft blueprint for Proposition 1.2 (Sections 3–5 of the paper)
@@ -157,7 +161,6 @@ def zDiffCov (f g f' g' : ℝ → ℝ) : ℝ :=
 
 /-- The affine function with values `t₀` at `0` and `t₁` at `1`. -/
 def affineFn (t₀ t₁ : ℝ) : ℝ → ℝ := fun x => t₀ + (t₁ - t₀) * x
-
 
 /-- Law of a centered Gaussian vector indexed by `F` with covariance `C`, on `F → ℝ`. -/
 def gaussVecLaw {ι : Type*} (F : Finset ι) (C : ι → ι → ℝ) : Measure (F → ℝ) :=
@@ -350,7 +353,6 @@ def Lemma33 : Prop :=
           (fun q q' => zDiffCov q.1 (affineFn q.2.1 q.2.2) q'.1 (affineFn q'.2.1 q'.2.2))
           (fun _ => -(k : ℝ)) ≤
         min (a n + C) (C * (n : ℝ) ^ (3 / 4 : ℝ) * ((k : ℝ) + 1) ^ (1 / 4 : ℝ) - k + C)
-
 
 /-! ## Section 4: local families, records, and the upper bound -/
 

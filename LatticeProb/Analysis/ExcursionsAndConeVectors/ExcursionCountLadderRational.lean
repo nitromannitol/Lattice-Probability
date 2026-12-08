@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountRational
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.ExcursionCountRational
+
+@[expose] public section
 
 /-!
 # Ladder-set conditions at rational times

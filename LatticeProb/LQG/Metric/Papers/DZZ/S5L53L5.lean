@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53L5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 1: P-131A of DEC-131 — the selected chain of `𝓔*` and R3 (P2-DZZ53L)

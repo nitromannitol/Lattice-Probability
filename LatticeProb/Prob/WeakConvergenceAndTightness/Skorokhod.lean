@@ -3,9 +3,13 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Prob/Skorokhod.lean.
 -/
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Analysis.SpecificLimits.Basic
-import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodLaw
+module
+
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodLaw
+
+@[expose] public section
 
 /-!
 # Almost sure convergence in the Skorokhod construction

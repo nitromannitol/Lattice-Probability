@@ -22,8 +22,12 @@ own `≤`.
 
 Moved from Parking-Sharpness.
 -/
-import Mathlib
-import LatticeProb.Prob.Scaling.CramerWoldFilter
+module
+
+public import Mathlib
+public import LatticeProb.Prob.Scaling.CramerWoldFilter
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 

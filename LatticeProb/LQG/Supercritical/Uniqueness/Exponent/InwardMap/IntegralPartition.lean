@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.IntegralPartition at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.CellGradientCost
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.CellGradientCost
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -53,6 +52,5 @@ theorem lintegral_partition (g : ℝ → ℝ≥0∞)
   | succ n ih =>
       rw [Finset.sum_range_succ, ih]
       exact (lintegral_Icc_split g (hmon (Nat.zero_le n)) (hv n)).symm
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

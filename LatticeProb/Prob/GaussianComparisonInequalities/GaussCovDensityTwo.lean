@@ -18,9 +18,13 @@ Route.  With `r = c / v` and `|c| < v`:
   `(v a² - 2 c a b + v b²) / (v² - c²) = (a² - 2 r a b + b²) / (v (1 - r²))`;
 * the prefactor is `(2π)^{-1} (v² - c²)^{-1/2} = (2π v √(1 - r²))⁻¹`.
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensity
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparison
+
+@[expose] public section
 
 open Matrix
 

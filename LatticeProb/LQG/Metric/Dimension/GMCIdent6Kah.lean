@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdent6Kah at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Exp
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2Exp
+
+@[expose] public section
 
 /-!
 # One-sided Kahane comparison with a log-correlated reference family (P2-GMCID6, step (a))

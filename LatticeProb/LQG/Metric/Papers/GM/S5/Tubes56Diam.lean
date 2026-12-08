@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Tubes56Diam at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
-import LatticeProb.LQG.Metric.Papers.DFGPS.P3_9Trans
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Tubes55
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityCond3
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_9Trans
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.6, the estimate (5.17) for the squares of `𝓢_{ε₁r}(B_{2r}(z))` (task P2-M2L3)

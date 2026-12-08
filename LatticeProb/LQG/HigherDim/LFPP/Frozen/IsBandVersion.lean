@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Frozen.IsBandVersion at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVec
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsWhiteNoise
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.BandVec
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsWhiteNoise
+
+@[expose] public section
 
 /-!
 # Frozen definition: `IsBandVersion`

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.PsiProp5 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiDecomp
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.PSeries
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiDecomp
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 5: comparison of `φ` and `ψ` (task P2-DDDFPSI; blueprint DDDF.P5)
@@ -96,7 +100,6 @@ lemma tsum_exp_neg_le {β : ℝ} (hβ : 1 ≤ β) :
   nlinarith
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
-
 
 set_option maxHeartbeats 1000000 in
 /-- **DDDF Proposition 5 for `X_{a,b}`** (DDDF l. 476–480, "for some `C > 0` (depending only on

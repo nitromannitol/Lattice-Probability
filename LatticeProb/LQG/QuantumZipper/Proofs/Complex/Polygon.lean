@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.Polygon at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /-!
 # Polygonal paths and polygon integrals in subsets of `ℂ` (EXT-CA node H1)

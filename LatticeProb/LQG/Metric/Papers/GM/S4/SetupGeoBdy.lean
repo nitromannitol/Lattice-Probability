@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.SetupGeoBdy at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
-import LatticeProb.LQG.Metric.Metric.WeylLQG
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+module
+
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimatesF
+public import LatticeProb.LQG.Metric.Metric.WeylLQG
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import LatticeProb.LQG.Metric.Papers.GM.S4.JordanBasic
+
+@[expose] public section
 
 /-!
 # GM.S4.8: GM Lemma 2.12 at centre `𝕫` for filled metric balls

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DGo.HeatDirTime at commit fdb5cad; only the module paths of local imports are changed, linter-suggested tactic edits are applied. -/
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+
+@[expose] public section
 
 /-!
 # DGo (3.1): the two scalar estimates behind `ĥ^D_δ(v) ∈ L²` (task P2-HEAT1, packet R0)

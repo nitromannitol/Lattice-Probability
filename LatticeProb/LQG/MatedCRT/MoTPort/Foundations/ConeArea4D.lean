@@ -2,10 +2,14 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4D at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4C
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc4
-import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.RTMeas2CGlue
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4C
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc4
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Dilate
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm18.RTMeas2CGlue
+
+@[expose] public section
 
 /-!
 # Whole-plane LQG area, part 4: scaling and gluing

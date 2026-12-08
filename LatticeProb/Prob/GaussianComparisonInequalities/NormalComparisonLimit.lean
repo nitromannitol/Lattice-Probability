@@ -14,10 +14,14 @@ Along the smart path `M t = (1 - t) • (v • 1) + t • S` write
 * passing to the limit in `F 0 ≤ F T ≤ F 0 + R T` gives the normal comparison inequality with
   constant `1/4` (`normalComparison_bound_of_interpolation`).
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonEndpoint
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityScalar
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantLink
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonEndpoint
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityScalar
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityOrthantLink
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal Matrix

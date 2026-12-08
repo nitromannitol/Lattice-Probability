@@ -1,16 +1,20 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D114T1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, unused section variables are omitted from some theorems, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S2
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S3
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S4
-import LatticeProb.LQG.Metric.Papers.CONF.S3D114S7
-import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
-import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3E
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreSt
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import Mathlib.MeasureTheory.Function.Floor
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S2
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S3
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S4
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D114S7
+public import LatticeProb.LQG.Metric.Papers.CONF.S3L35B9
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D112A
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3E
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_17CoreSt
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import Mathlib.MeasureTheory.Function.Floor
+
+@[expose] public section
 
 /-!
 # CONF Lemma 3.6, Step 3: measurability and locality inputs of (3.25)

@@ -1,17 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCInwardPush at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAnnuli
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAnnuli
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -23,7 +19,6 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 private def laneCPushWeight (d q : ℝ) : ℝ := 1 + d * (5 - q)
 
  
-
 
 theorem laneC_push_radius {d r q : ℝ}
     (hd : 0 < d) (hdsmall : d ≤ 1 / 1000)

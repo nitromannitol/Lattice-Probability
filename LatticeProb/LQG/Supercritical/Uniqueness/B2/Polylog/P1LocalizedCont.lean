@@ -1,25 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P1LocalizedCont at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedDef
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarCont
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedDef
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarCont
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

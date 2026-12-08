@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepData at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Blueprint.M2Defs
-import Mathlib.Probability.Independence.Basic
+module
+
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Blueprint.M2Defs
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 /-!
 # GM Lemma 2.7: the frozen data from the Markov decomposition

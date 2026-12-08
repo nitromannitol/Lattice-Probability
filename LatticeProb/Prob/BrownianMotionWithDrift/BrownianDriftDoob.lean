@@ -1,9 +1,13 @@
 /-
 Copyright (c) 2026. All rights reserved.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
-import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+public import LatticeProb.Prob.BrownianMotionWithDrift.BrownianDriftSurvival
+
+@[expose] public section
 
 /-!
 # Doob's maximal inequality for drifted Brownian motion on an event of the past

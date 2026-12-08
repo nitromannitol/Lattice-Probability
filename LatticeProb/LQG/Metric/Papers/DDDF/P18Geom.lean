@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Geom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
+
+@[expose] public section
 
 /-!
 # Disjoint sub-crossings (for DDDF Prop 18, Step 3) (task P2-DDDF16c)

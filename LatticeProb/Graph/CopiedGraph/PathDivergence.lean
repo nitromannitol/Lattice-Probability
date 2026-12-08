@@ -1,11 +1,15 @@
 /- Conservation of signed current on each copied tree path.
 All copies retain their original identities; loops and equal terminals are included. -/
-import LatticeProb.Graph.CopiedGraph.IncidentPath
-import LatticeProb.Graph.CopiedGraph.SignedPathTraversal
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import LatticeProb.Graph.CopiedGraph.IncidentPath
+public import LatticeProb.Graph.CopiedGraph.SignedPathTraversal
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical BigOperators
@@ -23,7 +27,6 @@ theorem signedPathTraversal_add (J : CopiedGraph V E) (T : J.SpanningTree)
   · simp only [ite_eq_left he]
     ring
   · simp [he]
-
 
 /-- An incident copy on the path leaving its first vertex contributes one unit. -/
 theorem signedPathTraversal_root_incidence (J : CopiedGraph V E)
@@ -115,7 +118,6 @@ theorem signedPathTraversal_divergence (J : CopiedGraph V E) (T : J.SpanningTree
     _ = _ := by
       rw [signedPathTraversal_root_divergence, signedPathTraversal_root_divergence]
       split_ifs <;> norm_num
-
 
 end
 end LatticeProb.Graph.CopiedGraph

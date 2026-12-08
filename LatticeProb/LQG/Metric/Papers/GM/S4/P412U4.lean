@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412U4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412U3
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412jAsm
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412U3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412jAsm
+
+@[expose] public section
 
 /-!
 # `P412jGoodU`: the good-`k` step of GM Prop 4.12 with a uniform threshold (P2-M2J2i, part 4)
@@ -148,7 +152,6 @@ theorem p412f_propAU
   refine ⟨mem_ball.2 ((mem_ball.1 hb).trans_le ?_), hK⟩
   rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hm17 h𝕣.le
 
-
 theorem p412f_good_nearU
     {a β κ : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -230,7 +233,6 @@ theorem p412f_good_nearU
   refine hD.mono_right (Set.sdiff_subset_sdiff_left (ball_subset_ball' ?_))
   have := (hxz' e he).2.2
   linarith
-
 
 theorem p412i_good_kU
     {a β κ : ℝ}

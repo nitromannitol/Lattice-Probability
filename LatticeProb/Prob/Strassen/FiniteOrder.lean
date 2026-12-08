@@ -3,10 +3,12 @@
 Encode the finite partial order in a Boolean cube, apply the proved monotone coupling theorem, and recover the exact real atom marginals.
 -/
 
-import LatticeProb.Prob.Strassen.FiniteAtoms
-import LatticeProb.Prob.Strassen.LimitPassage
+module
 
+public import LatticeProb.Prob.Strassen.FiniteAtoms
+public import LatticeProb.Prob.Strassen.LimitPassage
 
+@[expose] public section
 
 open MeasureTheory
 open scoped BigOperators

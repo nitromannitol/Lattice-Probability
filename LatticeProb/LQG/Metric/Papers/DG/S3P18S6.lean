@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18S6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18S5
-import LatticeProb.LQG.Metric.Papers.DG.S3T15
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18S5
+public import LatticeProb.LQG.Metric.Papers.DG.S3T15
+
+@[expose] public section
 
 /-!
 # DG Props 3.18 / 3.17 on squares and DG Thm 1.5: composites (task P2-DG105s)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcB at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcA
-import LatticeProb.LQG.Metric.Prob.Median
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcA
+public import LatticeProb.LQG.Metric.Prob.Median
+
+@[expose] public section
 
 /-!
 # Concentration from a Lipschitz property on a good set (P2-DZZCONC)

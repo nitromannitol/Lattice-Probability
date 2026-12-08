@@ -1,6 +1,10 @@
 /- Elementary incident-copy path lemmas adapted from the finite-avalanche proof.
 The exact source pins and namespace adaptations are retained in EXTRACTION.json. -/
-import LatticeProb.Graph.CopiedGraph.TwoRootForest
+module
+
+public import LatticeProb.Graph.CopiedGraph.TwoRootForest
+
+@[expose] public section
 
 namespace LatticeProb.Graph.CopiedGraph
 open scoped Classical
@@ -80,7 +84,6 @@ theorem tree_path_incident_unique (J : CopiedGraph V E) (T : J.SpanningTree)
       .single ⟨e, heF, Or.inr ⟨hep, rfl⟩⟩
     exact hfcut (hedge.trans (monotone havoid))
 
-
 /-- Every nontrivial forest path has an incident selected copy whose deletion separates it. -/
 theorem forest_path_incident_exists (J : CopiedGraph V E) (A : Finset E)
     (ha : ∀ e ∈ A, ¬J.reaches (A.erase e) (J.left e) (J.right e))
@@ -118,7 +121,6 @@ theorem forest_path_incident_exists (J : CopiedGraph V E) (A : Finset E)
               .single ⟨f, Finset.mem_erase.mpr ⟨hfe, hf⟩, hends⟩
             exact hcut (hpy.trans (J.reaches_symm hzy))
   exact (claim h).resolve_left (Ne.symm hne)
-
 
 end
 end LatticeProb.Graph.CopiedGraph

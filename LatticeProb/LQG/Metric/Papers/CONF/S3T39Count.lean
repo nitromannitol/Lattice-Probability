@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39Count at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

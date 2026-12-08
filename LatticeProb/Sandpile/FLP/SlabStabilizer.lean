@@ -1,5 +1,9 @@
-import LatticeProb.Sandpile.FLP.OneDimensional
-import LatticeProb.Sandpile.Toppling
+module
+
+public import LatticeProb.Sandpile.FLP.OneDimensional
+public import LatticeProb.Sandpile.Toppling
+
+@[expose] public section
 
 /-!
 # Slab stabilizers

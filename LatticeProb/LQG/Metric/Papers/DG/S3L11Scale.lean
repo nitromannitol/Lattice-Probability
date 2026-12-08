@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L11Scale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L11Det
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc5
+
+@[expose] public section
 
 /-!
 # DG (3.7) for one grid square of `sℛ_n + b` (P2-DG105g)

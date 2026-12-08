@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L3_4N5 at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.LM.L3_4N4
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.L3_4N4
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+
+@[expose] public section
 
 /-!
 # `𝔥^r(0) = h_r(0)`, deterministic part: mollified circle averages of a harmonic distribution

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20DGeom at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
-import LatticeProb.LQG.Metric.LFPP.PathOps
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20CCross
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Blocks
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: short crossings around a visited block (task P2-DDDFT20d)
@@ -97,7 +101,6 @@ lemma h_pos (K : ℕ) : (0 : ℝ) < (2 : ℝ)⁻¹ ^ K := by positivity
 lemma div_mem01 {h lo a m : ℝ} (hh : 0 < h) (h1 : lo ≤ a) (h2 : a ≤ lo + m * h) :
     0 ≤ (a - lo) / h ∧ (a - lo) / h ≤ m :=
   ⟨div_nonneg (by linarith) hh.le, by rw [div_le_iff₀ hh]; linarith⟩
-
 
 section strips
 variable (K : ℕ) (b : ℤ × ℤ) {z : ℂ}

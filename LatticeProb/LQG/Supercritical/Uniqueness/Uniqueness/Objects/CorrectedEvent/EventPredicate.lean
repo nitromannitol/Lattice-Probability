@@ -1,20 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Uniqueness.Objects.CorrectedEvent.EventPredicate at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Metric.Topo.Disconnect
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import Mathlib
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Metric.Topo.Disconnect
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import Mathlib
 
-
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

@@ -9,7 +9,11 @@ kernel is strictly positive exactly on the reachable sites.  The criterion is
 what discharges the hypothesis `0 < p_ℓ(x, y)` of the local central limit
 theorem quoted in `sandpile.tex:1145-1161`.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

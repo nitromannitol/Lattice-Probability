@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.GMCFacts.NoAtom at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
-import LatticeProb.LQG.MatedCRT.GMSLemma27.Gaussian
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCFacts.LowerTail
+public import LatticeProb.LQG.MatedCRT.GMSLemma27.Gaussian
+
+@[expose] public section
 
 /-!
 # The LQG measure of a whole-plane GFF has no atom at a given point

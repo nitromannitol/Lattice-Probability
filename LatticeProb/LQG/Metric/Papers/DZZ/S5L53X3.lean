@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53X3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D125A
-import LatticeProb.LQG.Metric.Papers.DG.S3L4Max
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D125A
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4Max
+
+@[expose] public section
 
 /-!
 # P-131S (3): the coarse band `ĥ^1_c` on a box of side `≤ 1`, by a grid of boxes of side `2c`

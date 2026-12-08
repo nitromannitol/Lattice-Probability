@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L47MeasFinal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47Final
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasF
-import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasG
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47Final
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasF
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L47MeasG
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.7, (4.12) ⇒ (4.13), on a complete probability space (D70, `decisions/DEC-47.md`)

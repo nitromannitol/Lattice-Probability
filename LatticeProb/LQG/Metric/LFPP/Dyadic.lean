@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.LFPP.Dyadic at commit fdb5cad; only the module paths of local imports are changed, a deprecated import is replaced. -/
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Basic.Countable.Basic
+public import Mathlib.Data.Finset.Basic
+
+@[expose] public section
 
 /-!
 # DFGPS.D2.4: dyadic squares and dyadic domains

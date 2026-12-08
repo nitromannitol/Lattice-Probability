@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.L4_2 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+module
+
+public import LatticeProb.LQG.Metric.Papers.LM.T1_6Main
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+
+@[expose] public section
 
 /-!
 # LM Lemma 4.2 from LM Lemma 4.1 (task P2-LM42)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatLocalEdgeUpper at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLocalSquareGeometry
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointTranslatedSquareSmall
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatLocalSquareGeometry
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatPointTranslatedSquareSmall
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
+
+@[expose] public section
 
  
 

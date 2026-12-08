@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.L2_2C at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.L2_2B
-import LatticeProb.LQG.Metric.Field.MarkovAsm
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.L2_2B
+public import LatticeProb.LQG.Metric.Field.MarkovAsm
+
+@[expose] public section
 
 /-!
 # Ding–Gwynne Lemma 2.2 with the Markov decomposition (task P2-DG3E)

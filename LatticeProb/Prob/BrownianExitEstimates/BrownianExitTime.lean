@@ -16,8 +16,12 @@ time needs a time with values in `ℝ≥0`, and `exitTimeTrunc` is the exit time
 stopped at a horizon `T`, which is such a time, is again a stopping time, and
 agrees with the exit time on the event that the ball is left before `T`.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology
@@ -27,7 +31,6 @@ noncomputable section
 namespace LatticeProb
 
 variable {Ω : Type*}
-
 
 open Classical in
 /-- The first time the motion is at distance at least `A` from `u`. -/
@@ -57,7 +60,6 @@ theorem exitTime_le_iff {d : ℕ} {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fi
       exact absurd hle (by simp)
     · rintro ⟨s, -, hA⟩
       exact absurd ⟨s, hA⟩ h
-
 
 theorem measurableSet_comap_exists_le_le_norm [MeasurableSpace Ω] {d : ℕ}
     (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
@@ -131,7 +133,6 @@ theorem coe_exitTimeTrunc_of_le {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace
     (h : exitTime B u A ω ≤ (T : ℝ≥0∞)) :
     ((exitTimeTrunc B u A T ω : ℝ≥0) : ℝ≥0∞) = exitTime B u A ω := by
   rw [coe_exitTimeTrunc, inf_eq_left.2 h]
-
 
 /-- The event of having left a closed ball before a time is measurable for the σ-algebra of
 the space. -/

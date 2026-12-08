@@ -1,26 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Strong.AroundLoop at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LogCross
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
-import LatticeProb.LQG.Metric.Topo.SectorRect
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LogCross
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Glue
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.LoopSep
+public import LatticeProb.LQG.Metric.Topo.SectorRect
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 
@@ -184,7 +173,6 @@ theorem seg_congr {X : Type*} {f g : ℝ → X} {a b s s' : ℝ} (e : EqOn f g (
   fun _ hu => e (seg_param_mem hs hs' hu)
 
  
-
 
 theorem exists_around_loop (c : ℂ) {L Δ : ℝ} (hΔ : 0 < Δ) {f₀ f₁ f₂ f₃ : ℝ → ℂ}
     {a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℝ}

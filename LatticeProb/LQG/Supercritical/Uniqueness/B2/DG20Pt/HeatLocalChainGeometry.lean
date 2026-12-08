@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatLocalChainGeometry at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistFiniteChain
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCollar
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistFiniteChain
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistCollar
+
+@[expose] public section
 
  
 

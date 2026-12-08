@@ -1,30 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P11Assembly at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P11Extend
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P8RatioUniform
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.PfeToDG
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Limit
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatSection4Iface
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLB
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P11Extend
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P8RatioUniform
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.PfeToDG
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Limit
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatSection4Iface
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLB
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -61,7 +48,6 @@ theorem iface_plThm19Limit_of_inputs (hPerc : Iface.DG20PercEstimate')
   plThm19Limit_of_heatAnnulusTight_of_compareSubset (plHeatAnnulusTight_of_inputs hPerc hS4) hP6 hS4
 
  
-
 
 theorem iface_plThm19_of_inputs (hPerc : Iface.DG20PercEstimate')
     (hExp : Iface.DG20ExponentRelation) (hPos : Iface.DG20ExponentPositive)

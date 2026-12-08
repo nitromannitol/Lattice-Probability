@@ -2,8 +2,12 @@
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.Scaling.TimeTest
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import LatticeProb.Prob.Scaling.TimeTest
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 open Set Filter Topology
 noncomputable section

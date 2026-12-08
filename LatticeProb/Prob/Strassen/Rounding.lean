@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # B. Rounding real weights to denominator `D`
@@ -44,7 +48,6 @@ private theorem sum_floor_mul_bounds {P : Type*} (a : P → ℝ) (ha : ∀ z, 0 
       have hlt := Nat.lt_floor_add_one ((D : ℝ) * a z)
       linarith)
 
-
 /-- `∑ ⌊D * a⌋₊ ≤ D` when `a` is a nonnegative probability weight. -/
 private theorem sum_floor_mul_le {P : Type*} [Fintype P] (a : P → ℝ) (ha : ∀ z, 0 ≤ a z)
     (ha1 : ∑ z, a z = 1) (D : ℕ) (s : Finset P) :
@@ -58,7 +61,6 @@ private theorem sum_floor_mul_le {P : Type*} [Fintype P] (a : P → ℝ) (ha : �
     (((Finset.sum_le_sum (fun z _ => Nat.floor_le (mul_nonneg hD0 (ha z)))).trans
       (le_of_eq (Finset.mul_sum s a (D : ℝ)).symm)).trans
       ((mul_le_mul_of_nonneg_left h2 hD0).trans (le_of_eq (mul_one (D : ℝ)))))
-
 
 /-- If `r` agrees with `⌊D * a⌋₊` off a point `p`, and `p ∉ E`, then `|∑_E r - D * ∑_E a| ≤ card P`.
 -/
@@ -87,7 +89,6 @@ private theorem abs_sum_round_sub_mul_sum_le_card_of_notMem {P : Type*} [Fintype
   rw [Nat.cast_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
   linarith
 
-
 /-- If `r` agrees with `⌊D * a⌋₊` off a point `p`, sums to `D`, and `a` is a probability weight,
 then `|∑_E r - D * ∑_E a| ≤ card P` for every `E`. -/
 private theorem abs_sum_round_sub_mul_sum_le_card {P : Type*} [Fintype P] (a : P → ℝ)
@@ -114,7 +115,6 @@ private theorem abs_sum_round_sub_mul_sum_le_card {P : Type*} [Fintype P] (a : P
     exact h16
   · exact hmain E hpE
 
-
 /-- `∑ y, roundLow a D y = D`. -/
 theorem sum_roundLow_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderBot P] (a : P → ℝ)
     (ha : ∀ z, 0 ≤ a z) (ha1 : ∑ z, a z = 1) (D : ℕ) : ∑ y, roundLow a D y = D := by
@@ -129,7 +129,6 @@ theorem sum_roundLow_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderBot P] (a
       (Finset.mem_univ (⊥ : P))]
   rw [h1, h2]
   exact Nat.sub_add_cancel (sum_floor_mul_le a ha ha1 D _)
-
 
 /-- `∑ x, roundHigh b D x = D`. -/
 theorem sum_roundHigh_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderTop P] (b : P → ℝ)
@@ -148,7 +147,6 @@ theorem sum_roundHigh_eq {P : Type*} [Fintype P] [PartialOrder P] [OrderTop P] (
     sum_floor_mul_le b hb hb1 D (Finset.univ.erase (⊤ : P))
   rw [← hsplit, htop, hsum_off, Nat.sub_add_cancel hle]
 
-
 /-- An upper set containing `⊥` is everything. -/
 private theorem eq_univ_of_isUpperSet_of_bot_mem {P : Type*} [Fintype P] [PartialOrder P]
     [OrderBot P] (U : Finset P)
@@ -157,14 +155,12 @@ private theorem eq_univ_of_isUpperSet_of_bot_mem {P : Type*} [Fintype P] [Partia
   simp only [Finset.mem_univ, iff_true]
   exact hU bot_le h
 
-
 /-- A nonempty upper set contains `⊤`. -/
 private theorem top_mem_of_isUpperSet_of_nonempty {P : Type*} [Fintype P] [PartialOrder P]
     [OrderTop P] (U : Finset P)
     (hU : IsUpperSet (U : Set P)) (h : U.Nonempty) : ⊤ ∈ U := by
   obtain ⟨y, hy⟩ := h
   exact hU le_top hy
-
 
 /-- Rounding down never raises the mass of an upper set: `∑_U roundLow a D ≤ D * ∑_U a`. -/
 theorem sum_roundLow_le_mul_sum_of_isUpperSet {P : Type*} [Fintype P] [PartialOrder P]
@@ -184,7 +180,6 @@ theorem sum_roundLow_le_mul_sum_of_isUpperSet {P : Type*} [Fintype P] [PartialOr
               simp only [roundLow, ite_eq_right (show ¬(y = ⊥) from fun h => hbot (h ▸ hy))])
         rw [hsum]
         exact (sum_floor_mul_bounds a ha D U).1)
-
 
 /-- Rounding up never lowers the mass of an upper set: `D * ∑_U b ≤ ∑_U roundHigh b D`. -/
 theorem mul_sum_le_sum_roundHigh_of_isUpperSet {P : Type*} [Fintype P] [PartialOrder P]
@@ -224,7 +219,6 @@ theorem mul_sum_le_sum_roundHigh_of_isUpperSet' {P : Type*} [Fintype P] [Partial
     (hU : IsUpperSet (U : Set P)) :
     (D : ℝ) * ∑ x ∈ U, b x ≤ ((∑ x ∈ U, roundHigh b D x : ℕ) : ℝ) := by
   exact mul_sum_le_sum_roundHigh_of_isUpperSet b hb hb1 D U hU
-
 
 /-- Both `roundLow` and `roundHigh` approximate `D * ∑_E a` to within `card P`, on every finset `E`.
 -/

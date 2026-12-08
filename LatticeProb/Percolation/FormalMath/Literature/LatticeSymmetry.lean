@@ -5,10 +5,14 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `NOTICE` in this directory).  The only change to the original source is the module path of the
 `import` lines.
 -/
-import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
-import LatticeProb.Percolation.FormalMath.Literature.Crossings
-import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
+public import LatticeProb.Percolation.FormalMath.Literature.Crossings
+public import LatticeProb.Percolation.FormalMath.Literature.SiteConnectionTools
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Crossing events under the symmetries of `ℤ^d`

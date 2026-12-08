@@ -53,7 +53,11 @@ countable set, the a.e. statement survives the countable intersection of the con
 This shift bookkeeping is not formalized here; the present file reduces the frozen rectangle
 statement to the `0 ≤ a` case and to item 1.
 -/
-import LatticeProb.Prob.AkcogluKrengelAE.BoundedErgodic
+module
+
+public import LatticeProb.Prob.AkcogluKrengelAE.BoundedErgodic
+
+@[expose] public section
 
 open MeasureTheory Filter Topology
 open scoped BigOperators

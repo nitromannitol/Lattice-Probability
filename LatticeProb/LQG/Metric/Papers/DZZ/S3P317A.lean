@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P317A at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32
+
+@[expose] public section
 
 /-!
 # DZZ Proposition 3.17: the reduction to the concentration of `D'` (P2-DZZ32G)

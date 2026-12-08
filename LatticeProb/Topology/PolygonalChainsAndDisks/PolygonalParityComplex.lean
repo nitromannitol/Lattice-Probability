@@ -1,5 +1,9 @@
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityCoordinates
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityCoordinates
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalChain
+
+@[expose] public section
 
 /-!
 # Local separation by a closed polygon in the complex plane

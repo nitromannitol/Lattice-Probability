@@ -6,9 +6,11 @@ normalization supplies the unit and orthogonality facts used by recovery and
 increasing-event comparison.
 -/
 
-import LatticeProb.LinearAlgebra.DeterminantEvent
+module
 
+public import LatticeProb.LinearAlgebra.DeterminantEvent
 
+@[expose] public section
 
 namespace LatticeProb.SubsetContraction
 open scoped BigOperators Classical Matrix

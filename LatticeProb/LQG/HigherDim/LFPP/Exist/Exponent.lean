@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Exponent at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.HigherDim.LFPP.Exist.Prop31
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Exist.Prop31
+
+@[expose] public section
 
 /-!
 # Existence of the fixed-parameter LFPP exponent (packet P-X8, target T3)

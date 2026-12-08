@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.Sobolev.Defs
-import LatticeProb.Analysis.Sobolev.ConvolutionJetsIntegrable
+module
+
+public import LatticeProb.Analysis.Sobolev.Defs
+public import LatticeProb.Analysis.Sobolev.ConvolutionJetsIntegrable
+
+@[expose] public section
 
 /-!
 # The negative Sobolev dual norm and the Fourier energy of a cut-off

@@ -1,14 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Lemma33 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
-import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
-import LatticeProb.LQG.Dimension.Section2.ZCovPSD
-import LatticeProb.LQG.Dimension.Section2.Bounds
-import LatticeProb.LQG.Dimension.Section2.Subadditive
-import LatticeProb.LQG.Dimension.Assembly.AStarProved
-import Mathlib.Algebra.Order.Group.CompleteLattice
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import LatticeProb.LQG.Dimension.Gaussian.SudakovFernique
+public import LatticeProb.LQG.Dimension.Gaussian.ChainingBox
+public import LatticeProb.LQG.Dimension.Section2.ZCovPSD
+public import LatticeProb.LQG.Dimension.Section2.Bounds
+public import LatticeProb.LQG.Dimension.Section2.Subadditive
+public import LatticeProb.LQG.Dimension.Assembly.AStarProved
+public import Mathlib.Algebra.Order.Group.CompleteLattice
+
+@[expose] public section
 
 /-!
 # Lemma 3.3 (node `L33`)

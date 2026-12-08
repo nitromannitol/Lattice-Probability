@@ -7,7 +7,11 @@ and a family of splicing maps measure preserving for two independent copies),
 and every model that reveals randomness one coordinate at a time and bounds a
 covariance by the increments of a filtration uses it.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -461,8 +465,6 @@ theorem integral_abs_spInt_sub_le_of_bdd {cS cT : Ω → Ω → Ω}
     (fun ω => hbdd _ (hFm.comp (hsec cT hT.measurable ω)) (fun η => hFb _))
     (fun ω => hbdd _ (hVm.comp (hsec cS hS.measurable ω)) (fun η => hVb _))
     (fun ω => hbdd _ (hVm.comp (hsec cT hT.measurable ω)) (fun η => hVb _))
-
-
 
 theorem measurePreserving_pairSplice {B C : Type*} [MeasurableSpace B] [MeasurableSpace C]
     (μB : Measure B) (μC : Measure C) [IsProbabilityMeasure μB] [IsProbabilityMeasure μC]

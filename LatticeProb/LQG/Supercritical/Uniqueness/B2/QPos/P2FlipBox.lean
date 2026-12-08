@@ -1,17 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.QPos.P2FlipBox at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2BoxGreen
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipReal
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2BoxGraph
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFBoxDegree
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2BoxGreen
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2FlipReal
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P2BoxGraph
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFBoxDegree
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

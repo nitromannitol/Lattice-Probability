@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32K3 at commit fdb5cad; only the module paths of local imports are changed, unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Up
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32K2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32Up
+
+@[expose] public section
 
 /-!
 # Walled P3.2, K3: the events and the two halves for `(dzzWall K μ, approxLGDSetOn S)`

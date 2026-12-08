@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53B11 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B8
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B8
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, part 3: the coupling `DZZTildeCouple` (packet P-53T, DEC-117 §2(d))

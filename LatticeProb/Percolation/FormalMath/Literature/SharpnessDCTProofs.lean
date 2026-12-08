@@ -6,22 +6,26 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 `import` lines and adjustments of names and proof steps to the Mathlib version of this
 library.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.ProjIcc
-import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
-import LatticeProb.Percolation.FormalMath.Literature.Crossings
-import LatticeProb.Percolation.FormalMath.Literature.FiniteEnergy
-import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
-import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
-import LatticeProb.Percolation.FormalMath.Literature.RussoFormula
-import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCT
-import LatticeProb.Percolation.FormalMath.Literature.SiteMonotonicity
-import LatticeProb.Percolation.FormalMath.Literature.SitePaths
-import LatticeProb.Percolation.FormalMath.Util.Linter
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.ProjIcc
+public import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
+public import LatticeProb.Percolation.FormalMath.Literature.Crossings
+public import LatticeProb.Percolation.FormalMath.Literature.FiniteEnergy
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationEvents
+public import LatticeProb.Percolation.FormalMath.Literature.PercolationProofs
+public import LatticeProb.Percolation.FormalMath.Literature.RussoFormula
+public import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCT
+public import LatticeProb.Percolation.FormalMath.Literature.SiteMonotonicity
+public import LatticeProb.Percolation.FormalMath.Literature.SitePaths
+public import LatticeProb.Percolation.FormalMath.Util.Linter
+
+@[expose] public section
 
 /-!
 # Sharpness of the phase transition for Bernoulli percolation on `ℤ^d`: the proofs (Duminil-Copin–Tassion 2016)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2L419B at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB4
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodL422F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB4
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.19: `s_{k+1} ≤ τ_{2ℓ𝕣}` in the form `𝓑^•_{s_{k+1}} ⊂ B_{3ℓ𝕣}(𝕫)` on `ℰ_𝕣`

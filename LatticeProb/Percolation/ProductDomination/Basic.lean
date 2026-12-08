@@ -1,7 +1,11 @@
-import LatticeProb.Lattice.Site
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Probability.Independence.Basic
-import Mathlib.Probability.ProductMeasure
+module
+
+public import LatticeProb.Lattice.Site
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Probability.ProductMeasure
+
+@[expose] public section
 
 /-!
 # Bernoulli percolation: vocabulary

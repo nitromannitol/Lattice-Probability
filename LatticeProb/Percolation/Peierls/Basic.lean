@@ -7,8 +7,12 @@ product law and the measurable lattice component event.  See also Mathieu,
 *Quenched invariance principles for random walks with random conductances*,
 Section 5.1 (arXiv:math/0611613), for the site percolation convention.
 -/
-import LatticeProb.Percolation.InfiniteClusterZeroOne
-import LatticeProb.Percolation.LSSThinComplement
+module
+
+public import LatticeProb.Percolation.InfiniteClusterZeroOne
+public import LatticeProb.Percolation.LSSThinComplement
+
+@[expose] public section
 
 open MeasureTheory
 

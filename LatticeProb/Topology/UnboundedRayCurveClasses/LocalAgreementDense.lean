@@ -1,5 +1,9 @@
-import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChainsAt
-import LatticeProb.Topology.ContinuousOfDiagonalLimit
+module
+
+public import LatticeProb.Topology.UnboundedRayCurveClasses.LocalAgreementChainsAt
+public import LatticeProb.Topology.ContinuousOfDiagonalLimit
+
+@[expose] public section
 
 /-!
 # Gluing a continuous distance function with a pseudometric, from data on a dense set

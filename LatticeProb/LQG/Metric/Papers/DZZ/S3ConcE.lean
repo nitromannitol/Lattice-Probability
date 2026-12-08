@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcE at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcD
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcD
+
+@[expose] public section
 
 /-!
 # (eq-concentration-approximate-2) and `DZZConcApprox` (P2-DZZCONC)

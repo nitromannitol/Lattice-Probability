@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.RegularityCond2Det at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
-import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.RegularityDet
+public import LatticeProb.LQG.Metric.Papers.GM.S4.SetupStop
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.11, condition 2: deterministic comparison of `τ_r(z)` with a nearby centre `w`

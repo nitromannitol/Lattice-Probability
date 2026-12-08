@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3L19R4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3L19R3
-import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3L19R3
+public import LatticeProb.LQG.Metric.Papers.DG.S3D105Sc5
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.19 at `μ = μ_ĥ`: the pathwise step `E_𝕊(ĥ^tr, unit frame) ⟹ condition 1 for μ_ĥ`

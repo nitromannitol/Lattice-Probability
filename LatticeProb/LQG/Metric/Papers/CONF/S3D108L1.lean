@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D108L1 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused section variables are omitted from some theorems.
    Changed: docstring wording of the module. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D108K5
-import LatticeProb.LQG.Metric.Field.CameronMartin
-import LatticeProb.LQG.Metric.Field.MarkovHarm
-import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Papers.MQ.ZBCM
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D108K5
+public import LatticeProb.LQG.Metric.Field.CameronMartin
+public import LatticeProb.LQG.Metric.Field.MarkovHarm
+public import LatticeProb.LQG.Metric.Field.ZeroBoundaryExt
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Papers.MQ.ZBCM
+
+@[expose] public section
 
 /-!
 # Cameron–Martin for the zero-boundary GFF extended by `0` (`CONFZBShiftAC`)

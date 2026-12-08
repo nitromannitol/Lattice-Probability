@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLFPPAS.Field.LocalizedHeatEstimates at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced and unused simp arguments are removed; redundant tactic steps are removed. -/
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedPolarFormula
-import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedApproximation
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedTail
+module
+
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedPolarFormula
+public import LatticeProb.LQG.Supercritical.LFPPAS.Field.LocalizedApproximation
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedTail
+
+@[expose] public section
 
 /-!
 # Quantitative localized heat-field estimates
@@ -538,6 +542,5 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
       ≤ 16 * C * tailK A * Real.exp (ℓ - L ^ 2 / 8) := hErrBound'
     _ ≤ 16 * C * tailK A * Real.exp (-(ℓ ^ 2) / 16) :=
       mul_le_mul_of_nonneg_left hExpCmp hFactor
-
 
 end SupercriticalLFPPAS.Field

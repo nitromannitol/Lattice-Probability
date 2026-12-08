@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Assembly.MainFinal at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39KC3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N4F2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N3F3
-import LatticeProb.LQG.Metric.Field.ExistGFF
-import LatticeProb.LQG.Metric.LFPP.EventMeasurable
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39KC3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N4F2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53N3F3
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+public import LatticeProb.LQG.Metric.LFPP.EventMeasurable
+
+@[expose] public section
 
 /-!
 # Theorems 1.1 and 1.2 of Gwynne–Miller (arXiv:1905.00383), with no hypotheses

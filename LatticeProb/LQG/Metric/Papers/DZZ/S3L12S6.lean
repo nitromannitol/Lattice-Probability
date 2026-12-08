@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L12S6 at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12S5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.12, one-step claim: chains of cells as continuous paths (P2-DZZ316)

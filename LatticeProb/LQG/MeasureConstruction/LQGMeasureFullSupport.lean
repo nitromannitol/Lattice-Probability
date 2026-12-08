@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureNonatomicMassPoly
+
+@[expose] public section
 
 /-!
 # Volume growth at all small scales and full support

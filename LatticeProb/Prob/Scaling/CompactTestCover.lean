@@ -3,9 +3,13 @@
 Moved from Parking-Sharpness.
 Later edits: deprecated lemma names are replaced.
 -/
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 open Set TopologicalSpace Filter Topology
 namespace LatticeProb.Scaling.CompactTestCover

@@ -1,12 +1,16 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
-import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.Topology.TietzeExtension
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.WeakLaplaceMollify
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.JensenWeak
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+
+@[expose] public section
 
 /-!
 # Sub-mean-value inequalities and the distributional Laplacian
@@ -302,7 +306,6 @@ theorem integral_linear_sub_center_ball (L : E →L[ℝ] ℝ) (a : E) (r : ℝ) 
   rw [hpre] at h
   simp only [add_sub_cancel_left] at h
   rw [← h, integral_linear_ball_zero]
-
 
 private theorem integral_comp_linearIsometryEquiv_ball (R : E ≃ₗᵢ[ℝ] E) (g : E → ℝ)
     (r : ℝ) : ∫ x in ball (0 : E) r, g (R x) ∂μ = ∫ x in ball (0 : E) r, g x ∂μ := by

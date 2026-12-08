@@ -16,10 +16,14 @@ radius `n` about `x` up to time `n`, so `F` restricted to them takes finitely
 many values; replacing `F` by the functional that agrees with it there and
 vanishes elsewhere changes neither side and is bounded.
 -/
-import LatticeProb.Graph.Zd
-import LatticeProb.Graph.WalkLemmas
-import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
-import LatticeProb.Parking.ParticleHoleLemmas
+module
+
+public import LatticeProb.Graph.Zd
+public import LatticeProb.Graph.WalkLemmas
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+public import LatticeProb.Parking.ParticleHoleLemmas
+
+@[expose] public section
 
 open MeasureTheory
 

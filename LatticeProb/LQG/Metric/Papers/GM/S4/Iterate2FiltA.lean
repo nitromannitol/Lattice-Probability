@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate2FiltA at commit fdb5cad; only the module paths of local imports are changed, `@[instance_reducible]` is added to the definitions of measurable-space instances. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2Filt
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE9
-import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
-import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2Filt
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det3
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE9
+public import LatticeProb.LQG.Metric.Meas.LocalEventRandom2
+public import LatticeProb.LQG.Metric.Papers.GM.S2.SpatialIndepCirc
+
+@[expose] public section
 
 /-!
 # GM (4.9): `σ(𝓑^•_{t_k}, h|_{𝓑^•_{t_k}})` is a.s. increasing in `k`

@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L6EtaVar at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Eta
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Eta
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.5, `η` part: the variance bound (task P2-DZZPRE, WP-112)

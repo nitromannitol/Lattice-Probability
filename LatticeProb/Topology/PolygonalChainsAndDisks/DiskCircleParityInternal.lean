@@ -11,9 +11,11 @@ completion supply the circle-incidence prerequisite in the consumer below.
 The complementary interval constants are obtained from continuity and
 preconnectedness of the corresponding circle images.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCrosscutParityInternal
+module
 
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCrosscutParityInternal
 
+@[expose] public section
 
 open Set
 namespace LatticeProb.Topology.PolygonalParity

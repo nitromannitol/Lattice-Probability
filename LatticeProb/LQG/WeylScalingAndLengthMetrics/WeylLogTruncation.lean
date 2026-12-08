@@ -1,4 +1,8 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthParamNullFiber
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthParamNullFiber
+
+@[expose] public section
 
 /-!
 # Truncation of a logarithmic singularity in the Weyl scaling

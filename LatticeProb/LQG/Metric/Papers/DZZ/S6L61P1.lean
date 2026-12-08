@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61P1 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117F2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Reg
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117F2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5D117G3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61G1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CMW2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Reg
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL2
+
+@[expose] public section
 
 /-!
 # DZZ (eq-point-to-boundary-kappa), lower half: tools (P2-DZZ61P, D117 packet P-61P)

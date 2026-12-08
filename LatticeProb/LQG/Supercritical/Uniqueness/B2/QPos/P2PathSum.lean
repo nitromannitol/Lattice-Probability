@@ -3,22 +3,15 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports.
    Changed for Lean v4.35: in hasSum_excursionWeight, the last bullet `· simp` after `convert this using 1` is removed (the newer `convert` already closes that goal). -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.SubstochasticExtinction
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFCore
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFPositive
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.SubstochasticExtinction
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFCore
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFPositive
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section

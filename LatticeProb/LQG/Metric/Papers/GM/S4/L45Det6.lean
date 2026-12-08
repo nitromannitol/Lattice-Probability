@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L45Det6 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det5
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L45Det5
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.5: decoding the point of `Conf_k` from its arc (task P2-E2R)

@@ -3,8 +3,12 @@ A fixed symmetric exponential (Laplace) reference law, with its moment hypothese
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.MomentInequalities.ExpTail
-import Mathlib.Probability.Moments.Variance
+module
+
+public import LatticeProb.Prob.MomentInequalities.ExpTail
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder

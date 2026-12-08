@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S1.Subseq at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced.
    Changed: docstring wording of the module docstring entry for gm_tip_congr and gm_tip_smul_of_aemeasurable. -/
-import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
-import LatticeProb.LQG.Metric.Field.GFFLaw
-import LatticeProb.LQG.Metric.Analysis.Multiplicative
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Defs
+public import LatticeProb.LQG.Metric.Field.GFFLaw
+public import LatticeProb.LQG.Metric.Analysis.Multiplicative
+
+@[expose] public section
 
 /-!
 # GM §1.4: elementary steps (blueprint M1, §3 rows 4–8)

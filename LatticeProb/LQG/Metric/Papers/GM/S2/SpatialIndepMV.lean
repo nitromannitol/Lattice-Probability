@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.SpatialIndepMV at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Complex.HarmonicComp
-import Mathlib.Analysis.Complex.Harmonic.MeanValue
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import LatticeProb.LQG.Metric.Complex.HarmonicComp
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-!
 # Mean value property against radial test functions

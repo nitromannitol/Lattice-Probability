@@ -2,8 +2,12 @@
 Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussAssociationSets
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussAssociationSets
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # Positive association of measurable increasing events of a Gaussian vector

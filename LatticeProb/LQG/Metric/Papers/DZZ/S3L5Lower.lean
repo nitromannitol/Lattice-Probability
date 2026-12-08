@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5Lower at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
+
+@[expose] public section
 
 /-!
 # DZZ (Eq.lowerboundforDprime): `D'_δ(A, B) ≥ ξ / (2 δ^{C_Mc})` (P2-DZZ3G)

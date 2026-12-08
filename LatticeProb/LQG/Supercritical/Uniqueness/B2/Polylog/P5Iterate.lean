@@ -1,22 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.P5Iterate at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Net
-import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.AnnulusIteration.Bridge
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P7Net
+public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.AnnulusIteration.Bridge
+
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -42,11 +33,6 @@ lemma geoRad_succ_div_le {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀) {s t : ℝ} (hst : s
     _ = 1 / 10 := by rw [Real.rpow_neg_one]; norm_num
 
  
-
-
-
-
-
 
 theorem annulus_iteration_finset (a : ℝ) (ha : 0 < a) :
     ∃ p c : ℝ, 0 < p ∧ p < 1 ∧ 0 < c ∧

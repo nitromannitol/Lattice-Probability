@@ -2,8 +2,12 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea6D at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6C
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea5C
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea6C
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea5C
+
+@[expose] public section
 
 /-!
 # Cone area, part 16: the whole-plane sup-moment bound (Hölder form)

@@ -2,20 +2,21 @@
    source module SupercriticalLQGUniqueness.B2.PfeWeyl.NormalizedLFPP at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeWeyl.LFPPWeyl
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Dilate
-import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Metric.Field.CircleAvgLaw
-import LatticeProb.LQG.Metric.Field.Measurable
-import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeWeyl.LFPPWeyl
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.LscTop.Dilate
+public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+public import LatticeProb.LQG.Metric.Field.Measurable
+public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -50,6 +51,5 @@ theorem normalizedLFPPMetric_toLSCFun (ξ : ℝ) (a : Set.Ioi (0 : ℝ))
   rfl
 
  
-
 
 end SupercriticalLQGUniqueness.B2.PfeWeyl

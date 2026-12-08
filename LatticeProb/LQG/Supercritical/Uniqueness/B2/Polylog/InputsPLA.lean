@@ -1,15 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.InputsPLA at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Median.LFPPMetric
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Median.LFPPMetric
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -21,17 +19,6 @@ open LQGMetric (DistC)
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
-
-
-
-
-
-
-
-
-
-
-
 
 def PLHeatAnnulusTight : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
@@ -50,10 +37,6 @@ def PLHeatAnnulusTight : Prop :=
               aroundDist (Median.lfppMetric (ξ : ℝ) (m δ) (X δ ω)) A} ≤ ENNReal.ofReal η
 
  
-
-
-
-
 
 def PLRatioUniform : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →

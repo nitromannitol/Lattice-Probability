@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianExpMartingale
+
+@[expose] public section
 
 /-!
 # Sharp Gaussian tail of the running maximum of Brownian motion

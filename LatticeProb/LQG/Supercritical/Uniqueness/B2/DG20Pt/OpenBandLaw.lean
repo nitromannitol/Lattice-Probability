@@ -1,12 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.OpenBandLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenCrossingLaw
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenCrossingLaw
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,8 +19,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
 
 theorem measure_band_crossing_open_dilate
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

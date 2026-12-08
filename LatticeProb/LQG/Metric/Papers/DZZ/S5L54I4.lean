@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54I4 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54I3
+
+@[expose] public section
 
 /-!
 # D117 P-54T (4): `dzzLem54SegQ_of_cfg` (P2-DZZ54C)

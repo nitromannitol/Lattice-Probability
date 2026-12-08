@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.IterateCount at commit fdb5cad; only the module paths of local imports are changed; deprecated names are replaced and unused simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Prob.BinomialGM
+module
+
+public import LatticeProb.LQG.Metric.Prob.BinomialGM
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.21 and Proposition 4.17: the probabilistic core

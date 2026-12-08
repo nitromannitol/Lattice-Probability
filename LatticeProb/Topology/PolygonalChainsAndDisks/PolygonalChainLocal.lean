@@ -6,7 +6,11 @@ its last vertex, the chain coincides with the union of two segments issuing from
 directions that are not positive multiples of each other. A point in the open interior of an
 edge sees the two endpoints of the edge; an interior vertex sees its two neighbouring vertices.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+
+@[expose] public section
 
 open Metric Set
 

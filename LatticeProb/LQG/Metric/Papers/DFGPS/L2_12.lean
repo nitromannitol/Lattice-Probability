@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_12 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Ae
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Moll
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Ae
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12Moll
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Papers.DFGPS.Nodes
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 2.12 (`lem-weyl-scaling`)

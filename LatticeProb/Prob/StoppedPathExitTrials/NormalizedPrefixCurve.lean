@@ -1,5 +1,9 @@
-import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPathPrefix
-import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
+module
+
+public import LatticeProb.Prob.StoppedPathExitTrials.NormalizedPathPrefix
+public import LatticeProb.Prob.LevyProkhorovDistance.LevyProkhorovMaps
+
+@[expose] public section
 
 /-! # Finite curves represented by normalized path prefixes -/
 

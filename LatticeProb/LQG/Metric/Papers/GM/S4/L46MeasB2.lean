@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasB2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB1
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46Meas
-import LatticeProb.LQG.Metric.Meas.LocalEvent
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasB1
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46Meas
+public import LatticeProb.LQG.Metric.Meas.LocalEvent
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulusMeas4
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.6 (a), unconditional (task P2-E3b)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S2L12Lower at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Chain
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L12Chain
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 2.12, lower half: `D_{γ,δ}(u, v) ≥ δ^{-c}` with high probability (task P2-DZZPRE4)

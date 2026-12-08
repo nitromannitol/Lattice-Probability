@@ -23,10 +23,14 @@ Route.
    vanishes (`integral_undef`), so the integrand is integrable; the orthant integral is then at
    most the full integral (`setIntegral_le_integral`, the integrand being positive).
 -/
-import Mathlib
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensitySchur
-import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPair
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityTwo
+module
+
+public import Mathlib
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensitySchur
+public import LatticeProb.Prob.GaussianComparisonInequalities.NormalComparisonOrthantPair
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussCovDensityTwo
+
+@[expose] public section
 
 open MeasureTheory Matrix
 

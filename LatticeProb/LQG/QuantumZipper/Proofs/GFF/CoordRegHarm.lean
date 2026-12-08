@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.CoordRegHarm at commit 31e7483; only the module paths of local imports are changed; unused section hypotheses are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegPush
-import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.Complex.RemovableSingularity
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CoordRegPush
+public import Mathlib.Analysis.Complex.JensenFormula
+public import Mathlib.Analysis.Complex.RemovableSingularity
+
+@[expose] public section
 
 /-!
 # The pulled-back Neumann kernel of an unzip map (helper for RC3)

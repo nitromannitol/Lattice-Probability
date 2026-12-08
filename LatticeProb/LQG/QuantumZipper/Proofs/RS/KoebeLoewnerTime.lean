@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.RS.KoebeLoewnerTime at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.KoebeLoewner
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.SmallStep
-import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceRadial
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.KoebeLoewner
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.SmallStep
+public import LatticeProb.LQG.QuantumZipper.Proofs.RS.TraceRadial
+
+@[expose] public section
 
 /-!
 # EXT-RS node KD(b): the Loewner time step (Kemppainen Lemma 6.7)

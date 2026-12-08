@@ -1,6 +1,10 @@
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenLower
-import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExteriorDirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenLower
+public import LatticeProb.Walk.GreenAndPotential.PotentialKernel
+
+@[expose] public section
 
 /-!
 # Hitting every site in two dimensions

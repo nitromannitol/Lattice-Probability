@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.ExcursionsAndConeVectors.LadderSetReconstruction
+module
+
+public import LatticeProb.Analysis.ExcursionsAndConeVectors.LadderSetReconstruction
+
+@[expose] public section
 
 /-!
 # Monotonicity of the excursion count

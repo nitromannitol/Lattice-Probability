@@ -2,16 +2,20 @@
    source module HigherDimLFPP.Field.WhiteNoise at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
-import LatticeProb.LQG.Metric.Gaussian.PittVector
-import LatticeProb.LQG.Dimension.Gaussian.Basic
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.Kappa
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPKernel
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsBandVersion
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsLFPPExponent
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence.GaussianSeries
+public import LatticeProb.LQG.Metric.Gaussian.PittVector
+public import LatticeProb.LQG.Dimension.Gaussian.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+
+@[expose] public section
 
 /-!
 # White noise on `L²(ℝ × ℝ^d)`: existence and the realization layer (packet P-F1, target T5)

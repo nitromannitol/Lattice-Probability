@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L10Var at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Var
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+
+@[expose] public section
 
 /-!
 # (eq-var-compare) for `h̃` and `η` (P2-DZZ3C, input of DZZ Lemma 3.10)

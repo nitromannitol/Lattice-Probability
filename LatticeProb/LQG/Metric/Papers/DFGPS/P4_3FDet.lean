@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_3FDet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FData
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_3FData
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

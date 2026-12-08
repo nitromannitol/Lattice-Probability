@@ -3,10 +3,14 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
-import Mathlib.Probability.Process.Stopping
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+public import Mathlib.Probability.Process.Stopping
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 /-!
 # Open-set exit times are stopping times and measurable

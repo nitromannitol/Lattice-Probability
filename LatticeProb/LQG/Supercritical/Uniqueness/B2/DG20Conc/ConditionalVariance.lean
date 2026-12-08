@@ -1,16 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.ConditionalVariance at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConditionalLaw
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.CoarseGaussian
-import LatticeProb.LQG.Metric.Papers.DDDF.L24
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.ConditionalLaw
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.CoarseGaussian
+public import LatticeProb.LQG.Metric.Papers.DDDF.L24
+
+@[expose] public section
 
  
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -47,7 +45,6 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
  
-
 
 theorem psi_condVar_le (hW : IsWhiteNoise P W) (Q : PsiParams)
     (ξ : ℝ) {K n : ℕ} (hKn : K ≤ n) :
@@ -116,7 +113,6 @@ theorem psi_condVar_le (hW : IsWhiteNoise P W) (Q : PsiParams)
 
  
 
-
 theorem psi_condExp_eq_coarse_integral (hW : IsWhiteNoise P W) (Q : PsiParams)
     (ξ : ℝ) {K n : ℕ} (hKn : K ≤ n) :
     P[L24.logLenPsi ξ Q W P n |
@@ -170,6 +166,5 @@ theorem psi_condExp_eq_coarse_integral (hW : IsWhiteNoise P W) (Q : PsiParams)
     _ =ᵐ[P] (fun ω => ∫ ω', L23.logLen ξ (fun x =>
         psiMN Q W P K n x ω + psiMN Q W P 0 K x ω') ∂P) :=
       Filter.Eventually.of_forall hmap
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

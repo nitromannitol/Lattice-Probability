@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.Iterate5Core at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Meas
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4PairOneA
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3L420
-import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2Ae
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate5Meas
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4PairOneA
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate4L420F
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate3L420
+public import LatticeProb.LQG.Metric.Papers.GM.S4.Iterate2Ae
+
+@[expose] public section
 
 /-!
 # `T4_2PairOne` at a fixed scale (DEC-89, packet C): Prop 4.17 + Lemma 4.7 + Lemma 4.20

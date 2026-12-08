@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.Core.CellInterfaces at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
-import LatticeProb.LQG.MatedCRT.Frozen.Disconnects
-import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
-import LatticeProb.LQG.MatedCRT.Topology.PolarTemplate
+module
+
+public import LatticeProb.LQG.MatedCRT.Frozen.CellularEmbedding
+public import LatticeProb.LQG.MatedCRT.Frozen.Disconnects
+public import LatticeProb.LQG.MatedCRT.Frozen.VerticesMeeting
+public import LatticeProb.LQG.MatedCRT.Topology.PolarTemplate
+
+@[expose] public section
 
 /-!
 # Core cell-topology interfaces for Route M (graph separation for the annulus-disconnection estimate)

@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3T39K5b at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5
-import LatticeProb.LQG.Metric.Metric.WeylScaling
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3T39K5
+public import LatticeProb.LQG.Metric.Metric.WeylScaling
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_12
+
+@[expose] public section
 
 /-!
 # CONF Theorem 3.9, packet J6d (D130 §4): scale invariance of the arcs `I^{(t)}`

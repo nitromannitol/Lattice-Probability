@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
-import LatticeProb.Walk.GreenAndPotential.GreenPointwise
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Markov
+public import LatticeProb.Walk.GreenAndPotential.GreenPointwise
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+
+@[expose] public section
 
 /-!
 # The second moment of the intersection count in `d ≥ 5`

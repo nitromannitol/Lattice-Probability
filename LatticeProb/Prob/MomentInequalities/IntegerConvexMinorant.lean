@@ -3,8 +3,12 @@ A convex function on the integers dominates a linear function and a positive jum
 
 Moved from Parking-Sharpness.
 -/
-import LatticeProb.Prob.MomentInequalities.ConvexProduct
-import Mathlib.Analysis.Convex.Slope
+module
+
+public import LatticeProb.Prob.MomentInequalities.ConvexProduct
+public import Mathlib.Analysis.Convex.Slope
+
+@[expose] public section
 
 noncomputable section
 namespace LatticeProb.ConvexOrder

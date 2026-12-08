@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.PaperObjects at commit fdb5cad; only the module paths of local imports are changed. -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Euclidean.Volume.Measure
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Volume.Measure
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 open scoped BigOperators ENNReal Topology MeasureTheory
 open MeasureTheory

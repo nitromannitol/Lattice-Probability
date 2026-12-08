@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBProbabilityTransfer at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLogThreshold
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBLogThreshold
+
+@[expose] public section
 
  
 
@@ -19,7 +23,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
 
-
 theorem laneB_measure_le_of_ae_good_imp
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (A B Bad : Set Ω)
@@ -35,7 +38,5 @@ theorem laneB_measure_le_of_ae_good_imp
     _ ≤ P B + P Bad := measure_union_le _ _
 
  
-
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

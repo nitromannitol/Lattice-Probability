@@ -1,5 +1,9 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
-import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceSingular
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCDilationField
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasureExistenceSingular
+
+@[expose] public section
 
 /-! # Mass of the circle-average approximations near a logarithmic singularity
 

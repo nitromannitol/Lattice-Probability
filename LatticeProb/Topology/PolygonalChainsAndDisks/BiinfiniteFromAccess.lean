@@ -5,10 +5,14 @@ In an open connected planar set `C`, two simple polygonal rays with edges in `C`
 `a` and `b` outside `C`, can be combined with a polygonal chain in `C` into a simple bi-infinite polygonal
 chain in `C` from `a` to `b`.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteFromRays
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayTail
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalContact
-import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayCompact
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteFromRays
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayTail
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalContact
+public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalRayCompact
+
+@[expose] public section
 
 open Set Filter Topology
 

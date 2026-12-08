@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SourceSmallCutoffTransfer at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SmallSourceFull
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1HalfNumeric
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceCutoffCarriers
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SmallSourceFull
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1HalfNumeric
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceCutoffCarriers
+
+@[expose] public section
 
  
 

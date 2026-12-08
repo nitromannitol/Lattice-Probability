@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCIdentTilde at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
-import LatticeProb.LQG.Metric.Dimension.GMCIdentVer
-import LatticeProb.LQG.Metric.Dimension.GMCSqReg
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Exp
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentWN
+public import LatticeProb.LQG.Metric.Dimension.GMCIdentVer
+public import LatticeProb.LQG.Metric.Dimension.GMCSqReg
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L6Exp
+
+@[expose] public section
 
 /-!
 # The white-noise filtration of the coarse scales and a `𝓖_n`-measurable version of `h̃_{2^{-n}}`

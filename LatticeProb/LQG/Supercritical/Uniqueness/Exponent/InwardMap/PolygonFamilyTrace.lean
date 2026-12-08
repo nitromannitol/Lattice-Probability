@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.PolygonFamilyTrace at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonTraceLast
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PolygonTraceLast
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -94,6 +93,5 @@ theorem canonicalImagePolygonFamily_trace (a : ℚ) (ha : 0 ≤ a)
       rw [hi0] at h0
       rw [hi1] at h1
       simpa only [← h0, ← h1] using hseg
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

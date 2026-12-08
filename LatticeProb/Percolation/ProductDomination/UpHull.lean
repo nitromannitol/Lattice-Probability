@@ -1,4 +1,8 @@
-import LatticeProb.Percolation.ProductDomination.Basic
+module
+
+public import LatticeProb.Percolation.ProductDomination.Basic
+
+@[expose] public section
 
 /-!
 # Increasing hulls of sets of configurations

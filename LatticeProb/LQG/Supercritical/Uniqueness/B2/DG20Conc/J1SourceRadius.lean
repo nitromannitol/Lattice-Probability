@@ -2,10 +2,14 @@
    source module SupercriticalLQGUniqueness.B2.DG20Conc.J1SourceRadius at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceIdx
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
-import Mathlib.Data.Nat.Choose.Bounds
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIndexRange
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J1SourceIdx
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBScaleCutoff
+public import Mathlib.Data.Nat.Choose.Bounds
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIndexRange
+
+@[expose] public section
 
  
 

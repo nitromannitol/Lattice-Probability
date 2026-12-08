@@ -1,4 +1,8 @@
-import LatticeProb.Gauss.RegressionLimit
+module
+
+public import LatticeProb.Gauss.RegressionLimit
+
+@[expose] public section
 
 /-!
 # The residual of the linear regression on a sequence of pairwise uncorrelated random variables

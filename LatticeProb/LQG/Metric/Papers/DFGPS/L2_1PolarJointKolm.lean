@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_1PolarJointKolm at commit fdb5cad; only the module paths of local imports are changed, unused section variables are omitted from some theorems. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJointLip
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Cont
-import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJointLip
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1Cont
+public import LatticeProb.LQG.Metric.Field.HeatMollifyKolm
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

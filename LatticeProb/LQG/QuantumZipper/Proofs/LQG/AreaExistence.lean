@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.LQG.AreaExistence at commit 31e7483; only the module paths of local imports are changed; unused binders are renamed and unused section instances are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceTRL
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
-import LatticeProb.LQG.QuantumZipper.LQG.Measures
-import Mathlib.Algebra.Order.Field.GeomSum
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AreaExistenceTRL
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.GaussianToolkit
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.CircleContinuity
+public import LatticeProb.LQG.QuantumZipper.LQG.Measures
+public import Mathlib.Algebra.Order.Field.GeomSum
+
+@[expose] public section
 
 /-!
 # M4-A1, part 1: the two-radius lemma for the free field's approximating area measures

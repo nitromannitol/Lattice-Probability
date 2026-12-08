@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.LM.T1_7G2 at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import Mathlib.MeasureTheory.Measure.Stieltjes
-import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+module
+
+public import Mathlib.MeasureTheory.Measure.Stieltjes
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+
+@[expose] public section
 
 /-!
 # The length measure of a curve (packet P-GRID, DEC-107 §5; decision D111)

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.CircleAverageApproximants.RecentredLevelHyp
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrement
-import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareGeometry
+module
+
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredLevelHyp
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareIncrement
+public import LatticeProb.LQG.CircleAverageApproximants.RecentredSquareGeometry
+
+@[expose] public section
 
 /-! # Increment estimates on recentred squares -/
 

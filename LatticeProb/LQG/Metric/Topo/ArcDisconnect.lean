@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Topo.ArcDisconnect at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Topo.Shortcut
-import Mathlib.Analysis.Convex.Gauge
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.LocallyConvex.Bounded
-import LatticeProb.LQG.Metric.Topo.CircleUnion
+module
+
+public import LatticeProb.LQG.Metric.Topo.Shortcut
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import LatticeProb.LQG.Metric.Topo.CircleUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

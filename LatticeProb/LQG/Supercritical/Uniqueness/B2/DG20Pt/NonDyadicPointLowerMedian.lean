@@ -1,11 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.NonDyadicPointLowerMedian at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointLowerLambda
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMedianLowerArithmetic
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianUniform
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointLowerLambda
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistMedianLowerArithmetic
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicMedianUniform
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

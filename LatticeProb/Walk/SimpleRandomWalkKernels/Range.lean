@@ -15,10 +15,14 @@ expected number of visits to `z` before time `t` is at most the chance of ever
 visiting it times the number of returns; summing over `z` makes the left side
 `t + 1`.
 -/
-import LatticeProb.Walk.GreenAndPotential.HitProb
-import LatticeProb.Prob.ProductMeasuresAndResampling.CountableMeasurable
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
-import LatticeProb.Parking.ParticleHoleLemmas
+module
+
+public import LatticeProb.Walk.GreenAndPotential.HitProb
+public import LatticeProb.Prob.ProductMeasuresAndResampling.CountableMeasurable
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWDiag
+public import LatticeProb.Parking.ParticleHoleLemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

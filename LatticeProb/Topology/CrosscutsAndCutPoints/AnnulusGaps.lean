@@ -13,10 +13,14 @@ The proof applies the Hex lemma `exists_isPreconnected_meets_top_and_inner_or_bo
 `P ∪ [a, x] ∪ [x, a'] ∪ P'`; the alternation lemma `false_of_alternating_annulus_crossings` shows that the
 resulting component cannot meet `Bot`.
 -/
-import LatticeProb.Topology.EmbeddedDisks.DiskHex
-import LatticeProb.Topology.PolygonalChainsAndDisks.DiskAlternationComplex
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+module
+
+public import LatticeProb.Topology.EmbeddedDisks.DiskHex
+public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskAlternationComplex
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+
+@[expose] public section
 
 open Set Metric Complex
 

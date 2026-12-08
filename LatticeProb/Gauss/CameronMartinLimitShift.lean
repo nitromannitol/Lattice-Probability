@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Gauss.GaussianClosure
-import LatticeProb.Gauss.CameronMartinDerived2
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GaussianClosure
+public import LatticeProb.Gauss.CameronMartinDerived2
+
+@[expose] public section
 
 /-!
 # Cameron-Martin shifts along limits in the Gaussian Hilbert space of a process

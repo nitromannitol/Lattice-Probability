@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module BouRabeeGwynne.FiniteDirichlet at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.Prob.BrownianBalls.DiscretePDEAlgebra
-import Mathlib.Data.Finset.Max
-import Mathlib.Logic.Relation
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import LatticeProb.Prob.BrownianBalls.DiscretePDEAlgebra
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Logic.Relation
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 open scoped BigOperators Classical
 

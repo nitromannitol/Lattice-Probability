@@ -1,8 +1,12 @@
-import LatticeProb.LQG.InternalMetric.InternalMetricAvoidDisc
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
-import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+module
+
+public import LatticeProb.LQG.InternalMetric.InternalMetricAvoidDisc
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylChainBound
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylScalingLogShellCriterion
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.ExpShellInternalDiamSummable
+public import LatticeProb.LQG.InternalMetric.InternalMetricSquareTail
+
+@[expose] public section
 
 /-!
 # Weyl scaling by a logarithmic weight: small circles about the origin have small internal diameters

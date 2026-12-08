@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Perc.StepSum at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Perc.Basic
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Data.List.Chain
-import Mathlib.Tactic.Ring
+module
+
+public import LatticeProb.LQG.Metric.Perc.Basic
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Data.List.Chain
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Weighted step counts along lists of sites, and the parity of boundary crossings

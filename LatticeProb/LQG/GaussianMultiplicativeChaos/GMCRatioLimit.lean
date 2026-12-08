@@ -1,8 +1,12 @@
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleGrid
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
-import LatticeProb.Gauss.CircleAverageModulusUniform
+module
+
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleGrid
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleSandwich
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCScaleIncrement
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.WeylOffOrigin
+public import LatticeProb.Gauss.CircleAverageModulusUniform
+
+@[expose] public section
 
 /-!
 # Approximations of the γ-LQG measure along all radii of a dyadic band

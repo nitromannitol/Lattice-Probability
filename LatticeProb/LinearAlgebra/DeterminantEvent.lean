@@ -6,9 +6,11 @@ contraction bound then compares the squared determinant weights of the two
 frames, without any intermediate probability laws.
 -/
 
-import LatticeProb.LinearAlgebra.DeterminantAnnihilation
+module
 
+public import LatticeProb.LinearAlgebra.DeterminantAnnihilation
 
+@[expose] public section
 
 namespace LatticeProb.SubsetContraction
 open scoped BigOperators Classical

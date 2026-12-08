@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Probability.Williams.Markov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Reversal
-import LatticeProb.LQG.QuantumZipper.Proofs.Probability.StrongMarkov
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Defs
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.Williams.Reversal
+public import LatticeProb.LQG.QuantumZipper.Proofs.Probability.StrongMarkov
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeTranslation
+
+@[expose] public section
 
 /-!
 # W1: Markov wrappers for Brownian motion with drift

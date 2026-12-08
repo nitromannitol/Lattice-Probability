@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+module
+
+public import Mathlib
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+
+@[expose] public section
 
 /-!
 # Joint continuity of the internal metric of a Euclidean length metric
@@ -452,6 +456,5 @@ theorem IsEuclideanLengthMetric.continuousOn_internalMetric_pair
     ContinuousOn (fun p : ℂ × ℂ => internalMetric D U p.1 p.2) (U ×ˢ U) := by
   intro p hp
   exact (hD.continuousAt_internalMetric_pair hnonneg hU hp.1 hp.2).continuousWithinAt
-
 
 end LatticeProb.LQG

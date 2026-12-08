@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L5Mono at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Geom
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7CountPsi
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L1Geom
+
+@[expose] public section
 
 /-!
 # DZZ (eq-280318b): `D'_{γ,δ'} ≥ D'_{γ,δ}` for `δ' ≤ δ` (P2-DZZ3F)

@@ -1,6 +1,10 @@
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
-import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
-import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+module
+
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetricDerived
+public import LatticeProb.LQG.InternalMetric.LQGMetricMeasurable
+public import LatticeProb.Topology.CrosscutsAndCutPoints.RectangleSquareCover
+
+@[expose] public section
 
 /-! # Internal metric of a closed set from the internal metric of a dense subset
 

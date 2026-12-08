@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.Section2.SubadditiveAux at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Blueprint.Section2
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Section2
+
+@[expose] public section
 
 /-!
 # Auxiliary lemmas for the subadditivity `a_{n+m} ≤ a_n + a_m`
@@ -113,7 +117,6 @@ lemma V_energy {p : ℕ} {f : ℝ → ℝ} (hf : f ∈ V p) :
   push_cast
   field_simp
   ring
-
 
 /-! ## The coarse interpolant -/
 

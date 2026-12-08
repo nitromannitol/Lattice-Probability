@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Gauss.GFFCovSymm
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFFCovSymm
+
+@[expose] public section
 
 /-!
 # Positive semidefiniteness of the whole-plane covariance, 1: smearing representations

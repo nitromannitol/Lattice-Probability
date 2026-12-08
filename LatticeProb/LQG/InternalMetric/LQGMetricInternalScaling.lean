@@ -1,4 +1,8 @@
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricPointScaling
+module
+
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetricPointScaling
+
+@[expose] public section
 
 /-! # Scaling of internal metrics of the γ-LQG metric about a point
 

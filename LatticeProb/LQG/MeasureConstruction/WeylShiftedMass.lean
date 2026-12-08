@@ -1,11 +1,15 @@
-import Mathlib
-import LatticeProb.Gauss.GFF
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
-import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
-import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
-import LatticeProb.Prob.WeylMassMeasurable
-import LatticeProb.Gauss.CircleAverageApprox2
+module
+
+public import Mathlib
+public import LatticeProb.Gauss.GFF
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.LQG.MetricAndGraphDistance.LQGMetric
+public import LatticeProb.LQG.WeylScalingAndLengthMetrics.LengthMetric
+public import LatticeProb.Topology.CrosscutsAndCutPoints.PlaneTopology
+public import LatticeProb.Prob.WeylMassMeasurable
+public import LatticeProb.Gauss.CircleAverageApprox2
+
+@[expose] public section
 
 /-!
 # The Weyl-shifted LQG mass is AE-measurable

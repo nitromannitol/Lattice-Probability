@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Thm11.NonSwallowing at commit fdb5cad; only the module paths of local imports are changed, an unused section variable is omitted from four theorems and a deprecated name is replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.NonSwallowingLyap
-import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardClock
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
-import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Increments
-import LatticeProb.LQG.QuantumZipper.SLE.Defs
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.NonSwallowingLyap
+public import LatticeProb.LQG.QuantumZipper.Proofs.Thm11.ForwardClock
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.Increments
+public import LatticeProb.LQG.QuantumZipper.SLE.Defs
+
+@[expose] public section
 
 /-!
 # DF-2: non-swallowing of fixed points and zero area of the hull, `κ ∈ (0,4]`

@@ -1,14 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneCSeparatorFiber at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -18,7 +17,6 @@ open Set Topology
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
-
 
 theorem laneC_exists_fiber_lift_disagreement
     {ρ : ℝ → ℂ} {a b : ℝ} (hρ : ContinuousOn ρ (Icc a b))

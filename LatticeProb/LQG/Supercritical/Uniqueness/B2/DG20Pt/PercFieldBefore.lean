@@ -1,14 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PercFieldBefore at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercBandTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.CoarseOscLog
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldTailSplit
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercBandTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.CoarseOscLog
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldTailSplit
+
+@[expose] public section
 
  
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -20,9 +20,6 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
-
-
-
 
 theorem perc_field_before_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

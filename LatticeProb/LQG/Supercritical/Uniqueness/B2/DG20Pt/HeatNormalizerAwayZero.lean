@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatNormalizerAwayZero at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCompactFieldTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCrossingFieldBounds
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.MedianTailWindow
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCompactFieldTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatCrossingFieldBounds
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.MedianTailWindow
+
+@[expose] public section
 
  
 

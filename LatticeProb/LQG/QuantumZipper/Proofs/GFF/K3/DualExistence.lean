@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.DualExistence at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
-import LatticeProb.LQG.QuantumZipper.Statements.Thm11
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.Existence
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.DualNorm
+public import LatticeProb.LQG.QuantumZipper.Statements.Thm11
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-!
 # GFF-K3, nodes E2 and E3: existence of dual-norm GFFs; a countable test family

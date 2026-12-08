@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L54B at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused tactics and simp arguments are removed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L54A
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L54A
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.4: the boundary `∂𝕍_{u,1/20}` as a union of `4n` segments (P2-DZZ54)

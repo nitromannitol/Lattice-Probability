@@ -1,17 +1,21 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L2_13Scale at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Conv
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Law
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofTightA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10Proof
-import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import LatticeProb.LQG.Metric.Field.CircleAvgRate
-import LatticeProb.LQG.Metric.Field.GFFInvariance
-import LatticeProb.LQG.Metric.Field.MeasurableAvg
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_13Conv
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Law
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_5ProofTightA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFarA
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_10Proof
+public import LatticeProb.LQG.Metric.Papers.GM.S1.FieldAux
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import LatticeProb.LQG.Metric.Field.CircleAvgRate
+public import LatticeProb.LQG.Metric.Field.GFFInvariance
+public import LatticeProb.LQG.Metric.Field.MeasurableAvg
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

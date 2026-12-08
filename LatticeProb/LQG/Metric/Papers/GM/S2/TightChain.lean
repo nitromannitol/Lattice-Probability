@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S2.TightChain at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+
+@[expose] public section
 
 /-!
 # GM S2.4c, deterministic part: chains in a compact subset of a domain (task P2-TIGHT)

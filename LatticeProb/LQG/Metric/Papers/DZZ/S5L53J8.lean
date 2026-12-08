@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53J8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J7
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F3
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J7
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53F3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L316P2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: sides of dyadic boxes

@@ -1,15 +1,18 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.PtDistCompactAnnulusTail at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistShiftAnnulus
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistLoopMeet
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossGeometry
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistShiftAnnulus
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldComparison
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistLoopMeet
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistAcrossGeometry
+
+@[expose] public section
 
  
-
 
 set_option autoImplicit false
 noncomputable section

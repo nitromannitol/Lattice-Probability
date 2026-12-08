@@ -1,23 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.DetRecursion at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.FineUnion
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.FineUnion
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -140,7 +129,5 @@ theorem det_recursion (m : ℕ) (hm : 8 ≤ m) {ξ : ℝ} (hξ : 0 ≤ ξ)
         ENNReal.ofReal ((5 / 4 : ℝ) * Real.exp (32 * Real.sqrt 2 * ξ * (a * G))) *
           F.cost ξ φ := by ring
     _ ≤ 20 * ENNReal.ofReal (Real.exp (54 * ξ * (a * G))) * F.cost ξ φ := by gcongr
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

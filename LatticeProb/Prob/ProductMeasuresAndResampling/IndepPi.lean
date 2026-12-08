@@ -17,7 +17,11 @@ intersections of one event from each σ-algebra of a family; it generates the
 supremum of the family because an event of one member is the intersection with
 the whole space in every other coordinate.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 

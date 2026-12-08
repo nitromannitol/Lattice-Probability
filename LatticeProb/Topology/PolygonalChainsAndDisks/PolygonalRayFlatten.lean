@@ -12,7 +12,11 @@ The proof goes through the finite concatenations `L 0 ++ (L 1).tail ++ ⋯ ++ (L
 geometrically simple and each a prefix of the next; the ray reads its `m`-th vertex off any of them that is
 long enough.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
+
+@[expose] public section
 
 open Set
 

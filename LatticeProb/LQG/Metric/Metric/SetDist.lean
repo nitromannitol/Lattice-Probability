@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Metric.SetDist at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Metric.Geodesic
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import LatticeProb.LQG.Metric.Metric.Geodesic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 /-!
 # Distance between sets and geodesics between sets

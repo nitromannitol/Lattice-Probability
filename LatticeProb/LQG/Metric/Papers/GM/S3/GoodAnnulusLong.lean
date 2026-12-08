@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S3.GoodAnnulusLong at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
-import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
-import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightC
-import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S3.GoodAnnulus
+public import LatticeProb.LQG.Metric.Papers.GM.S3.DefsLemmas
+public import LatticeProb.LQG.Metric.Papers.GM.S2.ThinAnnulusClosed
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightC
+public import LatticeProb.LQG.Metric.Papers.GM.S2.Bilip
+
+@[expose] public section
 
 /-!
 # GM Lemma 3.8, per-scale step: condition 2 of `𝖤_r(z)` (task P2-M2E, decision D42)

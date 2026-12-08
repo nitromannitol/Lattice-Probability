@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.ConstrainedCov at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovEst
+module
+
+public import LatticeProb.LQG.Dimension.LFPP.ConstrainedCovEst
+
+@[expose] public section
 
 /-!
 # Node `L32c`: the constrained covariance limit (Lemma 3.2, third parametrization, and (3.3))

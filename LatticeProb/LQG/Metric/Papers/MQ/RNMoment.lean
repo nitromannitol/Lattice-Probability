@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.MQ.RNMoment at commit 31e7483; only the module paths of local imports are changed. -/
-import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 /-!
 # Moments of Radon–Nikodym derivatives under push-forward (task P2-MQ)

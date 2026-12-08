@@ -2,9 +2,13 @@
    source module MatedCRTHarmonic.GMCUpper.CircleBox at commit fdb5cad; only the module paths of local imports are changed, and the
    sample space of `isGFFCircleAverage_of_version` may lie in any universe (the source states it for
    `Type`). Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.MatedCRT.GMCUpper.Model
-import LatticeProb.LQG.MatedCRT.GMCFacts.OuterMoment
-import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
+module
+
+public import LatticeProb.LQG.MatedCRT.GMCUpper.Model
+public import LatticeProb.LQG.MatedCRT.GMCFacts.OuterMoment
+public import LatticeProb.LQG.Metric.Papers.DGo.CouplingTail
+
+@[expose] public section
 
 /-!
 # A Gaussian tail on one circle-average box

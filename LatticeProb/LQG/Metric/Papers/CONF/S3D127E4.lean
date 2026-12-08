@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.CONF.S3D127E4 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.CONF.S3D127E3
+module
+
+public import LatticeProb.LQG.Metric.Papers.CONF.S3D127E3
+
+@[expose] public section
 
 /-!
 # D127 N3: the killed-Green form is bounded by the dual Dirichlet norm (BP Lemma 1.37)

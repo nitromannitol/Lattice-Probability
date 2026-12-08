@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53NN1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53L2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53M1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3: consecutive Lemma 3.13 boxes are not nested; the interface bound (P2-DZZ53NN)

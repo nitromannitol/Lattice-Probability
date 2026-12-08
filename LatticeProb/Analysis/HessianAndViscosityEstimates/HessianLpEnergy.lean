@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpReduction
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpCutoff
+module
+
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpReduction
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianLpCutoff
+
+@[expose] public section
 
 /-!
 # The energy inequality for a cutoff

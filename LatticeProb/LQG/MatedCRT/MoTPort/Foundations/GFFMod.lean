@@ -3,20 +3,24 @@
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFF
-import Mathlib.MeasureTheory.Function.Floor
-import Mathlib.Probability.Distributions.Cauchy
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import LatticeProb.LQG.QuantumZipper.Common.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import LatticeProb.LQG.Metric.Field.HeatMollifyVar
-import LatticeProb.LQG.Metric.Field.HeatMollifyCont
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Moments.Variance
-import Mathlib.Analysis.SpecialFunctions.Exp
-import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.GFF
+public import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.Probability.Distributions.Cauchy
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import LatticeProb.LQG.QuantumZipper.Common.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import LatticeProb.LQG.Metric.Field.HeatMollifyVar
+public import LatticeProb.LQG.Metric.Field.HeatMollifyCont
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import LatticeProb.LQG.Metric.Field.HeatMollifyPoint
+
+@[expose] public section
 
 /-!
 # Bounded boundary data; fields modulo `cℤ`; lateral part

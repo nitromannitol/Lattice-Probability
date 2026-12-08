@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Dimension.GMCMomentPos2Cell at commit 31e7483; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
-import LatticeProb.LQG.Metric.Dimension.GMCSqTRL
+module
+
+public import LatticeProb.LQG.Metric.Dimension.GMCMomentPos2GFF
+public import LatticeProb.LQG.Metric.Dimension.GMCSqTRL
+
+@[expose] public section
 
 /-!
 # Inner squares are covered by shifted dyadic Riemann sums (P2-KAHANE3)

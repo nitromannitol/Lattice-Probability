@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53N4F1 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Main
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53FN2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53GA1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53UF5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L12Main
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3 part 1, node 4: the domination of the node-4 proxy at the chain boxes

@@ -3,7 +3,11 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/ConcentrationSmooth.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothBdd
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSmoothBdd
+
+@[expose] public section
 
 /-!
 # Sharp sub-Gaussian MGF bound for smooth bounded functions of a standard Gaussian vector

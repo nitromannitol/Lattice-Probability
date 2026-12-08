@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.PairedMultiplier
-import LatticeProb.Walk.LocalLimitTheorem.PairedOffIntegral
-import LatticeProb.Walk.LocalLimitTheorem.PairedGaussMoments
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.PairedMultiplier
+public import LatticeProb.Walk.LocalLimitTheorem.PairedOffIntegral
+public import LatticeProb.Walk.LocalLimitTheorem.PairedGaussMoments
+
+@[expose] public section
 
 /-!
 # The local central limit theorem on `ℤ^d`

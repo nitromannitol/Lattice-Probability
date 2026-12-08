@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Statements.ConfigLaw at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Zipper.Maps
-import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+module
+
+public import LatticeProb.LQG.QuantumZipper.Zipper.Maps
+public import LatticeProb.LQG.QuantumZipper.Field.CoordsFull
+
+@[expose] public section
 
 /-!
 # Laws and equality of zipper configurations

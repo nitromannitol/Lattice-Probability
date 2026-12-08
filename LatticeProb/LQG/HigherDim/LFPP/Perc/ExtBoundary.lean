@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Perc.ExtBoundary at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Perc.Poincare
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Perc.Poincare
+
+@[expose] public section
 
 /-!
 # Exterior-boundary connectivity in `ℤ^d` (HA5 D7(ii))

@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.T20EMain at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.T20EGeo
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DSigma
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
-import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20EGeo
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DSigma
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
+public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
+
+@[expose] public section
 
 /-!
 # DDDF Theorem 20, Step 4: the circuit gluing `T20CircuitGlue` (task P2-DDDFT20e)

@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.HeatEquation.HeatMollify
+module
+
+public import LatticeProb.Analysis.HeatEquation.HeatMollify
+
+@[expose] public section
 
 /-!
 # Compactness of nonnegative classical solutions of the heat equation

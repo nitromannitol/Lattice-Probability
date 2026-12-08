@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.RSWPath at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWGeom
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.LFPP.PathOps
-import LatticeProb.LQG.Metric.Topo.RectCross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWGeom
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.LFPP.PathOps
+public import LatticeProb.LQG.Metric.Topo.RectCross
+
+@[expose] public section
 
 /-!
 # Crossing lengths of sub-arcs (RSW, DDDF Prop 14)

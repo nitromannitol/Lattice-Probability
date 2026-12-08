@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Geom58P3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58P2
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Geom58P2
+
+@[expose] public section
 
 /-!
 # GM Lemma 5.8: the end paths `L̂_x`, `L̂_y` are `R` apart (task P2-M2L58c)

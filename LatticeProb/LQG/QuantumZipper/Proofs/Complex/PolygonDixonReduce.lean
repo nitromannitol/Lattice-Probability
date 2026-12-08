@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.Complex.PolygonDixonReduce at commit 31e7483; only the module paths of local imports are changed; unused hypothesis names in theorem statements are marked by an underscore. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonBasic
-import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonWinding
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonDixonBasic
+public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.PolygonWinding
+
+@[expose] public section
 
 /-!
 # Dixon's theorem: reduction to the two-variable Cauchy kernel (EXT-CA node H3, part 2)

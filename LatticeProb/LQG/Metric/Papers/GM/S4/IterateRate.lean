@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.IterateRate at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodCount
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.ManyGoodCount
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.21 and Proposition 4.17: the `o^∞_ε(ε)` rates

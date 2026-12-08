@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MatedCRT.GMS4b.Interfaces
-import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
+module
+
+public import LatticeProb.LQG.MatedCRT.GMS4b.Interfaces
+public import LatticeProb.LQG.GaussianMultiplicativeChaos.GMCRatioLimit
+
+@[expose] public section
 
 /-! # Dyadic bounds for circle averages -/
 

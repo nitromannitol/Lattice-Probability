@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.L46MeasE6 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
-import LatticeProb.LQG.Metric.Metric.LengthGeodesic
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.L46MeasE5
+public import LatticeProb.LQG.Metric.Metric.LengthGeodesic
+
+@[expose] public section
 
 /-!
 # Paths avoiding a ball: Arzelà–Ascoli (task P2-E3d, decision D65 (iii))

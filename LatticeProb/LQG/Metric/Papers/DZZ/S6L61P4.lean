@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S6L61P4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P3
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H3
-import LatticeProb.LQG.Metric.Papers.DZZ.S6L61E
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL5
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61P3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61H3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S6L61E
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53Side
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcL5
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 6.1, lower half, at `μIn` (P2-DZZ61P)

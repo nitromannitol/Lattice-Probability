@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DG.S3P18S2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DG.S3P18S1
-import LatticeProb.LQG.Metric.Papers.DG.S3P18T3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18S1
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18T3
+
+@[expose] public section
 
 /-!
 # DG:1774–1775: `DGProp3_18SqRef` from `R18Unit` by scaling (task P2-DG105s, P-118c step 4)

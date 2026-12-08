@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32W14 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W5
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W5
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32W12
+
+@[expose] public section
 
 /-!
 # D97, packet P-3: (eq-cell-LQG-compare) only for boxes of side `≥ δ'^{C_mc}`

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S5.Prop43cAsm at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cL53
-import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
-import LatticeProb.LQG.Metric.Papers.GM.S5.GoodRadiiLaw
-import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
-import LatticeProb.LQG.Metric.Field.ExistGFF
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S5.Prop43cL53
+public import LatticeProb.LQG.Metric.Papers.GM.S5.EventStmts
+public import LatticeProb.LQG.Metric.Papers.GM.S5.GoodRadiiLaw
+public import LatticeProb.LQG.Metric.Papers.GM.S3.AttainedSwap
+public import LatticeProb.LQG.Metric.Field.ExistGFF
+
+@[expose] public section
 
 /-!
 # GM Proposition 4.3 from Propositions 3.5 and 5.2 (task P2-M2N3)

@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5WallSim4 at commit fdb5cad; only the module paths of local imports are changed, `<;>` becomes `;` where one goal remains. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim3
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W6
-import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5WallSim3
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Walls2
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53B11
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L5W6
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3ConcK
+
+@[expose] public section
 
 /-!
 # P-317K-SIM, part 4: the geometry of the walls as similar images of `B̄₀ = [1/4,1/2]²`

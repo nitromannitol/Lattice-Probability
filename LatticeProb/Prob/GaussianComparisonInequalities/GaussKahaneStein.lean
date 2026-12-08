@@ -3,8 +3,12 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 Source: LQGMetric/Gaussian/KahaneStein.lean.
 -/
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussSteinIBP
-import LatticeProb.Prob.GaussianComparisonInequalities.GaussLipConcentration
+module
+
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussSteinIBP
+public import LatticeProb.Prob.GaussianComparisonInequalities.GaussLipConcentration
+
+@[expose] public section
 
 /-!
 # Gaussian integration by parts for functions of exponential growth

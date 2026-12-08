@@ -1,4 +1,8 @@
-import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialExpIntegrable
+module
+
+public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFactorialExpIntegrable
+
+@[expose] public section
 
 /-!
 # Integrated factorial moment bounds

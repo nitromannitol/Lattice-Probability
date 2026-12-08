@@ -1,12 +1,16 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGDimension.LFPP.Conversions at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
-import LatticeProb.LQG.Dimension.Section2.Lemma23
-import LatticeProb.LQG.Dimension.Section2.Bounds
-import LatticeProb.LQG.Dimension.Assembly.AStarProved
-import LatticeProb.LQG.Dimension.Gaussian.Concentration
-import Mathlib.Probability.Moments.SubGaussian
+module
+
+public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
+public import LatticeProb.LQG.Dimension.Section2.Lemma23
+public import LatticeProb.LQG.Dimension.Section2.Bounds
+public import LatticeProb.LQG.Dimension.Assembly.AStarProved
+public import LatticeProb.LQG.Dimension.Gaussian.Concentration
+public import Mathlib.Probability.Moments.SubGaussian
+
+@[expose] public section
 
 /-!
 # Conversions between the draft blueprint and the proved obligations

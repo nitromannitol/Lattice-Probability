@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3L7FinGood at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
-import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinRow
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3L7FinAsym
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 3.7, (eq-B-good-Phi) (P2-DZZ3G)

@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Gaussian.KahaneStein at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
-import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
+module
+
+public import LatticeProb.LQG.Dimension.Gaussian.SteinIBP
+public import LatticeProb.LQG.Metric.Gaussian.ConcentrationLip
+
+@[expose] public section
 
 /-!
 # Gaussian integration by parts for functions of exponential growth

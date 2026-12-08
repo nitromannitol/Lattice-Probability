@@ -1,7 +1,11 @@
-import Mathlib
-import LatticeProb.LQG.MassMoments.LQGOnePieceScaling
-import LatticeProb.LQG.MassMoments.LQGCircleMoments
-import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+module
+
+public import Mathlib
+public import LatticeProb.LQG.MassMoments.LQGOnePieceScaling
+public import LatticeProb.LQG.MassMoments.LQGCircleMoments
+public import LatticeProb.LQG.MassMoments.LQGBallMassGrid2
+
+@[expose] public section
 
 /-!
 # Moments of the mass of a small ball under the approximate Liouville measure

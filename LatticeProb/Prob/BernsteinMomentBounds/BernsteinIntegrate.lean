@@ -14,8 +14,12 @@ exponential moment, both evaluated by Mathlib's
 `integral_rpow_mul_exp_neg_mul_rpow`; the only asymptotic input is `Γ(x) ≤ x^x` for
 `x ≥ 1`.
 -/
-import Mathlib
-import LatticeProb.Prob.BernsteinMomentBounds.Freedman
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BernsteinMomentBounds.Freedman
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal

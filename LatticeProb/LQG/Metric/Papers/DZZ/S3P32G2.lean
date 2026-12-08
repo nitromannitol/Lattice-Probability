@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3P32G2 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G1
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32G1
+
+@[expose] public section
 
 /-!
 # `P32StartGeom`, step 2: the escape chain from the walls (P2-DZZ32G)

@@ -1,11 +1,15 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.KilledHeatLaw at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
-import Mathlib.Probability.Distributions.Gaussian.CharFun
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import Mathlib.Probability.Moments.CovarianceBilin
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.CharFun
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import Mathlib.Probability.Moments.CovarianceBilin
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -86,7 +90,6 @@ theorem map_restrict_eq_of_gaussian (hX : IsGaussianProcess X P) (hY : IsGaussia
     · exact fun i ↦ ((hY.hasGaussianLaw I).isGaussian_map.hasGaussianLaw_id.eval i).memLp_two
     · exact fun i ↦ ((hX.hasGaussianLaw I).isGaussian_map.hasGaussianLaw_id.eval i).memLp_two
 
-
 /-- Equal means and covariances give equal laws (countable index). -/
 theorem map_eq_of_gaussian [Countable T] (hX : IsGaussianProcess X P)
     (hY : IsGaussianProcess Y P')
@@ -104,7 +107,6 @@ theorem map_eq_of_gaussian [Countable T] (hX : IsGaussianProcess X P)
   exact h1.unique h2
 
 end GaussLaw
-
 
 /-! ### The event "the path stays in `A` on `[0, t]`" through countably many times -/
 

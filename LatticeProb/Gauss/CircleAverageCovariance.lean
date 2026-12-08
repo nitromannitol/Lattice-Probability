@@ -1,6 +1,10 @@
-import LatticeProb.Gauss.GFFAffineInvariance
-import LatticeProb.Gauss.CircleAverageApprox2
-import LatticeProb.Gauss.UncorrelatedIndependence
+module
+
+public import LatticeProb.Gauss.GFFAffineInvariance
+public import LatticeProb.Gauss.CircleAverageApprox2
+public import LatticeProb.Gauss.UncorrelatedIndependence
+
+@[expose] public section
 
 /-!
 # Covariances of circle averages of the whole-plane GFF, recentred at a large circle

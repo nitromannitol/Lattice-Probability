@@ -1,9 +1,13 @@
-import LatticeProb.LQG.MeasureConstruction.VagueLimitExpShift
-import LatticeProb.LQG.MeasureConstruction.VagueLimitAreaApprox
-import LatticeProb.LQG.CircleAverageApproximants.CircleUnifUniform
-import LatticeProb.LQG.CircleAverageApproximants.CircleAvgDecompUnitSquare
-import LatticeProb.LQG.MeasureConstruction.LQGLimitRestrictIdentify
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+module
+
+public import LatticeProb.LQG.MeasureConstruction.VagueLimitExpShift
+public import LatticeProb.LQG.MeasureConstruction.VagueLimitAreaApprox
+public import LatticeProb.LQG.CircleAverageApproximants.CircleUnifUniform
+public import LatticeProb.LQG.CircleAverageApproximants.CircleAvgDecompUnitSquare
+public import LatticeProb.LQG.MeasureConstruction.LQGLimitRestrictIdentify
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.AtomlessUncond
+
+@[expose] public section
 
 /-!
 # The LQG measure of the whole-plane GFF on the unit square

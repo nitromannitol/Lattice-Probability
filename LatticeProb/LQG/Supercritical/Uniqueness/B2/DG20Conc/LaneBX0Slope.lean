@@ -1,11 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneBX0Slope at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Slope
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Slope
+
+@[expose] public section
 
  
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -77,6 +78,5 @@ theorem laneB_reference_slope (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) 
     exact hrec m k hm hk
   exact Exponent.SlopeAssembly.dyadic_median_slope_of_analytic_summaries μ (lambdaN ξ W P) M₂ Cm Crec 0 1 1 Kl
     hCm hCrec le_rfl zero_le_one one_pos hlam hgL hgU hgS hlow hsplit
-
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

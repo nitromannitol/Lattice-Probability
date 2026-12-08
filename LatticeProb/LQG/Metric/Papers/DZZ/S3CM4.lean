@@ -1,10 +1,14 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3CM4 at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3CM1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
-import LatticeProb.LQG.Metric.Papers.DZZ.S3P32VGeo
-import LatticeProb.LQG.Metric.Papers.DG.S3P18
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3CM1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5Geom
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32UClip
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3P32VGeo
+public import LatticeProb.LQG.Metric.Papers.DG.S3P18
+
+@[expose] public section
 
 /-!
 # DZZ (eq-very-crude) at `μIn`: the covering bound on `𝕍^ξ` (P2-DZZCM)

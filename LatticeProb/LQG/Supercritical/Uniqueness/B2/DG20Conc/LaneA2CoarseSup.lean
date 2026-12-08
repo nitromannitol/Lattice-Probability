@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Conc.LaneA2CoarseSup at commit fdb5cad; only the module paths of local imports are changed, unused binder names are renamed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2Motion3
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2Motion3
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMax
+
+@[expose] public section
 
  
 

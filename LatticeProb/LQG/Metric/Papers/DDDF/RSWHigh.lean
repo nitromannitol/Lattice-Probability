@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.RSWHigh at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.RSWLow
-import LatticeProb.LQG.Metric.Papers.DDDF.L13Cross
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.RSWLow
+public import LatticeProb.LQG.Metric.Papers.DDDF.L13Cross
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 14 (= Prop 7), Step 2: comparison of high quantiles

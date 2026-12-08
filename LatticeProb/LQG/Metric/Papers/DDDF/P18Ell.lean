@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.P18Ell at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
-import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.P18Straight
+public import LatticeProb.LQG.Metric.Papers.DDDF.PsiField
+
+@[expose] public section
 
 /-!
 # DDDF Proposition 18, Step 4: the a priori lower bound on `ℓ_n(φ, p)` (task P2-DDDF16)

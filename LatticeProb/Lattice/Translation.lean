@@ -4,8 +4,12 @@ fixed site to both endpoints of a pair of sites preserves adjacency in
 `LatticeProb.lattice d`, and conversely.  The statement depends only on the
 definition of `LatticeProb.lattice` and `LatticeProb.unit` in `LatticeProb.Lattice.Site`.
 -/
-import Mathlib
-import LatticeProb.Lattice.Site
+module
+
+public import Mathlib
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 namespace LatticeProb
 

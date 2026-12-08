@@ -1,13 +1,17 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Field.OscBlock at commit fdb5cad; only the module paths of local imports are changed.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsAdmissiblePath
-import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppLength
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LatticeProb.LQG.Metric.Gaussian.SupTailField
-import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Field.BandFacts
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.IsAdmissiblePath
+public import LatticeProb.LQG.HigherDim.LFPP.Frozen.LfppLength
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LatticeProb.LQG.Metric.Gaussian.SupTailField
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueFinite
+
+@[expose] public section
 
 /-!
 # Boxes, grids and the block bound for band fields (packet P-OSC)

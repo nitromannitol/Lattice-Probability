@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.P4_1StepAsm at commit fdb5cad; only the module paths of local imports are changed, deprecated names are replaced, and unused binder names are prefixed with an underscore. -/
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepAnn
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Cov
-import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Xi
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1StepAnn
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Cov
+public import LatticeProb.LQG.Metric.Papers.DFGPS.P4_1Xi
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # DFGPS Proposition 4.1: Step 3, the assembly for a set satisfying the tube condition

@@ -12,11 +12,15 @@ which follows from the on-diagonal sup bound `p_j(x) ≤ C j^{-d/2}` and the fac
 that the walk cannot reach `x` before time `|x|_1`: the Green function at `x` is
 a tail of the convergent series `∑_j j^{-d/2}`.
 -/
-import LatticeProb.Walk.GreenAndPotential.HitProb
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
-import LatticeProb.Network.MaximumPrinciple
-import LatticeProb.Graph.Zd
-import LatticeProb.Parking.ParticleHoleLemmas
+module
+
+public import LatticeProb.Walk.GreenAndPotential.HitProb
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWSup
+public import LatticeProb.Network.MaximumPrinciple
+public import LatticeProb.Graph.Zd
+public import LatticeProb.Parking.ParticleHoleLemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

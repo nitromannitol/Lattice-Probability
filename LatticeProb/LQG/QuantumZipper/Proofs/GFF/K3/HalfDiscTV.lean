@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.HalfDiscTV at commit 31e7483; only the module paths of local imports are changed; unused simp arguments are removed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.HalfDiscMarkov
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Polar
+
+@[expose] public section
 
 /-!
 # Green representation for the half-disc Green function (blueprint GFF-K3, node L3)

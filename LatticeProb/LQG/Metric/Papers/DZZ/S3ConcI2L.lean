@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S3ConcI2L at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S3D124
-import LatticeProb.LQG.Metric.Gaussian.PittVector
-import Mathlib.Probability.Process.FiniteDimensionalLaws
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S3D124
+public import LatticeProb.LQG.Metric.Gaussian.PittVector
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+
+@[expose] public section
 
 /-!
 # D124 packet I2L: the law of a white noise (P2-DZZI0)

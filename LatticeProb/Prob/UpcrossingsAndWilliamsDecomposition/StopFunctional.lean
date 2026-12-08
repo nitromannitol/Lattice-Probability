@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianRestartPath
+
+@[expose] public section
 
 /-!
 # Stopping times given by functionals of the path

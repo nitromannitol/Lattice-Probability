@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module QuantumZipper.Proofs.GFF.K3.KernelForm at commit 31e7483; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Conformal
-import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH2
+module
+
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.Conformal
+public import LatticeProb.LQG.QuantumZipper.Proofs.GFF.K3.GreenH2
+
+@[expose] public section
 
 /-!
 # GFF-K3 §3, node C2: kernel form of the dual norm on conformal images

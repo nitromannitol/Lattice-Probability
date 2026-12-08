@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Field.WhiteNoiseIndep at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Field.WhiteNoise
+module
+
+public import LatticeProb.LQG.Metric.Field.WhiteNoise
+
+@[expose] public section
 
 /-!
 # Mutual independence of the white noise over pairwise disjoint sets (task P2-WN)

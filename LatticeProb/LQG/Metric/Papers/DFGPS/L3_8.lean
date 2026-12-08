@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DFGPS.L3_8 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
-import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
-import LatticeProb.LQG.Metric.Metric.InternalLimitC
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S2.TightE2Core
+public import LatticeProb.LQG.Metric.Blueprint.DFGPSEstimates
+public import LatticeProb.LQG.Metric.Metric.InternalLimitC
+
+@[expose] public section
 
 /-!
 # DFGPS Lemma 3.8 (task P2-DFA5, package DF-A5 of `blueprint/DF.md`, row 7)

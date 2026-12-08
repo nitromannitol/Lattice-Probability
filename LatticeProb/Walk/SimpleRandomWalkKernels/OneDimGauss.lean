@@ -16,8 +16,12 @@ the bounds along `0, 1, …, k` yields
 Outside the range the left-hand side vanishes, and the estimate is symmetric in
 `k`, so it holds for every integer `k`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.OneDim
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.OneDim
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

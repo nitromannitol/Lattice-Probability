@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DZZ.S5L53J3 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J1
-import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J2
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J1
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5L53J2
+
+@[expose] public section
 
 /-!
 # DZZ Lemma 5.3, node 3: the percolation bound for the good cluster of a box grid

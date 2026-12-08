@@ -2,36 +2,40 @@
    source module LQGMetric.Papers.DG.S3L1Tail at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import Mathlib.Topology.Path
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Probability.Notation
-import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
-import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
-import LatticeProb.LQG.Metric.Gaussian.SupTailField
-import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
-import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
-import Mathlib.Probability.Process.FiniteDimensionalLaws
-import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Probability.CDF
-import Mathlib.MeasureTheory.Measure.Interval
-import Mathlib.MeasureTheory.Measure.Portmanteau
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import LatticeProb.LQG.Metric.Papers.DG.S3L2
-import LatticeProb.LQG.Metric.Papers.DG.S3L4
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Box
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import Mathlib.Topology.Path
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Probability.Notation
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2Bridge
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7Trunc
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L5Kernel
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseKernel
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import LatticeProb.LQG.Metric.Papers.DZZ.S2L7
+public import LatticeProb.LQG.Metric.Gaussian.SupTailField
+public import LatticeProb.LQG.Metric.Field.WhiteNoiseCont
+public import LatticeProb.LQG.QuantumZipper.Proofs.LQG.WedgeRestriction
+public import Mathlib.Probability.Process.FiniteDimensionalLaws
+public import LatticeProb.LQG.Metric.Gaussian.FerniqueDZZ
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Probability.CDF
+public import Mathlib.MeasureTheory.Measure.Interval
+public import Mathlib.MeasureTheory.Measure.Portmanteau
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import LatticeProb.LQG.Metric.Papers.DG.S3L2
+public import LatticeProb.LQG.Metric.Papers.DG.S3L4
+
+@[expose] public section
 
 /-!
 # DG Lemma 3.1, last step: Gaussian tail of `max_K |h¹ − h²|` (task P2-DG3A, WP-118)

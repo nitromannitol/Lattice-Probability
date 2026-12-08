@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.Polylog.NormalizerTransfer at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.TightTransfer
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.TightTransfer
+
+@[expose] public section
 
  
-
-
-
-
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +17,6 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
-
 
 theorem tight_of_comparable_normalizers
     {Ω ι : Type*} [MeasurableSpace Ω] (P : Measure Ω)

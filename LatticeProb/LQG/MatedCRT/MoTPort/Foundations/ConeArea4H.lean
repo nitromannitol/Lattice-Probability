@@ -2,8 +2,12 @@
    source module MatedCRTHarmonic.MoTPort.Foundations.ConeArea4H at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
 /- Provenance: ported from an earlier mating-of-trees formalization; only imports and namespace names were changed. -/
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4G
-import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea2
+module
+
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea4G
+public import LatticeProb.LQG.MatedCRT.MoTPort.Foundations.ConeArea2
+
+@[expose] public section
 
 /-!
 # Cone area, part 8: (b1) unconditional; `ConeRefMeas` from (b2), (b3) only

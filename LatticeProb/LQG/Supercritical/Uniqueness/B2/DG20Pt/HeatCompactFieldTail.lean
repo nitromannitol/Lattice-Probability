@@ -1,9 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.B2.DG20Pt.HeatCompactFieldTail at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.RealRandomTail
-import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFar
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJoint
+module
+
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.RealRandomTail
+public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoint
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffFar
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJoint
+
+@[expose] public section
 
  
 

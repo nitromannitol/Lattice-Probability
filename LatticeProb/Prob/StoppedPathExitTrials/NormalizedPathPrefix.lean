@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 /-! # Normalized finite prefixes of continuous paths -/
 

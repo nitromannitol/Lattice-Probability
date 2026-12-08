@@ -2,26 +2,27 @@
    source module SupercriticalLQGUniqueness.Exponent.HeatVersion at commit fdb5cad; only the module paths of local imports are changed, and deprecated names are replaced.
    Declarations, examples and checks that the copied results do not use are omitted.
    Imports of copied modules that this file does not need are replaced by their own imports. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
-import LatticeProb.LQG.Metric.Field.CircleAvgBridge
-import LatticeProb.LQG.Metric.Field.CircleAvgCont
-import LatticeProb.LQG.Metric.Field.CircleAvgPairing
-import LatticeProb.LQG.Metric.LFPP.WeylField
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
-import LatticeProb.LQG.Metric.Field.CircleAvgLaw
-import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8Couple
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinSetup
-import LatticeProb.LQG.Metric.Field.MarkovFinal
-import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffPos
-import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
-import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
+public import LatticeProb.LQG.Metric.Field.CircleAvgBridge
+public import LatticeProb.LQG.Metric.Field.CircleAvgCont
+public import LatticeProb.LQG.Metric.Field.CircleAvgPairing
+public import LatticeProb.LQG.Metric.LFPP.WeylField
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldGrad
+public import LatticeProb.LQG.Metric.Field.CircleAvgLaw
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinCmp
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffCV
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8Couple
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8FinSetup
+public import LatticeProb.LQG.Metric.Field.MarkovFinal
+public import LatticeProb.LQG.Metric.Papers.DDDF.S6P29Inc3
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffPos
+public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
+public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
 
-
+@[expose] public section
 
  
 
@@ -225,7 +226,6 @@ theorem isMedian_heat_version_iff
 
  
 
-
 private def heatCrossingChain (ξ ε : ℝ) (g : DistC) : ℝ≥0∞ :=
   ⨅ (a : LQGMetric.LFPP.sideRat 0) (b : LQGMetric.LFPP.sideRat 1),
     ⨅ (N : ℕ) (q : Fin N → ↥(LQGMetric.LFPP.gaussRat ∩
@@ -365,8 +365,6 @@ theorem log_median_bound_of_sandwich
 
  
 
-
-
 theorem exists_markov_heat_comparison
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (h : Ω → DistC) (hh : LQGMetric.IsWholePlaneGFF h P) :
@@ -401,8 +399,6 @@ theorem exists_markov_heat_comparison
   exact ⟨Xh, Y, M, ε₁, hX, hY, hε₁, hprob⟩
 
  
-
-
 
 theorem exists_p29_fixed_threshold :
     ∃ x : ℝ, 0 < x ∧ ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 2),
@@ -772,7 +768,6 @@ theorem p29_zeroBoundary_cdf_le_step
 
  
 
-
 theorem exists_heat_whiteNoise_cdf_bounds
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P) (ξ : ℝ) :
@@ -863,6 +858,5 @@ theorem exists_heat_whiteNoise_cdf_bounds
           ENNReal.ofReal (1 / 8) := by
         rw [add_assoc, ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
         norm_num
-
 
 end SupercriticalLQGUniqueness.Exponent.HeatVersion

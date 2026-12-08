@@ -1,8 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.GM.S4.P412dL414 at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412dDag
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412dUniq
-import LatticeProb.LQG.Metric.Papers.GM.S4.P412bL414
+module
+
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412dDag
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412dUniq
+public import LatticeProb.LQG.Metric.Papers.GM.S4.P412bL414
+
+@[expose] public section
 
 /-!
 # GM Lemma 4.14′ (`GML4_14'`), proved (DEC-86 (1), D88)

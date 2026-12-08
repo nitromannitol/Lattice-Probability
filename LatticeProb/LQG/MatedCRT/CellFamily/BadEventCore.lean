@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module MatedCRTHarmonic.CellFamily.BadEventCore at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.MatedCRT.CellFamily.Core
+module
+
+public import LatticeProb.LQG.MatedCRT.CellFamily.Core
+
+@[expose] public section
 
 /-!
 # Outer-measure union bounds for the scaled-grid estimate

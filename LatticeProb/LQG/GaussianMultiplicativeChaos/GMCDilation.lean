@@ -1,5 +1,9 @@
-import LatticeProb.LQG.MeasureConstruction.LQGMeasure
-import LatticeProb.Gauss.CircleAverageApprox
+module
+
+public import LatticeProb.LQG.MeasureConstruction.LQGMeasure
+public import LatticeProb.Gauss.CircleAverageApprox
+
+@[expose] public section
 
 /-!
 # Dilation of the circle-average approximations of Gaussian multiplicative chaos

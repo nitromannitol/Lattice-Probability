@@ -1,4 +1,8 @@
-import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA3
+module
+
+public import LatticeProb.LQG.Metric.Papers.DZZ.S5ChiA3
+
+@[expose] public section
 
 /-!
 # The upper bound of the Liouville graph distance exponent with a wall around the segment

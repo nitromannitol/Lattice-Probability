@@ -6,8 +6,12 @@ frontier of every complementary component `C` of `K` is the limit of a simple po
 in `C`, then any two distinct frontier points of `C` are joined by a simple bi-infinite polygonal chain in
 `C`, and hence the frontier of every complementary component is a simple closed curve.
 -/
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteFromAccess
-import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteCrosscut
+module
+
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteFromAccess
+public import LatticeProb.Topology.PolygonalChainsAndDisks.BiinfiniteCrosscut
+
+@[expose] public section
 
 open Set Filter Topology
 

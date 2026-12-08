@@ -1,24 +1,13 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.AnnularRecursion.FineUnion at commit fdb5cad; only the module paths of local imports are changed.
    Declarations, examples and checks that the copied results do not use are omitted. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Cover
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion.Cover
 
-
+@[expose] public section
 
  
-
-
-
-
-
-
-
-
-
-
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -276,7 +265,5 @@ theorem fine_union_le (m : ℕ) (L : Finset (ℤ × ℤ))
         gcongr
         calc δ * C ≤ δ * (C + 1) := by gcongr; exact le_self_add
           _ = ε := ENNReal.div_mul_cancel (by simp) (ENNReal.add_ne_top.2 ⟨hC, ENNReal.one_ne_top⟩)
-
-
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

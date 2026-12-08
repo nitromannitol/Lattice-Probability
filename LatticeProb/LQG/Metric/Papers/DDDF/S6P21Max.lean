@@ -1,6 +1,10 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module LQGMetric.Papers.DDDF.S6P21Max at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Metric.Papers.DDDF.FieldMaxExp
+module
+
+public import LatticeProb.LQG.Metric.Papers.DDDF.FieldMaxExp
+
+@[expose] public section
 
 /-!
 # DDDF (2.11) with integrability (task P2-DDDF6c)
@@ -150,7 +154,6 @@ theorem prop2_expMoment_int {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2) : ∃ K :
           linear_combination e3
         rw [key]
         nlinarith [mul_le_mul_of_nonneg_left h2' hL.le]
-
 
 end DDDF
 end LQGMetric

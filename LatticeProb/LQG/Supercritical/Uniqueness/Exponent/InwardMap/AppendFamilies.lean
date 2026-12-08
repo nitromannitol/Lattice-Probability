@@ -1,13 +1,12 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module SupercriticalLQGUniqueness.Exponent.InwardMap.AppendFamilies at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.BandCarrier
+module
 
+public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.BandCarrier
 
-
+@[expose] public section
 
  
-
-
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -106,6 +105,5 @@ theorem appendFamilies_trace (A B : Exponent.PolygonalCost.RatPolygonFamily) :
     · obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hB
       exact Set.mem_iUnion.mpr ⟨appendFamilyRight A B i,
         by rw [appendFamilies_right]; exact hi⟩
-
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

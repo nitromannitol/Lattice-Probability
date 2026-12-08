@@ -9,7 +9,11 @@ the support of `heat G n x`: outside it the `n`-step transition probability
 vanishes.  Every sum over the vertex set below is therefore a finite sum, and
 no summability hypothesis is needed anywhere.
 -/
-import LatticeProb.Graph.HeatBasic
+module
+
+public import LatticeProb.Graph.HeatBasic
+
+@[expose] public section
 
 open scoped Classical
 
@@ -171,8 +175,6 @@ theorem sum_degree_heat_mul (hdeg : ∀ v : V, 0 < G.degree v) (m n : ℕ) (x w 
   rw [Finset.sum_congr rfl hstep, hshrink, heat_add m n x w, Finset.sum_div]
   exact Finset.sum_congr rfl fun y _ => by ring
 
-
-
 /-- A transition probability is at most one. -/
 theorem heat_le_one (hdeg : ∀ v : V, 0 < G.degree v) (n : ℕ) (x y : V) : heat G n x y ≤ 1 := by
   by_cases hy : y ∈ reach G n x
@@ -226,7 +228,6 @@ theorem card_reach_le {d : ℕ} (hd : BoundedDegree G d) :
         pow_succ, mul_comm (d ^ n) d]
       exact Nat.mul_le_mul_right _ (hd x)
 
-
 /-- The vertices joined to `x` by a walk of at most `r` steps. -/
 noncomputable def ballFinset (G : SimpleGraph V) [G.LocallyFinite] (x : V) (r : ℕ) : Finset V :=
   (Finset.range (r + 1)).biUnion (fun n => reach G n x)
@@ -262,7 +263,6 @@ theorem dist_le_of_mem_ballFinset {x y : V} {r : ℕ} (h : y ∈ ballFinset G x 
   obtain ⟨p, hp⟩ := exists_walk_of_mem_reach n x y hy
   rw [Finset.mem_range] at hn
   exact le_trans (hp ▸ SimpleGraph.dist_le p) (by omega)
-
 
 /-- A ball of radius `r` in a graph of degree bounded by `d` has at most
 `(r+1) d^r` vertices. -/

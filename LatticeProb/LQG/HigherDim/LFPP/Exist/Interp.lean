@@ -1,7 +1,11 @@
 /- Adapted from Leonardo Bonanno's lean-formalizations (https://github.com/leobon12/lean-formalizations),
    source module HigherDimLFPP.Exist.Interp at commit fdb5cad; only the module paths of local imports are changed. -/
-import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
-import Mathlib.Topology.PartitionOfUnity
+module
+
+public import LatticeProb.LQG.HigherDim.LFPP.Paths.Compare
+public import Mathlib.Topology.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # Finite interpolation of fields and the log-distance functional (packet P-X5, T2 input)

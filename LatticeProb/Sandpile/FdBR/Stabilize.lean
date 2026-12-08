@@ -1,4 +1,8 @@
-import LatticeProb.Sandpile.LeastAction
+module
+
+public import LatticeProb.Sandpile.LeastAction
+
+@[expose] public section
 
 /-!
 # Stabilization of the parallel odometer for the cubical FdBR background
