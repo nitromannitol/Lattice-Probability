@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeWeyl.NormalizedLFPP
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

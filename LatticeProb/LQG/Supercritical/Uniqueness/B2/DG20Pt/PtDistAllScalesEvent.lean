@@ -30,4 +30,5 @@ def ptDistScaleRate (Cnet : ℕ) (a₀ a₁ b₀ b₁ D σ2 ζ T : ℝ)
 
  
 
+
 end SupercriticalLQGUniqueness.B2.DG20Pt

@@ -66,6 +66,8 @@ open MeasureTheory ProbabilityTheory Filter Set
 namespace QuantumZipper
 namespace F1
 
+
+
 /-- **Disintegration along the first factor.** If every section `x ↦ g (u, x)` pushes `ν`
 forward to the same law `ν₀`, then `(u, x) ↦ (u, g (u, x))` pushes `μ ⊗ ν` to `μ ⊗ ν₀`. -/
 theorem map_prod_mk_dep {β γ δ : Type*} [MeasurableSpace β] [MeasurableSpace γ]

@@ -20,6 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
+
 theorem laneC_ratio_degree_eq_center_degree
     {σ : ℝ → ℂ} (hσ : ContinuousOn σ (Icc (0 : ℝ) 1))
     (hclosed : σ 0 = σ 1)

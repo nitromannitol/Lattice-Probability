@@ -55,6 +55,8 @@ theorem c18b_locForm2 (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC} {D 
       (aeClosure_mono (sup_le le_sup_right (le_sup_left.trans le_sup_left))))
       ((famSigma_le_chainSigma hlen hW).trans (aeClosure_mono (le_sup_right.trans le_sup_left)))
 
+
+
 /-- `D(·,·;V) ⟂ (h, D(·,·;ℂ∖V̄), D'(·,·;ℂ∖V̄)) | h|_V` (LM l. 264–267), Borel versions -/
 theorem c18b_internal_of_local (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC}
     {D D' : Ω → ContMetric} (hh : IsWholePlaneGFF h P) (hl : IsLocalMetric P h D)
@@ -125,6 +127,7 @@ theorem c18b_internal_pair (hgerm : GermSplit.LocGermSplitBdd) {h : Ω → DistC
     · exact (fieldSigma_le_comapH h V).trans (le_sup_left.trans le_sup_right)
   · exact ((chainSigma_le_comap D₂ _).trans le_sup_left).trans (le_aeClosure _)
   · exact ((chainSigma_le_comap D₁ _).trans le_sup_left).trans (le_aeClosure _)
+
 
 /-- **LM Lemma 1.4** (`n = 2`, l. 253–274) at a bounded open set `V`: the joint-locality
 conditional independence at `V`, from `GermSplit.LocGermSplitBdd` (proof of `LM.lmLem1_4_of`) -/

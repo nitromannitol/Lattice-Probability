@@ -74,6 +74,7 @@ theorem setIntegral_survivalSet_succ [IsFiniteMeasure P] (hM : Martingale M 𝒢
   simp only [firstPassageSet]
   linarith
 
+
 /-- The telescoping identity over `n` steps. -/
 theorem setIntegral_survivalSet_eq [IsFiniteMeasure P] (hM : Martingale M 𝒢 P)
     (hY : ∀ k, Measurable[𝒢 k] (Y k)) (δ : ℝ) (n : ℕ) :
@@ -127,6 +128,7 @@ theorem setIntegral_firstPassageSet_le [IsFiniteMeasure P] (hM : Martingale M �
     refine le_trans (setIntegral_mono_set (hM.integrable (k + 1)).integrableOn
       (Filter.Eventually.of_forall hnn) (Set.inter_subset_right.eventuallyLE)) hq
   linarith
+
 
 /-- **Gambler's ruin with overshoot control.**  See the module docstring. -/
 theorem exp_mul_mul_le_measureReal_exists_le [IsProbabilityMeasure P] (hM : Martingale M 𝒢 P)

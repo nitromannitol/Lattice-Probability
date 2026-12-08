@@ -137,6 +137,7 @@ theorem gm_arcHit_ae_eq_hitU_nw (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : 
     (fun y hy => (h24 _ (hs.trans hst) y hy true).1) hdisj hball hH hstab U]
   exact ⟨fun h' => ⟨hcand, h'⟩, fun h' => h'.2⟩
 
+
 /-- **GM Lemma 4.6, second claim, arc part** (l. 1709–1714): input `hArc` of `gm_L4_6c_of` -/
 theorem gm_L4_6_hArc_nw (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2_7)
     (hC14 : CONFThm1_4) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)
@@ -173,6 +174,7 @@ theorem gm_L4_6_hArc_nw (h38 : DFGPSLem3_8) (hC24 : CONFLem2_4) (hC27 : CONFLem2
   · exact (gm_arcHit_ae_eq_hitU_nw (ℓ := ℓ) (β := β) (k := k) (lam1 := lam1) (ν := ν)
       (Rads := Rads) (z := z) h38 hC24 hC27 hC14 hγ hγ2 hD hh h𝕫𝕨 hη hε ha hr U).trans
       (hEF.inter (EventuallyEq.refl _ E))
+
 
 /-- **GM Lemma 4.6 (c)** (l. 1710–1716) in the `hL46` form of `gm_L4_7_pair`: every
 `𝓕_k`-event, traced on `Stab ∩ Hit`, is a.s. an event of `σ(h|_{ℂ∖B_ρ(z)}) ∨ σ(1_{Stab ∩ Hit})`.

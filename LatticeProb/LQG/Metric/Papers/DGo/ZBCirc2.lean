@@ -93,6 +93,7 @@ lemma circBump_eq_zero_of (hδ : 0 < δ) (hB : ∀ z : ℂ, ‖z‖ < (2 : ℝ)�
     simp [circleMap, abs_of_pos hδ]
   simp only [this, integral_zero, mul_zero]
 
+
 lemma zbKerFun_circBd (hL : 0 < L) (hδ : 0 < δ)
     (hB : ∀ z : ℂ, ‖z‖ < (2 : ℝ)⁻¹ ^ n → closedBall (x + z) δ ⊆ sqOpen a L) (q : ℝ × ℂ) :
     zbKerFun a L (circBd a L n x δ).1 q = ∫ z, bumpTest n 0 z * dirCircFun a L δ (x + z) q := by

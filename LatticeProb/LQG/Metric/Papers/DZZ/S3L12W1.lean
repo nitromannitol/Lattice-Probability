@@ -144,6 +144,7 @@ theorem l312StepR_of_replaceR {γ : ℝ} (h : L312ReplaceR γ) : L312StepR γ :=
     l312_splice hj hch hnd hC hmax hl hCM hW hR hCW hD1 hD2
   exact ⟨l', hj', hch', hnd', by omega, hprog⟩
 
+
 /-- `l312SurgeryC_of_step` (S3L12S3) for the ring versions (l. 1436–1458). -/
 theorem l312SurgeryCR_of_stepR {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) (hS : L312StepR γ) :
     L312SurgeryCR γ := by
@@ -191,6 +192,7 @@ theorem l312SurgeryCR_of_stepR {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) (hS : L
         push_cast
         push_cast at hA'
         exact hA'
+
 
 /-- `L312SurgeryC.toSurgery` (S3L12Enc) for the ring/crossing versions, through P-6. -/
 theorem L312SurgeryCR.toSurgeryX {γ : ℝ} (h : L312SurgeryCR γ) (hR : CellRingOfCross) :
@@ -380,6 +382,7 @@ theorem dzz_lemma312_of_X (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ
     linarith
   rw [← ofReal_measureReal (measure_ne_top _ _)]
   exact ENNReal.ofReal_le_ofReal htot
+
 
 /-- **DZZ Lemma 3.12** from the ring node `L312CoreR` and packet P-6 (D93/D99). -/
 theorem dzz_lemma312_of_coreR (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2)

@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Segmen
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -112,5 +117,6 @@ theorem polygon_trace_of_segment_partition (z w : ℂ) (v : ℕ → ℝ)
     apply iUnion_congr
     intro hj
     exact (segment_trace_interval z w (v j) (v (j+1)) (hv j)).symm
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

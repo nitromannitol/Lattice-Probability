@@ -10,6 +10,13 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -40,6 +47,8 @@ theorem laneA_prob_lenObs_eq {W : WNSpace → Ω → ℝ} {V : WNSpace → Ω₂
     laneA_law_lenObs_eq hW hV ξ m R]
 
  
+
+
 
 theorem laneA_unit_rectangle_tails_largeT {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos : ℝ,

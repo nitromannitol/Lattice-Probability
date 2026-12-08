@@ -118,6 +118,7 @@ lemma V_energy {p : ℕ} {f : ℝ → ℝ} (hf : f ∈ V p) :
   field_simp
   ring
 
+
 /-! ## The coarse interpolant -/
 
 /-- Linear interpolation of `f` on the mesh `16⁻ⁿ`.  Writing `k = ⌊16ⁿ x⌋` and

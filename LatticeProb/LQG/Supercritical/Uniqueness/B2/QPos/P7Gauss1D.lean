@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Field.HeatKernelSquareImg
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 

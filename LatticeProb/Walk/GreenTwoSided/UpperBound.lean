@@ -49,6 +49,7 @@ private theorem card_le_two_mul_add_one_pow (L : ℕ) (B : Finset (Site d))
   · push_cast
     rfl
 
+
 -- unfold Network.survival; Finset.sum_le_sum with killedHeat_le_srwHeat_sub and
 -- srwHeat_le_mul_rpow_neg_half (k ≥ 1);
 -- Finset.sum_const, nsmul_eq_mul.
@@ -63,6 +64,7 @@ private theorem survival_le_card_mul_rpow_neg_half (_unused_hd : 1 ≤ d) (C : �
       (Finset.sum_le_sum (fun v _ => le_trans (killedHeat_le_srwHeat_sub (B : Set (Site d)) k x v)
           (hC k hk (x - v))))
     (le_of_eq (by rw [Finset.sum_const, nsmul_eq_mul]))
+
 
 -- Arithmetic: choose K with (K:ℝ)^{d/2} ≥ 2 · 3^d · C (e.g. K := ⌈(2·3^d·C)^2⌉₊ + 1, so
 -- K^{d/2} ≥ K^{1/2} ≥ 2·3^d·C as d ≥ 1).  Then ((K (L+1)^2 : ℕ) : ℝ)^{-d/2}
@@ -147,6 +149,7 @@ private theorem exists_nat_survival_bound_le_half (hd : 1 ≤ d) (C : ℝ) (hC :
   obtain ⟨K, hKn, hKineq⟩ := exists_nat_rpow_neg_half_mul_le_one hd C hC
   exact ⟨K, hKn, two_mul_add_one_pow_mul_rpow_neg_half_le_half C K hKn hC hKineq⟩
 
+
 -- srwHeat_le_mul_rpow_neg_half, exists_nat_survival_bound_le_half,
 -- survival_le_card_mul_rpow_neg_half at k = K (L+1)^2 (≥ 1), card_le_two_mul_add_one_pow,
 -- mul_le_mul_of_nonneg_right.
@@ -173,6 +176,7 @@ theorem exists_nat_survival_le_half (hd : 1 ≤ d) :
         mul_le_mul_of_nonneg_right h14 hnn
     _ ≤ 1 / 2 := h16
 
+
 -- Network.sum_range_survival_le (hN : 0 < N) (θ := 1/2): N / (1 - 1/2) = 2N (norm_num).
 /-- If the survival probability at time `N > 0` is uniformly at most `1/2`, then the partial sums
 of survival over any range are at most `2N`, by `Network.sum_range_survival_le`. -/
@@ -183,6 +187,7 @@ theorem sum_range_survival_le_two_mul (B : Finset (Site d)) (N : ℕ) (hN : 0 < 
       (θ := (1/2 : ℝ)) hN (by norm_num) (by norm_num) h x n
   rw [show ((N : ℝ)) / (1 - (1/2 : ℝ)) = 2 * ((N : ℝ)) by ring] at h1
   exact h1
+
 
 -- Tail: termwise killedHeat_add_le_survival_mul with S := C N^{-d/2} (hS from
 -- killedHeat_le_srwHeat_sub + hC at N),
@@ -211,6 +216,7 @@ theorem sum_range_killedHeat_add_le_two_mul_rpow_neg_half (_unused_hd : 1 ≤ d)
       (le_of_eq (Finset.sum_mul _ _ _).symm))
     (mul_le_mul_of_nonneg_right (sum_range_survival_le_two_mul B N hN h x n) hSnn)
 
+
 -- Head: termwise killedHeat_le_srwHeat_sub and the off-diagonal hC with r := graphNorm (x - y)
 -- (≥ 1 by graphNorm_eq_zero_iff, sub_eq_zero); Finset.sum_le_card_nsmul / sum_const, card_range.
 /-- The head sum `∑_{k<N} killedHeat k x y` is at most `N * (C / graphNorm (x - y) ^ d)`, from
@@ -228,6 +234,7 @@ private theorem sum_range_killedHeat_le_mul_div_pow (C : ℝ)
         le_rfl))
   · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
+
 -- NeZero d; q ∉ B from Infinite.exists_notMem_finset (Graph.Zd.latticeInfinite);
 -- Network.killedGreenReal_eq_tsum (Graph.Zd.latticeConnected d) B hq x y; Graph.Zd.degree_eq,
 -- push_cast.
@@ -243,6 +250,7 @@ theorem killedGreenReal_eq_tsum_killedHeat_div (hd : 1 ≤ d) (B : Finset (Site 
   rw [Graph.Zd.degree_eq]
   push_cast
   ring
+
 
 -- Real.tsum_le_of_sum_range_le (Network.killedHeat_nonneg): for each n, the range-n partial sum
 -- ≤ range (N + n) partial sum (Finset.sum_le_sum_of_subset_of_nonneg, range_mono) and
@@ -274,6 +282,7 @@ theorem tsum_killedHeat_le_add_of_sum_range_le (B : Finset (Site d)) (N : ℕ) (
       congr 1
       exact Finset.sum_congr rfl (fun k _ => by rw [Nat.add_comm]))
     linarith [hH, hT (n - N)]
+
 
 -- Arithmetic with N = K (L+1)^2:  N · C₁ / r^d ≤ K C₁ (L+1)^2 / r^d  and
 -- 2 N · C₂ N^{-d/2} = 2 C₂ K^{1-d/2} (L+1)^{2-d} ≤ 2 C₂ K (L+1)^2 / (L+1)^d  (K ≥ 1,
@@ -338,6 +347,7 @@ private theorem two_mul_add_one_sq_mul_rpow_neg_half_le (C₁ C₂ : ℝ) (hC₁
       ≤ (K:ℝ) * (C₁ + 2*C₂) * ((L:ℝ)+1)^2 * (1/r^d)
         + (K:ℝ) * (C₁ + 2*C₂) * ((L:ℝ)+1)^2 * (1/((L:ℝ)+1)^d) := add_le_add h1 h2'
     _ = (K:ℝ) * (C₁ + 2*C₂) * ((L:ℝ)+1)^2 * (1/r^d + 1/((L:ℝ)+1)^d) :=by ring
+
 
 -- C := K (C₁ + 2 C₂) / (2d) with C₁ from srwHeat_le_div_pow_of_le_graphNorm, C₂ from
 -- srwHeat_le_mul_rpow_neg_half, K from exists_nat_survival_le_half;

@@ -13,6 +13,8 @@ public import Mathlib.Data.List.Induction
 
 @[expose] public section
 
+
+
 open Set
 
 namespace LatticeProb.Topology

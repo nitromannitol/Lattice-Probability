@@ -256,4 +256,5 @@ theorem gm_L4_22P {Ω : Type} [MeasurableSpace Ω] {D : DistC → ContMetric} {P
     rw [hN, he4] at hmain
     exact hmain
 
+
 end LQGMetric.GM

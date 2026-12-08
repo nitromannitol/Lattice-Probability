@@ -270,5 +270,6 @@ theorem dzz_lemma312Near (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2
   rw [← ofReal_measureReal (measure_ne_top _ _)]
   exact ENNReal.ofReal_le_ofReal htot
 
+
 end DZZ
 end LQGMetric

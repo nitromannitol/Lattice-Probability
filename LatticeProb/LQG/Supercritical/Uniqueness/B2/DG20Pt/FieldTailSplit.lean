@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandTailLaw
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem measure_full_crossing_lt_split
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -72,6 +77,7 @@ theorem measure_full_crossing_lt_split
       rw [measure_band_crossing_open_lt P W hW ξ U A B hkn a]
 
  
+
 
 theorem measure_full_crossing_gt_split
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

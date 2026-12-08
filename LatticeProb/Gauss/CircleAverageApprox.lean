@@ -39,6 +39,7 @@ theorem IsTestFunction.const_mul_add_const_mul {U : Set ℂ} {χ φ : ℂ → �
   · exact (closure_minimal hsub (isClosed_tsupport χ |>.union (isClosed_tsupport φ))).trans
       (union_subset hχU hφU)
 
+
 /-- A smooth bump in squared radius, supported in an annulus around the circle. -/
 noncomputable def circleRadiusBump (r δ : ℝ) (hδ : 0 < δ) : ContDiffBump (r ^ 2) where
   rIn := δ / 2

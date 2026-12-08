@@ -10,6 +10,16 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -79,6 +89,7 @@ theorem affine_rev_mem_Icc {s t u : ℝ} (hst : s ≤ t) (hu : u ∈ Icc (0 : �
   constructor <;> nlinarith [hu.1, hu.2]
 
  
+
 
 theorem crossings_meet {ℓ₁ ℓ₂ : ℝ → ℂ} {a₁ b₁ a₂ b₂ x₀ x₁ y₀ y₁ : ℝ}
     (hab₁ : a₁ ≤ b₁) (hab₂ : a₂ ≤ b₂) (hx : x₀ ≤ x₁) (hy : y₀ ≤ y₁)

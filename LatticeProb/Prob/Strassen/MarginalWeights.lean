@@ -33,6 +33,7 @@ theorem measurableSet_preimage_restrict {S : Type} (F : Finset S) (T : Set (F �
   have : DiscreteMeasurableSpace (F → Bool) := inferInstance
   exact (MeasurableSet.of_discrete (α := F → Bool)).preimage (Finset.measurable_restrict F)
 
+
 /-- The sum of pattern weights `wt μ F` over a finset `U` equals the real mass of the corresponding
 cylinder event. -/
 theorem sum_wt_eq_measure_preimage_restrict_toReal {S : Type} (μ : Measure (S → Bool))
@@ -49,6 +50,7 @@ theorem sum_wt_eq_measure_preimage_restrict_toReal {S : Type} (μ : Measure (S �
   simp only [wt]
   exact hsum
 
+
 /-- The pattern weights `wt μ F` are nonnegative and sum to `1`. -/
 theorem wt_nonneg_and_sum_wt_eq_one {S : Type} (μ : Measure (S → Bool))
     [IsProbabilityMeasure μ]
@@ -56,6 +58,7 @@ theorem wt_nonneg_and_sum_wt_eq_one {S : Type} (μ : Measure (S → Bool))
   refine ⟨fun y => ENNReal.toReal_nonneg, ?_⟩
   rw [sum_wt_eq_measure_preimage_restrict_toReal μ F (Finset.univ : Finset (F → Bool))]
   simp
+
 
 /-- The preimage under `F.restrict` of an upper set of patterns is an increasing set. -/
 private theorem isIncreasingSet_preimage_restrict_of_isUpperSet {S : Type} (F : Finset S)
@@ -66,6 +69,7 @@ private theorem isIncreasingSet_preimage_restrict_of_isUpperSet {S : Type} (F : 
   rw [Pi.le_def]
   intro i
   exact Bool.le_iff_imp.mpr (h (i : S))
+
 
 /-- Domination transfers to upper sets of finite patterns: `∑_U wt ν F ≤ ∑_U wt μ F`. -/
 theorem sum_wt_le_sum_wt_of_isUpperSet {S : Type} (μ ν : Measure (S → Bool))

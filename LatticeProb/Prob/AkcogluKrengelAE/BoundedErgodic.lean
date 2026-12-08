@@ -43,6 +43,7 @@ theorem action_add_smul_unit_eq_iterate {d : ℕ} {σ : Site d → Ω → Ω}
     rw [hσadd (z + (j : ℤ) • unit i) (unit i) ω]
     rw [ih (σ (unit i) ω), hcomm, Function.iterate_succ_apply]
 
+
 omit [MeasurableSpace Ω] in
 /-- The action at `z` commutes with the `j`-fold iterate of the action at `u`. -/
 theorem action_commute_iterate {d : ℕ} {σ : Site d → Ω → Ω}
@@ -50,6 +51,7 @@ theorem action_commute_iterate {d : ℕ} {σ : Site d → Ω → Ω}
     σ z ((σ u)^[j] ω) = (σ u)^[j] (σ z ω) := by
   exact (Function.Commute.iterate_right (f := σ z) (g := σ u) (by
       intro ω'; rw [← hσadd z u ω', ← hσadd u z ω', add_comm]) j) ω
+
 
 /-- Updating coordinate `i` of a grid point `w` (zero there) to `j` shifts `natToSite w` by `j`
 units in direction `i`. -/
@@ -61,6 +63,7 @@ theorem natToSite_update_eq_add_smul_unit {d : ℕ} (w : Fin d → ℕ) (i : Fin
   · subst hl
     simp [natToSite, unit,   hw]
   · simp [natToSite, unit,   hl]
+
 
 /-- The numerator of `gridAvg` over `insert i s` splits, via the grid reindexing
 `sum_gridSet_insert` and the additivity of the action, into a sum over the range of the new
@@ -91,6 +94,7 @@ theorem gridAvg_insert_eq_bAvg_gridAvg {d : ℕ} {σ : Site d → Ω → Ω}
   rw [Finset.card_insert_of_notMem hi, pow_succ, sum_gridSet_insert_eq_sum_range_sum_iterate hσadd h
       s i hi n ω]
   rw [← Finset.sum_div, div_div]
+
 
 /-- The partial grid `gridSet d s n` has `n ^ s.card` points. -/
 theorem card_gridSet_eq_pow_card {d : ℕ} (s : Finset (Fin d)) (n : ℕ) :
@@ -134,12 +138,14 @@ theorem abs_gridAvg_le {d : ℕ} (σ : Site d → Ω → Ω) (h : Ω → ℝ) {M
     refine le_trans (abs_sum_gridSet_le hh s n ω) ?_
     rw [mul_comm]
 
+
 /-- `gridAvg σ h s n` is measurable when `h` is measurable and each `σ z` is measurable. -/
 theorem measurable_gridAvg {d : ℕ} {σ : Site d → Ω → Ω} {μ : Measure Ω}
     (hσ : ∀ z, MeasurePreserving (σ z) μ μ) {h : Ω → ℝ} (hh : Measurable h)
     (s : Finset (Fin d)) (n : ℕ) : Measurable (gridAvg σ h s n) := by
   unfold gridAvg
   exact (Finset.measurable_sum _ (fun w _ => hh.comp (hσ (natToSite w)).measurable)).div_const _
+
 
 /-- For a measure-preserving map, the integral of the Birkhoff average `bAvg T h n` equals the
 integral of `h`, for every `n ≥ 1`. -/
@@ -178,6 +184,7 @@ theorem integral_bLimsup_eq_integral {μ : Measure Ω} [IsProbabilityMeasure μ]
   exact Tendsto.congr' (Filter.eventually_atTop.mpr ⟨1, fun n hn => (integral_bAvg_eq_integral hT
       hInt hn).symm⟩) tendsto_const_nhds
 
+
 omit [MeasurableSpace Ω] in
 /-- If `0 ≤ g ≤ g' ≤ M` pointwise, then `bLimsup T g` and `bLimsup T g'` are ordered the same way
 and lie in `[0, M]`. -/
@@ -205,6 +212,7 @@ theorem bLimsup_nonneg_le_of_le {T : Ω → Ω} {g g' : Ω → ℝ} {M : ℝ} (h
   · simp only [bLimsup]
     exact limsup_le_of_le (isCoboundedUnder_le_of_le atTop hg'_ge) (Eventually.of_forall hg'_le)
 
+
 omit [MeasurableSpace Ω] in
 /-- `bLimsup T h` is bounded in absolute value by any bound `M` on `h`. -/
 theorem abs_bLimsup_le_of_abs_le {T : Ω → Ω} {h : Ω → ℝ} {M : ℝ} (hM : 0 ≤ M) (hb : ∀ x, |h x| ≤ M)
@@ -219,6 +227,7 @@ theorem abs_bLimsup_le_of_abs_le {T : Ω → Ω} {h : Ω → ℝ} {M : ℝ} (hM 
     · exact (isBoundedUnder_ge_of fun n => (abs_le.mp (abs_bAvg_le hM hb n
         ω)).1).isCoboundedUnder_le
     · exact Eventually.of_forall fun n => (abs_le.mp (abs_bAvg_le hM hb n ω)).2
+
 
 omit [MeasurableSpace Ω] in
 /-- A nonnegative, pointwise antitone sequence of functions converges pointwise to its infimum. -/
@@ -298,6 +307,7 @@ theorem supDev_nonneg_le_antitone_bound {g : ℕ → Ω → ℝ} {G : Ω → ℝ
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
     exact le_ciSup hbdd k
 
+
 /-- Each `supDev g G N` is measurable, and at a point where `g n x → G x`, the tail suprema `supDev
 g G N x` tend to `0` as `N → ∞`. -/
 theorem measurable_supDev_and_tendsto_zero {g : ℕ → Ω → ℝ} {G : Ω → ℝ} {M : ℝ} (_unused_hM :
@@ -325,6 +335,7 @@ theorem measurable_supDev_and_tendsto_zero {g : ℕ → Ω → ℝ} {G : Ω → 
     rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
     linarith
 
+
 omit [MeasurableSpace Ω] in
 /-- If `|g - G| ≤ D` pointwise, the Birkhoff averages satisfy `|bAvg T g n - bAvg T G n| ≤ bAvg T D
 n`. -/
@@ -339,6 +350,7 @@ theorem abs_bAvg_sub_le_bAvg_of_abs_sub_le {T : Ω → Ω} {g G D : Ω → ℝ} 
     rw [← Finset.sum_sub_distrib]
     exact le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun k _ => hD _)
   · exact Nat.cast_nonneg n
+
 
 /-- For a bounded, a.e. converging family `g n → G`, the Birkhoff limsup of the tail deviation
 `supDev g G N` tends to `0` a.e. as `N → ∞`. -/
@@ -470,6 +482,7 @@ theorem ae_tendsto_bAvg_movingTarget {μ : Measure Ω} [IsProbabilityMeasure μ]
   filter_upwards [hae0, haeG, haeD] with x hx0 hxG hxD
   exact tendsto_bAvg_movingTarget_of_tendsto_bLimsup_supDev hM hg hG hx0 hxG hxD
 
+
 omit [MeasurableSpace Ω] in
 /-- The grid average over the empty coordinate set is the single value `h (σ (natToSite 0))`. -/
 theorem gridAvg_empty_eq_apply {d : ℕ} (σ : Site d → Ω → Ω) (h : Ω → ℝ) (n : ℕ) (ω : Ω) :
@@ -545,6 +558,7 @@ theorem integral_gridAvg_univ_eq_integral {d : ℕ} {σ : Site d → Ω → Ω} 
   have hn0 : (n : ℝ) ≠ 0
   · exact_mod_cast (by omega : n ≠ 0)
   exact mul_div_cancel_left₀ _ (pow_ne_zero d hn0)
+
 
 /-- Multiparameter pointwise ergodic theorem along cubes for bounded `h`: the full grid average
 `gridAvg σ h Finset.univ n` converges a.e. to a bounded measurable limit `G` with `∫ G = ∫ h`. -/

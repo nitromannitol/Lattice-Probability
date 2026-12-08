@@ -263,6 +263,7 @@ theorem exists_le_srwGreen_one_dim :
       _ ≤ ∑ s ∈ Finset.Ico 1 (n / 2), srwHeat 1 (2 * s) 0 := hlow'
       _ ≤ srwGreen 1 n 0 := hstep
 
+
 /-- The max-norm of the truncated Green function is at least the diagonal value. -/
 theorem le_srwGreen_sup (d n : ℕ) : srwGreen d n 0 ≤ ⨆ x : Site d, srwGreen d n x := by
   have hb : BddAbove (Set.range fun x : Site d => srwGreen d n x) := by
@@ -301,6 +302,7 @@ theorem exists_le_srwGreen_sup_two_dim :
   obtain ⟨c, hc, h⟩ := exists_le_srwGreen_two_dim
   exact ⟨c, hc, fun n hn => le_trans (h n hn) (le_srwGreen_sup 2 n)⟩
 
+
 /-- The max-norm of the truncated Green function is at least `1` in dimension at least three. -/
 theorem exists_le_srwGreen_sup_high_dim (d : ℕ) (_hd : 3 ≤ d) :
     ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n → c ≤ ⨆ x : Site d, srwGreen d n x := by
@@ -309,5 +311,6 @@ theorem exists_le_srwGreen_sup_high_dim (d : ℕ) (_hd : 3 ≤ d) :
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     exact one_le_srwGreen_origin m
   exact le_trans h1 (le_srwGreen_sup d n)
+
 
 end LatticeProb

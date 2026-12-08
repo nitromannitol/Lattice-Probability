@@ -13,6 +13,7 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffPos
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -24,6 +25,10 @@ open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.P29WN
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
+
 
 theorem dg20_whole_plane_heat_phi_compact_sup_tight_and_paths
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

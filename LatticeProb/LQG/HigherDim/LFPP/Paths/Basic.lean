@@ -415,6 +415,7 @@ theorem mapsTo_revPath {V : Set (Rd d)} (hV : MapsTo γ (Icc 0 1) V) :
     MapsTo (revPath γ) (Icc 0 1) V := fun u hu =>
   hV ⟨by linarith [hu.2], by linarith [hu.1]⟩
 
+
 end Reverse
 
 /-! ## Concatenation -/

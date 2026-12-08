@@ -11,6 +11,23 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Produc
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -77,6 +94,9 @@ lemma le_internalSetDist_of_dilateM (M : LSCMetric) {r : ℝ} (hr : 0 < r) (V : 
     _ = M.internal V (x, y) := by rw [hint, ex, ey]
 
  
+
+
+
 
 theorem chain_scale (M₁ M₂ : LSCMetric) {r ρ R : ℝ} (hr : 0 < r) (hrR : r ≤ R) (hρ0 : 0 < ρ)
     (hρ : ρ ≤ r / 16) {Y L K : ℝ≥0∞}

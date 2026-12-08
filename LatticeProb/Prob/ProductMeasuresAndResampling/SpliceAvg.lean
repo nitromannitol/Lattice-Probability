@@ -466,6 +466,8 @@ theorem integral_abs_spInt_sub_le_of_bdd {cS cT : Ω → Ω → Ω}
     (fun ω => hbdd _ (hVm.comp (hsec cS hS.measurable ω)) (fun η => hVb _))
     (fun ω => hbdd _ (hVm.comp (hsec cT hT.measurable ω)) (fun η => hVb _))
 
+
+
 theorem measurePreserving_pairSplice {B C : Type*} [MeasurableSpace B] [MeasurableSpace C]
     (μB : Measure B) (μC : Measure C) [IsProbabilityMeasure μB] [IsProbabilityMeasure μC]
     {cB : B → B → B} {cC : C → C → C}

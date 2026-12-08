@@ -8,7 +8,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Pa
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -58,5 +65,6 @@ theorem exists_selected_component_at_terminal {ι : Type*}
   exact ⟨i, hi, hmem⟩
 
  
+
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators

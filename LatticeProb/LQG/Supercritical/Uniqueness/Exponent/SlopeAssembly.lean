@@ -10,7 +10,15 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Uniqueness
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -22,6 +30,7 @@ namespace SupercriticalLQGUniqueness.Exponent.SlopeAssembly
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
 
 theorem dyadic_median_slope_of_analytic_outputs
     (μ lam : ℕ → ℝ) (C K D : ℝ) (m₀ n₀ : ℕ)
@@ -45,7 +54,9 @@ theorem dyadic_median_slope_of_analytic_outputs
     Exponent.PowerWindow.logb_median_asymptotic μ lam (-L) D hμ hlam
       (by simpa only [neg_neg] using hL) hcmp
 
+
  
+
 
 theorem dyadic_median_slope_of_l1_06_outputs
     (μ lam M₂ : ℕ → ℝ) (C D K : ℝ) (m₀ n₀ : ℕ)
@@ -68,6 +79,7 @@ theorem dyadic_median_slope_of_l1_06_outputs
     hgeomLower hgeomUpper hgeomSecond
   exact dyadic_median_slope_of_analytic_outputs μ lam D K C m₀ n₀ hD
     (fun n => (hMoments n).1) hlam (fun n => (hMoments n).2.1) hlower hsub
+
 
  
 
@@ -109,7 +121,9 @@ theorem logb_recursion_of_l1_11
   ring_nf
   exact le_refl _
 
+
  
+
 
 theorem dyadic_median_slope_of_analytic_summaries
     (μ lam M₂ : ℕ → ℝ) (Cmom Crec Kbad M c Klower : ℝ)
@@ -148,6 +162,7 @@ theorem dyadic_median_slope_of_analytic_summaries
     ((Real.log (2 * Crec) + Crec) / Real.log 2) Klower 8 n₀
     hCmom hD hlam hgeomLower hgeomUpper hgeomSecond hlower hlogrec
 
+
  
 
 theorem slope_of_normalized_error (lam : ℕ → ℝ) (α : ℝ)
@@ -165,7 +180,9 @@ theorem slope_of_normalized_error (lam : ℕ → ℝ) (α : ℝ)
   field_simp
   ring
 
+
  
+
 
 theorem existsUnique_of_reference_slopes
     {Ω₀ : Type*} [MeasurableSpace Ω₀] (P₀ : Measure Ω₀)
@@ -183,6 +200,7 @@ theorem existsUnique_of_reference_slopes
   exact isLFPPExponent_unique ξ Q _ hQ
     (Exponent.Median.isLFPPExponent_of_dyadic_median_slope P₀ hW₀ ξ α hα)
 
+
  
 
 theorem existsUnique_of_normalized_reference_slopes
@@ -197,5 +215,6 @@ theorem existsUnique_of_normalized_reference_slopes
   intro ξ
   obtain ⟨α, hα⟩ := hSlopes ξ
   exact ⟨α, slope_of_normalized_error _ α hα⟩
+
 
 end SupercriticalLQGUniqueness.Exponent.SlopeAssembly

@@ -126,5 +126,6 @@ theorem exists_continuous_modification_of_kernel_half (hW : IsWhiteNoise P W) (F
   simp only [hZ, hft] at this
   exact this
 
+
 end DZZ
 end LQGMetric

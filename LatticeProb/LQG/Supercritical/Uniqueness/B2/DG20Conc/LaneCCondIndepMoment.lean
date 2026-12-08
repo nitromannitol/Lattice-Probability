@@ -21,6 +21,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
 
+
 theorem laneC_conditional_lintegral_eq_of_indep
     {Ω : Type*} {m₁ m₂ : MeasurableSpace Ω}
     [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω]
@@ -51,6 +52,8 @@ theorem laneC_conditional_lintegral_eq_of_indep
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
+
 
 theorem laneC_conditional_coarse_phi_exp_moment_of_indep
     {Ω : Type*} {m₂ : MeasurableSpace Ω}

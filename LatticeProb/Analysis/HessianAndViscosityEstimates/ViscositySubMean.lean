@@ -46,6 +46,7 @@ theorem le_sphereAverage_of_comparison {v : EuclideanSpace ℝ (Fin d) → ℝ}
 
 end Sphere
 
+
 section Polar
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -86,6 +87,7 @@ theorem integrable_polar {h : E → ℝ} (hh : Integrable h μ) :
   rw [smul_inv_smul₀ (norm_ne_zero_iff.mpr x.2)]
 
 end Polar
+
 
 section Ball
 

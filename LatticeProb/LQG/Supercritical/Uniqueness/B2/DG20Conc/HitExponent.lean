@@ -9,6 +9,12 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -21,6 +27,7 @@ def hitExponent (ξ Q : ℝ) : ℝ :=
   if ξ ≤ Q then ξ * Q - ξ ^ 2 / 2 else Q ^ 2 / 2
 
  
+
 
 theorem hitExponent_pos {ξ Q : ℝ} (hξ : 0 < ξ) (hQ : 0 < Q) :
     0 < hitExponent ξ Q := by

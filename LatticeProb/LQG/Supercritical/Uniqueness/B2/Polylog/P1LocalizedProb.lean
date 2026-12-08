@@ -12,6 +12,29 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1PolarJoint
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -257,6 +280,7 @@ lemma ae_heatSmoothing_err_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   simpa only [locErr, plMollifyT_of_mem q _ hε] using this
 
  
+
 
 theorem heatSmoothing_localized_tendsto {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {h : Ω → DistC} (hh : IsNormalizedWholePlaneGFF h P) {q : ℝ}

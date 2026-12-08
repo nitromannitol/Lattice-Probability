@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -42,6 +48,7 @@ theorem laneB_short_crossLen_le_radial_pathLen
   exact hcross.trans (hsub.trans_eq (lfppLen_revPath G))
 
  
+
 
 theorem laneB_short_family_le_annulus_crossLen
     {R : ℝ} (hR : 24 ≤ R) (ξ : ℝ) (f : ℂ → ℝ) :

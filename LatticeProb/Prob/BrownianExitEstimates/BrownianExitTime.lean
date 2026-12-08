@@ -32,6 +32,7 @@ namespace LatticeProb
 
 variable {Ω : Type*}
 
+
 open Classical in
 /-- The first time the motion is at distance at least `A` from `u`. -/
 def exitTime {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)) (u : EuclideanSpace ℝ (Fin d))
@@ -60,6 +61,7 @@ theorem exitTime_le_iff {d : ℕ} {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fi
       exact absurd hle (by simp)
     · rintro ⟨s, -, hA⟩
       exact absurd ⟨s, hA⟩ h
+
 
 theorem measurableSet_comap_exists_le_le_norm [MeasurableSpace Ω] {d : ℕ}
     (B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d))
@@ -133,6 +135,7 @@ theorem coe_exitTimeTrunc_of_le {d : ℕ} (B : ℝ≥0 → Ω → EuclideanSpace
     (h : exitTime B u A ω ≤ (T : ℝ≥0∞)) :
     ((exitTimeTrunc B u A T ω : ℝ≥0) : ℝ≥0∞) = exitTime B u A ω := by
   rw [coe_exitTimeTrunc, inf_eq_left.2 h]
+
 
 /-- The event of having left a closed ball before a time is measurable for the σ-algebra of
 the space. -/

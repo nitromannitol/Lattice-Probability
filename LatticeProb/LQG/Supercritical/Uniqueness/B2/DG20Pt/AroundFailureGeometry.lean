@@ -8,6 +8,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundFourTail
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +22,7 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem around_failure_subset_four_bad
     {Ω : Type} (ξ : ℝ) (φ : Ω → ℂ → ℝ) (c : Ω → ℝ)

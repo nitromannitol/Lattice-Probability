@@ -9,6 +9,10 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_1Geom
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -33,6 +37,9 @@ private theorem mem_outer_sq_dist_le {c z : ℂ} {ρ : ℝ} (_hρ : 0 ≤ ρ)
     _ ≤ 6 * ρ := by linarith
 
  
+
+
+
 
 theorem exists_finite_safe_box_cover
     (U : TopologicalSpace.Opens ℂ) (K₁ K₂ : Set ℂ)

@@ -84,6 +84,7 @@ theorem tree_path_incident_unique (J : CopiedGraph V E) (T : J.SpanningTree)
       .single ⟨e, heF, Or.inr ⟨hep, rfl⟩⟩
     exact hfcut (hedge.trans (monotone havoid))
 
+
 /-- Every nontrivial forest path has an incident selected copy whose deletion separates it. -/
 theorem forest_path_incident_exists (J : CopiedGraph V E) (A : Finset E)
     (ha : ∀ e ∈ A, ¬J.reaches (A.erase e) (J.left e) (J.right e))
@@ -121,6 +122,7 @@ theorem forest_path_incident_exists (J : CopiedGraph V E) (A : Finset E)
               .single ⟨f, Finset.mem_erase.mpr ⟨hfe, hf⟩, hends⟩
             exact hcut (hpy.trans (J.reaches_symm hzy))
   exact (claim h).resolve_left (Ne.symm hne)
+
 
 end
 end LatticeProb.Graph.CopiedGraph

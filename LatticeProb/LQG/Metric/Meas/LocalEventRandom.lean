@@ -377,6 +377,7 @@ theorem aeEventIn_localSigma_of_pieces [MeasurableSpace Ω] {P : Measure Ω} (h 
     AEEventIn P (localSigma h A) E :=
   aeEventIn_localSigma h hA fun n => aeEventIn_hullSigma_of_pieces h A hb n (hE n)
 
+
 end Sigma
 
 end LQGMetric.LocalEvent

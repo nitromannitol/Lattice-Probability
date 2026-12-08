@@ -23,6 +23,7 @@ universe u
 
  
 
+
 theorem laneA2_repaired_rectangle_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Aneg Apos Cneg cNeg Cpos cPos : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 1 ≤ Aneg ∧ 1 ≤ Apos ∧

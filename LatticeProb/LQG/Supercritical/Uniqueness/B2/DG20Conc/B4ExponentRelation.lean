@@ -12,6 +12,21 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Final
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section

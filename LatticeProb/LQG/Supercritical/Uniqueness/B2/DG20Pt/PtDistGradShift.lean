@@ -9,6 +9,7 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Rigid
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem pt_dist_grad_shift_tail :
     ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧

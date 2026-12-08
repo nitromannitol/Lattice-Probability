@@ -284,6 +284,7 @@ theorem state_shift (hD : ShiftDriver v D' D) :
       · simp only [state, initial, hD.eta]
   | t + 1 => step_shift hD (state_shift hD t) t
 
+
 /-! ### The observables -/
 
 theorem particleOdometer_shift (hD : ShiftDriver v D' D) (t : ℕ) (x : Site d) :

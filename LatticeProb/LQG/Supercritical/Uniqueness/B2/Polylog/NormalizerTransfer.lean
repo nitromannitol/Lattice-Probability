@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.TightTransfer
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +22,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
 
 theorem tight_of_comparable_normalizers
     {Ω ι : Type*} [MeasurableSpace Ω] (P : Measure Ω)

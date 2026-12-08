@@ -152,6 +152,7 @@ theorem p412f_propAU
   refine ⟨mem_ball.2 ((mem_ball.1 hb).trans_le ?_), hK⟩
   rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right hm17 h𝕣.le
 
+
 theorem p412f_good_nearU
     {a β κ : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -233,6 +234,7 @@ theorem p412f_good_nearU
   refine hD.mono_right (Set.sdiff_subset_sdiff_left (ball_subset_ball' ?_))
   have := (hxz' e he).2.2
   linarith
+
 
 theorem p412i_good_kU
     {a β κ : ℝ}

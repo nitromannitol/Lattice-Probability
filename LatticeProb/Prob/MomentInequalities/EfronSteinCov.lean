@@ -455,6 +455,7 @@ theorem resampleEnergy_headAvg_le (hGm : Measurable G)
 
 end Head
 
+
 /-! ### The covariance bound -/
 
 theorem sqrt_half_mul_sqrt_half {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -464,6 +465,7 @@ theorem sqrt_half_mul_sqrt_half {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
   have h2 : Real.sqrt (1 / 2) * Real.sqrt (1 / 2) = 1 / 2 :=
     Real.mul_self_sqrt (by norm_num)
   linear_combination (Real.sqrt a * Real.sqrt b) * h2
+
 
 /-- **The covariance form of the Efron-Stein inequality.**  The covariance of
 two square-integrable functions of independent coordinates is at most the

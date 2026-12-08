@@ -7,7 +7,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonalCost.Fo
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -194,5 +199,6 @@ theorem inwardMap_closed_to_open (a : ℝ) (ha0 : 0 < a) (ha : a ≤ 1/256)
     inwardMap a z ∈ Exponent.PolygonalCost.openSquareAnnulus :=
   clearedSquareAnnulus_subset_open a ha0 _
     (inwardMap_closed_to_cleared a ha0.le ha hz)
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

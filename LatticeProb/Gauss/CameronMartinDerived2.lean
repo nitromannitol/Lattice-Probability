@@ -23,6 +23,7 @@ section CMBase
 open MeasureTheory ProbabilityTheory Metric Set Laplacian
 open scoped ENNReal ContDiff
 
+
 /-- The test function `q_f = -(2π)⁻¹ Δ f` (Euclidean Laplacian), with `Δ` Mathlib's `Laplacian.laplacian`. -/
 noncomputable def cmTestFn (f : ℂ → ℝ) (y : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * Δ f y
@@ -57,6 +58,8 @@ theorem integral_log_norm_mul_cmTestFn {f : ℂ → ℝ} (hf : ContDiff ℝ (⊤
   simp only [cmTestFn, newtonKernel]
   ring
 
+
+
 /-- The truncated logarithm profile `w ↦ |log ‖w‖|` on `closedBall 0 (R+1)`, zero outside. -/
 noncomputable def logDomProfile (R : ℝ) (w : ℂ) : ℝ :=
   (closedBall (0 : ℂ) (R + 1)).indicator (fun w => ‖Real.log ‖w‖‖) w
@@ -89,6 +92,7 @@ theorem norm_log_mul_le_logDomProfile {q : ℂ → ℝ} {M R : ℝ} (hM : 0 ≤ 
       linarith [not_le.mp h]
     rw [hqR y hy, mul_zero, norm_zero]
     exact mul_nonneg hM (logDomProfile_nonneg R _)
+
 
 /-- Circle average over the unit circle, unfolded to the interval integral of `f (circleMap 0 1 θ)`. -/
 theorem realCircleAverage_zero_one (g : ℂ → ℝ) :
@@ -173,6 +177,7 @@ theorem integral_posLog_mul_cmTestFn {f : ℂ → ℝ} (hf : ContDiff ℝ (⊤ :
         rw [integral_neg, realCircleAverage_zero_one, ← intervalIntegral.integral_of_le (by positivity)]
         ring
 
+
 /-- Pointwise domination of `log‖c - y‖ q(y)` for `‖c‖ ≤ K`, against the profile with radius `R + K`. -/
 theorem norm_log_mul_le_logDomProfile' {q : ℂ → ℝ} {M R K : ℝ} (hM : 0 ≤ M) (hqM : ∀ y, ‖q y‖ ≤ M)
     (hqR : ∀ y, R < ‖y‖ → q y = 0) {c : ℂ} (hc : ‖c‖ ≤ K) (y : ℂ) :
@@ -216,6 +221,7 @@ theorem wholePlaneCov_eq_of_ne {x y : ℂ} (h : y ≠ x) :
     rw [norm_ne_zero_iff, sub_ne_zero]; exact fun h' => h h'.symm
   rw [Real.log_div (mul_pos hx hy).ne' hxy, Real.log_mul hx.ne' hy.ne', log_max_one_eq_posLog (norm_nonneg _),
     log_max_one_eq_posLog (norm_nonneg _)]
+
 
 /-- Uniform bounds for `q_f`: bounded by `M`, vanishing outside `closedBall 0 R`. -/
 theorem cmTestFn_bounds {f : ℂ → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hc : HasCompactSupport f) :
@@ -263,6 +269,7 @@ theorem integral_wholePlaneCov_mul_cmTestFn {f : ℂ → ℝ} (hf : ContDiff ℝ
         rw [integral_const_mul, hq0, integral_posLog_mul_cmTestFn hf hc,
           integral_log_norm_mul_cmTestFn hf hc x]
         ring
+
 
 /-! ### Gaussian tilt of a centered Gaussian pair -/
 
@@ -535,6 +542,7 @@ theorem law_shift {T : Type*} {Y : T → Ω → ℝ} (hY : IsGaussianProcess Y P
 
 end Law
 
+
 /-! ### Assembly helpers -/
 
 section Assembly
@@ -631,6 +639,7 @@ theorem isProbabilityMeasure_tilt {P : Measure Ω} [IsProbabilityMeasure P] {X :
   simp
 
 end Assembly
+
 
 /-! ### The derived Cameron-Martin reweighting -/
 
@@ -778,8 +787,10 @@ section CMMutualAbsCont
 open MeasureTheory Set
 open scoped ENNReal
 
+
 open MeasureTheory Set
 open scoped ENNReal
+
 
 /-- The evaluation of a distribution on the test functions of `univ`, as a function on the index type
 `LocalFieldTest univ`. -/
@@ -851,6 +862,7 @@ theorem cameronMartinGFFMutualAbsCont_of_reweighting
     have h1 : P' ((fun ω => addFunPairing (hC ω) g) ⁻¹' (cmDerivedEval ⁻¹' B')) = 0 := hP'P h0
     rw [← hEq] at h1
     exact h1
+
 
 /-- Binder-free form: the reweighting input is the theorem `cameronMartinGFFReweighting_derived`. -/
 theorem cameronMartinGFFMutualAbsCont_derived : CameronMartinGFFMutualAbsCont.{u} :=

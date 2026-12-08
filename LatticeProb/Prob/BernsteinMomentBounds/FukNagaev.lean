@@ -563,6 +563,7 @@ theorem fukNagaev_trunc {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : M
           + ENNReal.ofReal (2 * Real.exp (-(t ^ 2 / 32) / (B ^ 2 + τ * t / 6))) :=
         (add_assoc _ _ _).symm
 
+
 /-! ### The Fuk-Nagaev inequality -/
 
 /-- The constant of the polynomial term. -/
@@ -797,6 +798,7 @@ theorem fukNagaev_bound {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : M
       ring
     rw [hexpand]
     linarith [hmidle, hexple, hexpnn]
+
 
 /-- The one-sided form of the Fuk-Nagaev inequality. -/
 theorem fukNagaev_bound_one_sided {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P : Measure Ω)

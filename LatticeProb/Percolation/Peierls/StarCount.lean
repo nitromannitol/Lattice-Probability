@@ -173,6 +173,7 @@ theorem xmh_grow {F : Set (Site d)} (hF : xmh_SConn F) {p : Site d} (hp : p ∈ 
     · rw [Finset.coe_insert]
       exact xmh_SConn_insert hF'conn haF' hab
 
+
 /-! ### King adjacency as a graph -/
 
 /-- King adjacency as a simple graph on the lattice. -/

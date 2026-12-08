@@ -12,6 +12,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
 
 @[expose] public section
 
+
+
 open Set unitInterval
 
 namespace LatticeProb.Topology

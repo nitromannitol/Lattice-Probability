@@ -204,4 +204,6 @@ theorem dg_tail_unif {V : Opens ℂ} {K : Set ℂ} (hK : IsCompact K) (hKV : K �
   have : -(1 / (4 * B)) * (A / 2) ^ 2 = -(1 / (16 * B)) * A ^ 2 := by field_simp; ring
   rw [this]; ring
 
+
+
 end LQGMetric.CONF

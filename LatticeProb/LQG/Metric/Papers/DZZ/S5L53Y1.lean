@@ -49,6 +49,7 @@ open WhiteNoise GMCIdent
 
 section Law
 
+
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω}
   {P' : Measure Ω'} {W : WNSpace → Ω → ℝ} {W' : WNSpace → Ω' → ℝ}
 

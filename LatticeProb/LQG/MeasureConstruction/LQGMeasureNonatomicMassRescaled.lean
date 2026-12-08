@@ -112,6 +112,7 @@ theorem exists_square_preimage {R : ℝ} (hR : 0 < R) {w : ℂ} (hw : w ∈ clos
       field_simp
       ring
 
+
 /-- Ding-Gwynne Lemma 3.8 on `closedBall 0 R`, from the bound on the unit square for the affine image of the field. The additive constant `h_{2R}(-R(1+i))` is centred
 Gaussian, so `e^{γ h_{2R}(-R(1+i))} ∈ [r^{γc₀}, r^{-γc₀}]` with polynomially high probability; the slack `β⁺ < β⁺'`,
 `β⁻' < β⁻` absorbs it and the constants. -/
@@ -380,4 +381,5 @@ theorem rescaledBallMassUniformStep_lp
           _ = max C 0 * mixMass.toReal * ((k : ℝ) + 1) ^ 2 * r ^ p := by ring
 
 end LatticeProb.LQG.LQGMeasureNonatomicMass
+
 

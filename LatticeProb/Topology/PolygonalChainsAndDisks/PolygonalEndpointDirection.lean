@@ -13,6 +13,8 @@ public import Mathlib.Order.Interval.Set.Infinite
 
 @[expose] public section
 
+
+
 open Set Metric
 namespace LatticeProb.Topology.PolygonalParity
 

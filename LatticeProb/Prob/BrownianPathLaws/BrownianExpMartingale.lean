@@ -54,6 +54,7 @@ theorem brownian_indep_filtration_sub (hB : IsPreBrownianReal B P)
   rw [h1]
   exact (indep_of_indep_of_le_left h hle).symm
 
+
 /-- The exponential moment of a pre-Brownian motion is finite. -/
 theorem brownian_integrable_exp_mul (hB : IsPreBrownianReal B P) (a : ℝ) (t : ℝ≥0) :
     Integrable (fun ω => Real.exp (a * B t ω)) P :=
@@ -134,6 +135,7 @@ theorem martingale_exp_drift (hB : IsPreBrownianReal B P)
     rw [hsplit]
     filter_upwards [hmul, hcond] with ω h1 h2
     rw [h1, Pi.mul_apply, h2, hDmean, mul_one]
+
 
 theorem integral_exp_drift (hB : IsPreBrownianReal B P) (c : ℝ) (t : ℝ≥0) :
     ∫ ω, Real.exp (-(2 * c) * (B t ω + c * t)) ∂P = 1 := by

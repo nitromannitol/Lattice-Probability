@@ -6,7 +6,25 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -232,5 +250,7 @@ theorem longTiles_count {ξ : ℝ} (hξ : 0 ≤ ξ) {φ : ℂ → ℝ} (hφ : Co
     _ ≤ ∑ e ∈ famEdges G, 16 * segCost ξ φ (famA G e) (famB G e) :=
         Finset.sum_le_sum fun e _ => sum_segCostIn_block_le ha _ ξ hφ _ _
     _ = 16 * G.cost ξ φ := by rw [← Finset.mul_sum, famCost_eq_segments]
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

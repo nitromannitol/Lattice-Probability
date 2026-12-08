@@ -131,6 +131,8 @@ theorem pi_sq_norm_phi_sub_eta_subband_le {ξ : ℝ} (hξ : 0 < ξ) {x : ℂ}
     _ ≤ 2 * Real.exp (-m) * Real.log 4 :=
         mul_le_mul_of_nonneg_left hlog (by positivity)
 
+
+
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 
 /-- Increments of the sub-band difference `ĥ_a^b − η_a^b` (Lemma 2.5 for `ĥ` and `η`, as in

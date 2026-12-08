@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- `X` is a continuous version of the heat-kernel mollification `h*_ε = h * p_{ε²/2}` of the
 random distribution `h` (DG (1.2), l. 284–288; l. 302 for a GFF plus a bounded continuous
 function): for each `z`, almost surely `X ω z` is the limit of the pairings of `h ω` with the

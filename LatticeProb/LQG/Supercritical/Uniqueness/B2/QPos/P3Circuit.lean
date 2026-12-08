@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3TubeGeom
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -99,6 +104,7 @@ theorem segBox_5 (hj : 1 ≤ j) (hv : SegBox (1024 * j) (129 * j) z 5 v) :
 end Boxes
 
  
+
 
 theorem tube_circuit (j : ℕ) (hj : 1 ≤ j) (z : ℤ × ℤ)
     (hz : 41 * (1024 * (j : ℤ)) ≤ z.1 ∧ z.1 ≤ 43 * (1024 * (j : ℤ)) ∧ |z.2| ≤ 1024 * (j : ℤ))

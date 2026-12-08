@@ -57,6 +57,7 @@ theorem iterate_Q_delta0_le_div_pow_of_le_graphNorm (hd : 1 ≤ d) :
     (by rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ (by norm_num), one_pow, one_mul])
   exact le_trans (mul_le_mul_of_nonneg_left hstep (pow_nonneg (by norm_num) _)) (le_of_eq hmul)
 
+
 -- 1D lazy local CLT lower bound.  P1 m k = srwHeat 1 (2m) ![2k] (srwHeat_one_two_mul, reversed);
 -- exists_srwHeat_one_sub_gauss_le_int with ε := exp(-A²)/2: √(πm) P1 m k ≥ exp(-k²/m) - ε
 -- ≥ exp(-A²)/2 (k² ≤ A² m, Real.exp_le_exp); c := exp(-A²)/(2√π); Real.sqrt_mul.
@@ -101,6 +102,7 @@ private theorem exists_const_le_P1_of_le_sqrt_mul (A : ℝ) (hA : 0 < A) :
     ring)
   rw [heq]
   exact h3
+
 
 -- Counting: {c : Fin r → Fin d | c t = i} has d^r / d elements.  Sum over c of the indicator
 -- via Fintype.sum_pow / Finset.prod_univ_sum style factorisation, or by the equivalence
@@ -151,6 +153,7 @@ private theorem sum_ite_eq_eq_pow_div (hd : 1 ≤ d) (r : ℕ) (t : Fin r) (i : 
   rw
       [sum_ite_eq_fiber_eq_card t i, card_fiber_eq_pow_sub_one t i, cast_pow_sub_one_eq_pow_div hr
           hd0]
+
 
 -- Same with two distinct coordinates t ≠ t' fixed: d^r / d^2.
 /-- Implementation lemma for `sum_ite_eq_eq_pow_div_sq`. -/
@@ -212,6 +215,7 @@ private theorem sum_ite_eq_eq_pow_div_sq (hd : 1 ≤ d) (r : ℕ) {t t' : Fin r}
     (i : Fin d) :
     ∑ c : Fin r → Fin d, (if c t = i ∧ c t' = i then (1 : ℝ) else 0) = (d : ℝ) ^ r / d ^ 2 := by
   exact sum_ite_eq_eq_pow_div_sq' hd r htt i
+
 
 -- Chebyshev input: expand (cnt - r/d)^2 with cnt = ∑_t 1{c t = i} (unfold cnt, Nat.cast_sum),
 -- Finset.sum_comm, sum_ite_eq_eq_pow_div, sum_ite_eq_eq_pow_div_sq (diagonal t = t' separately:
@@ -334,6 +338,7 @@ private theorem sum_sq_cnt_sub_div_le (hd : 1 ≤ d) (r : ℕ) (i : Fin d) :
   rw [e1, e2, e3, e4, e5]
   exact hfinal
 
+
 -- Balanced schedules carry at least half the mass for r ≥ 8 d^2:
 -- 1{∃ i, cnt c i < r/(2d)} ≤ ∑_i (cnt c i - r/d)^2 / (r/(2d))^2 (for such i, r/d - cnt ≥ r/(2d));
 -- sum over c with sum_sq_cnt_sub_div_le: ≤ d · d^r (r/d) (2d/r)^2 = 4 d^2 d^r / r ≤ d^r/2.  SPLIT?
@@ -409,6 +414,7 @@ private theorem sum_ite_exists_cnt_lt_le_half_pow (hd : 1 ≤ d) (r : ℕ) (hr :
         (by rw [Finset.sum_comm])
     _ ≤ (d : ℝ) * (((d : ℝ) ^ r * (r : ℝ) / (d : ℝ)) / (r / (2 * d)) ^ 2) := hs2
     _ ≤ (d : ℝ) ^ r / 2 := hs3
+
 
 -- Per-schedule bound: K (cnt c) w = ∏_i P1 (cnt c i) (w i) (unfold K); each factor
 -- ≥ c/√(cnt c i) ≥ c/(√2 s) by the 1D bound (hP1) since cnt c i ≥ m₀,
@@ -486,6 +492,7 @@ private theorem const_div_pow_le_prod_P1 (hd : 1 ≤ d) (c₁ : ℝ) (hc₁ : 0 
   rw [← hconst]
   refine Finset.prod_le_prod₀ (fun i _ => ?_) (fun i _ => hprod i)
   exact div_nonneg hc₁.le (le_of_lt (mul_pos (Real.sqrt_pos.mpr (by norm_num)) hsR))
+
 
 -- Pointwise: by_cases on the `∃ i, ...` (if_pos: sub_self, mul_zero, hF0 c; if_neg: sub_zero,
 -- mul_one, push_neg gives ∀ i, n/(2d) ≤ cnt c i, then hβ c).

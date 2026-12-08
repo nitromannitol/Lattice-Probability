@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 
+
+
 namespace LatticeProb.LinearAlgebra
 open scoped BigOperators
 

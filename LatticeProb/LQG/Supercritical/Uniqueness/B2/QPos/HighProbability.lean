@@ -20,6 +20,8 @@ namespace SupercriticalLQGUniqueness.B2.QPos
 
  
 
+
+
 theorem upper_annulus_shifted_quantile_window
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)

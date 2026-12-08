@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundBoxRate
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +21,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem around_four_bad_tail_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

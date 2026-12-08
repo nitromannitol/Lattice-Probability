@@ -13,6 +13,8 @@ public import LatticeProb.LinearAlgebra.Matrix.RootColumnExpansion
 
 @[expose] public section
 
+
+
 namespace LatticeProb.LinearAlgebra
 
 open Matrix

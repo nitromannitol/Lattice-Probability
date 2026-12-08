@@ -80,6 +80,7 @@ theorem twoRootForest_reaches_iff (J : CopiedGraph V E) (u v : V)
       exact ((twoRootForest_cover J u v F x).resolve_left hx).trans
         (reaches_symm J ((twoRootForest_cover J u v F y).resolve_left hy))
 
+
 /-- Acyclicity, coverage by two roots, and separation give the exact rooted predicate. -/
 theorem twoRootForest_of_cover (J : CopiedGraph V E) (A : Finset E) (u v : V)
     (ha : ∀ e ∈ A, ¬J.reaches (A.erase e) (J.left e) (J.right e))
@@ -143,6 +144,7 @@ theorem twoRootForest_reroot (J : CopiedGraph V E) (a b u v : V)
       (fun hx => hx.trans (reaches_symm J hu))
       (fun hx => hx.trans (reaches_symm J hv))
   · exact (hs (hu.trans (reaches_symm J hv))).elim
+
 
 end
 end LatticeProb.Graph.CopiedGraph

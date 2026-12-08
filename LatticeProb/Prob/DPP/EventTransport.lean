@@ -11,6 +11,7 @@ public import LatticeProb.Prob.DPP.OrderedAtoms
 
 @[expose] public section
 
+
 namespace LatticeProb.DPP
 open scoped BigOperators Classical
 noncomputable section

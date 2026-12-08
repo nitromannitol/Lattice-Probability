@@ -9,7 +9,24 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -260,5 +277,7 @@ theorem short_block_loop {a : ℝ} (ha : 0 < a) (ij : ℤ × ℤ) {ι : Type*} (
   · exact hc₁' ⟨z, hzKB, h⟩
   · exact hd₂' ⟨z, hzKB, h⟩
   · exact hc₂' ⟨z, hzKB, h⟩
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

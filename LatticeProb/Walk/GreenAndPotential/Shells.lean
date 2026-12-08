@@ -119,6 +119,7 @@ theorem sum_box_radial (f : ℕ → ℝ) (n : ℕ) :
       rw [hconst]
       ring
 
+
 /-! ### The size of a shell -/
 
 theorem pow_sub_pow_le {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (n : ℕ) :

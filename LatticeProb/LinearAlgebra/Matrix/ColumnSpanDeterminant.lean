@@ -10,6 +10,8 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 @[expose] public section
 
+
+
 namespace Matrix
 open scoped Classical BigOperators
 noncomputable section

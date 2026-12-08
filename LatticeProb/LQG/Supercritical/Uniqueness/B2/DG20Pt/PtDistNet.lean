@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.L23Disc
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +20,8 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem exists_pt_dist_net (V : Set ℂ) (hV : Bornology.IsBounded V) :
     ∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ∃ F : Finset ℂ,

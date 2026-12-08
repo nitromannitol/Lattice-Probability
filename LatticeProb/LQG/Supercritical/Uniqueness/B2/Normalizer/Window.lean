@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Path
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

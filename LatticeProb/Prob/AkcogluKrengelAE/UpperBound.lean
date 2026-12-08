@@ -33,6 +33,7 @@ theorem measurePreserving_smul_action {d : ℕ} {μ : Measure Ω} (τ : Site d �
   intro z w ω
   rw [smul_add, hτadd]
 
+
 omit [MeasurableSpace Ω] in
 /-- The trivial case `k = 0` of the grid bound: `f` of the empty cube is at most `0`. -/
 theorem boxFun_cube_zero_le {d : ℕ} (hd : 1 ≤ d) {f : Finset (Site d) → Ω → ℝ} {C : ℝ}
@@ -167,6 +168,7 @@ theorem tendsto_pow_div_mul_div_pow_one' (d : ℕ) {m : ℕ} (hm : 1 ≤ m) :
     Tendsto (fun n : ℕ => ((n / m * m : ℕ) : ℝ) ^ d / (n : ℝ) ^ d) atTop (𝓝 1) := by
   exact tendsto_pow_div_mul_div_pow_one d hm
 
+
 /-- If the grid average of `cubeRatio f m` converges a.e. to `G`, then a.e. `limsup_n cubeRatio f n
 ≤ G`, by passing `cubeRatio_le_gridAvg_add_defect` to the limit along `n / m → ∞` and the defect
 term to `0`. -/
@@ -204,6 +206,7 @@ theorem ae_limsup_cubeRatio_le {d : ℕ} (hd : 1 ≤ d) {μ : Measure Ω} {f : F
   have hcob : IsCoboundedUnder (· ≤ ·) atTop (fun n : ℕ => cubeRatio f n ω) :=
     (isBoundedUnder_ge_of fun n => (cubeRatio_nonneg_le hd hC n ω).1).isCoboundedUnder_le
   exact hlim'.limsup_eq ▸ limsup_le_limsup hle hcob hlim'.isBoundedUnder_le
+
 
 /-- `limsup_n cubeRatio f n` is integrable, being measurable and valued in `[0, C]`. -/
 theorem integrable_limsup_cubeRatio {d : ℕ} (hd : 1 ≤ d) {μ : Measure Ω}

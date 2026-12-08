@@ -20,6 +20,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
 theorem laneB_coarseIndex_add_one_le (Q : PsiParams) (K : ℕ)
     (hε : Q.ε₀ ≤ 1) (hK : 2 ≤ K) :
     laneBCoarseIndex Q K + 1 ≤ K := by

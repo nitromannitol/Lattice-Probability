@@ -84,6 +84,7 @@ theorem abs_sub_le_sum_lip (F : (Fin N → ℝ) → ℝ) (ℓ : Fin N → ℝ)
   rw [← Fin.sum_univ_eq_sum_range g N]
   exact Finset.sum_congr rfl fun i _ => by simp [hg]
 
+
 /-! ### Sub-Gaussian on a range, with the range set by a gap -/
 
 /-- A centred variable with an exponential moment of order `θ` is sub-Gaussian on
@@ -163,6 +164,7 @@ theorem subGaussianOn_of_exp_moment_gap {Ω : Type*} [MeasurableSpace Ω] (μ : 
   refine le_trans hkey ?_
   have := Real.add_one_le_exp (4 * K / δ ^ 2 * s ^ 2)
   linarith
+
 
 /-! ### The one-variable step: a centred Lipschitz function of one coordinate -/
 
@@ -272,6 +274,7 @@ theorem subGaussianOn_centred_lip (ν : Measure ℝ) [IsProbabilityMeasure ν] (
   rw [← hcast1, ← hcast2]
   exact subGaussianOn_of_exp_moment_gap ν W hWm (θ₀ / L) (Real.exp K * K) (δ / L)
     (by positivity) (by gcongr) hexpW hKW hintW hmeanW
+
 
 /-! ### Integrability of the exponential, and the head-tail split -/
 
@@ -450,6 +453,7 @@ theorem integrable_of_lip (ν : Measure ℝ) [IsProbabilityMeasure ν]
     simpa using h2
   linarith
 
+
 /-! ### The exponential concentration inequality -/
 
 /-- Part (d) of the weighted exponential concentration bound, by induction on the coordinates: the
@@ -627,6 +631,7 @@ theorem exp_conc_pi (ν : Measure ℝ) [IsProbabilityMeasure ν] (θ₀ K δ : �
             congr 1
             ring
 
+
 /-! ### Two leaf facts used by the square-function induction -/
 
 /-- Jensen for the square: the square of an integral is at most the integral of
@@ -665,6 +670,7 @@ theorem measurable_update_pair (i : Fin N) :
       exact Function.update_of_ne h _ _
     rw [he]
     exact (measurable_pi_apply j).comp measurable_fst
+
 
 /-- The mean squared difference of an independent pair is twice the variance. -/
 

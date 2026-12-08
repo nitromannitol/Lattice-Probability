@@ -11,6 +11,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PolygonCofinalit
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -56,6 +62,7 @@ theorem laneC_chord_cost_le_mul_distance
       simpa only [mul_comm] using mul_le_mul_left hlow (ENNReal.ofReal (1 + δ))
 
  
+
 
 theorem laneC_sampled_polygon_cost_le
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

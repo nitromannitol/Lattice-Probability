@@ -9,6 +9,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +23,8 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem around_loop_of_four_admPaths
     (A : EuclideanAnnulus) (ξ : ℝ) (φ : ℂ → ℝ)

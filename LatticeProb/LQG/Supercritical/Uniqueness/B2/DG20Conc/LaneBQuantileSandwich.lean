@@ -21,6 +21,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
 theorem laneB_quantile_sandwich
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)

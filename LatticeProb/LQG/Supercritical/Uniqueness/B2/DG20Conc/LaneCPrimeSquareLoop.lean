@@ -24,6 +24,7 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
 
+
 theorem laneC_four_prime_wide_open_loop {ξ : ℝ} {f : ℂ → ℝ}
     {top bot left right : ℝ → ℂ}
     (htop : AdmPath (laneCPrimeWideRect 0).toSet

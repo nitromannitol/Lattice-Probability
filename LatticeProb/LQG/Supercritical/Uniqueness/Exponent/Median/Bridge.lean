@@ -13,6 +13,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Inputs.WhiteNois
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -107,6 +110,7 @@ theorem octave_crossing_cdf_bounds
               ENNReal.ofReal (Real.exp (|ξ| * d)) * a} + P bad :=
         measure_union_le _ _
       _ ≤ _ := by simpa only [d] using add_le_add_right hbad _
+
 
  
 
@@ -307,5 +311,6 @@ theorem dyadic_crossing_quantile_cdf
       exact ENNReal.le_ofReal_iff_toReal_le (hfin ω) hqhi.le
     rw [he]
     exact hhigh
+
 
 end SupercriticalLQGUniqueness.Exponent.Median

@@ -22,6 +22,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalParityGeomet
 
 @[expose] public section
 
+
+
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity
 
@@ -50,6 +52,7 @@ theorem sub_apply (x y : Plane) (i : Fin 2) : (x - y) i = x i - y i := rfl
 theorem norm_sq_eq (x : Plane) : ‖x‖ ^ 2 = x 0 ^ 2 + x 1 ^ 2 := by
   rw [EuclideanSpace.real_norm_sq_eq]
   simp only [Fin.sum_univ_two]
+
 
 /-- Addition acts coordinatewise on the Euclidean plane. -/
 theorem add_apply (x y : Plane) (i : Fin 2) : (x + y) i = x i + y i := rfl

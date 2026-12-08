@@ -101,6 +101,7 @@ lemma tsum_exp_neg_le {β : ℝ} (hβ : 1 ≤ β) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ}
 
+
 set_option maxHeartbeats 1000000 in
 /-- **DDDF Proposition 5 for `X_{a,b}`** (DDDF l. 476–480, "for some `C > 0` (depending only on
 `a` and `b`)"): `P(X_{a,b} ≥ x) ≤ C e^{−cx²}`, `X_{a,b} = sup_n ‖φ_{0,n} − ψ_{0,n}‖_{R_{a,b}}`

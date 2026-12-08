@@ -288,4 +288,5 @@ theorem gm_T42_fixedS {b β θ ν ζ : ℝ} (hb : 0 < b) (hθ : 0 < θ) (hθβ :
     (by linarith) (fun r hr => (hRadsI r hr).2) hfar hRegG ?_
   exact key
 
+
 end LQGMetric.GM

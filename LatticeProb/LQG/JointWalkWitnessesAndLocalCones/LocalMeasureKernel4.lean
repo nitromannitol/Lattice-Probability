@@ -400,6 +400,7 @@ theorem clauseA_rooted {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsPro
     hR (rootedHc γ z (hcirc ω)) hcont' (μz ω) hμω hKs T
     (fun y => decode (fun n => localCoord c hR (d n) y)) ((campbellReferenceObs γ α (ball c R) (hC ω) z).2) hF
 
+
 end Rooted
 
 end LocalDecoderCommon

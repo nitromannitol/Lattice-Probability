@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FourBa
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -76,5 +81,6 @@ theorem polyAnnularCost_le_fourBand (a : ℚ) (ha0 : 0 < a)
   obtain ⟨P, hP, hcost⟩ := fourBand_open_polygon_le a ha0 ha ξ G hξ hG0
     f hf hfd hG hB hT hL hR hη
   exact (iInf_le_of_le P (iInf_le _ hP)).trans hcost
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

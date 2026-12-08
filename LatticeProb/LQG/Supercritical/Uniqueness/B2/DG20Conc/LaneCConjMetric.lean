@@ -33,6 +33,7 @@ open scoped ComplexConjugate
 
  
 
+
 def laneCConjMetric (D : ContMetric) : ContMetric :=
   ⟨D.1.comp ⟨fun p => (conj p.1, conj p.2),
       (continuous_conj.comp continuous_fst).prodMk

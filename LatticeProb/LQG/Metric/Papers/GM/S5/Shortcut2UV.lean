@@ -117,6 +117,7 @@ lemma range_geod_subset_ball_m2m2 {e : ContMetric} (hlen : e.IsLength) {u v : �
   rw [lt_div_iff₀ hκ0] at hq'
   linarith
 
+
 section uv
 
 variable {d₀ e₀ d₁ e₁ : ContMetric} {ξ : ℝ} {f : C(ℂ, ℝ)}

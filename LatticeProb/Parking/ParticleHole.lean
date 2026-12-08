@@ -118,6 +118,7 @@ instance {d : ℕ} : Std.Trichotomous (labelLT (d := d)) :=
 
 instance {d : ℕ} : Std.Irrefl (labelLT (d := d)) := ⟨labelLT_irrefl⟩
 
+
 /-- The particles active at `y` after round `t`, among the candidates. -/
 def activeAt {d : ℕ} (D : Driver d) (S : State d) (t : ℕ) (y : Site d) : Finset (Label d) :=
   (candidates D.eta y t).filter fun p => S.active p ∧ S.pos p = y

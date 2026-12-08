@@ -224,4 +224,5 @@ theorem eq_single_of_graphNorm_eq_one {u : Site d} (hu : graphNorm u = 1) :
       exact hzero k (by simp [hk])
     simp [hk, Int.natAbs_eq_zero.mp hk']
 
+
 end LatticeProb

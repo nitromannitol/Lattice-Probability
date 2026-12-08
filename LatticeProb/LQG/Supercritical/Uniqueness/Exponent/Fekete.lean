@@ -6,6 +6,9 @@ public import LatticeProb.LQG.Metric.Papers.DZZ.S5Sub
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -15,6 +18,7 @@ open Filter Topology
 namespace SupercriticalLQGUniqueness.Exponent.Fekete
 
 variable {a : ℕ → ℝ} {C θ B : ℝ} {k₀ : ℕ}
+
 
 private lemma greedy_bound_local (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC : 0 ≤ C) (hnn : ∀ n, 0 ≤ a n)
     (hB0 : 0 ≤ B)
@@ -128,6 +132,8 @@ private lemma greedy_bound_local (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC : 0 ≤ C)
         have : (n : ℝ) * S = k * S + r * S := by rw [hnr]; ring
         linarith
 
+
+
 private lemma log_mul_rpow_neg_tendsto_zero (hθ : 0 < θ) :
     Tendsto (fun n : ℕ => (Nat.log 2 n : ℝ) * (n : ℝ) ^ (-θ)) atTop (𝓝 0) := by
   have h1 : Tendsto (fun y : ℝ => Real.log y / y ^ θ) atTop (𝓝 0) :=
@@ -145,6 +151,7 @@ private lemma log_mul_rpow_neg_tendsto_zero (hθ : 0 < θ) :
         mul_le_mul_of_nonneg_right hl (by positivity)
     _ = 1 / Real.log 2 * (Real.log n / (n : ℝ) ^ θ) := by
         rw [Real.rpow_neg hn0.le]; ring
+
 
 private lemma upper_linear_of_near_subadd (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC : 0 ≤ C)
     (hzero : a 0 = 0) (hnn : ∀ n, 0 ≤ a n)
@@ -202,6 +209,7 @@ private lemma upper_linear_of_near_subadd (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC :
       linarith
     exact (div_le_iff₀ hn0).mp hle
 
+
 private lemma fekete_of_dzz_error (a : ℕ → ℝ) (C θ K : ℝ) (k₀ : ℕ)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hC : 0 ≤ C) (hk₀ : 1 ≤ k₀)
     (hlower : ∀ n : ℕ, 1 ≤ n → -K * (n : ℝ) ≤ a n)
@@ -239,6 +247,7 @@ private lemma fekete_of_dzz_error (a : ℕ → ℝ) (C θ K : ℝ) (k₀ : ℕ)
   simp only [b, hne, ↓reduceIte]
   field_simp
   ring
+
 
  
 
@@ -285,6 +294,7 @@ theorem fekete_two_thirds_error (a : ℕ → ℝ) (C K : ℝ) (m₀ n₀ : ℕ)
   intro m k hm hk hn
   convert hsub m k hm hk hn using 1; norm_num
 
+
  
 
 theorem fekete_two_thirds_error_of_eventual_lower (a : ℕ → ℝ) (C K : ℝ) (m₀ n₀ : ℕ)
@@ -311,5 +321,6 @@ theorem fekete_two_thirds_error_of_eventual_lower (a : ℕ → ℝ) (C K : ℝ) 
     · have hln := hN n (Nat.le_of_not_gt hnN)
       nlinarith [mul_le_mul_of_nonneg_right hK' hnpos.le]
   exact fekete_two_thirds_error a C K' m₀ n₀ hC hglobal hsub
+
 
 end SupercriticalLQGUniqueness.Exponent.Fekete

@@ -8,6 +8,11 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -29,6 +34,7 @@ theorem laneC_holder_conjugate (ζ : ℝ) (hζ : 0 < ζ) :
     ring
 
  
+
 
 theorem laneC_conditional_holder_at
     {Ω : Type*} [MeasurableSpace Ω] (κ : Measure Ω)

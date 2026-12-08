@@ -113,6 +113,7 @@ theorem tail_iSup_abs_box {x₀ : ℂ} {b : ℝ} (hb : 0 < b) {G : ℂ → Ω �
   rw [div_pow, div_pow]
   field_simp
 
+
 /-- Every `t ∈ [0,1]` lies in some `[i/n, (i+1)/n]`, `i < n`. -/
 lemma exists_mem_grid {n : ℕ} (hn : 0 < n) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     ∃ i : Fin n, (i : ℝ) / n ≤ t ∧ t ≤ (i : ℝ) / n + 1 / n := by

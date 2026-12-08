@@ -22,6 +22,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
+
 theorem laneB_Xbig_real_gaussian_tail_uniform (Q : PsiParams) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

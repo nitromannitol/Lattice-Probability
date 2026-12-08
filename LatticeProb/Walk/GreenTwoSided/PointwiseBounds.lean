@@ -15,6 +15,7 @@ public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
 
 @[expose] public section
 
+
 /-!
 # Pointwise heat-kernel bounds
 
@@ -47,6 +48,7 @@ private theorem rpow_half_le_one_add_pow (y : ℝ) (hy : 0 ≤ y) : y ^ ((d : �
     have h2 : (0:ℝ) ≤ y ^ d := pow_nonneg hy d
     linarith
 
+
 -- (1 + y^d) e^{-y} ≤ 1 + d!:  e^{-y} ≤ 1 (Real.exp_le_one_iff) and
 -- y^d ≤ d! e^y (Real.pow_div_factorial_le_exp, div_le_iff₀), Real.exp_neg, mul_inv_cancel₀.
 /-- For `y ≥ 0`, `(1 + y ^ d) * Real.exp (-y) ≤ 1 + d!`. -/
@@ -57,6 +59,7 @@ private theorem one_add_pow_mul_exp_neg_le (y : ℝ) (hy : 0 ≤ y) :
         (Real.pow_div_factorial_le_exp y hy d)) (Real.exp_nonneg (-y)),
     Real.exp_le_one_iff.mpr (neg_nonpos.mpr hy),
     (by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] : Real.exp y * Real.exp (-y) = 1)]
+
 
 -- With y := ρ²/(8u): u^{-d/2} = 8^{d/2} ρ^{-d} y^{d/2} (Real.rpow_neg, Real.div_rpow,
 -- Real.rpow_natCast, Real.sqrt_eq_rpow ...), then rpow_half_le_one_add_pow,
@@ -109,6 +112,7 @@ private theorem rpow_neg_half_mul_exp_le_div_pow (u ρ : ℝ) (hu : 0 < u) (hρ 
   refine le_trans (mul_le_mul_of_nonneg_left hg (Real.rpow_nonneg h8nn _)) ?_
   exact mul_le_mul_of_nonneg_right h8le (by positivity)
 
+
 -- k + 2d ≤ (1 + 2d) k for k ≥ 1; Real.rpow_le_rpow on exponent d/2, then Real.rpow_neg /
 -- inv_le_inv₀; Real.mul_rpow.
 /-- For `k ≥ 1`, `k ^ (-d/2) ≤ (1 + 2d) ^ (d/2) * (k + 2d) ^ (-d/2)`, absorbing an additive shift
@@ -138,6 +142,7 @@ private theorem rpow_neg_half_le_rpow_neg_half_add (k : ℕ) (hk : 1 ≤ k) :
   rw [hL, hR, div_le_div_iff₀ (Real.rpow_pos_of_pos hu _) (Real.rpow_pos_of_pos hv _)]
   simp only [one_mul]
   exact hstep
+
 
 -- Uniform off-diagonal bound.  C := 3^d greenConst d (1+2d)^{d/2} 8^d (1+d!) + 1.
 -- k = 0: srwHeat_zero, w ≠ 0 since graphNorm w ≥ 1 (graphNorm_eq_zero_iff).
@@ -232,6 +237,7 @@ theorem srwHeat_le_div_pow_of_le_graphNorm (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ (k : ℕ) (w : Site d) (r : ℕ), 1 ≤ r → r ≤ graphNorm w →
       srwHeat d k w ≤ C / (r : ℝ) ^ d := by
   exact srwHeat_le_div_pow_of_le_graphNorm' hd
+
 
 -- On-diagonal: srwHeat_gaussian with Real.exp_le_one_iff (the exponent is ≤ 0);
 -- C := 3^d greenConst d + 1 (greenConst_nonneg).

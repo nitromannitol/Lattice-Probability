@@ -9,6 +9,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCAnnuli
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -19,6 +27,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 private def laneCPushWeight (d q : ℝ) : ℝ := 1 + d * (5 - q)
 
  
+
 
 theorem laneC_push_radius {d r q : ℝ}
     (hd : 0 < d) (hdsmall : d ≤ 1 / 1000)

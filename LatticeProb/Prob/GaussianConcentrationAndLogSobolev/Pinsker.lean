@@ -29,6 +29,7 @@ theorem LatticeProb.integral_sub_log_integral_exp_le_of_klDiv_le
   simp only [probReal_univ, add_sub_cancel_right] at hle
   linarith
 
+
 /-- A centred event indicator is sub-Gaussian with variance proxy one quarter. -/
 theorem LatticeProb.indicator_hasSubgaussianMGF {Ω : Type*} [MeasurableSpace Ω]
     {ν : Measure Ω} [IsProbabilityMeasure ν] {A : Set Ω} (hA : MeasurableSet A) :
@@ -40,6 +41,7 @@ theorem LatticeProb.indicator_hasSubgaussianMGF {Ω : Type*} [MeasurableSpace Ω
     ((measurable_const.indicator hA).aemeasurable) hb
   norm_num [integral_indicator_const _ hA] at h
   exact h
+
 
 /-- Pinsker's inequality for a measurable event and an upper bound on relative entropy. -/
 theorem LatticeProb.pinsker (T : Type*) [MeasurableSpace T]

@@ -59,6 +59,7 @@ theorem IsEuclideanLengthMetric.continuous_dist_fix_left {D : ℂ → ℂ → �
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
+
 theorem two_point_le_curveLength {D : ℂ → ℂ → ℝ} (p : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b) :
     ENNReal.ofReal (D (p b) (p a)) ≤ curveLength D p a b := by
   have hmono : Monotone (fun i : ℕ => if i = 0 then a else b) := by

@@ -10,6 +10,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.FieldTailSplit
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -20,6 +24,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
 
 theorem perc_field_before_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

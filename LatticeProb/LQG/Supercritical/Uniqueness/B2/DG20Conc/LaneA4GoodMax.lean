@@ -13,6 +13,12 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -48,5 +54,6 @@ theorem laneA4_good_conditional_integral_le
       lintegral_const_mul c (hX.indicator hH)
 
  
+
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

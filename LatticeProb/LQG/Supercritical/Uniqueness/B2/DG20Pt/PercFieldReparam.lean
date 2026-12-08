@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -32,6 +35,8 @@ private theorem coarse_exp_le_scale (ξ S : ℝ) (hξ : 0 < ξ) (hS : 1 ≤ S) :
     _ = S := Real.exp_log hS0
 
  
+
+
 
 theorem perc_field_tail_event_sqrt
     (ξ : ℝ) (hξ : 0 < ξ) (T : ℝ) (hT : 9 < T)
@@ -110,6 +115,8 @@ theorem perc_field_tail_event_sqrt
       _ < D ω := hω
 
  
+
+
 
 theorem perc_field_bounded_sqrt_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

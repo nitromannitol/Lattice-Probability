@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Polygo
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -93,5 +98,6 @@ theorem canonicalImagePolygonFamily_trace (a : ℚ) (ha : 0 ≤ a)
       rw [hi0] at h0
       rw [hi1] at h1
       simpa only [← h0, ← h1] using hseg
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

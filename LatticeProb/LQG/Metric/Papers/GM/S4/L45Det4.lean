@@ -53,6 +53,7 @@ theorem gm_conf_hitPattern_injOn (hC24 : CONFLem2_4) (hC27 : CONFLem2_7) (hC14 :
   exact gm_hitPattern_ne hV hVo hJ h1.1 h2.1 h1.2.isPreconnected h2.2.isPreconnected
     h1.2.nonempty h2.2.nonempty (hdisj hx hx' hne) he
 
+
 /-- `σ(𝓑^•_{t_k}, h|_{𝓑^•_{t_k}})` at GM's `t_k` (4.6) is the local σ-algebra of
 `gmKt D 𝕫 (ℓ𝕣) (1 + kε^β + ε^{2β})` -/
 theorem gm_gmSigA_s4T {Ω : Type} [MeasurableSpace Ω] (D : DistC → ContMetric) (h : Ω → DistC)

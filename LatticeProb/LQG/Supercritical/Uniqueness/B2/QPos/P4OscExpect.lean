@@ -10,6 +10,18 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4HarmonicGaussia
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 

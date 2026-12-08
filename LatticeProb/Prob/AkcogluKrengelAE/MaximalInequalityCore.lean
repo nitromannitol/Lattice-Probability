@@ -231,6 +231,7 @@ theorem integral_apply_dyBig_le_mul_pow {d : ℕ} {μ : Measure Ω} [IsProbabili
   rw [hEq, hInt]
   exact hρ _ hM
 
+
 open Classical in
 omit [MeasurableSpace Ω] in
 /-- The count of bad sites of the cube of side `N` at `ω` equals a sum, over those sites, of the
@@ -255,6 +256,7 @@ theorem card_filter_bad_eq_sum_indicator_comp_action {d : ℕ} (τ : Site d → 
      fun ⟨k, h1, h2, h3⟩ => ⟨k, h1, h2, (hRstat (latticeCube d k) x ω).symm ▸ h3⟩⟩
   rw [Nat.cast_ite, Nat.cast_one, Nat.cast_zero, Set.indicator_apply]
   exact if_congr hiff.symm rfl rfl
+
 
 /-- The event `{ω | ∃ k ≤ K, α k ^ d < R (cube k) ω}` is measurable, being a finite union of
 measurable sets. -/
@@ -438,6 +440,7 @@ theorem tendsto_pow_dyBig_volume_div_pow_one (d J : ℕ) :
       (tendsto_one_add_four_mul_pow_two_div_pow_one (d := d) (J := J))
           (eventually_one_le_pow_div_pow (d := d) (J := J)) (eventually_pow_div_pow_le_pow (d := d)
               (J := J))
+
 
 /-- The maximal inequality: `μ.real {ω | ∃ k ≥ 1, α k ^ d < R (cube k) ω} ≤ akMaxConst d * ρ / α`.
 -/

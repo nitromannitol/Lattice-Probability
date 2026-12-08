@@ -9,6 +9,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J3UpperScaled
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section

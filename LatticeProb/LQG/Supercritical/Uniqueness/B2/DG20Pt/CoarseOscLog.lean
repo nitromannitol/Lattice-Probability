@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BoundedCoarseOs
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +20,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem phiMN_center_osc_log_tail
     {U : Set ℂ} (hU : Bornology.IsBounded U)

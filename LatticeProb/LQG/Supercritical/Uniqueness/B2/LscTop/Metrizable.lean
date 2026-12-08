@@ -11,6 +11,22 @@ public import Mathlib.Topology.Metrizable.Urysohn
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -23,6 +39,7 @@ namespace SupercriticalLQGUniqueness.B2.LscTop
  
 
  
+
 
 theorem exists_tests_eq_generateFrom :
     ∃ B S : Set (Set (ℂ × ℂ)), B.Countable ∧ S.Countable ∧ IsTopologicalBasis B ∧
@@ -97,6 +114,7 @@ theorem disjoint_nhdsSet_compl_hit {O : Set (ℂ × ℂ)} (hO : IsOpen O) {s : E
   · exact (LSCFun.isOpen_setOf_exists_lt isOpen_interior s').mem_nhds ⟨q, hqK, hfs'⟩
 
  
+
 
 theorem disjoint_nhdsSet_compl_miss {K : Set (ℂ × ℂ)} (hK : IsCompact K) {s : EReal}
     {f : LSCFun} (hf : ∀ q ∈ K, s < f.1 q) :

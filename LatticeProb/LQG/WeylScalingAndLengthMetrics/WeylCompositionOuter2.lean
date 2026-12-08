@@ -533,6 +533,7 @@ theorem IsEuclideanLengthMetric.weylScaling_innerDist_le_direct {D : ℂ → ℂ
   rw [← hcongr]
   exact le_of_forall_ofReal_mul_le hCfin hρ
 
+
 /-- Continuity of the Weyl-scaled metric composition in the outer variable: the same binders and
 conclusion as in the source, with the predicates `IsEuclideanLengthMetric` and `weylScaling` of `LatticeProb/LQG/WeylScalingAndLengthMetrics/LengthMetric.lean`. -/
 def WeylMetricCompositionContinuousOuterLP : Prop :=

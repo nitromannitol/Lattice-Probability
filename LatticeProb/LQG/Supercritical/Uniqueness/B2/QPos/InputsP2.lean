@@ -9,6 +9,19 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -25,6 +38,7 @@ def ExcursionEncircles (n : ℕ) (γ : Excursion (DGFFSite n)) : Prop :=
 namespace InputsP2
 
  
+
 
 def CircuitMass : Prop :=
   ∃ m : ℝ, 0 < m ∧ ∀ n : ℕ, 4 ≤ n →

@@ -47,6 +47,7 @@ theorem tsum_ofReal_mul_rpow_half_pow {K r β : ℝ} (hK : 0 ≤ K) (hr : 0 ≤ 
   rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric, ← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ hx0,
     ← ENNReal.ofReal_inv_of_pos (sub_pos.mpr hx1), ← ENNReal.ofReal_mul hKr]
 
+
 /-- Pointwise dyadic bound of the logarithmic kernel on `B_r(z)`, `r ≤ 1`: with `c = log (1/r) + 1 + log 2`,
 `log (1/|z - w|) + 1 ≤ c · #{k : |z - w| < r 2^{-k}}` (for `w = z` the right side is infinite). -/
 theorem ofReal_log_le_tsum_indicator {r : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) {z w : ℂ} (hw : w ∈ ball z r) :
@@ -116,6 +117,7 @@ theorem ofReal_log_le_tsum_indicator {r : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) {z 
       _ = _ := hsum.symm
       _ ≤ _ := ENNReal.sum_le_tsum _
 
+
 /-- **Dyadic bound of the logarithmic integral.** If `μ(B_{r 2^{-k}}(z)) ≤ (r 2^{-k})^β` for all `k`, `0 < r ≤ 1`, then
 `∫_{B_r(z)} (log (1/|z - w|) + 1) dμ(w) ≤ (log (1/r) + 1 + log 2) r^β (1 - 2^{-β})⁻¹`. -/
 theorem setLIntegral_ball_log_le {μ : Measure ℂ} {z : ℂ} {r β : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hβ : 0 < β)
@@ -143,12 +145,14 @@ theorem setLIntegral_ball_log_le {μ : Measure ℂ} {z : ℂ} {r β : ℝ} (hr0 
         exact hvol k
     _ = ENNReal.ofReal (c * r ^ β * (1 - (1 / 2) ^ β)⁻¹) := tsum_ofReal_mul_rpow_half_pow hc hr0.le hβ
 
+
 /-- A measure with `μ(B_r(z)) ≤ r^β` for every `z ∈ cl B_ρ` is finite on `B_ρ` (finite cover by `r`-balls). -/
 theorem measure_ball_lt_top_of_vol {μ : Measure ℂ} {ρ r β : ℝ} (hr : 0 < r)
     (hvol : ∀ z ∈ closedBall (0 : ℂ) ρ, μ (ball z r) ≤ ENNReal.ofReal (r ^ β)) : μ (ball 0 ρ) < ⊤ := by
   obtain ⟨t, ht, htfin, hcover⟩ := finite_cover_balls_of_compact (isCompact_closedBall (0 : ℂ) ρ) hr
   exact (measure_mono (ball_subset_closedBall.trans hcover)).trans_lt
     (measure_biUnion_lt_top htfin fun x hx => (hvol x (ht hx)).trans_lt ENNReal.ofReal_lt_top)
+
 
 /-- Union bound over the dyadic scales `r 2^{-k}` for a family of events with
 `P[(E s)ᶜ] ≤ K s^p` for `0 < s < r₀`. -/
@@ -173,11 +177,13 @@ theorem measure_compl_iInter_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure �
         congr 1
         ring
 
+
 /-- An eventual property as `r → 0⁺` holds on an interval `(0, r₁)`. -/
 theorem exists_pos_of_eventually_nhdsGT {p : ℝ → Prop} (h : ∀ᶠ r in 𝓝[>] (0 : ℝ), p r) :
     ∃ r₁ > 0, ∀ r : ℝ, 0 < r → r < r₁ → p r := by
   obtain ⟨r₁, hr₁, h'⟩ := (nhdsGT_basis (0 : ℝ)).eventually_iff.mp h
   exact ⟨r₁, hr₁, fun r hr hrr => h' ⟨hr, hrr⟩⟩
+
 
 /-- Absorption of the logarithm: `(log (1/(2δ)) + 1 + log 2) (2δ)^β (1 - 2^{-β})⁻¹ ≤ δ^{β/2}` for small `δ > 0`. -/
 theorem exists_pos_log_rpow_le {β : ℝ} (hβ : 0 < β) :
@@ -207,5 +213,6 @@ theorem exists_pos_log_rpow_le {β : ℝ} (hβ : 0 < β) :
       = ((-(Real.log δ * δ ^ (β / 2)) + δ ^ (β / 2)) * (2 ^ β * A)) * δ ^ (β / 2) := by ring
     _ ≤ 1 * δ ^ (β / 2) := mul_le_mul_of_nonneg_right (h δ hδ hδδ).le hd
     _ = δ ^ (β / 2) := one_mul _
+
 
 end LatticeProb.LogKernel

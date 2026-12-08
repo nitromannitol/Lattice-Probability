@@ -7,6 +7,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6XiQ
 
 @[expose] public section
 
+
+
+
  
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -64,5 +67,7 @@ theorem annular_mean_logb_linear_lower_of_moment_lower
   dsimp [K]
   field_simp
   nlinarith [hlow]
+
+
 
 end SupercriticalLQGUniqueness.Exponent.LinearLower

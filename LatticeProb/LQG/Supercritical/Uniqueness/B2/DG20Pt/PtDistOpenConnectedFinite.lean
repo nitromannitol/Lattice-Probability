@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

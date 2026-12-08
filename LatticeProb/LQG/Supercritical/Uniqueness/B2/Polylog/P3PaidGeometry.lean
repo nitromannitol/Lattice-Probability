@@ -11,6 +11,41 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Objects.Excurs
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -26,11 +61,17 @@ open Uniqueness.Toolkit.CompactPathInfimum (compactPathInf)
 
  
 
+
+
+
 def GoodSiteIn (M₁ M₂ : LSCMetric) (K : ℝ) (x : ℂ) (r N : ℝ) (hr : 0 < r) : Prop :=
   0 < N ∧ ENNReal.ofReal N ≤ acrossIn M₁ x r (2 * r) ∧
     aroundDist M₂ (sepAnn x r hr) ≤ ENNReal.ofReal (K * N)
 
  
+
+
+
 
 theorem acrossIn_le_len_of_crossing (M : LSCMetric) (x : ℂ) {r : ℝ} (hr : 0 < r)
     {P : ℝ → ℂ} {s t : ℝ} (hcurve : M.IsCurve P s t) (hPc : ContinuousOn P (Icc s t))
@@ -57,6 +98,9 @@ theorem acrossIn_le_len_of_crossing (M : LSCMetric) (x : ℂ) {r : ℝ} (hr : 0 
     _ ≤ M.len P s t := LQGMetric.MetricGeometry.curveLength_mono _ hsσ hτt
 
  
+
+
+
 
 theorem exists_paid_separator_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0 < K) (x : ℂ) {r N : ℝ}
     (hr : 0 < r) (hgood : GoodSiteIn M₁ M₂ K x r N hr) :
@@ -101,6 +145,8 @@ theorem exists_paid_separator_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0 < K) 
 
  
 
+
+
 theorem paid_funded_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0 < K) (x : ℂ) {r N : ℝ}
     (hr : 0 < r) (hgood : GoodSiteIn M₁ M₂ K x r N hr) {P Q : ℝ → ℂ} {s t a b : ℝ}
     (hcurve : M₁.IsCurve P s t) (hPc : ContinuousOn P (Icc s t))
@@ -127,6 +173,10 @@ theorem paid_funded_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0 < K) (x : ℂ) 
  
 
  
+
+
+
+
 
 theorem finite_stage_paid_recursion_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0 < K)
     {P : ℝ → ℂ} {T : ℝ} (hP : M₁.IsCurve P 0 T) (hPc : ContinuousOn P (Icc 0 T))
@@ -198,6 +248,8 @@ theorem finite_stage_paid_recursion_in (M₁ M₂ : LSCMetric) {K : ℝ} (hK : 0
 
  
 
+
+
 theorem internal_chain_core {κ : Type*} (M : LSCMetric) (Y : Set ℂ) (K : κ → Set ℂ)
     (L : κ → ℝ≥0∞) (hKY : ∀ i, K i ⊆ Y)
     (hcost : ∀ i x y (hx : x ∈ K i) (hy : y ∈ K i),
@@ -228,6 +280,9 @@ theorem internal_chain_core {κ : Type*} (M : LSCMetric) (Y : Set ℂ) (K : κ �
         _ = ((i :: k :: tail).map L).sum := by simp only [List.map_cons, List.sum_cons]
 
  
+
+
+
 
 theorem paidTrace_internal_chain {ι : Type*} [DecidableEq ι] (M : LSCMetric) (Y : Set ℂ)
     (S₀ : Finset ι) (K : ι → Set ℂ) (P : ι → ℝ → ℂ) (a b : ι → ℝ) (c : ι → ℂ) (A : Set ℂ)
@@ -293,6 +348,7 @@ theorem paidTrace_internal_chain {ι : Type*} [DecidableEq ι] (M : LSCMetric) (
 
  
 
+
 theorem paid_prefix_internal_chain (M₂ : LSCMetric) (Y : Set ℂ) {P : ℝ → ℂ} {T : ℝ}
     (hPc : ContinuousOn P (Icc 0 T)) (J : ℕ) (hJ : 0 < J) (S : ℕ → ℝ)
     (hS0 : S 0 = 0) (hSmono : Monotone S) (hSI : ∀ n, S n ∈ Icc (0 : ℝ) T)
@@ -338,6 +394,7 @@ theorem paid_prefix_internal_chain (M₂ : LSCMetric) (Y : Set ℂ) {P : ℝ →
 
  
 
+
 theorem selected_paid_sum_le_in (M₁ M₂ : LSCMetric) {P : ℝ → ℂ} {T : ℝ} (κ : ℝ≥0∞)
     (J : ℕ) (S : ℕ → ℝ) (hS0 : S 0 = 0) (hSmono : Monotone S) (hSJ : S J ≤ T)
     (F : Finset ℕ) (hF : F ⊆ Finset.range J) (Q : ℕ → ℝ → ℂ) (a b : ℕ → ℝ)
@@ -360,6 +417,10 @@ theorem selected_paid_sum_le_in (M₁ M₂ : LSCMetric) {P : ℝ → ℂ} {T : �
  
 
  
+
+
+
+
 
 theorem finite_stage_internal_bound (M₁ M₂ : LSCMetric) {K ρ : ℝ} (hK : 0 < K) (hρ : 0 < ρ)
     {U : Set ℂ} {P : ℝ → ℂ} {T : ℝ} (hP : M₁.IsCurve P 0 T) (hPc : ContinuousOn P (Icc 0 T))
@@ -486,6 +547,10 @@ lemma len_comp_add (M : LSCMetric) (P : ℝ → ℂ) (a b : ℝ) :
     image_add_const_Icc, zero_add, sub_add_cancel]
 
  
+
+
+
+
 
 theorem internalSetDist_le_of_goodSites (M₁ M₂ : LSCMetric) {K ρ : ℝ} (hK : 0 < K) (hρ : 0 < ρ)
     {U : Set ℂ} (hU : Bornology.IsBounded U) {ι : Type*} [Finite ι] (x : ι → ℂ) (r N : ι → ℝ)

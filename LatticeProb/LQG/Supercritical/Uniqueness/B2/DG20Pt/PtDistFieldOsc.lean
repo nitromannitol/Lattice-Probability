@@ -9,6 +9,7 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +19,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem pt_dist_field_osc_tail (V : Set ℂ)
     (hV : Bornology.IsBounded V) (hconv : Convex ℝ V) (R : ℝ) (hR : 0 < R) :

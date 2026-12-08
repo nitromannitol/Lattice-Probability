@@ -16,6 +16,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 
+
+
 namespace LatticeProb.SubsetContraction
 
 open scoped BigOperators Matrix

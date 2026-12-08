@@ -13,6 +13,26 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GenHeat
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -166,6 +186,7 @@ theorem measurableSet_plEventLoc (ξ : ℝ) {D : DistC → LSCMetric} (hD : Meas
  
 
  
+
 
 theorem ae_addConst_eq_mul_of_pfe {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     [IsProbabilityMeasure P] (h : Ω → DistC) (hh : IsGFFPlusCont h P) {ξ : Set.Ioi (0 : ℝ)}

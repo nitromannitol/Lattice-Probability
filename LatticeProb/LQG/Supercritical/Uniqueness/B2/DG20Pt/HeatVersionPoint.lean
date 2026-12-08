@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.IsHeatSmoothing
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

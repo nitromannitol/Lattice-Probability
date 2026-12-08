@@ -126,6 +126,7 @@ theorem measure_bridgeEvent_eq {t : ℝ≥0} {X : ℝ≥0 → Ω → ℂ} {Y : �
     show cov[coordProc X _, coordProc X _; P] = cov[coordProc Y _, coordProc Y _; P']
     rw [hX.cov _ _ (clampT_le t _) (clampT_le t _), hY.cov _ _ (clampT_le t _) (clampT_le t _)]
 
+
 /-! ### Planar Brownian motion and its bridge -/
 
 /-- `W` is a standard planar Brownian motion started at `0` under `P` (as a centred Gaussian

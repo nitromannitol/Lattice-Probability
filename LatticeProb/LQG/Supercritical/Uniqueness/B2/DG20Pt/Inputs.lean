@@ -11,6 +11,9 @@ public import LatticeProb.LQG.Metric.Topo.Disconnect
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -21,6 +24,12 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
+
+
+
 
 def DG20ExponentRelation : Prop :=
   ∀ ξ : Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
@@ -36,9 +45,12 @@ def DG20ExponentRelation : Prop :=
 
  
 
+
+
 namespace Inputs
 
  
+
 
 def annulus48 (x : ℂ) (r : ℝ) (hr : 0 < r) : EuclideanAnnulus :=
   ⟨(x, (4 * r, 8 * r)), by constructor <;> linarith⟩
@@ -56,6 +68,10 @@ def HasAroundLoop (ξ : ℝ) (φ : ℂ → ℝ) (x : ℂ)
     LQGMetric.lfppLen ξ φ γ < L
 
  
+
+
+
+
 
 def DG20AroundEstimate : Prop :=
   ∀ ξ : Ioi (0 : ℝ),

@@ -10,6 +10,20 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.WeakStrong.Homothety
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

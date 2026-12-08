@@ -841,4 +841,5 @@ theorem ae_tendsto_div_array (μ : Measure Ω) [IsProbabilityMeasure μ] (θ : �
   have hlow' : ∀ n y, 1 ≤ n → c * n ≤ X 0 n y := hc
   exact ae_tendsto_div hθ hsub' hgm hint hlow'
 
+
 end LatticeProb

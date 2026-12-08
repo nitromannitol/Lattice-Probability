@@ -84,6 +84,7 @@ theorem mem_window_of_adj {n : ℕ} {x y v : V}
   rw [window, Finset.mem_biUnion]
   exact ⟨y, hyw, Finset.mem_insert_of_mem ((SimpleGraph.mem_neighborFinset _ _ _).2 hadj)⟩
 
+
 theorem heat_step [Infinite V] (hG : G.Connected) (x : V) (n : ℕ) :
     heat G (n + 1 + (n + 1)) x x / (G.degree x : ℝ)
       ≤ heat G (n + n) x x / (G.degree x : ℝ)
@@ -221,6 +222,7 @@ theorem heat_step [Infinite V] (hG : G.Connected) (x : V) (n : ℕ) :
   rw [e3]
   nlinarith [hnash, hcube, hanti]
 
+
 theorem heat_odd_le [Infinite V] (hG : G.Connected) (x : V) (j : ℕ) :
     heat G (j + j + 1) x x / (G.degree x : ℝ) ≤ heat G (j + j) x x / (G.degree x : ℝ) := by
   classical
@@ -259,6 +261,7 @@ theorem heat_odd_le [Infinite V] (hG : G.Connected) (x : V) (j : ℕ) :
   have ha0nn : 0 ≤ heat G (j + j) x x / (G.degree x : ℝ) :=
     div_nonneg (heat_nonneg _ x x) (Nat.cast_nonneg _)
   nlinarith [hmid, hstep, ha0nn, pow_nonneg ha0nn 3]
+
 
 /-- A nonnegative sequence that drops by a fixed multiple of its cube at every
 step is of order `n^{-1/2}`. -/
@@ -362,6 +365,7 @@ theorem heat_diag_le [Infinite V] (hG : G.Connected) {d : ℕ} (hd : BoundedDegr
       _ ≤ (d : ℝ) * (32 / Real.sqrt (m : ℝ)) := by
           refine mul_le_mul hdle hsqrtle (Real.sqrt_nonneg _) (le_trans hdx.le hdle)
       _ = 32 * (d : ℝ) / Real.sqrt (m : ℝ) := by ring
+
 
 /-- The on-diagonal heat kernel bound of spectral dimension one: on an infinite
 connected graph of degree bounded by `d`, `p_n(x,x) ≤ 32 d n^{-1/2}` for every

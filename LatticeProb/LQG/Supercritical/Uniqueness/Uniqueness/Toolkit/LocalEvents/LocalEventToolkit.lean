@@ -18,7 +18,16 @@ public import LatticeProb.LQG.Metric.Papers.GM.S2.TightLaw
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section

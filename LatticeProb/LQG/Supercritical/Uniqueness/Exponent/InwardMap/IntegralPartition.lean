@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.CellGr
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -52,5 +57,6 @@ theorem lintegral_partition (g : ℝ → ℝ≥0∞)
   | succ n ih =>
       rw [Finset.sum_range_succ, ih]
       exact (lintegral_Icc_split g (hmon (Nat.zero_le n)) (hv n)).symm
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

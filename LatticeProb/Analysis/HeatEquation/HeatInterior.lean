@@ -374,6 +374,7 @@ theorem tendsto_integral_mul_of_tendstoUniformlyOn {C : Set X} (hC : IsCompact C
 
 end Limit
 
+
 section Cutoff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -547,6 +548,7 @@ theorem exists_smooth_local
     simpa only [hpt] using this
   exact tendsto_nhds_unique ((hconv _ hKc hKU).tendsto_at hpK) (hlim.congr' (hpe.mono fun n hn => hn.symm))
 
+
 theorem isClassicalHeat_of_local {U : Set (ℝ × (Fin d → ℝ))} {u : ℝ × (Fin d → ℝ) → ℝ}
     (hweak : IsWeakHeat d U u)
     (hloc : ∀ p₀ ∈ U, ∃ B : Set (ℝ × (Fin d → ℝ)), IsOpen B ∧ p₀ ∈ B ∧ B ⊆ U ∧
@@ -594,6 +596,7 @@ theorem isClassicalHeat_of_local {U : Set (ℝ × (Fin d → ℝ))} {u : ℝ × 
       rw [lap_congr_of_eventuallyEq hev2]
     rw [hc]
     exact hd.congr_of_eventuallyEq hev1
+
 
 /-- In dimension `d = 0` the equation says that the solution is locally constant. -/
 theorem isClassicalHeat_zero {U : Set (ℝ × (Fin 0 → ℝ))} (hU : IsOpen U)

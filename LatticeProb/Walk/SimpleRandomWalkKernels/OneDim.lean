@@ -200,6 +200,8 @@ lemma P1_monotone_left (m : ℕ) {k : ℤ} (h : k + 1 ≤ 0) : P1 m k ≤ P1 m (
   rw [e]
   exact P1_antitone m (by omega)
 
+
+
 /-! ### Total mass -/
 
 /-- The one-dimensional lazy walk mass p_m(k) vanishes off the range of sites reachable in m steps. -/

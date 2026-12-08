@@ -8,6 +8,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateSqrt
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +22,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem perc_field_bounded_rate_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

@@ -97,6 +97,7 @@ theorem lintegral_sq_compK2_sub_le {U D : Set ℂ} (hU : IsOpen U) (hD : IsOpen 
         · exact hS₁
         · exact hS₂
 
+
 /-- `‖a_x(τ) − a_c(τ)‖₂² ≤ 4 eB ρ τ`. -/
 theorem lintegral_sq_compK2_sub_le_exit {U D : Set ℂ} (hU : IsOpen U) (hD : IsOpen D)
     (hDU : D ⊆ U) {x c : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (hxD : Metric.ball x ρ ⊆ D)

@@ -10,6 +10,13 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P10Tail
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -24,6 +31,8 @@ open LQGMetric LQGMetric.DDDF
 
  
 
+
+
 theorem exists_admPath_of_open_connected {U A B : Set ℂ}
     (hU : IsOpen U) (hUc : IsConnected U)
     (hA : A.Nonempty) (hB : B.Nonempty)
@@ -37,6 +46,8 @@ theorem exists_admPath_of_open_connected {U A B : Set ℂ}
   · exact fun t ht => hq.mapsTo ht
 
  
+
+
 
 theorem exists_uniform_tube_of_admPath {U A B : Set ℂ}
     (hU : IsOpen U) {q : ℝ → ℂ} (hq : AdmPath U A B q) :

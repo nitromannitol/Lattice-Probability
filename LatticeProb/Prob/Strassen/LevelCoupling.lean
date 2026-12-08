@@ -49,6 +49,7 @@ private theorem exists_transport_roundLow_roundHigh_of_domination {S : Type}
       mul_sum_le_sum_roundHigh_of_isUpperSet' (wt μ F) hμ0 hμ1 D U hU
     exact_mod_cast le_trans hA (le_trans hB hC)
 
+
 /-- The first marginal of the level-`F` coupling approximates `μ` on cylinders over `G ⊆ F` to
 within `card (F → Bool) / D`. -/
 private theorem abs_cplMeasure_prod_univ_sub_measure_le_div {S : Type} (μ : Measure (S → Bool))
@@ -102,6 +103,7 @@ private theorem abs_cplMeasure_prod_univ_sub_measure_le_div {S : Type} (μ : Mea
   refine ⟨?_, ?_⟩
   · rw [hkey1]; exact div_le_div_of_nonneg_right hAub (le_of_lt hD0)
   · rw [hkey2]; exact div_le_div_of_nonneg_right hBub (le_of_lt hD0)
+
 
 /-- The second marginal of the level-`F` coupling approximates `ν` on cylinders over `G ⊆ F` to
 within `card (F → Bool) / D`. -/
@@ -158,6 +160,7 @@ private theorem abs_cplMeasure_univ_prod_sub_measure_le_div {S : Type} (ν : Mea
     rw [hX, abs_div, abs_of_pos hDpos])
   rw [h1, h2, h3]
   exact div_le_div_of_nonneg_right h24 (le_of_lt hDpos)
+
 
 /-- **The level-`F` approximate coupling.** Domination gives a probability measure `π`, supported
 (up to null sets) on `couplingSupport S`, whose marginals approximate `μ` and `ν` on every cylinder

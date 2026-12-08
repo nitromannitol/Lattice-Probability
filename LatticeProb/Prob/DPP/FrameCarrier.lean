@@ -11,6 +11,8 @@ public import LatticeProb.Prob.DPP.FrameAtoms
 
 @[expose] public section
 
+
+
 namespace LatticeProb.DPP
 open scoped BigOperators Classical
 noncomputable section

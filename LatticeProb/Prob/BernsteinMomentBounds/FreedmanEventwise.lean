@@ -210,6 +210,7 @@ theorem condQvar_monotone_ae (P : Measure Ω) (ℱ : Filtration ℕ m0)
   intro j k hjk
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hjk) fun i _ _ => hω i
 
+
 /-- An eventwise stopped-value lower bound yields a probability bound. -/
 theorem measureReal_le_of_stoppedValue {ℱ : Filtration ℕ m0} [IsFiniteMeasure P]
     {Z : ℕ → Ω → ℝ} (hZ : Supermartingale Z ℱ P) {τ : Ω → WithTop ℕ}
@@ -253,6 +254,7 @@ theorem martingale_shift_sub {ℱ : Filtration ℕ m0} [IsFiniteMeasure P]
       simpa only [Nat.add_zero] using hM.stronglyMeasurable j
     · exact hM.integrable j
   exact hshift.sub hconst
+
 
 /-- Shifting a martingale shifts its predictable quadratic variation by the same interval. -/
 theorem condQvar_shift_sub (P : Measure Ω) (ℱ : Filtration ℕ m0)
@@ -330,6 +332,7 @@ theorem measureReal_max_condQvar_le_exp {ℱ : Filtration ℕ m0} [IsFiniteMeasu
   have hm := mul_le_mul_of_nonneg_left hprob hp
   rw [← mul_assoc, hcancel, one_mul] at hm
   exact hm
+
 
 /-- The one-sided eventwise Freedman bound with optimized exponent. -/
 theorem measureReal_max_condQvar_le {ℱ : Filtration ℕ m0} [IsFiniteMeasure P]

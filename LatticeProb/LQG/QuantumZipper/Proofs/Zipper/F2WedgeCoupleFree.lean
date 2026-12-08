@@ -65,6 +65,8 @@ open scoped ENNReal NNReal Topology
 namespace QuantumZipper
 namespace F2
 
+
+
 /-! ## 1. The kernel identity -/
 
 /-! ## 2. Independent Gaussian processes on a product space -/

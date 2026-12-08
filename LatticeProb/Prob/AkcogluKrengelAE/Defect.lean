@@ -233,6 +233,7 @@ theorem defectAuxProcess_bound_and_subadditive {d : ℕ} {F : Finset (Site d) �
         F (latticeBox a b) ω := min_le_left _ _
     linarith [h8, hCcard, e1, e2, emin]
 
+
 omit [MeasurableSpace Ω] in
 /-- `boxDefect F` is monotone under inclusion of boxes: a smaller box has smaller defect. -/
 theorem boxDefect_mono_of_subset {d : ℕ} {F : Finset (Site d) → Ω → ℝ} {C : ℝ}
@@ -263,6 +264,7 @@ theorem boxDefect_map_addRight_eq {d : ℕ} {F : Finset (Site d) → Ω → ℝ}
   apply Finset.sum_congr rfl
   intro x hx
   rw [← Finset.map_singleton (Equiv.addRight z).toEmbedding x, hstat {x} z ω]
+
 
 /-- `boxDefect F B` is measurable. -/
 theorem measurable_boxDefect {d : ℕ} {F : Finset (Site d) → Ω → ℝ} (hmeas : ∀ A, Measurable
@@ -326,6 +328,7 @@ theorem sum_latticeCube_eq_sum_gridSet_natToSite {d : ℕ} {M : Type*} [AddCommM
     funext i
     simp only [natToSite]
     exact (Int.toNat_of_nonneg (hz.1 i)).symm
+
 
 omit [MeasurableSpace Ω] in
 /-- `addPart F` of the cube of side `k` equals `k ^ d` times the grid average of `F (latticeCube d

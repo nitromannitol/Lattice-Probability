@@ -50,6 +50,7 @@ open scoped ENNReal
 namespace LQGMetric
 namespace GM
 
+
 lemma zero_mem_leftSide : (0 : ℂ) ∈ leftSide := by simp [leftSide]
 
 lemma one_mem_rightSide : (1 : ℂ) ∈ rightSide := by simp [rightSide]

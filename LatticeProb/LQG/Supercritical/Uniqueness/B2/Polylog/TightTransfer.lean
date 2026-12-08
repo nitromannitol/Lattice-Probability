@@ -8,6 +8,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +24,8 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
+
 
 theorem twoSidedTight_of_bounded_compare
     {Ω ι : Type*} [MeasurableSpace Ω] (P : Measure Ω)

@@ -32,6 +32,7 @@ open Set Metric Real
 
 namespace LQGMetric.GM
 
+
 lemma radEnd_of_rad {P : Set ℂ} {r R θ ρ : ℝ} (hr : 0 < r) (hR4 : R ≤ r / 4) (hρ : ρ ≤ 7 / 4 * r)
     (hsub : radSet θ ρ (2 * r) ⊆ P)
     (hout : ∀ p ∈ P, p ∉ radSet θ ρ (2 * r) → ‖p‖ ≤ 7 / 4 * r) :

@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- `D` is a **(strong) LQG metric with parameter `ξ`** and distance exponent `Q` (DG Definition 1.7,
 `def-metric0`, l. 440–460): a measurable map `h ↦ D_h` from `𝒟'(ℂ)` to the lower semicontinuous
 metrics on `ℂ` such that, whenever `h` is a whole-plane GFF plus a continuous function (l. 443),

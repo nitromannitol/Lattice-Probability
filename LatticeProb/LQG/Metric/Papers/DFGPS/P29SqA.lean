@@ -119,4 +119,5 @@ theorem zb_lim_posOffDiag' (h11 : DDDFThm1_1) (h29 : DDDFProp29Sq) {γ : ℝ} (h
     exact (map_smallSet_le_of_le_on hAm.aemeasurable hBm.aemeasurable (Real.exp_pos _) hdomE
       r η).trans (add_le_add_right hEc _)
 
+
 end LQGMetric.DFGPS

@@ -508,6 +508,7 @@ theorem eq_withDensity_offOrigin_of_integral_eq {m μ : Measure ℂ} [IsLocallyF
         unfold withDensityOffOrigin
         exact withDensity_apply _ hs
 
+
 /-! ## The almost-sure identity of integrals and the Weyl relation -/
 
 /-- Steps 1-4 of the derivation of the Weyl relation off the origin (Duplantier-Sheffield 2011, vague limits

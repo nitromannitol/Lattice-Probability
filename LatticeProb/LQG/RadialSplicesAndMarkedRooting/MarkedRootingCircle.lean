@@ -136,6 +136,7 @@ theorem tendsto_integral_circleApprox_mul_wholePlaneCov {ρ : ℝ} (hρ : 0 < ρ
   simp_rw [hrw]
   exact (h2.const_add _).sub h3
 
+
 theorem continuous_circleAverage_wholePlaneCov_root {ρ : ℝ} (hρ : 0 < ρ) :
     Continuous fun z : ℂ => Real.circleAverage (fun y => wholePlaneCov z y) 0 ρ := by
   have h : (fun z : ℂ => Real.circleAverage (fun y => wholePlaneCov z y) 0 ρ) =

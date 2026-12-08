@@ -9,6 +9,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.VaryingContradict
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

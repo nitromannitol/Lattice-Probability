@@ -11,6 +11,7 @@ public import LatticeProb.Prob.BernsteinMomentBounds.BernsteinFirstCrossing
 A moment estimate for bounded martingale differences.
 -/
 
+
 open MeasureTheory
 namespace LatticeProb
 

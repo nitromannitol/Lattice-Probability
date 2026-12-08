@@ -54,6 +54,7 @@ private theorem le_two_mul_mul_of_add_unit {R : ℕ} (hR : 1 ≤ R) (u : Site d 
   rw [hR2] at h1 h2
   exact ⟨by linarith [key, hpos _ h2], by linarith [key, hpos _ h1]⟩
 
+
 -- Finset.add_sum_erase at i on both sums; off i the summands agree (Finset.sum_congr,
 -- Finset.ne_of_mem_erase); at i use hi; omega.
 /-- If `x'` agrees with `x` off coordinate `i` and its `i`-th distance to `y` is one less, then
@@ -187,6 +188,7 @@ private theorem le_two_mul_pow_mul_of_sum_natAbs_eq {R : ℕ} (hR : 1 ≤ R) (u 
         _ ≤ 2 * (d : ℝ) * ((2 * (d : ℝ)) ^ n * u y) := mul_le_mul_of_nonneg_left hih (by positivity)
         _ = (2 * (d : ℝ)) ^ (n + 1) * u y := mul_pow_mul_eq_pow_succ_mul (2 * (d : ℝ)) (u y) n
 
+
 -- Finset.sum_le_card_nsmul with bound 2R per coordinate (|x j - y j| ≤ |x j| + |y j| ≤ 2R:
 -- abs_le, omega on natAbs via Int.natAbs_le / Int.ofNat_le); Finset.card_univ, Fintype.card_fin,
 -- smul_eq_mul; nlinarith/ring_nf for d * (2R) = 2 * R * d.
@@ -208,6 +210,7 @@ private theorem sum_natAbs_le_two_mul_mul {R : ℕ} {x y : Site d} (hx : x ∈ b
     exact Nat.mul_comm d (2 * R))
   omega
 
+
 -- le_two_mul_pow_mul_of_sum_natAbs_eq with n := ∑ natAbs, then pow_le_pow_right₀ (1 ≤ 2d since 1 ≤
 -- d) with sum_natAbs_le_two_mul_mul
 -- and mul_le_mul_of_nonneg_right (0 ≤ u y by hpos, mem_box_of_le R ≤ 2R).
@@ -227,6 +230,7 @@ private theorem le_two_mul_pow_mul_of_mem_box (hd : 1 ≤ d) {R : ℕ} (hR : 1 �
       pow_le_pow_right₀ h1d h34
   have hybox : y ∈ box d (2 * R) := mem_box_of_le (by omega) hy
   exact le_trans h33 (mul_le_mul_of_nonneg_right hpow (hpos y hybox))
+
 
 /-! ### The Harnack inequality -/
 

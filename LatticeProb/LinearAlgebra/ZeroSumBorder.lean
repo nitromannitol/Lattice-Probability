@@ -12,6 +12,8 @@ public import LatticeProb.LinearAlgebra.InverseComplementaryMinor
 
 @[expose] public section
 
+
+
 namespace LatticeProb.LinearAlgebra
 
 open Matrix

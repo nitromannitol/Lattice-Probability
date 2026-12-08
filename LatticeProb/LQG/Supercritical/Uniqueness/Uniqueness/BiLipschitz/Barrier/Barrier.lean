@@ -8,7 +8,21 @@ public import LatticeProb.LQG.Metric.Topo.RectCross
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 
@@ -112,6 +126,7 @@ def dyadicAnnulus (n : ℕ) : EuclideanAnnulus :=
 def IsBarrier (D : LSCMetric) : Prop :=
   ∀ n₀ M : ℕ, ∃ n, n₀ ≤ n ∧ (M : ℝ≥0∞) < acrossDist D (dyadicAnnulus n)
 
+
 theorem internal_le_len' (D : LSCMetric) {Y : Set ℂ} {P : ℝ → ℂ} {s t : ℝ}
     (hP : D.IsCurve P s t) (hY : ∀ u ∈ Icc s t, P u ∈ Y) :
     D.internal Y (⟨P s, hY s (left_mem_Icc.2 hP.1)⟩, ⟨P t, hY t (right_mem_Icc.2 hP.1)⟩) ≤
@@ -128,6 +143,9 @@ theorem edist_le_internal' (D : LSCMetric) (Y : Set ℂ) (p : Y × Y) :
   exact this
 
  
+
+
+
 
 end Uniqueness.BiLipschitz.Barrier
 end SupercriticalLQGUniqueness

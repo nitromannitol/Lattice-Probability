@@ -8,6 +8,14 @@ public import LatticeProb.LQG.QuantumZipper.Proofs.Complex.TopoDegree
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 

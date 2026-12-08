@@ -9,6 +9,14 @@ public import Mathlib.Order.LiminfLimsup
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -20,6 +28,7 @@ attribute [local instance] Classical.propDecidable
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
+
 
 theorem laneA3_fatou_eventual_visit_sum
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)
@@ -56,6 +65,8 @@ theorem laneA3_fatou_eventual_visit_sum
   exact le_liminf_of_le (h := hev)
 
  
+
+
 
 theorem laneA3_eventual_visit_mass_of_near_cost
     {ι : Type*} (s : Finset ι) (visit : ℕ → ι → Prop)

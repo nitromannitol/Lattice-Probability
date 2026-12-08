@@ -8,6 +8,16 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4Coupling
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -133,6 +143,7 @@ theorem harmonic_diff_even (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
     _ = 24 * M * Real.sqrt (d / m) := by ring
 
  
+
 
 theorem harmonic_diff_sqrt (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
     (hH : ∀ a ∈ U, H a = avg H a) {M : ℝ} (hM : ∀ c, |H c| ≤ M)

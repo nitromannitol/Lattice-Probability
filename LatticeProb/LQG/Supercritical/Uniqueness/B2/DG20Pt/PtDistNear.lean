@@ -10,6 +10,10 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffSq
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -20,6 +24,10 @@ open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
+
 
 theorem pt_dist_near_le (ξ : ℝ) (hξ : 0 ≤ ξ) (φ : ℂ → ℝ)
     (U : Set ℂ) (z w : ℂ) (r A : ℝ)

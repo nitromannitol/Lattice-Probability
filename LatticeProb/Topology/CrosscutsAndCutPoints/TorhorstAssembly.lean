@@ -52,6 +52,7 @@ theorem torhorstSimpleLoop_of_ingredients
     (frontier_nontrivial_of_mem_connectedComponentsIn_compl hK.isClosed hKn hC)
     (hPairSeparates K hK hKc hKn hKlc hKcut C hC)
 
+
 /-- **Torhorst's theorem from unicoherence and separation by pairs.** R. L. Moore's characterisation of the circle
 is proved (`nonempty_homeomorph_circle_of_forall_not_isPreconnected_diff_pair`), so `TorhorstSimpleLoop` follows
 from the first two ingredients alone. -/
@@ -64,6 +65,7 @@ theorem torhorstSimpleLoop_of_unicoherent_of_pairSeparates
     TorhorstSimpleLoop :=
   torhorstSimpleLoop_of_ingredients hUnicoherent hPairSeparates fun _ hΓ hΓc hΓn hpair =>
     nonempty_homeomorph_circle_of_forall_not_isPreconnected_diff_pair hΓ hΓc hΓn hpair
+
 
 /-- **Torhorst's theorem from separation by pairs.** Unicoherence of the plane
 (`isConnected_frontier_of_mem_connectedComponentsIn_compl`) and R. L. Moore's characterisation of the circle are

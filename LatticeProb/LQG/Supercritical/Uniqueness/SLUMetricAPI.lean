@@ -13,6 +13,16 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -271,6 +281,7 @@ theorem lowerSemicontinuous_iInf_of_isCompact {K : Set (ℂ × ℂ)}
 
  
 end LSCMetric
+
 
  
 

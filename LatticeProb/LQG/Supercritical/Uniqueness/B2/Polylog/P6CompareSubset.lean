@@ -11,6 +11,32 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P8RatioUniform
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -98,6 +124,8 @@ lemma ratio_bound_aux {b c e C M : ℝ} (hc : 0 < c) (he : 0 < e) (hC : 0 < C)
  
 
  
+
+
 
 theorem compareSubsetHolds_of_compareIterateHolds (ξ : ℝ) (D : DistC → LSCMetric)
     (c m : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ)) (q ζ : ℝ) (hζ0 : 0 < ζ) (hζ1 : ζ < 1)
@@ -203,6 +231,7 @@ theorem compareSubsetHolds_of_compareIterateHolds (ξ : ℝ) (D : DistC → LSCM
  
 
  
+
 
 theorem plCompareSubset_of_compareIterate (hCI : PLCompareIterate) : PLCompareSubset := by
   intro ξ Q hQ D c hD m hm q hq ζ hζ0 hζ1

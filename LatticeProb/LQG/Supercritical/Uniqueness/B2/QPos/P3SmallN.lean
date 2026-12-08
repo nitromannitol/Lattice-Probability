@@ -8,6 +8,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3Energy
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 

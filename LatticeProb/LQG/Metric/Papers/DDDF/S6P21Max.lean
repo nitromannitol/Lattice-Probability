@@ -155,5 +155,6 @@ theorem prop2_expMoment_int {γ : ℝ} (hγ0 : 0 < γ) (hγ2 : γ < 2) : ∃ K :
         rw [key]
         nlinarith [mul_le_mul_of_nonneg_left h2' hL.le]
 
+
 end DDDF
 end LQGMetric

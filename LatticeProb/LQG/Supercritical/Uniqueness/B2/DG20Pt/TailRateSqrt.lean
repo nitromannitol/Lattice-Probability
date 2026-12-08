@@ -8,6 +8,8 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PercFieldRepara
 
  
 
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +19,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem gaussian_sum_sqrt_bound
     (c₀ c₁ d₀ d₁ T : ℝ)
@@ -60,6 +63,9 @@ theorem gaussian_sum_sqrt_bound
       ring
 
  
+
+
+
 
 theorem gaussian_loglog_sum_sqrt_bound
     (c₀ c₁ d₀ d₁ T : ℝ)

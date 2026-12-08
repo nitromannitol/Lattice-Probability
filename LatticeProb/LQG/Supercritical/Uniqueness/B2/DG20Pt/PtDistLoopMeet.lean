@@ -10,6 +10,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.Planar
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -61,6 +66,8 @@ theorem annular_loop_meets_crossing {K : Set ℂ} {x : ℂ} {r : ℝ}
 
  
 
+
+
 theorem annular_loop_meets_two_crossings {K : Set ℂ} {x w : ℂ} {r : ℝ}
     (hr : 0 < r) (hxw : dist x w ≤ 3 * r)
     (hsep : LQGMetric.Disconnects K (sphere x (4 * r)) (sphere x (8 * r)))
@@ -86,6 +93,7 @@ theorem annular_loop_meets_two_crossings {K : Set ℂ} {x w : ℂ} {r : ℝ}
 
  
 
+
 theorem annular_loop_meets_adjacent_crossings {K : Set ℂ} {x y : ℂ} {r : ℝ}
     (hr : 0 < r) (hxy : dist x y ≤ 3 * r / 4)
     (hsep : LQGMetric.Disconnects K (sphere x (4 * r)) (sphere x (8 * r)))
@@ -108,6 +116,10 @@ theorem annular_loop_meets_adjacent_crossings {K : Set ℂ} {x y : ℂ} {r : ℝ
   · exact annular_loop_meets_crossing hr hsep q hq hq0x hq1x
 
  
+
+
+
+
 
 theorem lfppDOn_le_crossings_add_loop {ξ : ℝ} {f : ℂ → ℝ}
     {U : Set ℂ} (p loop q : ℝ → ℂ)
@@ -144,6 +156,7 @@ theorem lfppDOn_le_crossings_add_loop {ξ : ℝ} {f : ℂ → ℝ}
 
  
 
+
 theorem lfppDOn_le_of_around_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     {x w : ℂ} {r : ℝ} (hr : 0 < r) (hxw : dist x w ≤ 3 * r)
     (p loop q : ℝ → ℂ)
@@ -168,6 +181,7 @@ theorem lfppDOn_le_of_around_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     hs hu hv ht hpu.symm hqv.symm
 
  
+
 
 theorem lfppDOn_le_adjacent_crossings_loop {ξ : ℝ} {f : ℂ → ℝ} {U : Set ℂ}
     {x y : ℂ} {r : ℝ} (hr : 0 < r) (hxy : dist x y ≤ 3 * r / 4)

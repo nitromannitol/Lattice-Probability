@@ -476,6 +476,7 @@ theorem kernelMeas_restrict_eq (γ α P : ℝ) {c : ℂ} {R : ℝ} (hR : 0 < R) 
     Measure.restrict_restrict measurableSet_ball, Set.inter_self, hres, smul_smul,
     ENNReal.ofReal_toReal hKtop]
 
+
 end Approximants
 
 end LocalDecoderCommon

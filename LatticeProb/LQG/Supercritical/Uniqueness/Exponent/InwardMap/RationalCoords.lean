@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Polygo
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -44,5 +49,6 @@ def gaussRatCoords (z : ℂ) (hz : z ∈ gaussRat) : ℚ × ℚ :=
 theorem ratComplex_gaussRatCoords (z : ℂ) (hz : z ∈ gaussRat) :
     ratComplex (gaussRatCoords z hz) = z :=
   (gaussRat_unique_coords hz).choose_spec.1
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

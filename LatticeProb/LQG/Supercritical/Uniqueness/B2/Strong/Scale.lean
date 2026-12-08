@@ -14,6 +14,17 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.NV1Evidence
 
  
 
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -40,6 +51,7 @@ theorem exp_scale_eq (ξ Q r a : ℝ) (hr : 0 < r) :
   ring
 
  
+
 
 theorem ae_annulus_scale {ξ : Set.Ioi (0 : ℝ)} {Q : ℝ} {D : DistC → LSCMetric}
     (hS : IsStrongLQGMetric ξ Q D) {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

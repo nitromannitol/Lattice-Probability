@@ -8,7 +8,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.RingSeparation
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -247,5 +252,7 @@ theorem exists_rational_four_band_le {ξ : ℝ} {f : ℂ → ℝ} (hf : Continuo
       rw [← ENNReal.ofReal_add (by positivity) (by positivity),
         ← ENNReal.ofReal_add (by positivity) (by positivity),
         ← ENNReal.ofReal_add (by positivity) (by positivity), hreal]
+
+
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

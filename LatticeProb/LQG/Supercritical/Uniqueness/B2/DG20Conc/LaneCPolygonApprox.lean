@@ -8,6 +8,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCUniformC
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -22,6 +28,7 @@ open LQGMetric LQGMetric.LFPP
 open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
  
+
 
 theorem laneC_exists_polygon_cost_le_continuous_length
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

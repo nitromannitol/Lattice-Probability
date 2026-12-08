@@ -110,6 +110,7 @@ theorem tendsto_pow_add_one_mul_div_pow_one (d : ℕ) {m : ℕ} (hm : 1 ≤ m) :
     tendsto_const_nhds (tendsto_one_add_div_pow_one d hm) (eventually_one_le_pow_add_one_mul_div_pow
         d hm) (eventually_pow_add_one_mul_div_pow_le d hm)
 
+
 /-- `C (((n/m+1)m)^d / n^d - 1) → 0` as `n → ∞`. -/
 theorem tendsto_mul_pow_add_one_mul_div_pow_sub_one_zero (d : ℕ) {m : ℕ} (hm : 1 ≤ m) (C :
     ℝ) :
@@ -178,6 +179,7 @@ theorem liminf_cubeRatio_mul_le_liminf_cubeRatio {d : ℕ} (hd : 1 ≤ d) {f : F
     (tendsto_mul_pow_add_one_mul_div_pow_sub_one_zero d hm C)
         (eventually_cubeRatio_div_add_one_mul_le_add hd hC hsub hm ω)
   exact h1.trans h2
+
 
 /-- `liminf_k cubeRatio f (φ k)` is integrable for any subsequence `φ`. -/
 theorem integrable_liminf_cubeRatio_comp {d : ℕ} (hd : 1 ≤ d) {μ : Measure Ω}
@@ -371,6 +373,7 @@ theorem liminf_cubeRatio_eq_limsup_cubeRatio_ae {d : ℕ} (hd : 1 ≤ d) {μ : M
   filter_upwards [hDae] with ω hω
   simp only [hD] at hω
   linarith
+
 
 /-- The almost sure half. -/
 theorem akcoglu_krengel (μ : Measure Ω) [IsProbabilityMeasure μ] (d : ℕ) (hd : 1 ≤ d)

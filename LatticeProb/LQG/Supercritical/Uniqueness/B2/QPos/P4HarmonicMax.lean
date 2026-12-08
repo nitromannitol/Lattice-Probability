@@ -9,6 +9,26 @@ public import LatticeProb.LQG.Metric.Gaussian.ConcentrationVector
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +38,7 @@ open scoped NNReal ENNReal
 namespace SupercriticalLQGUniqueness.B2.QPos.P4
 
  
+
 
 theorem borellTIS_le {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : ℕ}
     {X : Ω → Fin N → ℝ} (hn : (Finset.univ : Finset (Fin N)).Nonempty)
@@ -228,6 +249,8 @@ theorem harmonic_osc_sum_tail (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (hWne 
   linarith
 
  
+
+
 
 theorem harmonic_osc_count (δ : ℝ) (hδ : 0 < δ) :
     ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ (n : ℕ) (z : ℤ × ℤ) (W : Finset ℕ) (K : ℕ),

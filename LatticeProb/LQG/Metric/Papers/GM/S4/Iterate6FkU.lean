@@ -164,6 +164,7 @@ theorem gm_regEvent_ball_subsetP {Ω : Type} [MeasurableSpace Ω] {D : DistC →
   have htri := (D (h ω)).2.triangle 𝕫 u w
   linarith
 
+
 /-- **`ℰ_𝕣 ⊂ gmF0C k`** pointwise in `ε` (proof of `gm_regEvent_subset_gmF0C`) -/
 theorem gm_regEvent_subset_gmF0CP {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) {𝕣 a β : ℝ}
     (h𝕣 : 0 < 𝕣) (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ R.ℓ) (hχ : 0 < R.χ) (hχ' : 0 < R.χ')
@@ -201,6 +202,7 @@ theorem gm_regEvent_subset_gmF0CP {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) 
       ha1 haℓ hχ hχ' hβ hβχ hlam hlam5 hUV hc hξ hεP ω hω 𝕫 h𝕫 hH0 hH𝕫 hL hbd hgeod k hk z hI1 hI2).trans
       (subset_closure.trans subset_union_left)
   · exact Or.inl hG
+
 
 /-- **`ℰ_𝕣 ⊆ gmGeo k`** pointwise in `ε` (proof of `gm_regEvent_subset_gmGeo`) -/
 theorem gm_regEvent_subset_gmGeoP {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) {𝕣 a β : ℝ}
@@ -248,6 +250,7 @@ theorem gm_regEvent_subset_gmGeoP {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) 
       ((hcirc _ (gm_gmSph_mem_sphere z hρ m)).trans ?_)
     exact ENNReal.ofReal_le_ofReal hθ1.le
   · exact Or.inl hG
+
 
 /-- **`ℰ_𝕣 ⊂ F_k`** pointwise in `ε` (proof of `gm_regEvent_subset_gmFk`) -/
 theorem gm_regEvent_subset_gmFkP {H : ℝ → ℂ → Ω → ℝ} (R : RegPar) {𝕣 a β : ℝ}

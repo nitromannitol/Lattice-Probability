@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Canoni
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -52,5 +57,6 @@ theorem canonicalImagePolygonFamily_last (a : ℚ) (P : Exponent.PolygonalCost.R
     (canonicalImagePolygonFamily a P).paths (Fin.last P.edges) =
       mappedSingleton a (P.vertices (Fin.last P.edges)) := by
   simp [canonicalImagePolygonFamily]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

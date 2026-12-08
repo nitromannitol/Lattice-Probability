@@ -11,6 +11,22 @@ public import LatticeProb.LQG.Metric.LFPP.ContMetric
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -67,6 +83,7 @@ lemma lfppD_le_lfppDOn {ξ : ℝ} {φ : ℂ → ℝ} (S : Set ℂ) (x y : ℂ) :
   le_iInf fun P => iInf_le_of_le ⟨P.1, P.2.1, fun _ _ => mem_univ _⟩ le_rfl
 
  
+
 
 lemma exists_lfppD_le_of_abs_sub_le {ξ : ℝ} {φ φ' : ℂ → ℝ} (hφ : Continuous φ) {V T : Set ℂ}
     (hV : IsOpen V) (hT : IsCompact T) (hTV : T ⊆ V) {K : ℝ}
@@ -179,6 +196,7 @@ lemma eVariationOn_Icc_le_mul_of_local {E E' : Type*} [PseudoEMetricSpace E]
     exact zero_le
 
  
+
 
 theorem lfppMetric_len_le_of_abs_sub_le (ξ : ℝ) (a : Set.Ioi (0 : ℝ)) {φ φ' : C(ℂ, ℝ)}
     {V : Set ℂ} (hV : IsOpen V) {K : ℝ} (hK : ∀ x ∈ V, |φ' x - φ x| ≤ K) {γ : ℝ → ℂ} {s t : ℝ}

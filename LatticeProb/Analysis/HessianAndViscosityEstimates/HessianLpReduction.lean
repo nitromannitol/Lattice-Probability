@@ -216,6 +216,7 @@ private theorem eLpNorm_comp_isometry (e : E ≃ₗᵢ[ℝ] F) (f : E → ℝ) (
   change eLpNorm (fun x => f (e.symm (e x))) p _ = _
   simp only [LinearIsometryEquiv.symm_apply_apply]
 
+
 private theorem q2_isometry (e : E ≃ₗᵢ[ℝ] F) (h : Q2At F volume) : Q2At E volume := by
   intro p hp hpt a r hr
   obtain ⟨C, hC, hbound⟩ := h p hp hpt (e a) r hr

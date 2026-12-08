@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.InputsDGFF
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -27,6 +30,7 @@ def IsDGFFAroundPath (n : ℕ) (p : List (DGFFSite n)) : Prop :=
 namespace Inputs
 
  
+
 
 def DGFFCircuitLower : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 4 ≤ n → ∀ u : ℝ, 0 < u →

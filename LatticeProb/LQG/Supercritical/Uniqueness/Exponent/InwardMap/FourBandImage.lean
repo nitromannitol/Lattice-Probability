@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FourBa
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -157,5 +162,6 @@ theorem mappedFourBandFamily_admitted (a : ℚ) (ha0 : 0 < a)
       ha (F.trace_subset_closedSquareAnnulus hw)
   · exact inwardMap_preserves_disconnects (a:ℝ)
       (by exact_mod_cast ha0) ha _ F.disconnects
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

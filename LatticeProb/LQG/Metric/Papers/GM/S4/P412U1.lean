@@ -246,6 +246,7 @@ theorem gm_L4_22U
     rw [hN, he4] at hmain
     exact hmain
 
+
 theorem gm_L4_16U
     {a β : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -341,6 +342,7 @@ theorem gm_L4_16U
   have := hmain s₁ hs₁ s₂ hs₂ ht₁ ht₂
   rw [show (N : ℝ) * ((ε / 4) ^ R.χ * S) / S = N * (ε / 4) ^ R.χ by field_simp] at this
   linarith
+
 
 theorem p412b_stab_of_extU
     {a β : ℝ}

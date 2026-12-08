@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -44,6 +45,8 @@ theorem pt_dist_exp_linear_le_two_rpow_double (ζ : ℝ) (hζ : 0 ≤ ζ) (k : �
       rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
 
  
+
+
 
 theorem pt_dist_site_cost_compare (ξ Q T ζ u v : ℝ) (k : ℕ)
     (hξ : 0 < ξ) (hT : 0 < T) (hζ : 0 ≤ ζ)

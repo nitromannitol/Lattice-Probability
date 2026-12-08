@@ -9,6 +9,13 @@ public import LatticeProb.LQG.Metric.Metric.WeylScaling
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

@@ -146,4 +146,5 @@ theorem lem2_9_tight (h28 : Lem2_8) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {W
           rw [mul_div_assoc', div_le_iff₀ (by positivity)]
           nlinarith
 
+
 end LQGMetric.DFGPS

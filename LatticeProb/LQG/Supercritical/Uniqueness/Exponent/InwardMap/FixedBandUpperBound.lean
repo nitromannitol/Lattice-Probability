@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.EtaLim
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -47,5 +52,6 @@ theorem polyAnnularCost_le_fourBand_fixed (a : ℚ) (ha0 : 0 < a)
   exact polyAnnularCost_le_fourBand a ha0 ha ξ (gradientSup f) hξ
     (gradientSup_nonneg f hfc) f hf hfd (gradientSup_bound f hfc)
     hB hT hL hR hη
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

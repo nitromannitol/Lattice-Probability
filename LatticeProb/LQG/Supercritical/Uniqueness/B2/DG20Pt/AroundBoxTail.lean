@@ -12,6 +12,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -56,6 +59,8 @@ private theorem around_sqrt_threshold (ξ T r lam c : ℝ)
   ac_rfl
 
  
+
+
 
 theorem around_box_tail_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

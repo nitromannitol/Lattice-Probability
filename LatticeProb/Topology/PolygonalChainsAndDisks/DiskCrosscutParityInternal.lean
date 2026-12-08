@@ -19,6 +19,8 @@ public import LatticeProb.Topology.CrosscutsAndCutPoints.CircleAngleWindow
 
 @[expose] public section
 
+
+
 open Set
 namespace LatticeProb.Topology.PolygonalParity
 

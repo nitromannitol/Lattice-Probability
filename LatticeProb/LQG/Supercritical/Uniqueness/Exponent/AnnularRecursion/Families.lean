@@ -7,7 +7,21 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Polygo
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -230,5 +244,7 @@ theorem disconnects_affine {K I J : Set ℂ} (α β : ℂ) (hα : α ≠ 0)
   rw [← ht]
   simp only [Path.map_coe, Function.comp_apply]
   exact hAg _
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

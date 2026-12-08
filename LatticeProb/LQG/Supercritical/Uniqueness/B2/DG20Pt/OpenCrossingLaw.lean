@@ -10,6 +10,10 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -21,6 +25,9 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
 
 theorem crossLenIn_eq_iInf_exhaustK (ξ : ℝ) (f : ℂ → ℝ)
     (U : Opens ℂ) (A B : Set ℂ) :
@@ -47,6 +54,7 @@ theorem crossLenIn_eq_iInf_exhaustK (ξ : ℝ) (f : ℂ → ℝ)
 
  
 
+
 theorem measurable_crossLenIn_open
     {Ω : Type*} [MeasurableSpace Ω] (ξ : ℝ) (U : Opens ℂ)
     (A B : Set ℂ) (Y : ℂ → Ω → ℝ)
@@ -63,6 +71,7 @@ theorem measurable_crossLenIn_open
     (LQGMetric.exhaustK U n).2 hYc hYm
 
  
+
 
 theorem measure_crossLenIn_open_eq
     {Ω Ω₂ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₂]

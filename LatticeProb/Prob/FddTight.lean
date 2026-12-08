@@ -248,6 +248,7 @@ theorem abs_netFunctional_sub_le' {K : Set E} {m : ℕ} {x : Fin m → E} {η δ
   intro k hk
   exact hmod (x k) (hxK k) y hy hk
 
+
 theorem abs_integral_netFunctional_sub_le' {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {K : Set E} {m : ℕ} {x : Fin m → E} {η δ ε ρ M : ℝ}
     {F : E → Ω → ℝ} {Φ : (E → ℝ) → ℝ}
@@ -310,6 +311,7 @@ theorem abs_integral_netFunctional_sub_le' {Ω : Type*} [MeasurableSpace Ω] {P 
           exact ENNReal.toReal_le_of_le_ofReal hρ hbad
         nlinarith
 
+
 /-- A uniform-continuity modulus for the supremum norm on `K` stated for all functions is also
 one stated for continuous functions. -/
 theorem hΦu_of_continuousOn {K : Set E} {Φ : (E → ℝ) → ℝ}
@@ -320,6 +322,7 @@ theorem hΦu_of_continuousOn {K : Set E} {Φ : (E → ℝ) → ℝ}
   intro ε hε
   obtain ⟨δ, hδ, h⟩ := hΦu ε hε
   exact ⟨δ, hδ, fun v w _ _ hvw => h v w hvw⟩
+
 
 /-- **A net fine enough for the limit process.**  For every tolerance there is a net, of scale as
 small as one likes, whose interpolated functional has nearly the right expectation under the
@@ -470,6 +473,7 @@ theorem not_continuousOn_stepField :
     rw [ite_eq_right (not_le.mpr (Set.mem_Ioi.mp hz))]
   have : (1 : ℝ) = 0 := tendsto_nhds_unique h2 (by simpa using h1)
   norm_num at this
+
 
 end LatticeProb
 

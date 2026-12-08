@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistLoopMeet
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,8 @@ open LQGMetric LQGMetric.LFPP
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem lfppDOn_le_of_hasAroundLoop {ξ : ℝ} {f : ℂ → ℝ}
     {U : Set ℂ} {x w : ℂ} {r : ℝ} (hr : 0 < r)

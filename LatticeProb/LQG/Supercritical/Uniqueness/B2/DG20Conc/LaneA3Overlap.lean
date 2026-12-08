@@ -8,6 +8,13 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20DDen
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -20,6 +27,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF
 
  
+
 
 theorem laneA3_sum_paid_pieces_le
     {ι : Type*} (s : Finset ι) (U : ι → Set ℂ) (γ : ℝ → ℂ)

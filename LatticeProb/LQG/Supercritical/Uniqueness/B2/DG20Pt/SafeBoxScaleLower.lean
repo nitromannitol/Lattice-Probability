@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.SafeBoxScale
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +21,7 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem exists_scaled_finite_box_cross_lower
     (U : TopologicalSpace.Opens ℂ) (K₁ K₂ : Set ℂ)

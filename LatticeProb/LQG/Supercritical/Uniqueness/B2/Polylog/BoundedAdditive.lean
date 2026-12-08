@@ -10,6 +10,16 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +28,8 @@ open Filter Topology
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
+
 
 theorem bounded_additive_real_slope (x : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
     (h : ∀ n m : ℕ, x n + x m - c ≤ x (n + m) ∧
@@ -102,5 +114,6 @@ theorem bounded_additive_real_slope (x : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c)
   constructor <;> nlinarith [hβv]
 
  
+
 
 end SupercriticalLQGUniqueness.B2.Polylog

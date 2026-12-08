@@ -251,4 +251,5 @@ theorem gm_L2_11_closed (h41 : DFGPSProp4_1) (hXi : GMXiQBound) : L2_11c := by
     rw [← ENNReal.ofReal_add hp'.le hp'.le]
     exact ENNReal.ofReal_le_ofReal (by linarith)
 
+
 end LQGMetric.GM

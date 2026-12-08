@@ -8,6 +8,15 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneB3PsiTail
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -100,6 +109,8 @@ theorem laneB3_upper_tail_pt {ψ φ X x ξ y T T' g l : ℝ} (hφ0 : 0 ≤ φ)
   exact lt_of_mul_lt_mul_left h3 (Real.exp_pos _).le
 
  
+
+
 
 theorem laneB3_fixedP_subadd_tails (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (Qψ : PsiParams) {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

@@ -48,6 +48,7 @@ lemma integral_inner_stdGaussian {E : Type*} [NormedAddCommGroup E] [InnerProduc
   have h0 := integral_strongDual_stdGaussian (E := E) (innerSL ℝ u)
   rwa [LQGDimension.GaussianMax.coe_innerSL_eq] at h0
 
+
 lemma integrable_inner_stdGaussian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (u : E) :
     Integrable (fun x => ⟪u, x⟫) (stdGaussian E) := by
@@ -111,6 +112,7 @@ theorem integral_iSup_finVec_le {n d : ℕ} (hn : 0 < n) {X : Ω → Fin n → �
   simp_rw [hpt]
   rw [integral_add hint (integrable_inner_stdGaussian _), integral_inner_stdGaussian, add_zero]
   exact key
+
 
 /-- **Chaining bound for finite families of a centered Gaussian process.** -/
 theorem integral_iSup_family_le {X : T → Ω → ℝ} (hX : IsGaussianProcess X P)

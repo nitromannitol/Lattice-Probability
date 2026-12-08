@@ -21,6 +21,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
 theorem laneB_apriori_unit_quantile_window
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     (p ζ : ℝ) (hp0 : 0 < p) (hp : p < 2⁻¹) (hζ : 0 < ζ) :

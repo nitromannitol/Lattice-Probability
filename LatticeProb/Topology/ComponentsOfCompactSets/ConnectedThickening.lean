@@ -13,6 +13,8 @@ public import Mathlib.Topology.MetricSpace.Thickening
 
 @[expose] public section
 
+
+
 open Metric Set
 
 namespace LatticeProb.Topology

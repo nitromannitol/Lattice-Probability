@@ -166,6 +166,7 @@ theorem karamata_tail_integral {F : ℝ → ℝ} {α : ℝ} (hα : 1 < α) (hmon
   rw [h1, h2]
   field_simp
 
+
 /-- The layer cake formula for the positive part, in `ℝ≥0∞`: no integrability is needed. -/
 theorem lintegral_posPart_eq (ν : Measure ℝ) [IsFiniteMeasure ν] (t : ℝ) :
     ∫⁻ z, ENNReal.ofReal (max (-z - t) 0) ∂ν
@@ -251,6 +252,7 @@ theorem karamata_integrated_tail {ν : Measure ℝ} {α : ℝ} [IsProbabilityMea
     (Filter.Eventually.of_forall fun t => ?_)
   rw [← integral_posPart_eq (integrableOn_Ioi_of_regularlyVarying hα hmono hnn hF t)]
   rfl
+
 
 /-- **The tail integral is regularly varying of index `1 - α`.**  This is what lets Potter's
 bounds be applied to the integrated tail as well as to the tail. -/

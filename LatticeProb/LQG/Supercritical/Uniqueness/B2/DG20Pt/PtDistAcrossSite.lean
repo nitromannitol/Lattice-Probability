@@ -20,6 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem pt_dist_across_site_upper_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')
     (hExp : SupercriticalLQGUniqueness.B2.Iface.DG20ExponentRelation)

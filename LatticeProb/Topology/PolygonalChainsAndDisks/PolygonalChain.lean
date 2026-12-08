@@ -20,6 +20,8 @@ public import Mathlib.Analysis.Convex.PathConnected
 
 @[expose] public section
 
+
+
 open Metric Set
 
 namespace LatticeProb.Topology

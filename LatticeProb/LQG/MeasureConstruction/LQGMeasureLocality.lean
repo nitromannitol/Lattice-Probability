@@ -77,6 +77,7 @@ theorem IsWholePlaneGFF.exists_jointlyMeasurable_circleAverage
   intro r z
   simp [H, hω]
 
+
 end LatticeProb.Gauss
 
 namespace LatticeProb.LQG
@@ -119,6 +120,7 @@ theorem measurable_gff_pairing {Ω : Type*} [MeasurableSpace Ω] (α₀ : ℝ) (
   convert h3 using 1
   funext ω
   simp [fieldPairing]
+
 
 open Classical in
 /-- Distance from `z` to `Uᶜ`, with the convention `1 + ‖z‖` when `U = ℂ` (`infDist _ ∅ = 0` in Mathlib). -/
@@ -403,6 +405,7 @@ def densityIntegral {Ω : Type*} (γ : ℝ) (U : Set ℂ) (n k : ℕ) (Ψk : Ω 
   ∫⁻ z, ENNReal.ofReal (dyadicScale k ^ (γ ^ 2 / 2) * Real.exp (γ * Ψk ω z)) *
     ENNReal.ofReal (exhaustFn U n z)
 
+
 /-- Fact 2.1 II (locality), with the circle-average link relativised to the whole-plane GFF premise. The only use of
 the link is at `hWk`, where `hGFF` is in scope. -/
 theorem lqgLocality_of_circleLink {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -508,6 +511,7 @@ theorem lqgLocality_of_circleLink {Ω : Type*} [MeasurableSpace Ω] (P : Measure
   show μ ω U = ⨆ n : ℕ, limsup (fun k : ℕ => densityIntegral γ U n k (Ψ k) ω) atTop
   rw [hsup]
   exact iSup_congr fun n => ((hstep n).limsup_eq).symm
+
 
 end
 

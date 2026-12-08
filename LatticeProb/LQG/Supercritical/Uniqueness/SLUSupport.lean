@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Frozen.WeylScale
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

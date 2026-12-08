@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCChordRat
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -45,6 +50,7 @@ theorem laneC_exists_weight_ratio_radius
   nlinarith
 
  
+
 
 theorem laneC_sampled_polygon_cost_le_of_short_chords
     {ξ : ℝ} {φ : ℂ → ℝ} (hφ : Continuous φ)

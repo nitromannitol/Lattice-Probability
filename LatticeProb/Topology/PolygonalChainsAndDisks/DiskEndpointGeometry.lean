@@ -12,6 +12,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCircleParityInter
 
 @[expose] public section
 
+
+
 open Set Metric
 namespace LatticeProb.Topology
 open PolygonalParity

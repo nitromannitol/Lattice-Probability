@@ -69,6 +69,7 @@ theorem integral_le_add_mul_div_of_tail_bound' {μ : Measure Ω} [IsProbabilityM
     ∫ ω, X ω ∂μ ≤ α + M * (c / α) := by
   exact integral_le_add_mul_div_of_tail_bound hX hXb htail hα
 
+
 omit [MeasurableSpace Ω] in
 /-- If `α` is exceeded by the limsup of `R (cube k) / k ^ d`, some `k ≥ 1` has `α k ^ d < R (cube
 k)`. -/
@@ -90,6 +91,7 @@ theorem subset_bad_of_lt_limsup {d : ℕ} {R : Finset (Site d) → Ω → ℝ} {
   refine ⟨k, hk1, ?_⟩
   have hpos : (0 : ℝ) < (k : ℝ) ^ d := pow_pos (by exact_mod_cast hk1) d
   exact (lt_div_iff₀ hpos).mp hklt
+
 
 /-! #### (D) The unit-scale lower bound -/
 
@@ -160,6 +162,7 @@ theorem integral_boxDefect_cube_le_mul_pow {d : ℕ} (_unused_hd : 1 ≤ d) {μ 
   rw [hEq, hAP, hF]
   exact hexp
 
+
 omit [MeasurableSpace Ω] in
 /-- `cubeRatio F k` equals the grid average of `F` on unit cells minus `boxDefect F (cube k) / k ^
 d`. -/
@@ -216,6 +219,7 @@ theorem sub_limsup_le_liminf_of_eq_sub' {u v w : ℕ → ℝ} {H M : ℝ} (huvw 
     H - limsup w atTop ≤ liminf u atTop := by
   exact sub_limsup_le_liminf_of_eq_sub huvw hv hw
 
+
 /-- Under the unit-scale hypothesis `hFη`, `∫ limsup_k boxDefect F (cube k) / k ^ d ≤ α + C *
 (akMaxConst d * η / α)`, by the maximal inequality applied to `boxDefect F`. -/
 theorem integral_limsup_boxDefect_div_pow_le {d : ℕ} (hd : 1 ≤ d) {μ : Measure Ω}
@@ -266,6 +270,7 @@ theorem integral_limsup_boxDefect_div_pow_le {d : ℕ} (hd : 1 ≤ d) {μ : Meas
           (fun a b a' b' ω ha hb => boxDefect_mono_of_subset hC hsub a b a' b' ha hb ω)
           (fun N hN => integral_boxDefect_cube_le_mul_pow hd τ hτ hmeas hC hstat hFη hN) hβ))
       hα)
+
 
 /-- If `0 ≤ u k ≤ C` for all `k`, then `|limsup u| ≤ C`. -/
 theorem abs_limsup_le_of_forall_le {u : ℕ → ℝ} {C : ℝ} (hC0 : 0 ≤ C)

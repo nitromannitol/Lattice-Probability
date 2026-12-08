@@ -11,6 +11,15 @@ public import LatticeProb.LQG.Metric.Papers.CONF.S3D108M7
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

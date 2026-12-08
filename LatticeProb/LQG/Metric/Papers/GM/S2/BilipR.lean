@@ -29,6 +29,7 @@ open Blueprint
 
 namespace Bilip
 
+
 variable {Ω : Type} [mΩ : MeasurableSpace Ω] {P : Measure Ω}
 variable {γ : ℝ} {D D' : DistC → ContMetric} {c c' : ℝ → ℝ}
 
@@ -56,7 +57,10 @@ theorem gm_S2_3' (hD : IsWeakLQGMetric γ D c) (hD' : IsWeakLQGMetric γ D' c')
     rw [show -xiGamma γ * circleAvg (h ω) r z = xiGamma γ * -circleAvg (h ω) r z by ring]
     exact (hω (ContinuousMap.const ℂ (-circleAvg (h ω) r z)) V _ hV (fun _ _ => rfl) u v).symm
 
+
+
 variable {D₁ D₂ : DistC → ContMetric} {c : ℝ → ℝ}
+
 
 /-- For a normalized whole-plane GFF `k`, there is `C > 0` with a.s. `D₂_k ≤ C D₁_k` (GM's proof
 of Prop 2.2, l. 927–936, via LM Thm 1.6). -/

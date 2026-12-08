@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Polygo
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -47,5 +52,6 @@ theorem polygonPath_trace_edges_last (v : ℕ → ℂ) (n : ℕ) :
       simpa [heq] using
         (right_mem_segment ℝ (v (n-1)) (v (n-1+1)))
     · exact Or.inr h
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

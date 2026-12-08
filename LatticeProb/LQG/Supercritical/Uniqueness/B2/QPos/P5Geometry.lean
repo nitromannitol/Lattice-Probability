@@ -13,6 +13,22 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5CircuitInput
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -93,6 +109,8 @@ theorem latticeSupRadius_sub (a b : ℤ × ℤ) :
   latticeSupRadius_eq_latticeRadius (a - b)
 
  
+
+
 
 theorem scale_crossing {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk4 : k + 4 ≤ n)
     (p : ℕ → DGFFSite n) (N : ℕ)

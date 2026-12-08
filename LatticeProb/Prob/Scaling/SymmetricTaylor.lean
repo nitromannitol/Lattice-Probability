@@ -62,6 +62,7 @@ theorem abs_symmetric_second_sub_le {f : ℝ → ℝ} (hf : ContDiff ℝ 3 f)
   simp only [add_sub_cancel_left, habs] at hp hm hadd ⊢
   linarith
 
+
 noncomputable section
 
 /-- Differentiation in a fixed coordinate direction of a function of `d` real variables. -/
@@ -123,6 +124,7 @@ theorem exists_uniform_third_coordinate_bound {d : ℕ} {f : (Fin d → ℝ) →
   refine ⟨∑ i, C i, Finset.sum_nonneg (fun i _ => hC i), fun i x s => ?_⟩
   rw [iteratedDeriv_update_three hf]
   exact (hbound i _).trans (Finset.single_le_sum (fun j _ => hC j) (Finset.mem_univ i))
+
 
 /-- The symmetric second difference of a smooth compactly supported function of `d` variables,
 along any single coordinate direction, is uniformly controlled by the cube of the step size. -/

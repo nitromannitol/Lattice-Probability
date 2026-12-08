@@ -11,6 +11,8 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
+
+
 namespace LatticeProb.Topology
 
 /-- Strictly ordered angles separated by less than one turn have distinct circle points. -/

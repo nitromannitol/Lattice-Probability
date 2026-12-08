@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Comple
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -90,5 +95,6 @@ theorem inwardMap_preserves_disconnects (a : ℝ) (ha0 : 0 < a)
     change γ t = H (H.symm (γ t))
     exact (H.apply_symm_apply _).symm
   · exact ⟨γ' t, hpK, rfl⟩
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

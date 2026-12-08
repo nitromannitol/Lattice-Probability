@@ -15,7 +15,24 @@ public import LatticeProb.LQG.Metric.Field.CircleAvgRate
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 
@@ -49,5 +66,6 @@ theorem acr_le_curve_of_endpoint_order (D : LSCMetric) {P : ℝ → ℂ} {s t c 
   exact hcost.trans (LQGMetric.MetricGeometry.curveLength_mono _ hss' ht't)
 
  
+
 
 end SupercriticalLQGUniqueness.Uniqueness.Objects.AnnulusTails

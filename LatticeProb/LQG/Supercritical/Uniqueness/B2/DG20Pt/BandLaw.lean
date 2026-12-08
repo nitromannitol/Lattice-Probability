@@ -10,6 +10,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P10Law
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -20,6 +23,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem map_phiMN_dilate_eq
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -50,5 +54,7 @@ theorem map_phiMN_dilate_eq
     (F := id) measurable_id
 
  
+
+
 
 end SupercriticalLQGUniqueness.B2.DG20Pt

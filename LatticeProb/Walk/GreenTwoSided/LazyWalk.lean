@@ -15,6 +15,7 @@ public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
 
 @[expose] public section
 
+
 /-!
 # The killed lazy walk
 
@@ -58,6 +59,7 @@ private theorem lazyKilled_nonneg (B : Finset (Site d)) (r : ℕ) (x y : Site d)
         linarith
       · exact le_refl 0
 
+
 -- cases r; unfold lazyKilled; if_neg.
 /-- `lazyKilled B r x y = 0` whenever the first argument `x` is not in `B`. -/
 private theorem lazyKilled_eq_zero_of_not_mem_left (B : Finset (Site d)) (r : ℕ) {x : Site d}
@@ -66,6 +68,7 @@ private theorem lazyKilled_eq_zero_of_not_mem_left (B : Finset (Site d)) (r : �
   cases r with
   | zero => simp [lazyKilled, hx]
   | succ r => simp [lazyKilled, hx]
+
 
 -- Induction on r generalizing x: r = 0 forces x = y ∈ B; step: every term vanishes by IH.
 /-- `lazyKilled B r x y = 0` whenever the second argument `y` is not in `B`. -/
@@ -84,6 +87,7 @@ private theorem lazyKilled_eq_zero_of_not_mem_right (B : Finset (Site d)) (r : �
       split_ifs with hx
       · simp [ih]
       · rfl
+
 
 -- Chapman–Kolmogorov, induction on m generalizing x (as killedHeat_add_eq_sum_mul):
 -- m = 0: Finset.sum_ite_eq, lazyKilled_eq_zero_of_not_mem_left when x ∉ B.
@@ -121,6 +125,7 @@ private theorem lazyKilled_add_eq_sum_mul (B : Finset (Site d)) (m n : ℕ) (x y
         rw [hR, Finset.sum_add_distrib]
       · simp [hx, Finset.sum_const_zero]
 
+
 -- lazyKilled_add_eq_sum_mul; ∑ over S = ∑ over S ∩ B (lazyKilled_eq_zero_of_not_mem_right kills z ∉
 -- B: Finset.sum_filter /
 -- Finset.sum_subset) ≤ ∑ over B (Finset.sum_le_sum_of_subset_of_nonneg, lazyKilled_nonneg).
@@ -140,6 +145,7 @@ theorem sum_lazyKilled_mul_le_lazyKilled_add (B : Finset (Site d)) (m n : ℕ) (
     Finset.sum_subset Finset.subset_union_right (fun z _ hzB => by
       rw [lazyKilled_eq_zero_of_not_mem_left B n hzB y, mul_zero])
   linarith
+
 
 -- Comparison with the free lazy kernel.  Claim D_r(x) := Q^[r] δ₀(x - y) - lazyKilled r x y ≤ S,
 -- induction on r generalizing x.  x ∉ B: lazyKilled = 0 (lazyKilled_eq_zero_of_not_mem_left), use
@@ -237,6 +243,7 @@ theorem le_lazyKilled_of_forall_le (hd : 1 ≤ d) (B : Finset (Site d)) (y : Sit
     (x : Site d) :
     Q^[r] (delta0 : Site d → ℝ) (x - y) - S ≤ lazyKilled B r x y := by
   exact le_lazyKilled_of_forall_le' hd B y S hS0 r hS x
+
 
 -- Binomial mixture.  Induction on r generalizing x, modelled on the library's
 -- iterate_delta0_eq_binom (walkOp_binom, pascal_sum_srwHeat): Pascal (Nat.choose_succ_succ,
@@ -372,6 +379,7 @@ private theorem lazyKilled_eq_sum_choose_killedHeat (_unused_hd : 1 ≤ d) (B : 
     · rw [ite_eq_right hxB, Finset.sum_eq_zero (fun k _ => by
         rw [Network.killedHeat_of_source_not_mem (C := (B : Set (Site d)))
           (by simpa using hxB) k y, mul_zero]), mul_zero]
+
 
 -- lazyKilled_eq_sum_choose_killedHeat written with binomWeight (binomWeight_of_le /
 -- binomWeight_of_lt, extend every

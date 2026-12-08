@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Metric.Papers.DG.L2_2D
 
 @[expose] public section
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -121,5 +124,6 @@ theorem gaussian_smoothing_event
     have hzero : gaussianSmooth U S (q ω) = 0 :=
       measure_eq_zero_iff_ae_notMem.mpr hnot
     simp [he, hzero]
+
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.OneScale

@@ -9,6 +9,16 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P5DisjointCosts
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -38,6 +48,9 @@ theorem list_sum_eq_range {α : Type*} (γ : List α) (d : α) (f : α → ℝ) 
     ring
 
  
+
+
+
 
 theorem segments_cost {n : ℕ} (z : ℤ × ℤ) (γ : List (DGFFSite n)) (d : DGFFSite n)
     (w : DGFFSite n → ℝ) (hw : ∀ c, 0 ≤ w c) (φ : ℕ → ℕ) (N : ℕ)
@@ -97,6 +110,10 @@ theorem bwdPath_adj {n : ℕ} {γ : List (DGFFSite n)} (hγ : γ.IsChain fun x y
 
  
 
+
+
+
+
 theorem multi_scale_cost {n : ℕ} (z : ℤ × ℤ) (γ : List (DGFFSite n))
     (hγ : γ.IsChain fun x y => latticeAdjacent x.1 y.1)
     (w : DGFFSite n → ℝ) (hw : ∀ c, 0 ≤ w c) (a : ℕ) (ha : a < γ.length)
@@ -134,6 +151,7 @@ theorem multi_scale_cost {n : ℕ} (z : ℤ × ℤ) (γ : List (DGFFSite n))
     exact ⟨s, t, hst, htN, hann, hseg k hk (bwdPath γ d a) s t hst hann hcross⟩
 
  
+
 
 theorem crossing_meets_around {n : ℕ} {z : ℤ × ℤ} {k : ℕ} (hk : GoodScale n z k)
     (γ : List (DGFFSite n)) (hγ : γ.IsChain fun x y => latticeAdjacent x.1 y.1)

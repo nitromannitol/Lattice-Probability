@@ -28,6 +28,7 @@ theorem signedPathTraversal_add (J : CopiedGraph V E) (T : J.SpanningTree)
     ring
   · simp [he]
 
+
 /-- An incident copy on the path leaving its first vertex contributes one unit. -/
 theorem signedPathTraversal_root_incidence (J : CopiedGraph V E)
     (T : J.SpanningTree) (x q : V) (e : E) :
@@ -118,6 +119,7 @@ theorem signedPathTraversal_divergence (J : CopiedGraph V E) (T : J.SpanningTree
     _ = _ := by
       rw [signedPathTraversal_root_divergence, signedPathTraversal_root_divergence]
       split_ifs <;> norm_num
+
 
 end
 end LatticeProb.Graph.CopiedGraph

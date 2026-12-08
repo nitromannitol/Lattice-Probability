@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Append
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -84,5 +89,6 @@ theorem fourBandRatFamily_cost (F : Exponent.PolygonalCost.RationalFourBand ξ f
     Fin.sum_univ_succ]
   simp [fourBand_path_0, fourBand_path_1, fourBand_path_2,
     fourBand_path_3, Exponent.PolygonalCost.RationalFourBand.cost, add_assoc]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

@@ -13,6 +13,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskPolygonalAlternat
 
 @[expose] public section
 
+
+
 namespace LatticeProb.Topology
 open Set LatticeProb.Topology LatticeProb.Topology.PolygonalParity
 

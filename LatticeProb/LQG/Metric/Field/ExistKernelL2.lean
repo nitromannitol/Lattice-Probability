@@ -59,6 +59,7 @@ lemma lintegral_ofReal_sq_heatKernel_sub_le {s : ℝ} (hs : 0 < s) (u : ℂ) :
   rw [← ofReal_integral_eq_lintegral_ofReal hi (Eventually.of_forall fun y => sq_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (integral_sq_heatKernel_sub_le s hs u)
 
+
 /-- standing hypotheses on `g`: measurable, bounded by `M`, vanishing outside `B̄_R(0)` -/
 structure BddSupp (g : ℂ → ℝ) (M R : ℝ) : Prop where
   meas : Measurable g

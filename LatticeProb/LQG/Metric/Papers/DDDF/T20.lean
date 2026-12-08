@@ -140,6 +140,7 @@ theorem dddf_thm20_psi_of_recursive (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ 
     refine mul_le_mul_of_nonneg_left (max_le (by exact_mod_cast h.le) (by exact_mod_cast hK1))
       hCv0
 
+
 /-- **`Λ_n(φ, p) ≤ C Λ_n(ψ, p/2)` uniformly in `n`** (DDDF l. 1212: "`Λ_∞(ψ,p/2) < ∞` thus
 `Λ_∞(φ,p) < ∞`"; the `φ ↔ ψ` mirror of (2.27) = `eq:RatiosPsiPhi`, l. 478–487, from Prop 5 through
 the tail of `X_{1,1}`). -/
@@ -198,6 +199,7 @@ theorem LambdaN_le_LambdaNPsi (hW : IsWhiteNoise P W) (Q : PsiParams) (ξ : ℝ)
   exact mul_le_mul_of_nonneg_left (Finset.le_sup' (fun k =>
     ellBarQ ξ P (psiMN Q W P 0 k) (rectAB 1 1) (ENNReal.ofReal (p / 2)) /
       ellQ ξ P (psiMN Q W P 0 k) (rectAB 1 1) (ENNReal.ofReal (p / 2))) hk') (by positivity)
+
 
 /-- **DDDF Theorem 20 from (5.70)**: the recursive inequality of Steps 2–4 gives
 `Λ_∞(φ, p) < ∞`, `Λ_∞(ψ, p/2) < ∞` and `sup_n Var log L^{(n)}_{1,1}(ψ) < ∞` (DDDF l. 1185,

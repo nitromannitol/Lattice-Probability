@@ -9,6 +9,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.J2VarianceOfC
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -73,6 +80,7 @@ theorem j2_efron_rate_le_one (N a : ℝ) (hN : 0 ≤ N) (ha : 0 < a) :
         rw [mul_inv_le_iff₀ (by linarith)]; linarith
 
  
+
 
 theorem j2_step_of_efronFactors (ξ : Ioi (0 : ℝ)) (Qψ : PsiParams) (hQ : PsiSmall Qψ) {p : ℝ}
     (hEF : EfronFactors ξ Qψ p) (C : ℝ) (hC : 0 ≤ C) :

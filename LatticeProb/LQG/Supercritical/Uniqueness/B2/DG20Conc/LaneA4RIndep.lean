@@ -9,6 +9,16 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 

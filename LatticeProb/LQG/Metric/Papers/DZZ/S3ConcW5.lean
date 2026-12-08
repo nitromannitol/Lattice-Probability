@@ -51,6 +51,7 @@ theorem lipDataOn_tail : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Ω : Type u} [MeasurableS
   obtain ⟨T, X, hX, h0, hvar, 𝒜, F, hYF, hε, hlip, n, t, hnet⟩ := hD
   exact hC P X hX h0 σ hσ hvar _ hY V hV 𝒜 F hYF ε hε ℓ τ hτ hlip 1 n t hnet hε4 hℓ M hM
 
+
 /-- `dzzConcApprox1_of` (S3ConcD) with `DZZCrudeMomentsEv` (copied proof). -/
 theorem dzzConcApprox1_ofEvIn {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {γ ξ : ℝ} {W : WNSpace → Ω → ℝ} {μ : Ω → Measure ℂ} {Bw : DyBox}

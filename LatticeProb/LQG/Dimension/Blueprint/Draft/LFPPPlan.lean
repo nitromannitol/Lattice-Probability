@@ -162,6 +162,7 @@ def zDiffCov (f g f' g' : ℝ → ℝ) : ℝ :=
 /-- The affine function with values `t₀` at `0` and `t₁` at `1`. -/
 def affineFn (t₀ t₁ : ℝ) : ℝ → ℝ := fun x => t₀ + (t₁ - t₀) * x
 
+
 /-- Law of a centered Gaussian vector indexed by `F` with covariance `C`, on `F → ℝ`. -/
 def gaussVecLaw {ι : Type*} (F : Finset ι) (C : ι → ι → ℝ) : Measure (F → ℝ) :=
   (multivariateGaussian 0 (Matrix.of fun i j : F => C i j)).map (fun x (i : F) => x i)
@@ -353,6 +354,7 @@ def Lemma33 : Prop :=
           (fun q q' => zDiffCov q.1 (affineFn q.2.1 q.2.2) q'.1 (affineFn q'.2.1 q'.2.2))
           (fun _ => -(k : ℝ)) ≤
         min (a n + C) (C * (n : ℝ) ^ (3 / 4 : ℝ) * ((k : ℝ) + 1) ^ (1 / 4 : ℝ) - k + C)
+
 
 /-! ## Section 4: local families, records, and the upper bound -/
 

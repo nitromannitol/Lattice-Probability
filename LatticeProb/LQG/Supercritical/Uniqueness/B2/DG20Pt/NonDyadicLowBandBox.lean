@@ -21,6 +21,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem dg20_low_band_box_signed_tail
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)

@@ -8,6 +8,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NormalizerBandS
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -26,6 +30,8 @@ theorem hasAroundLoop_mono {ξ : ℝ} {φ : ℂ → ℝ} {x : ℂ}
   exact ⟨γ, a, b, hγ, hann, hsep, hlen.trans_le hAB⟩
 
  
+
+
 
 theorem around_scale_upper_of_inputs
     (hAround : Inputs.DG20AroundEstimate)

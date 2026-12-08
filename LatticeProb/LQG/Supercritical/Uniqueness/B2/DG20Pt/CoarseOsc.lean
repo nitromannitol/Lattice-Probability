@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenObs
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +21,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.SupTail
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem phiMN_center_osc_tail
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

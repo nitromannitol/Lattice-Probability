@@ -18,6 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem dg20_non_dyadic_compare_on_box
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)

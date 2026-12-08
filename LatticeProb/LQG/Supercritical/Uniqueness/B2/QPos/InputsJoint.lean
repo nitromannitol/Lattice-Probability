@@ -9,6 +9,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasu
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +20,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.QPos.Inputs
 
  
+
 
 def DGFFWhiteNoiseJointComparison : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),

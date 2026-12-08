@@ -179,6 +179,7 @@ theorem boxAvg_insert_eq_bAvg_boxAvg {d : ℕ} {σ : Site d → Ω → Ω}
   rw [Finset.prod_insert hi, sum_boxGridSet_insert_eq_sum_range_sum_iterate hσadd h s i hi m ω]
   rw [← Finset.sum_div, div_div, mul_comm]
 
+
 omit [MeasurableSpace Ω] in
 /-- The box average over the empty set is the single value `h (σ (natToSite 0))`. -/
 theorem boxAvg_empty {d : ℕ} (σ : Site d → Ω → Ω) (h : Ω → ℝ) (m : Fin d → ℕ)
@@ -279,6 +280,7 @@ theorem ae_tendsto_bAvg_movingTarget_seq {μ : Measure Ω} [IsProbabilityMeasure
           dist (bAvg T G (L n) x) (bLimsup T G x) := dist_triangle _ _ _
     _ < ε := by rw [Real.dist_eq]; linarith
 
+
 omit [MeasurableSpace Ω] in
 /-- Iterates of two commuting maps commute. -/
 theorem iterate_comm {T S : Ω → Ω} (hcomm : ∀ ω, T (S ω) = S (T ω)) (k : ℕ) (ω : Ω) :
@@ -359,6 +361,7 @@ theorem exists_ae_tendsto_boxAvg {d : ℕ} {σ : Site d → Ω → Ω} {μ : Mea
         funext ω
         rw [congrFun (bLimsup_comp_apply hcomm G) ω, hinv j hjs]
 
+
 /-- The box `∏_{i∈s} [0, mᵢ) ⊂ ℤ^d` with integer corners; `anchoredBox c N` is this with
 `mᵢ = ⌈N cᵢ⌉`. -/
 noncomputable def intBox {d : ℕ} (s : Finset (Fin d)) (m : Fin d → ℕ) : Finset (Site d) :=
@@ -409,6 +412,7 @@ theorem sum_boxGridSet_eq_sum_intBox {d : ℕ} (s : Finset (Fin d)) (m : Fin d �
       rw [Finset.mem_singleton] at hxi
       simp [natToSite, hxi]
   · intro w _hw; rfl
+
 
 /-- `anchoredBox c N` is the integer box `intBox univ (fun i => ⌈N cᵢ⌉.toNat)` when
 `c ≥ 0`. -/
@@ -498,6 +502,7 @@ theorem tendsto_prod_ceil_toNat_div_pow {d : ℕ} {c : Fin d → ℝ} (hc : ∀ 
     rw [Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   exact hfac.congr' (Filter.Eventually.of_forall heq)
 
+
 omit [MeasurableSpace Ω] in
 /-- The constant-length box average is the grid (cube) average. -/
 theorem boxAvg_univ_const_eq_gridAvg {d : ℕ} (σ : Site d → Ω → Ω) (h : Ω → ℝ)
@@ -509,6 +514,7 @@ theorem boxAvg_univ_const_eq_gridAvg {d : ℕ} (σ : Site d → Ω → Ω) (h : 
   funext ω
   rw [boxAvg, gridAvg, hset, hprod]
   simp
+
 
 omit [MeasurableSpace Ω] in
 /-- `z + unit i` is `z` with coordinate `i` increased by one. -/

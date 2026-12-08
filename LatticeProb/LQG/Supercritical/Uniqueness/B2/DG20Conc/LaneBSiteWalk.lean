@@ -23,6 +23,8 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
 
+
+
 theorem laneB_siteCirc_walk {ξ : ℝ} {f : ℂ → ℝ} {z : ℤ × ℤ}
     {c : ℝ≥0∞} (C : SiteCirc ξ f z c) {U : Set ℂ}
     (hU : SiteCirc.Sub U z) :

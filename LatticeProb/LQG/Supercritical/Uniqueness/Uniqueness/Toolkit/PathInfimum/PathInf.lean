@@ -13,7 +13,13 @@ public import LatticeProb.LQG.Metric.Topo.Disconnect
 
 @[expose] public section
 
+
+
+
  
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -193,6 +199,7 @@ theorem lipschitz_limit_of_epi {G : ℕ → LSCMetric} {D : LSCMetric}
     apply liminf_le_of_frequently_le'
     exact Frequently.of_forall fun n => hLip n s t
   exact hlim.trans hbound
+
 
 end Uniqueness.Toolkit.PathInfimum
 
@@ -514,7 +521,9 @@ theorem compactPathInf_seq_liminf {G : ℕ → LSCMetric} {D : LSCMetric}
     exact (not_le_of_gt hw) (hInf.trans hlen₀)
   exact hvw.trans_le (Filter.le_liminf_of_le (by isBoundedDefault) htail)
 
+
  
+
 
 theorem compactPathInf_lsc_of_firstCountable
     [FirstCountableTopology LSCMetric] {K E F : Set ℂ}
@@ -534,6 +543,7 @@ theorem compactPathInf_measurable {K E F : Set ℂ}
     (hK : IsCompact K) (hE : IsCompact E) (hF : IsCompact F) :
     Measurable (fun D : LSCMetric => compactPathInf D K E F) :=
   (compactPathInf_lsc hK hE hF).measurable
+
 
 end Uniqueness.Toolkit.CompactPathInfimum
 
@@ -559,6 +569,7 @@ theorem continuous_euclidean_of_metric_on_compact
   simpa only [heq] using hw
 
  
+
 
 theorem curve_continuousOn_euclidean_of_bounded
     (D : LSCMetric) {U : Set ℂ} (hUb : Bornology.IsBounded U)

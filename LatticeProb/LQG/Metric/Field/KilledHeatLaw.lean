@@ -90,6 +90,7 @@ theorem map_restrict_eq_of_gaussian (hX : IsGaussianProcess X P) (hY : IsGaussia
     · exact fun i ↦ ((hY.hasGaussianLaw I).isGaussian_map.hasGaussianLaw_id.eval i).memLp_two
     · exact fun i ↦ ((hX.hasGaussianLaw I).isGaussian_map.hasGaussianLaw_id.eval i).memLp_two
 
+
 /-- Equal means and covariances give equal laws (countable index). -/
 theorem map_eq_of_gaussian [Countable T] (hX : IsGaussianProcess X P)
     (hY : IsGaussianProcess Y P')
@@ -107,6 +108,7 @@ theorem map_eq_of_gaussian [Countable T] (hX : IsGaussianProcess X P)
   exact h1.unique h2
 
 end GaussLaw
+
 
 /-! ### The event "the path stays in `A` on `[0, t]`" through countably many times -/
 

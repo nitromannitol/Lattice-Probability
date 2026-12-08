@@ -8,6 +8,15 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P3SmallN
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -91,6 +100,7 @@ namespace SupercriticalLQGUniqueness.B2.QPos
 open P3
 
  
+
 
 theorem circuitMass_proved : InputsP2.CircuitMass := by
   refine ⟨min (contConst * dgffConductance / 21) (dgffConductance * (1 / 4 : ℝ) ^ (9 * 2 ^ 16)),

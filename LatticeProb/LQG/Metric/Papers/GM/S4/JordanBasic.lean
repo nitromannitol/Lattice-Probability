@@ -132,6 +132,7 @@ theorem jb_compl_filledBall_eq {R : ℝ} (hR : closure (ballM D z s) ⊆ ball 0 
     rw [← connectedComponentIn_eq hx] at hb
     exact jb_not_isBounded_lt_norm R (hb.subset hfar)
 
+
 theorem jb_exists_far (hbd : Bornology.IsBounded (ballM D z s)) :
     ∃ R : ℝ, ∃ p : ℂ, closure (ballM D z s) ⊆ ball 0 R ∧ R < ‖p‖ := by
   obtain ⟨R, hR⟩ := (isBounded_iff_subset_ball (0 : ℂ)).1 hbd.closure

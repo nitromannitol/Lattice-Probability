@@ -9,6 +9,10 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +23,9 @@ open LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
 
 theorem min_four_exit_crossings_le_path
     (ξ : ℝ) (f : ℂ → ℝ) {P : ℝ → ℂ} {z w : ℂ}

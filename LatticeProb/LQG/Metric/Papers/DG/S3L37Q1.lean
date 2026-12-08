@@ -74,6 +74,7 @@ lemma ae_tendsto_zero_of_sq_le {Z : ℕ → Ω → ℝ} (hZ : ∀ n, MemLp (Z n)
     exact this
   exact (tendsto_zero_iff_abs_tendsto_zero _).2 h3
 
+
 variable {W : WNSpace → Ω → ℝ} {a L δ : ℝ}
 
 /-- a.s. additivity (copy of `DDDF.S6DG.wn_sub_ae`) -/
@@ -156,6 +157,7 @@ theorem ae_circleAvg_eq_of_zb (hL : 0 < L) (hW : IsWhiteNoise P W) {hz : Ω → 
   unfold circleAvg
   simp_rw [circleAverage_pairing]
   exact ht.limUnder_eq
+
 
 /-- **DGo's white-noise zero-boundary GFF on `𝕊(1)` as a random distribution with circle
 averages `√π W(K_{δ,x})`** (DGo (3.1), Lemma 3.1; DG:1104). -/

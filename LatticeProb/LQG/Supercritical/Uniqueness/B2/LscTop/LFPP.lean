@@ -11,6 +11,29 @@ public import LatticeProb.LQG.Metric.LFPP.ContMetric
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -28,6 +51,7 @@ def ofContinuousMap (g : C(ℂ × ℂ, EReal)) : LSCFun :=
   ⟨g, g.continuous.lowerSemicontinuous⟩
 
  
+
 
 theorem lfppDistance_eq_lfppD (ξ : ℝ) (φ : C(ℂ, ℝ)) (p : ℂ × ℂ) :
     lfppDistance ξ φ p = LQGMetric.LFPP.lfppD ξ φ p.1 p.2 :=

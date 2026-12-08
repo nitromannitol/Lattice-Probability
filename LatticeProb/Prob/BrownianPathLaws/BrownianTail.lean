@@ -141,5 +141,6 @@ theorem measure_ge_le_exp (hB : IsPreBrownianReal B P)
     ring
   rw [h8]
 
+
 end LatticeProb
 end

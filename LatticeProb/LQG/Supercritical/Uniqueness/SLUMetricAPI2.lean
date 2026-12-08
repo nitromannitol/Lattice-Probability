@@ -16,6 +16,25 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -26,6 +45,7 @@ open scoped ENNReal NNReal Pointwise
 namespace SupercriticalLQGUniqueness
 
 namespace LSCMetric
+
 
 theorem apply_le_len (D : LSCMetric) (P : ℝ → ℂ) {a b : ℝ} (hab : a ≤ b) :
     D (P a, P b) ≤ D.len P a b :=
@@ -80,6 +100,7 @@ variable {D : LSCMetric} {P : ℝ → ℂ} {a b : ℝ}
 
  
 
+
 theorem LSCMetric.IsCurve.isClosed_inter_preimage (hP : D.IsCurve P a b) {F : Set ℂ}
     (hF : IsCompact F) : IsClosed (Icc a b ∩ P ⁻¹' F) := by
   refine IsSeqClosed.isClosed fun t t₀ ht htt₀ => ?_
@@ -123,6 +144,8 @@ theorem LSCMetric.IsCurve.aemeasurable (hP : D.IsCurve P a b) :
 
  
 
+
+
  
 theorem LSCMetric.IsCurve.continuousOn_of_mapsTo (hP : D.IsCurve P a b) {B : Set ℂ}
     (hB : IsCompact B) (hPB : MapsTo P (Icc a b) B) : ContinuousOn P (Icc a b) := by
@@ -159,6 +182,7 @@ theorem LSCMetric.IsCurve.isClosed_image (hP : D.IsCurve P a b) : IsClosed (P ''
 end CurveEuclidean
 
  
+
 
 theorem disconnects_iff_lqgMetric_disconnects {K E F : Set ℂ} (hK : IsClosed K) :
     Disconnects K E F ↔ LQGMetric.Disconnects K E F := by

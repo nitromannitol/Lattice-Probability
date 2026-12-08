@@ -9,6 +9,22 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.PfeAxioms.AcrossFinite
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -170,6 +186,7 @@ theorem heat_around_upper_tail_of_section4 (hS4 : Iface.DG20Section4) (ξ : Ioi 
     exact absurd (lt_of_lt_of_le hω (hup.trans hle)) (lt_irrefl _)
 
  
+
 
 theorem plHeatAnnulusTight_of_inputs (hPerc : Iface.DG20PercEstimate')
     (hS4 : Iface.DG20Section4) : PLHeatAnnulusTight := by

@@ -87,6 +87,7 @@ theorem fourier_gaussian_eq_heatKernel (d : ℕ) {t : ℝ} (ht : 0 < t) (w : Spa
   push_cast
   ring
 
+
 /-- The character `ξ ↦ e^{-2πi⟪x, ξ⟫}`. -/
 noncomputable def phase {d : ℕ} (x ξ : Space d) : ℂ :=
   Complex.exp (((-2 * Real.pi * inner ℝ x ξ : ℝ) : ℂ) * Complex.I)
@@ -123,6 +124,7 @@ theorem phase_swap {d : ℕ} (x ξ : Space d) : phase x ξ = phase ξ x := by
   unfold phase
   rw [real_inner_comm]
 
+
 theorem continuous_phase_left (d : ℕ) (ξ : Space d) : Continuous fun x : Space d => phase x ξ := by
   unfold phase
   fun_prop
@@ -157,6 +159,7 @@ theorem sq_norm_fourier_eq {d : ℕ} {g : Space d → ℝ} (hg : Integrable g) (
   simp only
   rw [sub_eq_add_neg, ← phase_mul_phase]
   ring
+
 
 /-- The Gaussian `exp(-4π²t‖ξ‖²)` is integrable. -/
 theorem integrable_gaussian_weight (d : ℕ) {t : ℝ} (ht : 0 < t) :

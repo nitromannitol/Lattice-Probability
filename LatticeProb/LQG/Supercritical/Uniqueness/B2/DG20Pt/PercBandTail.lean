@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.BandTailLaw
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,9 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
 
 theorem perc_band_tails_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

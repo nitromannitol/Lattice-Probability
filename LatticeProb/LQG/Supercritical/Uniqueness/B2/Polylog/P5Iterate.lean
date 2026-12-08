@@ -9,6 +9,19 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.Toolkit.Annulu
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -33,6 +46,11 @@ lemma geoRad_succ_div_le {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀) {s t : ℝ} (hst : s
     _ = 1 / 10 := by rw [Real.rpow_neg_one]; norm_num
 
  
+
+
+
+
+
 
 theorem annulus_iteration_finset (a : ℝ) (ha : 0 < a) :
     ∃ p c : ℝ, 0 < p ∧ p < 1 ∧ 0 < c ∧

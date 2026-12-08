@@ -154,6 +154,7 @@ theorem mgf_le_of_lipschitz_bdd {F : E → ℝ} {L : ℝ≥0} {M : ℝ} (hF : Li
       (abs_nonneg _)
   · exact (((hlim x).sub hc).const_mul t).rexp
 
+
 end GaussConc
 
 end LQGMetric

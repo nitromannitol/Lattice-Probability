@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Ration
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,6 +26,7 @@ namespace SupercriticalLQGUniqueness.Exponent.InwardMap
 open LQGMetric LQGMetric.LFPP
 
  
+
 
 theorem segCost_affine_image_le {ξ δ : ℝ} (hξ : 0 ≤ ξ)
     (f : ℂ → ℝ) (z w u v : ℂ)
@@ -67,5 +73,6 @@ theorem segCost_affine_image_le {ξ δ : ℝ} (hξ : 0 ≤ ξ)
     _ = ENNReal.ofReal M *
         ∫⁻ t in Icc (0:ℝ) 1, lenDens ξ f (segPath z w) t := by
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

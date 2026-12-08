@@ -9,6 +9,17 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Normalizer.Median
 
  
 
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -21,6 +32,7 @@ namespace SupercriticalLQGUniqueness.Implementation
 open SupercriticalLQGUniqueness.B2.Normalizer
 
  
+
 
 theorem existsUnique_isLFPPNormalizer_impl :
     ∀ ξ ε : Set.Ioi (0 : ℝ), ∃! a : Set.Ioi (0 : ℝ), IsLFPPNormalizer ξ ε a := by

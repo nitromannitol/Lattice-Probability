@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBMeetDeto
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -22,6 +28,8 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.LFPP
 
  
+
+
 
 theorem laneB_four_crossings_walk {ξ : ℝ} {f : ℂ → ℝ}
     {P₀ P₁ P₂ P₃ : ℝ → ℂ} {a b c₁ d₁ c₂ d₂ c₃ d₃ : ℂ}

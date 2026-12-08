@@ -133,6 +133,7 @@ theorem p412e_coreU
     hfin x₀ hx₀ z (mem_closedBall_self hr0.le) (ρ - 2 * (R.lam 1 * r)) hext'
     (hsmall r ⟨hr0, hrIcc.2⟩)
 
+
 theorem p412e_core_noHitU
     {a β : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN) (hχ' : 0 < χ'N)
@@ -218,6 +219,7 @@ theorem p412e_core_noHitU
   exact HC n (hn.trans_le (min_le_left _ _)) hna ω hω 𝕫 h𝕫 hH0 hH𝕫 hL hbd hgeod hrr k hk hKreg4
     Pc L hPg.1 (gm_geodL_continuousOn hPg) hPg.2.1 d₀ hlow hup hPL x₀ hx₀ _ hext
     (fun r hr => HS ε ⟨hε0, hn.trans_le (min_le_right _ _)⟩ 𝕣 h𝕣 r hr)
+
 
 theorem p412f_timesU
     {a β κ : ℝ}

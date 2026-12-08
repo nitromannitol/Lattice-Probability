@@ -24,6 +24,7 @@ at most one parent" (l. 1498). Orientation-free form (D93):
 
 * **`l312CoreR_of_ring`**: the clipped case (any segment of the enclosure, Cases 1–2 with at
 
+
 Own elementary arguments (integer arithmetic on the level-`n_𝖢` grid), DV-D93.
 -/
 

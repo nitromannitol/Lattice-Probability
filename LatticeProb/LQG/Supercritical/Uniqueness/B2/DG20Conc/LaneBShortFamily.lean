@@ -9,6 +9,11 @@ public import Mathlib.Data.Fintype.EquivFin
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -57,6 +62,7 @@ theorem laneB_shortRect_of_annulus_small
   exact ⟨j, Finset.mem_biUnion.mpr ⟨b, hb, hj⟩, hlt⟩
 
  
+
 
 noncomputable def laneBShortEnumerate (R : ℝ) (k : ℕ) : Circle × ℂ :=
   if hk : k < (laneBShortRects R).card then

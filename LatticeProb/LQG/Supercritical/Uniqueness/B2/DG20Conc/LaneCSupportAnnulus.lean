@@ -9,6 +9,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCSupport
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -24,6 +31,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
  
+
 
 theorem laneC_hoBlock_subset_center_ball (K : ℕ) (b : ℤ × ℤ) :
     T20B.hoBlock K b ⊆
@@ -84,6 +92,7 @@ theorem laneC_outer_region_subset_farSet
 
  
 
+
 theorem laneC_resampled_field_eq_on_outer_region
     (hW : IsWhiteNoise P W) (Q : PsiParams) {K n : ℕ} (hKn : K ≤ n)
     {s : ℝ}
@@ -102,5 +111,6 @@ theorem laneC_resampled_field_eq_on_outer_region
   exact hz b hb x (laneC_outer_region_subset_farSet (hblock b hb) hr hx)
 
  
+
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

@@ -76,6 +76,7 @@ theorem one_le_greenMass_diag {a : V} (ha : Summable fun k => heat G k a a) :
   rw [h0] at h
   exact h
 
+
 theorem laplacian_greenMass (hdeg : ∀ v : V, 0 < G.degree v) {a : V}
     (ha : Summable fun k => heat G k a a) (x : V) :
     laplacian G (greenMass G a) x = -(G.degree x : ℝ) * (if x = a then (1 : ℝ) else 0) := by
@@ -103,6 +104,7 @@ theorem laplacian_greenMass (hdeg : ∀ v : V, 0 < G.degree v) {a : V}
   have h0 : heat G 0 x a = if x = a then (1 : ℝ) else 0 := rfl
   rw [h0, greenMass]
   ring
+
 
 theorem laplacian_lin (u v : V → ℝ) (c₁ c₂ c₃ : ℝ) (x : V) :
     laplacian G (fun y => c₁ * u y + c₂ * v y + c₃) x
@@ -181,6 +183,7 @@ theorem exists_voltage (hdeg : ∀ v : V, 0 < G.degree v) {a b : V} (hab : a ≠
       · rw [ite_eq_right hxa, ite_eq_right hxb]
         ring
 
+
 /-- A nonnegative real series with finite `ℝ≥0∞` sum is summable. -/
 theorem summable_of_tsum_ofReal_ne_top {f : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n)
     (h : (∑' n, ENNReal.ofReal (f n)) ≠ ⊤) : Summable f := by
@@ -205,6 +208,7 @@ theorem exists_voltage_of_green_ne_top [Infinite V] (hG : G.Connected) {a b : V}
       ((green_ne_top_iff hG a a).mp ha)
   · exact summable_of_tsum_ofReal_ne_top (fun k => heat_nonneg k b b)
       ((green_ne_top_iff hG b b).mp hb)
+
 
 /-- **The voltage function on a doubly transient graph.**  Double transience
 gives `g(o,o) < ∞` at every `o`, which is all the construction needs.  This is

@@ -15,6 +15,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 @[expose] public section
 
+
+
 open Set Metric Filter
 open scoped Topology
 namespace LatticeProb.Topology.PolygonalParity

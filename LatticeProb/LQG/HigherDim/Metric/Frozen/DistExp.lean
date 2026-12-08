@@ -23,6 +23,7 @@ set_option relaxedAutoImplicit false
 
 noncomputable section
 
+
 namespace HigherDimLQGMetric
 
 open HigherDimLFPP (Rd)

@@ -13,6 +13,23 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.InputsPLB
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -48,6 +65,7 @@ theorem iface_plThm19Limit_of_inputs (hPerc : Iface.DG20PercEstimate')
   plThm19Limit_of_heatAnnulusTight_of_compareSubset (plHeatAnnulusTight_of_inputs hPerc hS4) hP6 hS4
 
  
+
 
 theorem iface_plThm19_of_inputs (hPerc : Iface.DG20PercEstimate')
     (hExp : Iface.DG20ExponentRelation) (hPos : Iface.DG20ExponentPositive)

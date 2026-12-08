@@ -9,6 +9,18 @@ public import LatticeProb.LQG.Metric.Field.HeatKernelSquareTheta
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 

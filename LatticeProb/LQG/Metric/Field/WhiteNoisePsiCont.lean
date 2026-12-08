@@ -123,6 +123,7 @@ theorem exists_continuous_modification_of_kernel (hW : IsWhiteNoise P W) (F : â„
   simp only [hZ, hft] at this
   exact this
 
+
 namespace PsiParams
 
 variable (Q : PsiParams)

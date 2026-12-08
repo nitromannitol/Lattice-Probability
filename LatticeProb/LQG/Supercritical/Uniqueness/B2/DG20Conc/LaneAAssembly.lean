@@ -8,6 +8,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneAInputs
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -24,6 +31,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ} {ξ p Cneg cNeg Cpos cPos : ℝ}
 
  
+
+
 
 theorem laneA_annulus_tails_of_cover (hW : IsWhiteNoise P W)
     {Ucross Uaround E F : Set ℂ} {N : ℝ}

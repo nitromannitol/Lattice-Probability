@@ -18,6 +18,9 @@ public import LatticeProb.LQG.Metric.Papers.GM.S1.Subseq
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -51,5 +54,6 @@ theorem normalizedLFPPMetric_toLSCFun (ξ : ℝ) (a : Set.Ioi (0 : ℝ))
   rfl
 
  
+
 
 end SupercriticalLQGUniqueness.B2.PfeWeyl

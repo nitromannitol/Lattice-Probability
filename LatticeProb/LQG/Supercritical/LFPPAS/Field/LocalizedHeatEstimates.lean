@@ -543,4 +543,5 @@ theorem ae_uniformLocalizedHeatField_error_gaussian {Ω : Type*} [MeasurableSpac
     _ ≤ 16 * C * tailK A * Real.exp (-(ℓ ^ 2) / 16) :=
       mul_le_mul_of_nonneg_left hExpCmp hFactor
 
+
 end SupercriticalLFPPAS.Field

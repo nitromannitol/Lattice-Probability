@@ -21,6 +21,7 @@ theorem LatticeProb.integral_piLp_eq_zero {ι Ω : Type*} [Fintype ι]
   have h := (EuclideanSpace.proj i).integral_comp_comm hint
   exact h.symm.trans (hm i)
 
+
 /-- Centred finite vectors with equal mixed second moments have equal covariance forms. -/
 theorem LatticeProb.covarianceBilin_pi_eq_of_integral_mul_eq
     {ι Ω Ω' : Type*} [Fintype ι] [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -41,12 +42,14 @@ theorem LatticeProb.covarianceBilin_pi_eq_of_integral_mul_eq
   simp only [hmX, hmY, zero_mul, sub_zero, Pi.mul_apply]
   rw [hcov]
 
+
 /-- A finite restriction of a Gaussian process has a Gaussian Euclidean law. -/
 theorem LatticeProb.hasGaussianLaw_toLp_restrict {T Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {X : T → Ω → ℝ}
     (hX : IsGaussianProcess X P) (I : Finset T) :
     HasGaussianLaw (fun ω => (WithLp.toLp 2 (I.restrict (X · ω)) : EuclideanSpace ℝ I)) P := by
   exact (hX.hasGaussianLaw I).map (EuclideanSpace.equiv I ℝ).symm.toContinuousLinearMap
+
 
 /-- Measurable processes on different probability spaces have equal laws when all finite restrictions do. -/
 theorem MeasureTheory.Measure.ext_of_map_restrict_eq
@@ -59,6 +62,7 @@ theorem MeasureTheory.Measure.ext_of_map_restrict_eq
   have hX' := ProbabilityTheory.isProjectiveLimit_map (P := P) (Measurable.of_eval hmX).aemeasurable
   simp_rw [h] at hX'
   exact hX'.unique (ProbabilityTheory.isProjectiveLimit_map (P := Q) (Measurable.of_eval hmY).aemeasurable)
+
 
 /-- Centred Gaussian processes with equal covariance have the same finite-dimensional distributions. -/
 theorem ProbabilityTheory.IsGaussianProcess.map_restrict_eq
@@ -93,6 +97,7 @@ theorem ProbabilityTheory.IsGaussianProcess.map_restrict_eq
       (fun i : I => (hY.hasGaussianLaw_eval i).memLp_two)
       (fun i : I => hmean i) (fun i : I => hmean' i) (fun i j : I => hcov i j)
 
+
 /-- Centred Gaussian processes with equal covariance have equal laws on the product sigma-algebra. -/
 theorem LatticeProb.gaussianProcess_map_eq_of_covariance
     {Ω Ω' T : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -106,6 +111,7 @@ theorem LatticeProb.gaussianProcess_map_eq_of_covariance
   have := hY.isProbabilityMeasure
   exact MeasureTheory.Measure.ext_of_map_restrict_eq hmX hmY
     (fun I => hX.map_restrict_eq hY hmX hmY hmean hmean' hcov I)
+
 
 /-- **The law of a centred Gaussian family is determined by its covariance, across two
 probability spaces.**  Two centred Gaussian families indexed by the same set, one on `Ω` and

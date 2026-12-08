@@ -15,7 +15,14 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
 
 set_option autoImplicit false
 
@@ -490,6 +497,7 @@ theorem segCost_between_points_le (ξ : ℝ) (f : ℂ → ℝ) (a b : ℂ)
         segCost_symm ξ f _ _
       _ ≤ LQGMetric.LFPP.segCost ξ f a b :=
         segCost_subsegment_le ξ f a b ht.1 hts hs.2
+
 
 end SupercriticalLQGUniqueness.Exponent.LatticePath
 

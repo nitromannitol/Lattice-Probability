@@ -43,6 +43,7 @@ private theorem card_le_sum_image_fst {P : Type*} [Fintype P] (n : P → ℕ)
     _ = ∑ y ∈ A.image Sigma.fst, n y :=
         Finset.sum_congr rfl (fun y _ => by simp)
 
+
 /-- The set of pairs with first projection in `U` has cardinality `∑_{x ∈ U} m x`. -/
 private theorem card_filter_fst_mem_eq_sum {P : Type*} [Fintype P] (m : P → ℕ) (U : Finset P) :
     (Finset.univ.filter (fun b : Σ x : P, Fin (m x) => b.1 ∈ U)).card = ∑ x ∈ U, m x := by
@@ -53,6 +54,7 @@ private theorem card_filter_fst_mem_eq_sum {P : Type*} [Fintype P] (m : P → �
   · ext b
     simp [Finset.mem_sigma]
 
+
 /-- The up-closure of a finset (as a coerced set) is an upper set. -/
 private theorem isUpperSet_filter_exists_mem_le {P : Type*} [Fintype P] [PartialOrder P]
     (Y : Finset P) :
@@ -61,6 +63,7 @@ private theorem isUpperSet_filter_exists_mem_le {P : Type*} [Fintype P] [Partial
   rw [Finset.mem_coe, Finset.mem_filter] at ha ⊢
   obtain ⟨-, y, hyY, hya⟩ := ha
   exact ⟨Finset.mem_univ b, y, hyY, le_trans hya hab⟩
+
 
 /-- Hall's condition on copies: if every upper set `U` has `∑_U n ≤ ∑_U m`, then every finset `A` of
 `n`-copies has at most as many `m`-copies lying above its image. -/
@@ -102,6 +105,7 @@ private theorem card_le_card_filter_of_hall_condition {P : Type*} [Fintype P] [P
         (fun b : Σ x : P, Fin (m x) => ∃ a ∈ A, a.1 ≤ b.1)).card :=
         Finset.card_le_card hsub
 
+
 /-- Hall's marriage theorem applied to copies: the upper-set condition on `m, n` gives an injection
 of `n`-copies into `m`-copies that never decreases the underlying point. -/
 private theorem exists_injective_apply_fst_le_of_hall_condition {P : Type*} [Fintype P]
@@ -113,6 +117,7 @@ private theorem exists_injective_apply_fst_le_of_hall_condition {P : Type*} [Fin
     (fun a : Σ y : P, Fin (n y) => fun b : Σ x : P, Fin (m x) => a.1 ≤ b.1)).mp
   exact h (fun A => card_le_card_filter_of_hall_condition m n hup A)
 
+
 /-- An injective map between copy types with equal total cardinalities is bijective. -/
 private theorem bijective_of_injective_of_card_eq {P : Type*} [Fintype P] (m n : P → ℕ)
     (hsum : ∑ x, m x = ∑ y, n y) (f : (Σ y : P, Fin (n y)) → (Σ x : P, Fin (m x)))
@@ -122,6 +127,7 @@ private theorem bijective_of_injective_of_card_eq {P : Type*} [Fintype P] (m n :
   rw [Fintype.card_sigma, Fintype.card_sigma]
   simp only [Fintype.card_fin]
   exact hsum.symm
+
 
 /-- Number of copies of `y` sent to copies of `x`. -/
 noncomputable def transportCount {P : Type*} [Fintype P] {m n : P → ℕ}
@@ -140,6 +146,7 @@ private theorem sum_transportCount_eq {P : Type*} [Fintype P] {m n : P → ℕ}
   simp only [transportCount]
   rw [← h]
 
+
 /-- The column sums of `transportCount f` recover the number of copies of `f`'s image at `x`. -/
 private theorem sum_transportCount_eq_card_filter_fst_eq {P : Type*} [Fintype P] {m n : P → ℕ}
     (f : (Σ y : P, Fin (n y)) → (Σ x : P, Fin (m x))) (x : P) :
@@ -150,6 +157,7 @@ private theorem sum_transportCount_eq_card_filter_fst_eq {P : Type*} [Fintype P]
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sigma])
   rw [h, Finset.card_sigma]
   simp [transportCount]
+
 
 /-- For bijective `f`, the fibre of copies with `(f a).1 = x` has the same cardinality as the fibre
 `{b | b.1 = x}` of the codomain. -/
@@ -168,6 +176,7 @@ private theorem card_filter_fst_eq_eq_of_bijective {P : Type*} [Fintype P] {m n 
     obtain ⟨a, ha⟩ := hf.2 b
     exact ⟨a, by rw [ha]; exact hb, ha⟩
 
+
 /-- The fibre `{b | b.1 = x}` of copies over `x` has cardinality `m x`. -/
 private theorem card_filter_fst_eq_eq_apply {P : Type*} [Fintype P] (m : P → ℕ) (x : P) :
     (Finset.univ.filter (fun b : Σ x : P, Fin (m x) => b.1 = x)).card = m x := by
@@ -176,6 +185,7 @@ private theorem card_filter_fst_eq_eq_apply {P : Type*} [Fintype P] (m : P → �
     rw [h, Finset.card_sigma, Finset.sum_singleton, Finset.card_univ, Fintype.card_fin]
   ext b
   simp [Finset.mem_sigma]
+
 
 /-- A nonzero transport count `transportCount f y x` forces `y ≤ x`, given that `f` never decreases
 the underlying point. -/
@@ -187,6 +197,7 @@ private theorem le_of_transportCount_ne_zero {P : Type*} [Fintype P] [PartialOrd
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
   calc y ≤ (f ⟨y, i⟩).1 := hmono ⟨y, i⟩
     _ = x := hi
+
 
 /-- **Integer Strassen on a finite poset.** Given equal totals `∑ m = ∑ n` and the upper-set
 condition `∀ U, ∑_U n ≤ ∑_U m`, there is a transport plan `k : P → P → ℕ` with row sums `n`, column

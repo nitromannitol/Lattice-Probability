@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.P3_1Geom
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem perc_field_upper_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

@@ -10,6 +10,10 @@ public import Mathlib.Topology.Semicontinuity.Basic
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +23,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.PfeLocal
 
  
+
 
 theorem setDistance_eq_at_min (D : LSCMetric) {A B : Set ℂ}
     (hA : IsCompact A) (hB : IsCompact B) (hneA : A.Nonempty) (hneB : B.Nonempty) :

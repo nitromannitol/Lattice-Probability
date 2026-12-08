@@ -47,4 +47,5 @@ theorem weylInternalClosed_derived : WeylInternalClosed := by
     _ = ENNReal.ofReal (Real.exp B) * ⨅ (P : Path x y) (_ : ∀ t, P t ∈ U), pathLength D P := by
         simp only [ENNReal.mul_iInf_of_ne hc0 hctop]
 
+
 end LatticeProb.LQG

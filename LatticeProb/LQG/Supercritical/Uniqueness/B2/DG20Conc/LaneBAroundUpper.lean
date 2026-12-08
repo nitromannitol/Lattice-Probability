@@ -39,6 +39,7 @@ private theorem laneB_le_mul_of_forall_pos_add {A b : ℝ≥0∞} (n : ℕ)
 
  
 
+
 theorem laneB_large_aroundDist_le_cost {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)
     (hfamily : ∀ j ∈ laneBLongRects R,

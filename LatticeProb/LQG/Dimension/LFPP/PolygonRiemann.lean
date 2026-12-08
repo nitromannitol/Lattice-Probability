@@ -29,6 +29,7 @@ def polyPath (t : ℝ) : ℂ := edgeAff V m ⌊t * (m : ℝ)⌋₊ t
 /-- Segment parametrization by `s ∈ [0,1]`. -/
 def segAff (i : ℕ) (s : ℝ) : ℂ := V i + (s : ℝ) • (V (i + 1) - V i)
 
+
 /-- Key value-matching lemma. -/
 theorem polyPath_eq_edgeAff (hm : 0 < m) (i : ℕ) (_hi : i < m) (t : ℝ)
     (ht : t ∈ Icc ((i : ℝ) / m) (((i : ℝ) + 1) / m)) :

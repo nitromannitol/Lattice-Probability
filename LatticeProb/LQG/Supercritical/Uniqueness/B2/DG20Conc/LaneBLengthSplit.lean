@@ -22,6 +22,7 @@ open LQGMetric LQGMetric.LFPP
 
  
 
+
 theorem laneB_lfppLen_split (ξ : ℝ) (f : ℂ → ℝ) (P : ℝ → ℂ)
     {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     lfppLen ξ f (Strong.seg P 0 s) + lfppLen ξ f (Strong.seg P s 1) =

@@ -14,6 +14,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.SimplePolygonalChain
 
 @[expose] public section
 
+
+
 open Set
 namespace LatticeProb.Topology.PolygonalParity
 

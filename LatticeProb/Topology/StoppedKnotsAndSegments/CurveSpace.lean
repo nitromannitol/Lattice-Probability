@@ -232,6 +232,7 @@ end CurveSpace
 
 end LatticeProb
 
+
 /-! Constant pauses do not change the actual Fréchet curve class. A continuous
 nondecreasing time map is approximated by explicit strictly increasing
 homeomorphisms; it is never assumed to be an allowed homeomorphism itself. -/

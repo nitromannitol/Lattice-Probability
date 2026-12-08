@@ -7,7 +7,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Affine
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -179,5 +184,6 @@ theorem ratSegmentCuts_no_cut_between (p q : ℚ × ℚ)
   have hj1 : i.castSucc < j := hm.lt_iff_lt.mp hbetween.1
   have hj2 : j < i.succ := hm.lt_iff_lt.mp hbetween.2
   exact absurd hj2 (not_lt.mpr (Fin.castSucc_lt_iff_succ_le.mp hj1))
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

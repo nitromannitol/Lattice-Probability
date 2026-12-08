@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.PieceC
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -60,5 +65,6 @@ theorem inwardMap_field_difference_le (a G : ℝ) (ha0 : 0 ≤ a)
   have hbound := hdiff.trans hmul
   rw [Real.norm_eq_abs] at hbound
   nlinarith [le_abs_self (f (inwardMap a z)-f z)]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

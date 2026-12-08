@@ -8,6 +8,8 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointExtractio
 
  
 
+
+
 set_option autoImplicit false
 noncomputable section
 

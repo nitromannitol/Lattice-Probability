@@ -112,6 +112,7 @@ theorem HasStrongMarkovRestart.setIntegral_restart [IsProbabilityMeasure P] {d :
           (fun ω (t : ℝ≥0) => B t ω - B 0 ω) P)) ∂P :=
         integral_map hYm.aemeasurable hG.aestronglyMeasurable
 
+
 /-- The past at a stopping time is independent of the restarted path. -/
 theorem HasStrongMarkovRestart.indep [IsProbabilityMeasure P] {d : ℕ} {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}
     {𝔽 : Filtration ℝ≥0 (inferInstance : MeasurableSpace Ω)}

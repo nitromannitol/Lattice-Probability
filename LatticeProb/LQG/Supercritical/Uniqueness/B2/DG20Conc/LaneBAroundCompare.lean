@@ -13,6 +13,14 @@ public import LatticeProb.LQG.Metric.Topo.Disconnect
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -99,6 +107,7 @@ theorem laneB_aroundDist_compare_of_abs_sub_le
   exact ⟨around_le f g hf hg hbound, around_le g f hg hf hbound'⟩
 
  
+
 
 theorem laneB_aroundDist_compare_cutoff
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

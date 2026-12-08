@@ -295,6 +295,7 @@ theorem lintegral_indicator_mul_measure_eq_of_isOpen (hh : IsWholePlaneGFF P hC 
       refine lintegral_congr fun z => ?_
       by_cases hz : z ∈ A <;> simp [hz]
 
+
 end IsWholePlaneGFF
 
 end LatticeProb.Gauss

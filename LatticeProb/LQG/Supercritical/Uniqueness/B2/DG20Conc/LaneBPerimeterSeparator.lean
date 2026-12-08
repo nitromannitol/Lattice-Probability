@@ -23,6 +23,8 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
 
+
+
 theorem laneB_perimeter_separating_walk {ξ : ℝ} {f : ℂ → ℝ}
     (hf : Continuous f) {R bnd : ℝ} (hR : 24 ≤ R)
     (hfamily : ∀ j ∈ laneBLongRects R,

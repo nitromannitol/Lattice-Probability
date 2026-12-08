@@ -8,12 +8,19 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
 
 theorem approx_mul_of_three_comparisons
     (K cr cs crs a b : ℝ) (hK : 0 < K)

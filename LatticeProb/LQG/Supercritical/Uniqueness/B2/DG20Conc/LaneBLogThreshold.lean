@@ -23,6 +23,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.LFPP
 
  
 
+
 theorem laneB_cutoff_factor_log_eq (ξ δ T : ℝ) (hT : 0 < T) :
     ENNReal.ofReal (Real.exp (|ξ| * (δ * Real.log T))) =
       ENNReal.ofReal (T ^ (δ * |ξ|)) := by

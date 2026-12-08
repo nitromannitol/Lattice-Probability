@@ -9,6 +9,7 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_8GffLaw
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

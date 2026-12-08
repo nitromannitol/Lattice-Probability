@@ -193,6 +193,7 @@ theorem exists_incr_deltaM_le (hW : IsWhiteNoise P W) (Q : PsiParams) :
     _ = 2 * (Real.sqrt 2 + |C|) * 2 ^ (m + 1) * ‖u - v‖ := by
         rw [div_eq_mul_inv, div_eq_mul_inv, hainv, hvu]; ring
 
+
 /-- `σ_m = (log 4 · e^{−r₀²(m+1)^{2ε₀}})^{1/2}`, the standard deviation bound of `D_{m+1}`. -/
 def sigmaM (Q : PsiParams) (m : ℕ) : ℝ :=
   Real.sqrt (Real.log 4 * Real.exp (-(Q.r₀ ^ 2 * ((m : ℝ) + 1) ^ (2 * Q.ε₀))))

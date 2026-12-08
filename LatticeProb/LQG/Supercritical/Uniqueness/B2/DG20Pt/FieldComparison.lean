@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_6Path
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem crossLenIn_add_const (ξ : ℝ) (f : ℂ → ℝ) (c : ℝ) (U A B : Set ℂ) :
     crossLenIn ξ (fun x => f x + c) U A B =
       ENNReal.ofReal (Real.exp (ξ * c)) * crossLenIn ξ f U A B := by
@@ -28,6 +32,8 @@ theorem crossLenIn_add_const (ξ : ℝ) (f : ℂ → ℝ) (c : ℝ) (U A B : Set
     ENNReal.mul_iInf_of_ne h0 ENNReal.ofReal_ne_top]
 
  
+
+
 
 theorem crossLenIn_compare_center (ξ : ℝ) (f g : ℂ → ℝ) (c δ : ℝ)
     (U A B : Set ℂ) (h : ∀ x ∈ U, |g x - c| ≤ δ) :
@@ -53,6 +59,8 @@ theorem crossLenIn_compare_center (ξ : ℝ) (f g : ℂ → ℝ) (c δ : ℝ)
         (g := fun x => f x + g x) (U := U) (A := A) (B := B) hgf)
 
  
+
+
 
 theorem crossLenIn_mono_domain (ξ : ℝ) (f : ℂ → ℝ)
     {U' U A B : Set ℂ} (hU : U' ⊆ U) :

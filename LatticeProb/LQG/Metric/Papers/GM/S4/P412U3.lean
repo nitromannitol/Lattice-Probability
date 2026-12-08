@@ -204,6 +204,7 @@ theorem p412f_coreU
     ⟨div_nonneg hu.1 hL0.le, (div_le_one hL0).2 hu.2⟩, ?_⟩
   exact hPu
 
+
 theorem p412_eq439U
     {a β κ : ℝ}
     (ha0 : 0 < a) (ha1 : a < 1) (haℓ : a ≤ ℓN) (hχ : 0 < χN)

@@ -11,6 +11,17 @@ public import LatticeProb.LQG.Metric.Topo.Disconnect
 
  
 
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -37,6 +48,7 @@ def RectAnnulusCover (Ucross Uaround E F : Set ℂ) (N : ℝ) : Prop :=
 
  
 
+
 def LargeAnnulusGeometry : Prop :=
   ∃ R₀ G : ℝ, 1 ≤ R₀ ∧ 1 ≤ G ∧
     ∀ R : ℝ, R₀ ≤ R →
@@ -46,6 +58,8 @@ def LargeAnnulusGeometry : Prop :=
         (sphere (0 : ℂ) R) (sphere (0 : ℂ) (2 * R)) (G * R)
 
  
+
+
 
 def UnitBlockGeometry {ι : Type*}
     (Ucross Uaround E F : ι → Set ℂ) : Prop :=

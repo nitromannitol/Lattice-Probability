@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- The field `h(r · + z)` for `r > 0` (DG Axiom IV, l. 454–456):
 `⟨h(r · + z), φ⟩ = r⁻² ⟨h, φ((· - z)/r)⟩`, the change of variables `y = r x + z` in `ℝ²`. -/
 def scaleTranslateDist (r : Set.Ioi (0 : ℝ)) (z : ℂ) (h : DistC) : DistC :=

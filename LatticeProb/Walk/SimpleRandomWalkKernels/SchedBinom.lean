@@ -77,6 +77,7 @@ theorem sum_ite_mem (B : Finset (Fin d)) (u : ℝ) :
   push_cast [Nat.cast_sub hle]
   ring
 
+
 theorem integral_add_mul_pow (m b : ℝ) (hb : b ≠ 0) (r : ℕ) :
     (∫ u in (0:ℝ)..1, (m + b * u) ^ r)
       = ((m + b) ^ (r + 1) - m ^ (r + 1)) / (b * ((r : ℝ) + 1)) := by
@@ -126,6 +127,7 @@ theorem sum_inv_succ_blockCnt_le (B : Finset (Fin d)) (hB : 0 < B.card) (r : ℕ
     have hp : (0 : ℝ) ≤ ((d : ℝ) - B.card) ^ (r + 1) := pow_nonneg hnn _
     linarith
   exact (div_le_div_iff_of_pos_right hpos).mpr h2
+
 
 /-! ### The average of the inverse square root of the block count -/
 

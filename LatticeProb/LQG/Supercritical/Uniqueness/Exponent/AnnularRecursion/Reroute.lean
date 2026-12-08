@@ -8,7 +8,21 @@ public import Mathlib.Analysis.Complex.ReImTopology
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -227,6 +241,7 @@ theorem reroute_finset {ι : Type*} [DecidableEq ι] (s : Finset ι)
 
  
 
+
 theorem disconnects_of_short_loops {K I J : Set ℂ} (hK : LQGMetric.Disconnects K I J)
     {ι : Type*} [DecidableEq ι] (tiles long : Finset ι) (T : ι → Set ℂ)
     (hcover : K ⊆ ⋃ i ∈ tiles, T i) (c₁ c₂ d₁ d₂ : ι → ℝ)
@@ -261,5 +276,7 @@ theorem disconnects_of_short_loops {K I J : Set ℂ} (hK : LQGMetric.Disconnects
       exact hwR (mem_iUnion₂.2 ⟨i, hiSh, (hdata i hiSh).2.2.1 hwT⟩)
   · obtain ⟨i, hi, hwi⟩ := mem_iUnion₂.1 hwS
     exact (hdata i hi).2.2.2.1.le_bot ⟨hwi, hwK⟩
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

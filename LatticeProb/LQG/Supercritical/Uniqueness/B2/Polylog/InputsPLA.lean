@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Median.LFPPMetric
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +25,17 @@ open LQGMetric (DistC)
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
+
+
+
+
+
+
+
+
+
+
 
 def PLHeatAnnulusTight : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
@@ -37,6 +54,10 @@ def PLHeatAnnulusTight : Prop :=
               aroundDist (Median.lfppMetric (ξ : ℝ) (m δ) (X δ ω)) A} ≤ ENNReal.ofReal η
 
  
+
+
+
+
 
 def PLRatioUniform : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →

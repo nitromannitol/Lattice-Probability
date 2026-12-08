@@ -9,6 +9,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBFineLong
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -37,6 +45,7 @@ theorem laneB3_double_sum_le {ι κ : Type*} (I : Finset ι) (circ : ι → Fins
     _ ≤ C₁ * M := mul_le_mul_of_nonneg_right (hcard b) hM
 
  
+
 
 theorem laneB3_phi_upper_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

@@ -9,7 +9,14 @@ public import LatticeProb.LQG.Metric.Metric.CurveNatural
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -30,6 +37,7 @@ theorem curveLength_comp_le_of_edist_le
   refine iSup_le fun q => ?_
   refine (Finset.sum_le_sum fun i _ => hf _ _).trans ?_
   exact le_iSup_of_le q le_rfl
+
 
  
 
@@ -69,6 +77,7 @@ theorem lipschitzOnWith_internalSpace
     exact (internalEDist_le_curveLength hts hcont
       (fun u hu => (P u).property)).trans hbound
 
+
  
 theorem curveLength_eq_internalSpace
     {X : Type*} [EMetricSpace X] (Y : Set X)
@@ -78,6 +87,7 @@ theorem curveLength_eq_internalSpace
       curveLength (fun t => InternalSpace.mk (P t)) a b := by
   rw [curveLength_eq_iSup_internalEDist hP (fun t ht => (P t).property)]
   rfl
+
 
  
 def intoInternal {X : Type*} [EMetricSpace X]
@@ -108,6 +118,7 @@ theorem internalEDist_le_internalOfInternal
     exact curveLength_comp_le_of_edist_le InternalSpace.val
       (fun u v => InternalSpace.edist_val_le u v) γ.1.extend 0 1
   exact (internalEDist_le_pathLength δ hδ).trans hlen
+
 
  
 
@@ -161,6 +172,7 @@ theorem internalOfInternal_le_internalEDist
       _ = pathLength γ.1 := hγ'len
   exact (internalEDist_le_pathLength δ' hδ').trans_eq hδ'len
 
+
  
 
 theorem internalEDist_internalSpace
@@ -172,7 +184,9 @@ theorem internalEDist_internalSpace
     (internalOfInternal_le_internalEDist hZY x y)
     (internalEDist_le_internalOfInternal hZY x y)
 
+
  
+
 
 def internalOfInternal (D : LSCMetric) {K U : Set ℂ} (hKU : K ⊆ U)
     (p : K × K) : ℝ≥0∞ :=
@@ -190,6 +204,8 @@ theorem internal_eq_internalOfInternal
   exact (internalEDist_internalSpace (Set.image_mono hKU)
     (⟨D.pt p.1, ⟨p.1, p.1.2, rfl⟩⟩ : D.pt '' K)
     (⟨D.pt p.2, ⟨p.2, p.2.2, rfl⟩⟩ : D.pt '' K)).symm
+
+
 
  
 
@@ -236,6 +252,7 @@ theorem internal_eq_of_internal_eq (D₁ D₂ : LSCMetric)
   change f m₁.toPseudoEMetricSpace = f m₂.toPseudoEMetricSpace
   exact congrArg f (congrArg
     (fun m : EMetricSpace (InternalSpace (D₁.pt '' U)) => m.toPseudoEMetricSpace) hm)
+
 
  
 

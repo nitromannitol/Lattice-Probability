@@ -20,6 +20,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem exists_pt_dist_all_scales_inside_event_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')
     (hExp : SupercriticalLQGUniqueness.B2.Iface.DG20ExponentRelation)

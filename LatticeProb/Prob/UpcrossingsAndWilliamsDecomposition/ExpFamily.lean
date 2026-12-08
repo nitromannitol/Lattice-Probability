@@ -22,6 +22,7 @@ namespace LatticeProb
 
 open MeasureTheory Filter Topology Set
 
+
 /-- **The increment of the exponential.**  `|e^a - e^b| ≤ |a - b| e^{a ∨ b}`. -/
 theorem abs_exp_sub_exp_le (a b : ℝ) :
     |Real.exp a - Real.exp b| ≤ |a - b| * Real.exp (max a b) := by
@@ -90,7 +91,9 @@ theorem abs_exp_sub_exp_bound {θ s₁ lam s : ℝ} (h1 : s₁ < θ) (hlam0 : 0 
       exact mul_le_of_le_one_right (mul_nonneg habs (abs_nonneg x)) hexp
     nlinarith [hbase, hstep, habs, hpos, abs_nonneg x]
 
+
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 

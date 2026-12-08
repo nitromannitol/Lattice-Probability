@@ -11,6 +11,20 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCLargeKSc
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -207,6 +221,7 @@ theorem laneA3R_overlap_card {K m : ℕ} (hm : m ≤ K) (s : Finset (ℤ × ℤ)
     _ = (4 * 2 ^ m + 1) ^ 2 := by rw [hR]; ring
 
  
+
 
 theorem laneA3R_hit_payment {γ : ℝ → ℂ}
     (hγ : AdmPath (rectAB 1 1).toSet (rectAB 1 1).side₁ (rectAB 1 1).side₂ γ)

@@ -25,6 +25,7 @@ universe u
 
  
 
+
 theorem laneA2_repaired_raw_tails_ge3 {ξ : ℝ} (hξ : 0 < ξ) :
     ∃ p Cneg cNeg Cpos cPos Drev Dfor CL AL CU AU : ℝ,
       0 < p ∧ p < 2⁻¹ ∧ 0 < Cneg ∧ 0 < cNeg ∧

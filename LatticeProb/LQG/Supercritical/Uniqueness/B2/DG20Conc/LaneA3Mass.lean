@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Geom
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -21,6 +27,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP
 
  
+
 
 theorem laneA3_across_mass_of_crossing_pieces
     {ι : Type*} (s : Finset ι)

@@ -59,6 +59,7 @@ theorem integrable_mul_wholePlaneCov {g : ℂ → ℝ} (hg : Continuous g)
   simp only [wholePlaneNormalization]
   ring
 
+
 section PairingLinear
 
 open ProbabilityTheory
@@ -183,6 +184,7 @@ theorem ae_pairing_linear_combination
   change hC ω θ - (a * hC ω φ + b * hC ω ψ) = 0 at he
   exact sub_eq_zero.mp he
 
+
 end PairingLinear
 
 theorem tendsto_unitCircleDensity_mul_log {r : ℝ} (hr : 0 < r) {δ : ℕ → ℝ} (hδ : ∀ j, 0 < δ j)
@@ -206,6 +208,7 @@ theorem tendsto_unitCircleDensity_mul_log {r : ℝ} (hr : 0 < r) {δ : ℕ → �
   unfold unitCircleDensity
   rw [Real.dist_eq]
   exact lt_of_le_of_lt (hb.trans (hl.trans h4)) (by linarith)
+
 
 theorem exists_dense_decode_polish (X : Type*) [TopologicalSpace X] [PolishSpace X] [LocallyCompactSpace X]
     [Nonempty X] :

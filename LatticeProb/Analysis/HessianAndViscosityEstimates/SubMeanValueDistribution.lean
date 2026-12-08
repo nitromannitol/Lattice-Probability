@@ -307,6 +307,7 @@ theorem integral_linear_sub_center_ball (L : E →L[ℝ] ℝ) (a : E) (r : ℝ) 
   simp only [add_sub_cancel_left] at h
   rw [← h, integral_linear_ball_zero]
 
+
 private theorem integral_comp_linearIsometryEquiv_ball (R : E ≃ₗᵢ[ℝ] E) (g : E → ℝ)
     (r : ℝ) : ∫ x in ball (0 : E) r, g (R x) ∂μ = ∫ x in ball (0 : E) r, g x ∂μ := by
   have hR : MeasurePreserving R μ μ := by

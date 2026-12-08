@@ -241,6 +241,7 @@ theorem exists_delta_forall_of_eventually (μ : ℕ → Measure Ω) [∀ n, IsFi
 
 end Upgrade
 
+
 section Laws
 
 variable {Z Y Ω : Type*} [PseudoMetricSpace Z] [CompactlyCoherentSpace Z] [MetricSpace Y]

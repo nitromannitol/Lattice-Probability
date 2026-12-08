@@ -102,6 +102,7 @@ lemma div_mem01 {h lo a m : ℝ} (hh : 0 < h) (h1 : lo ≤ a) (h2 : a ≤ lo + m
     0 ≤ (a - lo) / h ∧ (a - lo) / h ≤ m :=
   ⟨div_nonneg (by linarith) hh.le, by rw [div_le_iff₀ hh]; linarith⟩
 
+
 section strips
 variable (K : ℕ) (b : ℤ × ℤ) {z : ℂ}
 local notation "hh" => ((2 : ℝ)⁻¹ ^ K)

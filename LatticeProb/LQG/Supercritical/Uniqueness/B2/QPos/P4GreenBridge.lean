@@ -10,6 +10,24 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFBoxDegree
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -287,6 +305,7 @@ theorem green_symm (U : Finset (ℤ × ℤ)) (a b : ℤ × ℤ) : green U a b = 
  
 
  
+
 
 theorem harmonic_increment_variance_eq_green (n : ℕ) (S : Finset (DGFFSite n))
     (i j : {z : DGFFSite n // z ∈ S}) :

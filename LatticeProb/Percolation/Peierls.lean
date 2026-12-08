@@ -10,4 +10,3 @@ module
 public import LatticeProb.Percolation.Peierls.ZeroOne
 
 @[expose] public section
-

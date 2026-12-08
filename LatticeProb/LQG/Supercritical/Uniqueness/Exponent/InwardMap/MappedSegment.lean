@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Ration
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -75,5 +80,6 @@ theorem mappedSegmentPolygon_vertex (a : ℚ) (p q : ℚ × ℚ)
     (n : ℕ) (t : Fin (n+1) → ℚ) (j : ℕ) :
     (mappedSegmentPolygon a p q n t).vertex j =
       ratComplex (mappedRatPoint a (ratLinePoint p q (cutTime n t j))) := rfl
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

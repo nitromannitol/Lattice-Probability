@@ -14,6 +14,17 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20DNum
 
  
 
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -26,6 +37,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
 
 theorem j3_prob_mrectLen_eq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W) (ξ : ℝ) (K n : ℕ) (u : Circle) (c : ℂ)
@@ -49,6 +61,7 @@ theorem j3_prob_mrectLen_eq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   rfl
 
  
+
 
 theorem j3_mrectLen_tails (hJ2 : J2Defs.QuantileRatioAllP) (ξ : Set.Ioi (0 : ℝ)) (K : ℕ)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :

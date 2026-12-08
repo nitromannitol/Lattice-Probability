@@ -158,6 +158,7 @@ theorem pairQ_sub_const (i : Fin d) (h : Site d × ℤ → ℝ) (c : ℝ) (s : S
   field_simp
   ring
 
+
 theorem plus_mem_pairSucc (i : Fin d) (s : Site d × ℤ) {j : Fin d}
     (hj : j ∈ Finset.univ.erase i) : (s.1 + unit j, s.2) ∈ pairSucc i s := by
   unfold pairSucc

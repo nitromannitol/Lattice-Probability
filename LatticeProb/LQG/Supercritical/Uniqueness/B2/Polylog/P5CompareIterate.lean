@@ -12,6 +12,25 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusT
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -74,6 +93,7 @@ lemma geoRad_eq_five_plRadPt (ζ : ℝ) (ε : Ioi (0 : ℝ)) (i : ℕ) :
   ring
 
  
+
 
 theorem compare_iterate_site_of_heatAnnulusTight (hT : PLHeatAnnulusTight)
     (ξ : Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
@@ -141,6 +161,7 @@ theorem compare_iterate_site_of_heatAnnulusTight (hT : PLHeatAnnulusTight)
   refine le_trans (measure_mono ?_) hmain
   intro ω hω i hi hωi
   exact hω (plRadPt ζ e i) (by rw [hRtS]; exact Finset.mem_image_of_mem _ hi) hωi
+
 
  
 

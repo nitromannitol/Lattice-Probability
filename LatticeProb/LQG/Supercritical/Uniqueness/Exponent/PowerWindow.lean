@@ -7,6 +7,9 @@ public import Mathlib
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -83,6 +86,7 @@ lemma logb_median_asymptotic
   filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   field_simp
+
 
 private lemma sqrt_div_real_tendsto_zero :
     Tendsto (fun r : ℝ => Real.sqrt r / r) atTop (𝓝 0) := by
@@ -287,5 +291,9 @@ lemma median_power_window_exponent (lam : ℕ → ℝ) (a : ℝ → ℝ)
     ring
   intro δ hδ
   simpa only [heq] using median_power_window lam a α C hC ha hlim hmed δ hδ
+
+
+
+
 
 end SupercriticalLQGUniqueness.Exponent.PowerWindow

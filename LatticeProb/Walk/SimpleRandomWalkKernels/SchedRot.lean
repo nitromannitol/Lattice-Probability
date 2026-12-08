@@ -229,6 +229,7 @@ theorem KR_zero_fun (i j : Fin d) (x : Site d) :
       rw [ite_eq_right hs]
       ring
 
+
 /-- Splitting a sum over the coordinates into the pair and the rest. -/
 theorem sum_split_pair {i j : Fin d} (hij : i ≠ j) (G : Fin d → ℝ) :
     ∑ m : Fin d, G m = G i + G j + ∑ m ∈ (Finset.univ.erase i).erase j, G m := by

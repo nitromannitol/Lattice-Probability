@@ -15,6 +15,9 @@ public import Mathlib.Topology.Metrizable.Basic
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -26,6 +29,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.Iface
 
  
+
 
 def LscTop : Prop :=
   TopologicalSpace.MetrizableSpace LSCFun ∧
@@ -65,6 +69,7 @@ def SubseqLimit (ξ : Set.Ioi (0 : ℝ))
 
  
 
+
 def IsPfeWeakMetric (ξ : Set.Ioi (0 : ℝ)) (D : DistC → LSCMetric)
     (c : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ)) : Prop :=
   Measurable D ∧
@@ -103,6 +108,7 @@ def IsPfeWeakMetric (ξ : Set.Ioi (0 : ℝ)) (D : DistC → LSCMetric)
 
  
 
+
 def DG20QuantileRatio : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∃ p : Set.Ioo (0 : ℝ) (1 / 2),
     ∃ C : ℝ, 0 < C ∧
@@ -112,6 +118,9 @@ def DG20QuantileRatio : Prop :=
           LambdaN ξ W P n (ENNReal.ofReal (p : ℝ)) ≤ C
 
  
+
+
+
 
 def DG20PercEstimate' : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),
@@ -132,6 +141,7 @@ def DG20PercEstimate' : Prop :=
                 (-c₁ * (Real.log T) ^ 2 / Real.log (Real.log T)))
 
  
+
 
 def DG20Section4 : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
@@ -166,6 +176,8 @@ def DG20Section4 : Prop :=
             C * (r : ℝ) ^ ((ξ : ℝ) * Q + ζ))
 
  
+
+
 
 def DG20Limit : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
@@ -207,6 +219,8 @@ def DG20Limit : Prop :=
 
  
 
+
+
 def PfeThm17 : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),
     ∀ m : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ),
@@ -239,6 +253,7 @@ def PLThm19 : Prop :=
 
  
 
+
 def MedianPassage : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ),
     ∀ m : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ),
@@ -264,6 +279,12 @@ def WeakToStrong : Prop :=
  
  
 
+
+
+
+
+
+
 def DG20ExponentRelation : Prop :=
   ∀ ξ : Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →
     ∀ ζ : ℝ, 0 < ζ → ∃ C : ℝ, 0 < C ∧
@@ -277,6 +298,8 @@ def DG20ExponentRelation : Prop :=
               lambdaN (ξ : ℝ) W P (n - k)
 
  
+
+
 
 def DG20ExponentPositive : Prop :=
   ∀ ξ : Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q → 0 < Q

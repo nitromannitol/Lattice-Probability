@@ -52,6 +52,7 @@ private theorem exists_nat_div_pow_le_half (hd : 1 ≤ d) (C c₀ : ℝ) (_unuse
   rw [div_le_iff₀ (pow_pos (lt_of_lt_of_le one_pos h1) d)]
   nlinarith [h3, h4, hc₀]
 
+
 -- le_lazyKilled_of_forall_le with S := C/(M s)^d: for z ∉ B, graphNorm (z - b) > M s
 -- (contrapositive of hB),
 -- so iterate_Q_delta0_le_div_pow_of_le_graphNorm with r := M s gives Q^[j] δ₀(z - b) ≤ C/(Ms)^d;
@@ -111,6 +112,7 @@ private theorem exists_const_le_lazyKilled_div_pow (hd : 1 ≤ d) :
   have hid := sub_div_pow_eq_half_div_pow c0 (s : ℝ) d
   linarith
 
+
 -- One chaining step: f (k n + n) a b ≥ ∑_{z ∈ S} f (k n) a z * f n z b (hck) ≥ card S · β · α
 -- (Finset.sum_le_sum, mul_le_mul, Finset.sum_const, nsmul_eq_mul).
 /-- One chaining step: if `f` satisfies the Chapman-Kolmogorov super-additivity `hck` and is at
@@ -126,6 +128,7 @@ private theorem card_mul_le_sum_add_of_forall_le (f : ℕ → Site d → Site d 
       ((nsmul_eq_mul (S.card) (β * α)).trans (mul_assoc _ _ _).symm)
   rw [← hsum]
   exact le_trans (Finset.sum_le_sum hterm) (hck p n a b S)
+
 
 -- Chaining.  Induction on k from 1 (Nat.le_induction): k = 1 is hlink 0; step k → k+1 uses
 -- card_mul_le_sum_add_of_forall_le with S := S k, p := k n (so (k+1) n = k n + n, Nat.succ_mul), β
@@ -177,6 +180,7 @@ private theorem pow_mul_pow_sub_one_le_chain (f : ℕ → Site d → Site d → 
     (hlink : ∀ i < N, ∀ a ∈ S i, ∀ b ∈ S (i + 1), α ≤ f n a b) :
     ∀ k, 1 ≤ k → k ≤ N → ∀ a ∈ S 0, ∀ b ∈ S k, α ^ k * σ ^ (k - 1) ≤ f (k * n) a b := by
   exact pow_mul_pow_sub_one_le_chain' f hck S n N α σ hα hσ hcard hlink
+
 
 -- Floor quotients of close numerators: Int.ediv_le_ediv (monotone, gives 0 ≤),
 -- Int.mul_ediv_self_le (N (a/N) ≤ a), Int.lt_mul_ediv_self_add (b < N (b/N) + N), so
@@ -410,6 +414,7 @@ private theorem graphNorm_sub_le_and_mem_box (hd : 1 ≤ d) (s m : ℕ) (hs : 4 
   exact ⟨graphNorm_add_sub_add_le hd s hs w w' hstep u v hu hv,
     add_mem_box_add hd s m hs w' v hw' hv⟩
 
+
 -- If b ∈ box (m + s) and graphNorm (z - b) ≤ M s then z ∈ box (m + (M + 1) s)
 -- (|z j| ≤ |b j| + |z j - b j| ≤ m + s + M s; single coordinate ≤ graphNorm: Finset.single_le_sum).
 /-- If `b ∈ box d (m+s)` and `graphNorm (z-b) ≤ Ms`, then `z ∈ box d (m + (M+1)s)`. -/
@@ -437,11 +442,13 @@ private theorem mem_box_of_graphNorm_sub_le (s m M : ℕ) (b z : Site d) (hb : b
   rw [← Int.natCast_natAbs]
   exact_mod_cast hfin
 
+
 -- Translate of a box: Finset.card_image_of_injective (add_right_injective w), card_originBox'.
 /-- Translating `originBox d t` by `w` preserves its cardinality `(2t+1)^d`. -/
 private theorem card_image_add_originBox_eq (w : Site d) (t : ℕ) :
     ((originBox d t).image (w + ·)).card = (2 * t + 1) ^ d := by
   rw [Finset.card_image_of_injective _ (add_right_injective w), card_originBox']
+
 
 -- split_ifs at ha (Finset.mem_singleton; subst with hw0 / hwN); Finset.mem_image.mpr ⟨0, _,
 -- add_zero _⟩,

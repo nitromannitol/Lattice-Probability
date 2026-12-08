@@ -85,6 +85,7 @@ theorem laneC_bridge_two_paths {ξ : ℝ} {f : ℂ → ℝ}
 
  
 
+
 theorem laneC_three_crossing_bridge {ξ : ℝ} {f : ℂ → ℝ}
     {U A B : Set ℂ} {γ₀ γ₁ δ : ℝ → ℂ}
     (hγ₀ : IsPiecewiseC1Path γ₀ (γ₀ 0) (γ₀ 1))

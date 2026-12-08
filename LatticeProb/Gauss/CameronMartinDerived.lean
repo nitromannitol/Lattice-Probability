@@ -157,6 +157,7 @@ every test function `φ`,
   is `∫_{-π}^{π} ∫_0^∞ ∂_r φ(x + r e^{iθ}) dr dθ = -2π φ(x)`.
 -/
 
+
 open MeasureTheory Metric Filter Topology Set Laplacian
 open scoped ContDiff
 
@@ -593,6 +594,7 @@ theorem integral_laplacian_eq_zero {φ : ℂ → ℝ} (hφ : ContDiff ℝ 2 φ) 
       continuous_const).integrable_of_hasCompactSupport
       ((hgc.fderiv ℝ).comp_left (g := fun L : ℂ →L[ℝ] ℝ => L v) (by simp))
   rw [integral_add (hint 1) (hint Complex.I), key, key, add_zero]
+
 
 end GreenKernel
 

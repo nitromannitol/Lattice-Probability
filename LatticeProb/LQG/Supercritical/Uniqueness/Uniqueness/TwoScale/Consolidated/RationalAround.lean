@@ -7,7 +7,15 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.TwoScale.Conso
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
 
 set_option autoImplicit false
 
@@ -140,5 +148,6 @@ theorem measurable_aroundRat : Measurable aroundRat := by
     exact iInf_eq_if _
   rw [heq]
   exact Measurable.ite hset hf measurable_const
+
 
 end SupercriticalLQGUniqueness.Uniqueness.TwoScale.Consolidated

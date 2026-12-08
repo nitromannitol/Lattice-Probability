@@ -7,6 +7,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.PowerWindow
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -61,6 +64,7 @@ theorem median_power_window_exponent_of_local_bound
   have hbeq : b ε = a ε := by simp [b, hε', hsmall']
   rwa [hbeq] at hp
 
+
  
 
 theorem isLFPPExponent_of_dyadic_median_slope
@@ -105,5 +109,6 @@ theorem isLFPPExponent_of_dyadic_median_slope
   have heq : ENNReal.ofReal (med ε).toReal = med ε :=
     ENNReal.ofReal_toReal hm.2.1.ne
   simpa only [a, heq] using hp
+
 
 end SupercriticalLQGUniqueness.Exponent.Median

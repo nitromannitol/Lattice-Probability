@@ -180,6 +180,7 @@ theorem gm_hoeffding_superpoly {a β θ ω : ℝ} (ha : 0 < a) (hθ : 0 < θ) (h
     rw [← hpow]; nlinarith
   linarith
 
+
 open scoped Classical in
 /-- **GM Lemma 4.15, Step 4 with the rate** (l. 2189–2211, GM (4.44) from (4.43)): with
 `K = ⌊aε^{-β}⌋ − 1` (GM (4.35)), conditional probabilities `≥ 1 − ε^ω` and `0 < θ < min{ω, β/2}`,

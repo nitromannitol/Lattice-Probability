@@ -13,6 +13,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBCoarseIn
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -64,6 +72,7 @@ def laneA3Across {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (LaneCInputs.sourceOuter K (laneBCoarseIndex Q K) b)
 
  
+
 
 def C1EventualHitResampling.{u} (Q : PsiParams) : Prop :=
   ∀ ξ : ℝ, ∃ K₀ : ℕ,

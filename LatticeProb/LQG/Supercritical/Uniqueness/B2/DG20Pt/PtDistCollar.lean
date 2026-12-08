@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistNet
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -16,6 +17,8 @@ open Set Metric
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem pt_dist_eventual_crossing_ball_subset
     {V U : Set ℂ} (hV : Bornology.IsBounded V) (hU : IsOpen U)

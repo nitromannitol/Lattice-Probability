@@ -13,6 +13,15 @@ public import LatticeProb.LQG.Metric.Prob.EfronSteinCopy
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -76,6 +85,7 @@ theorem j2_condLogLen_ae_eq (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiS
   ring
 
  
+
 
 theorem j2_efron_stein (hW : IsWhiteNoise P W) (Qψ : PsiParams) (hQ : PsiSmall Qψ)
     (ξ : ℝ) {K n : ℕ} (hKn : K ≤ n) :

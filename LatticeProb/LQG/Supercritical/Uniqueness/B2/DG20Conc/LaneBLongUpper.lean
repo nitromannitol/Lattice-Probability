@@ -22,6 +22,7 @@ open LQGMetric LQGMetric.LFPP LQGMetric.DDDF
 
  
 
+
 theorem laneB_long_rectangle_of_large_around {R : ℝ} (hR : 24 ≤ R)
     (ξ : ℝ) (f : ℂ → ℝ) (hf : Continuous f) (bnd : ℝ)
     (hlarge : ENNReal.ofReal (400 * R * bnd) <

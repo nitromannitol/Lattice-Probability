@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -42,6 +45,7 @@ def scaledBoxCrossMin (ξ : ℝ) (g : ℂ → ℝ) (c : ℂ) (ρ r : ℝ) : ℝ�
   min (min top bot) (min right left)
 
  
+
 
 theorem scaledBoxCrossMin_eq_mul (ξ : ℝ) (g : ℂ → ℝ) (c : ℂ)
     (ρ r : ℝ) (hr : 0 < r) :

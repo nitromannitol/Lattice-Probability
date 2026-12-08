@@ -7,7 +7,22 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -265,5 +280,7 @@ theorem fine_union_le (m : ℕ) (L : Finset (ℤ × ℤ))
         gcongr
         calc δ * C ≤ δ * (C + 1) := by gcongr; exact le_self_add
           _ = ε := ENNReal.div_mul_cancel (by simp) (ENNReal.add_ne_top.2 ⟨hC, ENNReal.one_ne_top⟩)
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

@@ -10,6 +10,14 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
 
  
 
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -53,5 +61,6 @@ theorem laneC_double_prime_long_rect_subset (j : Fin 8) :
       linarith
 
  
+
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

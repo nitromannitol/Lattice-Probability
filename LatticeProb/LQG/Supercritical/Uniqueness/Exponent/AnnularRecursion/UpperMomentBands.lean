@@ -11,7 +11,22 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.FieldOscExp
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -253,5 +268,7 @@ theorem lintegral_ofReal_mul_le {f g : Ω → ℝ} (hf0 : ∀ ω, 0 ≤ f ω) (h
         gcongr
     _ = ENNReal.ofReal (Real.sqrt A * Real.sqrt B) := by
         rw [hsq A hA, hsq B hB, ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

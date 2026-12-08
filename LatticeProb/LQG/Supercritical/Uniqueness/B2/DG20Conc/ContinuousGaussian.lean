@@ -8,6 +8,13 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.L23CondField
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -53,6 +60,7 @@ private lemma disc_variance_add_le {ξ s : ℝ} (hs : 0 ≤ s)
   simpa only [heq, coe_nnnorm, Real.norm_eq_abs, sq_abs] using h
 
  
+
 
 theorem continuous_gaussian_log_cross_variance_le {ξ s : ℝ} (hs : 0 ≤ s)
     {Y : ℂ → Ω → ℝ} (hY : IsGaussianProcess Y P)

@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBOscTail
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -20,6 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.SupTail LQGMetric.WhiteNoise
 
  
+
 
 theorem laneB_Obig_gaussian_tail : ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧
     ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {W : WNSpace → Ω → ℝ},

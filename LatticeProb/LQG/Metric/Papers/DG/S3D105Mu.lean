@@ -355,5 +355,6 @@ theorem exists_hatCircVer (hW : IsWhiteNoise P W) {K : Set ℂ} (hKU : K ⊆ ope
     simp only [dgHU, radius]
     ring
 
+
 end DG
 end LQGMetric

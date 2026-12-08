@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Infimu
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -61,5 +66,6 @@ theorem polyAnnularCost_le_four_rectLen (a : ℚ) (ha0 : 0 < a)
         (DDDF.sR (0,0)).side₁ (DDDF.sR (0,0)).side₂ P} => lfppLen ξ f R.1)
     (fun B T L R => polyAnnularCost_le_fourBand_fixed a ha0 ha ξ hξ f hf
       hfd hfc B.2 T.2 L.2 R.2)
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

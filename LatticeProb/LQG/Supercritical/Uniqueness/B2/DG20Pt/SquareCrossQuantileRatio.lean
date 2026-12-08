@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.SquareCrossTail
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +19,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem dg20_all_small_quantile_ratio_of_perc
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

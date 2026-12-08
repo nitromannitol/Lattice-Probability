@@ -10,6 +10,12 @@ public import LatticeProb.LQG.Metric.LFPP.PathOps
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -104,6 +110,7 @@ theorem laneC_top_connector_middle
       exact ⟨⟨by linarith [h.1.1], by linarith [h.1.2]⟩, h.2⟩)
 
  
+
 
 theorem laneC_top_connector_meets_both
     {γ₀ γ₁ δ : ℝ → ℂ}

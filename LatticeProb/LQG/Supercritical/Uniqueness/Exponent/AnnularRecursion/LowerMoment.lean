@@ -9,7 +9,19 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BRatio
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -181,5 +193,7 @@ theorem lower_moment (hW : IsWhiteNoise P W) (ξ : ℝ) :
     _ = 3 / 4 * (lambdaN ξ W P n * Real.exp (-(C₁ * Real.sqrt n))) := by ring
     _ ≤ 3 / 4 * ellN ξ W P n (ENNReal.ofReal (1 / 4)) :=
         mul_le_mul_of_nonneg_left hlow (by norm_num)
+
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

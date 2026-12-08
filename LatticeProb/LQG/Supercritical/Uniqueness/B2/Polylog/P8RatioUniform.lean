@@ -12,6 +12,29 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P2HeatAnnulusT
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -80,7 +103,12 @@ lemma annAt_dilate_eq (c : ℂ) {s t : ℝ} (hs : 0 < s) (hst : s < t) (r : Ioi 
 def netAnn (b : Bool) (i : Fin 9) : EuclideanAnnulus :=
   annAt (netPt b i) (1 / 8) (1 / 4) (by norm_num) (by norm_num)
 
+
  
+
+
+
+
 
 theorem pl_ratio_uniform_of_inputs (hP2 : PLHeatAnnulusTight) (hP6 : PLCompareSubset)
     (hS4 : Iface.DG20Section4) : PLRatioUniform := by

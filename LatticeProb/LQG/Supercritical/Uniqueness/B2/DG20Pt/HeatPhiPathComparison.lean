@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +18,9 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
+
 
 theorem dg20_heat_phi_lfppLen_compare_on_compact
     (ξ : ℝ) (X Φ : ℂ → ℝ) (K : Set ℂ) (γ : ℝ → ℂ) (a : ℝ)

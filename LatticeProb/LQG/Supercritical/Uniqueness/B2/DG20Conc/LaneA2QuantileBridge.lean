@@ -20,6 +20,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneA2Reverse
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -78,6 +83,7 @@ theorem laneA2_lambdaN_le_B_ellN
   exact hmed.trans hbar
 
  
+
 
 theorem laneA2_three_octave_of_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

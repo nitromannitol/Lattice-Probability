@@ -9,6 +9,8 @@ public import Mathlib.Tactic
 
  
 
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +19,12 @@ open MeasureTheory ProbabilityTheory LQGMetric
 namespace SupercriticalLQGUniqueness.B2.QPos
 
  
+
+
+
+
+
+
 
 theorem gaussian_box_max_expectation
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
@@ -44,6 +52,9 @@ theorem gaussian_box_max_expectation
       (Real.sqrt_nonneg _) hdiam hinc')
 
  
+
+
+
 
 theorem gaussian_box_max_expectation_uniform
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)

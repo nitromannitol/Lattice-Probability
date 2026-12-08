@@ -8,6 +8,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -49,6 +55,7 @@ theorem ofReal_chord_le_sub {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Pat
   rw [intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo]
 
  
+
 
 theorem exit_interval {P : ℝ → ℂ} {z w : ℂ} (hP : IsPiecewiseC1Path P z w) {c : ℂ}
     {r₁ r₂ : ℝ} (_hr : r₁ < r₂) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hcs : ‖P s - c‖ ≤ r₁)

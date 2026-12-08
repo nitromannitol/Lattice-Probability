@@ -9,6 +9,15 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep2
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -30,6 +39,7 @@ def psiPiece (Q : PsiParams) (W : WNSpace → Ω → ℝ) (P : Measure Ω)
   | some b => T20B.blkKn Q W P K n b.1
 
  
+
 
 theorem iIndepFun_psi_piece (hW : IsWhiteNoise P W) (Q : PsiParams)
     {K n : ℕ} (hKn : K ≤ n) :

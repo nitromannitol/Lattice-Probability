@@ -13,6 +13,8 @@ public import Mathlib.Topology.Order.Compact
 
 @[expose] public section
 
+
+
 open Set AffineMap
 
 namespace LatticeProb.Topology

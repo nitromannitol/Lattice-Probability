@@ -220,4 +220,5 @@ theorem perc_annulus_enclosure (n N : ℤ) (hn : 1 ≤ n) (hnN : n ≤ N) (G : S
         percStepIn_rev (fun x y h => by simp only [PercAdjK] at h ⊢; omega) hce⟩
     exact ⟨z, hzU, hzΓ⟩
 
+
 end LQGMetric

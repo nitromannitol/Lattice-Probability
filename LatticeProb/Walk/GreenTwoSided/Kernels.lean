@@ -15,6 +15,7 @@ public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitBox
 
 @[expose] public section
 
+
 /-!
 # Kernels on the lattice
 
@@ -46,6 +47,7 @@ private theorem walkOp_shift (f : Site d → ℝ) (x y : Site d) :
   rw [show x + unit i - y = x - y + unit i from by abel,
       show x - unit i - y = x - y - unit i from by abel]
 
+
 -- Induction on k generalizing x.  k = 0: Graph.heat def (`if x = y`), srwHeat_zero, sub_eq_zero.
 -- k+1: Graph.Zd.heat_succ_walkOp, IH under the binder (funext), walkOp_shift, srwHeat_succ.
 /-- The free heat kernel on the lattice is translation invariant: `Graph.heat` from `x` to `y` in
@@ -64,6 +66,7 @@ private theorem heat_eq_srwHeat_sub (k : ℕ) (x y : Site d) :
     simp only [ih]
     rw [walkOp_shift]
 
+
 -- Graph.heat_eq_killedHeat_add_exitHeat C y k x, Graph.exitHeat_nonneg, heat_eq_srwHeat_sub;
 -- linarith.
 /-- The heat kernel killed on leaving any set `C` is dominated by the free heat kernel:
@@ -75,6 +78,7 @@ theorem killedHeat_le_srwHeat_sub (C : Set (Site d)) (k : ℕ) (x y : Site d) :
   have h2 := heat_eq_srwHeat_sub k x y
   linarith
 
+
 -- unfold LatticeProb.walkOp, nbrSum; Finset.sum_div, ← Finset.sum_add_distrib, Finset.sum_comm.
 /-- `walkOp` commutes with a finite sum over an index set: the average of a sum of functions is
 the sum of the averages. -/
@@ -82,6 +86,7 @@ private theorem walkOp_sum {ι : Type*} (s : Finset ι) (F : ι → Site d → �
     LatticeProb.walkOp (fun w => ∑ z ∈ s, F z w) x = ∑ z ∈ s, LatticeProb.walkOp (F z) x := by
   simp only [walkOp, nbrSum_eq_sum_dir, Finset.sum_div]
   rw [Finset.sum_comm]
+
 
 -- walkOp (c * f) = c * walkOp f:  unfold walkOp, nbrSum; Finset.mul_sum; ring.
 /-- `walkOp` commutes with right multiplication by a constant. -/
@@ -93,6 +98,7 @@ private theorem walkOp_mul_const (c : ℝ) (f : Site d → ℝ) (x : Site d) :
       = (f (x + unit i) + f (x - unit i)) * c)]
   rw [← Finset.sum_mul]
   ring
+
 
 -- Killed Chapman–Kolmogorov.  Induction on m generalizing x.
 -- m = 0: Network.killedHeat_zero; Finset.sum_ite_eq; if x ∉ B the left side is 0 by
@@ -132,6 +138,7 @@ private theorem killedHeat_add_eq_sum_mul (B : Finset (Site d)) (m n : ℕ) (x y
         exact (Finset.sum_eq_zero (fun z _ => by
           rw [Graph.Zd.killedHeat_succ_walkOp (B : Set (Site d)) m x z, ite_eq_right h0,
             zero_mul])).symm
+
 
 -- killedHeat_add_eq_sum_mul; Finset.sum_le_sum with mul_le_mul_of_nonneg_left
 -- (Network.killedHeat_nonneg);

@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18S1Geom
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 

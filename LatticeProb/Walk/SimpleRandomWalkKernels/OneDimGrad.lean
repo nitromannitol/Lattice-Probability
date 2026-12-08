@@ -266,4 +266,5 @@ theorem tsum_S1_shift (n : ℕ) (c : ℤ) : ∑' k : ℤ, S1 n (k + c) = 1 := by
   have h := (Equiv.addRight c).tsum_eq (fun k : ℤ => S1 n k)
   simpa [Equiv.coe_addRight] using h ▸ tsum_S1 n
 
+
 end LatticeProb

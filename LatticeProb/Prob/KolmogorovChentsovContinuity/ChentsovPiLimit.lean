@@ -38,6 +38,8 @@ theorem LatticeProb.dtruncPi_dist_le {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a 
         rw [Finset.sum_Ico_succ_top (show m + 1 ≤ j + 1 by omega), mul_add]
         ring
 
+
+
 /-- The chained limit. -/
 def LatticeProb.dlimPi {k : ℕ} (f : (Fin k → ℝ) → ℝ) (z : Fin k → ℝ) : ℝ :=
   limsup (fun n => f (dtruncPi n z)) atTop
@@ -106,5 +108,6 @@ theorem LatticeProb.dlimPi_dist_le {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a : 
   have htri' := abs_sub_le (f (dtruncPi m t)) (f (dtruncPi m s)) (dlimPi f s)
   rw [abs_sub_comm (f (dtruncPi m s)) (dlimPi f s)] at htri'
   linarith
+
 
 end

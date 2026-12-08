@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
 
 @[expose] public section
 
+
+
+
  
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -64,6 +67,8 @@ theorem tile_fine_field_law
     simpa only [id] using h
   exact hmotionT.trans hscale
 
+
  
+
 
 end SupercriticalLQGUniqueness.Exponent.Moments

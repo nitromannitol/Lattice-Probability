@@ -20,6 +20,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- DG (1.4), l. 295–299: for every `ξ > 0` and `ε > 0` the LFPP normalizing factor `𝔞_ε` is
 well defined, i.e. there is exactly one positive real that is a median of the left–right
 crossing distance of `[0,1]²` for every realization of the normalized whole-plane GFF and every

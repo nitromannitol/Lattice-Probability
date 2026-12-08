@@ -8,7 +8,15 @@ public import LatticeProb.LQG.Metric.Metric.Internal
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -18,6 +26,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators
 
  
+
 
 theorem len_eq_internalPartitionSup (D : LSCMetric) {Y : Set ℂ}
     {P : ℝ → ℂ} {a b : ℝ} (hP : D.IsCurve P a b)

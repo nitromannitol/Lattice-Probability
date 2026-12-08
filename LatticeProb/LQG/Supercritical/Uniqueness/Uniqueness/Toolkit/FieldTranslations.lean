@@ -21,7 +21,13 @@ public import LatticeProb.LQG.Metric.Papers.LM.L3_4M6
 
 @[expose] public section
 
+
+
+
  
+
+
+
 
 set_option autoImplicit false
 noncomputable section

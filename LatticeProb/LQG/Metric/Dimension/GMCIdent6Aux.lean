@@ -86,5 +86,6 @@ lemma ae_tendsto_fineInt (hW : IsWhiteNoise P' W) {γ : ℝ} (hγ : 0 < γ) (hγ
   simp_rw [hk] at ht
   exact ht
 
+
 end GMCIdent6
 end LQGMetric

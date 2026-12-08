@@ -10,6 +10,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.RSWPath
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -20,6 +23,7 @@ open LQGMetric LQGMetric.LFPP
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem isPiecewiseC1Path_aroundSeg {γ : ℝ → ℂ} {a b : ℂ}
     (hγ : IsPiecewiseC1Path γ a b) {s t : ℝ}
@@ -49,6 +53,7 @@ theorem isPiecewiseC1Path_aroundSeg {γ : ℝ → ℂ} {a b : ℂ}
     rwa [heq]
 
  
+
 
 theorem lfppLen_aroundSeg_le (ξ : ℝ) (φ : ℂ → ℝ) (γ : ℝ → ℂ)
     {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :

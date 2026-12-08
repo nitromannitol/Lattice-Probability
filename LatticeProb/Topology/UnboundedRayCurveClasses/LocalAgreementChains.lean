@@ -95,6 +95,7 @@ def HasFineChains (D : Set α) (d : α → α → ℝ≥0∞) : Prop :=
     m 0 = x ∧ m N = y ∧ (∀ i ≤ N, m i ∈ K) ∧ (∀ i < N, dist (m i) (m (i + 1)) < δ) ∧
       ∑ i ∈ Finset.range N, d (m i) (m (i + 1)) ≤ d x y + ε
 
+
 /-- **One-sided gluing.** If `d₂` satisfies the triangle inequality and is symmetric on `D` and tends to `0` at the
 root `z ∈ D`, `d₁` has fine chains on `D`, and `d₁ = d₂` near every point of `D ∖ {z}`, then `d₂ ≤ d₁` on
 `D × D`. -/

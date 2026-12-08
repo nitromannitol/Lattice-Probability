@@ -10,6 +10,11 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -70,6 +75,8 @@ theorem laneB_unit_square_tails {ξ : ℝ} (hξ : 0 < ξ) :
       _ ≤ _ := hpos m T hT
 
  
+
+
 
 theorem laneB_apriori_unit_square_power_tails
     (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)

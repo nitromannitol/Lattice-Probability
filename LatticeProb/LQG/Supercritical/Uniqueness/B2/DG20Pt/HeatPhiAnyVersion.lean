@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatVersionPoin
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +19,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise LQGMetric.Blueprint
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem dg20_heat_version_phi_compact_sup_tight
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)

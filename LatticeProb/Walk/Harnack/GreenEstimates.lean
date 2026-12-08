@@ -39,12 +39,14 @@ private theorem harnackBox_add_div_two_subset {R : ℕ} (hR : 4 ≤ R) :
   rw [mem_harnackBox_iff_mem_box] at hx ⊢
   exact mem_box_of_le (by omega) hx
 
+
 -- (mem_harnackBox_iff_mem_box).2 (mem_box_of_le (by omega) hx)
 /-- `x ∈ box d R` implies `x ∈ harnackBox d (R + R/2)`. -/
 private theorem mem_harnackBox_add_div_two_of_mem_box {R : ℕ} {x : Site d} (hx : x ∈ box d R) : x ∈
     harnackBox d (R + R / 2) := by
   rw [mem_harnackBox_iff_mem_box]
   exact mem_box_of_le (by omega) hx
+
 
 -- y ∉ shell and y ∈ harnackBox (R+R/2) ⇒ y ∈ harnackBox (R+R/2-1) (harnackShell, Finset.mem_sdiff);
 -- then mem_harnackBox_iff_mem_box, unit_add_sub_mem_box_succ, and R + R/2 - 1 + 1 = R + R/2 (omega,
@@ -65,6 +67,7 @@ private theorem unit_add_sub_mem_harnackBox_of_not_mem_shell {R : ℕ} (hR : 4 �
   exact ⟨(mem_harnackBox_iff_mem_box (R + R / 2) (y + unit i)).mpr h1,
     (mem_harnackBox_iff_mem_box (R + R / 2) (y - unit i)).mpr h2⟩
 
+
 -- Finset.sdiff_subset.trans (harnackBox_add_div_two_subset hR)
 /-- `harnackShell d R ⊆ harnackBox d (2R-1)` for `R ≥ 4`. -/
 private theorem harnackShell_subset_harnackBox {R : ℕ} (hR : 4 ≤ R) :
@@ -72,6 +75,7 @@ private theorem harnackShell_subset_harnackBox {R : ℕ} (hR : 4 ≤ R) :
   intro x hx
   rw [harnackShell, Finset.mem_sdiff] at hx
   exact harnackBox_add_div_two_subset hR hx.1
+
 
 /-! ### The shell representation -/
 
@@ -113,6 +117,7 @@ private theorem harnackExt_eq_sum_shell_mul_charge (hd : 1 ≤ d) {R : ℕ} (hR 
   · have h17 := nbrSum_harnackExt_eq_of_mem_sdiff hd (harnackBox d (2 * R - 1))
         (harnackBox d (R + R / 2)) u hyB hyK
     linarith
+
 
 -- hBD: mem_harnackBox_iff_mem_box then mem_box_of_le (2R-1 ≤ 2R).  hnb: unit_add_sub_mem_box_succ
 -- at radius 2R-1, and
@@ -269,6 +274,7 @@ private theorem ne_and_div_le_graphNorm_sub_of_mem_shell {R : ℕ} (hR : 4 ≤ R
     omega
   · linarith [h1R, h2R]
 
+
 -- ((2R-1 : ℕ) : ℝ) + 1 = 2R (Nat.cast_sub, R ≥ 1); 1/r^d ≤ 4^d/R^d (one_div_le_one_div_of_le,
 -- pow_le_pow_left₀, (R/4)^d = R^d/4^d); 1/(2R)^d ≤ 1/R^d; (2R)^2 = 4R^2; R^2/R^d = R^(2-d)
 -- (zpow_sub₀, zpow_natCast).  SPLIT?
@@ -312,6 +318,7 @@ private theorem mul_add_one_sq_mul_le_mul_rpow_two_sub (C : ℝ) (hC : 0 < C) {R
     _ = C * ((2*(R:ℝ))^2 * ((4:ℝ)^d/(R:ℝ)^d + 1/(R:ℝ)^d)) := (by ring)
     _ = C * (4 * (4^d + 1) * ((R:ℝ)^2/(R:ℝ)^d)) := (by rw [hmain])
     _ = C * 4 * (4^d + 1) * (R:ℝ)^((2:ℤ) - d) := (by rw [hz]; ring)
+
 
 -- C' := C * 4 * (4^d + 1) from killedGreenReal_le_box_of_mem.  harnackGreen B x y = killedGreenReal
 -- B y x
@@ -387,6 +394,7 @@ private theorem rpow_two_sub_div_four_le_rpow_two_sub {R ρ : ℕ} (hρ : 1 ≤ 
       mul_le_of_le_one_left (inv_nonneg.mpr hq.le) (by norm_num)
     linarith
 
+
 -- c' := c/4 from killedGreenReal_ge_box_of_mem with K := 6, m := R + R/2, ρ := 2R-1-(R+R/2)
 -- (harnackBox_gap_bounds);
 -- B := harnackBox d (2R-1) contains box (m + ρ) = box (2R-1) (mem_harnackBox_iff_mem_box);
@@ -445,6 +453,7 @@ private theorem harnackGreen_le_mul_harnackGreen (hd : 1 ≤ d) :
     (mul_assoc _ _ _).symm.trans
       (congrArg (· * ((R : ℝ) ^ ((2 : ℤ) - (d : ℤ)))) (div_mul_cancel₀ C1 hc0ne))
   exact le_trans h1 (le_trans (le_of_eq hA.symm) (mul_le_mul_of_nonneg_left h2 (le_of_lt hCpos)))
+
 
 -- exists_nonneg_eq_sum_shell_mul gives ν; u x = ∑ g(x,y)ν y ≤ ∑ C g(x',y) ν y = C u x'
 -- (Finset.sum_le_sum, mul_le_mul_of_nonneg_right with ν ≥ 0, Finset.mul_sum, mul_assoc); C from

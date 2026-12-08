@@ -37,6 +37,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
 theorem laneC_coarse_phi_exp_moment
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {W : WNSpace → Ω → ℝ} (hW : IsWhiteNoise P W)

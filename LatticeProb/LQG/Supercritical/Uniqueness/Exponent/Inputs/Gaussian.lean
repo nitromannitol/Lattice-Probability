@@ -11,6 +11,9 @@ public import LatticeProb.LQG.Metric.Papers.DZZ.S2L8
 
 @[expose] public section
 
+
+
+
  
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -52,6 +55,7 @@ theorem quantile_ratio_sqrt (hW : IsWhiteNoise P W) (ξ : ℝ)
     _ = Real.sqrt (2 * ξ ^ 2 * Real.log 2) / p * Real.sqrt n := by
       rw [Real.sqrt_mul (Nat.cast_nonneg n)]
       ring
+
 
  
 
@@ -131,6 +135,7 @@ theorem octave_sup_tail (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
   simpa only [hfactor, Real.sq_sqrt (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 2)),
     hcard] using htail
 
+
  
 theorem octave_sup_eighth (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
     (ha0 : 0 < a) (ha_lo : ((2 : ℝ) ^ m)⁻¹ / 2 ≤ a)
@@ -167,6 +172,7 @@ theorem octave_sup_eighth (hW : IsWhiteNoise P W) (m : ℕ) {a : ℝ}
   change P {ω | ENNReal.ofReal (SupTail.ferniqueCF * Real.sqrt (2 * Real.sqrt 2) + u) ≤
       ⨆ z ∈ SupTail.ferniqueBox 0 1, ENNReal.ofReal |Y z ω|} ≤ ENNReal.ofReal (1 / 8 : ℝ)
   simpa only [hR] using htail
+
 
  
 
@@ -211,6 +217,7 @@ theorem octave_sup_sqrt (hW : IsWhiteNoise P W) :
   refine (measure_mono ?_).trans htail
   intro ω hω
   exact (ENNReal.ofReal_le_ofReal hthresh).trans hω
+
 
  
 

@@ -37,6 +37,7 @@ theorem measureReal_iUnion_le_of_le {μ : Measure Ω} [IsFiniteMeasure μ] {S : 
     rw [← measureReal_def]; exact h K
   exact le_of_tendsto' h2 h'
 
+
 /-- The indicator of a measurable set composed with the action `τ x` is a bounded integrable
 function. -/
 theorem integrable_indicator_comp_action {d : ℕ} {μ : Measure Ω} [IsProbabilityMeasure μ]

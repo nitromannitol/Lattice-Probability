@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.BandCa
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -105,5 +110,6 @@ theorem appendFamilies_trace (A B : Exponent.PolygonalCost.RatPolygonFamily) :
     · obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hB
       exact Set.mem_iUnion.mpr ⟨appendFamilyRight A B i,
         by rw [appendFamilies_right]; exact hi⟩
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

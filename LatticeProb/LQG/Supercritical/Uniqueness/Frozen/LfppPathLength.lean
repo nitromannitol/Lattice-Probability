@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- LFPP length `∫₀¹ e^{ξ φ(P(t))} |P'(t)| dt` (DG (1.3), l. 292) on its source domain, the
 piecewise continuously differentiable paths `P : [0,1] → ℂ` from `z` to `w` (l. 294). The proof
 argument is erased; the value is definitionally the reused `LQGMetric.lfppLen` on that domain

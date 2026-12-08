@@ -19,6 +19,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem perc_field_vertical_sides_lower_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')
     (hExp : SupercriticalLQGUniqueness.B2.Iface.DG20ExponentRelation)

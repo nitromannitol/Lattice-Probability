@@ -10,6 +10,18 @@ public import LatticeProb.LQG.Metric.Topo.CircleUnion
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

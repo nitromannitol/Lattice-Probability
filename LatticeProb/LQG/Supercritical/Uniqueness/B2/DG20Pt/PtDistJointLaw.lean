@@ -9,6 +9,11 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Law
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -69,6 +74,7 @@ private lemma map_restrict_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
 
  
 
+
 theorem map_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {W : WNSpace → Ω → ℝ}
     (hW : IsWhiteNoise P W) (k : Sum ℂ ℂ → WNSpace)
@@ -91,6 +97,9 @@ theorem map_ker_sum_eq {Ω : Type*} [MeasurableSpace Ω]
   exact h1.unique h2
 
  
+
+
+
 
 theorem map_phiMN_pair_motion {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {W : WNSpace → Ω → ℝ}

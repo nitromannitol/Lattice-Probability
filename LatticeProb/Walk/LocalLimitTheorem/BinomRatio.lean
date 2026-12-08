@@ -29,6 +29,7 @@ namespace LatticeProb
 
 /-! ### Two elementary estimates -/
 
+
 theorem abs_log_one_add_sub_le {x : ℝ} (hx : |x| ≤ 1/2) :
     |Real.log (1 + x) - x| ≤ 2 * x ^ 2 := by
   have hx1 : |(-x)| < 1 := by
@@ -73,7 +74,9 @@ theorem abs_exp_sub_exp_le_of_nonpos {a b : ℝ} (ha : a ≤ 0) (hb : b ≤ 0) :
     have h4 : (0:ℝ) ≤ a - b := by linarith
     nlinarith [Real.exp_pos a, Real.exp_pos (b-a)]
 
+
 /-! ### The ratio of central binomial coefficients -/
+
 
 theorem choose_two_mul_prod (m : ℕ) : ∀ k : ℕ, k ≤ m →
     (Nat.choose (2 * m) (m + k) : ℝ) * ∏ j ∈ Finset.range k, ((m : ℝ) + j + 1)
@@ -112,7 +115,9 @@ theorem choose_two_mul_prod (m : ℕ) : ∀ k : ℕ, k ≤ m →
         _ = (Nat.choose (2 * m) m : ℝ) * ((∏ j ∈ Finset.range k, ((m : ℝ) - j)) * ((m : ℝ) - k)) := by
             ring
 
+
 /-! ### The logarithm of the ratio -/
+
 
 theorem abs_log_term_add_le (m j : ℕ) (hj : 2 * j + 2 ≤ m) :
     |Real.log (((m : ℝ) - j) / ((m : ℝ) + j + 1)) + (2 * (j : ℝ) + 1) / (m : ℝ)|
@@ -167,6 +172,7 @@ theorem abs_log_term_add_le (m j : ℕ) (hj : 2 * j + 2 ≤ m) :
   rw [show 4 * ((j : ℝ) + 1) ^ 2 / (m : ℝ) ^ 2 = 4 * (((j : ℝ) + 1) ^ 2 / (m : ℝ) ^ 2) from by
     ring]
   linarith
+
 
 /-! ### The ratio as a product, and its logarithm -/
 

@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- The LFPP metric `D^ε_h(z, w) = inf_{P : z → w} ∫₀¹ e^{ξ h*_ε(P(t))} |P'(t)| dt` (DG (1.3),
 l. 290–294) for a continuous field `φ` (in use, `φ = h*_ε`): the infimum over piecewise
 continuously differentiable paths `P : [0,1] → ℂ` from `z` to `w`. -/

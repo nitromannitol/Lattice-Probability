@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Gradie
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -33,5 +38,6 @@ theorem le_mul_of_forall_eta (X K : ℝ≥0∞) (C : ℝ) (hC : 0 < C)
         dsimp [η]
         field_simp
       rw [heq, ENNReal.ofReal_coe_nnreal]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

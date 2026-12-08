@@ -383,5 +383,6 @@ theorem gm_l1_10 (hγ : 0 < γ) (hγ2 : γ < 2) (h19 : Blueprint.GMWeakUniquenes
   subst hβ'
   exact gm_s1_14 hγ hD hβ
 
+
 end GM
 end LQGMetric

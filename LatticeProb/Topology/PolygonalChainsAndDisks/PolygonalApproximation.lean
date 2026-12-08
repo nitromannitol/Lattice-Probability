@@ -11,6 +11,8 @@ public import LatticeProb.Topology.ComponentsOfCompactSets.ConnectedThickening
 
 @[expose] public section
 
+
+
 open Metric Set
 
 namespace LatticeProb.Topology

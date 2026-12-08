@@ -8,6 +8,10 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Iface.Statements
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +22,8 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.QPos.Inputs
 
  
+
+
 
 def WhiteNoiseMedianPowerWindow : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∀ Q : ℝ, IsLFPPExponent ξ Q →

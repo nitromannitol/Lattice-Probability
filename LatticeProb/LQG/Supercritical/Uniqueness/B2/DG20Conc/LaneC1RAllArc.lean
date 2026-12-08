@@ -9,6 +9,15 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCRefXCost
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -21,6 +30,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF
 
  
+
 
 def LaneC1RDetour (D : ContMetric) (ρ : ℝ → ℂ) (a b : ℝ) (c : ℂ) (r : ℝ)
     (γ : ℝ → ℂ) : Prop :=

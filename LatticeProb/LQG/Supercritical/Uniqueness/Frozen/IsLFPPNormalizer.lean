@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- `a` is the LFPP normalizing factor `𝔞_ε` (DG (1.4), l. 295–299): a median of the LFPP
 left–right crossing distance of `[0,1]²` for the whole-plane GFF normalized by `h_1(0) = 0`
 (DG l. 280), computed from the heat mollification `h*_ε` (DG (1.2)). As in the frozen

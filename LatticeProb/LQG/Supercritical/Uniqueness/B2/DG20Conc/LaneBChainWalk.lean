@@ -23,6 +23,7 @@ open LQGMetric LQGMetric.LFPP
 
  
 
+
 theorem laneB_chain_walk {ξ : ℝ} {f : ℂ → ℝ} {N : ℕ}
     {W : ℕ → ℝ → ℂ} {U : Set ℂ} {c : ℝ≥0∞}
     (hpiece : ∀ k ≤ N, ∃ a b : ℂ, IsPiecewiseC1Path (W k) a b)

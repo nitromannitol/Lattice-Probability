@@ -17,6 +17,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskCrosscutParityInt
 
 @[expose] public section
 
+
+
 open Set
 namespace LatticeProb.Topology.PolygonalParity
 

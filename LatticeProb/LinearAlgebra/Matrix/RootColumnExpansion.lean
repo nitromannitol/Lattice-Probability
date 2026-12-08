@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 
+
+
 namespace Matrix
 open scoped BigOperators
 variable {R : Type*} [CommRing R]

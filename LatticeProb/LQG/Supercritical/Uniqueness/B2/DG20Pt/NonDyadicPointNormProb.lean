@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.NonDyadicPointS
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

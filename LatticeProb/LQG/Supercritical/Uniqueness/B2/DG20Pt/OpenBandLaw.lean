@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.OpenCrossingLaw
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +22,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem measure_band_crossing_open_dilate
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

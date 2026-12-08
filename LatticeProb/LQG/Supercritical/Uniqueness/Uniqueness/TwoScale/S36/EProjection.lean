@@ -22,7 +22,24 @@ public import LatticeProb.LQG.Metric.Metric.CurveNatural
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 

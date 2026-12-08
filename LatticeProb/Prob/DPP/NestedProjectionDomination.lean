@@ -13,6 +13,7 @@ public import LatticeProb.LinearAlgebra.NestedProjectionFrame
 
 @[expose] public section
 
+
 namespace LatticeProb.DPP
 open scoped BigOperators Classical
 open LatticeProb.SubsetContraction

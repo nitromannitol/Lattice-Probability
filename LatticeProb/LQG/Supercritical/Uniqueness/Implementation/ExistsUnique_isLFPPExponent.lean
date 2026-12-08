@@ -6,7 +6,19 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -88,9 +100,14 @@ theorem existsUnique_isLFPPExponent_of_normalized_reference_slopes :
   exact Exponent.SlopeAssembly.existsUnique_of_normalized_reference_slopes LQGDimension.ExistAsm.stdP hW₀
     fun ξ => reference_slope hW₀ ξ.2
 
+
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion
 
  
+
+
+
+
 
 namespace SupercriticalLQGUniqueness.Implementation
 

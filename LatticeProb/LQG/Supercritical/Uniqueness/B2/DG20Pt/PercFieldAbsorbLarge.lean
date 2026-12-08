@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateShift
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -71,6 +74,7 @@ theorem perc_field_tail_event_div (C B T a b : ℝ)
     exact lt_of_le_of_lt (by gcongr) hω
 
  
+
 
 theorem perc_field_bounded_large_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

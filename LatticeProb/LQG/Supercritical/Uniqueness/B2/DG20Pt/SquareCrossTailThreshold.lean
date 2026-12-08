@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BTight
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 

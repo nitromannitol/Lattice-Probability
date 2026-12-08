@@ -457,4 +457,5 @@ theorem IsEuclideanLengthMetric.continuousOn_internalMetric_pair
   intro p hp
   exact (hD.continuousAt_internalMetric_pair hnonneg hU hp.1 hp.2).continuousWithinAt
 
+
 end LatticeProb.LQG

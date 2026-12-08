@@ -6,7 +6,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.FieldB
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -37,5 +42,6 @@ theorem segCost_inwardMap_on_cell_gradient_le (a ξ G : ℝ)
       inwardMap_field_difference_le a G ha0 ha hG0 f hfd hG (hpath u hu))
   convert h using 1
   ring
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

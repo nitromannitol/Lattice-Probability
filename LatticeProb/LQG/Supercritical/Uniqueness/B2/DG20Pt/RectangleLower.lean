@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.GaussianFourSum
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +21,7 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem perc_field_rectangle_lower_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

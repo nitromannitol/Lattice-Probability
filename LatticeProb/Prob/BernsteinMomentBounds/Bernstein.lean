@@ -103,6 +103,7 @@ theorem exp_le_one_add_add_sq_div (θ u : ℝ) (hθ1 : θ < 1) (hu : |u| ≤ 3 *
   rw [hexp, hpeel]
   linarith [h3, h6]
 
+
 /-- **The Bernstein moment generating function bound.**  A centred variable
 bounded by `M` has `E[e^{λX}] ≤ exp(λ²E[X²]/(2(1-λM/3)))` for `0 < λM < 3`. -/
 theorem mgf_le_of_bounded {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -166,6 +167,7 @@ theorem mgf_le_of_bounded {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
   refine hle.trans ?_
   have := Real.add_one_le_exp (lam ^ 2 * (∫ ω, X ω ^ 2 ∂P) / (2 * (1 - θ)))
   linarith
+
 
 /-- The one-sided Bernstein inequality for a finite family of independent
 centred variables bounded by `M`. -/
@@ -257,6 +259,7 @@ theorem bernstein_one_sided {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] (P
   have hfin : P {ω | t ≤ S ω} ≠ ⊤ := measure_ne_top P _
   rw [measureReal_def, ← ENNReal.le_ofReal_iff_toReal_le hfin (Real.exp_pos _).le] at hstep
   exact hstep
+
 
 /-- **Bernstein's inequality.**  For a finite family of independent centred
 random variables bounded by `M` with total variance `B²`,

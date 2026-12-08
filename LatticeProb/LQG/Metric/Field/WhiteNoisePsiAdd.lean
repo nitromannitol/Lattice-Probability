@@ -89,6 +89,7 @@ lemma sq_psiKernel_sub_mono (a : ℝ) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c)
 
 end PsiParams
 
+
 /-- `ψ_{a,c} = ψ_{a,b} + ψ_{b,c}` almost surely (DDDF l. 361–363). -/
 theorem psi_add_ae (hW : IsWhiteNoise P W) (Q : PsiParams) {a b c : ℝ} (ha : 0 < a)
     (hab : a ≤ b) (hbc : b ≤ c) (x : ℂ) :

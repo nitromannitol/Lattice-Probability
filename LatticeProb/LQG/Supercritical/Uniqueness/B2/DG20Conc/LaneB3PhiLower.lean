@@ -16,6 +16,15 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6Mul
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -31,6 +40,8 @@ open LQGMetric.DDDF.T20C LQGMetric.DDDF.T20D
 universe u
 
  
+
+
 
 theorem laneB3_phi_lower_tail (ξ : Set.Ioi (0 : ℝ)) (Q : ℝ) (hQ : IsLFPPExponent ξ Q)
     {p : ℝ} (hp : 0 < p) (hpHalf : p < 2⁻¹)

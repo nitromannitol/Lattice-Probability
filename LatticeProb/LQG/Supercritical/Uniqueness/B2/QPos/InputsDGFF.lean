@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.DGFFDistanceMeasu
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -17,6 +18,7 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.B2.QPos.Inputs
 
  
+
 
 def DGFFInductionLowerWindow : Prop :=
   ∀ ξ : Set.Ioi (0 : ℝ), ∃ K : ℕ, 8 ≤ K ∧

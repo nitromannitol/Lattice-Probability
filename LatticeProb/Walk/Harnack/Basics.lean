@@ -9,6 +9,7 @@ public import LatticeProb.Walk.GreenAndPotential.GreenTwoSided
 
 @[expose] public section
 
+
 /-!
 # Boxes, the Laplacian, and the killed Green function
 
@@ -55,6 +56,7 @@ theorem mem_harnackBox_iff_mem_box (r : ℕ) (x : Site d) : x ∈ harnackBox d r
     := by
   simp [harnackBox, box, Fintype.mem_piFinset, Finset.mem_Icc, abs_le]
 
+
 -- intro j; by_cases j = i; simp [unit, Pi.single_apply, box] at *; abs_le; push_cast; omega
 /-- Both unit-neighbours of a point in `box d r` lie in `box d (r+1)`. -/
 theorem unit_add_sub_mem_box_succ (r : ℕ) (x : Site d) (i : Fin d) (hx : x ∈ box d r) :
@@ -81,12 +83,14 @@ theorem unit_add_sub_mem_box_succ (r : ℕ) (x : Site d) (i : Fin d) (hx : x ∈
       push_cast
       omega
 
+
 -- intro j; exact le_trans (hx j) (by exact_mod_cast h)   [box is `{x | ∀ i, |x i| ≤ r}`]
 /-- Box monotonicity: `x ∈ box d r` and `r ≤ s` give `x ∈ box d s`. -/
 theorem mem_box_of_le {r s : ℕ} (h : r ≤ s) {x : Site d} (hx : x ∈ box d r) : x ∈ box d s :=
     by
   intro i
   exact le_trans (hx i) (by exact_mod_cast h)
+
 
 /-! ### The lattice Laplacian and the killed Green function -/
 
@@ -131,6 +135,7 @@ theorem exists_not_mem_finset (hd : 1 ≤ d) (B : Finset (Site d)) : ∃ q : Sit
   have : Infinite (Site d) := Graph.Zd.latticeInfinite d
   exact Infinite.exists_notMem_finset B
 
+
 -- NeZero d; exists_not_mem_finset for q; Network.killedGreenReal_nonneg (Graph.Zd.latticeConnected
 -- d) B hq y x
 /-- `harnackGreen B x y ≥ 0`. -/
@@ -140,6 +145,7 @@ private theorem harnackGreen_nonneg (hd : 1 ≤ d) (B : Finset (Site d)) (x y : 
   obtain ⟨q, hq⟩ := Infinite.exists_notMem_finset B
   unfold harnackGreen
   exact Network.killedGreenReal_nonneg (Graph.Zd.latticeConnected d) B hq y x
+
 
 -- NeZero d; exists_not_mem_finset; Network.killedGreenReal_eq_zero_of_not_mem
 -- (Graph.Zd.latticeConnected d) B hq hx y
@@ -151,6 +157,7 @@ theorem harnackGreen_eq_zero_of_not_mem (hd : 1 ≤ d) (B : Finset (Site d)) {x 
   obtain ⟨q, hq⟩ := exists_not_mem_finset hd B
   unfold harnackGreen
   exact Network.killedGreenReal_eq_zero_of_not_mem (Graph.Zd.latticeConnected d) B hq hx y
+
 
 -- Network.laplacian_killedGreenReal (Graph.Zd.latticeConnected d) B hy hq (hv := hx) rewritten by
 -- laplacian_eq_nbrSum_sub (with f := harnackGreen B · y, unfold harnackGreen); then linarith.
@@ -174,6 +181,7 @@ theorem nbrSum_harnackGreen_eq (hd : 1 ≤ d) (B : Finset (Site d)) {x y : Site 
   · rw [ite_eq_right hxy] at h4 ⊢
     linarith only [h4]
 
+
 /-! ### Neighbour sums -/
 
 -- unfold nbrSum; Finset.sum_congr rfl; rw [(h i).1, (h i).2]
@@ -184,6 +192,7 @@ theorem nbrSum_congr {f g : Site d → ℝ} {x : Site d}
   unfold nbrSum
   exact Finset.sum_congr rfl fun i _ => by rw [(h i).1, (h i).2]
 
+
 -- unfold nbrSum; simp only [Finset.mul_sum, ← Finset.sum_add_distrib]; Finset.sum_congr rfl; ring
 /-- `nbrSum` is linear: `nbrSum (a•f + b•g) x = a * nbrSum f x + b * nbrSum g x`. -/
 theorem nbrSum_add_const_mul (a b : ℝ) (f g : Site d → ℝ) (x : Site d) :
@@ -193,6 +202,7 @@ theorem nbrSum_add_const_mul (a b : ℝ) (f g : Site d → ℝ) (x : Site d) :
   apply Finset.sum_congr rfl
   intro i _
   ring
+
 
 -- unfold nbrSum; simp only [Finset.sum_mul, ← Finset.sum_add_distrib]; exact Finset.sum_comm
 /-- `nbrSum` commutes with a finite weighted sum: `nbrSum (∑_y F y * c y) x = ∑_y nbrSum (F y) x

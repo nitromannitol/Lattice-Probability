@@ -151,6 +151,7 @@ lemma norm_uv_step {M : ℕ} (δ : ℝ) (f : ℝ → ℝ) {i : ℕ} (hi : i + 1 
     ring
   rw [e, Real.sqrt_sq (by positivity)]
 
+
 /-! ## Elementary inequalities -/
 
 /-- `0 ≤ (1 - √(1-t)) - t/2 ≤ t²/2` for `0 ≤ t ≤ 1`. -/

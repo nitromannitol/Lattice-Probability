@@ -427,6 +427,7 @@ lemma restrictTo_ofFunC (U : Opens ℂ) {g : ℂ → ℝ} (hg : LocallyIntegrabl
 lemma restrictTo_add (U : Opens ℂ) (a b : Field) :
     restrictTo U (a + b) = restrictTo U a + restrictTo U b := rfl
 
+
 end GFFBdry
 
 open GFFBdry

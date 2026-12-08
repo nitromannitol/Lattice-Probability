@@ -26,6 +26,7 @@ namespace LatticeProb.Percolation.LSS
 
 variable {S : Type}
 
+
 /-- The finite product of probability measures on `ι → Bool`, evaluated on a finite set, as the
 sum of the weights of its elements. -/
 theorem xlss_pi_eq_sum {ι : Type*} [Fintype ι] (μ : ι → Measure Bool)
@@ -246,6 +247,7 @@ section
 
 open MeasureTheory Set Filter
 open scoped Topology
+
 
 /-- A decreasing sequence of measurable cylinders in `ι → Bool` with empty intersection is
 eventually empty. -/

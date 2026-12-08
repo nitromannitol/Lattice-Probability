@@ -9,6 +9,8 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.HeatAnnulusTran
 
  
 
+
+
 set_option autoImplicit false
 set_option linter.style.haveILetI false
 noncomputable section

@@ -8,6 +8,17 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Strong.Scale
 
  
 
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section

@@ -13,6 +13,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.PolygonalEndpointDire
 
 @[expose] public section
 
+
+
 open Set Metric Filter
 open scoped Topology
 namespace LatticeProb.Topology.PolygonalParity

@@ -9,6 +9,13 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20DField
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -22,6 +29,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
 
 theorem laneB_Xbig_gaussian_tail
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

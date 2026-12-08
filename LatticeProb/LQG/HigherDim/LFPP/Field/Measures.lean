@@ -451,6 +451,7 @@ theorem IsPairable.sub (hκ : IsLFPPKernel κ) {S : Set ℝ} {μ ν μ' ν' : Me
     IsPairable κ S (μ + ν') (ν + μ') :=
   IsPairable.add hκ h (isPairable_comm.1 h')
 
+
 end Algebra
 
 /-! ### Scale sets -/

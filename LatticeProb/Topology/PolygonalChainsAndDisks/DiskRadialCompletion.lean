@@ -12,6 +12,8 @@ public import LatticeProb.Topology.PolygonalChainsAndDisks.DiskEndpointGeometry
 
 @[expose] public section
 
+
+
 open Set
 namespace LatticeProb.Topology
 open PolygonalParity

@@ -28,6 +28,7 @@ private theorem rpow_mul_inverse (s : ℝ) :
 
  
 
+
 theorem dg20_non_dyadic_field_difference_coupled
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
     (W : WNSpace → Ω → ℝ) (hW : IsWhiteNoise P W)

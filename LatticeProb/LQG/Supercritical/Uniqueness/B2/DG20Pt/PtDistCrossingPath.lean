@@ -8,6 +8,10 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenBasic
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -18,6 +22,7 @@ open LQGMetric LQGMetric.DDDF
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
 
 theorem exists_crossing_of_crossLenIn_lt {ξ : ℝ} {f : ℂ → ℝ}
     {U A B : Set ℂ} {C : ℝ≥0∞}

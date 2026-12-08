@@ -9,6 +9,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneCPhysical
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -22,6 +29,8 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.LFPP LQGMetric.WhiteNoise
 
  
+
+
 
 theorem laneC_physical_boundary_resampling_lt_of_continuous_arc
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

@@ -8,7 +8,22 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.LinearLower
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -260,5 +275,6 @@ theorem real_recursion (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) {Cm : �
     _ ≤ μk * (20 * (B₀ * Real.exp (c₀ * Real.sqrt m) * μm)) := by gcongr
     _ = 20 * B₀ * Real.exp (c₀ * Real.sqrt m) * μm * μk := by ring
     _ ≤ Crec * Real.exp (Crec * ((m + k : ℕ) : ℝ) ^ (2 / 3 : ℝ)) * μm * μk := by gcongr
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

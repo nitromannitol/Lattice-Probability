@@ -15,6 +15,8 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
+
+
 open Metric Set
 
 namespace LatticeProb.Topology

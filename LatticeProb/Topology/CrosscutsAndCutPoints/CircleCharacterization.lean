@@ -573,6 +573,7 @@ theorem exists_arc_of_union_eq_compl_pair [T1Space X] [CompactSpace X] [Connecte
     · rw [hf1, unitInterval.symm_one, h0]
   · exact absurd (h0.trans h1.symm) hne01
 
+
 /-- **R. L. Moore's characterisation of the simple closed curve.** A compact connected second countable Hausdorff
 space with at least two points, in which `X \ {a, b}` is disconnected for all `a ≠ b`, is homeomorphic to the
 circle: the two sides of a separation of `X \ {a, b}`, with `a` and `b` added, are arcs from `a` to `b` meeting only

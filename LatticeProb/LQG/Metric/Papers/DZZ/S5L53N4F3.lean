@@ -61,6 +61,7 @@ theorem l53n4_far_gen (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : 
 
 /-! ### DZZ's parameters -/
 
+
 /-- `l53uf_far_bound` (S5L53UF1) without `hcor`. -/
 theorem l53n4_far_bound (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ < 2) {ξ ξ' : ℝ}
     (h317 : DZZProp317Walls P (dzzMuIn γ W) ξ dgWalls) (hξ : 0 < ξ) (hξ4 : ξ ≤ 1 / 4)
@@ -148,6 +149,7 @@ theorem l53n4_far_bound (hW : IsWhiteNoise P W) {γ : ℝ} (hγ : 0 < γ) (hγ2 
       ≤ C * Real.exp (2 * L ^ (0.6 : ℝ)) *
           Real.exp (-(L ^ (0.6 : ℝ) * L) / (C * (L ^ (0.6 : ℝ) + 1))) := by
         gcongr
+
 
 /-- **The bad event of `w` at `boxAt n w`, at `ε = ε*²`, without `hcor`** (`l53fn_hbad`,
 S5L53FN2). -/
@@ -247,6 +249,7 @@ theorem l53n4_hbad (hW : IsWhiteNoise P W) [SFinite P] {γ : ℝ} (hγ : 0 < γ)
   rw [hau, hbv] at key
   rw [pow_add]
   exact key
+
 
 end DZZ
 end LQGMetric

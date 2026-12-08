@@ -9,6 +9,23 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P1LocalizedTai
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -144,6 +161,7 @@ lemma diffTestT_apply (q ε : ℝ) (hε : ε ∈ Ioo (0 : ℝ) 1) (z x : ℂ) :
  
 
  
+
 
 theorem lem_localized_approx_sup.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {g : Ω → DistC} (hg : IsWholePlaneGFF g P) {q : ℝ} (hq : 0 < q) {U : Set ℂ}

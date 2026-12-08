@@ -10,6 +10,12 @@ public import Mathlib.Topology.MetricSpace.Thickening
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -24,6 +30,7 @@ open LQGMetric LQGMetric.LFPP
 open SupercriticalLQGUniqueness.Exponent.PolygonCofinality
 
  
+
 
 theorem laneC_polygon_mem_of_segments
     {A : Set ℂ} {v : ℕ → ℂ} {N : ℕ} (hv0 : v 0 ∈ A)
@@ -50,5 +57,6 @@ theorem laneC_polygon_mem_of_segments
         ⟨by linarith [not_le.mp h], by linarith [hu.2]⟩
 
  
+
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

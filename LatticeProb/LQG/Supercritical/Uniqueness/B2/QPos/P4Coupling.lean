@@ -9,6 +9,25 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.P4WalkOps
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -333,6 +352,9 @@ theorem pairStopIter_indE_le (U : Finset (ℤ × ℤ)) (t : ℕ) (q : Pair) :
         linarith [exitProb_nonneg U (t + 1) q.2]
 
  
+
+
+
 
 theorem harmonic_diff_le (U : Finset (ℤ × ℤ)) {H : ℤ × ℤ → ℝ}
     (hH : ∀ a ∈ U, H a = avg H a) {M : ℝ} (hM : ∀ c, |H c| ≤ M)

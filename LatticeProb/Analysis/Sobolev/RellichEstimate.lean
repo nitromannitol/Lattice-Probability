@@ -31,6 +31,7 @@ open scoped ENNReal FourierTransform Topology Filter
 
 namespace LatticeProb.Sobolev
 
+
 /-! ### The quantitative Fourier-decay estimate
 
 The second step of the compactness argument needs a bound on `‖g‖_{H^{s₀}}²`

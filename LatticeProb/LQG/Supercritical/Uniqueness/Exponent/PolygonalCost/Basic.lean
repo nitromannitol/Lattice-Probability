@@ -8,7 +8,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.C8
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -178,5 +183,8 @@ theorem lintegral_polyAnnularCost_pow_ge_quantile {Ω : Type*}
       (MeasureTheory.lintegral_indicator_const hE _).symm
     _ ≤ ∫⁻ ω, (polyAnnularCost ξ (fun x => Y x ω)) ^ j ∂P :=
       MeasureTheory.lintegral_mono hpoint
+
+
+
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

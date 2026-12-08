@@ -9,7 +9,14 @@ public import LatticeProb.LQG.Metric.Topo.Disconnect
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
 
 set_option autoImplicit false
 
@@ -39,11 +46,13 @@ private theorem adm_geom (R : DDDF.MarkedRect) {P : ℝ → ℂ}
     rw [hpc.target]
     exact hw
 
+
 private theorem hit_image_of_hit_preimage {P : ℝ → ℂ} {S : Set ℂ}
     (h : (Icc (0 : ℝ) 1 ∩ P ⁻¹' S).Nonempty) :
     ((P '' Icc (0 : ℝ) 1) ∩ S).Nonempty := by
   obtain ⟨t, ht, hs⟩ := h
   exact ⟨P t, ⟨t, ht, rfl⟩, hs⟩
+
 
  
 theorem siteCirc_union_pathHit {ξ : ℝ} {f : ℂ → ℝ} {c : ENNReal}
@@ -82,6 +91,7 @@ theorem siteCirc_union_pathHit {ξ : ℝ} {f : ℂ → ℝ} {c : ENNReal}
     hγ (Set.mem_range_self (0 : unitInterval))
     (Set.mem_range_self (1 : unitInterval)) hp' hq'
   simpa only [Set.union_assoc] using hmeet
+
 
  
 end SupercriticalLQGUniqueness.Exponent.RingSeparation

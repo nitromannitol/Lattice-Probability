@@ -313,6 +313,7 @@ theorem exists_lp_two_smooth {p : ℝ} (hp : 2 ≤ p) :
     _ = A ^ (2 / p) + C * B ^ (2 / p) := by
         rw [← Real.rpow_mul hbase, show p / 2 * (2 / p) = 1 by field_simp, Real.rpow_one]
 
+
 /-! ### Jensen, and a sum raised to a power -/
 
 /-- Jensen's inequality for `t ↦ t^p` against a probability measure, in the only
@@ -862,6 +863,7 @@ theorem integrable_of_comp_mp {α β : Type*} [MeasurableSpace α] [MeasurableSp
   have := (integrable_map_measure (μ := μa) (f := g) (g := f)
     (by rwa [hg.map_eq]) hg.measurable.aemeasurable).mpr h
   rwa [hg.map_eq] at this
+
 
 /-! ### The Efron-Stein inequality, with no Lipschitz hypothesis -/
 

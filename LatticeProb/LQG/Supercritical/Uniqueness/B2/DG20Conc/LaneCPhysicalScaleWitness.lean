@@ -18,6 +18,7 @@ open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
 
+
 theorem laneC_eventual_physical_scale_witness
     (Q : PsiParams) (hR : Q.r₀ ≤ (1 : ℝ) / 100)
     (hε : Q.ε₀ ≤ (1 : ℝ) / 100) :

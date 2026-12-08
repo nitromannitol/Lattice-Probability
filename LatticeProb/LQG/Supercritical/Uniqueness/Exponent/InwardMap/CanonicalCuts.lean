@@ -7,7 +7,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Mapped
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -97,5 +102,6 @@ theorem canonicalMappedSegment_cost_le (a : ℚ) (ha0 : 0 ≤ a)
   mapped_segment_cost_le a ha0 ha ξ G hξ hG0 f hfd hG p q hpath
     (canonicalCuts_strictMono p q) (canonicalCuts_zero p q)
     (canonicalCuts_last p q) (canonicalCuts_range p q)
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.AnnularRecursion
 
  
 
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -78,5 +81,6 @@ theorem laneB_reference_slope (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 < ξ) 
     exact hrec m k hm hk
   exact Exponent.SlopeAssembly.dyadic_median_slope_of_analytic_summaries μ (lambdaN ξ W P) M₂ Cm Crec 0 1 1 Kl
     hCm hCrec le_rfl zero_le_one one_pos hlam hgL hgU hgS hlow hsplit
+
 
 end SupercriticalLQGUniqueness.B2.DG20Conc

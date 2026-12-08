@@ -9,6 +9,11 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6DGOsc
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -21,6 +26,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
 
 theorem laneB_phiMN_coarse_oscillation_gaussian_bad_event :
     ∃ C σ2 : ℝ, 0 < C ∧ 0 < σ2 ∧

@@ -155,6 +155,7 @@ theorem heatKernel_hasDerivAt {d : ℕ} (hd : 1 ≤ d) {τ : ℝ} (x : Fin d →
   refine Finset.sum_congr rfl fun i _ => ?_
   field_simp
 
+
 theorem heatKernel1_eq_const_mul_gaussian {d : ℕ} {τ : ℝ} (y : ℝ) :
     heatKernel1 d τ y = (2 * Real.pi * τ / d) ^ (-(1 : ℝ) / 2) *
       Real.exp (-((d : ℝ) / (2 * τ)) * y ^ 2) := by

@@ -100,6 +100,7 @@ theorem exists_near {ξ : ℝ} {f : ℂ → ℝ} {U A B : Set ℂ} (hfin : cross
   obtain ⟨hγ, hlt'⟩ := iInf_lt_iff.1 hlt1
   exact ⟨γ, hγ, by rw [crossLenIn_eq_biInf]; exact hlt'.le⟩
 
+
 /-- the four crossings `γ 0, γ 1` (horizontal halves) and `γ 2, γ 3` (vertical halves) of the
 square `[X, X+2h] × [Y, Y+2h]` -/
 structure SqSys (X Y h : ℝ) (γ : Fin 4 → ℝ → ℂ) : Prop where

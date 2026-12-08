@@ -10,6 +10,10 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -23,6 +27,7 @@ variable {m n : Type*} [Fintype m] [Fintype n]
   (C : Matrix n m ℝ) (D : Matrix n n ℝ)
 
  
+
 
 theorem dgff_schur_cross_zero [Invertible A]
     [Invertible (D - C * ⅟A * B)]

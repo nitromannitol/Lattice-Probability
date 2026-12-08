@@ -20,6 +20,7 @@ theorem latticeSupRadius_eq_latticeRadius (z : ℤ × ℤ) :
 
  
 
+
 theorem dgff_annulus_subpath_of_full_path
     (n N : ℕ) (p : ℕ → DGFFSite n)
     (hgap : dgffInnerRadius n + 1 < dgffOuterRadius n)

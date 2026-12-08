@@ -12,6 +12,19 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistOpenConne
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -23,6 +36,7 @@ open LQGMetric.DDDF (crossLenIn)
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
 
 theorem aroundDist_lfppMetric_le_lfppLen (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : C(ℂ, ℝ))
     (A : EuclideanAnnulus) {γ : ℝ → ℂ} {u v : ℂ} (hγ : IsPiecewiseC1Path γ u v)
@@ -46,6 +60,8 @@ theorem crossLenIn_le_lfppDOn {ξ : ℝ} {f : ℂ → ℝ} {U K₁ K₂ : Set �
   iInf₂_le_of_le z hz (iInf₂_le_of_le w hw le_rfl)
 
  
+
+
 
 theorem aroundDist_lfppMetric_le_of_four (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : C(ℂ, ℝ))
     (A : EuclideanAnnulus) (z w : Fin 4 → ℂ) (hz : ∀ j, z j ∈ Strong.cfgSet₁ A j)
@@ -92,6 +108,8 @@ theorem aroundDist_lfppMetric_le_of_four (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : C(
 
  
 
+
+
 theorem exists_across_lower_of_field_bound (A : EuclideanAnnulus) :
     ∃ R κ : ℝ, 0 < κ ∧ ∀ (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : C(ℂ, ℝ)) (M : ℝ),
       (∀ x ∈ closedBall (0 : ℂ) R, |φ x| ≤ M) →
@@ -115,6 +133,9 @@ theorem exists_across_lower_of_field_bound (A : EuclideanAnnulus) :
   exact mul_le_mul_of_nonneg_left hlow zero_le
 
  
+
+
+
 
 theorem exists_around_upper_of_field_bound (A : EuclideanAnnulus) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (ξ : ℝ) (a : Ioi (0 : ℝ)) (φ : C(ℂ, ℝ)) (M : ℝ),

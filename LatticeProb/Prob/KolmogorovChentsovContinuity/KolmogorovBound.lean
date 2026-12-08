@@ -118,6 +118,7 @@ theorem LatticeProb.event_subset_badSetPi {k : ℕ} {a b : Fin k → ℝ} (hab :
     (fun i => (hR v hv i).trans (Nat.cast_le.2 hN)) hdist
   linarith
 
+
 /-- **Kolmogorov's modulus theorem on a box** (quantitative form). -/
 theorem LatticeProb.kolmogorovModulusPi :
   ∀ (k : ℕ) (a b : Fin k → ℝ) (p q M : ℝ), 0 < p → (k : ℝ) < q →

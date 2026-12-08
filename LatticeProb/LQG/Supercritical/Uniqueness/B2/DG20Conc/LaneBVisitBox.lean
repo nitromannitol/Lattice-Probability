@@ -9,6 +9,12 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20DGeom
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -89,6 +95,7 @@ theorem laneB_boundary_visit_box {m : ℤ} (hm : 0 ≤ m) {z : ℂ}
       · constructor <;> push_cast <;> linarith
 
  
+
 
 theorem laneB_annulus_crossing_visits_boundary_block
     {R : ℝ} (hR : 24 ≤ R) {γ : ℝ → ℂ}

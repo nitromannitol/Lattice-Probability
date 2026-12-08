@@ -113,6 +113,7 @@ theorem condExp_exp_le {m : MeasurableSpace Ω} (hm : m ≤ m0) [IsFiniteMeasure
     _ = 1 + C * (P[fun ω => X ω ^ 2 | m]) ω := e2
     _ ≤ Real.exp (C * (P[fun ω => X ω ^ 2 | m]) ω) := e3
 
+
 /-- The predictable quadratic variation `V k = ∑_{i<k} E[(M_{i+1} - M_i)^2 | F_i]`. -/
 noncomputable def condQvar (P : Measure Ω) (ℱ : Filtration ℕ m0) (M : ℕ → Ω → ℝ) (k : ℕ)
     (ω : Ω) : ℝ :=
@@ -145,6 +146,7 @@ theorem stronglyMeasurable_condQvar (P : Measure Ω) (ℱ : Filtration ℕ m0) (
   refine Measurable.stronglyMeasurable (Finset.measurable_sum (m := ℱ j) _ fun i hi => ?_)
   exact ((stronglyMeasurable_condExp (m := ℱ i)).mono
     (ℱ.mono (Nat.lt_succ_iff.mp (lt_of_lt_of_le (Finset.mem_range.mp hi) hkj)))).measurable
+
 
 /-- Increments bounded by `b` from a start at `0` bound `|M j|` by `j b`. -/
 theorem abs_le_of_increments {M : ℕ → Ω → ℝ} (hM0 : ∀ ω, M 0 ω = 0) {b : ℝ} {n : ℕ}
@@ -272,6 +274,7 @@ theorem integral_exp_sub_condQvar_le_one {ℱ : Filtration ℕ m0} [IsProbabilit
             integral_mono_ae integrable_condExp (hZint k hk) hstep
         _ ≤ 1 := ih hk
 
+
 /-- **Freedman's inequality for the upper tail**, with a strictly positive bound on the
 quadratic variation. -/
 theorem freedman_upper_of_pos {ℱ : Filtration ℕ m0} [IsProbabilityMeasure P]
@@ -355,6 +358,7 @@ theorem freedman_upper_of_pos {ℱ : Filtration ℕ m0} [IsProbabilityMeasure P]
         have := Real.exp_pos (-lam * r)
         nlinarith [hmgf]
     _ = Real.exp (-(r ^ 2 / (2 * D))) := hfin
+
 
 /-- **Freedman's inequality for the upper tail.** -/
 theorem freedman_upper {ℱ : Filtration ℕ m0} [IsProbabilityMeasure P]

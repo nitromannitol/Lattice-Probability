@@ -24,6 +24,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.LenCountable
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -226,6 +229,7 @@ theorem isMedian_heat_version_iff
 
  
 
+
 private def heatCrossingChain (ξ ε : ℝ) (g : DistC) : ℝ≥0∞ :=
   ⨅ (a : LQGMetric.LFPP.sideRat 0) (b : LQGMetric.LFPP.sideRat 1),
     ⨅ (N : ℕ) (q : Fin N → ↥(LQGMetric.LFPP.gaussRat ∩
@@ -365,6 +369,8 @@ theorem log_median_bound_of_sandwich
 
  
 
+
+
 theorem exists_markov_heat_comparison
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (h : Ω → DistC) (hh : LQGMetric.IsWholePlaneGFF h P) :
@@ -399,6 +405,8 @@ theorem exists_markov_heat_comparison
   exact ⟨Xh, Y, M, ε₁, hX, hY, hε₁, hprob⟩
 
  
+
+
 
 theorem exists_p29_fixed_threshold :
     ∃ x : ℝ, 0 < x ∧ ∀ t ∈ Set.Ioo (0 : ℝ) (1 / 2),
@@ -768,6 +776,7 @@ theorem p29_zeroBoundary_cdf_le_step
 
  
 
+
 theorem exists_heat_whiteNoise_cdf_bounds
     {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     (h : Ω → DistC) (hh : IsNormalizedWholePlaneGFF h P) (ξ : ℝ) :
@@ -858,5 +867,6 @@ theorem exists_heat_whiteNoise_cdf_bounds
           ENNReal.ofReal (1 / 8) := by
         rw [add_assoc, ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
         norm_num
+
 
 end SupercriticalLQGUniqueness.Exponent.HeatVersion

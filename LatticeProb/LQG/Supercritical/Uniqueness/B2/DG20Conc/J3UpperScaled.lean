@@ -10,6 +10,15 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18Scale
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section

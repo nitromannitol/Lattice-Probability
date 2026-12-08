@@ -8,7 +8,24 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Moments.ScaleLaw
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -164,5 +181,6 @@ theorem mean_recursion (hW : IsWhiteNoise P W) {ξ : ℝ} (hξ : 0 ≤ ξ) {m k 
     _ = μk * (20 * ∫⁻ ω, ENNReal.ofReal (Real.exp (54 * ξ * T20C.Obig m Y ω)) *
         (Exponent.PolygonalCost.polyAnnularCost ξ (fun x => Y x ω) + δ) ∂P) := by
         rw [lintegral_const_mul' _ _ (by norm_num)]
+
 
 end SupercriticalLQGUniqueness.Exponent.AnnularRecursion

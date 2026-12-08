@@ -279,6 +279,7 @@ theorem heat_reversible (k : ℕ) (x y : V) :
   rw [killedHeat_univ, killedHeat_univ] at h
   exact h
 
+
 /-! ### The survival probability -/
 
 /-- The survival probability `P_x(τ_C > k) = ∑_{v ∈ C} p^C_k(x,v)`. -/
@@ -378,6 +379,7 @@ theorem survival_antitone (C : Finset V) {m n : ℕ} (hmn : m ≤ n) (x : V) :
       · have : m = n + 1 := by omega
         subst this
         exact le_refl _
+
 
 /-! ### Exponential decay of the survival probability -/
 
@@ -489,6 +491,7 @@ theorem survival_le_pow {C : Finset V} {N : ℕ} {θ : ℝ} (hθ0 : 0 ≤ θ)
         _ ≤ θ * θ ^ j := by
             exact mul_le_mul_of_nonneg_left (ih k x) hθ0
         _ = θ ^ (j + 1) := by ring
+
 
 /-! ### Summability of the killed Green function -/
 

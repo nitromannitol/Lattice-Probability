@@ -448,6 +448,7 @@ theorem mul_card_le_apply_dyBig_of_forall_sel {d : ℕ} (hd : 1 ≤ d) (r : Fins
     (fun p hp => (Finset.mem_image.1 hp).elim fun x hx => hx.2 ▸ (hsel x hx.1).2.2.1)
     (fun p hp => (Finset.mem_image.1 hp).elim fun x hx => hx.2 ▸ (hsel x hx.1).2.2.2)
 
+
 /-- A cell of level `j ≤ J`, offset `u` in the cube of side `2 ^ J`, meeting the cube of side `N`,
 is contained in `dyBig u J N`. -/
 theorem dyCell_subset_dyBig_of_mem {d : ℕ} {u x c : Site d} {j J N : ℕ} (hu : u ∈

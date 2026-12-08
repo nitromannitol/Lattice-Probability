@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 /-- `φ ↦ φ((· - z)/r)` on `𝓓(ℂ)` for a positive radius `r` (DG l. 454–456): the test-function
 side of the pullback `h ↦ h(r · + z)`. The carrier is `r > 0` only, so there is no zero-scale
 branch; the body is the `r ≠ 0` construction of `LQGMetric.testAffinePull`, through the reused

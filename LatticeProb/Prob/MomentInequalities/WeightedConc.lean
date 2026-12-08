@@ -85,6 +85,7 @@ theorem weighted_exp_conc_mgf (θ₀ K₀ : ℝ) (hθ₀ : 0 < θ₀) :
     exact Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)
   rw [hsq]
 
+
 /-! ### The two norms of the weight vector -/
 
 theorem le_lInfNorm {N : ℕ} (ℓ : Fin N → ℝ) (i : Fin N) : ℓ i ≤ lInfNorm ℓ :=

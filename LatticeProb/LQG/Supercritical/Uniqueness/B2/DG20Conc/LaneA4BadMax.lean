@@ -24,6 +24,12 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -78,6 +84,7 @@ theorem laneA4_bad_max_conditional_holder
       (f := fun j => ∫⁻ x, Y j x ^ (2 : ℝ) ∂κ) hi)
 
  
+
 
 theorem laneA4_bad_max_L2_of_conditional_moments
     {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)

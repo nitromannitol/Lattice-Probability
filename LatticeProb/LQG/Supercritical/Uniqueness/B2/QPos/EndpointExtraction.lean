@@ -8,12 +8,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.QPos.EndpointCost
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.QPos
 
  
+
 
 theorem annular_indices_of_nearest_neighbor
     (f : ℕ → ℤ) (N : ℕ) (r R : ℤ)

@@ -10,6 +10,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.TailRateCompact
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -20,6 +25,8 @@ open LQGMetric.DDDF LQGMetric.WhiteNoise
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem dg20AroundEstimate_of_percEstimate
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate') :

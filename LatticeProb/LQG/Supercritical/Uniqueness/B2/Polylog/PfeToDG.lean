@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.NormalizerTran
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -19,6 +24,9 @@ open SupercriticalLQGUniqueness.B2.Iface
 namespace SupercriticalLQGUniqueness.B2.Polylog
 
  
+
+
+
 
 theorem isWeakLQGMetric_of_pfe_of_normalizer_comparable
     (ξ : Ioi (0 : ℝ)) (Q : ℝ) (D : DistC → LSCMetric)

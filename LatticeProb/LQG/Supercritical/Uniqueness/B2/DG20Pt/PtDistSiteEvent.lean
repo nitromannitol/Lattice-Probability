@@ -10,6 +10,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.AroundEstimate
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -36,6 +37,7 @@ def ptDistSiteGood {Ω : Type*} [MeasurableSpace Ω]
         Real.exp ((ξ : ℝ) * phiMN W P 0 k x ω)))}
 
  
+
 
 theorem pt_dist_site_bad_tail_of_inputs
     (hPerc : SupercriticalLQGUniqueness.B2.Iface.DG20PercEstimate')

@@ -11,6 +11,18 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6P26Glue2
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -158,6 +170,8 @@ theorem j3_site_sub {U' : Set ℂ} {q : ℝ → ℂ}
     exact key x ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩
 
  
+
+
 
 theorem j3_upper_geometry_unit {U' K₁ K₂ : Set ℂ} {q : ℝ → ℂ} (hq : ContinuousOn q (Icc 0 1))
     (htube : ∀ t ∈ Icc (0 : ℝ) 1, closedBall (q t) 5 ⊆ U')

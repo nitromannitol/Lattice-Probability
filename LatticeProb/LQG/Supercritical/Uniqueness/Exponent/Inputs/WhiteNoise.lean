@@ -9,6 +9,9 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.P18S2
 
 @[expose] public section
 
+
+
+
  
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

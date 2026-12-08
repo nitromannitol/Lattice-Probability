@@ -27,6 +27,8 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
+
+
 open Metric Set
 namespace LatticeProb.Topology.PolygonalParity
 /-- The plane. -/
@@ -184,6 +186,7 @@ theorem exists_isDirection_det_ne_zero {S : Set Plane} (hS : S.Finite) :
   rcases mul_eq_zero.1 hdet with h | h
   · exact absurd h hc.ne'
   · exact h
+
 
 end Plane
 /-- A polygonal edge is its pair of endpoints. -/

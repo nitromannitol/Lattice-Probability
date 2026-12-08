@@ -19,6 +19,7 @@ open LQGMetric (DistC DistOn TestC restrictTo ofCont addFun addConst IsWholePlan
 
 namespace SupercriticalLQGUniqueness
 
+
 namespace LSCMetric
 
 /-- DG l. 458 with l. 424–429: the `D`-internal distance `D (K₁, K₂; U)` between subsets `K₁, K₂`

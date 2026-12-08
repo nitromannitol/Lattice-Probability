@@ -46,6 +46,7 @@ theorem xlss_integrable_prod (μ : Measure (S → Bool)) [IsProbabilityMeasure �
   rw [Real.norm_eq_abs, abs_of_nonneg h0]
   exact h1
 
+
 /-- Independence of one coordinate from the coordinates in a finite set of non-neighbours. -/
 theorem xlss_indep_integral [DecidableEq S] (G : SimpleGraph S) (μ : Measure (S → Bool))
     [IsProbabilityMeasure μ] (hdep : HasDependenceGraph G μ) (j : S) (U : Finset S) (hjU : j ∉ U)

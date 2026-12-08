@@ -19,6 +19,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem dg20_heat_phi_crossLen_compare_on_compact
     (ξ : ℝ) (X Φ : ℂ → ℝ) (K U A B : Set ℂ) (M : ℝ)
     (hUK : U ⊆ K) (hfield : ∀ z ∈ K, |X z - Φ z| ≤ M) :

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 
+
+
 namespace Matrix
 open scoped BigOperators Classical
 variable {m e R : Type*} [Fintype m] [DecidableEq m] [CommRing R]

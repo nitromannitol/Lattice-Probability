@@ -7,6 +7,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.Median.Bridge
 
 @[expose] public section
 
+
+
+
  
 
 set_option autoImplicit false
@@ -139,6 +142,7 @@ theorem cdf_margins_of_two_eighth_errors
     exact hnum ▸ h'
 
  
+
 
 theorem exists_reference_heat_median_sandwich
     {Ω : Type} {Ω₀ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω₀]
@@ -305,6 +309,7 @@ theorem log_bound_of_triple_exp_sandwich
   exact ⟨ha0, hat,
     Exponent.HeatVersion.log_median_bound_of_sandwich hu hv hlam har hlor hhir hqu hqv⟩
 
+
  
 
 theorem exists_reference_heat_median_log_bound
@@ -388,6 +393,7 @@ theorem exists_reference_heat_median_log_bound
     mul_nonneg (abs_nonneg ξ) (sub_nonneg.mpr hM),
     mul_nonneg (abs_nonneg ξ) (sub_nonneg.mpr hx)]
 
+
  
 
 theorem exists_normalized_heat_version_median_log_bound
@@ -414,6 +420,7 @@ theorem exists_normalized_heat_version_median_log_bound
   intro X hX ε hε hεsmall a hm
   exact hRef ε hε hεsmall a
     (isMedian_heat_rectLen_of_version hh ξ ε hε (X ε) (hX ε hε) a hm)
+
 
  
 

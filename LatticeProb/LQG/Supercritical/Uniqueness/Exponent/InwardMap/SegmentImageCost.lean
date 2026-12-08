@@ -7,7 +7,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Exponent.InwardMap.Affine
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -149,5 +154,6 @@ theorem mapped_segment_cost_le (a : ℚ) (ha0 : 0 ≤ a) (ha : (a:ℝ) ≤ 1/256
         exact_mod_cast cutTime_mono n t hm j
       · simp [cutTime_zero, hzero]
       · simp [cutTime_last, hone]
+
 
 end SupercriticalLQGUniqueness.Exponent.InwardMap

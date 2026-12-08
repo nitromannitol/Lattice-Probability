@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.CoarseOsc
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -39,6 +42,7 @@ private theorem zero_mem_center_box {B r : ℝ} (hB : 0 < B) (hr : 0 < r) :
   constructor <;> constructor <;> nlinarith
 
  
+
 
 theorem phiMN_center_osc_tail_bounded
     {U : Set ℂ} (hU : Bornology.IsBounded U) :

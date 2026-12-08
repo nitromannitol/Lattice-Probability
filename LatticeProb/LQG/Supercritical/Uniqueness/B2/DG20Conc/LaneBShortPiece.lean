@@ -8,6 +8,12 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.LaneBBoundary
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -28,6 +34,7 @@ private theorem laneB_open_box_subset_hatBox (b : ℤ × ℤ) :
   exact ⟨⟨hx.1.1.le, hx.1.2.le⟩, hx.2.1.le, hx.2.2.le⟩
 
  
+
 
 theorem laneB_short_piece_of_radial_path
     {R : ℝ} (hR : 24 ≤ R) {G : ℝ → ℂ} {z w : ℂ}

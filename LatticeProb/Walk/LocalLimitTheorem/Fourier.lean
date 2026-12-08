@@ -42,6 +42,7 @@ def torusMeasure (d : ℕ) : Measure (Fin d → ℝ) :=
 def fourierHeat (d : ℕ) (n : ℕ) (z : Site d) : ℝ :=
   ∫ θ : Fin d → ℝ, charFn d θ ^ n * Real.cos (dotSite θ z) ∂torusMeasure d
 
+
 theorem fourierHeat_zero_self (d : ℕ) : fourierHeat d 0 0 = (2 * Real.pi) ^ d := by
   simp only [fourierHeat, pow_zero, one_mul]
   have hdot : ∀ θ : Fin d → ℝ, dotSite θ 0 = 0 := by

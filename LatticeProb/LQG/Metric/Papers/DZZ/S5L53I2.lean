@@ -56,6 +56,7 @@ theorem l312_loop_eraseMem {ε : ℝ} {u v : ℂ} {L : List DyBox} (hj : JoinsCe
     rw [← hp]
     exact pair_of_edge_support p (p.edges_bypass_subset_edges (edge_of_pair_support q h))
 
+
 theorem l312_spliceLoc {ε : ℝ} {u v : ℂ} {l A M B R : List DyBox} {x y C : DyBox}
     (hj : JoinsCells m δ u v l) (hch : l.IsChain Neighbour) (hnd : l.Nodup)
     (hC : C ∈ l312Bad ε l) (hmax : ∀ c ∈ l312Bad ε l, c.side ≤ C.side)
@@ -203,6 +204,7 @@ theorem l312_spliceLoc {ε : ℝ} {u v : ℂ} {l A M B R : List DyBox} {x y C : 
       · exact absurd ⟨c, h, hc⟩ hd
     have := Finset.card_le_card hs
     omega
+
 
 end DZZ
 end LQGMetric

@@ -10,6 +10,16 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6P21Path
 
  
 
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -43,6 +53,8 @@ theorem j3_mem_dyBlock_floor (K : ℕ) (x : ℂ) :
   exact ⟨key x.re, key x.im⟩
 
  
+
+
 
 theorem j3_lower_geometry {K₁ K₂ : Set ℂ} (hK₁ : IsCompact K₁) (hK₂ : IsCompact K₂)
     (hne : K₁.Nonempty) (hdisj : Disjoint K₁ K₂) :

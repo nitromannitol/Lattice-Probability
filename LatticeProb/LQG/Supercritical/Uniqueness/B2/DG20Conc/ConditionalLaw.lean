@@ -9,6 +9,12 @@ public import Mathlib.Probability.Kernel.CondDistrib
 
  
 
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -19,6 +25,8 @@ open MeasureTheory ProbabilityTheory
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
  
+
+
 
 theorem condDistrib_eq_const_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β]
@@ -33,6 +41,7 @@ theorem condDistrib_eq_const_of_indepFun
   exact hXY.map_prod_eq_prod_map_map hX hY
 
  
+
 
 theorem condExp_eq_integral_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [mβ : MeasurableSpace β]
@@ -53,6 +62,7 @@ theorem condExp_eq_integral_of_indepFun
   simpa only [hd] using ha
 
  
+
 
 theorem condVar_le_of_indepFun
     {α β γ : Type*} [MeasurableSpace α] [mβ : MeasurableSpace β]

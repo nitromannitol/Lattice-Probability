@@ -117,6 +117,7 @@ theorem lintegral_kerU_le {U : Set ℂ} (hU : IsOpen U) {s : ℝ} (hs : 0 < s) {
           (mul_le_mul_of_nonneg_left hRC zero_le)
         exact hSP.trans (le_of_eq (by rfl))
 
+
 /-- The kernel of `h^U_{t,1} − ĥ^tr_t` at `z` as a function on `ℝ × ℂ`. -/
 def kerAU (U : Set ℂ) (t : ℝ) (z : ℂ) : ℝ × ℂ → ℝ :=
   wndKernel U (Icc (t ^ 2) 1) z - wndKernel (Metric.ball z (1 / 10)) (Icc (t ^ 2) 1) z

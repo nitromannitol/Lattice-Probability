@@ -23,6 +23,7 @@ open LQGMetric LQGMetric.DDDF
 
  
 
+
 theorem laneB_siteWalk_meet_adjK {ξ : ℝ} {f : ℂ → ℝ}
     {z z' : ℤ × ℤ} {c c' : ℝ≥0∞}
     (C : SiteCirc ξ f z c) (C' : SiteCirc ξ f z' c')

@@ -111,6 +111,7 @@ theorem jm_cayley_real (x : ℝ) : cayley x ∈ sphere (0 : ℂ) 1 ∧ cayley x 
   have h0 := norm_nonneg (cayley x)
   nlinarith
 
+
 /-- **J2 (generic).** Carathéodory's theorem for a bounded simply connected (`HasHoloSqrt`)
 domain `U ∋ 0` whose frontier is ULC and has no cut points: the normalized conformal map
 `𝔻 → U` extends to a continuous injective map of the closed disc onto `U ∪ ∂U`, mapping the

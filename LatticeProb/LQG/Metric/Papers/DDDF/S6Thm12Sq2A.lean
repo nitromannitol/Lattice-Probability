@@ -194,4 +194,5 @@ theorem aEpsDF_ratio_bdd' (h11 : DDDFThm1_1) (h12 : DDDFThm1_2Sq) (h29 : DDDFPro
     obtain ⟨h1, h2, h3, h4⟩ := key (ε / s) ε (div_pos hε hs) hεs hε hε' K hK hl hu
     exact ⟨h2, h1, h3, h4⟩
 
+
 end LQGMetric.DFGPS.Q12

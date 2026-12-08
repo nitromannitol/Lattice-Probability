@@ -18,6 +18,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
 
+
 theorem dg20_non_dyadic_bounded_compare_pos
     (U : Set ℂ) (hU : Bornology.IsBounded U) :
     ∃ x₀ : ℂ, ∃ b : ℝ, 0 < b ∧ U ⊆ ferniqueBox x₀ b ∧

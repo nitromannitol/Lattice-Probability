@@ -66,6 +66,7 @@ theorem IsLQGMetric.exists_measurableSet_ae_eq_scaledInternalSupEvent (h𝔇 : I
   rw [hsup, ← hT, ENNReal.ofReal_mul' (Real.exp_pos _).le, mul_comm (ENNReal.ofReal C) a]
   exact (ENNReal.mul_le_mul_iff_right ha0 ENNReal.ofReal_ne_top).symm
 
+
 /-- **Transfer of an event of the recentred field to an annulus event of a distribution-valued version.** Let `H` be a
 normalized whole-plane GFF with values in the space of distributions whose pairings with test functions and circle
 averages agree almost surely with those of `(hC, hcirc)`. An event `G` which is almost surely equal to an event

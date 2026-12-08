@@ -8,6 +8,11 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.S6Eq698Main
 
  
 
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -20,6 +25,7 @@ namespace SupercriticalLQGUniqueness.B2.DG20Conc
 open LQGMetric LQGMetric.DDDF LQGMetric.DDDF.S6 LQGMetric.WhiteNoise
 
  
+
 
 theorem laneA2_local_eq698
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

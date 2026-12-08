@@ -8,6 +8,7 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.PtDistNet
 
  
 
+
 set_option autoImplicit false
 noncomputable section
 
@@ -16,6 +17,8 @@ open Set Metric
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
  
+
+
 
 theorem exists_pt_dist_net_inside (V : Set ℂ) (hV : Bornology.IsBounded V) :
     ∃ C : ℕ, 0 < C ∧ ∀ k : ℕ, ∃ F : Finset ℂ,

@@ -8,7 +8,12 @@ public import LatticeProb.LQG.Metric.LFPP.PathConcat
 
 @[expose] public section
 
+
+
+
  
+
+
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -96,6 +101,7 @@ theorem rational_markedRect_sides_dense (x0 y0 w h : ℚ) (b : Bool)
         (gaussRat_horizontal_side_dense (y0 + h)
           (by linarith [hwr]) x
           (by simpa [DDDF.MarkedRect.side₂, Rat.cast_add] using hx) ρ hρ)
+
 
  
 
@@ -189,5 +195,7 @@ theorem admPath_exists_gaussRat_polygon_le {ξ : ℝ} {f : ℂ → ℝ}
             rw [← ENNReal.ofReal_add (by positivity) (by positivity),
               ← ENNReal.ofReal_add (by positivity) (by positivity)]
           _ = _ := by rw [hreal]
+
+
 
 end SupercriticalLQGUniqueness.Exponent.PolygonalCost

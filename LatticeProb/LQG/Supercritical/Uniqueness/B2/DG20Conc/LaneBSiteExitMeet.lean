@@ -23,6 +23,7 @@ open LQGMetric LQGMetric.DDDF
 
  
 
+
 theorem laneB_siteCirc_meets_top_strip {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)
     {γ : ℝ → ℂ} {u v : ℝ} (huv : u ≤ v)
@@ -261,6 +262,7 @@ theorem laneB_siteCirc_meets_left_strip {ξ : ℝ} {f : ℂ → ℝ}
   simpa only [P, Strong.seg, r] using he.symm
 
  
+
 
 theorem laneB_siteCirc_meets_exit {ξ : ℝ} {f : ℂ → ℝ}
     {b : ℤ × ℤ} {c : ℝ≥0∞} (C : SiteCirc ξ f b c)

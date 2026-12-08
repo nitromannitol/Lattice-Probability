@@ -10,6 +10,30 @@ public import Mathlib.Probability.Kernel.Condexp
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -77,6 +101,7 @@ def EfronFactorsAt (ξ : ℝ) (Qψ : PsiParams) {Ω : Type*} [MeasurableSpace Ω
       ENNReal.ofReal B)
 
  
+
 
 def EfronFactors (ξ : Ioi (0 : ℝ)) (Qψ : PsiParams) (p : ℝ) : Prop :=
   ∀ C : ℝ, 0 ≤ C → ∃ N₁ N₂ a : ℝ, ∃ K₀ : ℕ, 0 < a ∧

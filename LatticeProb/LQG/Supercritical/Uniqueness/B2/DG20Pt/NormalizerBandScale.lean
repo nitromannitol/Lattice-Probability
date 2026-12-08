@@ -8,6 +8,9 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Pt.Inputs
 
  
 
+
+
+
 set_option autoImplicit false
 noncomputable section
 
@@ -25,6 +28,7 @@ private theorem two_rpow_complement (a b : ℝ) (hab : a + b = 1) (k : ℕ) :
   rw [he, Real.rpow_neg_eq_inv_rpow, Real.rpow_natCast, inv_pow]
 
  
+
 
 theorem normalizer_band_scale_of_exponentRelation
     (hExp : DG20ExponentRelation)

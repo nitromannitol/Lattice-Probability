@@ -83,6 +83,8 @@ theorem dyadicScale_pos (k : ℕ) : 0 < dyadicScale k := pow_pos (by norm_num) k
 open MeasureTheory Filter Topology Set Metric
 open scoped ENNReal
 
+
+
 attribute [local instance] distributionMeasurableSpace
 
 /-- The code of a raw distribution `T` at the dense point `q m`: the limit superior of the pairings of `T` with the
@@ -779,6 +781,7 @@ theorem lqgMassFunctionalMeasurable_lp : LQGMassFunctionalMeasurableLP.{u} := by
   filter_upwards [hGFF.ae_continuousOn_circle,
     ae_all_iff.2 (fun m => ae_tendsto_circleApprox hGFF (hq m) (q m).2), hμ'] with ω h1 h2 h3
   exact massDecoder_addFun_eq hq hdense γ α₀ hS h1 h2 h3 hf hf0
+
 
 end LatticeProb.LQG.MassFunctionalDerived
 

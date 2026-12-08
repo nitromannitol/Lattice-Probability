@@ -13,6 +13,8 @@ public import Mathlib.Analysis.InnerProductSpace.Symmetric
 
 @[expose] public section
 
+
+
 namespace LatticeProb.ProjectionFiltration
 
 open scoped BigOperators InnerProductSpace

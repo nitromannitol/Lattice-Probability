@@ -53,6 +53,7 @@ theorem hasCompactSupport_timeDeriv {ψ : ℝ × E → ℝ}
   rw [timeDeriv_eq_fderiv hψ]
   exact hc.fderiv_apply ℝ (1, 0)
 
+
 /-- The time integral of the time derivative of a smooth compactly supported test function
 vanishes, at every fixed spatial point, by the fundamental theorem of calculus. -/
 theorem integral_timeDeriv_eq_zero {ψ : ℝ × E → ℝ}

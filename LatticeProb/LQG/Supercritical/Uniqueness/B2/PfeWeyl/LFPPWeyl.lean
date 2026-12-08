@@ -10,12 +10,17 @@ public import LatticeProb.LQG.Metric.LFPP.WeylField
 
  
 
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.PfeWeyl
 
  
+
 
 theorem isExtMetric_lfppDistance (ξ : ℝ) (φ : C(ℂ, ℝ)) :
     IsExtMetric (lfppDistance ξ φ) := by
@@ -41,6 +46,7 @@ theorem isExtMetric_lfppDistance (ξ : ℝ) (φ : C(ℂ, ℝ)) :
     exact LQGMetric.LFPP.lfppDOn_triangle x y z
 
  
+
 
 def lfppLSCMetric (ξ : ℝ) (φ : C(ℂ, ℝ)) : LSCMetric :=
   ⟨lfppDistance ξ φ,

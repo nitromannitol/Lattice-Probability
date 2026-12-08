@@ -119,6 +119,7 @@ lemma stair_norm_aux {r R a b : ℝ} (hr : 0 < r) (hR : 0 < R) (hj : |a| ≤ r /
   · nlinarith [sq_nonneg (‖p‖ - r / 2)]
   · nlinarith [sq_nonneg (‖p‖ - (r + 5 * R))]
 
+
 /-- the staircase between consecutive window points stays in `r/2 ≤ |w| ≤ r + 5R` -/
 lemma stair_norm {r R c : ℝ} (hr : 0 < r) (hR : 0 < R) {j : ℕ}
     (hj : |c + 10 * R * j| ≤ r / 2) (hj' : |c + 10 * R * (j + 1 : ℕ)| ≤ r / 2) {p : ℂ}

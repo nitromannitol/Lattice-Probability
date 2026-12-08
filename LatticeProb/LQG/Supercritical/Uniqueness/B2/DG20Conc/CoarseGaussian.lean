@@ -9,6 +9,15 @@ public import LatticeProb.LQG.Metric.Papers.DDDF.T20BStep3
 
  
 
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -24,6 +33,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {W : WNSpace → Ω → ℝ}
 
  
+
+
 
 theorem coarse_psi_variance_fixed_background (hW : IsWhiteNoise P W)
     (Q : PsiParams) (ξ : ℝ) (K : ℕ)

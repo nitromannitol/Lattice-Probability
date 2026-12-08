@@ -123,6 +123,7 @@ theorem forest_insert {F : Finset E}
     · exact hsep (reaches_symm J
         (((reaches_symm J (mono hb)).trans step).trans (reaches_symm J (mono ha))))
 
+
 end
 end CopiedGraph
 end LatticeProb.Graph

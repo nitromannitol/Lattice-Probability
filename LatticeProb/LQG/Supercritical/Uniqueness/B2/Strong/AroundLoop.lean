@@ -11,6 +11,21 @@ public import LatticeProb.LQG.Metric.Topo.SectorRect
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 
 noncomputable section
@@ -173,6 +188,7 @@ theorem seg_congr {X : Type*} {f g : ℝ → X} {a b s s' : ℝ} (e : EqOn f g (
   fun _ hu => e (seg_param_mem hs hs' hu)
 
  
+
 
 theorem exists_around_loop (c : ℂ) {L Δ : ℝ} (hΔ : 0 < Δ) {f₀ f₁ f₂ f₃ : ℝ → ℂ}
     {a₀ b₀ a₁ b₁ a₂ b₂ a₃ b₃ : ℝ}

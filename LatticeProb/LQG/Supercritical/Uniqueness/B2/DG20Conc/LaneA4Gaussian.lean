@@ -10,6 +10,13 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.DG20Conc.HitExponent
 
  
 
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 noncomputable section
@@ -40,6 +47,7 @@ theorem laneA4_tilt_exponent (ξ β : ℝ) :
     ring
 
  
+
 
 theorem laneA4_truncated_gaussian_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -105,6 +113,7 @@ theorem laneA4_truncated_gaussian_upper
 open LQGMetric LQGMetric.DDDF LQGMetric.WhiteNoise
 
  
+
 
 theorem laneA4_coarse_phi_truncated_upper
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}

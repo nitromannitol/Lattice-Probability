@@ -6,7 +6,14 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.Uniqueness.BiLipschitz.Pa
 
 @[expose] public section
 
+
+
+
  
+
+
+
+
 
 set_option autoImplicit false
 noncomputable section
@@ -16,6 +23,8 @@ open scoped ENNReal
 namespace SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators
 
  
+
+
 
 theorem finite_first_hit_recursion
     (D : LSCMetric) {P : ℝ → ℂ} {T η : ℝ}
@@ -114,5 +123,6 @@ theorem finite_first_hit_recursion
         connectedComponentIn (K (I (S J)))ᶜ (c (I (S J))) :=
       (connectedComponentIn_eq (hstart (S J) (hSI J))).symm
     simpa only [heq] using hstay
+
 
 end SupercriticalLQGUniqueness.Uniqueness.BiLipschitz.PaidSeparators

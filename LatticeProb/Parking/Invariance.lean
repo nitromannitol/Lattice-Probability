@@ -134,6 +134,7 @@ theorem rankLaw_map_shiftRank (v : Site d) :
   exact (measurePreserving_coordShift
     (fun _ : Label d × ℕ => volume.restrict (Set.Icc (0 : ℝ) 1)) hinj fun _ => rfl).map_eq
 
+
 end LatticeProb
 
 end

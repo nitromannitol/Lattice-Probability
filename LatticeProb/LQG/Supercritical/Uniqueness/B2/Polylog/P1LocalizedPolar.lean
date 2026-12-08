@@ -10,6 +10,24 @@ public import LatticeProb.LQG.Metric.Papers.DFGPS.L2_1RadialMain
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
@@ -126,6 +144,7 @@ lemma heatKernel_add_real' (ε : ℝ) (hε : 0 < ε) (z : ℂ) (r : ℝ) :
 
  
 
+
 theorem ae_pairing_eq_polarInt_pt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {g : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ} (hg : IsWholePlaneGFF g P)
     (hH : IsCircleAvgVersion g P H) (w : ℝ → ℝ → ℝ) (ε : ℝ) (hε : 0 < ε) (z : ℂ) (φ : TestC)
@@ -147,6 +166,7 @@ theorem ae_pairing_eq_polarInt_pt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Me
     _ = _ := by ring
 
  
+
 
 theorem ae_pairing_eq_polarInt.{u} {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
     {g : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ} (hg : IsWholePlaneGFF g P)

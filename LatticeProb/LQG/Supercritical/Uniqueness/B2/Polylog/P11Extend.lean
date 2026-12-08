@@ -8,6 +8,19 @@ public import LatticeProb.LQG.Supercritical.Uniqueness.B2.Polylog.P10DyadicRate
 
  
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option autoImplicit false
 noncomputable section
 

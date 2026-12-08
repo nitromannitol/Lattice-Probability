@@ -24,6 +24,7 @@ public import Mathlib.Probability.ProductMeasure
 
 @[expose] public section
 
+
 noncomputable section
 
 namespace LatticeProb
