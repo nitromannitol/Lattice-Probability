@@ -15,6 +15,7 @@ the product of the two laws, and Fubini finishes.
 -/
 module
 
+public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Probability.Independence.ZeroOne
 public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
 
