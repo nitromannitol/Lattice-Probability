@@ -32,10 +32,14 @@ the proof needs, namely a unit flow along a single path:
   against the telescoping series `∑ 1/(r(r+1)) = 1`, which converges because
   `d ≥ 2`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+
+@[expose] public section
 
 open Finset
 

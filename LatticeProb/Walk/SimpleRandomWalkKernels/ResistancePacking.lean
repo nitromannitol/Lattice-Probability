@@ -15,8 +15,12 @@ Moved from the ORRW formalization (`nitromannitol/ORRW-Lower-Bound`,
 `ORRW/Support/InsertionSum.lean` and `ORRW/Support/Thomson.lean`), where it proves the
 resistance packing lemma `lem:packing` of Bou-Rabee and Peres on once-reinforced random walk.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+
+@[expose] public section
 
 open Finset
 

@@ -16,8 +16,12 @@ horizon finite means every quantity below is a function on a finite type and no
 measurability side condition can be silently dropped; `LatticeProb.Walk.Infinite`
 carries the same walk on infinite paths and identifies the two.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

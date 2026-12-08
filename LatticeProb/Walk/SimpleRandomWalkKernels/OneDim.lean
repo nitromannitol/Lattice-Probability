@@ -13,8 +13,12 @@ probability distribution, it is symmetric and unimodal, its maximum
 `p_m(0)` is at most `(m+1)^{-1/2}`, and consequently
 `∑_k |p_m(k+1) - p_m(k)| = 2 p_m(0)`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -195,8 +199,6 @@ lemma P1_monotone_left (m : ℕ) {k : ℤ} (h : k + 1 ≤ 0) : P1 m k ≤ P1 m (
   have e : -k = -(k + 1) + 1 := by ring
   rw [e]
   exact P1_antitone m (by omega)
-
-
 
 /-! ### Total mass -/
 

@@ -43,8 +43,12 @@ correspondence table of the ORRW formalization, where these conventions were fix
   is multiplication by `1/2`.  Nothing below asserts anything false in that
   degenerate case; the statements that need stochasticity carry `0 < d`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

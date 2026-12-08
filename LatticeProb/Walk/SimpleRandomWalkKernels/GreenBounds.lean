@@ -7,10 +7,14 @@ bounds `Q^r(0,x)` by the schedule average of
 oscillation bound is that estimate summed over `0 ≤ r < R`.  The total variation
 bound follows the source argument, with the constant `4 d^{3/2} √R` unchanged.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.LazyBox
-import LatticeProb.Walk.SimpleRandomWalkKernels.Moment
-import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.LazyBox
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Moment
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Series
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

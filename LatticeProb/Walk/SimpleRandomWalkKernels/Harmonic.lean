@@ -26,9 +26,13 @@ of `u` rather than with a Schur complement, which Mathlib does not have.
   `maximum_principle`, which makes the Green's function nonpositive in the sign
   convention of `dirichletLaplacian`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+
+@[expose] public section
 
 open Finset
 open scoped Matrix

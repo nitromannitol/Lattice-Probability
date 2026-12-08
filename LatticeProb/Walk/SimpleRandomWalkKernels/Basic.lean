@@ -14,7 +14,11 @@ the origin.  `pos w k` is its position after `k` steps, constant once `k`
 reaches `n`; `pathRange w k` is the set of sites visited up to time `k` and
 `pathEdges w k` the set of undirected edges crossed.
 -/
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 namespace LatticeProb
 

@@ -17,10 +17,14 @@ Moved from the ORRW formalization (`nitromannitol/ORRW-Lower-Bound`,
 `ORRW/Support/InsertionSum.lean`), where it proves the insertion inequality
 `lem:insertion` of Bou-Rabee and Peres on once-reinforced random walk.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
-import LatticeProb.Walk.SimpleRandomWalkKernels.ExitTime
-import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ExitTime
+public import LatticeProb.Walk.SimpleRandomWalkKernels.ResistancePacking
+
+@[expose] public section
 
 open Finset
 open scoped Matrix

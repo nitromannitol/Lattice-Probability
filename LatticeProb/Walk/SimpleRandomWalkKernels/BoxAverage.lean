@@ -37,11 +37,15 @@ The Dirichlet energy is the one already defined in `ORRW/Support/Thomson.lean`,
 where each undirected edge is counted once in each direction, so
 `energy V u_A = 2T(A)` rather than `T(A)`.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+
+@[expose] public section
 
 open Finset
 

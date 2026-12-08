@@ -32,8 +32,12 @@ Modelling decisions.  The conventions below fix the linear-algebra presentation 
   `dirichletLaplacian_isUnit` below rules this out for `d ≥ 1`, by the
   maximum-principle form of the negative-definiteness argument of Bou-Rabee--Peres.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+
+@[expose] public section
 
 namespace LatticeProb
 

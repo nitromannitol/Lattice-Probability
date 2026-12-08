@@ -25,12 +25,16 @@ Grigor'yan and Telcs, carried out on the cardinality of `A`:
 
 * `h_bound`.  `h_A(x) = 1 + ∑_{y ∈ A, y ∼ x} u_A(y)` has at most `2d` terms.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
-import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
-import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
-import LatticeProb.Walk.SimpleRandomWalkKernels.BoxAverage
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Dirichlet
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Harmonic
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Energy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.BoxAverage
+
+@[expose] public section
 
 open Finset
 open scoped Matrix
