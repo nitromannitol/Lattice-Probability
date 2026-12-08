@@ -19,8 +19,12 @@ time.  The rescaling by `√d` that relates a coordinate of the motion to a
 standard pre-Brownian motion is undone by a measurable map on path space, which
 is the identity when `d = 0` because there are then no coordinates at all.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.BrownianMarkov
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology

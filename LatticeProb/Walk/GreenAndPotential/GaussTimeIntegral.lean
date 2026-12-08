@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.ContinuousHeatGauss
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.ContinuousHeatGauss
+
+@[expose] public section
 
 /-!
 # Time integrals of the continuous-time kernel and of its Gaussian counterpart

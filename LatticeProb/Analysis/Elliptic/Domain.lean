@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.Holder
+module
+
+public import LatticeProb.Analysis.Elliptic.Holder
+
+@[expose] public section
 
 /-!
 # Domains defined by regular sublevel sets

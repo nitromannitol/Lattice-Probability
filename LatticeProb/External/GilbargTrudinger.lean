@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.Dirichlet
+module
+
+public import LatticeProb.Analysis.Elliptic.Dirichlet
+
+@[expose] public section
 
 /-!
 # Constant coefficient specializations of Gilbarg–Trudinger

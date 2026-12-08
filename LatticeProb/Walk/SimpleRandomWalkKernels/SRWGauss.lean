@@ -7,10 +7,14 @@ inequality, which turns a product of one-dimensional Gaussian factors, one for
 each coordinate and each with its own number of steps, into a single Gaussian
 factor in the `ℓ¹` norm of the site and the total number of steps.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
-import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+public import LatticeProb.Walk.SimpleRandomWalkKernels.GreenBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

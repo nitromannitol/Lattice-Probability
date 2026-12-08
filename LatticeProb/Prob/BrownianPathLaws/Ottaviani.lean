@@ -15,7 +15,11 @@ and the inclusion enter as hypotheses, and the conclusion is the inequality
 between the two probabilities.  The application to Brownian motion is in
 `LatticeProb/Prob/BrownianPathLaws/BrownianMax.lean`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory
 

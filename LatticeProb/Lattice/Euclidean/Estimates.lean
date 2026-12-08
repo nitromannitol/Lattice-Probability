@@ -1,6 +1,10 @@
-import LatticeProb.Lattice.Euclidean.Lattice
-import LatticeProb.Lattice.Euclidean.Shell
-import LatticeProb.Lattice.Euclidean.Series
+module
+
+public import LatticeProb.Lattice.Euclidean.Lattice
+public import LatticeProb.Lattice.Euclidean.Shell
+public import LatticeProb.Lattice.Euclidean.Series
+
+@[expose] public section
 
 /-!
 # Upper and exterior bounds for scaled radial sums

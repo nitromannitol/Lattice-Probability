@@ -1,6 +1,10 @@
-import LatticeProb.Lattice.Euclidean.Lattice
-import LatticeProb.Lattice.Euclidean.Cube
-import LatticeProb.Lattice.Euclidean.Shell
+module
+
+public import LatticeProb.Lattice.Euclidean.Lattice
+public import LatticeProb.Lattice.Euclidean.Cube
+public import LatticeProb.Lattice.Euclidean.Shell
+
+@[expose] public section
 
 /-!
 # Summability of the radial error series

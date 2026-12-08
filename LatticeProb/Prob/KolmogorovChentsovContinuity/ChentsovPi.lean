@@ -13,8 +13,12 @@ step in one coordinate are neighbours; a chain between two grid points at
 sup-distance `δ` has at most `k` links per level, which is where the factor
 `k` enters and nothing else changes.
 -/
-import Mathlib
-import LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.Chentsov
+
+@[expose] public section
 
 noncomputable section
 
@@ -117,7 +121,6 @@ theorem edist_gridPt_step (n : ℕ) (j : Fin k → ℤ) (i : Fin k) :
     · exact ENNReal.ofReal_le_ofReal (by positivity)
   · refine le_trans ?_ (edist_le_pi_edist _ _ i)
     rw [hcoord i, ite_eq_left rfl]
-
 
 /-! ### The chaining bound -/
 
@@ -268,7 +271,6 @@ theorem dtruncPi_step {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a : ℕ → ℝ} 
   rw [h1, h2]
   have hfin := hkey k (Nat.le_refl k)
   linarith
-
 
 /-- Two points at sup-distance at most `2 ^ (-m)` have level-`m` floor indices
 differing by `-1`, `0` or `1` per coordinate. -/

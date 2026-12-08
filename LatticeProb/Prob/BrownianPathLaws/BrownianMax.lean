@@ -27,10 +27,14 @@ paths and no measurability: a pre-Brownian motion has a measurable modification
 with continuous paths, and two modifications with continuous paths agree at
 every time almost surely.
 -/
-import Mathlib
-import LatticeProb.Prob.BrownianPathLaws.Dyadic
-import LatticeProb.Prob.BrownianPathLaws.Ottaviani
-import LatticeProb.Prob.BrownianPathLaws.BrownianTail
+module
+
+public import Mathlib
+public import LatticeProb.Prob.BrownianPathLaws.Dyadic
+public import LatticeProb.Prob.BrownianPathLaws.Ottaviani
+public import LatticeProb.Prob.BrownianPathLaws.BrownianTail
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter MeasurableSpace
 
@@ -119,7 +123,6 @@ theorem measure_abs_sub_ge_le (hB : IsPreBrownianReal B P) {s t : ℝ≥0} (hst 
         linarith
       linarith
     exact mul_le_mul_right (ENNReal.ofReal_le_ofReal hmono) 2
-
 
 /-! ### The maximal estimate on a finite grid -/
 

@@ -10,8 +10,12 @@ the box of sup-radius `R`, and the volume bound and every radial sum transfer.
 The series `∑_y (1+|y|)^{-p}` converges exactly when `p > d`, and that is what a
 scenery tail split at a radius needs on each side.
 -/
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.Shells
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.Shells
+
+@[expose] public section
 
 noncomputable section
 

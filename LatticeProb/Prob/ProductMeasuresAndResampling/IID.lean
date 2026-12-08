@@ -2,7 +2,11 @@
 Independent, identically distributed fields on the lattice, and the law of a
 site-indexed family of instruction stacks.
 -/
-import LatticeProb.Lattice.Site
+module
+
+public import LatticeProb.Lattice.Site
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

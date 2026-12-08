@@ -7,8 +7,12 @@ Everything in Section 8 is supported in a finite originBox, so a sum "over all o
 product structure of `LatticeProb.K` turns it into a product of one-dimensional sums
 (`Finset.prod_univ_sum`).
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

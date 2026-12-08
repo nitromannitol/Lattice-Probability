@@ -1,8 +1,12 @@
-import LatticeProb.Lattice.Euclidean.Lattice
-import LatticeProb.Lattice.Euclidean.Cube
-import LatticeProb.Lattice.Euclidean.Shell
-import LatticeProb.Lattice.Euclidean.Summability
-import LatticeProb.Lattice.Euclidean.Integral
+module
+
+public import LatticeProb.Lattice.Euclidean.Lattice
+public import LatticeProb.Lattice.Euclidean.Cube
+public import LatticeProb.Lattice.Euclidean.Shell
+public import LatticeProb.Lattice.Euclidean.Summability
+public import LatticeProb.Lattice.Euclidean.Integral
+
+@[expose] public section
 
 /-!
 # Asymptotic of the critical Euclidean lattice sum

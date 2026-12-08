@@ -4,13 +4,17 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianStoppedStep.lean, BouRabeeGwynne/BrownianStoppedSum.lean.
 -/
 
-import LatticeProb.Prob.BrownianPathLaws.BrownianPredictableTaylor
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Prob.BrownianPathLaws.BrownianHessianTaylor
-import LatticeProb.Prob.BrownianExcursions.DyadicExitApprox
-import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
-import Mathlib.Analysis.InnerProductSpace.Laplacian
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianPredictableTaylor
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Prob.BrownianPathLaws.BrownianHessianTaylor
+public import LatticeProb.Prob.BrownianExcursions.DyadicExitApprox
+public import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 /-!
 # Stopped Brownian harmonic steps and dyadic stopped sums

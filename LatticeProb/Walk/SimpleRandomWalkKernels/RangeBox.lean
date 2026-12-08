@@ -7,8 +7,12 @@ the path model (`eq:range-originBox`):
 
 Nothing here is frozen.
 -/
-import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
-import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+module
+
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Lazy
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Path
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

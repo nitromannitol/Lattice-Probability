@@ -4,9 +4,13 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianStoppedLimit.lean.
 -/
 
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedSum
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianStoppedSum
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Bounded stopped harmonic expectation, obtained from actual dyadic sums

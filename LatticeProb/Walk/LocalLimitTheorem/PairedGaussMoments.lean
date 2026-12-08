@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.PairedFourier
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.PairedFourier
+
+@[expose] public section
 
 /-!
 # Gaussian integrals on `ℝ^d` for the local limit theorem

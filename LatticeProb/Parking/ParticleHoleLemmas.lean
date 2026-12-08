@@ -19,8 +19,12 @@ again.  The count of particles that settle at a site in one round is
 ones that find a hole are exactly those of rank below the number of holes, and
 `LatticeProb.card_filter_rank_lt` counts them.
 -/
-import LatticeProb.Parking.ParticleHole
-import LatticeProb.Combinatorics.Finset.Rank
+module
+
+public import LatticeProb.Parking.ParticleHole
+public import LatticeProb.Combinatorics.Finset.Rank
+
+@[expose] public section
 
 noncomputable section
 
@@ -271,7 +275,6 @@ theorem holeCount_succ_eq_sub_settled {D : Driver d} (t : ℕ) (x : Site d) :
     holeCount D (t + 1) x = holeCount D t x - (settledAt D t x).card := by
   rw [holeCount_succ, card_settledAt t x]
   omega
-
 
 /-! ### The process is local in space
 

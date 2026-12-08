@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.Dirichlet
+module
+
+public import LatticeProb.Analysis.Elliptic.Dirichlet
+
+@[expose] public section
 
 /-!
 # Scalar ODE comparison on an interval
@@ -317,7 +321,6 @@ theorem abs_sub_second_deriv_le_of_ode {μ a B M r x y : ℝ} {v f : ℝ → ℝ
   have hcancel : a * ((μ * B + M) / a * r) = (μ * B + M) * r := by
     rw [← mul_assoc, mul_div_cancel₀ _ ha.ne']
   exact (mul_le_mul_iff_right₀ ha).mp (hbound.trans_eq hcancel.symm)
-
 
 end
 

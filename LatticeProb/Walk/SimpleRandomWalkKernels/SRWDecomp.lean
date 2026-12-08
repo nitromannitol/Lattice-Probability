@@ -14,9 +14,13 @@ which does the same for the lazy walk.  The only difference is the one-step
 identity: the lazy walk keeps a holding term of weight `1/2`, while here the two
 neighbours carry weight `1/2` each and there is no holding term.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

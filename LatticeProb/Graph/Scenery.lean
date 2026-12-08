@@ -17,10 +17,13 @@ How the paper's objects are modelled here:
   so that "finite `p`-th moment" is the statement that they are not `⊤`.
 - `Symmetric ν` is symmetry of the law about `0`.
 -/
-import LatticeProb.Graph.Basic
-import Mathlib.Probability.ProductMeasure
-import Mathlib.Probability.Moments.Variance
+module
 
+public import LatticeProb.Graph.Basic
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Probability.Moments.Variance
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal

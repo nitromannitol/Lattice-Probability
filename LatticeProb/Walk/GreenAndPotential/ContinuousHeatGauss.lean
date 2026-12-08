@@ -1,6 +1,10 @@
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.ContinuousHeat
-import LatticeProb.Walk.GreenAndPotential.LineKernelLocalLimit
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.ContinuousHeat
+public import LatticeProb.Walk.GreenAndPotential.LineKernelLocalLimit
+
+@[expose] public section
 
 /-!
 # The local limit theorem for the continuous-time walk on `ℤ^d`

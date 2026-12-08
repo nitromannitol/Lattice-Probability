@@ -4,11 +4,15 @@ https://github.com/leobon12/lean-formalizations
 Source: BouRabeeGwynne/BrownianHessianGenerator.lean, BouRabeeGwynne/BrownianTaylorBound.lean.
 -/
 
-import LatticeProb.Prob.BrownianPathLaws.BrownianIncrementMoments
-import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
-import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import LatticeProb.Prob.BrownianPathLaws.BrownianIncrementMoments
+public import LatticeProb.Analysis.HarmonicFunctions.HarmonicBridge
+public import LatticeProb.Analysis.HessianAndViscosityEstimates.HessianTaylorRemainder
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 /-!
 # Hessian and Taylor expectations for standard Brownian motion

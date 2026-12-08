@@ -1,5 +1,9 @@
-import LatticeProb.Analysis.HeatEquation.HeatKernel
-import LatticeProb.Analysis.HeatEquation.HeatMollify
+module
+
+public import LatticeProb.Analysis.HeatEquation.HeatKernel
+public import LatticeProb.Analysis.HeatEquation.HeatMollify
+
+@[expose] public section
 
 /-!
 # The heat equation with a compactly supported source
@@ -251,7 +255,6 @@ theorem hasDerivAt_heatKernel_mul {d : ℕ} (hd : 1 ≤ d)
   rw [hv'.deriv]
   exact (hasDerivAt_heatKernel_backward hd hst x y).mul hv'
 
-
 /-- The source of a smooth function is supported where the function is supported. -/
 theorem tsupport_heatSource_subset {d : ℕ} {v : ℝ × (Fin d → ℝ) → ℝ}
     (hv : ContDiff ℝ ∞ v) : tsupport (heatSource d v) ⊆ tsupport v := by
@@ -267,7 +270,6 @@ theorem tsupport_heatSource_subset {d : ℕ} {v : ℝ × (Fin d → ℝ) → ℝ
     simp [spaceOp, hzero, hzero₂]
   exact hq this
 
-
 /-- A compactly supported function and its heat source vanish outside a bounded time interval. -/
 theorem exists_heatSource_time_bound {d : ℕ} {v : ℝ × (Fin d → ℝ) → ℝ}
     (hv : ContDiff ℝ ∞ v) (hvc : HasCompactSupport v) :
@@ -281,7 +283,6 @@ theorem exists_heatSource_time_bound {d : ℕ} {v : ℝ × (Fin d → ℝ) → �
     exact (not_le_of_gt hq) h
   exact ⟨image_eq_zero_of_notMem_tsupport hqv, image_eq_zero_of_notMem_tsupport
     (fun h => hqv ((tsupport_heatSource_subset hv) h))⟩
-
 
 /-- All time slices of a compactly supported function and its time derivative have a common
 compact spatial support. -/
@@ -297,7 +298,6 @@ theorem exists_compact_space_support {d : ℕ} {v : ℝ × (Fin d → ℝ) → �
     fderiv_of_notMem_tsupport ℝ hq]
   simp
 
-
 /-- The spatial heat operator preserves smoothness. -/
 theorem contDiff_contOp {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : ContDiff ℝ ∞ f) :
     ContDiff ℝ ∞ (contOp d f) := by
@@ -307,8 +307,6 @@ theorem contDiff_contOp {d : ℕ} {f : (Fin d → ℝ) → ℝ} (hf : ContDiff �
     simp only [contOp, lap_eq_sum_fderiv hf]
   rw [heq]
   exact (ContDiff.sum fun i _ => contDiff_fderiv_apply (contDiff_fderiv_apply hf _) _).div_const _
-
-
 
 /-- The spatial heat operator preserves compact support. -/
 theorem hasCompactSupport_contOp {d : ℕ} {f : (Fin d → ℝ) → ℝ}
@@ -363,7 +361,6 @@ theorem integral_heatKernel_mul_time_deriv_eq {d : ℕ} (hd : 1 ≤ d)
   filter_upwards with y
   simp only [heatSource, mul_sub]
 
-
 /-- The derivative of the spatial heat-kernel integral, under a local integrable derivative bound. -/
 theorem hasDerivAt_integral_heatKernel_mul_of_dominated {d : ℕ} (hd : 1 ≤ d)
     {v : ℝ × (Fin d → ℝ) → ℝ} (hv : ContDiff ℝ ∞ v) (hvc : HasCompactSupport v)
@@ -406,7 +403,6 @@ theorem hasDerivAt_integral_heatKernel_mul_of_dominated {d : ℕ} (hd : 1 ≤ d)
   rw [integral_heatKernel_mul_time_deriv_eq hd hv hvc hst x] at h
   exact h.2
 
-
 /-- The reflected kernel is smooth jointly in time and space before the terminal time. -/
 theorem contDiffOn_heatKernel_reflected {d : ℕ} (hd : 1 ≤ d) (t : ℝ) (x : Fin d → ℝ) :
     ContDiffOn ℝ ∞ (fun q : ℝ × (Fin d → ℝ) => heatKernel d (t - q.1) (x - q.2))
@@ -436,7 +432,6 @@ theorem fderiv_heatKernel_reflected_time {d : ℕ} (hd : 1 ≤ d)
       ((hasDerivAt_id s).prodMk (hasDerivAt_const s y))
     simpa only [Function.comp_def, id_eq, timeDir] using htmp
   exact ht.unique (hasDerivAt_heatKernel_backward hd hst x y)
-
 
 /-- The spatial heat-kernel integral differentiates to the integral of the heat source before
 the terminal time. -/
@@ -485,7 +480,6 @@ theorem hasDerivAt_integral_heatKernel_mul {d : ℕ} (hd : 1 ≤ d)
   · obtain ⟨hv0, hvt0⟩ := hsupport r y hy
     simp [indicator_of_notMem hy, hv0, hvt0]
 
-
 /-- The spatial integral of a heat source varies continuously before the terminal time. -/
 theorem continuousOn_integral_heatKernel_mul_source {d : ℕ} (hd : 1 ≤ d)
     {v : ℝ × (Fin d → ℝ) → ℝ} (hv : ContDiff ℝ ∞ v) (hvc : HasCompactSupport v)
@@ -517,7 +511,6 @@ theorem integral_heatKernel_source_interval {d : ℕ} (hd : 1 ≤ d)
   · exact fun r hr => (hasDerivAt_integral_heatKernel_mul hd hv hvc (hsub hr) x).continuousAt.continuousWithinAt
   · exact fun r hr => hasDerivAt_integral_heatKernel_mul hd hv hvc (hsub (mem_Icc_of_Ioo hr)) x
   · exact hg.intervalIntegrable_of_Icc hab
-
 
 /-- The reflected heat kernel is jointly measurable, including at the terminal time. -/
 theorem measurable_heatKernel_reflected {d : ℕ} (hd : 1 ≤ d) (t : ℝ) (x : Fin d → ℝ) :
@@ -551,7 +544,6 @@ theorem integrable_heatKernel_mul_source_slice {d : ℕ} (hd : 1 ≤ d)
   · have ht : t - r ≤ 0 := sub_nonpos.mpr (le_of_not_gt hrt)
     simp only [heatKernel_of_nonpos ht, zero_mul]
     exact integrable_zero _ _ _
-
 
 /-- The space-time heat-kernel source integrand is integrable. -/
 theorem integrable_heatKernel_mul_source {d : ℕ} (hd : 1 ≤ d)
@@ -613,7 +605,6 @@ theorem integrable_heatKernel_mul_source {d : ℕ} (hd : 1 ≤ d)
         simp [F, htime0 r hr y]
       simp [heq]
   exact (integrable_prod_iff hF).mpr ⟨Filter.Eventually.of_forall hsec, houter⟩
-
 
 /-- A smooth compactly supported function is the heat convolution of its heat source. -/
 theorem heatDuhamel {d : ℕ} (hd : 1 ≤ d)

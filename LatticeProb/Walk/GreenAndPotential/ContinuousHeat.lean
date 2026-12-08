@@ -1,10 +1,14 @@
-import Mathlib
-import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
-import LatticeProb.Walk.LocalLimitTheorem.FourierRec
-import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
-import LatticeProb.Walk.GreenAndPotential.GreenIdentity
-import LatticeProb.Walk.GreenAndPotential.Ball
-import LatticeProb.Walk.GreenAndPotential.LineKernel
+module
+
+public import Mathlib
+public import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
+public import LatticeProb.Walk.LocalLimitTheorem.FourierRec
+public import LatticeProb.Walk.GreenAndPotential.SimpleTransfer
+public import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+public import LatticeProb.Walk.GreenAndPotential.Ball
+public import LatticeProb.Walk.GreenAndPotential.LineKernel
+
+@[expose] public section
 
 /-!
 # The simple random walk on `ℤ^d` in continuous time

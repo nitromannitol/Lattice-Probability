@@ -1,5 +1,9 @@
-import LatticeProb.Lattice.Euclidean.Lattice
-import LatticeProb.Lattice.Euclidean.Cube
+module
+
+public import LatticeProb.Lattice.Euclidean.Lattice
+public import LatticeProb.Lattice.Euclidean.Cube
+
+@[expose] public section
 
 /-!
 # Euclidean balls, shells, and lattice shell counts

@@ -1,5 +1,9 @@
-import Mathlib
-import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovPi
+module
+
+public import Mathlib
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.KolmogorovPi
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology LatticeProb ENNReal
@@ -113,7 +117,6 @@ theorem LatticeProb.event_subset_badSetPi {k : ℕ} {a b : Fin k → ℝ} (hab :
     (fun i => (hR u hu i).trans (Nat.cast_le.2 hN))
     (fun i => (hR v hv i).trans (Nat.cast_le.2 hN)) hdist
   linarith
-
 
 /-- **Kolmogorov's modulus theorem on a box** (quantitative form). -/
 theorem LatticeProb.kolmogorovModulusPi :

@@ -7,10 +7,14 @@ factor two of `LatticeProb/Walk/GreenAndPotential/GreenIdentity.lean`, so any bo
 the truncated lazy Green function, uniformly in the horizon, passes to the
 limit and halves.
 -/
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.Green
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenSup
-import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.Green
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenSup
+public import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

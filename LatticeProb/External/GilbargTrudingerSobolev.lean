@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.WeakDirichlet
+module
+
+public import LatticeProb.Analysis.Elliptic.WeakDirichlet
+
+@[expose] public section
 
 /-!
 # Sobolev inputs from Gilbarg–Trudinger

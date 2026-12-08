@@ -2,7 +2,11 @@
 Elementary facts about the finite-horizon walk average `walkExp`, the walk
 payoff, and bounded stopping times, used in the proof of `thm:RW`.
 -/
-import LatticeProb.Graph.Odometer
+module
+
+public import LatticeProb.Graph.Odometer
+
+@[expose] public section
 
 namespace LatticeProb.Graph
 
@@ -74,7 +78,6 @@ theorem payoff_cons (ξ : V → ℝ) (m : ℕ) (x : V) (X : ℕ → V) :
   exact add_comm _ _
 
 theorem payoff_zero (ξ : V → ℝ) (X : ℕ → V) : payoff G ξ 0 X = 0 := rfl
-
 
 theorem stopping_of_zero {τ : (ℕ → V) → ℕ} (hτ : IsStopping τ) {x : V} {X : ℕ → V}
     (hX : X 0 = x) (h0 : τ (fun _ => x) = 0) : τ X = 0 :=

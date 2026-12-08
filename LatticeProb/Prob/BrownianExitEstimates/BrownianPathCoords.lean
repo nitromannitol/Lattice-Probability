@@ -1,9 +1,13 @@
-import LatticeProb.Prob.KolmogorovChentsovContinuity.BrownianContAll
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
-import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.HasLaw
-import Mathlib.Probability.Independence.Basic
+module
+
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.BrownianContAll
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathSpace
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianPathMap
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.HasLaw
+public import Mathlib.Probability.Independence.Basic
+
+@[expose] public section
 
 /-!
 # Continuous versions of Brownian motion on `ℝ ^ d` and their law on path space

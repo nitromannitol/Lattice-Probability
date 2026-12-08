@@ -11,7 +11,11 @@ How the objects are modelled:
 - `walkOp` is the transition operator of simple random walk,
   `(P u)(x) = (1/2d) ∑_{y ∼ x} u(y)`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace LatticeProb
 

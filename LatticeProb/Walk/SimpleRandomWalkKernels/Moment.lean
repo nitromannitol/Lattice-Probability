@@ -11,8 +11,12 @@ Under the schedule representation of `ORRW/Support/LazyDecomp.lean` the law of
 all of this is unnormalized counting: the statements below are sums over the
 `d^r` schedules, not expectations.
 -/
-import Mathlib
-import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+module
+
+public import Mathlib
+public import LatticeProb.Walk.SimpleRandomWalkKernels.Decomp
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

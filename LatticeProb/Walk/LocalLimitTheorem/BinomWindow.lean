@@ -14,8 +14,12 @@ above it, and the size of the transition window, which is `O(√R)` by a Chernof
 bound.  Both are proved here, together with the exponentially small tail of the
 deficit well below `R/2`.
 -/
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.GreenIdentity
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

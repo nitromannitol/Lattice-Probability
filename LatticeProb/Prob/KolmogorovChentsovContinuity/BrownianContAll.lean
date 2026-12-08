@@ -22,11 +22,15 @@ vacuous: `exists_isBrownianSpace_cont` produces, for every dimension and every
 starting point, a Brownian motion on `ℝ ^ d` whose values are measurable at each
 time and whose every path is continuous.
 -/
-import Mathlib
-import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification
-import LatticeProb.Gauss.BrownianCont
-import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
-import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+module
+
+public import Mathlib
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPiModification
+public import LatticeProb.Gauss.BrownianCont
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianExit
+public import LatticeProb.Prob.BrownianPathLaws.BrownianStrongMarkov
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal NNReal Topology

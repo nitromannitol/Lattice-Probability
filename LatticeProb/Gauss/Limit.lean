@@ -9,7 +9,11 @@ proof is the characteristic function: `|e^{itx}| = 1`, so dominated convergence
 carries the almost sure limit inside the integral, and a characteristic function
 determines a finite measure on the line.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 noncomputable section
 

@@ -15,7 +15,11 @@ The route tensorizes by marginals instead of building a martingale. `rmarg μ s 
 `HasSubgaussianMGF.measure_ge_le` finishes.
 
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 
@@ -72,7 +76,6 @@ private theorem abs_sub_le_sum_of_agree_off {ι : Type*} [DecidableEq ι] {Ω : 
   intro x y h
   exact abs_sub_le_sum_of_agree_off_core f c hbd s x y h
 
-
 -- hbd i x x (fun _ _ => rfl) gives |f x - f x| ≤ c i; simp.
 /-- Each oscillation bound `c i` is nonnegative. -/
 private theorem nonneg_of_bound {ι : Type*} {Ω : ι → Type*} [∀ i, Nonempty (Ω i)]
@@ -82,7 +85,6 @@ private theorem nonneg_of_bound {ι : Type*} {Ω : ι → Type*} [∀ i, Nonempt
   have h := hbd i (Classical.arbitrary (∀ i, Ω i)) (Classical.arbitrary (∀ i, Ω i))
     (fun _ _ => rfl)
   simpa using h
-
 
 -- Fix x₀ := Classical.arbitrary; B := |f x₀| + ∑ i, c i; abs_sub_le_sum_of_agree_off with s =
 -- Finset.univ
@@ -99,7 +101,6 @@ private theorem exists_bound {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι
   have h2 := abs_sub_abs_le_abs_sub (f x) (f (fun i => Classical.arbitrary (Ω i)))
   linarith
 
-
 -- Copy of `MeasureTheory.lmarginal_empty`: simp_rw [rmarg, Measure.pi_of_empty], then
 -- integral_dirac' (Subsingleton.stronglyMeasurable) and Function.updateFinset_empty.
 /-- `rmarg μ ∅ f x = f x`. -/
@@ -109,7 +110,6 @@ private theorem rmarg_empty {ι : Type*} [DecidableEq ι] {Ω : ι → Type*}
   unfold rmarg
   rw [Measure.pi_of_empty (fun i : (∅ : Finset ι) => μ i)]
   simp [Function.updateFinset_empty]
-
 
 -- Copy of `MeasureTheory.lmarginal_univ` with `integral_map_equiv` in place of
 -- `lintegral_map_equiv`: e := Equiv.subtypeUnivEquiv Finset.mem_univ,
@@ -128,7 +128,6 @@ private theorem rmarg_univ {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : ι �
   rw [Function.updateFinset_univ]
   congr 1
 
-
 -- (hf.comp measurable_updateFinset').stronglyMeasurable.integral_prod_right' gives strong
 -- measurability of x ↦ ∫ y, f (updateFinset x s y); then .measurable.
 -- (Name: MeasureTheory.StronglyMeasurable.integral_prod_right'; needs SFinite.)
@@ -142,7 +141,6 @@ private theorem measurable_rmarg {ι : Type*} [DecidableEq ι] {Ω : ι → Type
     (hf.comp measurable_updateFinset').stronglyMeasurable
   exact (hm.integral_prod_right').measurable
 
-
 -- rmarg only depends on coordinates outside s. Copy of `MeasureTheory.lmarginal_congr`:
 -- dsimp only [rmarg, Function.updateFinset_def]; rcongr; exact h _ ‹_›.
 /-- `rmarg μ s f` depends only on the coordinates outside `s`. -/
@@ -153,7 +151,6 @@ private theorem rmarg_congr {ι : Type*} [DecidableEq ι] {Ω : ι → Type*}
   dsimp only [rmarg, Function.updateFinset_def]
   rcongr
   exact h _ ‹_›
-
 
 -- Fubini: Bochner copy of `MeasureTheory.lmarginal_union`: rewrite with
 -- (measurePreserving_piFinsetUnion hst μ).integral_map_equiv, then `integral_prod`
@@ -188,7 +185,6 @@ private theorem rmarg_union {ι : Type*} [DecidableEq ι] {Ω : ι → Type*}
   simp_rw [rmarg, Function.updateFinset_updateFinset hst]
   rfl
 
-
 -- Copy of `MeasureTheory.lmarginal_singleton`: e := (MeasurableEquiv.piUnique _).symm,
 -- (measurePreserving_piUnique _).symm _ |>.integral_map_equiv, Function.update_eq_updateFinset.
 /-- `rmarg μ {i} f x = ∫ z, f (update x i z) ∂ μ i`. -/
@@ -203,7 +199,6 @@ private theorem rmarg_singleton {ι : Type*} [DecidableEq ι] {Ω : ι → Type*
   rw [← hpe.integral_comp' (fun Y => f (Function.updateFinset x {i} Y))]
   simp [e, Function.update_eq_updateFinset]
 
-
 -- Finset.insert_eq, rmarg_union with Finset.disjoint_singleton_left.mpr hi, rmarg_singleton.
 /-- `rmarg μ (insert i s) f x = ∫ z, rmarg μ s f (update x i z) ∂ μ i`. -/
 private theorem rmarg_insert {ι : Type*} [DecidableEq ι] {Ω : ι → Type*}
@@ -214,7 +209,6 @@ private theorem rmarg_insert {ι : Type*} [DecidableEq ι] {Ω : ι → Type*}
   rw [Finset.insert_eq]
   rw [rmarg_union μ f hf B hB (s := {i}) (t := s) (Finset.disjoint_singleton_left.mpr hi) x]
   exact rmarg_singleton μ (rmarg μ s f) i x
-
 
 -- rmarg difference = ∫ y, (f p - f q) with p q := updateFinset (update x i z/z') s y (integral_sub,
 -- integrability via Integrable.of_bound); p,q differ only at i (i ∉ s; Function.updateFinset_def,
@@ -269,7 +263,6 @@ private theorem rmarg_update_sub_le {ι : Type*} [DecidableEq ι] {Ω : ι → T
           simpa [Real.norm_eq_abs] using hpoint y)
     _ = c i := by rw [probReal_univ, mul_one]
 
-
 -- a := ⨅ z, g z (bounded below by g z₀ - c). g z ≥ a: ciInf_le ⟨g z₀ - c, _⟩.
 -- g z ≤ a + c: le_ciInf (fun z' => by linarith [h z z']) gives g z - c ≤ a.
 /-- A function with bounded oscillation `c` takes values in some interval of length `c`. -/
@@ -282,7 +275,6 @@ private theorem exists_mem_Icc_of_sub_le {α : Type*} [Nonempty α] (g : α → 
   · exact ciInf_le hbdd z
   · have h1 : g z - c ≤ ⨅ z', g z' := le_ciInf (f := g) fun z' => by linarith [h z z']
     linarith
-
 
 -- Hoeffding's lemma: ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc (hm := hg.aemeasurable)
 -- (hb := ae_of_all _ hab) gives HasSubgaussianMGF (g - ν[g]) ((‖(a+c) - a‖₊/2)^2) ν;
@@ -366,7 +358,6 @@ private theorem lintegral_ofReal_exp_le_of_mem_Icc {α : Type*} [MeasurableSpace
   rw [← ofReal_integral_eq_lintegral_ofReal hf_int (ae_of_all _ fun z => (Real.exp_pos _).le)]
   exact ENNReal.ofReal_le_ofReal (integral_exp_le_of_mem_Icc ν g hg a c hc hab t)
 
-
 -- Pure ENNReal algebra: exp(t g + K) = exp K * exp(t g) (Real.exp_add, ENNReal.ofReal_mul),
 -- lintegral_const_mul' (ofReal ≠ ⊤: ENNReal.ofReal_ne_top), mul_le_mul_left', then
 -- ← ENNReal.ofReal_mul (Real.exp_nonneg), ← Real.exp_add, ring_nf.
@@ -402,7 +393,6 @@ private theorem le_ofReal_exp_add_of_le {α : Type*} [MeasurableSpace α] (ν : 
     A ≤ ENNReal.ofReal (Real.exp (t * m + (K + L))) := by
   exact le_trans (le_trans hA (le_of_eq (lintegral_ofReal_exp_add_const_eq ν g t K)))
     (le_trans (mul_le_mul_right hg _) (le_of_eq (ofReal_exp_mul_ofReal_exp_add_eq t m K L)))
-
 
 -- Induction step. lmarginal_insert (measurable: (hf.const_mul t).exp.ennreal_ofReal) rewrites the
 -- LHS as ∫⁻ z, (∫⋯∫⁻_s ..)(update x i z) ∂μ i ≤ (lintegral_mono, ih) ∫⁻ ofReal(exp(t g z + K));
@@ -449,7 +439,6 @@ private theorem lmarginal_ofReal_exp_insert_le {ι : Type*} [DecidableEq ι] {Ω
       (rmarg μ (insert i s) f x) (t ^ 2 * (∑ j ∈ s, c j ^ 2) / 8) (t ^ 2 * (c i) ^ 2 / 8) _ hA
       hg).trans (ENNReal.ofReal_le_ofReal (le_of_eq (by rw [Finset.sum_insert hi]; ring_nf)))
 
-
 -- Finset.induction_on s: empty case lmarginal_empty, rmarg_empty, simp;
 -- insert case lmarginal_ofReal_exp_insert_le.
 /-- The tensorized MGF bound on `(∫⋯∫⁻_s, ofReal (exp (t f))) x` by `rmarg` and `∑ c^2`. -/
@@ -467,7 +456,6 @@ private theorem lmarginal_ofReal_exp_le {ι : Type*} [DecidableEq ι] {Ω : ι �
     simp [lmarginal_empty, rmarg_empty]
   | insert i s hi ih =>
     exact lmarginal_ofReal_exp_insert_le μ f hf B hB c hc hbd t hi ih x
-
 
 -- lmarginal_ofReal_exp_le at s = univ, x := Classical.arbitrary; lintegral_eq_lmarginal_univ,
 -- rmarg_univ; convert via ofReal_integral_eq_lintegral_ofReal (integrable: Integrable.of_bound,
@@ -555,7 +543,6 @@ private theorem integral_exp_sub_mean_le {ι : Type*} [Fintype ι] [DecidableEq 
       (∫ y, f y ∂(Measure.pi μ))
     (t ^ 2 * (∑ j, c j ^ 2) / 8) hb
 
-
 -- |∫ f| ≤ B: norm_integral_le_of_norm_le_const (bound ae_of_all from hB, Real.norm_eq_abs),
 -- then probReal_univ / measureReal_univ_eq_one and mul_one.
 /-- `|∫ f| ≤ B`, from the pointwise bound `|f| ≤ B`. -/
@@ -633,7 +620,6 @@ private theorem neg_sq_div_two_toNNReal_eq (S t : ℝ) (hS : 0 ≤ S) :
     rw [h4]
     rw [div_eq_div_iff (by intro h; linarith) (by intro h; exact hS0 h)]
     ring
-
 
 end McDiarmidAux
 

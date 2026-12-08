@@ -3,8 +3,12 @@ The optimal stopping representation of the odometer: the two halves of
 `thm:RW`, that the odometer is an upper bound for every bounded stopping rule
 and that it is the value of one of them.
 -/
-import LatticeProb.Graph.WalkLemmas
-import LatticeProb.Graph.Recursion
+module
+
+public import LatticeProb.Graph.WalkLemmas
+public import LatticeProb.Graph.Recursion
+
+@[expose] public section
 
 namespace LatticeProb.Graph
 
@@ -102,7 +106,6 @@ theorem odometer_isLUB (hG : G.Connected) (σ : V → ℝ) :
           rw [this]
           exact zero_mem_stopValues hG (excess σ) (n + 1) x
 
-
 theorem isLUB_odometer (hG : G.Connected) (σ : V → ℝ) (n : ℕ) (x : V) :
     IsLUB (stopValues G (excess σ) n x) (odometer G σ n x) :=
   ⟨fun _ ha => (odometer_isLUB hG σ n x).1 _ ha,
@@ -178,7 +181,6 @@ theorem optimalStop_cons (hG : G.Connected) (σ : V → ℝ) (n : ℕ) (x : V)
       ≤ sInf (stopSet G (excess σ) n X') + 1 :=
     Nat.sInf_le ((hmem _).2 (Nat.sInf_mem (stopSet_nonempty hG σ n X')))
   omega
-
 
 theorem walkExp_optimalStop (hG : G.Connected) (σ : V → ℝ) :
     ∀ (n : ℕ) (x : V),

@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.Domain
+module
+
+public import LatticeProb.Analysis.Elliptic.Domain
+
+@[expose] public section
 
 /-!
 # Classical Dirichlet solutions and coordinate differentiation

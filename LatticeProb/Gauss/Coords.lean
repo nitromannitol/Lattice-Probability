@@ -9,9 +9,13 @@ family along the finitely many indices of `s` gives a finite product measure,
 and the characteristic function of the linear combination is the product of the
 characteristic functions, each a Gaussian one.
 -/
-import Mathlib
-import LatticeProb.Prob.MomentInequalities.FiniteMarginal
-import LatticeProb.Gauss.Limit
+module
+
+public import Mathlib
+public import LatticeProb.Prob.MomentInequalities.FiniteMarginal
+public import LatticeProb.Gauss.Limit
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,13 +3,17 @@ Adapted from Leonardo Bonanno’s formalizations:
 https://github.com/leobon12/lean-formalizations
 -/
 
-import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitStopping
-import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitFinite
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Probability.BrownianMotion.Basic
-import Mathlib.Probability.Process.Stopping
+module
+
+public import LatticeProb.Topology.ComponentVisitCodes.ContinuousMapBorel
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExit
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitStopping
+public import LatticeProb.Prob.BrownianExitEstimates.BrownianOpenExitFinite
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Process.Stopping
+
+@[expose] public section
 
 /-!
 # Brownian paths: exit times from open sets and their finiteness

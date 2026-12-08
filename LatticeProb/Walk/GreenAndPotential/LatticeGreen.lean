@@ -1,5 +1,9 @@
-import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+module
+
+public import LatticeProb.Walk.LocalLimitTheorem.LocalCLT
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRW
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

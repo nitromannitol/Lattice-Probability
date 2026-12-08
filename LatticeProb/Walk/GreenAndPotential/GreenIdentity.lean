@@ -24,9 +24,13 @@ Green functions are bounded uniformly in the horizon: this is
 is the expected one: laziness halves the speed of the walk without changing
 where it goes, so it doubles the expected number of visits to every site.
 -/
-import Mathlib
-import LatticeProb.Walk.GreenAndPotential.Green
-import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenSup
+module
+
+public import Mathlib
+public import LatticeProb.Walk.GreenAndPotential.Green
+public import LatticeProb.Walk.SimpleRandomWalkKernels.SRWGreenSup
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

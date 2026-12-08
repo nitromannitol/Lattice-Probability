@@ -1,7 +1,11 @@
 /-
 Limits and quantitative modulus bounds for summable dyadic increments in finite products.
 -/
-import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPi
+module
+
+public import LatticeProb.Prob.KolmogorovChentsovContinuity.ChentsovPi
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology LatticeProb
@@ -33,8 +37,6 @@ theorem LatticeProb.dtruncPi_dist_le {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a 
       _ = (k : ℝ) * ∑ n ∈ Finset.Ico (m + 1) (j + 1 + 1), a n := by
         rw [Finset.sum_Ico_succ_top (show m + 1 ≤ j + 1 by omega), mul_add]
         ring
-
-
 
 /-- The chained limit. -/
 def LatticeProb.dlimPi {k : ℕ} (f : (Fin k → ℝ) → ℝ) (z : Fin k → ℝ) : ℝ :=
@@ -104,6 +106,5 @@ theorem LatticeProb.dlimPi_dist_le {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a : 
   have htri' := abs_sub_le (f (dtruncPi m t)) (f (dtruncPi m s)) (dlimPi f s)
   rw [abs_sub_comm (f (dtruncPi m s)) (dlimPi f s)] at htri'
   linarith
-
 
 end

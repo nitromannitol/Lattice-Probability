@@ -1,7 +1,11 @@
-import LatticeProb.Lattice.Euclidean.Lattice
-import LatticeProb.Lattice.Euclidean.Cube
-import LatticeProb.Lattice.Euclidean.Shell
-import LatticeProb.Lattice.Euclidean.Summability
+module
+
+public import LatticeProb.Lattice.Euclidean.Lattice
+public import LatticeProb.Lattice.Euclidean.Cube
+public import LatticeProb.Lattice.Euclidean.Shell
+public import LatticeProb.Lattice.Euclidean.Summability
+
+@[expose] public section
 
 /-!
 # Integrals of the critical radial integrand over lattice cube unions

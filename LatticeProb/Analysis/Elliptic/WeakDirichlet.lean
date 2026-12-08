@@ -1,4 +1,8 @@
-import LatticeProb.Analysis.Elliptic.Dirichlet
+module
+
+public import LatticeProb.Analysis.Elliptic.Dirichlet
+
+@[expose] public section
 
 /-!
 # The zero-boundary first-order Sobolev graph
