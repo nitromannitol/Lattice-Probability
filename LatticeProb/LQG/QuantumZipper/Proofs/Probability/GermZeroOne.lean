@@ -25,6 +25,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Constructions.Projective
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 @[expose] public section
 

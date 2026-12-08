@@ -14,6 +14,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 @[expose] public section
 

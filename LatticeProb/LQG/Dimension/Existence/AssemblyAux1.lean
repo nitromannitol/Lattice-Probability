@@ -8,6 +8,7 @@ public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.Probability.HasLaw
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 @[expose] public section
 

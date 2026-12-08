@@ -11,6 +11,7 @@ public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 @[expose] public section
 

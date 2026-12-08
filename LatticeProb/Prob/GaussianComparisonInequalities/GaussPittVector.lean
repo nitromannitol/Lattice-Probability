@@ -9,6 +9,7 @@ public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 
