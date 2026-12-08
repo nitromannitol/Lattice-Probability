@@ -22,9 +22,10 @@ The lower bound is the block decomposition: for a horizon `N` and a tolerance
 `gLow + ε` and single steps elsewhere; the cost of the single steps is
 `costFn`, whose mean tends to zero as `N` grows; the set where its Birkhoff
 averages stay large is then shrunk by the maximal ergodic theorem.
--/import Mathlib
+-/
 module
 
+public import Mathlib
 public import LatticeProb.Prob.ErgodicTheorems.Birkhoff
 
 @[expose] public section

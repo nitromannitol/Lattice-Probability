@@ -7,7 +7,7 @@ Copyright 2026 Anthropic, PBC; licensed under the Apache License, Version 2.0 (s
 -/
 module
 
-public import Lean
+public meta import Lean
 
 @[expose] public section
 
@@ -26,7 +26,7 @@ namespace Percolation.Util
 /-- Ignore unused *named* binders `(h : P)`, `{x : α}`, `⦃x : α⦄` of a `∀` telescope, like core's
 `depArrow` exemption of `(h : P) → Q`. -/
 @[unused_variables_ignore_fn]
-def ignoreForallBinder : Lean.Linter.IgnoreFunction := fun _ stack _ =>
+meta def ignoreForallBinder : Lean.Linter.IgnoreFunction := fun _ stack _ =>
   stack.matches [`null, ``Lean.Parser.Term.explicitBinder, `null, ``Lean.Parser.Term.forall] ||
   stack.matches [`null, ``Lean.Parser.Term.implicitBinder, `null, ``Lean.Parser.Term.forall] ||
   stack.matches [`null, ``Lean.Parser.Term.strictImplicitBinder, `null, ``Lean.Parser.Term.forall]
