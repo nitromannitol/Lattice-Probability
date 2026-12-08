@@ -11,6 +11,7 @@ public import LatticeProb.LinearAlgebra.Matrix.CauchyBinet
 public import LatticeProb.Prob.Determinantal.InclusionNormalization
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
