@@ -18,6 +18,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Probability.Independence.ZeroOne
 public import LatticeProb.Prob.ErgodicTheorems.ZeroOne
+public import Mathlib.MeasureTheory.Integral.Prod
 
 @[expose] public section
 
