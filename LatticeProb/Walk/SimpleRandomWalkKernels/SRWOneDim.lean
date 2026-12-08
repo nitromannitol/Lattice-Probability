@@ -113,6 +113,7 @@ theorem srwHeat_one_le (n : ℕ) (j : ℤ) :
     rw [hval]
     linarith
 
+
 /-! ### The binomial form of the one-dimensional kernel -/
 
 /-- **The one-dimensional kernel is the binomial law.**  A path of `a + b` steps

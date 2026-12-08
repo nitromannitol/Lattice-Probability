@@ -127,6 +127,7 @@ theorem H10.sub_coord_ae (u v : H10 U) (j : Fin (d + 1)) :
     (fun x => (u.sub v).val j x) =ᵐ[volume.restrict U]
       (fun x => u.val j x - v.val j x) := Lp.coeFn_sub _ _
 
+
 /-- The constant-coefficient bilinear form on the full L² Sobolev product. -/
 def energyPair (μ a₀ : ℝ) (u v : H1Product U) : ℝ :=
   μ * inner ℝ (u 0) (v 0) + a₀ * ∑ i : Fin d, inner ℝ (u i.succ) (v i.succ)

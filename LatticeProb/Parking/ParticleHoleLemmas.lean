@@ -276,6 +276,7 @@ theorem holeCount_succ_eq_sub_settled {D : Driver d} (t : ℕ) (x : Site d) :
   rw [holeCount_succ, card_settledAt t x]
   omega
 
+
 /-! ### The process is local in space
 
 The state after `t` rounds reads the driving data only inside a finite box.

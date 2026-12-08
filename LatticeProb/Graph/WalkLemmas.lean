@@ -79,6 +79,7 @@ theorem payoff_cons (ξ : V → ℝ) (m : ℕ) (x : V) (X : ℕ → V) :
 
 theorem payoff_zero (ξ : V → ℝ) (X : ℕ → V) : payoff G ξ 0 X = 0 := rfl
 
+
 theorem stopping_of_zero {τ : (ℕ → V) → ℕ} (hτ : IsStopping τ) {x : V} {X : ℕ → V}
     (hX : X 0 = x) (h0 : τ (fun _ => x) = 0) : τ X = 0 :=
   hτ 0 (fun _ => x) X (fun j hj => by rw [Nat.le_zero.mp hj]; exact hX.symm) h0

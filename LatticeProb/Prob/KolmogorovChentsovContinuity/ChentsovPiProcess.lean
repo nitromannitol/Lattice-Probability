@@ -30,9 +30,13 @@ theorem LatticeProb.measurableSet_badSetPi {X : (Fin k → ℝ) → Ω → ℝ} 
   refine Finset.measurableSet_biUnion _ fun j _ => ?_
   exact measurableSet_le measurable_const ((hmeas _).sub (hmeas _)).abs
 
+
+
 theorem LatticeProb.mem_boxIdx_iff {k : ℕ} (m n : ℕ) (j : Fin k → ℤ) :
     j ∈ LatticeProb.boxIdx m n ↔ ∀ i, |j i| ≤ (m * 2 ^ n : ℕ) := by
   simp only [LatticeProb.boxIdx, Fintype.mem_piFinset, Finset.mem_Icc, abs_le, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+
+
 
 theorem LatticeProb.card_boxIdx {k : ℕ} (m n : ℕ) :
     (LatticeProb.boxIdx (k := k) m n).card = (2 * (m * 2 ^ n) + 1) ^ k := by

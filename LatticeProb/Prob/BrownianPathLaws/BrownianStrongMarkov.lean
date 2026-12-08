@@ -401,6 +401,7 @@ theorem IsBrownianSpace.hasStrongMarkovRestart {d : ℕ} {x : EuclideanSpace ℝ
     rw [Set.inter_comm]
     exact hfin
 
+
 /-- The restart identity read off the strong Markov property, for the natural filtration. -/
 theorem IsBrownianSpace.restart {d : ℕ}
     {x : EuclideanSpace ℝ (Fin d)} {B : ℝ≥0 → Ω → EuclideanSpace ℝ (Fin d)}

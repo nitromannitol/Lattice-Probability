@@ -184,6 +184,7 @@ theorem sum_le_gR_zero (hd : 0 < d) (R : ℕ) :
     ∑ r ∈ Finset.range R, ((Real.sqrt (4 * (r : ℝ) + 1))⁻¹) ^ d ≤ gR R (0 : Site d) :=
   Finset.sum_le_sum fun r _ => iterate_delta0_zero_ge hd r
 
+
 /-! ### Telescoping sums -/
 
 /-- `∑_{r < n} (4r+1)^{-1/2} ≥ (√(4n+1) - 1)/2`: each term dominates half of a

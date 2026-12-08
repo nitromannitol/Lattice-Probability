@@ -125,6 +125,7 @@ theorem integral_torusBox_peel {d : ℕ} {E : Type} [NormedAddCommGroup E] [Norm
     simp [he, MeasurableEquiv.piFinSuccAbove, Fin.consEquiv]
   simp only [hcons]
 
+
 theorem char_integrable (d : ℕ) (z : Fin (d+1) → ℤ) :
     Integrable (fun θ : Fin (d+1) → ℝ => ∏ j, Complex.exp (Complex.ofReal (θ j * (z j : ℝ)) * Complex.I))
       (volume.restrict (torusBox (d+1))) := by
@@ -619,6 +620,9 @@ theorem cos_le_one_sub_half_sq_add_quartic (t : ℝ) (ht : |t| ≤ Real.pi) :
   rw [ht2, ht4]
   have hexp : (|t| / 2 - (|t| / 2) ^ 3 / 6) ^ 2 = |t| ^ 2 / 4 - |t| ^ 4 / 48 + |t| ^ 6 / 2304 := by ring
   nlinarith [hsq, hexp, sq_nonneg (|t| ^ 3)]
+
+
+
 
 /-- The characteristic function at the antipodal point is its negative. -/
 theorem charFn_antipode (d : ℕ) (θ : Fin d → ℝ) :
@@ -1581,6 +1585,7 @@ theorem integral_antipode_eq_gauss (d : ℕ) (j : ℕ) (x : Site d) :
   rw [setIntegral_congr_fun hmeasG' (fun u _ => hgc u)]
   rw [integral_const_mul]
 
+
 /-- A coordinate hyperplane in `Fin d → ℝ` has volume zero. -/
 theorem volume_hyperplane_eq_zero (d : ℕ) (i : Fin d) (c : ℝ) :
     volume {θ : Fin d → ℝ | θ i = c} = 0 := by
@@ -1651,6 +1656,7 @@ theorem charFn_le_of_farRegion (d : ℕ) (hd : 0 < d)
   have : (1 - 1 / (2 * (d : ℝ))) * (d : ℝ) = (d : ℝ) - 1 / 2 := by
     field_simp
   linarith
+
 
 /-- Pointwise bound on the tail region: if some coordinate has
 `|θ i| > π/2` then the Gaussian integrand is at most `exp (- c (π/2)²)`. -/

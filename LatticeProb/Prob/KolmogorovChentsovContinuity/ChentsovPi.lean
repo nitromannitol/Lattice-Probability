@@ -122,6 +122,7 @@ theorem edist_gridPt_step (n : ℕ) (j : Fin k → ℤ) (i : Fin k) :
   · refine le_trans ?_ (edist_le_pi_edist _ _ i)
     rw [hcoord i, ite_eq_left rfl]
 
+
 /-! ### The chaining bound -/
 
 /-- The hypothesis of the chaining argument: every one-step increment of `f`
@@ -271,6 +272,7 @@ theorem dtruncPi_step {k : ℕ} {f : (Fin k → ℝ) → ℝ} {a : ℕ → ℝ} 
   rw [h1, h2]
   have hfin := hkey k (Nat.le_refl k)
   linarith
+
 
 /-- Two points at sup-distance at most `2 ^ (-m)` have level-`m` floor indices
 differing by `-1`, `0` or `1` per coordinate. -/

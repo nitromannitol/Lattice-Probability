@@ -162,6 +162,7 @@ theorem exists_countable_hilbertBasis_L2 {X : Type*} [MeasurableSpace X] (μ : M
   have : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
   exact exists_countable_hilbertBasis _
 
+
 /-! ### The canonical white noise of a separable measure -/
 
 section Canonical

@@ -223,7 +223,9 @@ theorem tendstoUniformlyOn_mollify {U : Set E} (hU : IsOpen U) {u : E → ℝ}
   rw [hconv, Real.dist_eq, abs_sub_comm]
   linarith
 
+
 end Convolution
+
 
 section Heat
 
@@ -337,6 +339,7 @@ theorem spaceOp_eq_zero_of_lt {ρ : ℝ × (Fin d → ℝ) → ℝ} {ε : ℝ}
   exact fderiv_apply_eq_zero_of_lt ((tsupport_fderiv_apply_subset _).trans hsupp) hy _
 
 end Heat
+
 
 section Main
 

@@ -124,6 +124,7 @@ theorem measure_abs_sub_ge_le (hB : IsPreBrownianReal B P) {s t : ℝ≥0} (hst 
       linarith
     exact mul_le_mul_right (ENNReal.ofReal_le_ofReal hmono) 2
 
+
 /-! ### The maximal estimate on a finite grid -/
 
 /-- The arithmetic that turns Ottaviani's bound into a bound with no side condition:

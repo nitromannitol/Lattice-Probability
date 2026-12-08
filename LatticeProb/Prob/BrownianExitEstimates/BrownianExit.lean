@@ -75,6 +75,7 @@ theorem measure_exists_abs_sub_ge_le' [IsProbabilityMeasure P] (hB : IsBrownianR
     exact hsa
   exact le_trans (measure_mono_ae hsub) (measure_exists_abs_sub_ge_le hC hCm T ha)
 
+
 /-! ### Brownian motion on `ℝ ^ d` -/
 
 /-- A vector of `EuclideanSpace ℝ (Fin d)` all of whose coordinates are at most `c` in

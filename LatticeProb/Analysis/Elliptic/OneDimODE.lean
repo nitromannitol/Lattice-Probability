@@ -322,6 +322,7 @@ theorem abs_sub_second_deriv_le_of_ode {μ a B M r x y : ℝ} {v f : ℝ → ℝ
     rw [← mul_assoc, mul_div_cancel₀ _ ha.ne']
   exact (mul_le_mul_iff_right₀ ha).mp (hbound.trans_eq hcancel.symm)
 
+
 end
 
 end LatticeProb.Elliptic
