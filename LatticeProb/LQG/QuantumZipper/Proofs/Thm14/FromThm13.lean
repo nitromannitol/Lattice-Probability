@@ -9,6 +9,7 @@ public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
 public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
 public import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.DoubledHull
 public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 @[expose] public section
 
