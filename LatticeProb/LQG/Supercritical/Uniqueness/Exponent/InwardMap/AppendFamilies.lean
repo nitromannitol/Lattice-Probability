@@ -23,9 +23,12 @@ open scoped ENNReal
 
 namespace SupercriticalLQGUniqueness.Exponent.InwardMap
 
+set_option backward.privateInPublic true in
 private theorem appendFamily_card (A B : Exponent.PolygonalCost.RatPolygonFamily) :
     A.last+B.last+1+1 = (A.last+1)+(B.last+1) := by omega
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 def appendFamilies (A B : Exponent.PolygonalCost.RatPolygonFamily) : Exponent.PolygonalCost.RatPolygonFamily where
   last := A.last+B.last+1
   paths i := Fin.append A.paths B.paths
