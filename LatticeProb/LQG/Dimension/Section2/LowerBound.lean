@@ -3,6 +3,7 @@
 module
 
 public import LatticeProb.LQG.Dimension.Section2.LowerBoundAux
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

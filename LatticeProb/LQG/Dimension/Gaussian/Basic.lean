@@ -4,6 +4,7 @@ module
 
 public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

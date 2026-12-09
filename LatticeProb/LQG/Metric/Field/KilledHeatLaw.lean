@@ -8,6 +8,7 @@ public import Mathlib.Probability.Distributions.Gaussian.CharFun
 public import Mathlib.Probability.Process.FiniteDimensionalLaws
 public import Mathlib.Probability.Moments.CovarianceBilin
 public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 @[expose] public section
 

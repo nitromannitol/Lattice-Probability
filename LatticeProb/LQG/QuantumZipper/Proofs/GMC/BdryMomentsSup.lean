@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
 @[expose] public section
 

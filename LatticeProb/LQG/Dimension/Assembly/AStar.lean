@@ -5,6 +5,7 @@ module
 public import LatticeProb.LQG.Dimension.Blueprint.Section2
 public import LatticeProb.LQG.Dimension.Statement.Main
 public import Mathlib.Analysis.Subadditive
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

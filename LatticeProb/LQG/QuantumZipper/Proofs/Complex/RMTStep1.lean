@@ -10,6 +10,12 @@ module
 public import Mathlib.Analysis.Complex.RiemannMapping
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.Complex.BranchLogRoot
 
 @[expose] public section
 

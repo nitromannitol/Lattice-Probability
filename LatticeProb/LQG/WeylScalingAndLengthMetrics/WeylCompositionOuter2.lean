@@ -76,7 +76,7 @@ theorem IsEuclideanLengthMetric.curveLength_innerDist_le_cost {D : ℂ → ℂ �
         lintegral_mono_set (Icc_subset_Icc (hwmem 0).1 (hwmem n).2)
 
 /-- Auxiliary point type carrying the inner distance, used for the arc-length parametrization. -/
-private structure InnerLengthPt where
+structure InnerLengthPt where
   val : ℂ
 
 /-- The inner distance as a metric on `InnerLengthPt`. -/

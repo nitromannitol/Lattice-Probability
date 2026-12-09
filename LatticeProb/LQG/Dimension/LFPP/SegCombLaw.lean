@@ -6,6 +6,7 @@ public import LatticeProb.LQG.Dimension.Blueprint.Draft.LFPPPlan
 public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 
 @[expose] public section
 

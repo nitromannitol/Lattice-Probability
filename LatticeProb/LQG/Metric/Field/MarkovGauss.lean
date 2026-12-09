@@ -7,6 +7,8 @@ public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Indep
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 @[expose] public section
 

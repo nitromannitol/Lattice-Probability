@@ -5,6 +5,7 @@ module
 
 public import LatticeProb.LQG.Metric.Field.HeatKernelSquareImg
 public import Mathlib.Algebra.Order.ToIntervalMod
+public import Mathlib.Algebra.Order.Interval.Set.Group
 
 @[expose] public section
 

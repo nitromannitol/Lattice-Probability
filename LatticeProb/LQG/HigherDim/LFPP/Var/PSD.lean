@@ -5,6 +5,7 @@ module
 public import LatticeProb.LQG.HigherDim.LFPP.Var.Basic
 public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
 public import LatticeProb.Gauss.GaussianLQG
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

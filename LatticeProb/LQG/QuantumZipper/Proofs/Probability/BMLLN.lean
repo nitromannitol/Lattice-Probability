@@ -6,6 +6,7 @@ module
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.MeasureTheory.Constructions.Projective
 public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 @[expose] public section
 
