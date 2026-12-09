@@ -33,7 +33,7 @@ open LQGMetric (IsPiecewiseC1Path lfppLen leftSide rightSide)
 
 namespace SupercriticalLQGUniqueness.B2.Median
 
-private theorem lfppDistance_isExtMetric (ξ : ℝ) (φ : C(ℂ, ℝ)) :
+theorem lfppDistance_isExtMetric (ξ : ℝ) (φ : C(ℂ, ℝ)) :
     IsExtMetric (lfppDistance ξ φ) := by
   constructor
   · intro x
@@ -60,7 +60,7 @@ def lfppMetricRaw (ξ : ℝ) (φ : C(ℂ, ℝ)) : LSCMetric :=
 @[simp] theorem lfppMetricRaw_apply (ξ : ℝ) (φ : C(ℂ, ℝ)) (p : ℂ × ℂ) :
     lfppMetricRaw ξ φ p = lfppDistance ξ φ p := rfl
 
-private theorem scaled_lfppDistance_isExtMetric
+theorem scaled_lfppDistance_isExtMetric
     (ξ : ℝ) (a : Set.Ioi (0 : ℝ)) (φ : C(ℂ, ℝ)) :
     IsExtMetric (fun p => ENNReal.ofReal ((a : ℝ)⁻¹) * lfppDistance ξ φ p) := by
   let c : ℝ≥0∞ := ENNReal.ofReal ((a : ℝ)⁻¹)

@@ -230,7 +230,7 @@ theorem isMedian_heat_version_iff
  
 
 
-private def heatCrossingChain (ξ ε : ℝ) (g : DistC) : ℝ≥0∞ :=
+def heatCrossingChain (ξ ε : ℝ) (g : DistC) : ℝ≥0∞ :=
   ⨅ (a : LQGMetric.LFPP.sideRat 0) (b : LQGMetric.LFPP.sideRat 1),
     ⨅ (N : ℕ) (q : Fin N → ↥(LQGMetric.LFPP.gaussRat ∩
       LQGMetric.Blueprint.closedUnitSquare)),

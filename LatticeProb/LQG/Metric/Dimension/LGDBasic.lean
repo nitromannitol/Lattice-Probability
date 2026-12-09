@@ -145,7 +145,7 @@ theorem lgdDZZ_lt_top_of_convex {μ : Measure ℂ} {U : Set ℂ} (hU : IsOpen U)
   have hJ : JoinedIn U u v := (hUc.isPathConnected ⟨u, hu⟩).joinedIn u hu v hv
   exact lgdDZZ_lt_top hU hfin hat hδ hJ.somePath hJ.somePath_mem
 
-lemma convex_openSquare : Convex ℝ openSquare := by
+private lemma convex_openSquare : Convex ℝ openSquare := by
   intro x hx y hy a b ha hb hab
   simp only [openSquare, mem_ofPred_eq, Complex.add_re, Complex.add_im, Complex.real_smul,
     Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,

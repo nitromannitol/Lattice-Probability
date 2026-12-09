@@ -5,6 +5,7 @@ module
 
 public import LatticeProb.LQG.Metric.Field.KilledHeatDens
 public import LatticeProb.LQG.Metric.Field.HeatKernelSquareGreen2
+public import Mathlib.Probability.Independence.Integration
 
 @[expose] public section
 
