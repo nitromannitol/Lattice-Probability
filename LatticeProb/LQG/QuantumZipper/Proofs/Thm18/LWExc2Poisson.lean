@@ -55,7 +55,7 @@ lemma lwExc2_pk_cont {ρ : ℝ} {w : ℂ} (hw : w ∈ ball (0 : ℂ) ρ) :
     have : ζ = w := by simpa [sub_eq_zero] using h0
     rw [this] at hζ; linarith
   have : poissonKernel 0 w = fun ζ => (‖ζ - 0‖ ^ 2 - ‖w - 0‖ ^ 2) / ‖(ζ - 0) - (w - 0)‖ ^ 2 := by
-    funext ζ; rfl
+    funext ζ; exact poissonKernel_def 0 w ζ
   rw [this]
   refine ContinuousOn.div (by fun_prop) (by fun_prop) fun ζ hζ => ?_
   exact pow_ne_zero _ (norm_ne_zero_iff.2 (hne ζ hζ))
