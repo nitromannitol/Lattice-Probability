@@ -27,7 +27,7 @@ namespace HigherDimLQGMetric
 
 open HigherDimLFPP (Rd IsLFPPKernel)
 
-private def specIntegrand {d : ℕ} (κ : Rd d → ℝ) (p : ℝ × Rd d) : ℝ :=
+def specIntegrand {d : ℕ} (κ : Rd d → ℝ) (p : ℝ × Rd d) : ℝ :=
   p.1 ^ (d - 1) * ‖𝓕 (fun x : Rd d => (κ x : ℂ)) (p.1 • p.2)‖ ^ 2
 
 private theorem continuous_specIntegrand {d : ℕ} {κ : Rd d → ℝ}

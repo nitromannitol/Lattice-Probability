@@ -4,6 +4,7 @@
 module
 
 public import LatticeProb.LQG.Metric.Field.KilledHeatGauss
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 
 @[expose] public section
 

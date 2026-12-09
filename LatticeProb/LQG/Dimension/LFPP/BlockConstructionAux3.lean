@@ -6,6 +6,8 @@ module
 public import LatticeProb.LQG.Dimension.LFPP.BlockConstructionAux2
 public import LatticeProb.LQG.Dimension.Gaussian.MaxInequality
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+public import Mathlib.Probability.Independence.Integration
 
 @[expose] public section
 

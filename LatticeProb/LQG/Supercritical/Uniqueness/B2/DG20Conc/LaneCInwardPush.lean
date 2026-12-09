@@ -24,7 +24,7 @@ noncomputable section
 
 namespace SupercriticalLQGUniqueness.B2.DG20Conc
 
-private def laneCPushWeight (d q : ℝ) : ℝ := 1 + d * (5 - q)
+def laneCPushWeight (d q : ℝ) : ℝ := 1 + d * (5 - q)
 
  
 
