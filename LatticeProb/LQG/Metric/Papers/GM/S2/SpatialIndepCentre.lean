@@ -140,7 +140,7 @@ theorem prob_zbPair_ge_le {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω} [IsP
   have e : (fun ω => hz ω (radBump δ hδ.le z)) = fun ω => restrictTo (Blueprint.ballO z R) (hz ω) ψ := by
     funext ω
     show hz ω _ = hz ω (TestFunction.monoCLM ℝ ψ)
-    congr 1; ext x; simp [TestFunction.monoCLM_apply, ψ, radBumpOn]; rfl
+    congr 1; ext x; simp [TestFunction.monoCLM_apply, ψ, radBumpOn]
   have hL : MemLp (fun ω => restrictTo (Blueprint.ballO z R) (hz ω) ψ) 2 P :=
     (hzb.process.gaussian.hasGaussianLaw_eval ψ).memLp_two
   have h0 := hzb.process.centered ψ
