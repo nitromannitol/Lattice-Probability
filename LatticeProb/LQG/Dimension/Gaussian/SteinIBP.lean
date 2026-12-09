@@ -6,6 +6,7 @@ public import LatticeProb.LQG.Dimension.Blueprint.Gaussian
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

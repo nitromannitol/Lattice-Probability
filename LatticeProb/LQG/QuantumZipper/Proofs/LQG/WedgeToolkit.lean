@@ -10,6 +10,7 @@ public import LatticeProb.LQG.QuantumZipper.LQG.Wedge
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.Process.FiniteDimensionalLaws
 public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 @[expose] public section
 

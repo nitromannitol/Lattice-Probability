@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import LatticeProb.LQG.QuantumZipper.Proofs.ItoLite.OptionalStopping
+public import Mathlib.Probability.Independence.Integration
 
 @[expose] public section
 

@@ -8,6 +8,7 @@ public import LatticeProb.LQG.QuantumZipper.Blueprint.External2
 public import LatticeProb.LQG.QuantumZipper.Proofs.Zipper.WeldingUniqueness
 public import LatticeProb.LQG.QuantumZipper.Proofs.Loewner.Algebra
 public import LatticeProb.LQG.QuantumZipper.Proofs.Thm14.DoubledHull
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 
 @[expose] public section
 
