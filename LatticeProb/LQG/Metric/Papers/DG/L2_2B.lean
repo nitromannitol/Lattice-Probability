@@ -48,7 +48,6 @@ lemma restrictTo_bumpOn {V : Opens ℂ} {δ : ℝ} (hδ : 0 < δ) {x : ℂ} (hB 
   congr 1
   ext y
   simp [TestFunction.monoCLM_apply, bumpOn]
-  rfl
 
 /-- the facts on the zero-boundary pairing `h^U(ψ_x)` used below -/
 lemma zb_bump {hz : Ω → DistC} {V : Opens ℂ}
