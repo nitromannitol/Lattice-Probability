@@ -34,12 +34,15 @@ private theorem ratSegmentCuts_card_ge_two (p q : ℚ × ℚ) :
 
 def canonicalCutCount (p q : ℚ × ℚ) : ℕ := (ratSegmentCuts p q).card - 1
 
+set_option backward.privateInPublic true in
 private theorem canonicalCutCount_card (p q : ℚ × ℚ) :
     (ratSegmentCuts p q).card = canonicalCutCount p q + 1 := by
   unfold canonicalCutCount
   have h := ratSegmentCuts_card_ge_two p q
   omega
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 def canonicalCuts (p q : ℚ × ℚ) : Fin (canonicalCutCount p q + 1) → ℚ :=
   (ratSegmentCuts p q).orderEmbOfFin (canonicalCutCount_card p q)
 

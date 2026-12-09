@@ -17,8 +17,11 @@ open LQGMetric.Blueprint
 
 namespace SupercriticalLQGUniqueness.B2.DG20Pt
 
+set_option backward.privateInPublic true in
 private def squareCenter : ℂ := Complex.mk (1 / 2) (1 / 2)
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 theorem dg20_ball_squareCenter_subset_square {R : ℝ} (hR : R ≤ 1 / 2) :
     ball squareCenter R ⊆ closedUnitSquare := by
   intro y hy
@@ -43,6 +46,8 @@ theorem dg20_ball_squareCenter_subset_square {R : ℝ} (hR : R ≤ 1 / 2) :
   · have := (abs_lt.mp him).2
     linarith
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 theorem dg20_translate_ball_subset {p : ℂ} {R : ℝ} {U : Set ℂ}
     (hball : ball p R ⊆ U) :
     (· + (p - squareCenter)) '' ball squareCenter R ⊆ U := by
@@ -53,6 +58,8 @@ theorem dg20_translate_ball_subset {p : ℂ} {R : ℝ} {U : Set ℂ}
   rw [heq]
   simpa only [mem_ball, dist_eq_norm] using hy
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 theorem dg20_local_edge_square_data
     {p q : ℂ} {ρ : ℝ} (hρ : 0 < ρ)
     (hρsmall : 4 * ρ ≤ (1 / 2 : ℝ))

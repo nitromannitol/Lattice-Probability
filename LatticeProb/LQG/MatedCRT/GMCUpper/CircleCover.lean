@@ -18,6 +18,7 @@ open MeasureTheory ProbabilityTheory Set Metric LQGMetric
 
 namespace MatedCRTHarmonic.GMCUpper
 
+set_option backward.privateInPublic true in
 private def unitSquare : Set ℂ := SupTail.ferniqueBox ⟨-1, -1⟩ 2
 
 private lemma ball_subset_unitSquare {ρ : ℝ} (hρ : ρ ≤ 1) :
@@ -42,6 +43,8 @@ private lemma norm_le_four_of_unitSquare {z : ℂ} (hz : z ∈ unitSquare) : ‖
   have him : |z.im| ≤ 1 := abs_le.mpr ⟨by linarith [h.2.2.1], by linarith [h.2.2.2]⟩
   exact (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith)
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 /-- The square-covering Gaussian estimate with the exact leading constant
 needed for the coefficient `2` in the final supremum bound. -/
 theorem circleAverage_square_tail {Ω : Type*} [MeasurableSpace Ω]
@@ -83,6 +86,8 @@ theorem circleAverage_square_tail {Ω : Type*} [MeasurableSpace Ω]
       (A := 2) (σ2 := -Real.log r + 2 * Real.log 5 + 1)
       (by norm_num) hr (by norm_num) hs2 hYc hinc hvar hx)
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 /-- The square-covering estimate for the negative circle-average field. -/
 theorem circleAverage_square_tail_neg {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → DistC} {H : ℝ → ℂ → Ω → ℝ}
