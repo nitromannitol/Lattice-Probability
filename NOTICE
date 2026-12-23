@@ -137,7 +137,9 @@ source payload or package dependency is introduced.
 
 Modules of the folders LatticeProb/LQG/Metric/, LatticeProb/LQG/MatedCRT/, LatticeProb/LQG/QuantumZipper/, LatticeProb/LQG/Dimension/, LatticeProb/LQG/HigherDim/, LatticeProb/LQG/Supercritical/, LatticeProb/Walk/ReflectedGMS/, LatticeProb/Walk/Reflected/, LatticeProb/Prob/BrownianBalls/, LatticeProb/Network/MeshOnly/ and LatticeProb/Gauss/GaussianLQG.lean (branch lean-v4.35; until the reorganization recorded in MIGRATION.md these formed LatticeProb/Bonanno/, and their module paths were prefixed by LatticeProb.Bonanno): copied from Leonardo Bonanno's lean-formalizations,
 https://github.com/leobon12/lean-formalizations, commit 31e7483e (each copied
-file names its source module in its header). The following modules under LatticeProb/LQG/Metric/Field/ are original
+file names its source module in its header).
+Leonardo Bonanno has agreed that the files copied from lean-formalizations are distributed here under the
+Apache License, Version 2.0 (see LICENSE). The following modules under LatticeProb/LQG/Metric/Field/ are original
 to this library: CircleAvgVersion, CircleBumpRadial, CirclePairing, CircleParameter, LQGMeasureFieldMeasurable,
 LQGMeasureFieldMeasurableAmbient, RadialPointIntegrals, RadialPointRotation, WholePlaneCov, WholePlaneLateral. Apart from
 Mathlib, they build only on the copied modules, on one another, and on the original modules
